@@ -5,7 +5,7 @@ chromosome of origin (smoothed, KaryoScope colors; labels shared by several chro
 (subtelomeric set: canonical or noncanonical telomere) in black and TAR1 in red with a black edge (drawn from the BED
 intervals merged within 500 bp, blocks >= 500 bp, drawn at least 1/1000 of the axis wide), N runs hatched (KaryoScope fills them with the labels around them). The square left of the track has the color of the flank's own chromosome. Above: candidate joins (triangle
 = N run, diamond = telomeric array) colored by the long-read verdict. Below: the paper PHR. Each bin gets the label of
-its bp majority. Pages: wrong join, undecided, correct, deep ends."""
+its bp majority. Pages: wrong join, undecided, correct, deep ends (--by-signature: telomeric array + N run, telomeric array, N run by verdict, deep ends)."""
 import argparse, collections, re
 import numpy as np
 import matplotlib
@@ -21,6 +21,7 @@ ap.add_argument("--colors", required=True)
 ap.add_argument("--table", required=True)
 ap.add_argument("--fasta", required=True, help="FASTA of the table flanks and the deep ends")
 ap.add_argument("--out", required=True, help="output prefix (.pdf and .pageN.png)")
+ap.add_argument("--by-signature", action="store_true", help="pages by join signature (telomeric array + N run, telomeric array alone, N run alone by verdict) instead of by verdict")
 a = ap.parse_args()
 SETS = ["chromosome", "subtelomeric"]
 TEL = {"canonical_telomere", "noncanonical_telomere"}
@@ -128,12 +129,21 @@ chrkey = lambda nm: (lambda c: (int(c) if c.isdigit() else 23 + "XY".index(c)))(
 groups = [("wrong", "Flanks with a wrong join (reads stop in telomere at it, or no read on its telomere side)"),
           ("undecided", "Flanks with an unresolved join (no read spans it, nothing shows it is wrong)"),
           ("correct", "Flanks whose joins long reads span")]
+def sig(nm):  # join signature of a flank, from the kinds of its candidate joins
+    k = {j.split("@")[0] for j in tab[nm]["joins(kind@kb:len:class)"].split(";")}
+    return "telN" if k & {"TEL+N", "N+TEL"} else "tel" if "TEL" in k else "n_" + tab[nm]["verdict"].replace("_tiny", "")
+if a.by_signature:
+    groups = [("telN", "Telomeric array next to an N run: the scaffold joins a second chromosome end (telomere inside the flank)"),
+              ("tel", "Telomeric array inside the flank, no N run next to it"),
+              ("n_wrong", "N run only, join wrong (reads stop in the telomere at it, or no read on its telomere side)"),
+              ("n_undecided", "N run only, join unresolved (no read spans it)"),
+              ("n_correct", "N run only, join spanned by long reads")]
 pdf = PdfPages(f"{a.out}.pdf"); page = 0
 for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telomere)")]:
     if g == "deep":
         rows = sorted(deep); B = 4000; xmax = 8e6
     else:
-        rows = sorted((nm for nm in tab if tab[nm]["verdict"] in (g, g + "_tiny")), key=lambda nm: (chrkey(nm), nm)); B = 250; xmax = 5e5
+        rows = sorted((nm for nm in tab if (sig(nm) == g if a.by_signature else tab[nm]["verdict"] in (g, g + "_tiny"))), key=lambda nm: (chrkey(nm), nm)); B = 250; xmax = 5e5
     W, rows_h, top, leg_h = 12.5, 0.27 * len(rows) + 0.5, 0.75, 1.0  # inches
     H = rows_h + top + leg_h + 0.45
     fig = plt.figure(figsize=(W, H))
