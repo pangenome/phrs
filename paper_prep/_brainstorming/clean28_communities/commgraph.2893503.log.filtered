@@ -1,0 +1,362 @@
+[2026-11-28T15:14:50+00:00] host octopus02; Rscript (R) version 4.5.0 (2025-04-11); sim /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz (12663406821 bytes); expected sequences 15646; detect_communities.R md5 bb9320ecbc5bc2ad126ef64d15784778
+[2026-11-28T15:17:31+00:00] decompressed /scratch/guarracino/pggb_clean28/communities/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv: 244797317 lines (37041841248 bytes)
+[2026-11-28T15:17:31+00:00] arm-level Leiden
+============================================================
+detect_communities.R
+============================================================
+  Input:         /scratch/guarracino/pggb_clean28/communities/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv
+  Input type:    similarity
+  Level:         arm
+  Organism:      human
+  Resolution:    0.1 to 3 by 0.01
+  Output prefix: /scratch/guarracino/pggb_clean28/communities/arm
+
+Loading input data...
+  Reading similarity file: /scratch/guarracino/pggb_clean28/communities/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv
+  [CHECK] Loaded 244797316 pairwise similarities
+  [CHECK] Jaccard similarity range: [0.0000, 1.0000]
+  [CHECK] After symmetrization: 244797316 pairs
+  [CHECK] Distance matrix: 15646 x 15646, NA values: 0 (0.00%)
+  [CHECK] Items: 15646 (CHM13#0#chr10:134574995-134754994_chr10_qarm ... NA21309#2#JAHEPB020000053.1:7442-192442_chr19_parm)
+
+[ARM-LEVEL] Aggregating sequences to arms...
+  [CHECK] Unique arms: 41 (chr10_p, chr10_q, chr11_p, chr12_p, chr12_q, chr13_p, chr13_q, chr14_p, chr15_p, chr15_q, chr16_p, chr16_q, chr17_p, chr17_q, chr18_p, chr19_p, chr19_q, chr1_p, chr1_q, chr20_p, chr20_q, chr21_p, chr21_q, chr22_p, chr22_q, chr2_q, chr3_q, chr4_p, chr4_q, chr5_q, chr6_p, chr6_q, chr7_p, chr7_q, chr8_p, chr9_p, chr9_q, chrX_p, chrX_q, chrY_p, chrY_q)
+  [CHECK] Sequences per arm (min=76, max=458, median=444)
+    chr10_p: 442 sequences
+    chr10_q: 354 sequences
+    chr11_p: 447 sequences
+    chr12_p: 454 sequences
+    chr12_q: 449 sequences
+    chr13_p: 76 sequences
+    chr13_q: 449 sequences
+    chr14_p: 228 sequences
+    chr15_p: 119 sequences
+    chr15_q: 449 sequences
+    chr16_p: 439 sequences
+    chr16_q: 449 sequences
+    chr17_p: 448 sequences
+    chr17_q: 450 sequences
+    chr18_p: 446 sequences
+    chr19_p: 434 sequences
+    chr19_q: 457 sequences
+    chr1_p: 436 sequences
+    chr1_q: 444 sequences
+    chr20_p: 453 sequences
+    chr20_q: 409 sequences
+    chr21_p: 116 sequences
+    chr21_q: 448 sequences
+    chr22_p: 223 sequences
+    chr22_q: 450 sequences
+    chr2_q: 450 sequences
+    chr3_q: 435 sequences
+    chr4_p: 448 sequences
+    chr4_q: 355 sequences
+    chr5_q: 444 sequences
+    chr6_p: 417 sequences
+    chr6_q: 440 sequences
+    chr7_p: 438 sequences
+    chr7_q: 445 sequences
+    chr8_p: 458 sequences
+    chr9_p: 448 sequences
+    chr9_q: 450 sequences
+    chrX_p: 327 sequences
+    chrX_q: 329 sequences
+    chrY_p: 92 sequences
+    chrY_q: 101 sequences
+  Computing arm-level distance matrix...
+  Running Leiden clustering...
+  [DEBUG] Scale factor (median nonzero dist): 0.9886
+  [DEBUG] Graph: 41 vertices, 820 edges
+  Scanning 291 resolutions (0.10 to 3.00 by 0.010)...
+  [RESULT] Optimal resolution: 1.16 (k=15, silhouette=0.348, modularity=0.0072)
+
+  Community compositions:
+    C1: 10q, 4q
+    C2: 10p, 18p
+    C3: 11p, 16q, 19p, 3q, 7p, 9q
+    C4: 12q, 7q
+    C5: 12p, 20q, 6p, 9p
+    C6: 13q, 17q, 19q, 1q, 21q, 22q
+    C7: 13p, 14p, 15p, 21p, 22p
+    C8: 15q
+    C9: 16p
+    C10: 17p
+    C11: 1p, 5q, 6q, 8p
+    C12: 20p, 2q
+    C13: 4p
+    C14: Xq, Yq
+    C15: Xp, Yp
+
+  [OUTPUT] Communities: /scratch/guarracino/pggb_clean28/communities/arm.arm-leiden.communities.tsv (41 arms, 15 communities)
+  [OUTPUT] Distance matrix: /scratch/guarracino/pggb_clean28/communities/arm.dist_matrix.tsv (41 x 41)
+  [OUTPUT] Leiden scan: /scratch/guarracino/pggb_clean28/communities/arm.arm-leiden.leiden_scan.tsv (291 resolutions tested)
+
+  [CHECK] 41 arms assigned to 15 communities
+  [CHECK] Output files written to: /scratch/guarracino/pggb_clean28/communities
+
+============================================================
+detect_communities.R completed successfully
+============================================================
+[2026-11-28T15:23:02+00:00] arm-level UPGMA
+/scratch/guarracino/pggb_clean28/communities/arm.dist_matrix.tsv: 41 arms, UPGMA optimal k 14 (silhouette 0.341)
+[2026-11-28T15:23:02+00:00] sequence-level Leiden at the paper's parameters (k-NN 75, resolution 0.8)
+============================================================
+detect_communities.R
+============================================================
+  Input:         /scratch/guarracino/pggb_clean28/communities/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv
+  Input type:    similarity
+  Level:         sequence
+  Organism:      human
+  Resolution:    0.8 to 0.8 by 0.1
+  k-NN:          75
+  Community range: 5-50
+  Output prefix: /scratch/guarracino/pggb_clean28/communities/seq-k75-r0.8
+
+Loading input data...
+  Reading similarity file: /scratch/guarracino/pggb_clean28/communities/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv
+  [CHECK] Loaded 244797316 pairwise similarities
+  [CHECK] Jaccard similarity range: [0.0000, 1.0000]
+  [CHECK] After symmetrization: 244797316 pairs
+  [CHECK] Distance matrix: 15646 x 15646, NA values: 0 (0.00%)
+  [CHECK] Items: 15646 (CHM13#0#chr10:134574995-134754994_chr10_qarm ... NA21309#2#JAHEPB020000053.1:7442-192442_chr19_parm)
+
+[SEQUENCE-LEVEL] 15646 sequences
+  k-NN values to test: 75
+  Resolution range: 0.8 to 0.8 by 0.10 (1 values)
+
+  Testing k=75...
+  Building 75-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 784846 edges
+  Filtering for 5-50 communities...
+
+  [RESULT] Optimal: k=75, resolution=0.80, n_communities=50, modularity=0.9704
+  Building final k-NN graph with optimal k...
+  Building 75-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 784846 edges
+
+  Community composition:
+    C1: 707 seqs, 4 arms (dominant: chr4_q 50.1%, top: chr4_q, chr10_q, chr14_p)
+    C2: 766 seqs, 6 arms (dominant: chr14_p 29.6%, top: chr14_p, chr22_p, chr15_p)
+    C3: 442 seqs, 1 arms (dominant: chr10_p 100.0%, top: chr10_p)
+    C4: 166 seqs, 1 arms (dominant: chr11_p 100.0%, top: chr11_p)
+    C5: 448 seqs, 1 arms (dominant: chr12_q 100.0%, top: chr12_q)
+    C6: 454 seqs, 1 arms (dominant: chr12_p 100.0%, top: chr12_p)
+    C7: 466 seqs, 2 arms (dominant: chr13_q 95.7%, top: chr13_q, chr7_q)
+    C8: 431 seqs, 5 arms (dominant: chr15_q 95.4%, top: chr15_q, chr6_p, chr6_q)
+    C9: 312 seqs, 1 arms (dominant: chr16_p 100.0%, top: chr16_p)
+    C10: 170 seqs, 2 arms (dominant: chr16_q 99.4%, top: chr16_q, chr3_q)
+    C11: 508 seqs, 2 arms (dominant: chr17_p 85.6%, top: chr17_p, chr11_p)
+    C12: 451 seqs, 2 arms (dominant: chr17_q 99.8%, top: chr17_q, chr6_q)
+    C13: 216 seqs, 1 arms (dominant: chr18_p 100.0%, top: chr18_p)
+    C14: 217 seqs, 4 arms (dominant: chr19_p 93.5%, top: chr19_p, chr8_p, chr5_q)
+    C15: 401 seqs, 4 arms (dominant: chr19_q 94.3%, top: chr19_q, chr22_q, chr10_q)
+    C16: 264 seqs, 2 arms (dominant: chr1_q 99.6%, top: chr1_q, chr19_q)
+    C17: 217 seqs, 2 arms (dominant: chr1_p 94.9%, top: chr1_p, chr6_q)
+    C18: 353 seqs, 4 arms (dominant: chr20_p 94.1%, top: chr20_p, chr9_p, chr6_p)
+    C19: 186 seqs, 1 arms (dominant: chr20_q 100.0%, top: chr20_q)
+    C20: 448 seqs, 2 arms (dominant: chr21_q 99.8%, top: chr21_q, chr19_p)
+    C21: 213 seqs, 1 arms (dominant: chr22_q 100.0%, top: chr22_q)
+    C22: 468 seqs, 2 arms (dominant: chr2_q 95.5%, top: chr2_q, chr6_q)
+    C23: 451 seqs, 2 arms (dominant: chr3_q 94.2%, top: chr3_q, chr16_q)
+    C24: 450 seqs, 3 arms (dominant: chr4_p 99.3%, top: chr4_p, chr10_q, chr22_p)
+    C25: 483 seqs, 6 arms (dominant: chr5_q 90.5%, top: chr5_q, chr11_p, chr16_q)
+    C26: 482 seqs, 3 arms (dominant: chr7_p 87.1%, top: chr7_p, chr11_p, chr17_p)
+    C27: 298 seqs, 2 arms (dominant: chr6_q 87.9%, top: chr6_q, chr15_q)
+    C28: 217 seqs, 1 arms (dominant: chr7_q 100.0%, top: chr7_q)
+    C29: 145 seqs, 1 arms (dominant: chr8_p 100.0%, top: chr8_p)
+    C30: 313 seqs, 2 arms (dominant: chr9_q 99.4%, top: chr9_q, chr3_q)
+    C31: 438 seqs, 6 arms (dominant: chr9_p 97.9%, top: chr9_p, chr20_p, chr19_p)
+    C32: 432 seqs, 3 arms (dominant: chrX_q 76.2%, top: chrX_q, chrY_q, chrY_p)
+    C33: 416 seqs, 2 arms (dominant: chrX_p 78.4%, top: chrX_p, chrY_p)
+    C34: 302 seqs, 1 arms (dominant: chr8_p 100.0%, top: chr8_p)
+    C35: 217 seqs, 2 arms (dominant: chr22_q 99.5%, top: chr22_q, chr21_q)
+    C36: 163 seqs, 2 arms (dominant: chr6_p 96.9%, top: chr6_p, chr20_p)
+    C37: 78 seqs, 1 arms (dominant: chr19_q 100.0%, top: chr19_q)
+    C38: 141 seqs, 2 arms (dominant: chr6_q 98.6%, top: chr6_q, chr15_q)
+    C39: 112 seqs, 1 arms (dominant: chr7_q 100.0%, top: chr7_q)
+    C40: 352 seqs, 6 arms (dominant: chr9_q 39.5%, top: chr9_q, chr11_p, chr16_q)
+    C41: 233 seqs, 2 arms (dominant: chr18_p 98.7%, top: chr18_p, chr13_q)
+    C42: 223 seqs, 1 arms (dominant: chr20_q 100.0%, top: chr20_q)
+    C43: 229 seqs, 1 arms (dominant: chr1_p 100.0%, top: chr1_p)
+    C44: 246 seqs, 2 arms (dominant: chr6_p 99.6%, top: chr6_p, chr4_p)
+    C45: 181 seqs, 1 arms (dominant: chr1_q 100.0%, top: chr1_q)
+    C46: 84 seqs, 2 arms (dominant: chr16_q 95.2%, top: chr16_q, chr3_q)
+    C47: 219 seqs, 2 arms (dominant: chr19_p 99.1%, top: chr19_p, chr20_p)
+    C48: 245 seqs, 5 arms (dominant: chr16_q 45.3%, top: chr16_q, chr20_p, chr17_p)
+    C49: 90 seqs, 2 arms (dominant: chr7_q 98.9%, top: chr7_q, chr12_q)
+    C50: 102 seqs, 1 arms (dominant: chr16_p 100.0%, top: chr16_p)
+
+  [OUTPUT] Communities: /scratch/guarracino/pggb_clean28/communities/seq-k75-r0.8.seq-leiden.communities.tsv (15646 sequences, 50 communities)
+  [OUTPUT] k-scan: /scratch/guarracino/pggb_clean28/communities/seq-k75-r0.8.seq-leiden.leiden_scan.tsv (1 rows)
+
+  [CHECK] 15646 sequences assigned to 50 communities
+
+============================================================
+detect_communities.R completed successfully
+============================================================
+[2026-11-28T15:29:37+00:00] sequence-level Leiden with the scan
+============================================================
+detect_communities.R
+============================================================
+  Input:         /scratch/guarracino/pggb_clean28/communities/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv
+  Input type:    similarity
+  Level:         sequence
+  Organism:      human
+  Resolution:    0.1 to 3 by 0.1
+  k-NN:          50
+  k-NN scan:     10,25,50,75,100,125
+  Community range: 5-50
+  Output prefix: /scratch/guarracino/pggb_clean28/communities/seq
+
+Loading input data...
+  Reading similarity file: /scratch/guarracino/pggb_clean28/communities/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv
+  [CHECK] Loaded 244797316 pairwise similarities
+  [CHECK] Jaccard similarity range: [0.0000, 1.0000]
+  [CHECK] After symmetrization: 244797316 pairs
+  [CHECK] Distance matrix: 15646 x 15646, NA values: 0 (0.00%)
+  [CHECK] Items: 15646 (CHM13#0#chr10:134574995-134754994_chr10_qarm ... NA21309#2#JAHEPB020000053.1:7442-192442_chr19_parm)
+
+[SEQUENCE-LEVEL] 15646 sequences
+  k-NN values to test: 10, 25, 50, 75, 100, 125
+  Resolution range: 0.1 to 3.0 by 0.10 (30 values)
+
+  Testing k=10...
+  Building 10-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 109416 edges
+
+  Testing k=25...
+  Building 25-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 270563 edges
+
+  Testing k=50...
+  Building 50-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 533427 edges
+
+  Testing k=75...
+  Building 75-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 784846 edges
+
+  Testing k=100...
+  Building 100-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 1036313 edges
+
+  Testing k=125...
+  Building 125-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 1286225 edges
+  Filtering for 5-50 communities...
+
+  [RESULT] Optimal: k=50, resolution=0.20, n_communities=48, modularity=0.9704
+  Building final k-NN graph with optimal k...
+  Building 50-NN graph for 15646 items...
+  [DEBUG] Scale factor (median nonzero dist): 0.9865
+  [DEBUG] Graph: 15646 vertices, 533427 edges
+
+  Community composition:
+    C1: 707 seqs, 4 arms (dominant: chr4_q 50.1%, top: chr4_q, chr10_q, chr14_p)
+    C2: 442 seqs, 1 arms (dominant: chr10_p 100.0%, top: chr10_p)
+    C3: 168 seqs, 3 arms (dominant: chr11_p 98.8%, top: chr11_p, chr19_p, chr2_q)
+    C4: 448 seqs, 1 arms (dominant: chr12_q 100.0%, top: chr12_q)
+    C5: 454 seqs, 1 arms (dominant: chr12_p 100.0%, top: chr12_p)
+    C6: 466 seqs, 2 arms (dominant: chr13_q 95.7%, top: chr13_q, chr7_q)
+    C7: 766 seqs, 6 arms (dominant: chr14_p 29.6%, top: chr14_p, chr22_p, chr15_p)
+    C8: 646 seqs, 7 arms (dominant: chr15_q 63.6%, top: chr15_q, chr19_p, chr6_p)
+    C9: 312 seqs, 1 arms (dominant: chr16_p 100.0%, top: chr16_p)
+    C10: 476 seqs, 7 arms (dominant: chr16_q 58.8%, top: chr16_q, chr20_p, chr11_p)
+    C11: 508 seqs, 2 arms (dominant: chr17_p 85.6%, top: chr17_p, chr11_p)
+    C12: 389 seqs, 1 arms (dominant: chr17_q 100.0%, top: chr17_q)
+    C13: 216 seqs, 1 arms (dominant: chr18_p 100.0%, top: chr18_p)
+    C14: 258 seqs, 2 arms (dominant: chr19_q 99.2%, top: chr19_q, chr22_q)
+    C15: 264 seqs, 2 arms (dominant: chr1_q 99.6%, top: chr1_q, chr19_q)
+    C16: 371 seqs, 2 arms (dominant: chr1_p 97.0%, top: chr1_p, chr6_q)
+    C17: 351 seqs, 2 arms (dominant: chr20_p 94.6%, top: chr20_p, chr9_p)
+    C18: 409 seqs, 1 arms (dominant: chr20_q 100.0%, top: chr20_q)
+    C19: 808 seqs, 6 arms (dominant: chr21_q 55.4%, top: chr21_q, chr22_q, chr19_q)
+    C20: 213 seqs, 1 arms (dominant: chr22_q 100.0%, top: chr22_q)
+    C21: 470 seqs, 4 arms (dominant: chr2_q 95.1%, top: chr2_q, chr6_q, chr6_p)
+    C22: 451 seqs, 2 arms (dominant: chr3_q 94.2%, top: chr3_q, chr16_q)
+    C23: 72 seqs, 3 arms (dominant: chr4_p 95.8%, top: chr4_p, chr10_q, chr22_p)
+    C24: 539 seqs, 6 arms (dominant: chr5_q 81.1%, top: chr5_q, chr7_p, chr11_p)
+    C25: 60 seqs, 2 arms (dominant: chr9_q 96.7%, top: chr9_q, chr3_q)
+    C26: 439 seqs, 2 arms (dominant: chr6_q 91.3%, top: chr6_q, chr15_q)
+    C27: 217 seqs, 1 arms (dominant: chr7_q 100.0%, top: chr7_q)
+    C28: 365 seqs, 1 arms (dominant: chr7_p 100.0%, top: chr7_p)
+    C29: 145 seqs, 1 arms (dominant: chr8_p 100.0%, top: chr8_p)
+    C30: 605 seqs, 6 arms (dominant: chr9_q 64.8%, top: chr9_q, chr11_p, chr16_q)
+    C31: 438 seqs, 6 arms (dominant: chr9_p 97.9%, top: chr9_p, chr20_p, chr19_p)
+    C32: 432 seqs, 3 arms (dominant: chrX_q 76.2%, top: chrX_q, chrY_q, chrY_p)
+    C33: 416 seqs, 2 arms (dominant: chrX_p 78.4%, top: chrX_p, chrY_p)
+    C34: 302 seqs, 1 arms (dominant: chr8_p 100.0%, top: chr8_p)
+    C35: 77 seqs, 1 arms (dominant: chr6_p 100.0%, top: chr6_p)
+    C36: 78 seqs, 1 arms (dominant: chr19_q 100.0%, top: chr19_q)
+    C37: 378 seqs, 1 arms (dominant: chr4_p 100.0%, top: chr4_p)
+    C38: 112 seqs, 1 arms (dominant: chr7_q 100.0%, top: chr7_q)
+    C39: 159 seqs, 2 arms (dominant: chr18_p 98.1%, top: chr18_p, chr13_q)
+    C40: 75 seqs, 1 arms (dominant: chr1_p 100.0%, top: chr1_p)
+    C41: 246 seqs, 2 arms (dominant: chr6_p 99.6%, top: chr6_p, chr4_p)
+    C42: 181 seqs, 1 arms (dominant: chr1_q 100.0%, top: chr1_q)
+    C43: 186 seqs, 3 arms (dominant: chr16_p 54.8%, top: chr16_p, chr16_q, chr3_q)
+    C44: 219 seqs, 2 arms (dominant: chr19_p 99.1%, top: chr19_p, chr20_p)
+    C45: 90 seqs, 2 arms (dominant: chr7_q 98.9%, top: chr7_q, chr12_q)
+    C46: 74 seqs, 1 arms (dominant: chr18_p 100.0%, top: chr18_p)
+    C47: 86 seqs, 2 arms (dominant: chr6_p 94.2%, top: chr6_p, chr20_p)
+    C48: 62 seqs, 2 arms (dominant: chr17_q 98.4%, top: chr17_q, chr6_q)
+
+  [OUTPUT] Communities: /scratch/guarracino/pggb_clean28/communities/seq.seq-leiden.communities.tsv (15646 sequences, 48 communities)
+  [OUTPUT] k-scan: /scratch/guarracino/pggb_clean28/communities/seq.seq-leiden.leiden_scan.tsv (180 rows)
+
+  [CHECK] 15646 sequences assigned to 48 communities
+
+============================================================
+detect_communities.R completed successfully
+============================================================
+[2026-11-28T15:40:48+00:00] removed /scratch/guarracino/pggb_clean28/communities/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv
+[2026-11-28T15:40:48+00:00] arm-level Leiden, 1,000 seeds
+/scratch/guarracino/pggb_clean28/communities/arm.dist_matrix.tsv: 1000 seeds, 4 distinct final partitions; reference partition in 212 seeds (first: 4,11,14,15,25)
+  partition 1: 783 seeds, k 15, final silhouette 0.3475, reference FALSE
+  partition 2: 212 seeds, k 15, final silhouette 0.3325, reference TRUE
+  partition 3: 4 seeds, k 13, final silhouette 0.3382, reference FALSE
+  partition 4: 1 seeds, k 15, final silhouette 0.3301, reference FALSE
+[2026-11-28T15:48:20+00:00] comparisons
+[2026-11-28T15:48:20+00:00] compare /scratch/guarracino/pggb_clean28/communities/arm.arm-leiden.communities.tsv vs /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv
+arm Leiden: new graph vs paper: items A 41, B 41, common 41; communities A 15, B 15; identical partition True; ARI 1.0000; items whose co-members changed 0
+[2026-11-28T15:48:20+00:00] compare /scratch/guarracino/pggb_clean28/communities/arm-upgma.communities.tsv vs /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-upgma-k14.assignments.tsv
+arm UPGMA: new graph vs paper: items A 41, B 41, common 41; communities A 14, B 14; identical partition True; ARI 1.0000; items whose co-members changed 0
+[2026-11-28T15:48:20+00:00] compare /scratch/guarracino/pggb_clean28/communities/seq-k75-r0.8.seq-leiden.communities.tsv vs /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.seq-leiden-k50.assignments.tsv
+sequence Leiden k75 r0.8: new graph vs paper: items A 15646, B 15668, common 15641; communities A 50, B 50; identical partition False; ARI 0.9855; items whose co-members changed 2491
+[2026-11-28T15:48:21+00:00] compare /scratch/guarracino/pggb_clean28/communities/arm.arm-leiden.communities.tsv vs /moosefs/guarracino/HPRCv2/PHR_III/similarity_clean/out/clean/arm.arm-leiden.communities.tsv
+arm Leiden: new graph vs paper matrix minus 22: items A 41, B 41, common 41; communities A 15, B 15; identical partition False; ARI 0.8831; items whose co-members changed 7
+  chr11_p: A with ['chr16_q', 'chr19_p', 'chr3_q', 'chr7_p', 'chr9_q'] | B with ['chr15_q', 'chr19_p', 'chr3_q']
+  chr15_q: A with [] | B with ['chr11_p', 'chr19_p', 'chr3_q']
+  chr16_q: A with ['chr11_p', 'chr19_p', 'chr3_q', 'chr7_p', 'chr9_q'] | B with ['chr7_p', 'chr9_q']
+  chr19_p: A with ['chr11_p', 'chr16_q', 'chr3_q', 'chr7_p', 'chr9_q'] | B with ['chr11_p', 'chr15_q', 'chr3_q']
+  chr3_q: A with ['chr11_p', 'chr16_q', 'chr19_p', 'chr7_p', 'chr9_q'] | B with ['chr11_p', 'chr15_q', 'chr19_p']
+  chr7_p: A with ['chr11_p', 'chr16_q', 'chr19_p', 'chr3_q', 'chr9_q'] | B with ['chr16_q', 'chr9_q']
+  chr9_q: A with ['chr11_p', 'chr16_q', 'chr19_p', 'chr3_q', 'chr7_p'] | B with ['chr16_q', 'chr7_p']
+[2026-11-28T15:48:21+00:00] compare /scratch/guarracino/pggb_clean28/communities/arm-upgma.communities.tsv vs /moosefs/guarracino/HPRCv2/PHR_III/similarity_clean/out/clean/arm-upgma.communities.tsv
+arm UPGMA: new graph vs paper matrix minus 22: items A 41, B 41, common 41; communities A 14, B 14; identical partition True; ARI 1.0000; items whose co-members changed 0
+[2026-11-28T15:48:21+00:00] compare /scratch/guarracino/pggb_clean28/communities/seq-k75-r0.8.seq-leiden.communities.tsv vs /moosefs/guarracino/HPRCv2/PHR_III/similarity_clean/out/fixed/clean.seq-k75-r0.8.seq-leiden.communities.tsv
+sequence Leiden k75 r0.8: new graph vs paper matrix minus 22: items A 15646, B 15646, common 15641; communities A 50, B 50; identical partition False; ARI 0.9841; items whose co-members changed 2262
+[2026-11-28T15:48:21+00:00] compare /scratch/guarracino/pggb_clean28/communities/seq.seq-leiden.communities.tsv vs /moosefs/guarracino/HPRCv2/PHR_III/similarity_clean/out/clean/seq.seq-leiden.communities.tsv
+sequence Leiden scan: new graph vs paper matrix minus 22: items A 15646, B 15646, common 15641; communities A 48, B 48; identical partition False; ARI 0.9557; items whose co-members changed 2638
+total 2084
+drwxr-xr-x 2 guarracino guarracino   4096 Nov 28 15:48 .
+drwxr-xr-x 7 guarracino guarracino    134 Nov 28 15:14 ..
+-rw-r--r-- 1 guarracino guarracino    459 Nov 28 15:23 arm.arm-leiden.communities.tsv
+-rw-r--r-- 1 guarracino guarracino  12088 Nov 28 15:23 arm.arm-leiden.leiden_scan.tsv
+-rw-r--r-- 1 guarracino guarracino  29621 Nov 28 15:23 arm.dist_matrix.tsv
+-rw-r--r-- 1 guarracino guarracino 391528 Nov 28 15:48 arm-leiden.seeds.tsv
+-rw-r--r-- 1 guarracino guarracino    462 Nov 28 15:23 arm-upgma.communities.tsv
+-rw-r--r-- 1 guarracino guarracino 835358 Nov 28 15:29 seq-k75-r0.8.seq-leiden.communities.tsv
+-rw-r--r-- 1 guarracino guarracino     67 Nov 28 15:29 seq-k75-r0.8.seq-leiden.leiden_scan.tsv
+-rw-r--r-- 1 guarracino guarracino 835141 Nov 28 15:40 seq.seq-leiden.communities.tsv
+-rw-r--r-- 1 guarracino guarracino   6572 Nov 28 15:40 seq.seq-leiden.leiden_scan.tsv
+[2026-11-28T15:48:21+00:00] done: /scratch/guarracino/pggb_clean28/communities
+exit status 0 at line 1
