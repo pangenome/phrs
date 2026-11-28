@@ -23,6 +23,7 @@ ap.add_argument("--table", required=True)
 ap.add_argument("--fasta", required=True, help="FASTA of the table flanks and the deep ends")
 ap.add_argument("--out", required=True, help="output prefix (.pdf and .pageN.png)")
 ap.add_argument("--align", choices=["none", "n", "join", "auto"], default="none", help="shift each track so that x = 0 is the telomere-side start of its first N run (n), its first wrong or unresolved join (join, else its first join), or (auto, with --by-signature) its internal telomeric array (first block >= 500 bp starting >= 2 kb from the end) on the telomeric-array pages and its first N run on the N-run pages; deep ends are not shifted")
+ap.add_argument("--zoom-kb", type=float, default=0, help="no shift: x from the telomere to this many kb (e.g. 300) to give the called PHRs more room; PHRs that run past it get an arrow at the right edge (deep page unchanged)")
 ap.add_argument("--by-signature", action="store_true", help="pages by join signature (telomeric array + N run, telomeric array alone, N run alone by verdict) instead of by verdict")
 a = ap.parse_args()
 SETS = ["chromosome", "subtelomeric"]
@@ -153,7 +154,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([3.0 / W, (leg_h + 0.45) / H, (W - 3.2) / W, rows_h / H])
     used = set()
-    offs = []; anchor[g] = []
+    offs = []; anchor[g] = []; phrs = []
     for i, nm in enumerate(rows):
         y = ys[i]; n0 = (len(ax.collections), len(ax.patches), len(ax.lines))
         if g == "deep":
@@ -192,18 +193,24 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
                 tr = mtransforms.Affine2D().translate(-off, 0) + ax.transData
                 for art in ax.collections[n0[0]:] + ax.patches[n0[1]:] + ax.lines[n0[2]:]:
                     if (art.get_data_transform() if hasattr(art, "get_data_transform") else art.get_transform()) == ax.transData: art.set_transform(tr)
-            offs.append(off); print(f"  {g}\t{nm}\toffset_bp\t{off}")
+            offs.append(off); phrs.append((off, int(r["paper_phr_bp"]))); print(f"  {g}\t{nm}\toffset_bp\t{off}")
     lo, hi = (-max(offs), xmax - min(offs)) if g != "deep" and a.align != "none" else (0, xmax)
+    if a.zoom_kb and g != "deep":
+        if a.align != "none": raise SystemExit("FATAL: --zoom-kb draws from the telomere, use it with --align none")
+        lo, hi = 0, a.zoom_kb * 1e3; cut = [(y, pb) for y, (_, pb) in zip(ys, phrs) if pb > hi]
+        for y, pb in cut: ax.annotate("", xy=(hi, y - 0.36), xytext=(hi - 0.03 * hi, y - 0.36), arrowprops=dict(arrowstyle="->", lw=0.8), annotation_clip=False)
+        print(f"page {g}: zoom 0 to {a.zoom_kb:g} kb, {len(cut)} PHRs run past it")
     ax.set_xlim(lo, hi); ax.set_ylim(min(ys) - 0.6, 0.25); ax.set_yticks([])
     if g != "deep":
         if 0 < npa < len(rows): ax.axhline((ys[npa - 1] + ys[npa]) / 2, color="black", lw=0.8)
         for k0, t in ((0, f"p arms ({npa})"), (npa, f"q arms ({len(rows) - npa})")):
             if k0 < len(rows) and (k0 < npa if t.startswith("p") else True): ax.text(0.004, ys[k0] + 0.75, t, transform=ax.get_yaxis_transform(), fontsize=7.5, va="center", ha="left", fontweight="bold")
-    ticks = np.arange(0, xmax + 1, xmax / 10) if (lo, hi) == (0, xmax) else np.arange(np.ceil(lo / 5e4) * 5e4, hi + 1, 5e4)
-    if (lo, hi) != (0, xmax): ax.axvline(0, color="grey", lw=0.6, ls="--", zorder=0)
+    ticks = np.arange(0, xmax + 1, xmax / 10) if (lo, hi) == (0, xmax) else (lambda st: np.arange(np.ceil(lo / st) * st, hi + 1, st))(next(x for x in (1e4, 2.5e4, 5e4, 1e5) if (hi - lo) / x <= 16))
+    aligned = g != "deep" and a.align != "none"
+    if aligned: ax.axvline(0, color="grey", lw=0.6, ls="--", zorder=0)
     ax.set_xticks(ticks); ax.set_xticklabels([f"{t / 1e6:g} Mb" if g == "deep" else f"{t / 1e3 + 0:g}" for t in ticks], fontsize=7)
     ax.tick_params(axis="x", top=True, labeltop=True)
-    ax.set_xlabel("distance from the telomere" if g == "deep" else "distance from the telomere (kb)" if (lo, hi) == (0, xmax) else
+    ax.set_xlabel("distance from the telomere" if g == "deep" else "distance from the telomere (kb)" if not aligned else
                   f"distance from the {'start of the first N run' if a.align == 'n' else 'first wrong or unresolved join' if a.align == 'join' else ' and '.join(sorted(set(anchor[g]))) + ' nearest the telomere'} (kb; telomere side negative)", fontsize=8)
     for s in ("left", "right"):
         ax.spines[s].set_visible(False)
