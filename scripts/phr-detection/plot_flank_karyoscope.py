@@ -120,7 +120,8 @@ def draw(ax, nm, y, B, label, own, phr_bp, marks):
         ax.plot(x, y + 0.44, marker="v" if "N" in kind else "D", ms=4 if "N" in kind else 3.2, color=VCOL[v], mec="black", mew=0.4)
     ax.add_patch(plt.Rectangle((-0.012, y - h / 2), 0.008, h, transform=ax.get_yaxis_transform(), clip_on=False,
                                fc=col["chromosome", own], ec="black", lw=0.3))
-    ax.text(-0.016, y, label, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=6.5)
+    ax.text(-0.016, y, label, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=6.5,
+            **({"color": "#B2182B", "fontweight": "bold"} if nm not in deep and not phr_bp else {}))  # no called PHR: bold dark red
     return used
 
 
@@ -150,7 +151,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
         rows = sorted((nm for nm in tab if (sig(nm) == g if a.by_signature else tab[nm]["verdict"] in (g, g + "_tiny"))), key=lambda nm: (nm.endswith("_qarm"), chrkey(nm), nm)); B = 250; xmax = 5e5  # p arms first, then q arms
     npa = sum(not nm.endswith("_qarm") for nm in rows) if g != "deep" else len(rows)
     ys = [-(i * 1.0 + (1.0 if i >= npa else 0) + 1.0) for i in range(len(rows))]  # p block, gap, q block; room above for the block label
-    W, rows_h, top, leg_h = 12.5, 0.2 * (-min(ys) + 0.8), 0.75, 1.0  # inches
+    W, rows_h, top, leg_h = 12.5, 0.2 * (-min(ys) + 0.8), 0.9, 1.0  # inches
     H = rows_h + top + leg_h + 0.45
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([3.0 / W, (leg_h + 0.45) / H, (W - 3.2) / W, rows_h / H])
@@ -221,7 +222,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     for s in ("left", "right"):
         ax.spines[s].set_visible(False)
     page += 1
-    ax.set_title(f"{title}: {len(rows)}\nKaryoScope chromosome of origin, telomeric repeat black, TAR1 red, N runs hatched; square = the flank's own chromosome", fontsize=9, loc="left")
+    ax.set_title(f"{title}: {len(rows)}\nKaryoScope chromosome of origin, telomeric repeat black, TAR1 red, N runs hatched; square = the flank's own chromosome\nbold dark red name = no called PHR", fontsize=9, loc="left")
     ck = lambda f: (int(f[3:]) if f[3:].isdigit() else 23 + "XY".index(f[3:])) if f.startswith("chr") else 99
     spec = sorted((f for f in used if f.startswith("chr")), key=ck)
     hs = [Patch(fc=col["chromosome", f], ec="black", lw=0.3, label=f) for f in spec]
