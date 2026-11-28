@@ -94,7 +94,7 @@ def segments(b, B, keep):
 
 
 def draw(ax, nm, y, B, label, own, phr_bp, marks):
-    used = set(); h = 0.5
+    used = set(); h = 0.6
     for k, v in segments(binned(nm, "chromosome", B), B, lambda k: True).items():
         f = inv["chromosome"].get(k, "."); ax.broken_barh(v, (y - h / 2, h), facecolors=col["chromosome", f], edgecolor="none")
         used.add(f)
@@ -113,9 +113,9 @@ def draw(ax, nm, y, B, label, own, phr_bp, marks):
     for s0, e0 in nruns[nm]:
         ax.add_patch(plt.Rectangle((L - e0 if q else s0, y - h / 2), e0 - s0, h, fc="white", ec="black", lw=0.3, hatch="/////"))
     if phr_bp:
-        ax.plot([0, phr_bp], [y - 0.38, y - 0.38], color="black", lw=1.0, solid_capstyle="butt")
+        ax.plot([0, phr_bp], [y - 0.36, y - 0.36], color="black", lw=0.8, solid_capstyle="butt")
     for kind, x, v in marks:
-        ax.plot(x, y + 0.36, marker="v" if "N" in kind else "D", ms=5 if "N" in kind else 4, color=VCOL[v], mec="black", mew=0.4)
+        ax.plot(x, y + 0.44, marker="v" if "N" in kind else "D", ms=4 if "N" in kind else 3.2, color=VCOL[v], mec="black", mew=0.4)
     ax.add_patch(plt.Rectangle((-0.012, y - h / 2), 0.008, h, transform=ax.get_yaxis_transform(), clip_on=False,
                                fc=col["chromosome", own], ec="black", lw=0.3))
     ax.text(-0.016, y, label, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=6.5)
@@ -147,8 +147,8 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     else:
         rows = sorted((nm for nm in tab if (sig(nm) == g if a.by_signature else tab[nm]["verdict"] in (g, g + "_tiny"))), key=lambda nm: (nm.endswith("_qarm"), chrkey(nm), nm)); B = 250; xmax = 5e5  # p arms first, then q arms
     npa = sum(not nm.endswith("_qarm") for nm in rows) if g != "deep" else len(rows)
-    ys = [-(i * 1.4 + (1.6 if i >= npa else 0) + 1.6) for i in range(len(rows))]  # p block, gap, q block; room above for the block label
-    W, rows_h, top, leg_h = 12.5, 0.2 * (-min(ys) + 1.5), 0.75, 1.0  # inches
+    ys = [-(i * 1.0 + (1.0 if i >= npa else 0) + 1.0) for i in range(len(rows))]  # p block, gap, q block; room above for the block label
+    W, rows_h, top, leg_h = 12.5, 0.2 * (-min(ys) + 0.8), 0.75, 1.0  # inches
     H = rows_h + top + leg_h + 0.45
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([3.0 / W, (leg_h + 0.45) / H, (W - 3.2) / W, rows_h / H])
@@ -192,13 +192,13 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
                 tr = mtransforms.Affine2D().translate(-off, 0) + ax.transData
                 for art in ax.collections[n0[0]:] + ax.patches[n0[1]:] + ax.lines[n0[2]:]:
                     if (art.get_data_transform() if hasattr(art, "get_data_transform") else art.get_transform()) == ax.transData: art.set_transform(tr)
-            offs.append(off)
+            offs.append(off); print(f"  {g}\t{nm}\toffset_bp\t{off}")
     lo, hi = (-max(offs), xmax - min(offs)) if g != "deep" and a.align != "none" else (0, xmax)
-    ax.set_xlim(lo, hi); ax.set_ylim(min(ys) - 0.8, 0.2); ax.set_yticks([])
+    ax.set_xlim(lo, hi); ax.set_ylim(min(ys) - 0.6, 0.25); ax.set_yticks([])
     if g != "deep":
         if 0 < npa < len(rows): ax.axhline((ys[npa - 1] + ys[npa]) / 2, color="black", lw=0.8)
         for k0, t in ((0, f"p arms ({npa})"), (npa, f"q arms ({len(rows) - npa})")):
-            if k0 < len(rows) and (k0 < npa if t.startswith("p") else True): ax.text(0.004, ys[k0] + 0.95, t, transform=ax.get_yaxis_transform(), fontsize=7.5, va="center", ha="left", fontweight="bold")
+            if k0 < len(rows) and (k0 < npa if t.startswith("p") else True): ax.text(0.004, ys[k0] + 0.75, t, transform=ax.get_yaxis_transform(), fontsize=7.5, va="center", ha="left", fontweight="bold")
     ticks = np.arange(0, xmax + 1, xmax / 10) if (lo, hi) == (0, xmax) else np.arange(np.ceil(lo / 5e4) * 5e4, hi + 1, 5e4)
     if (lo, hi) != (0, xmax): ax.axvline(0, color="grey", lw=0.6, ls="--", zorder=0)
     ax.set_xticks(ticks); ax.set_xticklabels([f"{t / 1e6:g} Mb" if g == "deep" else f"{t / 1e3 + 0:g}" for t in ticks], fontsize=7)
