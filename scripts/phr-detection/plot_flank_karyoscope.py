@@ -8,6 +8,7 @@ intervals merged within 500 bp, blocks >= 500 bp, drawn at least 1/1000 of the a
 its bp majority. Pages: wrong join, undecided, correct, deep ends (--by-signature: telomeric array + N run, telomeric array, N run by verdict, deep ends)."""
 import argparse, collections, re
 import numpy as np
+import matplotlib.transforms as mtransforms
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -21,6 +22,7 @@ ap.add_argument("--colors", required=True)
 ap.add_argument("--table", required=True)
 ap.add_argument("--fasta", required=True, help="FASTA of the table flanks and the deep ends")
 ap.add_argument("--out", required=True, help="output prefix (.pdf and .pageN.png)")
+ap.add_argument("--align", choices=["none", "n", "join"], default="none", help="shift each track so that x = 0 is the telomere-side start of its first N run (n) or its first wrong or unresolved join (join, else its first join); deep ends are not shifted")
 ap.add_argument("--by-signature", action="store_true", help="pages by join signature (telomeric array + N run, telomeric array alone, N run alone by verdict) instead of by verdict")
 a = ap.parse_args()
 SETS = ["chromosome", "subtelomeric"]
@@ -149,8 +151,9 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([3.0 / W, (leg_h + 0.45) / H, (W - 3.2) / W, rows_h / H])
     used = set()
+    offs = []
     for i, nm in enumerate(rows):
-        y = -i * 1.0
+        y = -i * 1.0; n0 = (len(ax.collections), len(ax.patches), len(ax.lines))
         if g == "deep":
             sq = deep[nm]; L = len(sq)
             marks = [("N", L - mm.end(), "end_at_join") for mm in re.finditer("N+", sq)]
@@ -163,11 +166,28 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
             tiny = "  (piece < 10 kb)" if r["verdict"] == "wrong_tiny" else ""
             used |= draw(ax, nm, y, B, f"{short(nm)}  {lv}  PHR {int(r['paper_phr_bp']) // 1000} kb{tiny}", NAME.match(nm).group(4),
                          int(r["paper_phr_bp"]), marks)
-    ax.set_xlim(0, xmax); ax.set_ylim(-(len(rows) - 1) - 0.6, 0.6); ax.set_yticks([])
-    ticks = np.arange(0, xmax + 1, xmax / 10)
+            off = 0
+            if a.align == "n":
+                L = length[nm]; q = nm.endswith("_qarm")
+                st = [(L - e0 if q else s0) for s0, e0 in nruns[nm]]
+                if not st: raise SystemExit(f"FATAL: --align n but no N run in {nm}")
+                off = min(st)
+            elif a.align == "join":
+                bad = [x for _, x, v in marks if v != "spanned"]
+                off = min(bad) if bad else min(x for _, x, _ in marks)
+            if off:
+                tr = mtransforms.Affine2D().translate(-off, 0) + ax.transData
+                for art in ax.collections[n0[0]:] + ax.patches[n0[1]:] + ax.lines[n0[2]:]:
+                    if art.get_transform() == ax.transData: art.set_transform(tr)
+            offs.append(off)
+    lo, hi = (-max(offs), xmax - min(offs)) if g != "deep" and a.align != "none" else (0, xmax)
+    ax.set_xlim(lo, hi); ax.set_ylim(-(len(rows) - 1) - 0.6, 0.6); ax.set_yticks([])
+    ticks = np.arange(0, xmax + 1, xmax / 10) if (lo, hi) == (0, xmax) else np.arange(np.ceil(lo / 5e4) * 5e4, hi + 1, 5e4)
+    if (lo, hi) != (0, xmax): ax.axvline(0, color="grey", lw=0.6, ls="--", zorder=0)
     ax.set_xticks(ticks); ax.set_xticklabels([f"{t / 1e6:g} Mb" if g == "deep" else f"{t / 1e3:g}" for t in ticks], fontsize=7)
     ax.tick_params(axis="x", top=True, labeltop=True)
-    ax.set_xlabel("distance from the telomere (kb)" if g != "deep" else "distance from the telomere", fontsize=8)
+    ax.set_xlabel("distance from the telomere" if g == "deep" else "distance from the telomere (kb)" if (lo, hi) == (0, xmax) else
+                  f"distance from the {'start of the first N run' if a.align == 'n' else 'first wrong or unresolved join'} (kb; telomere side negative)", fontsize=8)
     for s in ("left", "right"):
         ax.spines[s].set_visible(False)
     page += 1
