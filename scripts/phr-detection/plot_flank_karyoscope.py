@@ -35,7 +35,7 @@ for l in open(a.colors):
     if fs != "feature_set":
         col[fs, ft] = c
 for fs in SETS:
-    col[fs, "novel"] = "#FFFFFF"; col[fs, "."] = "#FFFFFF"
+    col[fs, "novel"] = "#C8C8C8"; col[fs, "."] = "#FFFFFF"
 
 lines = open(a.table).read().splitlines(); hdr = lines[0].split("\t")
 tab = {x[0]: dict(zip(hdr, x)) for x in (l.split("\t") for l in lines[1:])}
@@ -110,6 +110,7 @@ def draw(ax, nm, y, B, label, own, phr_bp, marks):
                 bl.append([s, e])
         v = [((L - e if q else s), max(e - s, wmin)) for s, e in bl if e - s >= 500]
         ax.broken_barh(v, (y - h / 2, h), facecolors=fc, edgecolor=ec, linewidth=0.4)
+    ax.add_patch(plt.Rectangle((0, y - h / 2), L, h, fc="none", ec="black", lw=0.3))  # the sequence extent: outside it there is no sequence
     for s0, e0 in nruns[nm]:
         ax.add_patch(plt.Rectangle((L - e0 if q else s0, y - h / 2), e0 - s0, h, fc="white", ec="black", lw=0.3, hatch="/////"))
     if phr_bp:
@@ -189,7 +190,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
             if off:
                 tr = mtransforms.Affine2D().translate(-off, 0) + ax.transData
                 for art in ax.collections[n0[0]:] + ax.patches[n0[1]:] + ax.lines[n0[2]:]:
-                    if art.get_transform() == ax.transData: art.set_transform(tr)
+                    if (art.get_data_transform() if hasattr(art, "get_data_transform") else art.get_transform()) == ax.transData: art.set_transform(tr)
             offs.append(off)
     lo, hi = (-max(offs), xmax - min(offs)) if g != "deep" and a.align != "none" else (0, xmax)
     ax.set_xlim(lo, hi); ax.set_ylim(-(len(rows) - 1) - 0.6, 1.1); ax.set_yticks([])
@@ -211,7 +212,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     ck = lambda f: (int(f[3:]) if f[3:].isdigit() else 23 + "XY".index(f[3:])) if f.startswith("chr") else 99
     spec = sorted((f for f in used if f.startswith("chr")), key=ck)
     hs = [Patch(fc=col["chromosome", f], ec="black", lw=0.3, label=f) for f in spec]
-    hs += [Patch(fc="#B0C4DE", ec="black", lw=0.3, label="shared by several chromosomes"), Patch(fc="white", ec="black", lw=0.3, label="novel (not in CHM13)"),
+    hs += [Patch(fc="#B0C4DE", ec="black", lw=0.3, label="shared by several chromosomes"), Patch(fc="#C8C8C8", ec="black", lw=0.3, label="novel (not in CHM13)"), Patch(fc="white", ec="black", lw=0.3, label="no KaryoScope label"),
            Patch(fc="black", ec="black", lw=0.3, label="telomeric repeat"), Patch(fc="#FF0000", ec="black", lw=0.4, label="TAR1")]
     hs += [Line2D([], [], marker="v", ls="", color=c, mec="black", label=t) for t, c in
            (("join spanned by reads", "#1a9850"), ("join wrong", "#d73027"), ("join unresolved", "#fdae61"))]
