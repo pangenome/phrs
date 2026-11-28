@@ -33,8 +33,8 @@ Fig3 panels are `.png`.
 
 ```bash
 Rscript submission/scripts/figures/make_fig1b_lengths.R           # Fig1b  per-end PHR length heatstrip (terminal 500 kbp, 10 kbp columns, q arms flipped)
-Rscript submission/scripts/figures/make_fig2a_pggb_layout.R        # Fig2a  odgi layout main component, nodes colored by arm-level Leiden community
-Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R  # Fig2bc combined tree- + community-ordered Jaccard heatmaps
+Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.clean28.og.lay.tsv.gz --node-comm data/fig2a_node_community.clean28.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.clean28.tsv --rotate 152   # Fig2a  graph without the 28 excluded ends (2026-11-28); without options it redraws the March graph
+Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.clean28.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.bed data/all-vs-all.1Mb.p95.id95.len.clean28.tsv data/chm13.chrom.sizes   # Fig2bc on the graph without the 28 ends; without arguments it redraws the March matrix
 Rscript submission/scripts/figures/make_fig4a_human_scatter.R      # Fig4a  HG002 Pore-C all-points rho=0.381 n=2830 (single panel)
 Rscript submission/scripts/figures/make_ed1_human_contacts.R     # ED1    3-panel replicate: CHM13 Hi-C 0.716/652, HG002 Hi-C 0.662/2544, HG002 CiFi 0.191/2757 (50 kbp)
 Rscript submission/scripts/figures/make_fig4b_porec_community.R    # Fig4b  Pore-C contact matrix ordered by sequence community

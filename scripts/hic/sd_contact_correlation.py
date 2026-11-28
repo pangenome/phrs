@@ -15,6 +15,7 @@ from scipy.stats import spearmanr
 ap = argparse.ArgumentParser()
 for k in ("scripts", "pairs", "names", "sim", "mcool", "resolution", "out"): ap.add_argument(k)
 ap.add_argument("--seed", type=int, default=20261126); ap.add_argument("--boot", type=int, default=1000)
+ap.add_argument("--phr-matched-only", action="store_true", help="PHR loci only from PHR pairs that found at least one control")
 a = ap.parse_args()
 sys.path.insert(0, a.scripts)
 from sequence_hic_correlation import extract_hic_contact, load_similarity_matrix  # the paper's functions
@@ -24,12 +25,15 @@ base = lambda c: c.rsplit("_", 1)[0] if c.endswith(("_MATERNAL", "_PATERNAL")) e
 pansn = {l.split("\t")[1].strip(): l.split("\t")[0] for l in open(a.names)}  # "chr:start1-end" -> L<n>#0#...
 loci = collections.defaultdict(dict)  # set -> {pansn: (chrom, start0, end)}
 with open(a.pairs) as f:
-    h = f.readline().rstrip("\n").split("\t")
-    for l in f:
-        r = dict(zip(h, l.rstrip("\n").split("\t"))); st = "PHR" if r["set"] == "PHR" else "control"
-        for s in "AB":
-            c, s0, e = r["chr" + s], int(r["start" + s]), int(r["end" + s])
-            loci[st][pansn[f"{c}:{s0 + 1}-{e}"]] = (c, s0, e)
+    h = f.readline().rstrip("\n").split("\t"); R = [dict(zip(h, l.rstrip("\n").split("\t"))) for l in f]
+used = {r["phr_pair"] for r in R if r["set"] == "control"}
+log.info(f"{a.pairs}: PHR pairs {sum(r['set'] == 'PHR' for r in R)}, with a control {len(used)}; --phr-matched-only {a.phr_matched_only}")
+for r in R:
+    st = "PHR" if r["set"] == "PHR" else "control"
+    if a.phr_matched_only and st == "PHR" and r["phr_pair"] not in used: continue
+    for s in "AB":
+        c, s0, e = r["chr" + s], int(r["start" + s]), int(r["end" + s])
+        loci[st][pansn[f"{c}:{s0 + 1}-{e}"]] = (c, s0, e)
 clr = cooler.Cooler(f"{a.mcool}::resolutions/{a.resolution}")
 log.info(f"{a.mcool} at {a.resolution} bp; loci PHR {len(loci['PHR'])}, control {len(loci['control'])}")
 keep = {st: {n: v for n, v in d.items() if v[2] - v[1] >= 5000 and v[0] in clr.chromnames} for st, d in loci.items()}

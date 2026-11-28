@@ -3,7 +3,7 @@ C1	1	2	2	10q, 4q	Positions are top-to-bottom rows and left-to-right columns in 0
 C2	3	4	2	10p, 18p	Positions are top-to-bottom rows and left-to-right columns in 07a_community_ordered_heatmap
 C3	5	10	6	11p, 19p, 3q, 9q, 16q, 7p	Positions are top-to-bottom rows and left-to-right columns in 07a_community_ordered_heatmap
 C4	11	12	2	12q, 7q	Positions are top-to-bottom rows and left-to-right columns in 07a_community_ordered_heatmap
-C5	13	16	4	9p, 6p, 12p, 20q	Positions are top-to-bottom rows and left-to-right columns in 07a_community_ordered_heatmap
+C5	13	16	4	20q, 6p, 12p, 9p	Positions are top-to-bottom rows and left-to-right columns in 07a_community_ordered_heatmap
 C6	17	22	6	17q, 13q, 1q, 19q, 21q, 22q	Positions are top-to-bottom rows and left-to-right columns in 07a_community_ordered_heatmap
 C7	23	27	5	13p, 21p, 14p, 15p, 22p	Positions are top-to-bottom rows and left-to-right columns in 07a_community_ordered_heatmap
 C8	28	28	1	15q	Positions are top-to-bottom rows and left-to-right columns in 07a_community_ordered_heatmap

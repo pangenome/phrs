@@ -41,6 +41,11 @@ layout_path    <- val("--layout",    file.path(repo_root, "data/fig2a_pggb_layou
 node_comm_path <- val("--node-comm", file.path(repo_root, "data/fig2a_node_community.tsv.gz"))
 out_dir        <- val("--out-dir",   file.path(repo_root, "submission/fig/MainFigures"))
 out_name       <- val("--out-name",  "Fig2a_pggb_layout.png")
+# --anchor-nodes TSV (community, label, node[, pref radians]): place each gene label at the layout position of a graph
+# node (e.g. from odgi position at the gene start on the CHM13 path) instead of the hand-set coordinates below, for a
+# rebuilt graph whose layout differs. --rotate DEG rotates the layout about its centre. Defaults keep the published panel.
+anchor_nodes_path <- val("--anchor-nodes", NA_character_)
+rotate_deg        <- as.numeric(val("--rotate", "0"))
 
 # --mono [color]: single-color, non-community layout with no legend (defaults to
 # charcoal). Omit --mono for the community-colored manuscript panel.
@@ -84,6 +89,11 @@ if (!mono) {
 }
 
 plot_x <- lay$Y; plot_y <- lay$X   # rotate as in the published panel
+if (rotate_deg != 0) {
+  t <- rotate_deg * pi / 180; cx <- mean(range(plot_x)); cy <- mean(range(plot_y))
+  rx <- cx + (plot_x - cx) * cos(t) - (plot_y - cy) * sin(t); ry <- cy + (plot_x - cx) * sin(t) + (plot_y - cy) * cos(t)
+  plot_x <- rx; plot_y <- ry
+}
 
 png_path <- file.path(out_dir, out_name)
 png(png_path, width = 1920, height = 820, res = 144, bg = background, type = "cairo")
@@ -133,6 +143,17 @@ if (!mono) {
     C7  = list(g = "rDNA (acro)", at = c(300000, 108000), pref = -pi / 2),
     C14 = list(g = "PAR2",        at = c( 55000,  42000), pref = pi),
     C15 = list(g = "PAR1 (SHOX)", at = c(121000,  62000), pref = pi))
+  if (!is.na(anchor_nodes_path)) {
+    an <- read.delim(anchor_nodes_path, header = FALSE, stringsAsFactors = FALSE, col.names = c("community", "label", "node", "pref"), fill = TRUE)
+    anchors <- list()
+    for (i in seq_len(nrow(an))) {
+      k <- which(lay$node == an$node[i])
+      if (!length(k)) stop(sprintf("anchor node %s (%s) is not in the main component", an$node[i], an$label[i]))
+      anchors[[an$community[i]]] <- list(g = an$label[i], at = c(mean(plot_x[k]), mean(plot_y[k])),
+                                         pref = if (is.na(an$pref[i])) NULL else an$pref[i])
+      cat(sprintf("anchor %s %s: node %s at (%.0f, %.0f)\n", an$community[i], an$label[i], an$node[i], mean(plot_x[k]), mean(plot_y[k])))
+    }
+  }
   box_overlap <- function(b, bs) {
     for (o in bs) if (b[1] < o[3] && b[3] > o[1] && b[2] < o[4] && b[4] > o[2]) return(TRUE)
     FALSE

@@ -1,0 +1,39 @@
+#!/bin/bash
+#SBATCH -c 8
+#SBATCH --mem=64G
+#SBATCH -t 1-00:00:00
+#SBATCH --exclude=octopus07
+# Partial Mantel with A/B compartment and Alu/L1 content of each end as extra covariates (Erik's question whether
+# homotypic Alu/L1 clustering explains the similarity-contact correlation). (1) hicPCA (HiCExplorer 3.7.4) first
+# eigenvector at 100 kb on the paper's CHM13 and HG002 Hi-C matrices; (2) arm_covariates.py per genome; (3)
+# contact_controls_r3m3.py on the paper's 50 kb arm contact matrices, first without the new covariates (must equal
+# the committed contact_controls_r3m3.{all,inter}.tsv), then with them (--arm-cov).
+# usage: sbatch armcov_partial.sbatch SCRIPTS_AND_DATA_DIR OUT_DIR (new)
+set -euxo pipefail
+trap 'echo "exit status $? at line ${LINENO}"' EXIT
+SD=$1; O=$2; [ -e $O ] && { echo "ERROR $O exists"; exit 1; }; mkdir -p $O
+log () { echo "[$(date -Is)] $*"; }
+B=/moosefs/guarracino/HPRCv2/PHR_III; HC=$B/HiC; Q=$B/simhic; RM=$B/hprc_repeatmasker; A=$B/analysis/human/community_based/50000bp
+E=/moosefs/guarracino/condatools/hicexplorer/3.7.4/bin; PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
+log "host $(hostname); $($E/hicPCA --version 2>&1)"
+for G in CHM13 HG002; do
+  log "hicPCA $G"
+  $E/hicPCA -m $HC/$G/hicpro_output/cool/$G.mcool::/resolutions/100000 -o $O/${G,,}.e1.bedgraph -we 1 -f bedgraph
+  log "$G eigenvector: $(wc -l < $O/${G,,}.e1.bedgraph) lines"
+done
+$PY $SD/arm_covariates.py $Q/chm13_null.domains.tsv $O/chm13.e1.bedgraph $HC/CHM13/CHM13.fa.gz $RM/chm13v2.0_RepeatMasker_4.1.2p1.2022Apr14.bed.gz $O/chm13.armcov.tsv --strip 'CHM13#0#'
+zcat $RM/HG002_hap1.RepeatMasker.bed.gz $RM/HG002_hap2.RepeatMasker.bed.gz | gzip -1 > $O/hg002.rmsk.bed.gz
+$PY $SD/arm_covariates.py $Q/hg002_null.domains.tsv $O/hg002.e1.bedgraph $HC/HG002/HG002.fa.gz $O/hg002.rmsk.bed.gz $O/hg002.armcov.tsv --rename $HC/HG002/contig_rename.tsv
+rm $O/hg002.rmsk.bed.gz
+C="CHM13_HiC=$A/chm13_contact_matrix.tsv HG002_HiC=$A/hg002_contact_matrix.tsv HG002_PoreC=$A/hg002_porec_contact_matrix.tsv HG002_CiFi=$A/hg002_cifi_contact_matrix.tsv"
+V="CHM13_HiC=$O/chm13.armcov.tsv HG002_HiC=$O/hg002.armcov.tsv HG002_PoreC=$O/hg002.armcov.tsv HG002_CiFi=$O/hg002.armcov.tsv"
+for m in all inter; do
+  X=$([ $m = inter ] && echo --inter || true)
+  log "partial Mantel $m, without the new covariates (regression test)"
+  $PY $SD/contact_controls_r3m3.py --dist $SD/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv --contact $C --cytobands $SD/chm13v2.0_cytobands_allchrs.bed --calls $SD/all-vs-all.1Mb.p95.id95.len.tsv --perm 10000 $X --out $O/base.$m.tsv > $O/base.$m.txt 2>&1
+  cmp $O/base.$m.tsv $SD/contact_controls_r3m3.$m.tsv && log "base.$m.tsv identical to the committed table"
+  log "partial Mantel $m, with compartment and Alu/L1"
+  $PY $SD/contact_controls_r3m3.py --dist $SD/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv --contact $C --cytobands $SD/chm13v2.0_cytobands_allchrs.bed --calls $SD/all-vs-all.1Mb.p95.id95.len.tsv --perm 10000 $X --arm-cov $V --out $O/armcov.$m.tsv > $O/armcov.$m.txt 2>&1
+  cat $O/armcov.$m.txt
+done
+log "done: $O"

@@ -5,9 +5,10 @@ chromosome of origin (smoothed, KaryoScope colors; labels shared by several chro
 (subtelomeric set: canonical or noncanonical telomere) in black and TAR1 in red with a black edge (drawn from the BED
 intervals merged within 500 bp, blocks >= 500 bp, drawn at least 1/1000 of the axis wide), N runs hatched (KaryoScope fills them with the labels around them). The square left of the track has the color of the flank's own chromosome. Above: candidate joins (triangle
 = N run, diamond = telomeric array) colored by the long-read verdict. Below: the paper PHR. Each bin gets the label of
-its bp majority. Pages: wrong join, undecided, correct, deep ends."""
+its bp majority. Pages: wrong join, undecided, correct, deep ends (--by-signature: telomeric array + N run, telomeric array, N run by verdict, deep ends)."""
 import argparse, collections, re
 import numpy as np
+import matplotlib.transforms as mtransforms
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -21,6 +22,8 @@ ap.add_argument("--colors", required=True)
 ap.add_argument("--table", required=True)
 ap.add_argument("--fasta", required=True, help="FASTA of the table flanks and the deep ends")
 ap.add_argument("--out", required=True, help="output prefix (.pdf and .pageN.png)")
+ap.add_argument("--align", choices=["none", "n", "join", "auto"], default="none", help="shift each track so that x = 0 is the telomere-side start of its first N run (n), its first wrong or unresolved join (join, else its first join), or (auto, with --by-signature) its internal telomeric array (first block >= 500 bp starting >= 2 kb from the end) on the telomeric-array pages and its first N run on the N-run pages; deep ends are not shifted")
+ap.add_argument("--by-signature", action="store_true", help="pages by join signature (telomeric array + N run, telomeric array alone, N run alone by verdict) instead of by verdict")
 a = ap.parse_args()
 SETS = ["chromosome", "subtelomeric"]
 TEL = {"canonical_telomere", "noncanonical_telomere"}
@@ -32,7 +35,7 @@ for l in open(a.colors):
     if fs != "feature_set":
         col[fs, ft] = c
 for fs in SETS:
-    col[fs, "novel"] = "#FFFFFF"; col[fs, "."] = "#FFFFFF"
+    col[fs, "novel"] = "#C8C8C8"; col[fs, "."] = "#FFFFFF"
 
 lines = open(a.table).read().splitlines(); hdr = lines[0].split("\t")
 tab = {x[0]: dict(zip(hdr, x)) for x in (l.split("\t") for l in lines[1:])}
@@ -107,6 +110,7 @@ def draw(ax, nm, y, B, label, own, phr_bp, marks):
                 bl.append([s, e])
         v = [((L - e if q else s), max(e - s, wmin)) for s, e in bl if e - s >= 500]
         ax.broken_barh(v, (y - h / 2, h), facecolors=fc, edgecolor=ec, linewidth=0.4)
+    ax.add_patch(plt.Rectangle((0, y - h / 2), L, h, fc="none", ec="black", lw=0.3))  # the sequence extent: outside it there is no sequence
     for s0, e0 in nruns[nm]:
         ax.add_patch(plt.Rectangle((L - e0 if q else s0, y - h / 2), e0 - s0, h, fc="white", ec="black", lw=0.3, hatch="/////"))
     if phr_bp:
@@ -128,19 +132,29 @@ chrkey = lambda nm: (lambda c: (int(c) if c.isdigit() else 23 + "XY".index(c)))(
 groups = [("wrong", "Flanks with a wrong join (reads stop in telomere at it, or no read on its telomere side)"),
           ("undecided", "Flanks with an unresolved join (no read spans it, nothing shows it is wrong)"),
           ("correct", "Flanks whose joins long reads span")]
-pdf = PdfPages(f"{a.out}.pdf"); page = 0
+def sig(nm):  # join signature of a flank, from the kinds of its candidate joins
+    k = {j.split("@")[0] for j in tab[nm]["joins(kind@kb:len:class)"].split(";")}
+    return "telN" if k & {"TEL+N", "N+TEL"} else "tel" if "TEL" in k else "n_" + tab[nm]["verdict"].replace("_tiny", "")
+if a.by_signature:
+    groups = [("telN", "Telomeric array next to an N run: beyond the telomere the scaffold carries a second copy of the same end"),
+              ("tel", "Telomeric array inside the flank, no N run next to it"),
+              ("n_wrong", "N run only, join wrong (reads stop in the telomere at it, or no read on its telomere side)"),
+              ("n_undecided", "N run only, join unresolved (no read spans it)"),
+              ("n_correct", "N run only, join spanned by long reads")]
+pdf = PdfPages(f"{a.out}.pdf"); page = 0; anchor = {}
 for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telomere)")]:
     if g == "deep":
         rows = sorted(deep); B = 4000; xmax = 8e6
     else:
-        rows = sorted((nm for nm in tab if tab[nm]["verdict"] in (g, g + "_tiny")), key=lambda nm: (chrkey(nm), nm)); B = 250; xmax = 5e5
+        rows = sorted((nm for nm in tab if (sig(nm) == g if a.by_signature else tab[nm]["verdict"] in (g, g + "_tiny"))), key=lambda nm: (nm.endswith("_qarm"), chrkey(nm), nm)); B = 250; xmax = 5e5  # p arms first, then q arms
     W, rows_h, top, leg_h = 12.5, 0.27 * len(rows) + 0.5, 0.75, 1.0  # inches
     H = rows_h + top + leg_h + 0.45
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([3.0 / W, (leg_h + 0.45) / H, (W - 3.2) / W, rows_h / H])
     used = set()
+    offs = []; anchor[g] = []
     for i, nm in enumerate(rows):
-        y = -i * 1.0
+        y = -i * 1.0; n0 = (len(ax.collections), len(ax.patches), len(ax.lines))
         if g == "deep":
             sq = deep[nm]; L = len(sq)
             marks = [("N", L - mm.end(), "end_at_join") for mm in re.finditer("N+", sq)]
@@ -153,11 +167,44 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
             tiny = "  (piece < 10 kb)" if r["verdict"] == "wrong_tiny" else ""
             used |= draw(ax, nm, y, B, f"{short(nm)}  {lv}  PHR {int(r['paper_phr_bp']) // 1000} kb{tiny}", NAME.match(nm).group(4),
                          int(r["paper_phr_bp"]), marks)
-    ax.set_xlim(0, xmax); ax.set_ylim(-(len(rows) - 1) - 0.6, 0.6); ax.set_yticks([])
-    ticks = np.arange(0, xmax + 1, xmax / 10)
+            off = 0
+            if a.align == "auto":
+                L = length[nm]; q = nm.endswith("_qarm"); k = labs["subtelomeric"]; ids = {k[x] for x in TEL if x in k}; bl = []
+                for s0, e0, i0 in sorted(x for x in iv["subtelomeric"][nm] if x[2] in ids):
+                    if bl and s0 - bl[-1][1] <= 500: bl[-1][1] = max(bl[-1][1], e0)
+                    else: bl.append([s0, e0])
+                tl = [(L - e0 if q else s0) for s0, e0 in bl if e0 - s0 >= 500 and (L - e0 if q else s0) >= 2000]
+                st = [(L - e0 if q else s0) for s0, e0 in nruns[nm]]
+                if not tl and not st: raise SystemExit(f"FATAL: --align auto: no internal telomeric array and no N run in {nm}")
+                use_tel = g in ("telN", "tel") or not a.by_signature
+                if use_tel and not tl or not use_tel and not st: raise SystemExit(f"FATAL: --align auto: no {'internal telomeric array' if use_tel else 'N run'} in {nm}")
+                off = min(tl) if use_tel else min(st); anchor[g].append("telomeric array" if use_tel else "N run")
+            elif a.align == "n":
+                L = length[nm]; q = nm.endswith("_qarm")
+                st = [(L - e0 if q else s0) for s0, e0 in nruns[nm]]
+                if not st: raise SystemExit(f"FATAL: --align n but no N run in {nm}")
+                off = min(st)
+            elif a.align == "join":
+                bad = [x for _, x, v in marks if v != "spanned"]
+                off = min(bad) if bad else min(x for _, x, _ in marks)
+            if off:
+                tr = mtransforms.Affine2D().translate(-off, 0) + ax.transData
+                for art in ax.collections[n0[0]:] + ax.patches[n0[1]:] + ax.lines[n0[2]:]:
+                    if (art.get_data_transform() if hasattr(art, "get_data_transform") else art.get_transform()) == ax.transData: art.set_transform(tr)
+            offs.append(off)
+    lo, hi = (-max(offs), xmax - min(offs)) if g != "deep" and a.align != "none" else (0, xmax)
+    ax.set_xlim(lo, hi); ax.set_ylim(-(len(rows) - 1) - 0.6, 1.1); ax.set_yticks([])
+    if g != "deep":
+        npa = sum(not nm.endswith("_qarm") for nm in rows)
+        if 0 < npa < len(rows): ax.axhline(-npa + 0.5, color="black", lw=0.8)
+        for y0, t in ((0, f"p arms ({npa})"), (-npa, f"q arms ({len(rows) - npa})")):
+            if (t.startswith("p") and npa) or (t.startswith("q") and len(rows) - npa): ax.text(0.004, y0 + 0.45, t, transform=ax.get_yaxis_transform(), fontsize=7.5, va="bottom", ha="left", fontweight="bold")
+    ticks = np.arange(0, xmax + 1, xmax / 10) if (lo, hi) == (0, xmax) else np.arange(np.ceil(lo / 5e4) * 5e4, hi + 1, 5e4)
+    if (lo, hi) != (0, xmax): ax.axvline(0, color="grey", lw=0.6, ls="--", zorder=0)
     ax.set_xticks(ticks); ax.set_xticklabels([f"{t / 1e6:g} Mb" if g == "deep" else f"{t / 1e3:g}" for t in ticks], fontsize=7)
     ax.tick_params(axis="x", top=True, labeltop=True)
-    ax.set_xlabel("distance from the telomere (kb)" if g != "deep" else "distance from the telomere", fontsize=8)
+    ax.set_xlabel("distance from the telomere" if g == "deep" else "distance from the telomere (kb)" if (lo, hi) == (0, xmax) else
+                  f"distance from the {'start of the first N run' if a.align == 'n' else 'first wrong or unresolved join' if a.align == 'join' else ' and '.join(sorted(set(anchor[g]))) + ' nearest the telomere'} (kb; telomere side negative)", fontsize=8)
     for s in ("left", "right"):
         ax.spines[s].set_visible(False)
     page += 1
@@ -165,7 +212,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     ck = lambda f: (int(f[3:]) if f[3:].isdigit() else 23 + "XY".index(f[3:])) if f.startswith("chr") else 99
     spec = sorted((f for f in used if f.startswith("chr")), key=ck)
     hs = [Patch(fc=col["chromosome", f], ec="black", lw=0.3, label=f) for f in spec]
-    hs += [Patch(fc="#B0C4DE", ec="black", lw=0.3, label="shared by several chromosomes"), Patch(fc="white", ec="black", lw=0.3, label="novel (not in CHM13)"),
+    hs += [Patch(fc="#B0C4DE", ec="black", lw=0.3, label="shared by several chromosomes"), Patch(fc="#C8C8C8", ec="black", lw=0.3, label="novel (not in CHM13)"), Patch(fc="white", ec="black", lw=0.3, label="no KaryoScope label"),
            Patch(fc="black", ec="black", lw=0.3, label="telomeric repeat"), Patch(fc="#FF0000", ec="black", lw=0.4, label="TAR1")]
     hs += [Line2D([], [], marker="v", ls="", color=c, mec="black", label=t) for t, c in
            (("join spanned by reads", "#1a9850"), ("join wrong", "#d73027"), ("join unresolved", "#fdae61"))]
@@ -174,5 +221,5 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
            Line2D([], [], color="black", lw=1.2, label="paper PHR")]
     fig.legend(handles=hs, loc="lower left", ncol=9, fontsize=6.5, frameon=False, bbox_to_anchor=(0.01, 0.005), handlelength=1.2, columnspacing=0.8)
     pdf.savefig(fig); fig.savefig(f"{a.out}.page{page}.png", dpi=110); plt.close(fig)
-    print(f"page {page}: {g}, {len(rows)} rows, bin {B} bp")
+    print(f"page {page}: {g}, {len(rows)} rows, bin {B} bp" + (f", anchors {dict(collections.Counter(anchor[g]))}" if anchor.get(g) else ""))
 pdf.close()

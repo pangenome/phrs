@@ -35,7 +35,13 @@ ap.add_argument("--perm", type=int, default=10000)
 ap.add_argument("--seed", type=int, default=20261125)
 ap.add_argument("--inter", action="store_true", help="drop pairs of the same chromosome")
 ap.add_argument("--out", required=True)
+ap.add_argument("--arm-cov", nargs="+", default=[], help="LABEL=PATH per contact label: per-arm covariates (arm_covariates.py); "
+                "each column enters the partial Mantel as pair sum and absolute pair difference")
 a = ap.parse_args()
+AC = {}
+for spec in a.arm_cov:
+    k, p = spec.split("=", 1); r = list(csv.reader(open(p), delimiter="\t"))
+    AC[k] = (r[0][1:], {x[0]: [float(v) for v in x[1:]] for x in r[1:]})
 
 
 def load(path):
@@ -89,7 +95,7 @@ def resid(y, X):
 for spec in a.contact:
     name, path = spec.split("=", 1)
     cl, C = collapse(*load(path))
-    arms = [x for x in cl if x in dl and x in medL]
+    arms = [x for x in cl if x in dl and x in medL and (name not in AC or x in AC[name][1])]
     drop = sorted(set(cl) - set(arms))
     S = 1 - D[np.ix_([dl.index(x) for x in arms], [dl.index(x) for x in arms])]
     C = C[np.ix_([cl.index(x) for x in arms], [cl.index(x) for x in arms])]
@@ -118,6 +124,13 @@ for spec in a.contact:
     ls = np.log10([size[c] for c in chrom]); lp = np.log10([medL[x] for x in arms]); lr = np.log10(r)
     X = np.column_stack([np.ones(len(I)), typ[I] == typ[J], acro[I].astype(int) + acro[J], sex[I].astype(int) + sex[J],
                          lp[I] + lp[J], ls[I] + ls[J], np.abs(ls[I] - ls[J]), lr[I] + lr[J]]).astype(float)
+    covn = ["same arm type", "acrocentric p arms", "X/Y arms", "log median PHR length", "log chromosome sizes",
+            "|log size difference|", "log contact propensity"]
+    if name in AC:
+        for k, cn in enumerate(AC[name][0]):
+            v = np.array([AC[name][1][x][k] for x in arms])
+            X = np.column_stack([X, v[I] + v[J], np.abs(v[I] - v[J])]); covn += [f"{cn} sum", f"|{cn} difference|"]
+        sys.stderr.write(f"{name}: arm covariates {AC[name][0]} added as pair sum and |difference|\n")
     E = np.outer(r, r) / r.sum()
     c, s, oe = C[I, J], S[I, J], (C / E)[I, J]
     rc = rankdata(c); res_c = resid(rc, X)
@@ -132,8 +145,7 @@ for spec in a.contact:
         p = (1 + (null[:, k] >= obs[k]).sum()) / (1 + a.perm)
         out.write(f"{name}\t{lab}\tall\t{n}\t{len(I)}\t{obs[k]:.3f}\t{p:.2g}\n")
         print(f"{name}\t{lab}\tall\tarms {n}\tpairs {len(I)}\trho {obs[k]:.3f}\tp {p:.2g}")
-    for j, cov in enumerate(("same arm type", "acrocentric p arms", "X/Y arms", "log median PHR length", "log chromosome sizes",
-                             "|log size difference|", "log contact propensity"), 1):
+    for j, cov in enumerate(covn, 1):
         print(f"   covariate {cov}: rho with contact {spearman(X[:, j], c):.3f}, with similarity {spearman(X[:, j], s):.3f}")
     for lab, sel in (("same-type pairs", typ[I] == typ[J]), ("p-q pairs", typ[I] != typ[J]),
                      ("without acrocentric p and X/Y", ~(acro[I] | acro[J] | sex[I] | sex[J]))):

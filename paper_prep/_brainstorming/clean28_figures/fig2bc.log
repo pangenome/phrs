@@ -1,0 +1,10 @@
+Reading arm-level distance matrix: /tmp/claude-1000/-home-guarracino-git-phrs/a8fea19e-5075-4aca-a7a8-dee2bdc1c731/scratchpad/fig2/in/arm_dist_matrix.clean28.tsv
+Reading Leiden assignments: data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv
+Reading architecture audit table: paper_prep/figures/fig1/architecture_per_arm.tsv
+null device 
+          1 
+null device 
+          1 
+Wrote:
+  paper_prep/_brainstorming/clean28_figures/Fig2bc_jaccard.pdf
+  paper_prep/_brainstorming/clean28_figures/Fig2bc_jaccard.png
