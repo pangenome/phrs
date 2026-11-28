@@ -1,6 +1,6 @@
 # Sequence similarity vs 3D proximity of PHRs: checks for the revision (R1-M4, R1-M5, R3-M3)
 
-Status 2026-11-27 18:25 MST. All numbers come from the paper's scripts and pipelines, rerun on octopus. Every number below is printed by `scripts/hic/similarity_contact_numbers.py` from files in the repository (output: `similarity_contact_numbers.md` next to this file); the source files not produced in the repository are collected by `scripts/hic/sc_collect.sbatch` into `paper_prep/_brainstorming/similarity_contact_sources/`. The only exceptions are the operational facts about the failed Pore-C rerun in section 9 (from sacct and stat on 2026-11-27). Tables and scripts are in `paper_prep/_brainstorming/sim_hic_null/`, `paper_prep/_brainstorming/matched_sd_control/` and `scripts/hic/`.
+Status 2026-11-28 08:28 MST. All numbers come from the paper's scripts and pipelines, rerun on octopus. Every number below is printed by `scripts/hic/similarity_contact_numbers.py` from files in the repository (output: `similarity_contact_numbers.md` next to this file); the source files not produced in the repository are collected by `scripts/hic/sc_collect.sbatch` into `paper_prep/_brainstorming/similarity_contact_sources/`. The only exceptions are the operational facts about the failed Pore-C rerun in section 9 (from sacct and stat on 2026-11-27). Tables and scripts are in `paper_prep/_brainstorming/sim_hic_null/`, `paper_prep/_brainstorming/matched_sd_control/` and `scripts/hic/`.
 
 ## Bottom line: does this hurt the paper?
 
@@ -31,6 +31,14 @@ Bad for us, all fixable.
 5. In Pore-C the uncertainty is wide: mapping errors may explain 9.0-82.0% of the contacts between PHRs, even with uniquely mapped reads (section 7). After removing the upper bound the Mantel still stays at 0.479.
 
 What to change: remove the lower-bound paragraph, correct the Methods, report the error-corrected Mantel next to the original one, add the matched duplication control, and rest the specificity on Pore-C and CiFi (full list in section 11). The main limit of the whole analysis is that it assumes the simulated reads err like the real ones; we built them from error profiles of real reads and they match, except that simulated Pore-C monomers are soft-clipped less (2.4% against 7.1%). The Pore-C rerun with multi-mapping reads (due 2026-11-29) will show whether Pore-C gains signal as CiFi did.
+
+Literature on repeat clustering and 3D contact (for the Alu question): [paper_prep/lit_review/topic_15_repeat_clustering_3d.md](https://github.com/pangenome/phrs/blob/main/paper_prep/lit_review/topic_15_repeat_clustering_3d.md), 21 papers retrieved from PubMed on 2026-11-28, with BibTeX next to it.
+
+- Lu et al. 2021 (Cell Res, [10.1038/s41422-020-00466-6](https://doi.org/10.1038/s41422-020-00466-6)) show that L1 and Alu cluster with their own kind and predict Hi-C compartments, but they count repeat density per 10-100 kb bin. None of the 21 papers measures contact between individual near-identical copies on different chromosomes, so the Alu/L1 model explains compartments, not the PHR pair-by-pair correlation.
+- McGinty et al. 2025 (CiFi, [10.1038/s41467-025-66918-y](https://doi.org/10.1038/s41467-025-66918-y)): in segmental duplications and centromeres 33-37% of Illumina Hi-C reads reach MAPQ >= 1, against 83-89% of CiFi segments. This supports resting the specificity on Pore-C and CiFi.
+- Zuo et al. 2021 (mouse meiosis, [10.1038/s41467-021-26033-0](https://doi.org/10.1038/s41467-021-26033-0)): ends of non-homologous chromosomes align over about 20% of chromosome length at leptotene and zygotene, about 5% in the Sun1 mutant.
+- Tam et al. 2004 ([10.1083/jcb.200403128](https://doi.org/10.1083/jcb.200403128)): 4q35 sits with peripheral heterochromatin unlike most telomeres, a non-homology reason for 4q/10q (C1) proximity.
+- Planned check: a partial Mantel that also controls for A/B compartment and Alu/L1 density of each PHR.
 
 ## 1. The question
 
