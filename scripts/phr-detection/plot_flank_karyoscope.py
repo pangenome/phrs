@@ -76,11 +76,10 @@ def binned(nm, fs, B):
     L = length[nm]; nl = len(labs[fs]) + 1; arr = np.full(L, nl - 1, np.int32)  # last id = not annotated
     for s, e, k in iv[fs][nm]:
         arr[s:e] = k
-    nb = L // B; arr = arr[:nb * B]
-    cnt = np.bincount(np.arange(nb * B) // B * nl + arr, minlength=nb * nl).reshape(nb, nl)
-    b = cnt.argmax(1)
     q = nm.endswith("_qarm") or nm in deep
-    return b[::-1] if q else b  # telomere on the left
+    nb = L // B; arr = arr[L - nb * B:][::-1] if q else arr[:nb * B]  # telomere first; the partial bin is dropped at the far end
+    cnt = np.bincount(np.arange(nb * B) // B * nl + arr, minlength=nb * nl).reshape(nb, nl)
+    return cnt.argmax(1)  # bin i covers distance i*B..(i+1)*B from the telomere
 
 
 inv = {fs: {v: k for k, v in labs[fs].items()} for fs in SETS}
@@ -147,14 +146,16 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
         rows = sorted(deep); B = 4000; xmax = 8e6
     else:
         rows = sorted((nm for nm in tab if (sig(nm) == g if a.by_signature else tab[nm]["verdict"] in (g, g + "_tiny"))), key=lambda nm: (nm.endswith("_qarm"), chrkey(nm), nm)); B = 250; xmax = 5e5  # p arms first, then q arms
-    W, rows_h, top, leg_h = 12.5, 0.27 * len(rows) + 0.5, 0.75, 1.0  # inches
+    npa = sum(not nm.endswith("_qarm") for nm in rows) if g != "deep" else len(rows)
+    ys = [-(i * 1.4 + (1.6 if i >= npa else 0) + 1.6) for i in range(len(rows))]  # p block, gap, q block; room above for the block label
+    W, rows_h, top, leg_h = 12.5, 0.2 * (-min(ys) + 1.5), 0.75, 1.0  # inches
     H = rows_h + top + leg_h + 0.45
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([3.0 / W, (leg_h + 0.45) / H, (W - 3.2) / W, rows_h / H])
     used = set()
     offs = []; anchor[g] = []
     for i, nm in enumerate(rows):
-        y = -i * 1.0; n0 = (len(ax.collections), len(ax.patches), len(ax.lines))
+        y = ys[i]; n0 = (len(ax.collections), len(ax.patches), len(ax.lines))
         if g == "deep":
             sq = deep[nm]; L = len(sq)
             marks = [("N", L - mm.end(), "end_at_join") for mm in re.finditer("N+", sq)]
@@ -193,15 +194,14 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
                     if (art.get_data_transform() if hasattr(art, "get_data_transform") else art.get_transform()) == ax.transData: art.set_transform(tr)
             offs.append(off)
     lo, hi = (-max(offs), xmax - min(offs)) if g != "deep" and a.align != "none" else (0, xmax)
-    ax.set_xlim(lo, hi); ax.set_ylim(-(len(rows) - 1) - 0.6, 1.1); ax.set_yticks([])
+    ax.set_xlim(lo, hi); ax.set_ylim(min(ys) - 0.8, 0.2); ax.set_yticks([])
     if g != "deep":
-        npa = sum(not nm.endswith("_qarm") for nm in rows)
-        if 0 < npa < len(rows): ax.axhline(-npa + 0.5, color="black", lw=0.8)
-        for y0, t in ((0, f"p arms ({npa})"), (-npa, f"q arms ({len(rows) - npa})")):
-            if (t.startswith("p") and npa) or (t.startswith("q") and len(rows) - npa): ax.text(0.004, y0 + 0.45, t, transform=ax.get_yaxis_transform(), fontsize=7.5, va="bottom", ha="left", fontweight="bold")
+        if 0 < npa < len(rows): ax.axhline((ys[npa - 1] + ys[npa]) / 2, color="black", lw=0.8)
+        for k0, t in ((0, f"p arms ({npa})"), (npa, f"q arms ({len(rows) - npa})")):
+            if k0 < len(rows) and (k0 < npa if t.startswith("p") else True): ax.text(0.004, ys[k0] + 0.95, t, transform=ax.get_yaxis_transform(), fontsize=7.5, va="center", ha="left", fontweight="bold")
     ticks = np.arange(0, xmax + 1, xmax / 10) if (lo, hi) == (0, xmax) else np.arange(np.ceil(lo / 5e4) * 5e4, hi + 1, 5e4)
     if (lo, hi) != (0, xmax): ax.axvline(0, color="grey", lw=0.6, ls="--", zorder=0)
-    ax.set_xticks(ticks); ax.set_xticklabels([f"{t / 1e6:g} Mb" if g == "deep" else f"{t / 1e3:g}" for t in ticks], fontsize=7)
+    ax.set_xticks(ticks); ax.set_xticklabels([f"{t / 1e6:g} Mb" if g == "deep" else f"{t / 1e3 + 0:g}" for t in ticks], fontsize=7)
     ax.tick_params(axis="x", top=True, labeltop=True)
     ax.set_xlabel("distance from the telomere" if g == "deep" else "distance from the telomere (kb)" if (lo, hi) == (0, xmax) else
                   f"distance from the {'start of the first N run' if a.align == 'n' else 'first wrong or unresolved join' if a.align == 'join' else ' and '.join(sorted(set(anchor[g]))) + ' nearest the telomere'} (kb; telomere side negative)", fontsize=8)
