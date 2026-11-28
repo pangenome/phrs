@@ -115,7 +115,7 @@ def draw(ax, nm, y, B, label, own, phr_bp, marks):
     for s0, e0 in nruns[nm]:
         ax.add_patch(plt.Rectangle((L - e0 if q else s0, y - h / 2), e0 - s0, h, fc="white", ec="black", lw=0.3, hatch="/////"))
     if phr_bp:
-        ax.plot([0, phr_bp], [y - 0.36, y - 0.36], color="black", lw=0.8, solid_capstyle="butt")
+        ax.plot([0, phr_bp], [y - 0.37, y - 0.37], color="black", lw=2.0, solid_capstyle="butt")
     for kind, x, v in marks:
         ax.plot(x, y + 0.44, marker="v" if "N" in kind else "D", ms=4 if "N" in kind else 3.2, color=VCOL[v], mec="black", mew=0.4)
     ax.add_patch(plt.Rectangle((-0.012, y - h / 2), 0.008, h, transform=ax.get_yaxis_transform(), clip_on=False,
@@ -231,7 +231,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
            (("join spanned by reads", "#1a9850"), ("join wrong", "#d73027"), ("join unresolved", "#fdae61"))]
     hs += [Line2D([], [], marker="D", ls="", color="white", mec="black", label="telomeric array (triangle: N run)"),
            Patch(fc="white", ec="black", lw=0.3, hatch="/////", label="N run"),
-           Line2D([], [], color="black", lw=1.2, label="paper PHR")]
+           Line2D([], [], color="black", lw=2.0, label="called PHR (paper)")]
     fig.legend(handles=hs, loc="lower left", ncol=9, fontsize=6.5, frameon=False, bbox_to_anchor=(0.01, 0.005), handlelength=1.2, columnspacing=0.8)
     pdf.savefig(fig); fig.savefig(f"{a.out}.page{page}.png", dpi=110); plt.close(fig)
     print(f"page {page}: {g}, {len(rows)} rows, bin {B} bp" + (f", anchors {dict(collections.Counter(anchor[g]))}" if anchor.get(g) else ""))
