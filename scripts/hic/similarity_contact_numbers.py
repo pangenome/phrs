@@ -228,4 +228,25 @@ def pm(p): return {(r[0], r[1], r[2]): (r[3], r[4], r[5], r[6]) for r in (l.rstr
 b, a = pm(f"{C28}/armcov/base.inter.tsv"), pm(f"{C28}/armcov/armcov.inter.tsv")
 rows = [[k, a[(k, "mantel", "all")][2], b[(k, "partial", "all")][2], a[(k, "partial", "all")][2], a[(k, "partial", "all")][3], a[(k, "partial", "all")][1]] for k in ("HG002_HiC", "CHM13_HiC", "HG002_PoreC", "HG002_CiFi")]
 table(["matrix", "Mantel", "partial Mantel, paper covariates", "partial Mantel, plus compartment and Alu/L1", "p", "pairs"], rows)
+
+# Matched duplication control with the PHR loci restricted to PHR pairs that found a control (scripts/hic/sd_contact_matched_only.sbatch)
+MO = f"{R}/paper_prep/_brainstorming/matched_sd_control/matched_only"
+P("## Matched duplication control: balance and PHR loci of matched pairs only (section 4)"); P("")
+def balance(pp):  # standardized mean differences of the controls against the PHR pairs that found a control (sd_match_balance.py)
+    rows = tsv(pp); f = lambda r: (float(r["identity"]), math.log10(float(r["aln_len"])), math.log2((float(r["partner_chrsA"]) + float(r["partner_chrsB"])) / 2))
+    phr = {r["phr_pair"]: f(r) for r in rows if r["set"] == "PHR"}; ctl = [(r["phr_pair"], f(r)) for r in rows if r["set"] == "control"]; used = {k for k, _ in ctl}
+    sdv = [statistics.stdev(x[i] for x in phr.values()) for i in range(3)]; mp = [v for k, v in phr.items() if k in used]
+    return len(mp), len(ctl), [(statistics.mean(v[i] for _, v in ctl) - statistics.mean(x[i] for x in mp)) / sdv[i] for i in range(3)]
+rows = []
+for g in ("hg002", "chm13"):
+    for c in ("0.5", "0.25"):
+        n1, n2, d = balance(f"{M}/{g}_msd_cen_c{c}.pairs.tsv"); rows.append([g, c, n1, n2] + [f"{x:.3f}" for x in d])
+table(["genome", "caliper", "PHR pairs with a control", "controls", "SMD identity", "SMD log10 length", "SMD log2 copies"], rows)
+rows = []
+for g, lab in (("hg002", "porec"), ("hg002", "cifi"), ("hg002", "cifi_mq0"), ("hg002", "hic"), ("hg002", "hic_mapq2"), ("chm13", "hic")):
+    for c in ("0.5", "0.25"):
+        for r in (50000, 20000):
+            x = {q["set"]: q for q in tsv(f"{MO}/{g}_c{c}_{lab}_{r}.summary.tsv")}; d = x["PHR_minus_control"]
+            rows.append([f"{g} {lab}", c, r, x["PHR"]["pairs"], f3(float(x["PHR"]["rho"])), x["control"]["pairs"], f3(float(x["control"]["rho"])), f"{float(d['rho']):.3f} ({float(d['ci_low']):.3f} to {float(d['ci_high']):.3f})"])
+table(["matrix", "caliper", "resolution", "PHR pairs", "PHR rho", "control pairs", "control rho", "PHR minus control (95% CI)"], rows)
 open(OUT, "w").write("\n".join(out) + "\n"); print(f"wrote {OUT} ({len(out)} lines)", file=sys.stderr)
