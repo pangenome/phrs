@@ -279,7 +279,7 @@ Paper (proposals only: `submission/paper.tex` is not edited here; line numbers r
 | Results or Extended Data | Unique-read Hi-C: Mantel 0.487 (HG002) and 0.503 (CHM13 with PHR bins kept) | section 3 |
 | Methods | New subsections: null simulations with real-read error profiles, calibration, artefact subtraction; matched duplication control; balancing for unique-read matrices | sections 3, 4, 6-8 |
 | Extended Data | Tables of sections 4, 7 and 8 | sections 4, 7, 8 |
-| Extended Data 1 caption (line 1363) and Methods (lines 1095-1096) | HG002 Hi-C uses all 2,830 PHR pairs, as Pore-C in Fig. 4A, instead of 2,413 (rho 0.617 instead of 0.616). The shipped table had a subset of unknown cause: the same script and inputs give 2,830 (`scripts/community_rerun/seqlevel_regression.sbatch`) | `similarity_contact_numbers.md`, section "Graph without the 28 ends" |
+| Extended Data 1 caption (line 1363) and Methods (lines 1095-1096) | HG002 Hi-C uses all 2,830 PHR pairs, as Pore-C in Fig. 4A, instead of 2,413 (rho 0.617 instead of 0.616). Internal change log only, not in the rebuttal letter (decision 2026-11-28). The shipped table had a subset of unknown cause: the same script and inputs give 2,830 (`scripts/community_rerun/seqlevel_regression.sbatch`) | `similarity_contact_numbers.md`, section "Graph without the 28 ends" |
 | Discussion | State that Hi-C contact between PHRs is inflated by mapping errors and that the conclusion rests on the error-corrected statistics and the unique-read assays | sections 7, 8, 10 |
 | Fig. 4A | No change to the data; the legend or text can note the share of Pore-C PHR contacts explained by errors | section 7 |
 
