@@ -92,6 +92,12 @@ The 2 kb scan in Methods cannot see conversion tracts shorter than a bin. We the
 - **Sensitivity.** With tracts of known size planted into real haplotypes, the base-level scan found 7 of 18. The scan sees a conversion only where the donor differs from the replaced sequence at two or more sites, so these counts are a lower bound.
 - **No dating of shared events.** For events shared by several individuals we cannot tell an old conversion from an ancestral state retained on some haplotypes without an outgroup, so we do not date them.
 
+## Referee #3, major point 1, and Referee #1, minor point 13: what is new, and the title
+
+We agree that the paper must keep sharing, exchange and proximity apart, and we rewrote the opening of the Discussion and the aim at the end of the Introduction to do so. Earlier work described subtelomeres as mosaics of duplicated segments (Linardopoulou et al. 2005) and showed that the acrocentric short arms form one recombining community (Guarracino et al. 2023). What is new is that high-identity sharing extends to 41 of 48 arms in 465 assemblies and is organized into communities, that tests of homogenization now show repeated exchange rather than independent duplication (major point 1 of Referee #1), that a three-generation pedigree shows no exchange outside PAR1 and the acrocentric short arms, and that ends sharing more sequence are in more frequent contact, which we report as an association and not as a cause. We removed a sentence that extended a causal loop from the acrocentric short arms to other modules without a test.
+
+We kept the title. Concerted evolution is now tested directly (Results, "Non-homologous ends are homogenized, most strongly near the telomere"), and the text calls the exchange between non-homologous ends ectopic throughout.
+
 ## Points 2-4: the pedigree (Referee #1, major points 2 and 3 and minor point 8; Referee #3, major point 8)
 
 The referees were right about the pedigree. We retract both exchange candidates. The corrected analysis finds no exchange between non-homologous chromosome ends outside PAR1 and the acrocentric short arms. The genome-wide result, inter-chromosomal subtelomeric sharing organised into communities across 232 individuals, does not depend on the pedigree.

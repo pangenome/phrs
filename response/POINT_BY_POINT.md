@@ -43,8 +43,8 @@ Status checked against `submission/paper.tex` at `85c1840` on 2026-11-20, rows R
 | R1-m4 / m5 / m7 | Fig. 1A vs 1B, acro PHR track, Fig. 4A floor | - | not stated | figure and text fixes |
 | R1-m11 | superpopulation descriptives | done (`D1_superpopulation_descriptives.md`) | written (268-292) | done |
 | R1-m12 | Xiao 2026, Karimian 2024 | done (A2 Xiao, B1+B2 Karimian) | assembled telomere next to all 18,827 windows (seqtk telo): 12p and 17p shortest (ranks 1 and 4 of 39) as in Karimian, 4q/12q/3p not longest (23-32); Spearman with closest-paralog/allelic ratio 0.34 (36 ends, p 0.04), 0.03 with acro/XY (`scripts/ci/telomere_length_by_end.*`); Discussion + Methods | Xiao: 21 arrays in 7 individuals vs read counts (their Tables S2, S6): within 1 unit 17, within 2 18, 3 larger (`scripts/cladistics/compare_d4z4_xiao2026.*`); C1 paragraph; Fig. 3 caption C1: unsourced "0-22" replaced by 2-82 (4q) and 1-77 (10q) DUX4/DUX4L copies, as in the text (eefb5d9) |
-| R1-m13 | title | - | kept | author decision |
-| R3-M1 | novelty framing | - | Introduction | author framing |
+| R1-m13 | title | - | kept (user 2026-11-28); concerted evolution now tested (R1-M1) | letter: Referee #1 minor 13 |
+| R3-M1 | novelty framing | done (efdae9e) | Discussion opening separates sharing, exchange (pedigree negative) and proximity (association only); Introduction aim; untested causal sentence removed | letter: Referee #3 major 1 |
 | R3-M2 | Fig. 1A "pattern" untested | done | profile = partner chromosomes (>= 47 haplotypes) per 100 kb window over 5 Mb from the telomere; correlation with the acro + X PAR mean profile vs 49 circular shifts: 29 of 39 ends p < 0.05, 8 no sharing, 3p and 3q not significant (`scripts/ci/end_profile_crosscorr.py`, `.txt`) | Results Fig. 1A paragraph, Methods survey |
 | R3-M5 | somatic vs meiotic | stage test done (R1-M7) | limitation at 543 | check wording |
 | R3-M6 | thresholds behind 41 of 48 arms | done (Lane results: 41 arms at fail 1-4 and flank 25-400 kb) | written (179bc78), Methods PHR detection | done |
