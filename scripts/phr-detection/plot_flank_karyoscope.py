@@ -154,7 +154,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     W, rows_h, top, leg_h = 12.5, 0.2 * (-min(ys) + 0.8), 0.9, 1.0  # inches
     H = rows_h + top + leg_h + 0.45
     fig = plt.figure(figsize=(W, H))
-    ax = fig.add_axes([3.0 / W, (leg_h + 0.45) / H, (W - 3.2) / W, rows_h / H])
+    ax = fig.add_axes([2.3 / W, (leg_h + 0.45) / H, (W - 2.45) / W, rows_h / H])
     used = set()
     offs = []; flips = []; anchor[g] = []; phrs = []
     for i, nm in enumerate(rows):
@@ -162,14 +162,14 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
         if g == "deep":
             sq = deep[nm]; L = len(sq)
             marks = [("N", L - mm.end(), "end_at_join") for mm in re.finditer("N+", sq)]
-            lab = f"{short(nm)}  HPRC T2T: {'scaffold' if nm.startswith('HG03521') else 'no'}"
+            lab = f"{short(nm)}  {'T2T-scf' if nm.startswith('HG03521') else 'non-T2T'}"
             used |= draw(ax, nm, y, B, lab, DEEP_LAB[NAME.match(nm).group(1)][:-1], 0, marks)
         else:
             r = tab[nm]
             marks = [(j.split("@")[0], float(j.split("@")[1].split(":")[0]) * 1000, j.split(":")[-1]) for j in r["joins(kind@kb:len:class)"].split(";")]
-            lv = {"contig": "T2T contig", "scaffold": "T2T scaffold"}.get(r["hprc_t2t_level"], "not T2T")
-            tiny = "  (piece < 10 kb)" if r["verdict"] == "wrong_tiny" else ""
-            used |= draw(ax, nm, y, B, f"{short(nm)}  {lv}  PHR {int(r['paper_phr_bp']) // 1000} kb{tiny}", NAME.match(nm).group(4),
+            lv = {"contig": "T2T-ctg", "scaffold": "T2T-scf"}.get(r["hprc_t2t_level"], "non-T2T")
+            tiny = " (<10kb)" if r["verdict"] == "wrong_tiny" else ""
+            used |= draw(ax, nm, y, B, f"{short(nm)} {lv} PHR {int(r['paper_phr_bp']) // 1000}kb{tiny}", NAME.match(nm).group(4),
                          int(r["paper_phr_bp"]), marks)
             off = 0
             if a.align == "auto":
@@ -222,7 +222,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     for s in ("left", "right"):
         ax.spines[s].set_visible(False)
     page += 1
-    ax.set_title(f"{title}: {len(rows)}\nKaryoScope chromosome of origin, telomeric repeat black, TAR1 red, N runs hatched; square = the flank's own chromosome\nbold dark red name = no called PHR", fontsize=9, loc="left")
+    ax.set_title(f"{title}: {len(rows)}\nKaryoScope chromosome of origin, telomeric repeat black, TAR1 red, N runs hatched; square = the flank's own chromosome\nbold dark red name = no called PHR; (<10kb) = the piece beyond the wrong join is shorter than 10 kb", fontsize=9, loc="left")
     ck = lambda f: (int(f[3:]) if f[3:].isdigit() else 23 + "XY".index(f[3:])) if f.startswith("chr") else 99
     spec = sorted((f for f in used if f.startswith("chr")), key=ck)
     hs = [Patch(fc=col["chromosome", f], ec="black", lw=0.3, label=f) for f in spec]
