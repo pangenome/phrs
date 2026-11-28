@@ -96,7 +96,7 @@ The 2 kb scan in Methods cannot see conversion tracts shorter than a bin. We the
 
 We agree that the paper must keep sharing, exchange and proximity apart, and we rewrote the opening of the Discussion and the aim at the end of the Introduction to do so. Earlier work described subtelomeres as mosaics of duplicated segments (Linardopoulou et al. 2005) and showed that the acrocentric short arms form one recombining community (Guarracino et al. 2023). What is new is that high-identity sharing extends to 41 of 48 arms in 465 assemblies and is organized into communities, that tests of homogenization now show repeated exchange rather than independent duplication (major point 1 of Referee #1), that a three-generation pedigree shows no exchange outside PAR1 and the acrocentric short arms, and that ends sharing more sequence are in more frequent contact, which we report as an association and not as a cause. We removed a sentence that extended a causal loop from the acrocentric short arms to other modules without a test.
 
-We kept the title. Concerted evolution is now tested directly (Results, "Non-homologous ends are homogenized, most strongly near the telomere"), and the text calls the exchange between non-homologous ends ectopic throughout.
+We kept the title. Concerted evolution is now tested directly (Results, "Non-homologous ends are homogenized, most strongly near the telomere"), and the Abstract, Introduction and Discussion call the exchange between non-homologous ends ectopic.
 
 ## Points 2-4: the pedigree (Referee #1, major points 2 and 3 and minor point 8; Referee #3, major point 8)
 
