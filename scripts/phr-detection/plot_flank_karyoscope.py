@@ -135,7 +135,7 @@ def sig(nm):  # join signature of a flank, from the kinds of its candidate joins
     k = {j.split("@")[0] for j in tab[nm]["joins(kind@kb:len:class)"].split(";")}
     return "telN" if k & {"TEL+N", "N+TEL"} else "tel" if "TEL" in k else "n_" + tab[nm]["verdict"].replace("_tiny", "")
 if a.by_signature:
-    groups = [("telN", "Telomeric array next to an N run: the scaffold joins a second chromosome end (telomere inside the flank)"),
+    groups = [("telN", "Telomeric array next to an N run: beyond the telomere the scaffold carries a second copy of the same end"),
               ("tel", "Telomeric array inside the flank, no N run next to it"),
               ("n_wrong", "N run only, join wrong (reads stop in the telomere at it, or no read on its telomere side)"),
               ("n_undecided", "N run only, join unresolved (no read spans it)"),
@@ -145,7 +145,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     if g == "deep":
         rows = sorted(deep); B = 4000; xmax = 8e6
     else:
-        rows = sorted((nm for nm in tab if (sig(nm) == g if a.by_signature else tab[nm]["verdict"] in (g, g + "_tiny"))), key=lambda nm: (chrkey(nm), nm)); B = 250; xmax = 5e5
+        rows = sorted((nm for nm in tab if (sig(nm) == g if a.by_signature else tab[nm]["verdict"] in (g, g + "_tiny"))), key=lambda nm: (nm.endswith("_qarm"), chrkey(nm), nm)); B = 250; xmax = 5e5  # p arms first, then q arms
     W, rows_h, top, leg_h = 12.5, 0.27 * len(rows) + 0.5, 0.75, 1.0  # inches
     H = rows_h + top + leg_h + 0.45
     fig = plt.figure(figsize=(W, H))
@@ -192,7 +192,12 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
                     if art.get_transform() == ax.transData: art.set_transform(tr)
             offs.append(off)
     lo, hi = (-max(offs), xmax - min(offs)) if g != "deep" and a.align != "none" else (0, xmax)
-    ax.set_xlim(lo, hi); ax.set_ylim(-(len(rows) - 1) - 0.6, 0.6); ax.set_yticks([])
+    ax.set_xlim(lo, hi); ax.set_ylim(-(len(rows) - 1) - 0.6, 1.1); ax.set_yticks([])
+    if g != "deep":
+        npa = sum(not nm.endswith("_qarm") for nm in rows)
+        if 0 < npa < len(rows): ax.axhline(-npa + 0.5, color="black", lw=0.8)
+        for y0, t in ((0, f"p arms ({npa})"), (-npa, f"q arms ({len(rows) - npa})")):
+            if (t.startswith("p") and npa) or (t.startswith("q") and len(rows) - npa): ax.text(0.004, y0 + 0.45, t, transform=ax.get_yaxis_transform(), fontsize=7.5, va="bottom", ha="left", fontweight="bold")
     ticks = np.arange(0, xmax + 1, xmax / 10) if (lo, hi) == (0, xmax) else np.arange(np.ceil(lo / 5e4) * 5e4, hi + 1, 5e4)
     if (lo, hi) != (0, xmax): ax.axvline(0, color="grey", lw=0.6, ls="--", zorder=0)
     ax.set_xticks(ticks); ax.set_xticklabels([f"{t / 1e6:g} Mb" if g == "deep" else f"{t / 1e3:g}" for t in ticks], fontsize=7)
