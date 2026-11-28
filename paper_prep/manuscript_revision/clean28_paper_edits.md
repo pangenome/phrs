@@ -40,7 +40,10 @@ Stessi programmi e parametri del paper (`pggb -p 95`, `odgi similarity --all`), 
   - Righe 335-336 e 1119-1120: Mantel delle PHR 0.657 diventa 0.653 in HG002 (CHM13 resta 0.656). Fianchi 0.520 diventa 0.519 in HG002 e 0.522 diventa 0.523 in CHM13.
   - Righe 342-343 (10 kb): 0.705 contro 0.379 in HG002 diventa 0.702 contro 0.380, 0.717 contro 0.342 in CHM13 diventa 0.716 contro 0.341.
   - Riga 324 (Fig. 4A, Pore-C): 0.376 e n = 2,830, invariati.
-  - Didascalia ED1 (righe 1361-1363): CHM13 0.742 diventa 0.740, CiFi 0.196 invariato, Hi-C HG002 0.616 diventa 0.617 con n = 2,830 invece di 2,413. La tabella del paper ha 2,413 coppie, la riesecuzione con gli stessi input ne dà 2,830 (job 2894189, tabella diversa dalla committata). Le 2,413 coppie in comune hanno lo stesso contatto. Non sappiamo perché il paper ne avesse meno.
+  - Didascalia ED1 (righe 1361-1363): CHM13 0.742 diventa 0.740, CiFi 0.196 invariato, Hi-C HG002 0.616 diventa 0.617 con n = 2,830 invece di 2,413. La tabella del paper ha 2,413 coppie, la riesecuzione con gli stessi input ne dà 2,830 (job 2894189, tabella diversa dalla committata). Le 2,413 coppie in comune hanno lo stesso contatto. Non sappiamo perché il paper ne avesse meno. Decisione (2026-11-28): usiamo tutte le 2,830 coppie. Dove scriverlo, tre punti:
+    1. Didascalia ED1 (riga 1363): `$\rho = 0.617$, $n = 2{,}830$`, e dopo "different assay" aggiungere "all pairs of Fig.~\ref{fig:fig4}A".
+    2. Methods, riga 1095-1096, dopo la frase delle 2,830 coppie: "HG002 Hi-C and Pore-C use the same 2,830 pairs." È l'unico punto dove il paper spiega come si formano le coppie.
+    3. Lettera ai revisori e registro delle modifiche (sezione 11 del file per Erik): l'ED1 consegnato aveva 2,413 coppie per Hi-C HG002 (un sottoinsieme senza ragione documentata), ora sono tutte le 2,830, e ρ passa da 0.616 a 0.617.
   - Fig. 4a ed ED1 rifatte con le tabelle nuove in `paper_prep/_brainstorming/clean28_figures/` (con i dati vecchi gli script riproducono i PNG del paper pixel per pixel). Non ancora copiate in `submission/fig`.
 - Righe 182, 976, 977-978 (matrice $15{,}668$) e 1067 di paper.tex di oggi: "15,668" diventa 15,646 (le righe 163, 890, 892-893 sono nella tabella "Numeri già ricalcolati" con i numeri vecchi di riga).
 
