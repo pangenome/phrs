@@ -71,3 +71,30 @@ for a in order:
     cb(fig, ax); pdf.savefig(fig); plt.close(fig)
     print(f"{a}\tflanks {k}\tPHR {sum(phr[n] > 0 for n in by[a])}\texcluded {sum(n in ex for n in by[a])}", file=sys.stderr)
 pdf.close(); print(f"wrote {OUT}: 1 + {len(order)} pages", file=sys.stderr)
+# Second PDF (OUT with .by_chromosome.pdf): per chromosome two panels, p arm left (telomere at the left edge) and q arm right
+# (telomere at the right edge); one row per contig (SAMPLE#HAP#CONTIG), so a contig that spans both arms has its two ends on the
+# same row and a contig that ends inside the chromosome leaves the other side empty. Rows sorted by p PHR, then q PHR length.
+OUT2 = OUT[:-4] + ".by_chromosome.pdf"; pdf = PdfPages(OUT2); chroms = [f"chr{c}" for c in list(range(1, 23)) + ["X", "Y"]]
+def contig(n): return n.split(":")[0]
+for page in range(0, 24, 4):
+    fig, axs = plt.subplots(4, 2, figsize=(11, 17), gridspec_kw=dict(hspace=0.25, wspace=0.03, left=0.07, right=0.9, top=0.95, bottom=0.03))
+    for row, c in zip(axs, chroms[page:page + 4]):
+        P = {contig(n): n for n in by[c + "p"]}; Q = {contig(n): n for n in by[c + "q"]}
+        keys = sorted(set(P) | set(Q), key=lambda k: (-phr.get(P.get(k), 0), -phr.get(Q.get(k), 0), k))
+        both = sum(k in P and k in Q for k in keys)
+        for ax, side, D in ((row[0], "p", P), (row[1], "q", Q)):
+            im = code(np.vstack([M[D[k]] if k in D else np.zeros(NB, np.int16) for k in keys]))
+            ax.imshow(im, aspect="auto", interpolation="nearest", cmap=cmap, vmin=0, vmax=24, extent=(0, 500, len(keys), 0))  # x = kb from the telomere
+            for i, k in enumerate(keys):
+                if k in D and D[k] in ex: ax.plot(-8 if side == "p" else -8, i + 0.5, marker=">" if side == "p" else "<", color="red", ms=3, clip_on=False)
+            ax.set_yticks([]); ax.tick_params(labelsize=6)
+            if side == "q": ax.set_xlim(510, -10)  # q telomere at the right edge
+            else: ax.set_xlim(-10, 510)
+            ax.set_title(f"{c}{side}: {sum(phr[D[k]] > 0 for k in D)} PHRs in {len(D)} flanks", fontsize=8)
+            ax.set_xlabel(f"kb from the {side} telomere", fontsize=6.5)
+        row[0].set_ylabel(f"{c}: {len(keys)} contigs, {both} with both ends", fontsize=7)
+        print(f"{c}\tcontigs {len(keys)}\tboth ends {both}\tp only {sum(k in P and k not in Q for k in keys)}\tq only {sum(k in Q and k not in P for k in keys)}", file=sys.stderr)
+    for ax in axs.flat[len(chroms[page:page + 4]) * 2:]: ax.axis("off")
+    fig.suptitle("One row per contig: p end left (telomere at the left edge), q end right (telomere at the right edge); red = excluded flank", fontsize=9)
+    cb(fig, list(axs.flat)); pdf.savefig(fig); plt.close(fig)
+pdf.close(); print(f"wrote {OUT2}: 6 pages", file=sys.stderr)
