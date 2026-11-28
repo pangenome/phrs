@@ -22,7 +22,7 @@ ap.add_argument("--colors", required=True)
 ap.add_argument("--table", required=True)
 ap.add_argument("--fasta", required=True, help="FASTA of the table flanks and the deep ends")
 ap.add_argument("--out", required=True, help="output prefix (.pdf and .pageN.png)")
-ap.add_argument("--align", choices=["none", "n", "join"], default="none", help="shift each track so that x = 0 is the telomere-side start of its first N run (n) or its first wrong or unresolved join (join, else its first join); deep ends are not shifted")
+ap.add_argument("--align", choices=["none", "n", "join", "auto"], default="none", help="shift each track so that x = 0 is the telomere-side start of its first N run (n), its first wrong or unresolved join (join, else its first join), or (auto, with --by-signature) its internal telomeric array (first block >= 500 bp starting >= 2 kb from the end) on the telomeric-array pages and its first N run on the N-run pages; deep ends are not shifted")
 ap.add_argument("--by-signature", action="store_true", help="pages by join signature (telomeric array + N run, telomeric array alone, N run alone by verdict) instead of by verdict")
 a = ap.parse_args()
 SETS = ["chromosome", "subtelomeric"]
@@ -140,7 +140,7 @@ if a.by_signature:
               ("n_wrong", "N run only, join wrong (reads stop in the telomere at it, or no read on its telomere side)"),
               ("n_undecided", "N run only, join unresolved (no read spans it)"),
               ("n_correct", "N run only, join spanned by long reads")]
-pdf = PdfPages(f"{a.out}.pdf"); page = 0
+pdf = PdfPages(f"{a.out}.pdf"); page = 0; anchor = {}
 for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telomere)")]:
     if g == "deep":
         rows = sorted(deep); B = 4000; xmax = 8e6
@@ -151,7 +151,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([3.0 / W, (leg_h + 0.45) / H, (W - 3.2) / W, rows_h / H])
     used = set()
-    offs = []
+    offs = []; anchor[g] = []
     for i, nm in enumerate(rows):
         y = -i * 1.0; n0 = (len(ax.collections), len(ax.patches), len(ax.lines))
         if g == "deep":
@@ -167,7 +167,18 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
             used |= draw(ax, nm, y, B, f"{short(nm)}  {lv}  PHR {int(r['paper_phr_bp']) // 1000} kb{tiny}", NAME.match(nm).group(4),
                          int(r["paper_phr_bp"]), marks)
             off = 0
-            if a.align == "n":
+            if a.align == "auto":
+                L = length[nm]; q = nm.endswith("_qarm"); k = labs["subtelomeric"]; ids = {k[x] for x in TEL if x in k}; bl = []
+                for s0, e0, i0 in sorted(x for x in iv["subtelomeric"][nm] if x[2] in ids):
+                    if bl and s0 - bl[-1][1] <= 500: bl[-1][1] = max(bl[-1][1], e0)
+                    else: bl.append([s0, e0])
+                tl = [(L - e0 if q else s0) for s0, e0 in bl if e0 - s0 >= 500 and (L - e0 if q else s0) >= 2000]
+                st = [(L - e0 if q else s0) for s0, e0 in nruns[nm]]
+                if not tl and not st: raise SystemExit(f"FATAL: --align auto: no internal telomeric array and no N run in {nm}")
+                use_tel = g in ("telN", "tel") or not a.by_signature
+                if use_tel and not tl or not use_tel and not st: raise SystemExit(f"FATAL: --align auto: no {'internal telomeric array' if use_tel else 'N run'} in {nm}")
+                off = min(tl) if use_tel else min(st); anchor[g].append("telomeric array" if use_tel else "N run")
+            elif a.align == "n":
                 L = length[nm]; q = nm.endswith("_qarm")
                 st = [(L - e0 if q else s0) for s0, e0 in nruns[nm]]
                 if not st: raise SystemExit(f"FATAL: --align n but no N run in {nm}")
@@ -187,7 +198,7 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
     ax.set_xticks(ticks); ax.set_xticklabels([f"{t / 1e6:g} Mb" if g == "deep" else f"{t / 1e3:g}" for t in ticks], fontsize=7)
     ax.tick_params(axis="x", top=True, labeltop=True)
     ax.set_xlabel("distance from the telomere" if g == "deep" else "distance from the telomere (kb)" if (lo, hi) == (0, xmax) else
-                  f"distance from the {'start of the first N run' if a.align == 'n' else 'first wrong or unresolved join'} (kb; telomere side negative)", fontsize=8)
+                  f"distance from the {'start of the first N run' if a.align == 'n' else 'first wrong or unresolved join' if a.align == 'join' else ' and '.join(sorted(set(anchor[g]))) + ' nearest the telomere'} (kb; telomere side negative)", fontsize=8)
     for s in ("left", "right"):
         ax.spines[s].set_visible(False)
     page += 1
@@ -204,5 +215,5 @@ for g, title in groups + [("deep", "Two chimeras past 500 kb (8 Mb from the telo
            Line2D([], [], color="black", lw=1.2, label="paper PHR")]
     fig.legend(handles=hs, loc="lower left", ncol=9, fontsize=6.5, frameon=False, bbox_to_anchor=(0.01, 0.005), handlelength=1.2, columnspacing=0.8)
     pdf.savefig(fig); fig.savefig(f"{a.out}.page{page}.png", dpi=110); plt.close(fig)
-    print(f"page {page}: {g}, {len(rows)} rows, bin {B} bp")
+    print(f"page {page}: {g}, {len(rows)} rows, bin {B} bp" + (f", anchors {dict(collections.Counter(anchor[g]))}" if anchor.get(g) else ""))
 pdf.close()
