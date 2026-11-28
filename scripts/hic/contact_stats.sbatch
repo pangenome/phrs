@@ -9,7 +9,8 @@
 # paper env rebuilt from its exact package list (condatools/porec/1.0-rebuilt: Python 3.12.12, cooler 0.10.4, numpy
 # 1.26.4, scipy 1.17.0, pandas 3.0.0), because porec/1.0 lost compiled modules (sklearn, pysam). With the hicexplorer
 # 3.7.4 env the paper's HG002 Hi-C 50 kb outputs were reproduced byte for byte (2882729).
-# SIM_TSV, PHR_TSV, SEQ_COMMS and ARM_DIST can be set in the environment (default: the paper's files).
+# SIM_TSV, PHR_TSV, SEQ_COMMS and ARM_DIST can be set in the environment (default: the paper's files); EXTRA adds
+# options to analyze_hic_communities.py (e.g. EXTRA='--flanking-kb 100' for the unique-sequence flank control).
 # usage: sbatch contact_stats.sbatch --sample S --matrix MCOOL --resolution R --fai FAI --out DIR
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
@@ -22,8 +23,8 @@ PHR_TSV=${PHR_TSV:-$B/PHR_III/all-vs-all.1Mb.p95.id95.len.tsv}
 SEQ_COMMS=${SEQ_COMMS:-$B/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv}
 ARM_DIST=${ARM_DIST:-$B/PHR_III/similarity/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv}
 [ -e $O ] && { echo "ERROR $O exists"; exit 1; }; mkdir -p $O
-echo "[$(date -Is)] $(hostname); $($PY -c 'import sys, cooler, numpy, scipy, pandas, sklearn; print(sys.version.split()[0], cooler.__version__, numpy.__version__, scipy.__version__, pandas.__version__, sklearn.__version__)'); script md5 $(md5sum $SCRIPT | cut -c1-32); SIM_TSV $SIM_TSV; PHR_TSV $PHR_TSV; SEQ_COMMS $SEQ_COMMS; ARM_DIST $ARM_DIST"
+echo "[$(date -Is)] $(hostname); $($PY -c 'import sys, cooler, numpy, scipy, pandas, sklearn; print(sys.version.split()[0], cooler.__version__, numpy.__version__, scipy.__version__, pandas.__version__, sklearn.__version__)'); script md5 $(md5sum $SCRIPT | cut -c1-32); SIM_TSV $SIM_TSV; PHR_TSV $PHR_TSV; SEQ_COMMS $SEQ_COMMS; ARM_DIST $ARM_DIST; EXTRA ${EXTRA:-none}"
 $PY $SCRIPT --organism human --sample $SM --matrix $MC --resolution $RES --fai $FAI --window-size 500000 --per-haplotype \
     --communities-tsv $SEQ_COMMS --arm-dist-matrix $ARM_DIST --phr-tsv $PHR_TSV --phr-similarity $SIM_TSV \
-    --output-dir $O --n-permutations 10000
+    --output-dir $O --n-permutations 10000 ${EXTRA:-}
 echo "[$(date -Is)] done: $(ls $O | wc -l) files"

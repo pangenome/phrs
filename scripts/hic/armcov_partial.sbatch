@@ -17,6 +17,7 @@ B=/moosefs/guarracino/HPRCv2/PHR_III; HC=$B/HiC; Q=$B/simhic; RM=$B/hprc_repeatm
 E=/moosefs/guarracino/condatools/hicexplorer/3.7.4/bin; PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
 log "host $(hostname); $($E/hicPCA --version 2>&1)"
 for G in CHM13 HG002; do
+  if [ -n "${E1DIR:-}" ]; then cp $E1DIR/${G,,}.e1.bedgraph $O/; log "reused $E1DIR/${G,,}.e1.bedgraph"; continue; fi  # E1DIR: eigenvectors of an earlier run
   log "hicPCA $G"
   $E/hicPCA -m $HC/$G/hicpro_output/cool/$G.mcool::/resolutions/100000 -o $O/${G,,}.e1.bedgraph -we 1 -f bedgraph
   log "$G eigenvector: $(wc -l < $O/${G,,}.e1.bedgraph) lines"

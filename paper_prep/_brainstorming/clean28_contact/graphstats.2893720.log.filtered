@@ -1,0 +1,1808 @@
+[2026-11-28T16:36:45+00:00] host octopus02; sim /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; fai /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai (15646 sequences); arm dist /scratch/guarracino/pggb_clean28/communities/arm.dist_matrix.tsv; calls /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv (18800 lines); seq script md5 88bada2a798298e43d996ece5cd3a1ea
+arm distance matrix: 41 arms reordered to the paper's order
+[2026-11-28T16:36:45+00:00] regression test: paper inputs, HG002 Pore-C 20 kb
+2026-11-28 16:36:47,992 INFO Step 1: Reading sequence universe from /moosefs/guarracino/HPRCv2/PHR_III/hprcv2.1Mb.telo_trimmed.p95.id95.fa.gz.fai
+2026-11-28 16:36:48,013 INFO   77 sequences mapped to cooler coordinates
+2026-11-28 16:36:48,013 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/porec_output/porec.mcool
+2026-11-28 16:36:48,700 INFO   Cooler has 47 chromosomes, resolution 20000 bp
+2026-11-28 16:36:48,700 INFO   77 sequences have valid cooler coordinates (from 77 total)
+2026-11-28 16:36:48,700 INFO Step 3: Loading similarity matrix
+2026-11-28 16:36:48,700 INFO Loading similarity matrix from /moosefs/guarracino/HPRCv2/PHR_III/pggb/hprcv2.1Mb.telo_trimmed.p95.id95/hprcv2.1Mb.telo_trimmed.p95.id95.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+2026-11-28 16:36:56,914 INFO   Read 5M lines, kept 119 pairs
+2026-11-28 16:37:05,078 INFO   Read 10M lines, kept 236 pairs
+2026-11-28 16:37:13,239 INFO   Read 15M lines, kept 356 pairs
+2026-11-28 16:37:21,414 INFO   Read 20M lines, kept 478 pairs
+2026-11-28 16:37:29,585 INFO   Read 25M lines, kept 602 pairs
+2026-11-28 16:37:37,761 INFO   Read 30M lines, kept 725 pairs
+2026-11-28 16:37:45,954 INFO   Read 35M lines, kept 849 pairs
+2026-11-28 16:37:54,163 INFO   Read 40M lines, kept 970 pairs
+2026-11-28 16:38:02,393 INFO   Read 45M lines, kept 1089 pairs
+2026-11-28 16:38:10,617 INFO   Read 50M lines, kept 1213 pairs
+2026-11-28 16:38:18,835 INFO   Read 55M lines, kept 1336 pairs
+2026-11-28 16:38:27,023 INFO   Read 60M lines, kept 1460 pairs
+2026-11-28 16:38:35,215 INFO   Read 65M lines, kept 1583 pairs
+2026-11-28 16:38:43,407 INFO   Read 70M lines, kept 1703 pairs
+2026-11-28 16:38:51,618 INFO   Read 75M lines, kept 1820 pairs
+2026-11-28 16:38:59,836 INFO   Read 80M lines, kept 1939 pairs
+2026-11-28 16:39:08,068 INFO   Read 85M lines, kept 2058 pairs
+2026-11-28 16:39:16,296 INFO   Read 90M lines, kept 2180 pairs
+2026-11-28 16:39:24,484 INFO   Read 95M lines, kept 2301 pairs
+2026-11-28 16:39:32,634 INFO   Read 100M lines, kept 2421 pairs
+2026-11-28 16:39:40,824 INFO   Read 105M lines, kept 2536 pairs
+2026-11-28 16:39:49,030 INFO   Read 110M lines, kept 2657 pairs
+2026-11-28 16:39:57,205 INFO   Read 115M lines, kept 2778 pairs
+2026-11-28 16:40:05,383 INFO   Read 120M lines, kept 2897 pairs
+2026-11-28 16:40:13,588 INFO   Read 125M lines, kept 3018 pairs
+2026-11-28 16:40:21,793 INFO   Read 130M lines, kept 3137 pairs
+2026-11-28 16:40:30,014 INFO   Read 135M lines, kept 3254 pairs
+2026-11-28 16:40:38,232 INFO   Read 140M lines, kept 3374 pairs
+2026-11-28 16:40:46,445 INFO   Read 145M lines, kept 3499 pairs
+2026-11-28 16:40:54,635 INFO   Read 150M lines, kept 3622 pairs
+2026-11-28 16:41:02,826 INFO   Read 155M lines, kept 3746 pairs
+2026-11-28 16:41:11,024 INFO   Read 160M lines, kept 3867 pairs
+2026-11-28 16:41:19,214 INFO   Read 165M lines, kept 3987 pairs
+2026-11-28 16:41:27,413 INFO   Read 170M lines, kept 4110 pairs
+2026-11-28 16:41:35,619 INFO   Read 175M lines, kept 4234 pairs
+2026-11-28 16:41:43,802 INFO   Read 180M lines, kept 4357 pairs
+2026-11-28 16:41:52,001 INFO   Read 185M lines, kept 4480 pairs
+2026-11-28 16:42:00,218 INFO   Read 190M lines, kept 4602 pairs
+2026-11-28 16:42:08,414 INFO   Read 195M lines, kept 4719 pairs
+2026-11-28 16:42:16,609 INFO   Read 200M lines, kept 4838 pairs
+2026-11-28 16:42:24,821 INFO   Read 205M lines, kept 4958 pairs
+2026-11-28 16:42:33,006 INFO   Read 210M lines, kept 5078 pairs
+2026-11-28 16:42:41,220 INFO   Read 215M lines, kept 5199 pairs
+2026-11-28 16:42:49,407 INFO   Read 220M lines, kept 5321 pairs
+2026-11-28 16:42:57,594 INFO   Read 225M lines, kept 5438 pairs
+2026-11-28 16:43:05,790 INFO   Read 230M lines, kept 5557 pairs
+2026-11-28 16:43:13,990 INFO   Read 235M lines, kept 5676 pairs
+2026-11-28 16:43:22,293 INFO   Read 240M lines, kept 5796 pairs
+2026-11-28 16:43:30,625 INFO   Read 245M lines, kept 5917 pairs
+2026-11-28 16:43:31,436 INFO   Loaded 5929 pairs from 245486224 total lines
+2026-11-28 16:43:31,436 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 16:43:47,583 INFO   Processing sequence 20/77 (HG002#1#chr20:2205-102205_chr20_parm), 1230 inter-chr pairs so far
+2026-11-28 16:43:59,543 INFO   Processing sequence 40/77 (HG002#2#chr10:135722511-135897510_chr10_qarm), 2142 inter-chr pairs so far
+2026-11-28 16:44:06,667 INFO   Processing sequence 60/77 (HG002#2#chr21:1966-501966_chr21_parm), 2684 inter-chr pairs so far
+2026-11-28 16:44:08,589 INFO   Total inter-chromosomal pairs: 2830
+2026-11-28 16:44:08,589 INFO Step 5: Computing correlation and writing output
+2026-11-28 16:44:08,614 INFO   Wrote 2830 pairs to /scratch/guarracino/pggb_clean28/cascade/regression_HG002_porec_20000bp_seqlevel.tsv
+2026-11-28 16:44:08,621 INFO   Spearman (all 2830 pairs): rho=0.3760, p=9.95e-96
+2026-11-28 16:44:08,624 INFO   Spearman (nonzero Jaccard, 2204 pairs): rho=0.4414, p=9.49e-106
+2026-11-28 16:44:08,626 INFO   Spearman (nonzero contact, 1180 pairs): rho=0.5278, p=1.35e-85
+2026-11-28 16:44:08,626 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/regression_HG002_porec_20000bp_seqlevel_summary.tsv
+2026-11-28 16:44:08,626 INFO Step 6: Generating scatter plot
+2026-11-28 16:44:09,765 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/regression_HG002_porec_20000bp_seqlevel_scatter.pdf
+2026-11-28 16:44:09,765 INFO Done.
+[2026-11-28T16:44:10+00:00] regression test passed: identical to /scratch/guarracino/pggb_clean28/cascade_in/human_HG002_porec_20000bp_seqlevel.tsv
+[2026-11-28T16:44:10+00:00] HG002_hic 50000: contact statistics
+[2026-11-28T16:44:10+00:00] HG002_hic 50000: per-pair table
+[2026-11-28T16:44:10+00:00] HG002_hic 20000: contact statistics
+[2026-11-28T16:44:10+00:00] HG002_hic 20000: per-pair table
+2026-11-28 16:44:11,746 INFO Step 1: Reading sequence universe from /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai
+2026-11-28 16:44:11,759 INFO   77 sequences mapped to cooler coordinates
+2026-11-28 16:44:11,759 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/hicpro_output/cool/HG002.mcool
+2026-11-28 16:44:11,789 INFO Step 1: Reading sequence universe from /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai
+2026-11-28 16:44:11,802 INFO   77 sequences mapped to cooler coordinates
+2026-11-28 16:44:11,802 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/hicpro_output/cool/HG002.mcool
+2026-11-28 16:44:11,874 INFO   Cooler has 47 chromosomes, resolution 20000 bp
+2026-11-28 16:44:11,875 INFO   77 sequences have valid cooler coordinates (from 77 total)
+2026-11-28 16:44:11,875 INFO Step 3: Loading similarity matrix
+2026-11-28 16:44:11,875 INFO Loading similarity matrix from /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+2026-11-28 16:44:11,909 INFO   Cooler has 47 chromosomes, resolution 50000 bp
+2026-11-28 16:44:11,909 INFO   77 sequences have valid cooler coordinates (from 77 total)
+2026-11-28 16:44:11,909 INFO Step 3: Loading similarity matrix
+2026-11-28 16:44:11,909 INFO Loading similarity matrix from /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+[2026-11-28T16:44:10+00:00] octopus02; 3.12.12 0.10.4 1.26.4 1.17.0 3.0.0 1.8.0; script md5 a65ca4ef05e85e6c14e7cd860c2d40e2; SIM_TSV /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; PHR_TSV /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv; SEQ_COMMS /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; ARM_DIST /scratch/guarracino/pggb_clean28/cascade/arm_dist_matrix.tsv
+[2026-11-28T16:44:10+00:00] octopus02; 3.12.12 0.10.4 1.26.4 1.17.0 3.0.0 1.8.0; script md5 a65ca4ef05e85e6c14e7cd860c2d40e2; SIM_TSV /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; PHR_TSV /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv; SEQ_COMMS /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; ARM_DIST /scratch/guarracino/pggb_clean28/cascade/arm_dist_matrix.tsv
+2026-11-28 16:44:20,202 INFO   Read 5M lines, kept 123 pairs
+2026-11-28 16:44:20,215 INFO   Read 5M lines, kept 123 pairs
+2026-11-28 16:44:28,473 INFO   Read 10M lines, kept 245 pairs
+2026-11-28 16:44:28,477 INFO   Read 10M lines, kept 245 pairs
+2026-11-28 16:44:36,744 INFO   Read 15M lines, kept 365 pairs
+2026-11-28 16:44:36,755 INFO   Read 15M lines, kept 365 pairs
+2026-11-28 16:44:45,074 INFO   Read 20M lines, kept 486 pairs
+2026-11-28 16:44:45,080 INFO   Read 20M lines, kept 486 pairs
+2026-11-28 16:44:53,341 INFO   Read 25M lines, kept 612 pairs
+2026-11-28 16:44:53,358 INFO   Read 25M lines, kept 612 pairs
+2026-11-28 16:45:01,598 INFO   Read 30M lines, kept 736 pairs
+2026-11-28 16:45:01,630 INFO   Read 30M lines, kept 736 pairs
+2026-11-28 16:45:09,843 INFO   Read 35M lines, kept 859 pairs
+2026-11-28 16:45:09,896 INFO   Read 35M lines, kept 859 pairs
+2026-11-28 16:45:18,141 INFO   Read 40M lines, kept 981 pairs
+2026-11-28 16:45:18,224 INFO   Read 40M lines, kept 981 pairs
+2026-11-28 16:45:26,505 INFO   Read 45M lines, kept 1099 pairs
+2026-11-28 16:45:26,615 INFO   Read 45M lines, kept 1099 pairs
+2026-11-28 16:45:34,871 INFO   Read 50M lines, kept 1217 pairs
+2026-11-28 16:45:35,015 INFO   Read 50M lines, kept 1217 pairs
+2026-11-28 16:45:43,250 INFO   Read 55M lines, kept 1338 pairs
+2026-11-28 16:45:43,409 INFO   Read 55M lines, kept 1338 pairs
+  Organism: human (chr1-22, X, Y)
+  Loading communities from: /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+  [DEBUG] Loaded 15 communities, 41 arm mappings
+    C1: chr10_q, chr4_q
+    C2: chr10_p, chr18_p
+    C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q
+    C4: chr12_q, chr7_q
+    C5: chr12_p, chr20_q, chr6_p, chr9_p
+    C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q
+    C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p
+    C8: chr15_q
+    C9: chr16_p
+    C10: chr17_p
+    C11: chr1_p, chr5_q, chr6_q, chr8_p
+    C12: chr20_p, chr2_q
+    C13: chr4_p
+    C14: chrX_q, chrY_q
+    C15: chrX_p, chrY_p
+  Supplementary arms (S1-S7): chr11_q, chr14_q, chr18_q, chr2_p, chr3_p, chr5_p, chr8_q
+
+============================================================
+Hi-C Community Validation: HG002
+============================================================
+
+Loading PHR regions from: /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv
+  Sample filter: HG002
+  Per-haplotype mode: maternal/paternal kept separate
+  Defined 77 subtelomeric regions (500kb windows)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_subtelomeric_regions.bed
+
+Loading Hi-C contacts from: /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/hicpro_output/cool/HG002.mcool
+  Resolution: 50kb
+  Contact matrix: 77 arms
+  Arms: chr1_MATERNAL_p, chr1_MATERNAL_q, chr1_PATERNAL_q, chr1_PATERNAL_p, chr2_MATERNAL_q... (77 total)
+  Expanded communities for 41 base arms -> 77 haplotype-arms
+  Non-zero entries: 4644/5929 (78.3%)
+
+Running bootstrap tests (10000 permutations)...
+  C1 (n=4): obs=0.1197, rand=0.0063, ratio=18.9x, p=0.0022 **
+  C2 (n=4): obs=0.1946, rand=0.0063, ratio=30.7x, p=0.0000 ***
+  C3 (n=12): obs=0.0353, rand=0.0065, ratio=5.4x, p=0.0001 ***
+  C4 (n=4): obs=0.0802, rand=0.0063, ratio=12.7x, p=0.0094 **
+  C5 (n=7): obs=0.0770, rand=0.0065, ratio=11.9x, p=0.0000 ***
+  C6 (n=12): obs=0.0343, rand=0.0065, ratio=5.3x, p=0.0001 ***
+  C7 (n=10): obs=0.0467, rand=0.0065, ratio=7.2x, p=0.0000 ***
+  C8 (n=2): obs=0.1030, rand=0.0061, ratio=17.0x, p=0.0105 *
+  C9 (n=2): obs=0.0622, rand=0.0061, ratio=10.2x, p=0.0141 *
+  C10 (n=2): obs=0.3875, rand=0.0061, ratio=63.9x, p=0.0043 **
+  C11 (n=8): obs=0.0590, rand=0.0064, ratio=9.2x, p=0.0001 ***
+  C12 (n=4): obs=0.1150, rand=0.0063, ratio=18.1x, p=0.0026 **
+  C13 (n=2): obs=0.4643, rand=0.0061, ratio=76.5x, p=0.0019 **
+  C14 (n=2): obs=0.4572, rand=0.0061, ratio=75.3x, p=0.0026 **
+  C15 (n=2): obs=0.4325, rand=0.0061, ratio=71.3x, p=0.0037 **
+
+Singleton community analysis...
+  S5 (chr3_p): not in matrix, skipping
+  S6 (chr5_p): not in matrix, skipping
+  S7 (chr8_q): not in matrix, skipping
+  S1 (chr11_q): not in matrix, skipping
+  S2 (chr14_q): not in matrix, skipping
+  S3 (chr18_q): not in matrix, skipping
+  S4 (chr2_p): not in matrix, skipping
+
+Supplementary arms pooled (S_all) bootstrap: 0/7 arms in matrix
+  S_all: <2 arms present, skipping
+
+Global within-community vs between-community test...
+  Within-community mean:  0.0583 (n=256)
+  Between-community mean: 0.0016 (n=2670)
+  Ratio: 37.49x
+  Wilcoxon U=562048.0, p=0.000000
+
+Mantel test: sequence similarity vs Hi-C contact...
+  Distance matrix: 41 arms
+  Aggregated 77 haplotype-arms -> 41 arm-level contacts
+  Mantel rho = 0.6535, p = 0.0000 (n=41 shared arms)
+
+============================================================
+Per-PHR-pair correlation: seq similarity vs 3D proximity
+============================================================
+  Streaming per-sequence similarity: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+  (first run builds cache at /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv)
+  [DEBUG] Processed 10,000,000 rows, kept 9,534,265 cross-chr pairs...
+2026-11-28 16:45:51,650 INFO   Read 60M lines, kept 1459 pairs
+2026-11-28 16:45:51,788 INFO   Read 60M lines, kept 1459 pairs
+2026-11-28 16:46:00,028 INFO   Read 65M lines, kept 1578 pairs
+2026-11-28 16:46:00,118 INFO   Read 65M lines, kept 1578 pairs
+  Organism: human (chr1-22, X, Y)
+  Loading communities from: /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+  [DEBUG] Loaded 15 communities, 41 arm mappings
+    C1: chr10_q, chr4_q
+    C2: chr10_p, chr18_p
+    C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q
+    C4: chr12_q, chr7_q
+    C5: chr12_p, chr20_q, chr6_p, chr9_p
+    C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q
+    C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p
+    C8: chr15_q
+    C9: chr16_p
+    C10: chr17_p
+    C11: chr1_p, chr5_q, chr6_q, chr8_p
+    C12: chr20_p, chr2_q
+    C13: chr4_p
+    C14: chrX_q, chrY_q
+    C15: chrX_p, chrY_p
+  Supplementary arms (S1-S7): chr11_q, chr14_q, chr18_q, chr2_p, chr3_p, chr5_p, chr8_q
+
+============================================================
+Hi-C Community Validation: HG002
+============================================================
+
+Loading PHR regions from: /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv
+  Sample filter: HG002
+  Per-haplotype mode: maternal/paternal kept separate
+  Defined 77 subtelomeric regions (500kb windows)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_subtelomeric_regions.bed
+
+Loading Hi-C contacts from: /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/hicpro_output/cool/HG002.mcool
+  Resolution: 20kb
+  Contact matrix: 77 arms
+  Arms: chr1_MATERNAL_p, chr1_MATERNAL_q, chr1_PATERNAL_q, chr1_PATERNAL_p, chr2_MATERNAL_q... (77 total)
+  Expanded communities for 41 base arms -> 77 haplotype-arms
+  Non-zero entries: 5088/5929 (85.8%)
+
+Running bootstrap tests (10000 permutations)...
+  C1 (n=4): obs=0.2166, rand=0.0118, ratio=18.3x, p=0.0001 ***
+  C2 (n=4): obs=0.2870, rand=0.0118, ratio=24.3x, p=0.0000 ***
+  C3 (n=12): obs=0.0634, rand=0.0118, ratio=5.4x, p=0.0000 ***
+  C4 (n=4): obs=0.3422, rand=0.0118, ratio=28.9x, p=0.0000 ***
+  C5 (n=7): obs=0.1227, rand=0.0118, ratio=10.4x, p=0.0000 ***
+  C6 (n=12): obs=0.0580, rand=0.0118, ratio=4.9x, p=0.0000 ***
+  C7 (n=10): obs=0.0808, rand=0.0119, ratio=6.8x, p=0.0000 ***
+  C8 (n=2): obs=0.2166, rand=0.0114, ratio=19.1x, p=0.0111 *
+  C9 (n=2): obs=0.0791, rand=0.0114, ratio=7.0x, p=0.0197 *
+  C10 (n=2): obs=0.9319, rand=0.0114, ratio=82.0x, p=0.0012 **
+  C11 (n=8): obs=0.1067, rand=0.0117, ratio=9.1x, p=0.0000 ***
+  C12 (n=4): obs=0.2032, rand=0.0118, ratio=17.2x, p=0.0001 ***
+  C13 (n=2): obs=0.5816, rand=0.0114, ratio=51.2x, p=0.0042 **
+  C14 (n=2): obs=0.8391, rand=0.0114, ratio=73.9x, p=0.0020 **
+  C15 (n=2): obs=0.7623, rand=0.0114, ratio=67.1x, p=0.0026 **
+
+Singleton community analysis...
+  S2 (chr14_q): not in matrix, skipping
+  S3 (chr18_q): not in matrix, skipping
+  S7 (chr8_q): not in matrix, skipping
+  S5 (chr3_p): not in matrix, skipping
+  S1 (chr11_q): not in matrix, skipping
+  S4 (chr2_p): not in matrix, skipping
+  S6 (chr5_p): not in matrix, skipping
+
+Supplementary arms pooled (S_all) bootstrap: 0/7 arms in matrix
+  S_all: <2 arms present, skipping
+
+Global within-community vs between-community test...
+  Within-community mean:  0.1051 (n=256)
+  Between-community mean: 0.0029 (n=2670)
+  Ratio: 35.74x
+  Wilcoxon U=612459.5, p=0.000000
+
+Mantel test: sequence similarity vs Hi-C contact...
+  Distance matrix: 41 arms
+  Aggregated 77 haplotype-arms -> 41 arm-level contacts
+  Mantel rho = 0.6440, p = 0.0000 (n=41 shared arms)
+
+============================================================
+Per-PHR-pair correlation: seq similarity vs 3D proximity
+============================================================
+  Streaming per-sequence similarity: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+  (first run builds cache at /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv)
+  [DEBUG] Processed 10,000,000 rows, kept 9,534,265 cross-chr pairs...
+2026-11-28 16:46:08,440 INFO   Read 70M lines, kept 1699 pairs
+2026-11-28 16:46:08,478 INFO   Read 70M lines, kept 1699 pairs
+2026-11-28 16:46:16,826 INFO   Read 75M lines, kept 1817 pairs
+2026-11-28 16:46:16,841 INFO   Read 75M lines, kept 1817 pairs
+2026-11-28 16:46:25,191 INFO   Read 80M lines, kept 1937 pairs
+2026-11-28 16:46:25,205 INFO   Read 80M lines, kept 1937 pairs
+2026-11-28 16:46:33,574 INFO   Read 85M lines, kept 2057 pairs
+2026-11-28 16:46:33,582 INFO   Read 85M lines, kept 2057 pairs
+2026-11-28 16:46:41,945 INFO   Read 90M lines, kept 2177 pairs
+2026-11-28 16:46:41,946 INFO   Read 90M lines, kept 2177 pairs
+2026-11-28 16:46:50,325 INFO   Read 95M lines, kept 2299 pairs
+2026-11-28 16:46:50,334 INFO   Read 95M lines, kept 2299 pairs
+  [DEBUG] Processed 20,000,000 rows, kept 19,068,143 cross-chr pairs...
+2026-11-28 16:46:58,713 INFO   Read 100M lines, kept 2419 pairs
+2026-11-28 16:46:58,723 INFO   Read 100M lines, kept 2419 pairs
+2026-11-28 16:47:07,091 INFO   Read 105M lines, kept 2535 pairs
+2026-11-28 16:47:07,094 INFO   Read 105M lines, kept 2535 pairs
+  [DEBUG] Processed 20,000,000 rows, kept 19,068,143 cross-chr pairs...
+2026-11-28 16:47:15,484 INFO   Read 110M lines, kept 2656 pairs
+2026-11-28 16:47:15,490 INFO   Read 110M lines, kept 2656 pairs
+2026-11-28 16:47:23,855 INFO   Read 115M lines, kept 2780 pairs
+2026-11-28 16:47:23,859 INFO   Read 115M lines, kept 2780 pairs
+2026-11-28 16:47:32,241 INFO   Read 120M lines, kept 2904 pairs
+2026-11-28 16:47:32,243 INFO   Read 120M lines, kept 2904 pairs
+2026-11-28 16:47:40,636 INFO   Read 125M lines, kept 3029 pairs
+2026-11-28 16:47:40,643 INFO   Read 125M lines, kept 3029 pairs
+2026-11-28 16:47:49,030 INFO   Read 130M lines, kept 3153 pairs
+2026-11-28 16:47:49,035 INFO   Read 130M lines, kept 3153 pairs
+2026-11-28 16:47:57,431 INFO   Read 135M lines, kept 3273 pairs
+2026-11-28 16:47:57,434 INFO   Read 135M lines, kept 3273 pairs
+2026-11-28 16:48:05,827 INFO   Read 140M lines, kept 3394 pairs
+2026-11-28 16:48:05,828 INFO   Read 140M lines, kept 3394 pairs
+  [DEBUG] Processed 30,000,000 rows, kept 28,602,679 cross-chr pairs...
+2026-11-28 16:48:14,214 INFO   Read 145M lines, kept 3517 pairs
+2026-11-28 16:48:14,215 INFO   Read 145M lines, kept 3517 pairs
+  [DEBUG] Processed 30,000,000 rows, kept 28,602,679 cross-chr pairs...
+2026-11-28 16:48:22,608 INFO   Read 150M lines, kept 3641 pairs
+2026-11-28 16:48:22,610 INFO   Read 150M lines, kept 3641 pairs
+2026-11-28 16:48:30,992 INFO   Read 155M lines, kept 3766 pairs
+2026-11-28 16:48:31,006 INFO   Read 155M lines, kept 3766 pairs
+2026-11-28 16:48:39,379 INFO   Read 160M lines, kept 3889 pairs
+2026-11-28 16:48:39,382 INFO   Read 160M lines, kept 3889 pairs
+2026-11-28 16:48:47,771 INFO   Read 165M lines, kept 4009 pairs
+2026-11-28 16:48:47,775 INFO   Read 165M lines, kept 4009 pairs
+2026-11-28 16:48:56,195 INFO   Read 170M lines, kept 4124 pairs
+2026-11-28 16:48:56,199 INFO   Read 170M lines, kept 4124 pairs
+2026-11-28 16:49:04,588 INFO   Read 175M lines, kept 4246 pairs
+2026-11-28 16:49:04,590 INFO   Read 175M lines, kept 4246 pairs
+2026-11-28 16:49:12,942 INFO   Read 180M lines, kept 4367 pairs
+2026-11-28 16:49:12,959 INFO   Read 180M lines, kept 4367 pairs
+  [DEBUG] Processed 40,000,000 rows, kept 38,135,886 cross-chr pairs...
+2026-11-28 16:49:21,301 INFO   Read 185M lines, kept 4487 pairs
+2026-11-28 16:49:21,312 INFO   Read 185M lines, kept 4487 pairs
+  [DEBUG] Processed 40,000,000 rows, kept 38,135,886 cross-chr pairs...
+2026-11-28 16:49:29,636 INFO   Read 190M lines, kept 4608 pairs
+2026-11-28 16:49:29,685 INFO   Read 190M lines, kept 4608 pairs
+2026-11-28 16:49:37,984 INFO   Read 195M lines, kept 4728 pairs
+2026-11-28 16:49:38,050 INFO   Read 195M lines, kept 4728 pairs
+2026-11-28 16:49:46,324 INFO   Read 200M lines, kept 4845 pairs
+2026-11-28 16:49:46,413 INFO   Read 200M lines, kept 4845 pairs
+2026-11-28 16:49:54,696 INFO   Read 205M lines, kept 4965 pairs
+2026-11-28 16:49:54,792 INFO   Read 205M lines, kept 4965 pairs
+2026-11-28 16:50:03,075 INFO   Read 210M lines, kept 5087 pairs
+2026-11-28 16:50:03,159 INFO   Read 210M lines, kept 5087 pairs
+2026-11-28 16:50:11,501 INFO   Read 215M lines, kept 5207 pairs
+2026-11-28 16:50:11,518 INFO   Read 215M lines, kept 5207 pairs
+2026-11-28 16:50:19,890 INFO   Read 220M lines, kept 5328 pairs
+2026-11-28 16:50:19,902 INFO   Read 220M lines, kept 5328 pairs
+  [DEBUG] Processed 50,000,000 rows, kept 47,670,831 cross-chr pairs...
+2026-11-28 16:50:28,232 INFO   Read 225M lines, kept 5445 pairs
+2026-11-28 16:50:28,297 INFO   Read 225M lines, kept 5445 pairs
+  [DEBUG] Processed 50,000,000 rows, kept 47,670,831 cross-chr pairs...
+2026-11-28 16:50:36,561 INFO   Read 230M lines, kept 5564 pairs
+2026-11-28 16:50:36,701 INFO   Read 230M lines, kept 5564 pairs
+2026-11-28 16:50:44,900 INFO   Read 235M lines, kept 5686 pairs
+2026-11-28 16:50:45,108 INFO   Read 235M lines, kept 5686 pairs
+2026-11-28 16:50:53,237 INFO   Read 240M lines, kept 5809 pairs
+2026-11-28 16:50:53,497 INFO   Read 240M lines, kept 5809 pairs
+2026-11-28 16:51:01,247 INFO   Loaded 5929 pairs from 244797316 total lines
+2026-11-28 16:51:01,247 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 16:51:01,552 INFO   Loaded 5929 pairs from 244797316 total lines
+2026-11-28 16:51:01,552 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 16:51:10,355 INFO   Processing sequence 20/77 (HG002#1#chr20:2205-102205_chr20_parm), 1230 inter-chr pairs so far
+2026-11-28 16:51:17,105 INFO   Processing sequence 40/77 (HG002#2#chr10:135722511-135897510_chr10_qarm), 2142 inter-chr pairs so far
+2026-11-28 16:51:17,839 INFO   Processing sequence 20/77 (HG002#1#chr20:2205-102205_chr20_parm), 1230 inter-chr pairs so far
+2026-11-28 16:51:20,963 INFO   Processing sequence 60/77 (HG002#2#chr21:1966-501966_chr21_parm), 2684 inter-chr pairs so far
+2026-11-28 16:51:22,009 INFO   Total inter-chromosomal pairs: 2830
+2026-11-28 16:51:22,010 INFO Step 5: Computing correlation and writing output
+2026-11-28 16:51:22,033 INFO   Wrote 2544 pairs to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_hic_50000bp_seqlevel.tsv
+2026-11-28 16:51:22,034 INFO   Spearman (all 2544 pairs): rho=0.6605, p=0.00e+00
+2026-11-28 16:51:22,036 INFO   Spearman (nonzero Jaccard, 1972 pairs): rho=0.7000, p=2.55e-290
+2026-11-28 16:51:22,038 INFO   Spearman (nonzero contact, 2267 pairs): rho=0.7108, p=0.00e+00
+2026-11-28 16:51:22,038 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_hic_50000bp_seqlevel_summary.tsv
+2026-11-28 16:51:22,038 INFO Step 6: Generating scatter plot
+2026-11-28 16:51:22,927 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_hic_50000bp_seqlevel_scatter.pdf
+2026-11-28 16:51:22,927 INFO Done.
+2026-11-28 16:51:30,006 INFO   Processing sequence 40/77 (HG002#2#chr10:135722511-135897510_chr10_qarm), 2142 inter-chr pairs so far
+  [DEBUG] Processed 60,000,000 rows, kept 57,204,568 cross-chr pairs...
+2026-11-28 16:51:37,018 INFO   Processing sequence 60/77 (HG002#2#chr21:1966-501966_chr21_parm), 2684 inter-chr pairs so far
+  [DEBUG] Processed 60,000,000 rows, kept 57,204,568 cross-chr pairs...
+2026-11-28 16:51:38,914 INFO   Total inter-chromosomal pairs: 2830
+2026-11-28 16:51:38,915 INFO Step 5: Computing correlation and writing output
+2026-11-28 16:51:38,940 INFO   Wrote 2830 pairs to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_hic_20000bp_seqlevel.tsv
+2026-11-28 16:51:38,942 INFO   Spearman (all 2830 pairs): rho=0.6165, p=5.33e-296
+2026-11-28 16:51:38,944 INFO   Spearman (nonzero Jaccard, 2202 pairs): rho=0.6862, p=1.86e-306
+2026-11-28 16:51:38,945 INFO   Spearman (nonzero contact, 2484 pairs): rho=0.7149, p=0.00e+00
+2026-11-28 16:51:38,946 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_hic_20000bp_seqlevel_summary.tsv
+2026-11-28 16:51:38,946 INFO Step 6: Generating scatter plot
+2026-11-28 16:51:39,862 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_hic_20000bp_seqlevel_scatter.pdf
+2026-11-28 16:51:39,862 INFO Done.
+  [DEBUG] Processed 70,000,000 rows, kept 66,738,431 cross-chr pairs...
+  [DEBUG] Processed 70,000,000 rows, kept 66,738,431 cross-chr pairs...
+  [DEBUG] Processed 80,000,000 rows, kept 76,273,656 cross-chr pairs...
+  [DEBUG] Processed 80,000,000 rows, kept 76,273,656 cross-chr pairs...
+  [DEBUG] Processed 90,000,000 rows, kept 85,807,107 cross-chr pairs...
+  [DEBUG] Processed 90,000,000 rows, kept 85,807,107 cross-chr pairs...
+  [DEBUG] Processed 100,000,000 rows, kept 95,341,439 cross-chr pairs...
+  [DEBUG] Processed 100,000,000 rows, kept 95,341,439 cross-chr pairs...
+  [DEBUG] Processed 110,000,000 rows, kept 104,874,888 cross-chr pairs...
+  [DEBUG] Processed 110,000,000 rows, kept 104,874,888 cross-chr pairs...
+  [DEBUG] Processed 120,000,000 rows, kept 114,409,137 cross-chr pairs...
+  [DEBUG] Processed 120,000,000 rows, kept 114,409,137 cross-chr pairs...
+  [DEBUG] Processed 130,000,000 rows, kept 123,943,244 cross-chr pairs...
+  [DEBUG] Processed 130,000,000 rows, kept 123,943,244 cross-chr pairs...
+  [DEBUG] Processed 140,000,000 rows, kept 133,477,918 cross-chr pairs...
+  [DEBUG] Processed 140,000,000 rows, kept 133,477,918 cross-chr pairs...
+  [DEBUG] Processed 150,000,000 rows, kept 143,011,766 cross-chr pairs...
+  [DEBUG] Processed 150,000,000 rows, kept 143,011,766 cross-chr pairs...
+  [DEBUG] Processed 160,000,000 rows, kept 152,544,974 cross-chr pairs...
+  [DEBUG] Processed 160,000,000 rows, kept 152,544,974 cross-chr pairs...
+  [DEBUG] Processed 170,000,000 rows, kept 162,080,099 cross-chr pairs...
+  [DEBUG] Processed 170,000,000 rows, kept 162,080,099 cross-chr pairs...
+  [DEBUG] Processed 180,000,000 rows, kept 171,613,734 cross-chr pairs...
+  [DEBUG] Processed 180,000,000 rows, kept 171,613,734 cross-chr pairs...
+  [DEBUG] Processed 190,000,000 rows, kept 181,147,485 cross-chr pairs...
+  [DEBUG] Processed 190,000,000 rows, kept 181,147,485 cross-chr pairs...
+  [DEBUG] Processed 200,000,000 rows, kept 190,682,218 cross-chr pairs...
+  [DEBUG] Processed 200,000,000 rows, kept 190,682,218 cross-chr pairs...
+  [DEBUG] Processed 210,000,000 rows, kept 200,215,901 cross-chr pairs...
+  [DEBUG] Processed 210,000,000 rows, kept 200,215,901 cross-chr pairs...
+  [DEBUG] Processed 220,000,000 rows, kept 209,749,458 cross-chr pairs...
+  [DEBUG] Processed 220,000,000 rows, kept 209,749,458 cross-chr pairs...
+  [DEBUG] Processed 230,000,000 rows, kept 219,283,426 cross-chr pairs...
+  [DEBUG] Processed 230,000,000 rows, kept 219,283,426 cross-chr pairs...
+  [DEBUG] Processed 240,000,000 rows, kept 228,817,184 cross-chr pairs...
+  [DEBUG] Processed 240,000,000 rows, kept 228,817,184 cross-chr pairs...
+  [DEBUG] Streamed 244,797,316 rows total, 233,390,474 cross-chr pairs
+  [DEBUG] Saved cache: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv (803 arm pairs)
+  [DEBUG] Unique arm pairs: 803
+  [DEBUG] Arm pairs with Hi-C data: 803
+  Spearman rho = 0.6449, p = 1.3355e-95 ***
+  (803 arm pairs, 233,390,474 sequence pairs)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_phr_pair_correlation.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_phr_pair_scatter.pdf
+
+Saving results to /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_community_bootstrap_tests.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_global_test.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_contact_matrix.tsv
+
+Generating visualizations...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_hic_community_heatmap.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_hic_bootstrap_distributions.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_hic_similarity_contact_scatter.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_hic_mds_comparison.pdf
+
+============================================================
+SUMMARY
+============================================================
+
+Significant communities (BH q < 0.05): C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15
+  C1: chr10_MATERNAL_q, chr10_PATERNAL_q, chr4_MATERNAL_q, chr4_PATERNAL_q | obs=0.2166 | ratio=18.3x | p=0.0001 | q=0.0002
+  C2: chr10_MATERNAL_p, chr10_PATERNAL_p, chr18_MATERNAL_p, chr18_PATERNAL_p | obs=0.2870 | ratio=24.3x | p=0.0000 | q=0.0000
+  C3: chr11_MATERNAL_p, chr11_PATERNAL_p, chr16_MATERNAL_q, chr16_PATERNAL_q, chr19_MATERNAL_p, chr19_PATERNAL_p, chr3_MATERNAL_q, chr3_PATERNAL_q, chr7_MATERNAL_p, chr7_PATERNAL_p, chr9_MATERNAL_q, chr9_PATERNAL_q | obs=0.0634 | ratio=5.4x | p=0.0000 | q=0.0000
+  C4: chr12_MATERNAL_q, chr12_PATERNAL_q, chr7_MATERNAL_q, chr7_PATERNAL_q | obs=0.3422 | ratio=28.9x | p=0.0000 | q=0.0000
+  C5: chr12_MATERNAL_p, chr12_PATERNAL_p, chr20_PATERNAL_q, chr6_MATERNAL_p, chr6_PATERNAL_p, chr9_MATERNAL_p, chr9_PATERNAL_p | obs=0.1227 | ratio=10.4x | p=0.0000 | q=0.0000
+  C6: chr13_MATERNAL_q, chr13_PATERNAL_q, chr17_MATERNAL_q, chr17_PATERNAL_q, chr19_MATERNAL_q, chr19_PATERNAL_q, chr1_MATERNAL_q, chr1_PATERNAL_q, chr21_MATERNAL_q, chr21_PATERNAL_q, chr22_MATERNAL_q, chr22_PATERNAL_q | obs=0.0580 | ratio=4.9x | p=0.0000 | q=0.0000
+  C7: chr13_MATERNAL_p, chr13_PATERNAL_p, chr14_MATERNAL_p, chr14_PATERNAL_p, chr15_MATERNAL_p, chr15_PATERNAL_p, chr21_MATERNAL_p, chr21_PATERNAL_p, chr22_MATERNAL_p, chr22_PATERNAL_p | obs=0.0808 | ratio=6.8x | p=0.0000 | q=0.0000
+  C8: chr15_MATERNAL_q, chr15_PATERNAL_q | obs=0.2166 | ratio=19.1x | p=0.0111 | q=0.0119
+  C9: chr16_MATERNAL_p, chr16_PATERNAL_p | obs=0.0791 | ratio=7.0x | p=0.0197 | q=0.0197
+  C10: chr17_MATERNAL_p, chr17_PATERNAL_p | obs=0.9319 | ratio=82.0x | p=0.0012 | q=0.0018
+  C11: chr1_MATERNAL_p, chr1_PATERNAL_p, chr5_MATERNAL_q, chr5_PATERNAL_q, chr6_MATERNAL_q, chr6_PATERNAL_q, chr8_MATERNAL_p, chr8_PATERNAL_p | obs=0.1067 | ratio=9.1x | p=0.0000 | q=0.0000
+  C12: chr20_MATERNAL_p, chr20_PATERNAL_p, chr2_MATERNAL_q, chr2_PATERNAL_q | obs=0.2032 | ratio=17.2x | p=0.0001 | q=0.0002
+  C13: chr4_MATERNAL_p, chr4_PATERNAL_p | obs=0.5816 | ratio=51.2x | p=0.0042 | q=0.0048
+  C14: chrX_MATERNAL_q, chrY_PATERNAL_q | obs=0.8391 | ratio=73.9x | p=0.0020 | q=0.0027
+  C15: chrX_MATERNAL_p, chrY_PATERNAL_p | obs=0.7623 | ratio=67.1x | p=0.0026 | q=0.0032
+
+Global test: p=0.0000
+Mantel test: rho=0.6440, p=0.0000
+
+Done. Results in: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000
+[2026-11-28T17:12:17+00:00] done: 10 files
+exit status 0 at line 1
+  [DEBUG] Streamed 244,797,316 rows total, 233,390,474 cross-chr pairs
+  [DEBUG] Saved cache: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv (803 arm pairs)
+  [DEBUG] Unique arm pairs: 803
+  [DEBUG] Arm pairs with Hi-C data: 803
+  Spearman rho = 0.6537, p = 4.6594e-99 ***
+  (803 arm pairs, 233,390,474 sequence pairs)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_phr_pair_correlation.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_phr_pair_scatter.pdf
+
+Saving results to /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_community_bootstrap_tests.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_global_test.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_contact_matrix.tsv
+
+Generating visualizations...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_hic_community_heatmap.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_hic_bootstrap_distributions.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_hic_similarity_contact_scatter.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_hic_mds_comparison.pdf
+
+============================================================
+SUMMARY
+============================================================
+
+Significant communities (BH q < 0.05): C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15
+  C1: chr10_MATERNAL_q, chr10_PATERNAL_q, chr4_MATERNAL_q, chr4_PATERNAL_q | obs=0.1197 | ratio=18.9x | p=0.0022 | q=0.0039
+  C2: chr10_MATERNAL_p, chr10_PATERNAL_p, chr18_MATERNAL_p, chr18_PATERNAL_p | obs=0.1946 | ratio=30.7x | p=0.0000 | q=0.0000
+  C3: chr11_MATERNAL_p, chr11_PATERNAL_p, chr16_MATERNAL_q, chr16_PATERNAL_q, chr19_MATERNAL_p, chr19_PATERNAL_p, chr3_MATERNAL_q, chr3_PATERNAL_q, chr7_MATERNAL_p, chr7_PATERNAL_p, chr9_MATERNAL_q, chr9_PATERNAL_q | obs=0.0353 | ratio=5.4x | p=0.0001 | q=0.0003
+  C4: chr12_MATERNAL_q, chr12_PATERNAL_q, chr7_MATERNAL_q, chr7_PATERNAL_q | obs=0.0802 | ratio=12.7x | p=0.0094 | q=0.0108
+  C5: chr12_MATERNAL_p, chr12_PATERNAL_p, chr20_PATERNAL_q, chr6_MATERNAL_p, chr6_PATERNAL_p, chr9_MATERNAL_p, chr9_PATERNAL_p | obs=0.0770 | ratio=11.9x | p=0.0000 | q=0.0000
+  C6: chr13_MATERNAL_q, chr13_PATERNAL_q, chr17_MATERNAL_q, chr17_PATERNAL_q, chr19_MATERNAL_q, chr19_PATERNAL_q, chr1_MATERNAL_q, chr1_PATERNAL_q, chr21_MATERNAL_q, chr21_PATERNAL_q, chr22_MATERNAL_q, chr22_PATERNAL_q | obs=0.0343 | ratio=5.3x | p=0.0001 | q=0.0003
+  C7: chr13_MATERNAL_p, chr13_PATERNAL_p, chr14_MATERNAL_p, chr14_PATERNAL_p, chr15_MATERNAL_p, chr15_PATERNAL_p, chr21_MATERNAL_p, chr21_PATERNAL_p, chr22_MATERNAL_p, chr22_PATERNAL_p | obs=0.0467 | ratio=7.2x | p=0.0000 | q=0.0000
+  C8: chr15_MATERNAL_q, chr15_PATERNAL_q | obs=0.1030 | ratio=17.0x | p=0.0105 | q=0.0112
+  C9: chr16_MATERNAL_p, chr16_PATERNAL_p | obs=0.0622 | ratio=10.2x | p=0.0141 | q=0.0141
+  C10: chr17_MATERNAL_p, chr17_PATERNAL_p | obs=0.3875 | ratio=63.9x | p=0.0043 | q=0.0054
+  C11: chr1_MATERNAL_p, chr1_PATERNAL_p, chr5_MATERNAL_q, chr5_PATERNAL_q, chr6_MATERNAL_q, chr6_PATERNAL_q, chr8_MATERNAL_p, chr8_PATERNAL_p | obs=0.0590 | ratio=9.2x | p=0.0001 | q=0.0003
+  C12: chr20_MATERNAL_p, chr20_PATERNAL_p, chr2_MATERNAL_q, chr2_PATERNAL_q | obs=0.1150 | ratio=18.1x | p=0.0026 | q=0.0039
+  C13: chr4_MATERNAL_p, chr4_PATERNAL_p | obs=0.4643 | ratio=76.5x | p=0.0019 | q=0.0039
+  C14: chrX_MATERNAL_q, chrY_PATERNAL_q | obs=0.4572 | ratio=75.3x | p=0.0026 | q=0.0039
+  C15: chrX_MATERNAL_p, chrY_PATERNAL_p | obs=0.4325 | ratio=71.3x | p=0.0037 | q=0.0050
+
+Global test: p=0.0000
+Mantel test: rho=0.6535, p=0.0000
+
+Done. Results in: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000
+[2026-11-28T17:12:19+00:00] done: 10 files
+exit status 0 at line 1
+[2026-11-28T17:12:19+00:00] HG002_porec 50000: contact statistics
+[2026-11-28T17:12:19+00:00] HG002_porec 50000: per-pair table
+[2026-11-28T17:12:19+00:00] HG002_porec 20000: contact statistics
+[2026-11-28T17:12:19+00:00] HG002_porec 20000: per-pair table
+2026-11-28 17:12:21,305 INFO Step 1: Reading sequence universe from /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai
+2026-11-28 17:12:21,319 INFO   77 sequences mapped to cooler coordinates
+2026-11-28 17:12:21,319 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/porec_output/porec.mcool
+2026-11-28 17:12:21,342 INFO Step 1: Reading sequence universe from /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai
+2026-11-28 17:12:21,355 INFO   77 sequences mapped to cooler coordinates
+2026-11-28 17:12:21,355 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/porec_output/porec.mcool
+2026-11-28 17:12:21,419 INFO   Cooler has 47 chromosomes, resolution 20000 bp
+2026-11-28 17:12:21,420 INFO   77 sequences have valid cooler coordinates (from 77 total)
+2026-11-28 17:12:21,420 INFO Step 3: Loading similarity matrix
+2026-11-28 17:12:21,420 INFO Loading similarity matrix from /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+2026-11-28 17:12:21,460 INFO   Cooler has 47 chromosomes, resolution 50000 bp
+2026-11-28 17:12:21,461 INFO   77 sequences have valid cooler coordinates (from 77 total)
+2026-11-28 17:12:21,461 INFO Step 3: Loading similarity matrix
+2026-11-28 17:12:21,461 INFO Loading similarity matrix from /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+[2026-11-28T17:12:19+00:00] octopus02; 3.12.12 0.10.4 1.26.4 1.17.0 3.0.0 1.8.0; script md5 a65ca4ef05e85e6c14e7cd860c2d40e2; SIM_TSV /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; PHR_TSV /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv; SEQ_COMMS /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; ARM_DIST /scratch/guarracino/pggb_clean28/cascade/arm_dist_matrix.tsv
+[2026-11-28T17:12:19+00:00] octopus02; 3.12.12 0.10.4 1.26.4 1.17.0 3.0.0 1.8.0; script md5 a65ca4ef05e85e6c14e7cd860c2d40e2; SIM_TSV /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; PHR_TSV /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv; SEQ_COMMS /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; ARM_DIST /scratch/guarracino/pggb_clean28/cascade/arm_dist_matrix.tsv
+2026-11-28 17:12:29,807 INFO   Read 5M lines, kept 123 pairs
+2026-11-28 17:12:29,989 INFO   Read 5M lines, kept 123 pairs
+2026-11-28 17:12:38,192 INFO   Read 10M lines, kept 245 pairs
+2026-11-28 17:12:38,367 INFO   Read 10M lines, kept 245 pairs
+2026-11-28 17:12:46,693 INFO   Read 15M lines, kept 365 pairs
+2026-11-28 17:12:46,780 INFO   Read 15M lines, kept 365 pairs
+2026-11-28 17:12:55,252 INFO   Read 20M lines, kept 486 pairs
+2026-11-28 17:12:55,255 INFO   Read 20M lines, kept 486 pairs
+  Organism: human (chr1-22, X, Y)
+  Loading communities from: /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+  [DEBUG] Loaded 15 communities, 41 arm mappings
+    C1: chr10_q, chr4_q
+    C2: chr10_p, chr18_p
+    C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q
+    C4: chr12_q, chr7_q
+    C5: chr12_p, chr20_q, chr6_p, chr9_p
+    C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q
+    C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p
+    C8: chr15_q
+    C9: chr16_p
+    C10: chr17_p
+    C11: chr1_p, chr5_q, chr6_q, chr8_p
+    C12: chr20_p, chr2_q
+    C13: chr4_p
+    C14: chrX_q, chrY_q
+    C15: chrX_p, chrY_p
+  Supplementary arms (S1-S7): chr11_q, chr14_q, chr18_q, chr2_p, chr3_p, chr5_p, chr8_q
+
+============================================================
+Hi-C Community Validation: HG002_porec
+============================================================
+
+Loading PHR regions from: /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv
+  Sample filter: HG002
+  Per-haplotype mode: maternal/paternal kept separate
+  Defined 77 subtelomeric regions (500kb windows)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_subtelomeric_regions.bed
+
+Loading Hi-C contacts from: /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/porec_output/porec.mcool
+  Resolution: 50kb
+  Contact matrix: 77 arms
+  Arms: chr1_MATERNAL_p, chr1_MATERNAL_q, chr1_PATERNAL_q, chr1_PATERNAL_p, chr2_MATERNAL_q... (77 total)
+  Expanded communities for 41 base arms -> 77 haplotype-arms
+  Non-zero entries: 2578/5929 (43.5%)
+
+Running bootstrap tests (10000 permutations)...
+  C1 (n=4): obs=0.0296, rand=0.0038, ratio=7.9x, p=0.0132 *
+  C2 (n=4): obs=0.0323, rand=0.0038, ratio=8.6x, p=0.0095 **
+  C3 (n=12): obs=0.0137, rand=0.0038, ratio=3.6x, p=0.0282 *
+  C4 (n=4): obs=0.0284, rand=0.0038, ratio=7.6x, p=0.0149 *
+  C5 (n=7): obs=0.0110, rand=0.0037, ratio=2.9x, p=0.0399 *
+  C6 (n=12): obs=0.0492, rand=0.0038, ratio=13.1x, p=0.0000 ***
+  C7 (n=10): obs=0.0175, rand=0.0038, ratio=4.6x, p=0.0218 *
+  C8 (n=2): obs=0.0197, rand=0.0033, ratio=5.9x, p=0.0363 *
+  C9 (n=2): obs=0.0083, rand=0.0033, ratio=2.5x, p=0.0885 
+  C10 (n=2): obs=0.1586, rand=0.0033, ratio=47.5x, p=0.0017 **
+  C11 (n=8): obs=0.0211, rand=0.0037, ratio=5.7x, p=0.0167 *
+  C12 (n=4): obs=0.0438, rand=0.0038, ratio=11.6x, p=0.0068 **
+  C13 (n=2): obs=0.1827, rand=0.0033, ratio=54.7x, p=0.0013 **
+  C14 (n=2): obs=0.0315, rand=0.0033, ratio=9.4x, p=0.0193 *
+  C15 (n=2): obs=0.0667, rand=0.0033, ratio=19.9x, p=0.0070 **
+
+Singleton community analysis...
+  S4 (chr2_p): not in matrix, skipping
+  S1 (chr11_q): not in matrix, skipping
+  S7 (chr8_q): not in matrix, skipping
+  S3 (chr18_q): not in matrix, skipping
+  S6 (chr5_p): not in matrix, skipping
+  S5 (chr3_p): not in matrix, skipping
+  S2 (chr14_q): not in matrix, skipping
+
+Supplementary arms pooled (S_all) bootstrap: 0/7 arms in matrix
+  S_all: <2 arms present, skipping
+
+Global within-community vs between-community test...
+  Within-community mean:  0.0275 (n=256)
+  Between-community mean: 0.0015 (n=2670)
+  Ratio: 18.01x
+  Wilcoxon U=570652.0, p=0.000000
+
+Mantel test: sequence similarity vs Hi-C contact...
+  Distance matrix: 41 arms
+  Aggregated 77 haplotype-arms -> 41 arm-level contacts
+  Mantel rho = 0.4849, p = 0.0000 (n=41 shared arms)
+
+============================================================
+Per-PHR-pair correlation: seq similarity vs 3D proximity
+============================================================
+  Loading cached arm-pair Jaccard: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv
+  [DEBUG] Cache: 803 total pairs, 803 matching contact matrix (233,390,474 seq pairs)
+  [DEBUG] Unique arm pairs: 803
+  [DEBUG] Arm pairs with Hi-C data: 803
+  Spearman rho = 0.4836, p = 2.6374e-48 ***
+  (803 arm pairs, 233,390,474 sequence pairs)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_phr_pair_correlation.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_phr_pair_scatter.pdf
+
+Saving results to /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_community_bootstrap_tests.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_global_test.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_contact_matrix.tsv
+
+Generating visualizations...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_hic_community_heatmap.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_hic_bootstrap_distributions.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_hic_similarity_contact_scatter.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_hic_mds_comparison.pdf
+
+============================================================
+SUMMARY
+============================================================
+
+Significant communities (BH q < 0.05): C1, C2, C3, C4, C5, C6, C7, C8, C10, C11, C12, C13, C14, C15
+  C1: chr10_MATERNAL_q, chr10_PATERNAL_q, chr4_MATERNAL_q, chr4_PATERNAL_q | obs=0.0296 | ratio=7.9x | p=0.0132 | q=0.0278
+  C2: chr10_MATERNAL_p, chr10_PATERNAL_p, chr18_MATERNAL_p, chr18_PATERNAL_p | obs=0.0323 | ratio=8.6x | p=0.0095 | q=0.0237
+  C3: chr11_MATERNAL_p, chr11_PATERNAL_p, chr16_MATERNAL_q, chr16_PATERNAL_q, chr19_MATERNAL_p, chr19_PATERNAL_p, chr3_MATERNAL_q, chr3_PATERNAL_q, chr7_MATERNAL_p, chr7_PATERNAL_p, chr9_MATERNAL_q, chr9_PATERNAL_q | obs=0.0137 | ratio=3.6x | p=0.0282 | q=0.0352
+  C4: chr12_MATERNAL_q, chr12_PATERNAL_q, chr7_MATERNAL_q, chr7_PATERNAL_q | obs=0.0284 | ratio=7.6x | p=0.0149 | q=0.0278
+  C5: chr12_MATERNAL_p, chr12_PATERNAL_p, chr20_PATERNAL_q, chr6_MATERNAL_p, chr6_PATERNAL_p, chr9_MATERNAL_p, chr9_PATERNAL_p | obs=0.0110 | ratio=2.9x | p=0.0399 | q=0.0427
+  C6: chr13_MATERNAL_q, chr13_PATERNAL_q, chr17_MATERNAL_q, chr17_PATERNAL_q, chr19_MATERNAL_q, chr19_PATERNAL_q, chr1_MATERNAL_q, chr1_PATERNAL_q, chr21_MATERNAL_q, chr21_PATERNAL_q, chr22_MATERNAL_q, chr22_PATERNAL_q | obs=0.0492 | ratio=13.1x | p=0.0000 | q=0.0000
+  C7: chr13_MATERNAL_p, chr13_PATERNAL_p, chr14_MATERNAL_p, chr14_PATERNAL_p, chr15_MATERNAL_p, chr15_PATERNAL_p, chr21_MATERNAL_p, chr21_PATERNAL_p, chr22_MATERNAL_p, chr22_PATERNAL_p | obs=0.0175 | ratio=4.6x | p=0.0218 | q=0.0297
+  C8: chr15_MATERNAL_q, chr15_PATERNAL_q | obs=0.0197 | ratio=5.9x | p=0.0363 | q=0.0419
+  C10: chr17_MATERNAL_p, chr17_PATERNAL_p | obs=0.1586 | ratio=47.5x | p=0.0017 | q=0.0085
+  C11: chr1_MATERNAL_p, chr1_PATERNAL_p, chr5_MATERNAL_q, chr5_PATERNAL_q, chr6_MATERNAL_q, chr6_PATERNAL_q, chr8_MATERNAL_p, chr8_PATERNAL_p | obs=0.0211 | ratio=5.7x | p=0.0167 | q=0.0278
+  C12: chr20_MATERNAL_p, chr20_PATERNAL_p, chr2_MATERNAL_q, chr2_PATERNAL_q | obs=0.0438 | ratio=11.6x | p=0.0068 | q=0.0210
+  C13: chr4_MATERNAL_p, chr4_PATERNAL_p | obs=0.1827 | ratio=54.7x | p=0.0013 | q=0.0085
+  C14: chrX_MATERNAL_q, chrY_PATERNAL_q | obs=0.0315 | ratio=9.4x | p=0.0193 | q=0.0290
+  C15: chrX_MATERNAL_p, chrY_PATERNAL_p | obs=0.0667 | ratio=19.9x | p=0.0070 | q=0.0210
+
+Global test: p=0.0000
+Mantel test: rho=0.4849, p=0.0000
+
+Done. Results in: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000
+[2026-11-28T17:12:59+00:00] done: 10 files
+exit status 0 at line 1
+2026-11-28 17:13:03,755 INFO   Read 25M lines, kept 612 pairs
+2026-11-28 17:13:03,822 INFO   Read 25M lines, kept 612 pairs
+2026-11-28 17:13:12,264 INFO   Read 30M lines, kept 736 pairs
+2026-11-28 17:13:12,315 INFO   Read 30M lines, kept 736 pairs
+  Organism: human (chr1-22, X, Y)
+  Loading communities from: /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+  [DEBUG] Loaded 15 communities, 41 arm mappings
+    C1: chr10_q, chr4_q
+    C2: chr10_p, chr18_p
+    C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q
+    C4: chr12_q, chr7_q
+    C5: chr12_p, chr20_q, chr6_p, chr9_p
+    C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q
+    C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p
+    C8: chr15_q
+    C9: chr16_p
+    C10: chr17_p
+    C11: chr1_p, chr5_q, chr6_q, chr8_p
+    C12: chr20_p, chr2_q
+    C13: chr4_p
+    C14: chrX_q, chrY_q
+    C15: chrX_p, chrY_p
+  Supplementary arms (S1-S7): chr11_q, chr14_q, chr18_q, chr2_p, chr3_p, chr5_p, chr8_q
+
+============================================================
+Hi-C Community Validation: HG002_porec
+============================================================
+
+Loading PHR regions from: /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv
+  Sample filter: HG002
+  Per-haplotype mode: maternal/paternal kept separate
+  Defined 77 subtelomeric regions (500kb windows)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_subtelomeric_regions.bed
+
+Loading Hi-C contacts from: /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/porec_output/porec.mcool
+  Resolution: 20kb
+  Contact matrix: 77 arms
+  Arms: chr1_MATERNAL_p, chr1_MATERNAL_q, chr1_PATERNAL_q, chr1_PATERNAL_p, chr2_MATERNAL_q... (77 total)
+  Expanded communities for 41 base arms -> 77 haplotype-arms
+  Non-zero entries: 2450/5929 (41.3%)
+
+Running bootstrap tests (10000 permutations)...
+  C1 (n=4): obs=0.0550, rand=0.0045, ratio=12.2x, p=0.0068 **
+  C2 (n=4): obs=0.0299, rand=0.0045, ratio=6.7x, p=0.0202 *
+  C3 (n=12): obs=0.0178, rand=0.0045, ratio=3.9x, p=0.0123 *
+  C4 (n=4): obs=0.0496, rand=0.0045, ratio=11.0x, p=0.0073 **
+  C5 (n=7): obs=0.0177, rand=0.0045, ratio=3.9x, p=0.0238 *
+  C6 (n=12): obs=0.0344, rand=0.0045, ratio=7.6x, p=0.0000 ***
+  C7 (n=10): obs=0.0398, rand=0.0046, ratio=8.7x, p=0.0000 ***
+  C8 (n=2): obs=0.0346, rand=0.0042, ratio=8.2x, p=0.0222 *
+  C9 (n=2): obs=0.0054, rand=0.0042, ratio=1.3x, p=0.1433 
+  C10 (n=2): obs=0.2247, rand=0.0042, ratio=53.5x, p=0.0019 **
+  C11 (n=8): obs=0.0324, rand=0.0045, ratio=7.2x, p=0.0080 **
+  C12 (n=4): obs=0.0797, rand=0.0045, ratio=17.7x, p=0.0025 **
+  C13 (n=2): obs=0.2443, rand=0.0042, ratio=58.1x, p=0.0017 **
+  C14 (n=2): obs=0.0512, rand=0.0042, ratio=12.2x, p=0.0139 *
+  C15 (n=2): obs=0.1216, rand=0.0042, ratio=28.9x, p=0.0050 **
+
+Singleton community analysis...
+  S3 (chr18_q): not in matrix, skipping
+  S2 (chr14_q): not in matrix, skipping
+  S7 (chr8_q): not in matrix, skipping
+  S5 (chr3_p): not in matrix, skipping
+  S1 (chr11_q): not in matrix, skipping
+  S4 (chr2_p): not in matrix, skipping
+  S6 (chr5_p): not in matrix, skipping
+
+Supplementary arms pooled (S_all) bootstrap: 0/7 arms in matrix
+  S_all: <2 arms present, skipping
+
+Global within-community vs between-community test...
+  Within-community mean:  0.0331 (n=256)
+  Between-community mean: 0.0018 (n=2670)
+  Ratio: 18.36x
+  Wilcoxon U=573296.0, p=0.000000
+
+Mantel test: sequence similarity vs Hi-C contact...
+  Distance matrix: 41 arms
+  Aggregated 77 haplotype-arms -> 41 arm-level contacts
+  Mantel rho = 0.4743, p = 0.0000 (n=41 shared arms)
+
+============================================================
+Per-PHR-pair correlation: seq similarity vs 3D proximity
+============================================================
+  Loading cached arm-pair Jaccard: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv
+  [DEBUG] Cache: 803 total pairs, 803 matching contact matrix (233,390,474 seq pairs)
+  [DEBUG] Unique arm pairs: 803
+  [DEBUG] Arm pairs with Hi-C data: 803
+  Spearman rho = 0.4744, p = 2.7222e-46 ***
+  (803 arm pairs, 233,390,474 sequence pairs)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_phr_pair_correlation.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_phr_pair_scatter.pdf
+
+Saving results to /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_community_bootstrap_tests.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_global_test.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_contact_matrix.tsv
+
+Generating visualizations...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_hic_community_heatmap.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_hic_bootstrap_distributions.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_hic_similarity_contact_scatter.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_hic_mds_comparison.pdf
+
+============================================================
+SUMMARY
+============================================================
+
+Significant communities (BH q < 0.05): C1, C2, C3, C4, C5, C6, C7, C8, C10, C11, C12, C13, C14, C15
+  C1: chr10_MATERNAL_q, chr10_PATERNAL_q, chr4_MATERNAL_q, chr4_PATERNAL_q | obs=0.0550 | ratio=12.2x | p=0.0068 | q=0.0133
+  C2: chr10_MATERNAL_p, chr10_PATERNAL_p, chr18_MATERNAL_p, chr18_PATERNAL_p | obs=0.0299 | ratio=6.7x | p=0.0202 | q=0.0252
+  C3: chr11_MATERNAL_p, chr11_PATERNAL_p, chr16_MATERNAL_q, chr16_PATERNAL_q, chr19_MATERNAL_p, chr19_PATERNAL_p, chr3_MATERNAL_q, chr3_PATERNAL_q, chr7_MATERNAL_p, chr7_PATERNAL_p, chr9_MATERNAL_q, chr9_PATERNAL_q | obs=0.0178 | ratio=3.9x | p=0.0123 | q=0.0185
+  C4: chr12_MATERNAL_q, chr12_PATERNAL_q, chr7_MATERNAL_q, chr7_PATERNAL_q | obs=0.0496 | ratio=11.0x | p=0.0073 | q=0.0133
+  C5: chr12_MATERNAL_p, chr12_PATERNAL_p, chr20_PATERNAL_q, chr6_MATERNAL_p, chr6_PATERNAL_p, chr9_MATERNAL_p, chr9_PATERNAL_p | obs=0.0177 | ratio=3.9x | p=0.0238 | q=0.0255
+  C6: chr13_MATERNAL_q, chr13_PATERNAL_q, chr17_MATERNAL_q, chr17_PATERNAL_q, chr19_MATERNAL_q, chr19_PATERNAL_q, chr1_MATERNAL_q, chr1_PATERNAL_q, chr21_MATERNAL_q, chr21_PATERNAL_q, chr22_MATERNAL_q, chr22_PATERNAL_q | obs=0.0344 | ratio=7.6x | p=0.0000 | q=0.0000
+  C7: chr13_MATERNAL_p, chr13_PATERNAL_p, chr14_MATERNAL_p, chr14_PATERNAL_p, chr15_MATERNAL_p, chr15_PATERNAL_p, chr21_MATERNAL_p, chr21_PATERNAL_p, chr22_MATERNAL_p, chr22_PATERNAL_p | obs=0.0398 | ratio=8.7x | p=0.0000 | q=0.0000
+  C8: chr15_MATERNAL_q, chr15_PATERNAL_q | obs=0.0346 | ratio=8.2x | p=0.0222 | q=0.0255
+  C10: chr17_MATERNAL_p, chr17_PATERNAL_p | obs=0.2247 | ratio=53.5x | p=0.0019 | q=0.0071
+  C11: chr1_MATERNAL_p, chr1_PATERNAL_p, chr5_MATERNAL_q, chr5_PATERNAL_q, chr6_MATERNAL_q, chr6_PATERNAL_q, chr8_MATERNAL_p, chr8_PATERNAL_p | obs=0.0324 | ratio=7.2x | p=0.0080 | q=0.0133
+  C12: chr20_MATERNAL_p, chr20_PATERNAL_p, chr2_MATERNAL_q, chr2_PATERNAL_q | obs=0.0797 | ratio=17.7x | p=0.0025 | q=0.0075
+  C13: chr4_MATERNAL_p, chr4_PATERNAL_p | obs=0.2443 | ratio=58.1x | p=0.0017 | q=0.0071
+  C14: chrX_MATERNAL_q, chrY_PATERNAL_q | obs=0.0512 | ratio=12.2x | p=0.0139 | q=0.0190
+  C15: chrX_MATERNAL_p, chrY_PATERNAL_p | obs=0.1216 | ratio=28.9x | p=0.0050 | q=0.0125
+
+Global test: p=0.0000
+Mantel test: rho=0.4743, p=0.0000
+
+Done. Results in: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000
+[2026-11-28T17:13:16+00:00] done: 10 files
+exit status 0 at line 1
+2026-11-28 17:13:20,781 INFO   Read 35M lines, kept 859 pairs
+2026-11-28 17:13:20,803 INFO   Read 35M lines, kept 859 pairs
+2026-11-28 17:13:29,321 INFO   Read 40M lines, kept 981 pairs
+2026-11-28 17:13:29,331 INFO   Read 40M lines, kept 981 pairs
+2026-11-28 17:13:37,843 INFO   Read 45M lines, kept 1099 pairs
+2026-11-28 17:13:37,850 INFO   Read 45M lines, kept 1099 pairs
+2026-11-28 17:13:46,344 INFO   Read 50M lines, kept 1217 pairs
+2026-11-28 17:13:46,364 INFO   Read 50M lines, kept 1217 pairs
+2026-11-28 17:13:54,876 INFO   Read 55M lines, kept 1338 pairs
+2026-11-28 17:13:54,883 INFO   Read 55M lines, kept 1338 pairs
+2026-11-28 17:14:03,394 INFO   Read 60M lines, kept 1459 pairs
+2026-11-28 17:14:03,408 INFO   Read 60M lines, kept 1459 pairs
+2026-11-28 17:14:11,899 INFO   Read 65M lines, kept 1578 pairs
+2026-11-28 17:14:11,907 INFO   Read 65M lines, kept 1578 pairs
+2026-11-28 17:14:20,425 INFO   Read 70M lines, kept 1699 pairs
+2026-11-28 17:14:20,428 INFO   Read 70M lines, kept 1699 pairs
+2026-11-28 17:14:28,806 INFO   Read 75M lines, kept 1817 pairs
+2026-11-28 17:14:28,842 INFO   Read 75M lines, kept 1817 pairs
+2026-11-28 17:14:37,117 INFO   Read 80M lines, kept 1937 pairs
+2026-11-28 17:14:37,188 INFO   Read 80M lines, kept 1937 pairs
+2026-11-28 17:14:45,384 INFO   Read 85M lines, kept 2057 pairs
+2026-11-28 17:14:45,541 INFO   Read 85M lines, kept 2057 pairs
+2026-11-28 17:14:53,608 INFO   Read 90M lines, kept 2177 pairs
+2026-11-28 17:14:53,876 INFO   Read 90M lines, kept 2177 pairs
+2026-11-28 17:15:01,888 INFO   Read 95M lines, kept 2299 pairs
+2026-11-28 17:15:02,237 INFO   Read 95M lines, kept 2299 pairs
+2026-11-28 17:15:10,160 INFO   Read 100M lines, kept 2419 pairs
+2026-11-28 17:15:10,589 INFO   Read 100M lines, kept 2419 pairs
+2026-11-28 17:15:18,437 INFO   Read 105M lines, kept 2535 pairs
+2026-11-28 17:15:18,933 INFO   Read 105M lines, kept 2535 pairs
+2026-11-28 17:15:26,722 INFO   Read 110M lines, kept 2656 pairs
+2026-11-28 17:15:27,267 INFO   Read 110M lines, kept 2656 pairs
+2026-11-28 17:15:34,983 INFO   Read 115M lines, kept 2780 pairs
+2026-11-28 17:15:35,553 INFO   Read 115M lines, kept 2780 pairs
+2026-11-28 17:15:43,255 INFO   Read 120M lines, kept 2904 pairs
+2026-11-28 17:15:43,856 INFO   Read 120M lines, kept 2904 pairs
+2026-11-28 17:15:51,543 INFO   Read 125M lines, kept 3029 pairs
+2026-11-28 17:15:52,173 INFO   Read 125M lines, kept 3029 pairs
+2026-11-28 17:15:59,840 INFO   Read 130M lines, kept 3153 pairs
+2026-11-28 17:16:00,464 INFO   Read 130M lines, kept 3153 pairs
+2026-11-28 17:16:08,096 INFO   Read 135M lines, kept 3273 pairs
+2026-11-28 17:16:08,772 INFO   Read 135M lines, kept 3273 pairs
+2026-11-28 17:16:16,373 INFO   Read 140M lines, kept 3394 pairs
+2026-11-28 17:16:17,063 INFO   Read 140M lines, kept 3394 pairs
+2026-11-28 17:16:24,648 INFO   Read 145M lines, kept 3517 pairs
+2026-11-28 17:16:25,375 INFO   Read 145M lines, kept 3517 pairs
+2026-11-28 17:16:32,946 INFO   Read 150M lines, kept 3641 pairs
+2026-11-28 17:16:33,718 INFO   Read 150M lines, kept 3641 pairs
+2026-11-28 17:16:41,270 INFO   Read 155M lines, kept 3766 pairs
+2026-11-28 17:16:42,058 INFO   Read 155M lines, kept 3766 pairs
+2026-11-28 17:16:49,596 INFO   Read 160M lines, kept 3889 pairs
+2026-11-28 17:16:50,393 INFO   Read 160M lines, kept 3889 pairs
+2026-11-28 17:16:57,859 INFO   Read 165M lines, kept 4009 pairs
+2026-11-28 17:16:58,739 INFO   Read 165M lines, kept 4009 pairs
+2026-11-28 17:17:06,144 INFO   Read 170M lines, kept 4124 pairs
+2026-11-28 17:17:07,104 INFO   Read 170M lines, kept 4124 pairs
+2026-11-28 17:17:14,452 INFO   Read 175M lines, kept 4246 pairs
+2026-11-28 17:17:15,441 INFO   Read 175M lines, kept 4246 pairs
+2026-11-28 17:17:22,741 INFO   Read 180M lines, kept 4367 pairs
+2026-11-28 17:17:23,769 INFO   Read 180M lines, kept 4367 pairs
+2026-11-28 17:17:31,046 INFO   Read 185M lines, kept 4487 pairs
+2026-11-28 17:17:32,120 INFO   Read 185M lines, kept 4487 pairs
+2026-11-28 17:17:39,338 INFO   Read 190M lines, kept 4608 pairs
+2026-11-28 17:17:40,451 INFO   Read 190M lines, kept 4608 pairs
+2026-11-28 17:17:47,632 INFO   Read 195M lines, kept 4728 pairs
+2026-11-28 17:17:48,778 INFO   Read 195M lines, kept 4728 pairs
+2026-11-28 17:17:55,914 INFO   Read 200M lines, kept 4845 pairs
+2026-11-28 17:17:57,102 INFO   Read 200M lines, kept 4845 pairs
+2026-11-28 17:18:04,174 INFO   Read 205M lines, kept 4965 pairs
+2026-11-28 17:18:05,444 INFO   Read 205M lines, kept 4965 pairs
+2026-11-28 17:18:12,422 INFO   Read 210M lines, kept 5087 pairs
+2026-11-28 17:18:13,773 INFO   Read 210M lines, kept 5087 pairs
+2026-11-28 17:18:20,701 INFO   Read 215M lines, kept 5207 pairs
+2026-11-28 17:18:22,073 INFO   Read 215M lines, kept 5207 pairs
+2026-11-28 17:18:28,968 INFO   Read 220M lines, kept 5328 pairs
+2026-11-28 17:18:30,361 INFO   Read 220M lines, kept 5328 pairs
+2026-11-28 17:18:37,248 INFO   Read 225M lines, kept 5445 pairs
+2026-11-28 17:18:38,655 INFO   Read 225M lines, kept 5445 pairs
+2026-11-28 17:18:45,562 INFO   Read 230M lines, kept 5564 pairs
+2026-11-28 17:18:46,946 INFO   Read 230M lines, kept 5564 pairs
+2026-11-28 17:18:53,842 INFO   Read 235M lines, kept 5686 pairs
+2026-11-28 17:18:55,244 INFO   Read 235M lines, kept 5686 pairs
+2026-11-28 17:19:02,117 INFO   Read 240M lines, kept 5809 pairs
+2026-11-28 17:19:03,540 INFO   Read 240M lines, kept 5809 pairs
+2026-11-28 17:19:10,058 INFO   Loaded 5929 pairs from 244797316 total lines
+2026-11-28 17:19:10,058 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 17:19:11,513 INFO   Loaded 5929 pairs from 244797316 total lines
+2026-11-28 17:19:11,513 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 17:19:20,046 INFO   Processing sequence 20/77 (HG002#1#chr20:2205-102205_chr20_parm), 1230 inter-chr pairs so far
+2026-11-28 17:19:25,682 INFO   Processing sequence 20/77 (HG002#1#chr20:2205-102205_chr20_parm), 1230 inter-chr pairs so far
+2026-11-28 17:19:26,460 INFO   Processing sequence 40/77 (HG002#2#chr10:135722511-135897510_chr10_qarm), 2142 inter-chr pairs so far
+2026-11-28 17:19:30,200 INFO   Processing sequence 60/77 (HG002#2#chr21:1966-501966_chr21_parm), 2684 inter-chr pairs so far
+2026-11-28 17:19:31,205 INFO   Total inter-chromosomal pairs: 2830
+2026-11-28 17:19:31,205 INFO Step 5: Computing correlation and writing output
+2026-11-28 17:19:31,228 INFO   Wrote 2830 pairs to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_porec_50000bp_seqlevel.tsv
+2026-11-28 17:19:31,230 INFO   Spearman (all 2830 pairs): rho=0.3817, p=7.71e-99
+2026-11-28 17:19:31,231 INFO   Spearman (nonzero Jaccard, 2202 pairs): rho=0.4316, p=1.38e-100
+2026-11-28 17:19:31,233 INFO   Spearman (nonzero contact, 1245 pairs): rho=0.5017, p=2.56e-80
+2026-11-28 17:19:31,233 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_porec_50000bp_seqlevel_summary.tsv
+2026-11-28 17:19:31,233 INFO Step 6: Generating scatter plot
+2026-11-28 17:19:32,093 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_porec_50000bp_seqlevel_scatter.pdf
+2026-11-28 17:19:32,093 INFO Done.
+2026-11-28 17:19:37,360 INFO   Processing sequence 40/77 (HG002#2#chr10:135722511-135897510_chr10_qarm), 2142 inter-chr pairs so far
+2026-11-28 17:19:44,209 INFO   Processing sequence 60/77 (HG002#2#chr21:1966-501966_chr21_parm), 2684 inter-chr pairs so far
+2026-11-28 17:19:46,067 INFO   Total inter-chromosomal pairs: 2830
+2026-11-28 17:19:46,067 INFO Step 5: Computing correlation and writing output
+2026-11-28 17:19:46,090 INFO   Wrote 2830 pairs to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_porec_20000bp_seqlevel.tsv
+2026-11-28 17:19:46,091 INFO   Spearman (all 2830 pairs): rho=0.3762, p=7.65e-96
+2026-11-28 17:19:46,093 INFO   Spearman (nonzero Jaccard, 2202 pairs): rho=0.4380, p=7.07e-104
+2026-11-28 17:19:46,095 INFO   Spearman (nonzero contact, 1180 pairs): rho=0.5293, p=3.47e-86
+2026-11-28 17:19:46,095 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_porec_20000bp_seqlevel_summary.tsv
+2026-11-28 17:19:46,095 INFO Step 6: Generating scatter plot
+2026-11-28 17:19:46,959 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_porec_20000bp_seqlevel_scatter.pdf
+2026-11-28 17:19:46,959 INFO Done.
+[2026-11-28T17:19:47+00:00] HG002_cifi 50000: contact statistics
+[2026-11-28T17:19:47+00:00] HG002_cifi 50000: per-pair table
+[2026-11-28T17:19:47+00:00] HG002_cifi 20000: contact statistics
+[2026-11-28T17:19:47+00:00] HG002_cifi 20000: per-pair table
+2026-11-28 17:19:48,964 INFO Step 1: Reading sequence universe from /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai
+2026-11-28 17:19:48,977 INFO   77 sequences mapped to cooler coordinates
+2026-11-28 17:19:48,977 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/cifi_output/cifi.mcool
+2026-11-28 17:19:48,981 INFO Step 1: Reading sequence universe from /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai
+2026-11-28 17:19:48,994 INFO   77 sequences mapped to cooler coordinates
+2026-11-28 17:19:48,994 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/cifi_output/cifi.mcool
+[2026-11-28T17:19:47+00:00] octopus02; 3.12.12 0.10.4 1.26.4 1.17.0 3.0.0 1.8.0; script md5 a65ca4ef05e85e6c14e7cd860c2d40e2; SIM_TSV /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; PHR_TSV /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv; SEQ_COMMS /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; ARM_DIST /scratch/guarracino/pggb_clean28/cascade/arm_dist_matrix.tsv
+[2026-11-28T17:19:47+00:00] octopus02; 3.12.12 0.10.4 1.26.4 1.17.0 3.0.0 1.8.0; script md5 a65ca4ef05e85e6c14e7cd860c2d40e2; SIM_TSV /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; PHR_TSV /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv; SEQ_COMMS /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; ARM_DIST /scratch/guarracino/pggb_clean28/cascade/arm_dist_matrix.tsv
+2026-11-28 17:19:49,091 INFO   Cooler has 47 chromosomes, resolution 50000 bp
+2026-11-28 17:19:49,091 INFO   77 sequences have valid cooler coordinates (from 77 total)
+2026-11-28 17:19:49,091 INFO Step 3: Loading similarity matrix
+2026-11-28 17:19:49,092 INFO Loading similarity matrix from /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+2026-11-28 17:19:49,094 INFO   Cooler has 47 chromosomes, resolution 20000 bp
+2026-11-28 17:19:49,095 INFO   77 sequences have valid cooler coordinates (from 77 total)
+2026-11-28 17:19:49,095 INFO Step 3: Loading similarity matrix
+2026-11-28 17:19:49,095 INFO Loading similarity matrix from /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+2026-11-28 17:19:57,546 INFO   Read 5M lines, kept 123 pairs
+2026-11-28 17:19:57,588 INFO   Read 5M lines, kept 123 pairs
+2026-11-28 17:20:06,019 INFO   Read 10M lines, kept 245 pairs
+2026-11-28 17:20:06,030 INFO   Read 10M lines, kept 245 pairs
+2026-11-28 17:20:14,484 INFO   Read 15M lines, kept 365 pairs
+2026-11-28 17:20:14,511 INFO   Read 15M lines, kept 365 pairs
+2026-11-28 17:20:22,960 INFO   Read 20M lines, kept 486 pairs
+2026-11-28 17:20:23,021 INFO   Read 20M lines, kept 486 pairs
+  Organism: human (chr1-22, X, Y)
+  Loading communities from: /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+  [DEBUG] Loaded 15 communities, 41 arm mappings
+    C1: chr10_q, chr4_q
+    C2: chr10_p, chr18_p
+    C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q
+    C4: chr12_q, chr7_q
+    C5: chr12_p, chr20_q, chr6_p, chr9_p
+    C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q
+    C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p
+    C8: chr15_q
+    C9: chr16_p
+    C10: chr17_p
+    C11: chr1_p, chr5_q, chr6_q, chr8_p
+    C12: chr20_p, chr2_q
+    C13: chr4_p
+    C14: chrX_q, chrY_q
+    C15: chrX_p, chrY_p
+  Supplementary arms (S1-S7): chr11_q, chr14_q, chr18_q, chr2_p, chr3_p, chr5_p, chr8_q
+
+============================================================
+Hi-C Community Validation: HG002_cifi
+============================================================
+
+Loading PHR regions from: /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv
+  Sample filter: HG002
+  Per-haplotype mode: maternal/paternal kept separate
+  Defined 77 subtelomeric regions (500kb windows)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_subtelomeric_regions.bed
+
+Loading Hi-C contacts from: /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/cifi_output/cifi.mcool
+  Resolution: 50kb
+  Contact matrix: 77 arms
+  Arms: chr1_MATERNAL_p, chr1_MATERNAL_q, chr1_PATERNAL_q, chr1_PATERNAL_p, chr2_MATERNAL_q... (77 total)
+  Expanded communities for 41 base arms -> 77 haplotype-arms
+  Non-zero entries: 642/5929 (10.8%)
+
+Running bootstrap tests (10000 permutations)...
+  C1 (n=4): obs=0.0331, rand=0.0025, ratio=13.3x, p=0.0093 **
+  C2 (n=4): obs=0.0362, rand=0.0025, ratio=14.6x, p=0.0087 **
+  C3 (n=12): obs=0.0193, rand=0.0024, ratio=7.9x, p=0.0044 **
+  C4 (n=4): obs=0.0489, rand=0.0025, ratio=19.7x, p=0.0042 **
+  C5 (n=7): obs=0.0064, rand=0.0025, ratio=2.6x, p=0.0858 
+  C6 (n=12): obs=0.0282, rand=0.0024, ratio=11.6x, p=0.0000 ***
+  C7 (n=10): obs=0.0090, rand=0.0024, ratio=3.7x, p=0.0219 *
+  C8 (n=2): obs=0.0059, rand=0.0022, ratio=2.7x, p=0.0608 
+  C9 (n=2): obs=0.0142, rand=0.0022, ratio=6.5x, p=0.0332 *
+  C10 (n=2): obs=0.0000, rand=0.0022, ratio=0.0x, p=1.0000 
+  C11 (n=8): obs=0.0180, rand=0.0024, ratio=7.3x, p=0.0094 **
+  C12 (n=4): obs=0.0546, rand=0.0025, ratio=22.0x, p=0.0040 **
+  C13 (n=2): obs=0.0000, rand=0.0022, ratio=0.0x, p=1.0000 
+  C14 (n=2): obs=0.0270, rand=0.0022, ratio=12.3x, p=0.0199 *
+  C15 (n=2): obs=0.0402, rand=0.0022, ratio=18.3x, p=0.0132 *
+
+Singleton community analysis...
+  S5 (chr3_p): not in matrix, skipping
+  S3 (chr18_q): not in matrix, skipping
+  S4 (chr2_p): not in matrix, skipping
+  S1 (chr11_q): not in matrix, skipping
+  S6 (chr5_p): not in matrix, skipping
+  S7 (chr8_q): not in matrix, skipping
+  S2 (chr14_q): not in matrix, skipping
+
+Supplementary arms pooled (S_all) bootstrap: 0/7 arms in matrix
+  S_all: <2 arms present, skipping
+
+Global within-community vs between-community test...
+  Within-community mean:  0.0207 (n=256)
+  Between-community mean: 0.0007 (n=2670)
+  Ratio: 27.79x
+  Wilcoxon U=469361.0, p=0.000000
+
+Mantel test: sequence similarity vs Hi-C contact...
+  Distance matrix: 41 arms
+  Aggregated 77 haplotype-arms -> 41 arm-level contacts
+  Mantel rho = 0.3056, p = 0.0000 (n=41 shared arms)
+
+============================================================
+Per-PHR-pair correlation: seq similarity vs 3D proximity
+============================================================
+  Loading cached arm-pair Jaccard: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv
+  [DEBUG] Cache: 803 total pairs, 803 matching contact matrix (233,390,474 seq pairs)
+  [DEBUG] Unique arm pairs: 803
+  [DEBUG] Arm pairs with Hi-C data: 803
+  Spearman rho = 0.3021, p = 2.0816e-18 ***
+  (803 arm pairs, 233,390,474 sequence pairs)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_phr_pair_correlation.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_phr_pair_scatter.pdf
+
+Saving results to /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_community_bootstrap_tests.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_global_test.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_contact_matrix.tsv
+
+Generating visualizations...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_hic_community_heatmap.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_hic_bootstrap_distributions.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_hic_similarity_contact_scatter.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_hic_mds_comparison.pdf
+
+============================================================
+SUMMARY
+============================================================
+
+Significant communities (BH q < 0.05): C1, C2, C3, C4, C6, C7, C9, C11, C12, C14, C15
+  C1: chr10_MATERNAL_q, chr10_PATERNAL_q, chr4_MATERNAL_q, chr4_PATERNAL_q | obs=0.0331 | ratio=13.3x | p=0.0093 | q=0.0201
+  C2: chr10_MATERNAL_p, chr10_PATERNAL_p, chr18_MATERNAL_p, chr18_PATERNAL_p | obs=0.0362 | ratio=14.6x | p=0.0087 | q=0.0201
+  C3: chr11_MATERNAL_p, chr11_PATERNAL_p, chr16_MATERNAL_q, chr16_PATERNAL_q, chr19_MATERNAL_p, chr19_PATERNAL_p, chr3_MATERNAL_q, chr3_PATERNAL_q, chr7_MATERNAL_p, chr7_PATERNAL_p, chr9_MATERNAL_q, chr9_PATERNAL_q | obs=0.0193 | ratio=7.9x | p=0.0044 | q=0.0165
+  C4: chr12_MATERNAL_q, chr12_PATERNAL_q, chr7_MATERNAL_q, chr7_PATERNAL_q | obs=0.0489 | ratio=19.7x | p=0.0042 | q=0.0165
+  C6: chr13_MATERNAL_q, chr13_PATERNAL_q, chr17_MATERNAL_q, chr17_PATERNAL_q, chr19_MATERNAL_q, chr19_PATERNAL_q, chr1_MATERNAL_q, chr1_PATERNAL_q, chr21_MATERNAL_q, chr21_PATERNAL_q, chr22_MATERNAL_q, chr22_PATERNAL_q | obs=0.0282 | ratio=11.6x | p=0.0000 | q=0.0000
+  C7: chr13_MATERNAL_p, chr13_PATERNAL_p, chr14_MATERNAL_p, chr14_PATERNAL_p, chr15_MATERNAL_p, chr15_PATERNAL_p, chr21_MATERNAL_p, chr21_PATERNAL_p, chr22_MATERNAL_p, chr22_PATERNAL_p | obs=0.0090 | ratio=3.7x | p=0.0219 | q=0.0329
+  C9: chr16_MATERNAL_p, chr16_PATERNAL_p | obs=0.0142 | ratio=6.5x | p=0.0332 | q=0.0453
+  C11: chr1_MATERNAL_p, chr1_PATERNAL_p, chr5_MATERNAL_q, chr5_PATERNAL_q, chr6_MATERNAL_q, chr6_PATERNAL_q, chr8_MATERNAL_p, chr8_PATERNAL_p | obs=0.0180 | ratio=7.3x | p=0.0094 | q=0.0201
+  C12: chr20_MATERNAL_p, chr20_PATERNAL_p, chr2_MATERNAL_q, chr2_PATERNAL_q | obs=0.0546 | ratio=22.0x | p=0.0040 | q=0.0165
+  C14: chrX_MATERNAL_q, chrY_PATERNAL_q | obs=0.0270 | ratio=12.3x | p=0.0199 | q=0.0329
+  C15: chrX_MATERNAL_p, chrY_PATERNAL_p | obs=0.0402 | ratio=18.3x | p=0.0132 | q=0.0248
+
+Global test: p=0.0000
+Mantel test: rho=0.3056, p=0.0000
+
+Done. Results in: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000
+[2026-11-28T17:20:26+00:00] done: 10 files
+exit status 0 at line 1
+2026-11-28 17:20:31,282 INFO   Read 25M lines, kept 612 pairs
+2026-11-28 17:20:31,461 INFO   Read 25M lines, kept 612 pairs
+2026-11-28 17:20:39,601 INFO   Read 30M lines, kept 736 pairs
+2026-11-28 17:20:39,881 INFO   Read 30M lines, kept 736 pairs
+  Organism: human (chr1-22, X, Y)
+  Loading communities from: /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+  [DEBUG] Loaded 15 communities, 41 arm mappings
+    C1: chr10_q, chr4_q
+    C2: chr10_p, chr18_p
+    C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q
+    C4: chr12_q, chr7_q
+    C5: chr12_p, chr20_q, chr6_p, chr9_p
+    C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q
+    C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p
+    C8: chr15_q
+    C9: chr16_p
+    C10: chr17_p
+    C11: chr1_p, chr5_q, chr6_q, chr8_p
+    C12: chr20_p, chr2_q
+    C13: chr4_p
+    C14: chrX_q, chrY_q
+    C15: chrX_p, chrY_p
+  Supplementary arms (S1-S7): chr11_q, chr14_q, chr18_q, chr2_p, chr3_p, chr5_p, chr8_q
+
+============================================================
+Hi-C Community Validation: HG002_cifi
+============================================================
+
+Loading PHR regions from: /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv
+  Sample filter: HG002
+  Per-haplotype mode: maternal/paternal kept separate
+  Defined 77 subtelomeric regions (500kb windows)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_subtelomeric_regions.bed
+
+Loading Hi-C contacts from: /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/cifi_output/cifi.mcool
+  Resolution: 20kb
+  Contact matrix: 77 arms
+  Arms: chr1_MATERNAL_p, chr1_MATERNAL_q, chr1_PATERNAL_q, chr1_PATERNAL_p, chr2_MATERNAL_q... (77 total)
+  Expanded communities for 41 base arms -> 77 haplotype-arms
+  Non-zero entries: 590/5929 (10.0%)
+  WARNING: Very sparse matrix. Results may be unreliable.
+
+Running bootstrap tests (10000 permutations)...
+  C1 (n=4): obs=0.0437, rand=0.0063, ratio=6.9x, p=0.0328 *
+  C2 (n=4): obs=0.1212, rand=0.0063, ratio=19.2x, p=0.0050 **
+  C3 (n=12): obs=0.0510, rand=0.0062, ratio=8.3x, p=0.0000 ***
+  C4 (n=4): obs=0.0903, rand=0.0063, ratio=14.3x, p=0.0055 **
+  C5 (n=7): obs=0.0398, rand=0.0062, ratio=6.4x, p=0.0176 *
+  C6 (n=12): obs=0.0366, rand=0.0062, ratio=5.9x, p=0.0001 ***
+  C7 (n=10): obs=0.0377, rand=0.0061, ratio=6.2x, p=0.0009 ***
+  C8 (n=2): obs=0.0348, rand=0.0058, ratio=6.0x, p=0.0371 *
+  C9 (n=2): obs=0.0087, rand=0.0058, ratio=1.5x, p=0.0764 
+  C10 (n=2): obs=0.0000, rand=0.0058, ratio=0.0x, p=1.0000 
+  C11 (n=8): obs=0.0567, rand=0.0062, ratio=9.2x, p=0.0004 ***
+  C12 (n=4): obs=0.1654, rand=0.0063, ratio=26.3x, p=0.0048 **
+  C13 (n=2): obs=0.0000, rand=0.0058, ratio=0.0x, p=1.0000 
+  C14 (n=2): obs=0.1018, rand=0.0058, ratio=17.6x, p=0.0141 *
+  C15 (n=2): obs=0.1353, rand=0.0058, ratio=23.4x, p=0.0105 *
+
+Singleton community analysis...
+  S7 (chr8_q): not in matrix, skipping
+  S3 (chr18_q): not in matrix, skipping
+  S4 (chr2_p): not in matrix, skipping
+  S2 (chr14_q): not in matrix, skipping
+  S6 (chr5_p): not in matrix, skipping
+  S1 (chr11_q): not in matrix, skipping
+  S5 (chr3_p): not in matrix, skipping
+
+Supplementary arms pooled (S_all) bootstrap: 0/7 arms in matrix
+  S_all: <2 arms present, skipping
+
+Global within-community vs between-community test...
+  Within-community mean:  0.0496 (n=256)
+  Between-community mean: 0.0020 (n=2670)
+  Ratio: 24.31x
+  Wilcoxon U=468863.0, p=0.000000
+
+Mantel test: sequence similarity vs Hi-C contact...
+  Distance matrix: 41 arms
+  Aggregated 77 haplotype-arms -> 41 arm-level contacts
+  Mantel rho = 0.3185, p = 0.0000 (n=41 shared arms)
+
+============================================================
+Per-PHR-pair correlation: seq similarity vs 3D proximity
+============================================================
+  Loading cached arm-pair Jaccard: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv
+  [DEBUG] Cache: 803 total pairs, 803 matching contact matrix (233,390,474 seq pairs)
+  [DEBUG] Unique arm pairs: 803
+  [DEBUG] Arm pairs with Hi-C data: 803
+  Spearman rho = 0.3155, p = 5.0760e-20 ***
+  (803 arm pairs, 233,390,474 sequence pairs)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_phr_pair_correlation.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_phr_pair_scatter.pdf
+
+Saving results to /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_community_bootstrap_tests.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_global_test.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_contact_matrix.tsv
+
+Generating visualizations...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_hic_community_heatmap.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_hic_bootstrap_distributions.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_hic_similarity_contact_scatter.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_hic_mds_comparison.pdf
+
+============================================================
+SUMMARY
+============================================================
+
+Significant communities (BH q < 0.05): C1, C2, C3, C4, C5, C6, C7, C8, C11, C12, C14, C15
+  C1: chr10_MATERNAL_q, chr10_PATERNAL_q, chr4_MATERNAL_q, chr4_PATERNAL_q | obs=0.0437 | ratio=6.9x | p=0.0328 | q=0.0447
+  C2: chr10_MATERNAL_p, chr10_PATERNAL_p, chr18_MATERNAL_p, chr18_PATERNAL_p | obs=0.1212 | ratio=19.2x | p=0.0050 | q=0.0118
+  C3: chr11_MATERNAL_p, chr11_PATERNAL_p, chr16_MATERNAL_q, chr16_PATERNAL_q, chr19_MATERNAL_p, chr19_PATERNAL_p, chr3_MATERNAL_q, chr3_PATERNAL_q, chr7_MATERNAL_p, chr7_PATERNAL_p, chr9_MATERNAL_q, chr9_PATERNAL_q | obs=0.0510 | ratio=8.3x | p=0.0000 | q=0.0000
+  C4: chr12_MATERNAL_q, chr12_PATERNAL_q, chr7_MATERNAL_q, chr7_PATERNAL_q | obs=0.0903 | ratio=14.3x | p=0.0055 | q=0.0118
+  C5: chr12_MATERNAL_p, chr12_PATERNAL_p, chr20_PATERNAL_q, chr6_MATERNAL_p, chr6_PATERNAL_p, chr9_MATERNAL_p, chr9_PATERNAL_p | obs=0.0398 | ratio=6.4x | p=0.0176 | q=0.0264
+  C6: chr13_MATERNAL_q, chr13_PATERNAL_q, chr17_MATERNAL_q, chr17_PATERNAL_q, chr19_MATERNAL_q, chr19_PATERNAL_q, chr1_MATERNAL_q, chr1_PATERNAL_q, chr21_MATERNAL_q, chr21_PATERNAL_q, chr22_MATERNAL_q, chr22_PATERNAL_q | obs=0.0366 | ratio=5.9x | p=0.0001 | q=0.0008
+  C7: chr13_MATERNAL_p, chr13_PATERNAL_p, chr14_MATERNAL_p, chr14_PATERNAL_p, chr15_MATERNAL_p, chr15_PATERNAL_p, chr21_MATERNAL_p, chr21_PATERNAL_p, chr22_MATERNAL_p, chr22_PATERNAL_p | obs=0.0377 | ratio=6.2x | p=0.0009 | q=0.0034
+  C8: chr15_MATERNAL_q, chr15_PATERNAL_q | obs=0.0348 | ratio=6.0x | p=0.0371 | q=0.0464
+  C11: chr1_MATERNAL_p, chr1_PATERNAL_p, chr5_MATERNAL_q, chr5_PATERNAL_q, chr6_MATERNAL_q, chr6_PATERNAL_q, chr8_MATERNAL_p, chr8_PATERNAL_p | obs=0.0567 | ratio=9.2x | p=0.0004 | q=0.0020
+  C12: chr20_MATERNAL_p, chr20_PATERNAL_p, chr2_MATERNAL_q, chr2_PATERNAL_q | obs=0.1654 | ratio=26.3x | p=0.0048 | q=0.0118
+  C14: chrX_MATERNAL_q, chrY_PATERNAL_q | obs=0.1018 | ratio=17.6x | p=0.0141 | q=0.0235
+  C15: chrX_MATERNAL_p, chrY_PATERNAL_p | obs=0.1353 | ratio=23.4x | p=0.0105 | q=0.0197
+
+Global test: p=0.0000
+Mantel test: rho=0.3185, p=0.0000
+
+Done. Results in: /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000
+[2026-11-28T17:20:42+00:00] done: 10 files
+exit status 0 at line 1
+2026-11-28 17:20:47,957 INFO   Read 35M lines, kept 859 pairs
+2026-11-28 17:20:48,324 INFO   Read 35M lines, kept 859 pairs
+2026-11-28 17:20:56,290 INFO   Read 40M lines, kept 981 pairs
+2026-11-28 17:20:56,723 INFO   Read 40M lines, kept 981 pairs
+2026-11-28 17:21:04,615 INFO   Read 45M lines, kept 1099 pairs
+2026-11-28 17:21:05,179 INFO   Read 45M lines, kept 1099 pairs
+2026-11-28 17:21:12,939 INFO   Read 50M lines, kept 1217 pairs
+2026-11-28 17:21:13,590 INFO   Read 50M lines, kept 1217 pairs
+2026-11-28 17:21:21,271 INFO   Read 55M lines, kept 1338 pairs
+2026-11-28 17:21:21,997 INFO   Read 55M lines, kept 1338 pairs
+2026-11-28 17:21:29,633 INFO   Read 60M lines, kept 1459 pairs
+2026-11-28 17:21:30,453 INFO   Read 60M lines, kept 1459 pairs
+2026-11-28 17:21:37,973 INFO   Read 65M lines, kept 1578 pairs
+2026-11-28 17:21:38,896 INFO   Read 65M lines, kept 1578 pairs
+2026-11-28 17:21:46,354 INFO   Read 70M lines, kept 1699 pairs
+2026-11-28 17:21:47,340 INFO   Read 70M lines, kept 1699 pairs
+2026-11-28 17:21:54,718 INFO   Read 75M lines, kept 1817 pairs
+2026-11-28 17:21:55,758 INFO   Read 75M lines, kept 1817 pairs
+2026-11-28 17:22:03,062 INFO   Read 80M lines, kept 1937 pairs
+2026-11-28 17:22:04,165 INFO   Read 80M lines, kept 1937 pairs
+2026-11-28 17:22:11,410 INFO   Read 85M lines, kept 2057 pairs
+2026-11-28 17:22:12,599 INFO   Read 85M lines, kept 2057 pairs
+2026-11-28 17:22:19,757 INFO   Read 90M lines, kept 2177 pairs
+2026-11-28 17:22:21,042 INFO   Read 90M lines, kept 2177 pairs
+2026-11-28 17:22:28,129 INFO   Read 95M lines, kept 2299 pairs
+2026-11-28 17:22:29,497 INFO   Read 95M lines, kept 2299 pairs
+2026-11-28 17:22:36,511 INFO   Read 100M lines, kept 2419 pairs
+2026-11-28 17:22:37,906 INFO   Read 100M lines, kept 2419 pairs
+2026-11-28 17:22:44,898 INFO   Read 105M lines, kept 2535 pairs
+2026-11-28 17:22:46,293 INFO   Read 105M lines, kept 2535 pairs
+2026-11-28 17:22:53,311 INFO   Read 110M lines, kept 2656 pairs
+2026-11-28 17:22:54,691 INFO   Read 110M lines, kept 2656 pairs
+2026-11-28 17:23:01,719 INFO   Read 115M lines, kept 2780 pairs
+2026-11-28 17:23:03,034 INFO   Read 115M lines, kept 2780 pairs
+2026-11-28 17:23:10,121 INFO   Read 120M lines, kept 2904 pairs
+2026-11-28 17:23:11,381 INFO   Read 120M lines, kept 2904 pairs
+2026-11-28 17:23:18,530 INFO   Read 125M lines, kept 3029 pairs
+2026-11-28 17:23:19,740 INFO   Read 125M lines, kept 3029 pairs
+2026-11-28 17:23:26,925 INFO   Read 130M lines, kept 3153 pairs
+2026-11-28 17:23:28,085 INFO   Read 130M lines, kept 3153 pairs
+2026-11-28 17:23:35,371 INFO   Read 135M lines, kept 3273 pairs
+2026-11-28 17:23:36,497 INFO   Read 135M lines, kept 3273 pairs
+2026-11-28 17:23:43,776 INFO   Read 140M lines, kept 3394 pairs
+2026-11-28 17:23:44,845 INFO   Read 140M lines, kept 3394 pairs
+2026-11-28 17:23:52,153 INFO   Read 145M lines, kept 3517 pairs
+2026-11-28 17:23:53,196 INFO   Read 145M lines, kept 3517 pairs
+2026-11-28 17:24:00,599 INFO   Read 150M lines, kept 3641 pairs
+2026-11-28 17:24:01,557 INFO   Read 150M lines, kept 3641 pairs
+2026-11-28 17:24:08,937 INFO   Read 155M lines, kept 3766 pairs
+2026-11-28 17:24:09,892 INFO   Read 155M lines, kept 3766 pairs
+2026-11-28 17:24:17,311 INFO   Read 160M lines, kept 3889 pairs
+2026-11-28 17:24:18,208 INFO   Read 160M lines, kept 3889 pairs
+2026-11-28 17:24:25,678 INFO   Read 165M lines, kept 4009 pairs
+2026-11-28 17:24:26,527 INFO   Read 165M lines, kept 4009 pairs
+2026-11-28 17:24:34,080 INFO   Read 170M lines, kept 4124 pairs
+2026-11-28 17:24:34,860 INFO   Read 170M lines, kept 4124 pairs
+2026-11-28 17:24:42,490 INFO   Read 175M lines, kept 4246 pairs
+2026-11-28 17:24:43,187 INFO   Read 175M lines, kept 4246 pairs
+2026-11-28 17:24:50,895 INFO   Read 180M lines, kept 4367 pairs
+2026-11-28 17:24:51,502 INFO   Read 180M lines, kept 4367 pairs
+2026-11-28 17:24:59,319 INFO   Read 185M lines, kept 4487 pairs
+2026-11-28 17:24:59,840 INFO   Read 185M lines, kept 4487 pairs
+2026-11-28 17:25:07,775 INFO   Read 190M lines, kept 4608 pairs
+2026-11-28 17:25:08,141 INFO   Read 190M lines, kept 4608 pairs
+2026-11-28 17:25:16,213 INFO   Read 195M lines, kept 4728 pairs
+2026-11-28 17:25:16,450 INFO   Read 195M lines, kept 4728 pairs
+2026-11-28 17:25:24,653 INFO   Read 200M lines, kept 4845 pairs
+2026-11-28 17:25:24,782 INFO   Read 200M lines, kept 4845 pairs
+2026-11-28 17:25:33,111 INFO   Read 205M lines, kept 4965 pairs
+2026-11-28 17:25:33,123 INFO   Read 205M lines, kept 4965 pairs
+2026-11-28 17:25:41,443 INFO   Read 210M lines, kept 5087 pairs
+2026-11-28 17:25:41,547 INFO   Read 210M lines, kept 5087 pairs
+2026-11-28 17:25:49,742 INFO   Read 215M lines, kept 5207 pairs
+2026-11-28 17:25:49,977 INFO   Read 215M lines, kept 5207 pairs
+2026-11-28 17:25:58,030 INFO   Read 220M lines, kept 5328 pairs
+2026-11-28 17:25:58,417 INFO   Read 220M lines, kept 5328 pairs
+2026-11-28 17:26:06,365 INFO   Read 225M lines, kept 5445 pairs
+2026-11-28 17:26:06,791 INFO   Read 225M lines, kept 5445 pairs
+2026-11-28 17:26:14,680 INFO   Read 230M lines, kept 5564 pairs
+2026-11-28 17:26:15,158 INFO   Read 230M lines, kept 5564 pairs
+2026-11-28 17:26:22,994 INFO   Read 235M lines, kept 5686 pairs
+2026-11-28 17:26:23,535 INFO   Read 235M lines, kept 5686 pairs
+2026-11-28 17:26:31,285 INFO   Read 240M lines, kept 5809 pairs
+2026-11-28 17:26:31,852 INFO   Read 240M lines, kept 5809 pairs
+2026-11-28 17:26:39,230 INFO   Loaded 5929 pairs from 244797316 total lines
+2026-11-28 17:26:39,230 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 17:26:39,841 INFO   Loaded 5929 pairs from 244797316 total lines
+2026-11-28 17:26:39,841 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 17:26:47,578 INFO   Processing sequence 20/77 (HG002#1#chr20:2205-102205_chr20_parm), 1230 inter-chr pairs so far
+2026-11-28 17:26:53,755 INFO   Processing sequence 40/77 (HG002#2#chr10:135722511-135897510_chr10_qarm), 2142 inter-chr pairs so far
+2026-11-28 17:26:54,904 INFO   Processing sequence 20/77 (HG002#1#chr20:2205-102205_chr20_parm), 1230 inter-chr pairs so far
+2026-11-28 17:26:57,428 INFO   Processing sequence 60/77 (HG002#2#chr21:1966-501966_chr21_parm), 2684 inter-chr pairs so far
+2026-11-28 17:26:58,415 INFO   Total inter-chromosomal pairs: 2830
+2026-11-28 17:26:58,415 INFO Step 5: Computing correlation and writing output
+2026-11-28 17:26:58,437 INFO   Wrote 2757 pairs to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_cifi_50000bp_seqlevel.tsv
+2026-11-28 17:26:58,438 INFO   Spearman (all 2757 pairs): rho=0.1911, p=4.27e-24
+2026-11-28 17:26:58,440 INFO   Spearman (nonzero Jaccard, 2135 pairs): rho=0.2125, p=3.21e-23
+2026-11-28 17:26:58,441 INFO   Spearman (nonzero contact, 289 pairs): rho=0.3286, p=1.06e-08
+2026-11-28 17:26:58,441 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_cifi_50000bp_seqlevel_summary.tsv
+2026-11-28 17:26:58,441 INFO Step 6: Generating scatter plot
+2026-11-28 17:26:59,209 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_cifi_50000bp_seqlevel_scatter.pdf
+2026-11-28 17:26:59,209 INFO Done.
+2026-11-28 17:27:06,060 INFO   Processing sequence 40/77 (HG002#2#chr10:135722511-135897510_chr10_qarm), 2142 inter-chr pairs so far
+2026-11-28 17:27:12,680 INFO   Processing sequence 60/77 (HG002#2#chr21:1966-501966_chr21_parm), 2684 inter-chr pairs so far
+2026-11-28 17:27:14,466 INFO   Total inter-chromosomal pairs: 2830
+2026-11-28 17:27:14,466 INFO Step 5: Computing correlation and writing output
+2026-11-28 17:27:14,488 INFO   Wrote 2757 pairs to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_cifi_20000bp_seqlevel.tsv
+2026-11-28 17:27:14,489 INFO   Spearman (all 2757 pairs): rho=0.1956, p=3.46e-25
+2026-11-28 17:27:14,491 INFO   Spearman (nonzero Jaccard, 2135 pairs): rho=0.2183, p=1.90e-24
+2026-11-28 17:27:14,492 INFO   Spearman (nonzero contact, 264 pairs): rho=0.3099, p=2.78e-07
+2026-11-28 17:27:14,492 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_cifi_20000bp_seqlevel_summary.tsv
+2026-11-28 17:27:14,492 INFO Step 6: Generating scatter plot
+2026-11-28 17:27:15,290 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/seqlevel/HG002_cifi_20000bp_seqlevel_scatter.pdf
+2026-11-28 17:27:15,290 INFO Done.
+[2026-11-28T17:27:15+00:00] CHM13_hic 50000: contact statistics
+[2026-11-28T17:27:15+00:00] CHM13_hic 50000: per-pair table
+[2026-11-28T17:27:15+00:00] CHM13_hic 20000: contact statistics
+[2026-11-28T17:27:15+00:00] CHM13_hic 20000: per-pair table
+2026-11-28 17:27:17,229 INFO Step 1: Reading sequence universe from /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai
+2026-11-28 17:27:17,242 INFO   38 sequences mapped to cooler coordinates
+2026-11-28 17:27:17,243 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/CHM13/hicpro_output/cool/CHM13.mcool
+2026-11-28 17:27:17,267 INFO Step 1: Reading sequence universe from /scratch/guarracino/pggb_clean28/input/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.fai
+2026-11-28 17:27:17,280 INFO   38 sequences mapped to cooler coordinates
+2026-11-28 17:27:17,280 INFO Step 2: Loading cooler /moosefs/guarracino/HPRCv2/PHR_III/HiC/CHM13/hicpro_output/cool/CHM13.mcool
+[2026-11-28T17:27:15+00:00] octopus02; 3.12.12 0.10.4 1.26.4 1.17.0 3.0.0 1.8.0; script md5 a65ca4ef05e85e6c14e7cd860c2d40e2; SIM_TSV /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; PHR_TSV /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv; SEQ_COMMS /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; ARM_DIST /scratch/guarracino/pggb_clean28/cascade/arm_dist_matrix.tsv
+2026-11-28 17:27:17,355 INFO   Cooler has 24 chromosomes, resolution 50000 bp
+2026-11-28 17:27:17,356 INFO   38 sequences have valid cooler coordinates (from 38 total)
+2026-11-28 17:27:17,356 INFO Step 3: Loading similarity matrix
+2026-11-28 17:27:17,356 INFO Loading similarity matrix from /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+[2026-11-28T17:27:15+00:00] octopus02; 3.12.12 0.10.4 1.26.4 1.17.0 3.0.0 1.8.0; script md5 a65ca4ef05e85e6c14e7cd860c2d40e2; SIM_TSV /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz; PHR_TSV /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv; SEQ_COMMS /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; ARM_DIST /scratch/guarracino/pggb_clean28/cascade/arm_dist_matrix.tsv
+2026-11-28 17:27:17,387 INFO   Cooler has 24 chromosomes, resolution 20000 bp
+2026-11-28 17:27:17,387 INFO   38 sequences have valid cooler coordinates (from 38 total)
+2026-11-28 17:27:17,387 INFO Step 3: Loading similarity matrix
+2026-11-28 17:27:17,387 INFO Loading similarity matrix from /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz
+2026-11-28 17:27:25,930 INFO   Read 5M lines, kept 26 pairs
+2026-11-28 17:27:25,945 INFO   Read 5M lines, kept 26 pairs
+2026-11-28 17:27:34,426 INFO   Read 10M lines, kept 57 pairs
+2026-11-28 17:27:34,454 INFO   Read 10M lines, kept 57 pairs
+  Organism: human (chr1-22, X, Y)
+  Loading communities from: /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+  [DEBUG] Loaded 15 communities, 41 arm mappings
+    C1: chr10_q, chr4_q
+    C2: chr10_p, chr18_p
+    C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q
+    C4: chr12_q, chr7_q
+    C5: chr12_p, chr20_q, chr6_p, chr9_p
+    C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q
+    C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p
+    C8: chr15_q
+    C9: chr16_p
+    C10: chr17_p
+    C11: chr1_p, chr5_q, chr6_q, chr8_p
+    C12: chr20_p, chr2_q
+    C13: chr4_p
+    C14: chrX_q, chrY_q
+    C15: chrX_p, chrY_p
+  Supplementary arms (S1-S7): chr11_q, chr14_q, chr18_q, chr2_p, chr3_p, chr5_p, chr8_q
+
+============================================================
+Hi-C Community Validation: CHM13
+============================================================
+
+Loading PHR regions from: /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv
+  Sample filter: CHM13
+  Per-haplotype mode: maternal/paternal kept separate
+  Defined 38 subtelomeric regions (500kb windows)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_subtelomeric_regions.bed
+
+Loading Hi-C contacts from: /moosefs/guarracino/HPRCv2/PHR_III/HiC/CHM13/hicpro_output/cool/CHM13.mcool
+  Resolution: 50kb
+  Contact matrix: 38 arms
+  Arms: chr1_p, chr1_q, chr2_q, chr3_q, chr4_p... (38 total)
+  Expanded communities for 38 base arms -> 38 haplotype-arms
+  Non-zero entries: 1166/1444 (80.7%)
+
+Running bootstrap tests (10000 permutations)...
+  C1 (n=2): obs=1.0000, rand=0.0225, ratio=44.5x, p=0.0018 **
+  C2 (n=2): obs=0.3578, rand=0.0225, ratio=15.9x, p=0.0072 **
+  C3 (n=6): obs=0.1682, rand=0.0226, ratio=7.5x, p=0.0000 ***
+  C4 (n=2): obs=0.0040, rand=0.0225, ratio=0.2x, p=0.2797 
+  C5 (n=3): obs=0.1893, rand=0.0227, ratio=8.3x, p=0.0124 *
+  C6 (n=6): obs=0.0828, rand=0.0226, ratio=3.7x, p=0.0122 *
+  C7 (n=5): obs=0.1724, rand=0.0226, ratio=7.6x, p=0.0000 ***
+  C11 (n=4): obs=0.1641, rand=0.0224, ratio=7.3x, p=0.0090 **
+  C12 (n=2): obs=0.0550, rand=0.0225, ratio=2.4x, p=0.1122 
+
+Singleton community analysis...
+  C15 (chrX_p): top-3 Hi-C neighbors:
+    chr9_q (C3): contact=0.0010
+    chr10_q (C1): contact=0.0008
+    chr5_q (C11): contact=0.0007
+  C8 (chr15_q): top-3 Hi-C neighbors:
+    chr11_p (C3): contact=0.2781
+    chr19_p (C3): contact=0.1936
+    chr3_q (C3): contact=0.1380
+  S1 (chr11_q): not in matrix, skipping
+  C14 (chrX_q): top-3 Hi-C neighbors:
+    chr16_p (C9): contact=0.1643
+    chr9_p (C5): contact=0.0047
+    chr3_q (C3): contact=0.0032
+  S2 (chr14_q): not in matrix, skipping
+  S3 (chr18_q): not in matrix, skipping
+  S6 (chr5_p): not in matrix, skipping
+  S5 (chr3_p): not in matrix, skipping
+  C9 (chr16_p): top-3 Hi-C neighbors:
+    chrX_q (C14): contact=0.1643
+    chr9_p (C5): contact=0.1311
+    chr12_p (C5): contact=0.0628
+  C13 (chr4_p): top-3 Hi-C neighbors:
+    chr15_p (C7): contact=0.1252
+    chr21_p (C7): contact=0.1246
+    chr22_p (C7): contact=0.1206
+  C10 (chr17_p): top-3 Hi-C neighbors:
+    chr11_p (C3): contact=0.1148
+    chr16_q (C3): contact=0.0573
+    chr9_q (C3): contact=0.0477
+  S4 (chr2_p): not in matrix, skipping
+  S7 (chr8_q): not in matrix, skipping
+
+Supplementary arms pooled (S_all) bootstrap: 0/7 arms in matrix
+  S_all: <2 arms present, skipping
+
+Global within-community vs between-community test...
+  Within-community mean:  0.1596 (n=53)
+  Between-community mean: 0.0113 (n=650)
+  Ratio: 14.17x
+  Wilcoxon U=29353.5, p=0.000000
+
+Mantel test: sequence similarity vs Hi-C contact...
+  Distance matrix: 41 arms
+  Aggregated 38 haplotype-arms -> 38 arm-level contacts
+  Mantel rho = 0.6560, p = 0.0000 (n=38 shared arms)
+
+============================================================
+Per-PHR-pair correlation: seq similarity vs 3D proximity
+============================================================
+  Loading cached arm-pair Jaccard: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv
+  [DEBUG] Cache: 803 total pairs, 688 matching contact matrix (215,252,552 seq pairs)
+  [DEBUG] Unique arm pairs: 688
+  [DEBUG] Arm pairs with Hi-C data: 688
+  Spearman rho = 0.6740, p = 2.7395e-92 ***
+  (688 arm pairs, 215,252,552 sequence pairs)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_phr_pair_correlation.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_phr_pair_scatter.pdf
+
+Saving results to /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_community_bootstrap_tests.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_singleton_C15_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_singleton_C8_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_singleton_C14_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_singleton_C9_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_singleton_C13_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_singleton_C10_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_global_test.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_contact_matrix.tsv
+
+Generating visualizations...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_hic_community_heatmap.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_hic_bootstrap_distributions.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_hic_similarity_contact_scatter.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_hic_mds_comparison.pdf
+
+============================================================
+SUMMARY
+============================================================
+
+Significant communities (BH q < 0.05): C1, C2, C3, C5, C6, C7, C11
+  C1: chr10_q, chr4_q | obs=1.0000 | ratio=44.5x | p=0.0018 | q=0.0054
+  C2: chr10_p, chr18_p | obs=0.3578 | ratio=15.9x | p=0.0072 | q=0.0159
+  C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q | obs=0.1682 | ratio=7.5x | p=0.0000 | q=0.0000
+  C5: chr12_p, chr20_q, chr6_p, chr9_p | obs=0.1893 | ratio=8.3x | p=0.0124 | q=0.0159
+  C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q | obs=0.0828 | ratio=3.7x | p=0.0122 | q=0.0159
+  C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p | obs=0.1724 | ratio=7.6x | p=0.0000 | q=0.0000
+  C11: chr1_p, chr5_q, chr6_q, chr8_p | obs=0.1641 | ratio=7.3x | p=0.0090 | q=0.0159
+
+Global test: p=0.0000
+Mantel test: rho=0.6560, p=0.0000
+
+Done. Results in: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000
+[2026-11-28T17:27:36+00:00] done: 16 files
+exit status 0 at line 1
+  Organism: human (chr1-22, X, Y)
+  Loading communities from: /moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+  [DEBUG] Loaded 15 communities, 41 arm mappings
+    C1: chr10_q, chr4_q
+    C2: chr10_p, chr18_p
+    C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q
+    C4: chr12_q, chr7_q
+    C5: chr12_p, chr20_q, chr6_p, chr9_p
+    C6: chr13_q, chr17_q, chr19_q, chr1_q, chr21_q, chr22_q
+    C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p
+    C8: chr15_q
+    C9: chr16_p
+    C10: chr17_p
+    C11: chr1_p, chr5_q, chr6_q, chr8_p
+    C12: chr20_p, chr2_q
+    C13: chr4_p
+    C14: chrX_q, chrY_q
+    C15: chrX_p, chrY_p
+  Supplementary arms (S1-S7): chr11_q, chr14_q, chr18_q, chr2_p, chr3_p, chr5_p, chr8_q
+
+============================================================
+Hi-C Community Validation: CHM13
+============================================================
+
+Loading PHR regions from: /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500clean.f773342.calls.tsv
+  Sample filter: CHM13
+  Per-haplotype mode: maternal/paternal kept separate
+  Defined 38 subtelomeric regions (500kb windows)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_subtelomeric_regions.bed
+
+Loading Hi-C contacts from: /moosefs/guarracino/HPRCv2/PHR_III/HiC/CHM13/hicpro_output/cool/CHM13.mcool
+  Resolution: 20kb
+  Contact matrix: 38 arms
+  Arms: chr1_p, chr1_q, chr2_q, chr3_q, chr4_p... (38 total)
+  Expanded communities for 38 base arms -> 38 haplotype-arms
+  Non-zero entries: 1206/1444 (83.5%)
+
+Running bootstrap tests (10000 permutations)...
+  C1 (n=2): obs=1.0000, rand=0.0234, ratio=42.7x, p=0.0018 **
+  C2 (n=2): obs=0.3571, rand=0.0234, ratio=15.2x, p=0.0072 **
+  C3 (n=6): obs=0.1792, rand=0.0235, ratio=7.6x, p=0.0000 ***
+  C4 (n=2): obs=0.0245, rand=0.0234, ratio=1.0x, p=0.1742 
+  C5 (n=3): obs=0.2338, rand=0.0237, ratio=9.8x, p=0.0064 **
+  C6 (n=6): obs=0.0646, rand=0.0235, ratio=2.7x, p=0.0474 *
+  C7 (n=5): obs=0.1824, rand=0.0235, ratio=7.8x, p=0.0000 ***
+  C11 (n=4): obs=0.1620, rand=0.0234, ratio=6.9x, p=0.0091 **
+  C12 (n=2): obs=0.0662, rand=0.0234, ratio=2.8x, p=0.1115 
+
+Singleton community analysis...
+  S7 (chr8_q): not in matrix, skipping
+  C15 (chrX_p): top-3 Hi-C neighbors:
+    chr4_q (C1): contact=0.0011
+    chr9_q (C3): contact=0.0009
+    chr4_p (C13): contact=0.0006
+  C9 (chr16_p): top-3 Hi-C neighbors:
+    chrX_q (C14): contact=0.1519
+    chr9_p (C5): contact=0.1280
+    chr20_q (C5): contact=0.0953
+  C13 (chr4_p): top-3 Hi-C neighbors:
+    chr15_p (C7): contact=0.1357
+    chr21_p (C7): contact=0.1335
+    chr22_p (C7): contact=0.1259
+  S4 (chr2_p): not in matrix, skipping
+  S6 (chr5_p): not in matrix, skipping
+  C8 (chr15_q): top-3 Hi-C neighbors:
+    chr11_p (C3): contact=0.3248
+    chr19_p (C3): contact=0.2380
+    chr3_q (C3): contact=0.1579
+  S2 (chr14_q): not in matrix, skipping
+  C14 (chrX_q): top-3 Hi-C neighbors:
+    chr16_p (C9): contact=0.1519
+    chr20_q (C5): contact=0.0374
+    chr9_p (C5): contact=0.0157
+  S3 (chr18_q): not in matrix, skipping
+  S1 (chr11_q): not in matrix, skipping
+  S5 (chr3_p): not in matrix, skipping
+  C10 (chr17_p): top-3 Hi-C neighbors:
+    chr11_p (C3): contact=0.1451
+    chr16_q (C3): contact=0.0549
+    chr9_q (C3): contact=0.0409
+
+Supplementary arms pooled (S_all) bootstrap: 0/7 arms in matrix
+  S_all: <2 arms present, skipping
+
+Global within-community vs between-community test...
+  Within-community mean:  0.1623 (n=53)
+  Between-community mean: 0.0121 (n=650)
+  Ratio: 13.43x
+  Wilcoxon U=30676.0, p=0.000000
+
+Mantel test: sequence similarity vs Hi-C contact...
+  Distance matrix: 41 arms
+  Aggregated 38 haplotype-arms -> 38 arm-level contacts
+  Mantel rho = 0.7184, p = 0.0000 (n=38 shared arms)
+
+============================================================
+Per-PHR-pair correlation: seq similarity vs 3D proximity
+============================================================
+  Loading cached arm-pair Jaccard: /scratch/guarracino/pggb_clean28/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.clean28.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz.arm_pair_jaccard.tsv
+  [DEBUG] Cache: 803 total pairs, 688 matching contact matrix (215,252,552 seq pairs)
+  [DEBUG] Unique arm pairs: 688
+  [DEBUG] Arm pairs with Hi-C data: 688
+  Spearman rho = 0.7385, p = 1.5733e-119 ***
+  (688 arm pairs, 215,252,552 sequence pairs)
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_phr_pair_correlation.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_phr_pair_scatter.pdf
+
+Saving results to /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_community_bootstrap_tests.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_singleton_C15_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_singleton_C9_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_singleton_C13_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_singleton_C8_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_singleton_C14_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_singleton_C10_neighbors.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_global_test.tsv
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_contact_matrix.tsv
+
+Generating visualizations...
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_hic_community_heatmap.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_hic_bootstrap_distributions.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_hic_similarity_contact_scatter.pdf
+  Saved: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_hic_mds_comparison.pdf
+
+============================================================
+SUMMARY
+============================================================
+
+Significant communities (BH q < 0.05): C1, C2, C3, C5, C7, C11
+  C1: chr10_q, chr4_q | obs=1.0000 | ratio=42.7x | p=0.0018 | q=0.0054
+  C2: chr10_p, chr18_p | obs=0.3571 | ratio=15.2x | p=0.0072 | q=0.0130
+  C3: chr11_p, chr16_q, chr19_p, chr3_q, chr7_p, chr9_q | obs=0.1792 | ratio=7.6x | p=0.0000 | q=0.0000
+  C5: chr12_p, chr20_q, chr6_p, chr9_p | obs=0.2338 | ratio=9.8x | p=0.0064 | q=0.0130
+  C7: chr13_p, chr14_p, chr15_p, chr21_p, chr22_p | obs=0.1824 | ratio=7.8x | p=0.0000 | q=0.0000
+  C11: chr1_p, chr5_q, chr6_q, chr8_p | obs=0.1620 | ratio=6.9x | p=0.0091 | q=0.0137
+
+Global test: p=0.0000
+Mantel test: rho=0.7184, p=0.0000
+
+Done. Results in: /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000
+[2026-11-28T17:27:38+00:00] done: 16 files
+exit status 0 at line 1
+2026-11-28 17:27:42,886 INFO   Read 15M lines, kept 88 pairs
+2026-11-28 17:27:42,972 INFO   Read 15M lines, kept 88 pairs
+2026-11-28 17:27:51,405 INFO   Read 20M lines, kept 116 pairs
+2026-11-28 17:27:51,525 INFO   Read 20M lines, kept 116 pairs
+2026-11-28 17:27:59,910 INFO   Read 25M lines, kept 145 pairs
+2026-11-28 17:28:00,073 INFO   Read 25M lines, kept 145 pairs
+2026-11-28 17:28:08,399 INFO   Read 30M lines, kept 177 pairs
+2026-11-28 17:28:08,629 INFO   Read 30M lines, kept 177 pairs
+2026-11-28 17:28:16,941 INFO   Read 35M lines, kept 205 pairs
+2026-11-28 17:28:17,165 INFO   Read 35M lines, kept 205 pairs
+2026-11-28 17:28:25,472 INFO   Read 40M lines, kept 234 pairs
+2026-11-28 17:28:25,703 INFO   Read 40M lines, kept 234 pairs
+2026-11-28 17:28:34,054 INFO   Read 45M lines, kept 265 pairs
+2026-11-28 17:28:34,263 INFO   Read 45M lines, kept 265 pairs
+2026-11-28 17:28:42,623 INFO   Read 50M lines, kept 295 pairs
+2026-11-28 17:28:42,833 INFO   Read 50M lines, kept 295 pairs
+2026-11-28 17:28:51,180 INFO   Read 55M lines, kept 324 pairs
+2026-11-28 17:28:51,404 INFO   Read 55M lines, kept 324 pairs
+2026-11-28 17:28:59,768 INFO   Read 60M lines, kept 354 pairs
+2026-11-28 17:28:59,985 INFO   Read 60M lines, kept 354 pairs
+2026-11-28 17:29:08,319 INFO   Read 65M lines, kept 383 pairs
+2026-11-28 17:29:08,539 INFO   Read 65M lines, kept 383 pairs
+2026-11-28 17:29:16,853 INFO   Read 70M lines, kept 411 pairs
+2026-11-28 17:29:17,093 INFO   Read 70M lines, kept 411 pairs
+2026-11-28 17:29:25,414 INFO   Read 75M lines, kept 441 pairs
+2026-11-28 17:29:25,665 INFO   Read 75M lines, kept 441 pairs
+2026-11-28 17:29:33,975 INFO   Read 80M lines, kept 472 pairs
+2026-11-28 17:29:34,237 INFO   Read 80M lines, kept 472 pairs
+2026-11-28 17:29:42,493 INFO   Read 85M lines, kept 501 pairs
+2026-11-28 17:29:42,805 INFO   Read 85M lines, kept 501 pairs
+2026-11-28 17:29:51,017 INFO   Read 90M lines, kept 531 pairs
+2026-11-28 17:29:51,391 INFO   Read 90M lines, kept 531 pairs
+2026-11-28 17:29:59,616 INFO   Read 95M lines, kept 561 pairs
+2026-11-28 17:29:59,960 INFO   Read 95M lines, kept 561 pairs
+2026-11-28 17:30:08,141 INFO   Read 100M lines, kept 590 pairs
+2026-11-28 17:30:08,533 INFO   Read 100M lines, kept 590 pairs
+2026-11-28 17:30:16,685 INFO   Read 105M lines, kept 619 pairs
+2026-11-28 17:30:17,119 INFO   Read 105M lines, kept 619 pairs
+2026-11-28 17:30:25,206 INFO   Read 110M lines, kept 650 pairs
+2026-11-28 17:30:25,701 INFO   Read 110M lines, kept 650 pairs
+2026-11-28 17:30:33,724 INFO   Read 115M lines, kept 680 pairs
+2026-11-28 17:30:34,278 INFO   Read 115M lines, kept 680 pairs
+2026-11-28 17:30:42,275 INFO   Read 120M lines, kept 707 pairs
+2026-11-28 17:30:42,868 INFO   Read 120M lines, kept 707 pairs
+2026-11-28 17:30:50,815 INFO   Read 125M lines, kept 736 pairs
+2026-11-28 17:30:51,494 INFO   Read 125M lines, kept 736 pairs
+2026-11-28 17:30:59,321 INFO   Read 130M lines, kept 765 pairs
+2026-11-28 17:31:00,054 INFO   Read 130M lines, kept 765 pairs
+2026-11-28 17:31:07,914 INFO   Read 135M lines, kept 794 pairs
+2026-11-28 17:31:08,635 INFO   Read 135M lines, kept 794 pairs
+2026-11-28 17:31:16,450 INFO   Read 140M lines, kept 824 pairs
+2026-11-28 17:31:17,215 INFO   Read 140M lines, kept 824 pairs
+2026-11-28 17:31:25,000 INFO   Read 145M lines, kept 855 pairs
+2026-11-28 17:31:25,814 INFO   Read 145M lines, kept 855 pairs
+2026-11-28 17:31:33,552 INFO   Read 150M lines, kept 885 pairs
+2026-11-28 17:31:34,410 INFO   Read 150M lines, kept 885 pairs
+2026-11-28 17:31:42,056 INFO   Read 155M lines, kept 911 pairs
+2026-11-28 17:31:42,972 INFO   Read 155M lines, kept 911 pairs
+2026-11-28 17:31:50,575 INFO   Read 160M lines, kept 942 pairs
+2026-11-28 17:31:51,533 INFO   Read 160M lines, kept 942 pairs
+2026-11-28 17:31:59,085 INFO   Read 165M lines, kept 972 pairs
+2026-11-28 17:32:00,102 INFO   Read 165M lines, kept 972 pairs
+2026-11-28 17:32:07,587 INFO   Read 170M lines, kept 1001 pairs
+2026-11-28 17:32:08,662 INFO   Read 170M lines, kept 1001 pairs
+2026-11-28 17:32:16,083 INFO   Read 175M lines, kept 1031 pairs
+2026-11-28 17:32:17,206 INFO   Read 175M lines, kept 1031 pairs
+2026-11-28 17:32:24,595 INFO   Read 180M lines, kept 1062 pairs
+2026-11-28 17:32:25,784 INFO   Read 180M lines, kept 1062 pairs
+2026-11-28 17:32:33,092 INFO   Read 185M lines, kept 1090 pairs
+2026-11-28 17:32:34,355 INFO   Read 185M lines, kept 1090 pairs
+2026-11-28 17:32:41,577 INFO   Read 190M lines, kept 1120 pairs
+2026-11-28 17:32:42,914 INFO   Read 190M lines, kept 1120 pairs
+2026-11-28 17:32:50,140 INFO   Read 195M lines, kept 1150 pairs
+2026-11-28 17:32:51,472 INFO   Read 195M lines, kept 1150 pairs
+2026-11-28 17:32:58,676 INFO   Read 200M lines, kept 1179 pairs
+2026-11-28 17:33:00,024 INFO   Read 200M lines, kept 1179 pairs
+2026-11-28 17:33:07,187 INFO   Read 205M lines, kept 1209 pairs
+2026-11-28 17:33:08,591 INFO   Read 205M lines, kept 1209 pairs
+2026-11-28 17:33:15,710 INFO   Read 210M lines, kept 1239 pairs
+2026-11-28 17:33:17,157 INFO   Read 210M lines, kept 1239 pairs
+2026-11-28 17:33:24,234 INFO   Read 215M lines, kept 1267 pairs
+2026-11-28 17:33:25,686 INFO   Read 215M lines, kept 1267 pairs
+2026-11-28 17:33:32,774 INFO   Read 220M lines, kept 1297 pairs
+2026-11-28 17:33:34,236 INFO   Read 220M lines, kept 1297 pairs
+2026-11-28 17:33:41,338 INFO   Read 225M lines, kept 1328 pairs
+2026-11-28 17:33:42,816 INFO   Read 225M lines, kept 1328 pairs
+2026-11-28 17:33:49,901 INFO   Read 230M lines, kept 1357 pairs
+2026-11-28 17:33:51,384 INFO   Read 230M lines, kept 1357 pairs
+2026-11-28 17:33:58,401 INFO   Read 235M lines, kept 1386 pairs
+2026-11-28 17:33:59,886 INFO   Read 235M lines, kept 1386 pairs
+2026-11-28 17:34:06,909 INFO   Read 240M lines, kept 1417 pairs
+2026-11-28 17:34:08,388 INFO   Read 240M lines, kept 1417 pairs
+2026-11-28 17:34:15,061 INFO   Loaded 1444 pairs from 244797316 total lines
+2026-11-28 17:34:15,061 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 17:34:16,546 INFO   Loaded 1444 pairs from 244797316 total lines
+2026-11-28 17:34:16,546 INFO Step 4: Querying Hi-C contacts for inter-chromosomal pairs
+2026-11-28 17:34:19,259 INFO   Processing sequence 20/38 (CHM13#0#chr20:2698-102698_chr20_parm), 524 inter-chr pairs so far
+2026-11-28 17:34:19,648 INFO   Processing sequence 20/38 (CHM13#0#chr20:2698-102698_chr20_parm), 524 inter-chr pairs so far
+2026-11-28 17:34:20,107 INFO   Total inter-chromosomal pairs: 688
+2026-11-28 17:34:20,107 INFO Step 5: Computing correlation and writing output
+2026-11-28 17:34:20,116 INFO   Wrote 652 pairs to /scratch/guarracino/pggb_clean28/cascade/seqlevel/CHM13_hic_50000bp_seqlevel.tsv
+2026-11-28 17:34:20,117 INFO   Spearman (all 652 pairs): rho=0.7148, p=5.01e-103
+2026-11-28 17:34:20,118 INFO   Spearman (nonzero Jaccard, 506 pairs): rho=0.7558, p=9.84e-95
+2026-11-28 17:34:20,120 INFO   Spearman (nonzero contact, 583 pairs): rho=0.7743, p=1.41e-117
+2026-11-28 17:34:20,120 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/seqlevel/CHM13_hic_50000bp_seqlevel_summary.tsv
+2026-11-28 17:34:20,120 INFO Step 6: Generating scatter plot
+2026-11-28 17:34:20,948 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/seqlevel/CHM13_hic_50000bp_seqlevel_scatter.pdf
+2026-11-28 17:34:20,948 INFO Done.
+2026-11-28 17:34:21,088 INFO   Total inter-chromosomal pairs: 688
+2026-11-28 17:34:21,088 INFO Step 5: Computing correlation and writing output
+2026-11-28 17:34:21,097 INFO   Wrote 688 pairs to /scratch/guarracino/pggb_clean28/cascade/seqlevel/CHM13_hic_20000bp_seqlevel.tsv
+2026-11-28 17:34:21,098 INFO   Spearman (all 688 pairs): rho=0.7401, p=2.52e-120
+2026-11-28 17:34:21,099 INFO   Spearman (nonzero Jaccard, 539 pairs): rho=0.7717, p=1.26e-107
+2026-11-28 17:34:21,100 INFO   Spearman (nonzero contact, 603 pairs): rho=0.8213, p=1.19e-148
+2026-11-28 17:34:21,101 INFO   Summary written to /scratch/guarracino/pggb_clean28/cascade/seqlevel/CHM13_hic_20000bp_seqlevel_summary.tsv
+2026-11-28 17:34:21,101 INFO Step 6: Generating scatter plot
+2026-11-28 17:34:21,901 INFO   Plot saved to /scratch/guarracino/pggb_clean28/cascade/seqlevel/CHM13_hic_20000bp_seqlevel_scatter.pdf
+2026-11-28 17:34:21,901 INFO Done.
+[2026-11-28T17:34:22+00:00] /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_20000/chm13_global_test.tsv: test	within_mean	between_mean	n_within	n_between	U_statistic	p_value within_vs_between	0.1623010592591912	0.012081564195429486	53	650	30676.0	1.3352697815588958e-21 mantel	NA	NA	NA	38	0.7183669652545038	0.0 
+[2026-11-28T17:34:22+00:00] /scratch/guarracino/pggb_clean28/cascade/stats/CHM13_hic_50000/chm13_global_test.tsv: test	within_mean	between_mean	n_within	n_between	U_statistic	p_value within_vs_between	0.15960216917311665	0.011262977742738253	53	650	29353.5	6.034441721209076e-18 mantel	NA	NA	NA	38	0.6559756311016329	0.0 
+[2026-11-28T17:34:22+00:00] /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_20000/hg002_cifi_global_test.tsv: test	within_mean	between_mean	n_within	n_between	U_statistic	p_value within_vs_between	0.049637902301424744	0.0020420019866008114	256	2670	468863.0	1.7713629654906862e-79 mantel	NA	NA	NA	41	0.318471601944033	0.0 
+[2026-11-28T17:34:22+00:00] /scratch/guarracino/pggb_clean28/cascade/stats/HG002_cifi_50000/hg002_cifi_global_test.tsv: test	within_mean	between_mean	n_within	n_between	U_statistic	p_value within_vs_between	0.020702058699570237	0.0007450234036787432	256	2670	469361.0	1.9503276834919185e-74 mantel	NA	NA	NA	41	0.30563208476015225	0.0 
+[2026-11-28T17:34:22+00:00] /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_20000/hg002_global_test.tsv: test	within_mean	between_mean	n_within	n_between	U_statistic	p_value within_vs_between	0.10514835921015145	0.002941896558786842	256	2670	612459.5	4.208463472550267e-98 mantel	NA	NA	NA	41	0.6439750017801278	0.0 
+[2026-11-28T17:34:22+00:00] /scratch/guarracino/pggb_clean28/cascade/stats/HG002_hic_50000/hg002_global_test.tsv: test	within_mean	between_mean	n_within	n_between	U_statistic	p_value within_vs_between	0.05829823687278946	0.001554930777501879	256	2670	562048.0	3.9914427479981434e-66 mantel	NA	NA	NA	41	0.6534974464342955	0.0 
+[2026-11-28T17:34:22+00:00] /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_20000/hg002_porec_global_test.tsv: test	within_mean	between_mean	n_within	n_between	U_statistic	p_value within_vs_between	0.03312893750322907	0.0018042194639863597	256	2670	573296.0	2.5353767471394376e-89 mantel	NA	NA	NA	41	0.47431671878767084	0.0 
+[2026-11-28T17:34:22+00:00] /scratch/guarracino/pggb_clean28/cascade/stats/HG002_porec_50000/hg002_porec_global_test.tsv: test	within_mean	between_mean	n_within	n_between	U_statistic	p_value within_vs_between	0.027457838081725503	0.0015247502903646998	256	2670	570652.0	3.8558166215408964e-85 mantel	NA	NA	NA	41	0.48488032592414365	0.0 
+/scratch/guarracino/pggb_clean28/cascade:
+total 564
+drwxr-xr-x  4 guarracino guarracino    231 Nov 28 16:44 .
+drwxr-xr-x 11 guarracino guarracino   4096 Nov 28 16:39 ..
+-rw-r--r--  1 guarracino guarracino  29621 Nov 28 16:36 arm_dist_matrix.tsv
+-rw-r--r--  1 guarracino guarracino  94890 Nov 28 16:44 regression_HG002_porec_20000bp_seqlevel_scatter.pdf
+-rw-r--r--  1 guarracino guarracino    216 Nov 28 16:44 regression_HG002_porec_20000bp_seqlevel_summary.tsv
+-rw-r--r--  1 guarracino guarracino 431367 Nov 28 16:44 regression_HG002_porec_20000bp_seqlevel.tsv
+drwxr-xr-x  2 guarracino guarracino   4096 Nov 28 17:34 seqlevel
+drwxr-xr-x 10 guarracino guarracino    196 Nov 28 17:27 stats
+
+/scratch/guarracino/pggb_clean28/cascade/seqlevel:
+total 3472
+drwxr-xr-x 2 guarracino guarracino   4096 Nov 28 17:34 .
+drwxr-xr-x 4 guarracino guarracino    231 Nov 28 16:44 ..
+-rw-r--r-- 1 guarracino guarracino  61814 Nov 28 17:34 CHM13_hic_20000bp_seqlevel_scatter.pdf
+-rw-r--r-- 1 guarracino guarracino    217 Nov 28 17:34 CHM13_hic_20000bp_seqlevel_summary.tsv
+-rw-r--r-- 1 guarracino guarracino 116871 Nov 28 17:34 CHM13_hic_20000bp_seqlevel.tsv
+-rw-r--r-- 1 guarracino guarracino  60183 Nov 28 17:34 CHM13_hic_50000bp_seqlevel_scatter.pdf
+-rw-r--r-- 1 guarracino guarracino    211 Nov 28 17:34 CHM13_hic_50000bp_seqlevel_summary.tsv
+-rw-r--r-- 1 guarracino guarracino 110775 Nov 28 17:34 CHM13_hic_50000bp_seqlevel.tsv
+-rw-r--r-- 1 guarracino guarracino  71012 Nov 28 17:27 HG002_cifi_20000bp_seqlevel_scatter.pdf
+-rw-r--r-- 1 guarracino guarracino    214 Nov 28 17:27 HG002_cifi_20000bp_seqlevel_summary.tsv
+-rw-r--r-- 1 guarracino guarracino 390515 Nov 28 17:27 HG002_cifi_20000bp_seqlevel.tsv
+-rw-r--r-- 1 guarracino guarracino  72023 Nov 28 17:26 HG002_cifi_50000bp_seqlevel_scatter.pdf
+-rw-r--r-- 1 guarracino guarracino    216 Nov 28 17:26 HG002_cifi_50000bp_seqlevel_summary.tsv
+-rw-r--r-- 1 guarracino guarracino 390045 Nov 28 17:26 HG002_cifi_50000bp_seqlevel.tsv
+-rw-r--r-- 1 guarracino guarracino 120791 Nov 28 16:51 HG002_hic_20000bp_seqlevel_scatter.pdf
+-rw-r--r-- 1 guarracino guarracino    199 Nov 28 16:51 HG002_hic_20000bp_seqlevel_summary.tsv
+-rw-r--r-- 1 guarracino guarracino 480491 Nov 28 16:51 HG002_hic_20000bp_seqlevel.tsv
+-rw-r--r-- 1 guarracino guarracino 113446 Nov 28 16:51 HG002_hic_50000bp_seqlevel_scatter.pdf
+-rw-r--r-- 1 guarracino guarracino    179 Nov 28 16:51 HG002_hic_50000bp_seqlevel_summary.tsv
+-rw-r--r-- 1 guarracino guarracino 431214 Nov 28 16:51 HG002_hic_50000bp_seqlevel.tsv
+-rw-r--r-- 1 guarracino guarracino  94608 Nov 28 17:19 HG002_porec_20000bp_seqlevel_scatter.pdf
+-rw-r--r-- 1 guarracino guarracino    216 Nov 28 17:19 HG002_porec_20000bp_seqlevel_summary.tsv
+-rw-r--r-- 1 guarracino guarracino 434149 Nov 28 17:19 HG002_porec_20000bp_seqlevel.tsv
+-rw-r--r-- 1 guarracino guarracino  96225 Nov 28 17:19 HG002_porec_50000bp_seqlevel_scatter.pdf
+-rw-r--r-- 1 guarracino guarracino    217 Nov 28 17:19 HG002_porec_50000bp_seqlevel_summary.tsv
+-rw-r--r-- 1 guarracino guarracino 435171 Nov 28 17:19 HG002_porec_50000bp_seqlevel.tsv
+
+/scratch/guarracino/pggb_clean28/cascade/stats:
+total 32
+drwxr-xr-x 10 guarracino guarracino  196 Nov 28 17:27 .
+drwxr-xr-x  4 guarracino guarracino  231 Nov 28 16:44 ..
+drwxr-xr-x  2 guarracino guarracino 4096 Nov 28 17:27 CHM13_hic_20000
+drwxr-xr-x  2 guarracino guarracino 4096 Nov 28 17:27 CHM13_hic_50000
+drwxr-xr-x  2 guarracino guarracino 4096 Nov 28 17:20 HG002_cifi_20000
+drwxr-xr-x  2 guarracino guarracino 4096 Nov 28 17:20 HG002_cifi_50000
+drwxr-xr-x  2 guarracino guarracino 4096 Nov 28 17:12 HG002_hic_20000
+drwxr-xr-x  2 guarracino guarracino 4096 Nov 28 17:12 HG002_hic_50000
+drwxr-xr-x  2 guarracino guarracino 4096 Nov 28 17:13 HG002_porec_20000
+drwxr-xr-x  2 guarracino guarracino 4096 Nov 28 17:12 HG002_porec_50000
+[2026-11-28T17:34:22+00:00] done: /scratch/guarracino/pggb_clean28/cascade
+exit status 0 at line 1

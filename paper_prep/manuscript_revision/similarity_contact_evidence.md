@@ -1,6 +1,6 @@
 # Sequence similarity vs 3D proximity of PHRs: checks for the revision (R1-M4, R1-M5, R3-M3)
 
-Status 2026-11-28 08:28 MST. All numbers come from the paper's scripts and pipelines, rerun on octopus. Every number below is printed by `scripts/hic/similarity_contact_numbers.py` from files in the repository (output: `similarity_contact_numbers.md` next to this file); the source files not produced in the repository are collected by `scripts/hic/sc_collect.sbatch` into `paper_prep/_brainstorming/similarity_contact_sources/`. The only exceptions are the operational facts about the failed Pore-C rerun in section 9 (from sacct and stat on 2026-11-27). Tables and scripts are in `paper_prep/_brainstorming/sim_hic_null/`, `paper_prep/_brainstorming/matched_sd_control/` and `scripts/hic/`.
+Status 2026-11-28 14:14 MST. All numbers come from the paper's scripts and pipelines, rerun on octopus. Every number below is printed by `scripts/hic/similarity_contact_numbers.py` from files in the repository (output: `similarity_contact_numbers.md` next to this file); the source files not produced in the repository are collected by `scripts/hic/sc_collect.sbatch` into `paper_prep/_brainstorming/similarity_contact_sources/`. The only exceptions are the operational facts about the failed Pore-C rerun in section 9 (from sacct and stat on 2026-11-27). Tables and scripts are in `paper_prep/_brainstorming/sim_hic_null/`, `paper_prep/_brainstorming/matched_sd_control/` and `scripts/hic/`.
 
 ## Bottom line: does this hurt the paper?
 
@@ -144,7 +144,18 @@ Many pairs of loci share no sequence in the graph (Jaccard 0). For example, 2,12
 
 We repeated the Mantel test controlling for arm type, acrocentric p arms, X/Y arms, PHR length, chromosome size and contact propensity (partial Mantel). It stays at 0.624 for HG002 Hi-C, 0.676 for CHM13 Hi-C, 0.393 for Pore-C and 0.281 for CiFi, all with p 0.0001. It stays between 0.26 and 0.81 within same-type pairs, within p-q pairs and without acrocentric p and X/Y arms (`scripts/hic/contact_controls_r3m3.*`).
 
-**Effect on the paper and the rebuttal.** Already part of the R3-M3 answer (`scripts/hic/contact_controls_r3m3.*`). For the paper, the partial Mantel values can go in a Methods sentence or an Extended Data table.
+We added two covariates that answer the question whether homotypic Alu/L1 clustering explains the correlation: the A/B compartment of each end (first Hi-C eigenvector at 100 kb, over the end domain, oriented by GC) and the Alu and L1 fraction of its PHR (RepeatMasker), each as pair sum and absolute difference. The partial Mantel stays significant in all four matrices (p 0.0001, 803 pairs in HG002 and 652 in CHM13). Values are in `similarity_contact_numbers.md` (section "Partial Mantel with A/B compartment and Alu/L1"). Without these covariates the pipeline reproduces the committed table exactly.
+
+| matrix | partial Mantel, paper covariates | with compartment and Alu/L1 |
+|---|---|---|
+| HG002 Hi-C | 0.624 | 0.586 |
+| CHM13 Hi-C | 0.676 | 0.708 |
+| HG002 Pore-C | 0.393 | 0.371 |
+| HG002 CiFi | 0.281 | 0.230 |
+
+The compartment orientation is weak on some chromosomes (correlation of the eigenvector with GC: chr4 0.155, chr15 -0.099), so the compartment covariate is noisy there. The Alu and L1 covariates use RepeatMasker for the PHR window only.
+
+**Effect on the paper and the rebuttal.** Already part of the R3-M3 answer (`scripts/hic/contact_controls_r3m3.*`). Adding compartment and Alu/L1 lowers the partial Mantel by 0.02 to 0.05 in three matrices and raises it in CHM13 Hi-C (0.676 to 0.708), so the similarity-contact association is not explained by compartment or by Alu/L1 content of the PHR window. For the paper, the partial Mantel values can go in a Methods sentence or an Extended Data table, and the Alu/L1 framing of the literature (`paper_prep/lit_review/topic_15_repeat_clustering_3d.md`) can be answered with this control.
 
 ## 6. Null simulations
 

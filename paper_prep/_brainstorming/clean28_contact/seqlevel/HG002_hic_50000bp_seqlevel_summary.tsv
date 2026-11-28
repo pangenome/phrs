@@ -1,0 +1,4 @@
+test	n_pairs	spearman_rho	p_value
+all_pairs	2544	0.660543790851419	0.0
+nonzero_jaccard	1972	0.6999649759938757	2.5532635219269153e-290
+nonzero_contact	2267	0.7107691612395257	0.0

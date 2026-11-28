@@ -28,8 +28,10 @@ E = collections.defaultdict(list)
 for l in open(a.e1):
     if l.startswith(("track", "#")): continue
     c, s, e, v = l.split()[:4]; E[c].append((int(s), int(e), float(v)))
-fa = pysam.FastaFile(a.fasta); flip = {}
+fa = pysam.FastaFile(a.fasta); flip = {}; need = {d["chrom"] for d in dom}
+log(f"phasing the {len(need)} chromosomes with ends; not phased (no end): {sorted(set(E) - need)}")
 for c, rows in E.items():
+    if c not in need: continue
     gc, ev = [], []
     for s, e, v in rows:
         if not np.isfinite(v) or v == 0: continue  # masked bins are 0 or nan in hicPCA output
@@ -41,7 +43,6 @@ for c, rows in E.items():
     flip[c] = -1.0 if r < 0 else 1.0
     log(f"{c}: {len(rows)} bins, {len(ev)} with eigenvector and sequence, rho(E1, GC) {r:.3f}, sign {flip[c]:+.0f}")
 ren = dict(l.split()[:2] for l in open(a.rename)) if a.rename else {}
-need = {d["chrom"] for d in dom}
 R = collections.defaultdict(list); kept = dropped = 0
 with gzip.open(a.rmsk, "rt") as f:
     for l in f:

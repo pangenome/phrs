@@ -165,3 +165,46 @@ Clean HG002 Hi-C null: placement rate into the PHR of the other end (mean of the
 - [2026-11-27T11:53:48+00:00] branch mq0: 240300440 pairs after dedup
 - pairs after dedup: --min-mapq 1 35,560,326, --min-mapq 0 240,300,440; ratio 6.76
 
+## Graph without the 28 ends: contact statistics
+
+| assay | resolution | Mantel paper | Mantel new graph | B/W paper | B/W new graph |
+|---|---|---|---|---|---|
+| HG002_hic | 50000 | 0.657 | 0.653 | 0.0267 | 0.0267 |
+| HG002_hic | 20000 | 0.648 | 0.644 | 0.0280 | 0.0280 |
+| CHM13_hic | 50000 | 0.656 | 0.656 | 0.0706 | 0.0706 |
+| CHM13_hic | 20000 | 0.721 | 0.718 | 0.0744 | 0.0744 |
+| HG002_porec | 50000 | 0.486 | 0.485 | 0.0555 | 0.0555 |
+| HG002_porec | 20000 | 0.476 | 0.474 | 0.0545 | 0.0545 |
+| HG002_cifi | 50000 | 0.308 | 0.306 | 0.0360 | 0.0360 |
+| HG002_cifi | 20000 | 0.321 | 0.318 | 0.0411 | 0.0411 |
+
+| per-pair table (20 kb) | pairs paper | rho paper | pairs new graph | rho new graph |
+|---|---|---|---|---|
+| HG002_porec | 2830 | 0.376 | 2830 | 0.376 |
+| HG002_hic | 2413 | 0.616 | 2830 | 0.617 |
+| HG002_cifi | 2757 | 0.196 | 2757 | 0.196 |
+| CHM13_hic | 688 | 0.742 | 688 | 0.740 |
+
+## Graph without the 28 ends: flank control and 10 kb
+
+| window | Mantel | B/W |
+|---|---|---|
+| HG002 flank 50 kb | 0.519 | 0.0021 |
+| CHM13 flank 50 kb | 0.523 | 0.0567 |
+| HG002 flank 20 kb | 0.448 | 0.0013 |
+| CHM13 flank 20 kb | 0.475 | 0.0570 |
+| HG002 flank 10 kb | 0.380 | 0.0011 |
+| CHM13 flank 10 kb | 0.341 | 0.0714 |
+| HG002 PHR 10 kb | 0.702 | 0.0284 |
+| CHM13 PHR 10 kb | 0.716 | 0.0725 |
+| HG002 flank 50 kb, paper inputs (regression) | 0.520 | 0.0021 |
+
+## Partial Mantel with A/B compartment and Alu/L1 (section 5)
+
+| matrix | Mantel | partial Mantel, paper covariates | partial Mantel, plus compartment and Alu/L1 | p | pairs |
+|---|---|---|---|---|---|
+| HG002_HiC | 0.657 | 0.624 | 0.586 | 0.0001 | 803 |
+| CHM13_HiC | 0.748 | 0.676 | 0.708 | 0.0001 | 652 |
+| HG002_PoreC | 0.485 | 0.393 | 0.371 | 0.0001 | 803 |
+| HG002_CiFi | 0.304 | 0.281 | 0.230 | 0.0001 | 803 |
+

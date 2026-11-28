@@ -199,4 +199,33 @@ for l in open(f"{S}/rerun_cifi.log.filtered"):
 k = [int(re.search(r"(\d+) pairs after dedup", l).group(1)) for l in open(f"{S}/rerun_cifi.log.filtered") if l.startswith("[20") and "pairs after dedup" in l]
 P(f"- pairs after dedup: --min-mapq 1 {k[0]:,}, --min-mapq 0 {k[1]:,}; ratio {k[1] / k[0]:.2f}")
 P("")
+
+# Graph without the 28 ends (scripts/community_rerun/graph_contact_stats.sbatch, graph_flank_stats.sbatch, armcov_partial.sbatch)
+C28 = f"{R}/paper_prep/_brainstorming/clean28_contact"
+def g28(name): return gt(f"{C28}/global_test/{name}.global_test.tsv")
+P("## Graph without the 28 ends: contact statistics"); P("")
+rows = []
+for k, s_ in (("HG002_hic", "hg002"), ("CHM13_hic", "chm13"), ("HG002_porec", "hg002_porec"), ("HG002_cifi", "hg002_cifi")):
+    for r in (50000, 20000):
+        a, b = G(f"paper_{s_}_{r}"), g28(f"{k}_{r}")
+        rows.append([k, r, f3(a["mantel"]), f3(b["mantel"]), f"{a['bw']:.4f}", f"{b['bw']:.4f}"])
+table(["assay", "resolution", "Mantel paper", "Mantel new graph", "B/W paper", "B/W new graph"], rows)
+rows = []
+for k in ("HG002_porec", "HG002_hic", "HG002_cifi", "CHM13_hic"):
+    o = tsv(f"{R}/data/human_{k}_20000bp_seqlevel.tsv"); n = tsv(f"{R}/data/clean28/human_{k}_20000bp_seqlevel.tsv")
+    r_ = lambda v: spearmanr([float(x["jaccard"]) for x in v], [float(x["hic_contact_norm"]) for x in v])[0]
+    rows.append([k, len(o), f3(r_(o)), len(n), f3(r_(n))])
+table(["per-pair table (20 kb)", "pairs paper", "rho paper", "pairs new graph", "rho new graph"], rows)
+P("## Graph without the 28 ends: flank control and 10 kb"); P("")
+rows = []
+for lab, n_ in (("HG002 flank 50 kb", "flank_HG002_hic_50000"), ("CHM13 flank 50 kb", "flank_CHM13_hic_50000"), ("HG002 flank 20 kb", "flank_HG002_hic_20000"), ("CHM13 flank 20 kb", "flank_CHM13_hic_20000"),
+                ("HG002 flank 10 kb", "flank_HG002_hic_10000"), ("CHM13 flank 10 kb", "flank_CHM13_hic_10000"), ("HG002 PHR 10 kb", "phr_HG002_hic_10000"), ("CHM13 PHR 10 kb", "phr_CHM13_hic_10000"),
+                ("HG002 flank 50 kb, paper inputs (regression)", "regression_flank_HG002_hic_50000")):
+    g = gt(f"{C28}/flank/{n_}.global_test.tsv"); rows.append([lab, f3(g["mantel"]), f"{g['bw']:.4f}"])
+table(["window", "Mantel", "B/W"], rows)
+P("## Partial Mantel with A/B compartment and Alu/L1 (section 5)"); P("")
+def pm(p): return {(r[0], r[1], r[2]): (r[3], r[4], r[5], r[6]) for r in (l.rstrip("\n").split("\t") for l in list(open(p))[1:])}
+b, a = pm(f"{C28}/armcov/base.inter.tsv"), pm(f"{C28}/armcov/armcov.inter.tsv")
+rows = [[k, a[(k, "mantel", "all")][2], b[(k, "partial", "all")][2], a[(k, "partial", "all")][2], a[(k, "partial", "all")][3], a[(k, "partial", "all")][1]] for k in ("HG002_HiC", "CHM13_HiC", "HG002_PoreC", "HG002_CiFi")]
+table(["matrix", "Mantel", "partial Mantel, paper covariates", "partial Mantel, plus compartment and Alu/L1", "p", "pairs"], rows)
 open(OUT, "w").write("\n".join(out) + "\n"); print(f"wrote {OUT} ({len(out)} lines)", file=sys.stderr)
