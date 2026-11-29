@@ -1,0 +1,1 @@
+/moosefs/guarracino/HPRCv2/PHR_III/simhic/rerun_mapq/porec_v2/mq1/porec.mcool vs /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/porec_output/porec.mcool at 5000 bp: pixels 140117341 vs 140117341; differing pixels 0; total counts 286293292 vs 286293292

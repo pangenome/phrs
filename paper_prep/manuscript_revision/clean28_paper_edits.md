@@ -154,3 +154,13 @@ Colonne: saggio, Mantel del paper, Mantel nulla (simulazione realistica), contat
 ```latex
 In short-read Hi-C, placement errors explain up to 55.7\% of the contact between PHRs in HG002 and up to 85.9\% in CHM13, and they follow sequence similarity. The association between similarity and contact holds after we remove the expected errors and in long-read Pore-C and CiFi, where PHRs exceed matched segmental duplications.
 ```
+
+### Methods e Results: un solo Mantel parziale (decisione del 2026-11-29: un test generale, non due)
+
+Un solo test, su Hi-C di HG002 e CHM13, Pore-C e CiFi, con tutti i controlli. Numeri in `similarity_contact_numbers.md` (sezione "Partial Mantel with A/B compartment and Alu/L1"). La nota di Erik non va citata come secondo test.
+
+```latex
+To test whether repeat content or nuclear compartment explains the association, we repeated the arm-level Mantel test controlling for arm type, acrocentric and X/Y arms, PHR length, chromosome size, the general contact propensity of each end, the A/B compartment of each end (first Hi-C eigenvector at 100\,kb) and its Alu and L1 content (median fraction of the terminal 500\,kb windows of 12 individuals), each as pair sum and absolute difference.
+The partial correlation stayed significant in every matrix ($p<10^{-4}$, 10,000 permutations of arms): 0.619 in HG002 Hi-C, 0.684 in CHM13 Hi-C, 0.370 in Pore-C and 0.260 in CiFi, against 0.624, 0.676, 0.393 and 0.281 without the compartment and repeat covariates.
+```
+

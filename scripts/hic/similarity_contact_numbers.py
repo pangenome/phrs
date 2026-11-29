@@ -42,7 +42,10 @@ rows = []
 for lab, paper, clean, real in (("Hi-C HG002", "paper_hg002", "hg002_hic", "hg002_hic_wprof"), ("Hi-C HG002, MAPQ >= 1", "mapq_HG002_mapq1", "hg002_hic_mapq1", "hg002_hic_mapq1_wprof"),
                                 ("Hi-C CHM13", "paper_chm13", "chm13_hic", "chm13_hic_wprof"), ("Hi-C CHM13, MAPQ >= 1", "mapq_CHM13_mapq1", "chm13_hic_mapq1", "chm13_hic_mapq1_wprof"),
                                 ("Pore-C", "paper_hg002_porec", "hg002_porec", "hg002_porec_wprof"), ("CiFi", "paper_hg002_cifi", "hg002_cifi", None),
-                                ("CiFi, multi-mapping reads kept", "rerun_cifi_mq0", "hg002_cifi_mq0", None)):
+                                ("CiFi, multi-mapping reads kept", "rerun_cifi_mq0", "hg002_cifi_mq0", None),
+                                ("Pore-C, multi-mapping reads kept", "rerun_porec_mq0", "hg002_porec_mq0", "hg002_porec_mq0_wprof")):
+    if real and not os.path.exists(f"{N}/corrected_res/{real}.50000.global_test.tsv"): real = None  # realistic run not finished
+    G = lambda name: gt(f"{N}/{'.'.join(name.rsplit('_', 1))}.global_test.tsv") if name.startswith("rerun_porec") else gt(f"{S}/global_test/{name}.global_test.tsv")
     row = [lab]
     for r in (50000, 20000):
         row += [f3(G(f"{paper}_{r}")["mantel"]), f3(cr(clean, r)["mantel"]), f3(cr(real, r)["mantel"]) if real else ""]
@@ -50,6 +53,7 @@ for lab, paper, clean, real in (("Hi-C HG002", "paper_hg002", "hg002_hic", "hg00
     row += [f"{ex[-1][1]:,.0f} of {ex[-1][0]:,.0f} ({pc(ex[-1][1] / ex[-1][0], 1)}; not removable {ex[-1][0] - ex[-1][1]:,.0f})"]
     pmax = max([cr(clean, r)["p"] for r in (50000, 20000)] + ([cr(real, r)["p"] for r in (50000, 20000)] if real else []))
     rows.append(row + ["< 0.0001 (0 of 10,000 permutations)" if pmax == 0 else f"{pmax:g}"])
+G = lambda name: gt(f"{S}/global_test/{name}.global_test.tsv")
 table(["assay", "paper 50 kb", "clean 50 kb", "realistic 50 kb", "paper 20 kb", "clean 20 kb", "realistic 20 kb", "removed at 50 kb (last simulation)", "largest corrected p"], rows)
 P("Corrected B/W, HG002 Hi-C 50 kb: clean", f3(cr("hg002_hic", 50000)["bw"]), "realistic", f3(cr("hg002_hic_wprof", 50000)["bw"]), "paper", f3(G("paper_hg002_50000")["bw"]),
   "; within/between p (realistic)", f"{cr('hg002_hic_wprof', 50000)['mw']:.3g}"); P("")
@@ -182,7 +186,8 @@ P("## Calibration (section 7)"); P("")
 rows = []
 for lab, cl, rl in (("Hi-C HG002", "hg002_hic", "hg002_hic_wprof"), ("Hi-C HG002, MAPQ >= 1", "hg002_hic_mapq1", "hg002_hic_mapq1_wprof"), ("Hi-C HG002, MAPQ >= 2", "hg002_hic_mapq2", "hg002_hic_mapq2_wprof"),
                     ("Hi-C CHM13", "chm13_hic_rl150", "chm13_hic_wprof"), ("Hi-C CHM13, MAPQ >= 1", "chm13_hic_mapq1_rl150", "chm13_hic_mapq1_wprof"), ("Hi-C CHM13, MAPQ >= 2", "chm13_hic_mapq2_rl150", "chm13_hic_mapq2_wprof"),
-                    ("Pore-C (paper)", "hg002_porec_mq1", "hg002_porec_mq1_wprof"), ("CiFi (paper)", "hg002_cifi_mq1", None), ("CiFi, multi-mapping reads kept", "hg002_cifi_mq0", None)):
+                    ("Pore-C (paper)", "hg002_porec_mq1", "hg002_porec_mq1_wprof"), ("CiFi (paper)", "hg002_cifi_mq1", None), ("CiFi, multi-mapping reads kept", "hg002_cifi_mq0", None), ("Pore-C, multi-mapping reads kept", "hg002_porec_mq0", "hg002_porec_mq0_wprof")):
+    if rl and not os.path.exists(f"{N}/calib/{rl}.summary.tsv"): rl = None  # realistic run not finished
     c = summ(f"{N}/calib/{cl}.summary.tsv"); r = summ(f"{N}/calib/{rl}.summary.tsv") if rl else None
     rows.append([lab, f"{c['observed_total']:,.0f}", f"{pc(c['expected_lo_over_observed'])}-{pc(c['expected_hi_over_observed'])}",
                  f"{pc(r['expected_lo_over_observed'])}-{pc(r['expected_hi_over_observed'])}" if r else "", f3(c["rho_jaccard_observed"]), f3(c["rho_jaccard_excess_hi"]), f3(r["rho_jaccard_excess_hi"]) if r else ""])
@@ -225,9 +230,16 @@ for lab, n_ in (("HG002 flank 50 kb", "flank_HG002_hic_50000"), ("CHM13 flank 50
 table(["window", "Mantel", "B/W"], rows)
 P("## Partial Mantel with A/B compartment and Alu/L1 (section 5)"); P("")
 def pm(p): return {(r[0], r[1], r[2]): (r[3], r[4], r[5], r[6]) for r in (l.rstrip("\n").split("\t") for l in list(open(p))[1:])}
-b, a = pm(f"{C28}/armcov/base.inter.tsv"), pm(f"{C28}/armcov/armcov.inter.tsv")
+b, a = pm(f"{C28}/armcov_final/base.inter.tsv"), pm(f"{C28}/armcov_final/armcov_rep.inter.tsv")
 rows = [[k, a[(k, "mantel", "all")][2], b[(k, "partial", "all")][2], a[(k, "partial", "all")][2], a[(k, "partial", "all")][3], a[(k, "partial", "all")][1]] for k in ("HG002_HiC", "CHM13_HiC", "HG002_PoreC", "HG002_CiFi")]
 table(["matrix", "Mantel", "partial Mantel, paper covariates", "partial Mantel, plus compartment and Alu/L1", "p", "pairs"], rows)
+
+P("## Pore-C rerun (section 9)"); P("")
+cp = open(f"{N}/rerun_porec.compare.txt").read(); v = re.search(r"pixels (\d+) vs (\d+); differing pixels (\d+); total counts (\d+) vs (\d+)", cp).groups()
+P(f"- rerun mq1 vs the paper's Pore-C matrix at 5 kb: pixels {int(v[0]):,} vs {int(v[1]):,}, differing {v[2]}, contacts {int(v[3]):,} vs {int(v[4]):,}")
+k = [int(re.search(r"(\d+) pairs after dedup", l).group(1)) for l in open(f"{N}/rerun_porec.log.filtered") if "pairs after dedup" in l]
+P(f"- pairs after dedup: --min-mapq 1 {k[0]:,}, --min-mapq 0 {k[1]:,}; ratio {k[1] / k[0]:.2f}")
+P("")
 
 # Matched duplication control with the PHR loci restricted to PHR pairs that found a control (scripts/hic/sd_contact_matched_only.sbatch)
 MO = f"{R}/paper_prep/_brainstorming/matched_sd_control/matched_only"

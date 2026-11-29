@@ -23,10 +23,15 @@ for G in CHM13 HG002; do
   log "$G eigenvector: $(wc -l < $O/${G,,}.e1.bedgraph) lines"
 done
 $PY $SD/arm_covariates.py $Q/chm13_null.domains.tsv $O/chm13.e1.bedgraph $HC/CHM13/CHM13.fa.gz $RM/chm13v2.0_RepeatMasker_4.1.2p1.2022Apr14.bed.gz $O/chm13.armcov.tsv --strip 'CHM13#0#'
+# CHM13 alu and l1 from the same 12 individuals as HG002, so that both genomes use one covariate source
+$PY $SD/arm_covariates.py $Q/chm13_null.domains.tsv $O/chm13.e1.bedgraph $HC/CHM13/CHM13.fa.gz $RM/chm13v2.0_RepeatMasker_4.1.2p1.2022Apr14.bed.gz $O/chm13.armcov_rep.tsv --strip 'CHM13#0#' --rep-calls $SD/all-vs-all.1Mb.p95.id95.len.tsv --rep-dir $RM --rep-samples HG00097 HG00099 HG00126 HG00128 HG00133 HG00140 HG00146 HG00232 HG00235 HG00253 HG00272 HG00280
 zcat $RM/HG002_hap1.RepeatMasker.bed.gz $RM/HG002_hap2.RepeatMasker.bed.gz | gzip -1 > $O/hg002.rmsk.bed.gz
 $PY $SD/arm_covariates.py $Q/hg002_null.domains.tsv $O/hg002.e1.bedgraph $HC/HG002/HG002.fa.gz $O/hg002.rmsk.bed.gz $O/hg002.armcov.tsv --rename $HC/HG002/contig_rename.tsv
 rm $O/hg002.rmsk.bed.gz
+# HG002 alu and l1 from the 500 kb terminal windows of 12 other individuals (the HG002 RepeatMasker L1 hits overlap each other)
+$PY $SD/arm_covariates.py $Q/hg002_null.domains.tsv $O/hg002.e1.bedgraph $HC/HG002/HG002.fa.gz $RM/chm13v2.0_RepeatMasker_4.1.2p1.2022Apr14.bed.gz $O/hg002.armcov_rep.tsv --rename $HC/HG002/contig_rename.tsv --rep-calls $SD/all-vs-all.1Mb.p95.id95.len.tsv --rep-dir $RM --rep-samples HG00097 HG00099 HG00126 HG00128 HG00133 HG00140 HG00146 HG00232 HG00235 HG00253 HG00272 HG00280
 C="CHM13_HiC=$A/chm13_contact_matrix.tsv HG002_HiC=$A/hg002_contact_matrix.tsv HG002_PoreC=$A/hg002_porec_contact_matrix.tsv HG002_CiFi=$A/hg002_cifi_contact_matrix.tsv"
+V2="CHM13_HiC=$O/chm13.armcov_rep.tsv HG002_HiC=$O/hg002.armcov_rep.tsv HG002_PoreC=$O/hg002.armcov_rep.tsv HG002_CiFi=$O/hg002.armcov_rep.tsv"
 V="CHM13_HiC=$O/chm13.armcov.tsv HG002_HiC=$O/hg002.armcov.tsv HG002_PoreC=$O/hg002.armcov.tsv HG002_CiFi=$O/hg002.armcov.tsv"
 for m in all inter; do
   X=$([ $m = inter ] && echo --inter || true)
@@ -36,5 +41,8 @@ for m in all inter; do
   log "partial Mantel $m, with compartment and Alu/L1"
   $PY $SD/contact_controls_r3m3.py --dist $SD/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv --contact $C --cytobands $SD/chm13v2.0_cytobands_allchrs.bed --calls $SD/all-vs-all.1Mb.p95.id95.len.tsv --perm 10000 $X --arm-cov $V --out $O/armcov.$m.tsv > $O/armcov.$m.txt 2>&1
   cat $O/armcov.$m.txt
+  log "partial Mantel $m, with compartment (HG002) and Alu/L1 of the terminal windows of 12 other individuals"
+  $PY $SD/contact_controls_r3m3.py --dist $SD/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv --contact $C --cytobands $SD/chm13v2.0_cytobands_allchrs.bed --calls $SD/all-vs-all.1Mb.p95.id95.len.tsv --perm 10000 $X --arm-cov $V2 --out $O/armcov_rep.$m.tsv > $O/armcov_rep.$m.txt 2>&1
+  cat $O/armcov_rep.$m.txt
 done
 log "done: $O"

@@ -1,0 +1,6 @@
+[2026-11-27T22:33:13-06:00] input 1 branch mq1: 4267722541 sorted pairs; total 4267722541 total_mapped 141267621 total_dups 0 
+[2026-11-27T23:04:51-06:00] input 1 branch mq0: 4267722541 sorted pairs; total 4267722541 total_mapped 2223575642 total_dups 0 
+[2026-11-28T08:36:32-06:00] input 2 branch mq1: 4968978186 sorted pairs; total 4968978186 total_mapped 162436234 total_dups 0 
+[2026-11-28T09:13:00-06:00] input 2 branch mq0: 4968978186 sorted pairs; total 4968978186 total_mapped 2533603383 total_dups 0 
+[2026-11-28T14:15:12-06:00] branch mq1: 286293292 pairs after dedup
+[2026-11-29T00:14:01-06:00] branch mq0: 4615979831 pairs after dedup

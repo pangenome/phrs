@@ -146,18 +146,20 @@ Follow-up on the balance of the matching (note `response/notes/matched_sd_specif
 
 We repeated the Mantel test controlling for arm type, acrocentric p arms, X/Y arms, PHR length, chromosome size and contact propensity (partial Mantel). It stays at 0.624 for HG002 Hi-C, 0.676 for CHM13 Hi-C, 0.393 for Pore-C and 0.281 for CiFi, all with p 0.0001. It stays between 0.26 and 0.81 within same-type pairs, within p-q pairs and without acrocentric p and X/Y arms (`scripts/hic/contact_controls_r3m3.*`).
 
-We added two covariates that answer the question whether homotypic Alu/L1 clustering explains the correlation: the A/B compartment of each end (first Hi-C eigenvector at 100 kb, over the end domain, oriented by GC) and the Alu and L1 fraction of its PHR (RepeatMasker), each as pair sum and absolute difference. The partial Mantel stays significant in all four matrices (p 0.0001, 803 pairs in HG002 and 652 in CHM13). Values are in `similarity_contact_numbers.md` (section "Partial Mantel with A/B compartment and Alu/L1"). Without these covariates the pipeline reproduces the committed table exactly.
+We added covariates that answer the question whether homotypic Alu/L1 clustering or the A/B compartment explains the correlation, and report one partial Mantel for all four matrices (`similarity_contact_numbers.md`, section "Partial Mantel with A/B compartment and Alu/L1"). The compartment of each end is the first Hi-C eigenvector at 100 kb over its end domain, oriented by GC. Alu and L1 of each arm are the median, over the terminal 500 kb windows of 12 individuals (24 haplotypes), of the fraction covered by RepeatMasker Alu or L1, so that both genomes use one source. Each covariate enters as pair sum and absolute difference, on top of the covariates of the paper (arm type, acrocentric and X/Y arms, PHR length, chromosome size, contact propensity). The partial Mantel stays significant in all four matrices (p 0.0001, 803 pairs in HG002 and 652 in CHM13). Without the new covariates the pipeline reproduces the committed table exactly.
 
 | matrix | partial Mantel, paper covariates | with compartment and Alu/L1 |
 |---|---|---|
-| HG002 Hi-C | 0.624 | 0.586 |
-| CHM13 Hi-C | 0.676 | 0.708 |
-| HG002 Pore-C | 0.393 | 0.371 |
-| HG002 CiFi | 0.281 | 0.230 |
+| HG002 Hi-C | 0.624 | 0.619 |
+| CHM13 Hi-C | 0.676 | 0.684 |
+| HG002 Pore-C | 0.393 | 0.370 |
+| HG002 CiFi | 0.281 | 0.260 |
 
-The compartment orientation is weak on some chromosomes (correlation of the eigenvector with GC: chr4 0.155, chr15 -0.099), so the compartment covariate is noisy there. The Alu and L1 covariates use RepeatMasker for the PHR window only.
+Caveats. The RepeatMasker file of HG002 cannot be used for L1: its L1 hits are about 6 kb long and overlap each other (17 rows, 113,496 bp in a 70,000 bp window of chr10 p), and its per-arm L1 fraction disagrees with CHM13 (Spearman 0.224, Alu 0.904). A first version of this table used it and gave 0.586, 0.371 and 0.230 for HG002 Hi-C, Pore-C and CiFi, so those values are wrong and replaced. The compartment orientation is weak on some chromosomes (correlation of the eigenvector with GC: chr4 0.155, chr15 -0.099).
 
-**Effect on the paper and the rebuttal.** Already part of the R3-M3 answer (`scripts/hic/contact_controls_r3m3.*`). Adding compartment and Alu/L1 lowers the partial Mantel by 0.02 to 0.05 in three matrices and raises it in CHM13 Hi-C (0.676 to 0.708), so the similarity-contact association is not explained by compartment or by Alu/L1 content of the PHR window. For the paper, the partial Mantel values can go in a Methods sentence or an Extended Data table, and the Alu/L1 framing of the literature (`paper_prep/lit_review/topic_15_repeat_clustering_3d.md`) can be answered with this control.
+A related test by Erik, `response/notes/repeat_confound_partial_mantel.md`, uses HG002 Hi-C only (456 arm pairs, Alu and L1 of HG00232 hap1, partial Mantel 0.756-0.758 against 0.754). It reaches the same conclusion. HG00232 lacks windows for chr13 p, chr21 p and chrY, so it cannot cover all 41 arms. For the paper we report only the test above, which covers four matrices and all arms.
+
+**Effect on the paper and the rebuttal.** Already part of the R3-M3 answer (`scripts/hic/contact_controls_r3m3.*`). Adding compartment and Alu/L1 lowers the partial Mantel by 0.005 to 0.023 in three matrices and raises it by 0.008 in CHM13 Hi-C, so the similarity-contact association is not explained by compartment or by Alu/L1 content. For the paper: one partial Mantel (Methods sentence and an Extended Data table with the four matrices). It also answers the Alu/L1 framing of the literature (`paper_prep/lit_review/topic_15_repeat_clustering_3d.md`).
 
 ## 6. Null simulations
 
