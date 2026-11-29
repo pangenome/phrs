@@ -1,6 +1,6 @@
 # Sequence similarity vs 3D proximity of PHRs: checks for the revision (R1-M4, R1-M5, R3-M3)
 
-Status 2026-11-28 14:14 MST. All numbers come from the paper's scripts and pipelines, rerun on octopus. Every number below is printed by `scripts/hic/similarity_contact_numbers.py` from files in the repository (output: `similarity_contact_numbers.md` next to this file); the source files not produced in the repository are collected by `scripts/hic/sc_collect.sbatch` into `paper_prep/_brainstorming/similarity_contact_sources/`. The only exceptions are the operational facts about the failed Pore-C rerun in section 9 (from sacct and stat on 2026-11-27). Tables and scripts are in `paper_prep/_brainstorming/sim_hic_null/`, `paper_prep/_brainstorming/matched_sd_control/` and `scripts/hic/`.
+Status 2026-11-29 09:50 MST. All numbers come from the paper's scripts and pipelines, rerun on octopus. Every number below is printed by `scripts/hic/similarity_contact_numbers.py` from files in the repository (output: `similarity_contact_numbers.md` next to this file); the source files not produced in the repository are collected by `scripts/hic/sc_collect.sbatch` into `paper_prep/_brainstorming/similarity_contact_sources/`. The only exceptions are the operational facts about the failed Pore-C rerun in section 9 (from sacct and stat on 2026-11-27). Tables and scripts are in `paper_prep/_brainstorming/sim_hic_null/`, `paper_prep/_brainstorming/matched_sd_control/` and `scripts/hic/`.
 
 ## Bottom line: does this hurt the paper?
 
@@ -16,6 +16,7 @@ Good for us.
    | Hi-C CHM13 | 0.656 / 0.721 | 0.468 / 0.661 |
    | Pore-C HG002 | 0.486 / 0.476 | 0.479 / 0.473 |
    | CiFi HG002, multi-mapping reads kept | 0.440 / 0.512 | 0.427 / 0.502 |
+| Pore-C HG002, multi-mapping reads kept | 0.567 / 0.691 | 0.546 / 0.684 |
 
 2. The effect is specific to PHRs (R1-M5, section 4). In the assays that keep only uniquely mapped reads, PHRs lie above matched non-subtelomeric segmental duplications (Pore-C rho 0.420 against 0.202, CiFi 0.191 against 0.071). Among pairs that share sequence, more similar PHRs are closer, and more similar control duplications are not (Pore-C 0.365 against -0.005, CiFi 0.168 against -0.056).
 3. Hi-C with uniquely mapped reads only keeps the signal: Mantel 0.487 in HG002 and 0.503 in CHM13 once cooler's balancing no longer masks PHR bins (section 3).
@@ -30,7 +31,7 @@ Bad for us, all fixable.
 4. The Methods say that Pore-C and CiFi keep multi-mapping reads; they keep only uniquely mapped reads (section 2).
 5. In Pore-C the uncertainty is wide: mapping errors may explain 9.0-82.0% of the contacts between PHRs, even with uniquely mapped reads (section 7). After removing the upper bound the Mantel still stays at 0.479.
 
-What to change: remove the lower-bound paragraph, correct the Methods, report the error-corrected Mantel next to the original one, add the matched duplication control, and rest the specificity on Pore-C and CiFi (full list in section 11). The main limit of the whole analysis is that it assumes the simulated reads err like the real ones; we built them from error profiles of real reads and they match, except that simulated Pore-C monomers are soft-clipped less (2.4% against 7.1%). The Pore-C rerun with multi-mapping reads (due 2026-11-29) will show whether Pore-C gains signal as CiFi did.
+What to change: remove the lower-bound paragraph, correct the Methods, report the error-corrected Mantel next to the original one, add the matched duplication control, and rest the specificity on Pore-C and CiFi (full list in section 11). The main limit of the whole analysis is that it assumes the simulated reads err like the real ones; we built them from error profiles of real reads and they match, except that simulated Pore-C monomers are soft-clipped less (2.4% against 7.1%). The Pore-C rerun with multi-mapping reads gives the same pattern as CiFi: the corrected Mantel is 0.546 at 50 kb and 0.684 at 20 kb, above the unique-read value of the paper (section 9).
 
 Literature on repeat clustering and 3D contact (for the Alu question): [paper_prep/lit_review/topic_15_repeat_clustering_3d.md](https://github.com/pangenome/phrs/blob/main/paper_prep/lit_review/topic_15_repeat_clustering_3d.md), 21 papers retrieved from PubMed on 2026-11-28, with BibTeX next to it.
 
@@ -255,9 +256,13 @@ We reprocessed CiFi from raw reads with two `parse2` branches on the same alignm
 - The paper's branch (`--min-mapq 1`) reproduces the published matrix exactly (18,028,298 of 18,028,298 pixels, 35,560,326 contacts) and the published statistics byte for byte.
 - The `--min-mapq 0` branch keeps 240,300,440 pairs (6.76 times more). The Mantel rises from 0.308 to 0.440 at 50 kb and stays at 0.427 after removing the expected false contacts.
 
-The first Pore-C rerun failed after 17 h 43 min, near the end of flow cell 1, with no recoverable message: pore-c-py digest wrote one warning per monomer, and moosefs kept only the first 28.9 GB of a 113 GB log. The second run uses `pore-c-py digest --quiet` (identical records, checked with samtools view) and logs the exit code of every stage. It is expected to end around 2026-11-29 06:00 MST.
+We did the same for Pore-C (both flow cells, `pore-c-py digest --quiet`, two `parse2` branches on the same alignments). The first Pore-C run failed after 17 h 43 min because `pore-c-py digest` wrote one warning per monomer and moosefs kept only the first 28.9 GB of a 113 GB log. The second run with `--quiet` (identical records, checked with samtools view) finished in 1 day 13 h 55 min.
 
-**Effect on the paper and the rebuttal.** Supports the Methods sentence that a mapping-quality filter removes the signal we analyze (CiFi: 942 contacts between PHRs with unique reads, 86,218 with multi-mapping reads), and shows that keeping multi-mapping reads and removing the expected errors gives a stronger test than filtering. The Pore-C rerun will add the same check for Pore-C. For the rebuttal: the reply to the R1-M4 request for analyses restricted to unique reads.
+- The paper's branch (`--min-mapq 1`) reproduces the published matrix exactly (140,117,341 of 140,117,341 pixels, 286,293,292 contacts).
+- The `--min-mapq 0` branch keeps 4,615,979,831 pairs after deduplication (16.12 times more). The Mantel rises from 0.486 to 0.567 at 50 kb and from 0.476 to 0.691 at 20 kb. After removing the expected false contacts it is 0.546 at 50 kb and 0.684 at 20 kb with the realistic simulation (0.548 and 0.685 with the clean one), p < 0.0001. The calibration attributes 20.7% to 40.8% of the 1,096,290 contacts between PHRs to errors (realistic simulation).
+- As in CiFi, keeping the multi-mapping reads and removing the expected errors gives a stronger signal than filtering: the corrected Mantel of the multi-mapping Pore-C matrix (0.546 and 0.684) is above the unique-read value of the paper (0.486 and 0.476).
+
+**Effect on the paper and the rebuttal.** Supports the Methods sentence that a mapping-quality filter removes the signal we analyze (CiFi: 942 contacts between PHRs with unique reads, 86,218 with multi-mapping reads), and shows that keeping multi-mapping reads and removing the expected errors gives a stronger test than filtering. Pore-C gives the same result (1,096,290 contacts between PHRs with multi-mapping reads, 8,039 with unique reads). For the rebuttal: the reply to the R1-M4 request for analyses restricted to unique reads.
 
 ## 10. What the checks say together
 
