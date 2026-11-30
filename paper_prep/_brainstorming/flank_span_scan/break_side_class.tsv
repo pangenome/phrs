@@ -1,0 +1,161 @@
+flank	in112	class
+HG00097#1#JBIRDD010000005.1:88886642-93886641_chr15_qarm	new	own>own collinear [5 kb sides]
+HG00097#2#CM094075.1:7887-5007886_chr1_parm	undecided	own>own collinear
+HG00097#2#CM094081.1:5136-5005135_chr10_parm	undecided	own>own collinear
+HG00126#2#CM090128.1:7220-5007219_chr10_parm	new	own>own collinear
+HG00128#1#CM090090.1:2871-5002870_chr19_parm	undecided	own>no hit (novel in B)
+HG00133#1#CM090049.1:179853503-184853502_chr5_qarm	undecided	own>own collinear
+HG00133#1#JBHIKQ010000041.1:4808-5004807_chr10_parm	new	own>own collinear [5 kb sides]
+HG00133#1#JBHIKQ010000046.1:2364-5002363_chr22_parm	new	own>own collinear [5 kb sides]
+HG00133#2#JBHIKR010000001.1:5413-5005412_chr19_parm	undecided	own>no hit (novel in B)
+HG00146#2#CM090038.1:131492477-136492476_chr10_qarm	wrong	own>own NOT collinear
+HG00235#1#JBIRED010000051.1:5522-5005521_chr11_parm	new	own>own collinear [5 kb sides]
+HG00253#2#JBIREK010000015.1:6633-5006632_chr16_parm	wrong	own>own collinear
+HG00272#2#CM094222.1:128827480-133827479_chr12_qarm	undecided	own>own NOT collinear
+HG00272#2#JBIRDO010000049.1:91265553-96265552_chr14_qarm	new	own>own collinear [5 kb sides]
+HG00280#1#JBHDWA010000066.1:107027769-112027768_chr5_qarm	new	own>own collinear
+HG00321#1#CM089540.1:176781027-181781026_chr5_qarm	new	own>no hit (novel in B)
+HG00321#1#CM089547.1:130779924-135779923_chr12_qarm	undecided	own>own NOT collinear
+HG00321#1#JBHIIY010000033.1:40964559-45964558_chr22_qarm	undecided	own>own collinear
+HG00321#2#CM089568.1:8620-5008619_chr2_parm	undecided	own>own collinear
+HG00329#2#CM094244.1:128751511-133751510_chr12_qarm	undecided	own>no hit (novel in B)
+HG00329#2#JBIRDQ010000005.1:7881-5007880_chr10_parm	new	own>own collinear
+HG00344#1#CM094505.1:6315-5006314_chr7_parm	new	own>own collinear [5 kb sides]
+HG00350#2#CM094490.1:4812-5004811_chr5_parm	undecided	own>own collinear
+HG00350#2#CM094499.1:59231832-64231831_chr19_qarm	undecided	own>own NOT collinear
+HG00408#1#CM085964.1:60802714-65802713_chr20_qarm	undecided	own>own NOT collinear
+HG00438#1#CM089167.1:12734-5012733_chr1_parm	wrong	A not own, B not own [5 kb sides]
+HG00438#1#CM089168.1:17554-5017553_chr2_parm	wrong	own>own collinear [5 kb sides]
+HG005#2#CM099973.1:10611-5010610_chr2_parm	undecided	A not own, B own
+HG005#2#JAHEPN020000009.1:130411132-135411131_chr5_qarm	new	own>own collinear
+HG005#2#JAHEPN020000076.1:85705461-90705460_chr14_qarm	undecided	own>OTHER arm
+HG00544#1#CM089378.1:78686933-83686932_chr16_qarm	undecided	A not own, B own
+HG00544#1#JBHIIM010000037.1:90829705-95829704_chr14_qarm	undecided	own>no hit (novel in B)
+HG00597#1#CM085771.1:141926942-146926941_chr8_qarm	undecided	own>own collinear
+HG00642#1#CM086613.1:128610080-133610079_chr12_qarm	undecided	own>no hit (novel in B)
+HG00658#2#CM088797.1:177996875-182996874_chr5_qarm	new	own>own collinear
+HG00673#1#JAHBBZ020000061.1:35747493-40747492_chr21_qarm	undecided	own>own collinear
+HG00733#1#CM099629.1:176789586-181789585_chr5_qarm	wrong	own>own NOT collinear
+HG00733#2#CM099640.1:5359-5005358_chr2_parm	new	own>own collinear
+HG00741#1#CM087904.1:128518538-133518537_chr12_qarm	undecided	own>no hit (novel in B)
+HG01074#1#CM088792.1:128300041-133300040_chr12_qarm	new	A not own, B own
+HG01081#2#JBHIHH010000037.1:93401867-98401866_chr14_qarm	undecided	own>no hit (novel in B)
+HG01167#1#JBIREP010000009.1:5161-5005160_chr10_parm	wrong	own>own collinear [5 kb sides]
+HG01167#1#JBIREP010000011.1:40879267-45879266_chr22_qarm	new	own>own collinear
+HG01255#1#CM086703.1:24639-5024638_chr2_parm	undecided	own>own collinear
+HG01358#2#CM089076.1:2321-5002320_chr16_parm	undecided	A not own, B own
+HG01361#1#CM089027.1:130289232-135289231_chr10_qarm	new	own>own collinear [5 kb sides]
+HG01784#1#CM087569.1:12792-5012791_chr5_parm	wrong	own>own NOT collinear
+HG01786#1#CM089504.1:167059632-172059631_chr6_qarm	undecided	A not own, B own
+HG01786#2#CM089531.1:3815-5003814_chr9_parm	undecided	own>own collinear
+HG01928#1#CM088988.1:167176088-172176087_chr6_qarm	undecided	own>own NOT collinear
+HG01928#2#CM089000.1:243413024-248413023_chr1_qarm	undecided	own>own collinear
+HG01952#1#CM087980.1:9486-5009485_chr16_parm	wrong	A not own, B own
+HG01975#1#JBJUVS010000057.1:92376038-97376037_chr14_qarm	undecided	own>own collinear
+HG01981#2#CM086340.1:91918485-96918484_chr16_qarm	undecided	own>no hit (novel in B)
+HG02074#2#JBHIGL010000005.1:9448-5009447_chr1_parm	wrong_tiny	A not own, B own [5 kb sides]
+HG02083#1#CM086959.1:9058-5009057_chr14_parm	wrong	own>OTHER arm
+HG02083#2#CM086964.1:177882253-182882252_chr5_qarm	undecided	own>own collinear
+HG02132#2#CM086907.1:176412634-181412633_chr5_qarm	new	own>own collinear
+HG02132#2#CM086914.1:18626-5018625_chr13_parm	undecided	A not own, B not own
+HG02165#1#JBHDWW010000012.1:18580-5018579_chr2_parm	undecided	own>own collinear
+HG02178#1#CM089924.1:177725349-182725348_chr5_qarm	undecided	own>own collinear
+HG02178#2#CM089935.1:237338531-242338530_chr2_qarm	undecided	own>own collinear
+HG02257#2#CM089258.1:185794234-190794233_chr4_qarm	wrong	own>own NOT collinear
+HG02273#1#JBHDVQ010000007.1:92498022-97498021_chr14_qarm	new	own>no hit (novel in B)
+HG02391#1#JBHDXJ010000066.1:34809454-39809453_chr21_qarm	wrong	own>own NOT collinear
+HG02523#2#JBHDTU010000043.1:95198811-100198810_chr14_qarm	undecided	own>own collinear
+HG02583#1#CM089500.1:2091-5002090_chr22_parm	new	own>own collinear [5 kb sides]
+HG02630#1#JAHAOQ020000073.1:91979107-96979106_chr14_qarm	undecided	own>own collinear
+HG02647#2#CM086576.1:130465331-135465330_chr10_qarm	new	own>own collinear
+HG02668#1#CM088869.1:134644484-139644483_chr9_qarm	undecided	A not own, B not own
+HG02698#1#CM086824.1:6073-5006072_chr5_parm	undecided	own>own collinear
+HG02723#1#CM092034.1:130700129-135700128_chr9_qarm	undecided	own>own collinear
+HG02735#1#CM089328.1:14684-5014683_chr2_parm	undecided	own>own collinear
+HG02735#1#JBHIII010000074.1:1-1813537_chr14_qarm	undecided	A not own, B own
+HG02841#1#CM098699.1:9077-5009076_chr2_parm	new	own>no hit (novel in B)
+HG02965#1#CM087353.1:97842000-102841999_chr14_qarm	wrong	A not own, B own
+HG03041#2#CM088730.1:186102106-191102105_chr4_qarm	undecided	own>own collinear
+HG03130#2#CM087267.1:10005-5010004_chr2_parm	new	own>own collinear
+HG03139#2#CM091841.1:130097608-135097607_chr10_qarm	undecided	own>own NOT collinear
+HG03225#1#CM089300.1:177802777-182802776_chr5_qarm	new	own>own collinear
+HG03369#1#JBIREB010000047.1:134759092-139759091_chr4_qarm	undecided	own>own NOT collinear
+HG03453#2#JAGYVV020000005.1:8811-5008810_chr2_parm	undecided	own>own collinear
+HG03470#1#CM091830.1:79491168-84491167_chr17_qarm	wrong	own>OTHER arm
+HG03470#2#CM091874.1:129168751-134168750_chr10_qarm	wrong	own>own NOT collinear
+HG03540#2#CM088067.1:30915-5030914_chr11_parm	wrong_tiny	not evaluable (side < 4 kb non-N) [5 kb sides]
+HG03579#2#CM089286.1:5334-5005333_chr4_parm	undecided	own>own collinear
+HG03654#2#CM086854.1:13212-5013211_chr2_parm	new	own>own collinear
+HG03654#2#JBHDTO010000058.1:92462792-97462791_chr14_qarm	undecided	own>own NOT collinear
+HG03804#1#CM088329.1:13532-5013531_chr4_parm	undecided	own>own collinear
+HG03816#2#CM100040.1:15761-5015760_chr2_parm	undecided	own>own collinear
+HG03834#2#CM085817.1:7277-5007276_chr13_parm	undecided	A not own, B not own
+HG03834#2#JBHDUX010000045.1:92706197-97706196_chr14_qarm	wrong	A not own, B own
+HG03874#2#CM089474.1:179879812-184879811_chr5_qarm	undecided	own>own collinear
+HG03874#2#CM089481.1:2766-5002765_chr13_parm	new	A not own, B not own [5 kb sides]
+HG03942#1#CM088391.1:186373098-191373097_chr4_qarm	undecided	own>own NOT collinear
+HG03942#1#CM088399.1:7944-5007943_chr19_parm	undecided	own>own NOT collinear
+HG04157#1#CM088413.1:177954938-182954937_chr5_qarm	wrong	own>no hit (novel in B) [5 kb sides]
+HG04187#1#CM099750.1:3171-5003170_chr17_parm	undecided	own>own collinear
+HG04199#1#CM086776.1:9018-5009017_chr2_parm	undecided	own>own collinear
+HG04228#1#CM088484.1:6274-5006273_chr10_parm	undecided	own>own NOT collinear
+NA18505#2#CM089871.1:157706131-162706130_chr7_qarm	new	own>own collinear [5 kb sides]
+NA18505#2#JBHIJZ010000003.1:7176-5007175_chr17_parm	new	own>own collinear
+NA18565#1#CM094321.1:139560405-144560404_chr8_qarm	new	own>own collinear [5 kb sides]
+NA18565#1#CM094322.1:132635049-137635048_chr10_qarm	undecided	own>own NOT collinear
+NA18570#2#CM087684.1:95874447-100874446_chr14_qarm	undecided	own>own collinear
+NA18608#1#CM089839.1:179050476-184050475_chr5_qarm	new	own>no hit (novel in B)
+NA18608#1#CM089840.1:955-5000954_chr7_parm	new	own>own collinear [5 kb sides]
+NA18608#2#JBHIJX010000009.1:98187674-103187673_chr13_qarm	new	own>own collinear [5 kb sides]
+NA18879#1#CM099715.1:4037-5004036_chr5_parm	new	own>own collinear [5 kb sides]
+NA18906#2#CM091949.1:178171639-183171638_chr5_qarm	undecided	own>own collinear
+NA18940#1#CM101701.1:240096185-245096184_chr1_qarm	new	own>own collinear
+NA18940#1#CM101708.1:129547899-134547898_chr10_qarm	undecided	A not own, B own
+NA18940#1#CM101710.1:7460-5007459_chr16_parm	undecided	own>own collinear [5 kb sides]
+NA18940#1#CM101713.1:5311-5005310_chr19_parm	undecided	own>own collinear
+NA18940#2#CM101715.1:236682083-241682082_chr2_qarm	undecided	own>own collinear
+NA18940#2#CM101722.1:130258494-135258493_chr10_qarm	undecided	A not own, B own
+NA18940#2#CM101724.1:7460-5007459_chr16_parm	wrong	own>own collinear [5 kb sides]
+NA18940#2#JBKACL010000014.1:89894716-94894715_chr14_qarm	undecided	own>no hit (novel in B)
+NA18943#2#CM101698.1:5146-5005145_chr20_parm	new	own>own collinear [5 kb sides]
+NA18943#2#CM101699.1:4400-5004399_chr22_parm	new	A not own, B own [5 kb sides]
+NA18944#1#CM101642.1:8701-5008700_chr2_parm	new	own>own collinear
+NA18944#1#CM101656.1:1191-5001190_chr22_parm	undecided	own>own NOT collinear
+NA18945#1#JBKACE010000003.1:194628303-199628302_chr3_qarm	undecided	A not own, B own
+NA18948#2#CM101593.1:78722171-83722170_chr17_qarm	new	own>own collinear
+NA18952#2#CM089809.1:5244-5005243_chr2_parm	new	own>own collinear
+NA18952#2#CM089811.1:2724-5002723_chr7_parm	new	own>own collinear [5 kb sides]
+NA18959#1#CM101544.1:10279-5010278_chr2_parm	new	own>own collinear
+NA18960#1#CM101534.1:4495-5004494_chr11_parm	new	own>own collinear [5 kb sides]
+NA18971#2#CM087281.1:177233644-182233643_chr5_qarm	new	own>own collinear
+NA18971#2#CM087291.1:9616-5009615_chr22_parm	undecided	own>no hit (novel in B)
+NA18971#2#JBHDWL010000047.1:53996851-58996850_chr17_qarm	undecided	own>own collinear
+NA18974#1#CM089773.1:3120-5003119_chr7_parm	new	own>own collinear [5 kb sides]
+NA18976#2#CM089767.1:6019-5006018_chr15_parm	undecided	own>OTHER arm
+NA18982#1#CM101420.1:177620680-182620679_chr5_qarm	undecided	own>own collinear
+NA18982#1#CM101424.1:129398083-134398082_chr12_qarm	new	own>own collinear
+NA19159#1#CM099940.1:5016-5005015_chr2_parm	undecided	own>no hit (novel in B)
+NA19159#1#CM099952.1:5007-5005006_chr16_parm	new	A not own, B not own
+NA19185#1#CM087728.1:129419266-134419265_chr10_qarm	undecided	own>own NOT collinear
+NA19185#1#JBHDXR010000047.1:94208143-99208142_chr14_qarm	new	own>own collinear
+NA19338#2#CM087771.1:14624-5014623_chr2_parm	wrong	own>own NOT collinear
+NA19338#2#CM087773.1:186590544-191590543_chr4_qarm	wrong	own>own NOT collinear
+NA19468#1#CM087830.1:5015-5005014_chr22_parm	undecided	own>own collinear [5 kb sides]
+NA19468#2#CM087837.1:129500536-134500535_chr10_qarm	wrong	A not own, B own
+NA19700#1#CM089620.1:176836470-181836469_chr5_qarm	wrong	own>own NOT collinear
+NA19776#2#CM094053.1:3419-5003418_chr10_parm	new	own>own collinear
+NA20762#2#JBKOQX010000012.1:130629645-135629644_chr10_qarm	undecided	own>own NOT collinear
+NA20799#1#CM098686.1:187833660-192833659_chr4_qarm	new	own>own collinear
+NA20809#2#JBIREA010000057.1:94681185-99681184_chr1_qarm	wrong	own>own collinear [5 kb sides]
+NA20827#1#CM102542.1:187734602-192734601_chr4_qarm	undecided	own>own NOT collinear
+NA20827#1#CM102554.1:5228-5005227_chr17_parm	undecided	own>no hit (novel in B)
+NA20827#2#CM102575.1:5228-5005227_chr17_parm	undecided	own>no hit (novel in B)
+NA20850#2#CM094308.1:141554108-146554107_chr8_qarm	new	own>own collinear [5 kb sides]
+NA20870#2#JBHIJL010000058.1:5226-3114816_chr14_parm	new	A not own, B not own [5 kb sides]
+NA21093#2#CM089609.1:155731990-160731989_chr7_qarm	new	own>own collinear [5 kb sides]
+NA21093#2#CM089611.1:131291240-136291239_chr10_qarm	new	own>own NOT collinear
+NA21102#1#CM094426.1:176731368-181731367_chr5_qarm	new	own>own collinear
+NA21102#2#CM094448.1:155439731-160439730_chr7_qarm	wrong_tiny	A not own, B own [5 kb sides]
+NA21110#2#CM089679.1:7508-5007507_chr2_parm	new	own>own collinear
+NA21144#2#JBIRDG010000011.1:43515666-48515665_chr16_qarm	new	own>own collinear [5 kb sides]
+NA21309#1#CM092107.1:186144849-191144848_chr4_qarm	new	own>own collinear
