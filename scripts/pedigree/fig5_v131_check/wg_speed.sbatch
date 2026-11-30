@@ -12,7 +12,7 @@ set -euo pipefail
 D=$1; O=$2; cd $D; mkdir -p $O
 B=/gnu/store/z0030n89k5wdgz9s3lr54rwxnh9gqgzj-bcftools-1.21/bin/bcftools
 W=/scratch/$USER.wgspeed.$SLURM_JOB_ID; mkdir -p $W; trap 'rm -rf $W' EXIT
-ls ont_full/SRR*.PAN011.v11.bam > $W/bams.txt
+ls ont_full/SRR*.PAN011.v11.cram > $W/bams.txt
 L9=$(awk '$1=="PAN011#2#chr9" {print $2}' norm_v11/PAN011#2.fa.gz.fai)
 printf "config\tregion\tseconds\tsnv\tindel\n" > $O/speed.tsv
 for r in "PAN011#2#chr9:$((L9-400000))-$L9" "PAN011#2#chr21:20000001-22000000"; do

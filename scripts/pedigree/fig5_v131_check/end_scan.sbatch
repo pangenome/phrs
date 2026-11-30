@@ -15,7 +15,7 @@ D=$1; OUT=$2; SM=$3; V=${4:-v11}; E=${5:-500000}; BD=${6:-ont}; cd $D; mkdir -p 
 S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools
 W=/scratch/$USER.endscan.$SLURM_JOB_ID; mkdir -p $W; trap 'rm -rf $W' EXIT
 log () { echo "[$(date -Is)] $*"; }
-ls $BD/SRR*.$SM.$V.bam > $W/bams.txt
+ls $BD/SRR*.$SM.$V.cram > $W/bams.txt
 log "host $(hostname), $SM $V, BAM dir $BD, BAMs $(wc -l < $W/bams.txt), end window $E bp"
 cat > $W/bin.py <<'PY'
 import re, sys, statistics as st, collections
@@ -51,7 +51,7 @@ log "contig ends: $(wc -l < $W/jobs.txt)"
 export S W V
 one () {
   C=$1; H=$2; LAB=$3; A=$4; B=$5; o="$W/$(echo "$C" | tr '#' '_').$LAB"
-  $S depth -a -r "$C:$A-$B" -f $W/bams.txt > $o.depth
+  $S depth -a --reference norm_$V/$H.fa.gz -r "$C:$A-$B" -f $W/bams.txt > $o.depth
   $S mpileup -B -Q 0 -q 20 -d 100000 -f norm_$V/$H.fa.gz -b $W/bams.txt -r "$C:$A-$B" 2> $o.log | python3 $W/bin.py "$C" $LAB $A $B $o.depth $o
   rm -f $o.depth
 }

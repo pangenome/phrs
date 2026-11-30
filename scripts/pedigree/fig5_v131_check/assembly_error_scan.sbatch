@@ -33,7 +33,7 @@ if [ "${PART:-main}" = ends ]; then
     for spec in "DAD1p:PAN011#1#chr1:1-330000" "DAD9q:PAN011#2#chr9:END"; do
       n=${spec%%:*}; r=${spec#*:}; C=${r%%:*}
       L=$(grep -P "^$C\t" norm_$v/${C%#chr*}.fa.gz.fai | cut -f2); [ "${r#*:}" = END ] && r="$C:$((L - 330000))-$L"
-      $S faidx norm_$v/${C%#chr*}.fa.gz "$C" > $W/ref.fa; $S faidx $W/ref.fa; ls ont/SRR378260[57][0-9].PAN011.$v.bam > $W/bams.txt
+      $S faidx norm_$v/${C%#chr*}.fa.gz "$C" > $W/ref.fa; $S faidx $W/ref.fa; ls ont/SRR378260[57][0-9].PAN011.$v.cram > $W/bams.txt
       for q in 0 20; do
         $S mpileup -B -Q 0 -q $q -d 100000 -f $W/ref.fa -b $W/bams.txt -r "$r" 2> $W/mp.log | pile > $OUT/pile.$n.q$q.$v.tsv
         log "$n $v $r MAPQ>=$q columns $(wc -l < $OUT/pile.$n.q$q.$v.tsv)"
@@ -45,7 +45,7 @@ fi
 
 for v in v11 v131; do
   for who in DAD SELF; do
-    if [ $who = DAD ]; then H=PAN011; C="PAN011#2#chr9"; B="ont/SRR378260[57][0-9].PAN011.$v.bam"; else H=PAN027; C="PAN027#2#chr9"; B="ont/SRR3782606[89].PAN027.$v.bam ont/SRR3782607[0-3].PAN027.$v.bam"; fi
+    if [ $who = DAD ]; then H=PAN011; C="PAN011#2#chr9"; B="ont/SRR378260[57][0-9].PAN011.$v.cram"; else H=PAN027; C="PAN027#2#chr9"; B="ont/SRR3782606[89].PAN027.$v.cram ont/SRR3782607[0-3].PAN027.$v.cram"; fi
     L=$(grep -P "^$C\t" norm_$v/$H#2.fa.gz.fai | cut -f2)
     $S faidx norm_$v/$H#2.fa.gz "$C" > $W/ref.fa; $S faidx $W/ref.fa
     ls $B > $W/bams.txt

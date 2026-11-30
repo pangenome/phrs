@@ -16,16 +16,19 @@ while [ $# -gt 0 ]; do case $1 in --washu) D=$2;; --sim) SD=$2;; --sample) SM=$2
 for v in D SD SM V WN O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
 cd $D; S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools; MM=$D/scripts_tmp/minimap2-2.31/minimap2; T=${SLURM_CPUS_PER_TASK:-4}
+# ONT alignments are CRAM 3.1 since 2026-11-30 (the BAMs were removed): -T needs the reference of the CRAM, washu_v131/cram_refs/norm_<v>.<person>.fa.gz (person = the onPANxxx target in the name, else the read owner)
+cramref () { local f=${1##*/} p v; [[ $f =~ \.(v11|v131)\.cram$ ]] || { echo "ERROR cramref: no version in $1" >&2; return 1; }; v=${BASH_REMATCH[1]}; if [[ $f =~ on(PAN0[0-9]+) ]]; then p=${BASH_REMATCH[1]}; else p=$(echo $f | cut -d. -f2); fi; echo /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/cram_refs/norm_$v.$p.fa.gz; }
+tflag () { case $1 in *.cram) echo -T $(cramref $1);; esac; }
 mkdir -p $O /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/simreads.XXXX); trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT; trap 'exit 143' TERM
 cat norm_$V/$SM#1.fa.gz.fai norm_$V/$SM#2.fa.gz.fai | awk -F'\t' -v OFS='\t' -v w=$WN '{print $1, 0, ($2 < w ? $2 : w); print $1, ($2 > w ? $2 - w : 0), $2}' | sort -k1,1 -k2,2n > $W/ends.bed
 log "$SM $V: $(wc -l < $W/ends.bed) end windows of $WN bp on norm_$V; sim $SD; host $(hostname)"
 for s in hifi ont; do
   [ -s $O/$SM.$s.bam.bai ] && { log "exists $O/$SM.$s.bam, skip"; continue; }
   [ -s $SD/mmi/$SM.$s.mmi ] || { echo "ERROR missing $SD/mmi/$SM.$s.mmi"; exit 1; }
-  [ $s = hifi ] && BS=$(ls hifi/bam/*.$SM.$V.bam) || BS=$(ls ont_full/SRR*.$SM.$V.bam)
+  [ $s = hifi ] && BS=$(ls hifi/bam/*.$SM.$V.bam) || BS=$(ls ont_full/SRR*.$SM.$V.cram)
   for b in $BS; do
     for t in 1 2 3; do  # moosefs read errors: retry each BAM
-      if $S view -F 0x900 -L $W/ends.bed $b > $W/view.sam; then break; fi
+      if $S view -F 0x900 -L $W/ends.bed $(tflag $b) $b > $W/view.sam; then break; fi
       [ $t -lt 3 ] || { echo "ERROR samtools view failed 3 times on $b" >&2; exit 1; }
       log "samtools view failed on $b (try $t of 3), retry in 60 s" >&2; sleep 60
     done

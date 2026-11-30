@@ -16,6 +16,9 @@
 set -euo pipefail
 D=$1; SM=$2; V=$3; ERR=$4; F=$5; O=$6; EX=${7:-}; CMP=${8:-}; UL=${9:-0}; cd $D; mkdir -p $O
 S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools; MM=$D/scripts_tmp/minimap2-2.31/minimap2
+# ONT alignments are CRAM 3.1 since 2026-11-30 (the BAMs were removed): -T needs the reference of the CRAM, washu_v131/cram_refs/norm_<v>.<person>.fa.gz (person = the onPANxxx target in the name, else the read owner)
+cramref () { local f=${1##*/} p v; [[ $f =~ \.(v11|v131)\.cram$ ]] || { echo "ERROR cramref: no version in $1" >&2; return 1; }; v=${BASH_REMATCH[1]}; if [[ $f =~ on(PAN0[0-9]+) ]]; then p=${BASH_REMATCH[1]}; else p=$(echo $f | cut -d. -f2); fi; echo /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/cram_refs/norm_$v.$p.fa.gz; }
+tflag () { case $1 in *.cram) echo -T $(cramref $1);; esac; }
 HA=$D/scripts_tmp/hifiasm-0.25.0/hifiasm; T=$SLURM_CPUS_PER_TASK
 W=/scratch/$USER.hlasm.$SLURM_JOB_ID; mkdir -p $W; trap 'rm -rf $W' EXIT
 log () { echo "[$(date -Is)] $*"; }
@@ -33,7 +36,7 @@ for b in hifi/bam/*.$SM.$V.bam; do $S view -F 0x900 $b "$C:$WS-$WE" "$OC:$((OS +
   | awk -F'\t' '!s[$1]++ {print "@"$1"\n"$10"\n+\n"$11}' > $W/reads.fq
 log "reads $(awk 'NR%4==2' $W/reads.fq | wc -l), bp $(awk 'NR%4==2 {s+=length($0)} END {print s}' $W/reads.fq)"
 U=""; if [ "$UL" = 1 ]; then
-  for b in ont_full/SRR*.$SM.$V.bam; do $S view -F 0x900 $b "$C:$WS-$WE" "$OC:$((OS + 1))-$OE" $(echo $EX | tr ',' ' '); done \
+  for b in ont_full/SRR*.$SM.$V.cram; do $S view -F 0x900 $(tflag $b) $b "$C:$WS-$WE" "$OC:$((OS + 1))-$OE" $(echo $EX | tr ',' ' '); done \
     | awk -F'\t' '!s[$1]++ {print "@"$1"\n"$10"\n+\n"$11}' > $W/ul.fq
   log "ONT UL reads $(awk 'NR%4==2' $W/ul.fq | wc -l), bp $(awk 'NR%4==2 {s+=length($0)} END {print s}' $W/ul.fq)"; U="--ul $W/ul.fq"
 fi

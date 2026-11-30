@@ -21,6 +21,9 @@ log () { echo "[$(date -Is)] $*"; }
 cd $D; [ -s $O/polish.tsv ] && { log "exists $O/polish.tsv, skip"; exit 0; }
 [ -e $O ] && { echo "ERROR $O exists without polish.tsv; use a new dir"; exit 1; }
 S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools; B=/gnu/store/z0030n89k5wdgz9s3lr54rwxnh9gqgzj-bcftools-1.21/bin/bcftools
+# ONT alignments are CRAM 3.1 since 2026-11-30 (the BAMs were removed): -T needs the reference of the CRAM, washu_v131/cram_refs/norm_<v>.<person>.fa.gz (person = the onPANxxx target in the name, else the read owner)
+cramref () { local f=${1##*/} p v; [[ $f =~ \.(v11|v131)\.cram$ ]] || { echo "ERROR cramref: no version in $1" >&2; return 1; }; v=${BASH_REMATCH[1]}; if [[ $f =~ on(PAN0[0-9]+) ]]; then p=${BASH_REMATCH[1]}; else p=$(echo $f | cut -d. -f2); fi; echo /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/cram_refs/norm_$v.$p.fa.gz; }
+tflag () { case $1 in *.cram) echo -T $(cramref $1);; esac; }
 MM=$D/scripts_tmp/minimap2-2.31/minimap2; BGZ=$(ls -d /gnu/store/*htslib-1.19*/bin/bgzip | head -1); T=${SLURM_CPUS_PER_TASK:-4}
 W=/scratch/$USER/tmp/phrs/polish.${SLURM_JOB_ID:-$$}; mkdir -p $W $O/norm; trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT; trap 'exit 143' TERM
 awk -F'\t' '$1 == "applied"' $I/corrections.tsv > $W/app.tsv; NP=$(wc -l < $W/app.tsv); [ $NP -gt 0 ] || { echo "ERROR no applied pieces in $I/corrections.tsv"; exit 1; }
@@ -28,11 +31,11 @@ awk -F'\t' -v OFS='\t' '{s=$4-50000; print $3, (s < 0 ? 0 : s), $5+50000}' $W/ap
 awk -F'\t' -v OFS='\t' '{e=($9 > $8 ? $9 : $8 + 1); print $3, $8, e, $2}' $W/app.tsv | sort -k1,1 -k2,2n > $W/seg.bed
 log "$SM $V: $NP applied pieces from $I; $(awk '{s+=$3-$2} END {print s}' $W/seg.bed) bp in pieces"
 for s in hifi ont; do
-  [ $s = hifi ] && BS=$(ls hifi/bam/*.$SM.$V.bam) || BS=$(ls ont_full/SRR*.$SM.$V.bam)
+  [ $s = hifi ] && BS=$(ls hifi/bam/*.$SM.$V.bam) || BS=$(ls ont_full/SRR*.$SM.$V.cram)
   # moosefs read errors: retry each BAM
   for b in $BS; do
     for t in 1 2 3; do
-      if $S view -F 0x900 -L $W/pick.bed $b > $W/view.sam; then break; fi
+      if $S view -F 0x900 -L $W/pick.bed $(tflag $b) $b > $W/view.sam; then break; fi
       [ $t -lt 3 ] || { echo "ERROR samtools view failed 3 times on $b" >&2; exit 1; }
       log "samtools view failed on $b (try $t of 3), retry in 60 s" >&2; sleep 60
     done

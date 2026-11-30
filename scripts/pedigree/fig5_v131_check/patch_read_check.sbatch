@@ -12,6 +12,9 @@
 set -euo pipefail
 D=$1; OUT=$2; V=${3:-v11}; cd $D
 S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools
+# ONT alignments are CRAM 3.1 since 2026-11-30 (the BAMs were removed): -T needs the reference of the CRAM, washu_v131/cram_refs/norm_<v>.<person>.fa.gz (person = the onPANxxx target in the name, else the read owner)
+cramref () { local f=${1##*/} p v; [[ $f =~ \.(v11|v131)\.cram$ ]] || { echo "ERROR cramref: no version in $1" >&2; return 1; }; v=${BASH_REMATCH[1]}; if [[ $f =~ on(PAN0[0-9]+) ]]; then p=${BASH_REMATCH[1]}; else p=$(echo $f | cut -d. -f2); fi; echo /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/cram_refs/norm_$v.$p.fa.gz; }
+tflag () { case $1 in *.cram) echo -T $(cramref $1);; esac; }
 M=/gnu/store/7xpn4bkg6jknk3mzdk0alkrxz5i40j8c-minimap2-2.24/bin/minimap2
 T=$SLURM_CPUS_PER_TASK
 W=/scratch/$USER.patchchk.$SLURM_JOB_ID; mkdir -p $W; trap 'rm -rf $W' EXIT
@@ -20,13 +23,13 @@ DC=PAN011#2#chr9; SC=PAN027#2#chr9
 LD=$(grep -P "^$DC\t" norm_$V/PAN011#2.fa.gz.fai | cut -f2); LS=$(grep -P "^$SC\t" norm_$V/PAN027#2.fa.gz.fai | cut -f2)
 P=$(awk -F'\t' 'NR == 2 {print $3}' $OUT/patch/patch.$V.tsv)
 log "host $(hostname), $V, kept DAD $DC 1-$P (patch.$V.tsv)"
-ls ont/SRR*.PAN011.onPAN027.$V.bam > $W/cross.txt
+ls ont/SRR*.PAN011.onPAN027.$V.cram > $W/cross.txt
 rm -f $OUT/check/read_check.$V.tsv; mkdir -p $OUT/check
 for spec in "own:$DC:$((LD - 400000))-$LD" "own:PAN011#1#chr1:1-300000" "own:PAN011#1#chr3:END" "own:PAN011#2#chr3:END" "cross:$SC:$((LS - 400000))-$LS"; do
   k=${spec%%:*}; r=${spec#*:}; C=${r%%:*}
   if [ "${r#*:}" = END ]; then L=$(grep -P "^$C\t" norm_$V/${C%#chr*}.fa.gz.fai | cut -f2); r="$C:$((L - 300000))-$L"; fi
-  if [ $k = own ]; then B=$(ls ont/SRR*.PAN011.$V.bam); else B=$(cat $W/cross.txt); fi
-  for b in $B; do $S view -F 0x904 $b "$r"; done
+  if [ $k = own ]; then B=$(ls ont/SRR*.PAN011.$V.cram); else B=$(cat $W/cross.txt); fi
+  for b in $B; do $S view -F 0x904 $(tflag $b) $b "$r"; done
 done | awk -F'\t' '!s[$1]++ {print ">"$1"\n"$10}' > $W/reads.fa  # primary records keep the full read
 log "reads.fa: $(grep -c '>' $W/reads.fa) reads, $(grep -v '>' $W/reads.fa | tr -d '\n' | wc -c) bp"
 zcat norm_$V/PAN011#1.fa.gz norm_$V/PAN011#2.fa.gz > $W/orig.fa

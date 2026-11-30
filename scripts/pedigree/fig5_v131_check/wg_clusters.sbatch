@@ -15,7 +15,7 @@ B=/gnu/store/z0030n89k5wdgz9s3lr54rwxnh9gqgzj-bcftools-1.21/bin/bcftools
 SM=$(echo PAN010 PAN011 PAN027 PAN028 | cut -d' ' -f$(( (SLURM_ARRAY_TASK_ID - 1) / 2 + 1 ))); V=$( [ $((SLURM_ARRAY_TASK_ID % 2)) -eq 1 ] && echo v11 || echo v131)
 W=/scratch/$USER.wgcl.${SLURM_ARRAY_JOB_ID}_$SLURM_ARRAY_TASK_ID; mkdir -p $W; trap 'rm -rf $W' EXIT
 log () { echo "[$(date -Is)] $*"; }
-ls ont_full/SRR*.$SM.$V.bam > $W/bams.txt; log "$SM $V BAMs $(wc -l < $W/bams.txt), host $(hostname)"
+ls ont_full/SRR*.$SM.$V.cram > $W/bams.txt; log "$SM $V BAMs $(wc -l < $W/bams.txt), host $(hostname)"
 python3 - $BD $SM $V $W/clusters.bed $W/ctx.tsv <<'PY'
 import sys, glob, statistics as st
 bd, sm, v, bed, ctx = sys.argv[1:6]

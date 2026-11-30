@@ -44,8 +44,8 @@ if Lf != K or get(ff, C, K - 2000, K) != get(nf, C, K - 2000, K): sys.exit(f"ERR
 W, N = 500, 60; s = get(nf, C, L - W * N, L).upper()
 tel = [s[len(s) - (i + 1) * W:len(s) - i * W].count("TTAGGG") * 6 * 100 / W for i in range(N)]
 A, ends = L - 30000, [0] * N; past = 0
-for b in sorted(glob.glob("ont_full/*.PAN027.v131.bam")):
-    for l in subprocess.run([S, "view", "-F", "0x904", b, f"{C}:{A}-{A}"], capture_output=True, text=True, check=True).stdout.splitlines():
+for b in sorted(glob.glob("ont_full/*.PAN027.v131.cram")):  # CRAM 3.1 since 2026-11-30, reference = norm_v131 of the person the reads were mapped to (own reads: PAN027)
+    for l in subprocess.run([S, "view", "-T", "cram_refs/norm_v131.PAN027.fa.gz", "-F", "0x904", b, f"{C}:{A}-{A}"], capture_output=True, text=True, check=True).stdout.splitlines():
         x = l.split("\t"); r, qp = int(x[3]), 0
         for k, op in re.findall(r"(\d+)([MIDNSHP=X])", x[5]):
             k = int(k)

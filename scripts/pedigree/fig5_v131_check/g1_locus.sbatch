@@ -31,12 +31,15 @@ log () { echo "[$(date -Is)] $*"; }
 cd $D; [ -s $O/summary.tsv ] && { log "exists $O/summary.tsv, skip"; exit 0; }
 mkdir -p $O; W=/scratch/$USER/tmp/phrs/locus.${SLURM_JOB_ID:-$$}; mkdir -p $W
 S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools; MM=$D/scripts_tmp/minimap2-2.31/minimap2
+# ONT alignments are CRAM 3.1 since 2026-11-30 (the BAMs were removed): -T needs the reference of the CRAM, washu_v131/cram_refs/norm_<v>.<person>.fa.gz (person = the onPANxxx target in the name, else the read owner)
+cramref () { local f=${1##*/} p v; [[ $f =~ \.(v11|v131)\.cram$ ]] || { echo "ERROR cramref: no version in $1" >&2; return 1; }; v=${BASH_REMATCH[1]}; if [[ $f =~ on(PAN0[0-9]+) ]]; then p=${BASH_REMATCH[1]}; else p=$(echo $f | cut -d. -f2); fi; echo /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/cram_refs/norm_$v.$p.fa.gz; }
+tflag () { case $1 in *.cram) echo -T $(cramref $1);; esac; }
 HA=$D/scripts_tmp/hifiasm-0.25.0/hifiasm; PY=$D/scripts_tmp/g1_locus.py; T=${SLURM_CPUS_PER_TASK:-4}
 C=${ERR%%:*}; R=${ERR#*:}; A=${R%-*}; Z=${R#*-}; H=$(echo $C | cut -d'#' -f2); OH=$((3 - H)); OC=${C/\#$H\#/\#$OH\#}
 NA=${NA:-norm_$V}; RE=${RE:-$ERR}; RR=${RE#*:}; RA=${RR%-*}; RZ=${RR#*-}; [ "${RE%%:*}" = "$C" ] || { echo "ERROR --read-error contig ${RE%%:*} is not $C"; exit 2; }
 L=$(awk -v c="$C" '$1==c {print $2}' $NA/$SM#$H.fa.gz.fai); [ -n "$L" ] || { echo "ERROR $C not in $NA"; exit 1; }
 RN=norm_$V; if [ -n "$BD" ]; then RN=$NA; [ "$RE" = "$ERR" ] || { echo "ERROR with --bam-dir the reads sit on $NA: --read-error $RE must equal --error $ERR"; exit 2; }; for s in hifi ont; do [ -s $BD/$SM.$s.bam ] || { echo "ERROR missing $BD/$SM.$s.bam"; exit 1; }; done; fi
-bams () { if [ -n "$BD" ]; then echo $BD/$SM.$1.bam; elif [ $1 = hifi ]; then ls hifi/bam/*.$SM.$V.bam; else ls ont_full/SRR*.$SM.$V.bam; fi; }
+bams () { if [ -n "$BD" ]; then echo $BD/$SM.$1.bam; elif [ $1 = hifi ]; then ls hifi/bam/*.$SM.$V.bam; else ls ont_full/SRR*.$SM.$V.cram; fi; }
 RL=$(awk -v c="$C" '$1==c {print $2}' $RN/$SM#$H.fa.gz.fai); RWS=$((RA > F ? RA - F : 1)); RWE=$((RZ + F > RL ? RL : RZ + F))
 WS=$((A > F ? A - F : 1)); WE=$((Z + F > L ? L : Z + F)); TL=$((WS == 1 ? 1 : 0)); TR=$((WE == L ? 1 : 0))
 log "1 windows: $SM $V asm $NA error $ERR (reads at $RE on $RN${BD:+, BAMs $BD}), faulty $C:$WS-$WE (contig $L bp, terminal left $TL right $TR), host $(hostname)"
@@ -52,11 +55,11 @@ fi
 log "1 windows: homolog ${HR:-none (no homolog contig or no alignment on $OC: haploid region, reads from the faulty window only)}"
 for s in hifi ont; do
   B=$(bams $s)
-  for b in $B; do $S view -F 0x900 $b "$C:$RWS-$RWE" $HR $(echo $EX | tr ',' ' '); done \
+  for b in $B; do $S view -F 0x900 $(tflag $b) $b "$C:$RWS-$RWE" $HR $(echo $EX | tr ',' ' '); done \
     | awk -F'\t' '!s[$1]++ {print "@"$1"\n"$10"\n+\n"$11}' > $W/$s.fq
   N=$(awk 'NR%4==2' $W/$s.fq | wc -l); [ $N -gt 0 ] || { echo "ERROR no $s reads"; exit 1; }
   log "2 reads $s: $N reads, $(awk 'NR%4==2 {s+=length($0)} END {print s}' $W/$s.fq) bp from $(echo $B | wc -w) BAMs"
-  SP=$(for b in $B; do $S view -F 0x904 $b "$C:$RA-$RZ"; done | awk -F'\t' -v a=$((RA - 1000)) -v z=$((RZ + 1000 > RL ? RL : RZ + 1000)) \
+  SP=$(for b in $B; do $S view -F 0x904 $(tflag $b) $b "$C:$RA-$RZ"; done | awk -F'\t' -v a=$((RA - 1000)) -v z=$((RZ + 1000 > RL ? RL : RZ + 1000)) \
     '{l=0; c=$6; while (match(c,/[0-9]+[MDN=X]/)) {l+=substr(c,RSTART,RLENGTH-1); c=substr(c,RSTART+RLENGTH)}; if ($4 <= a && $4 + l - 1 >= z) n++} END {print n+0}')
   eval SPAN_$s=$SP; log "3 span $s: $SP reads cover $C:$((RA - 1000))-$((RZ + 1000 > RL ? RL : RZ + 1000)) (read coordinates)"
 done
@@ -115,7 +118,7 @@ if [ -s $W/cands.tsv ]; then
   for s in hifi ont; do
     X=$([ $s = hifi ] && echo map-hifi || echo map-ont)
     B=$(bams $s)
-    if [ -s $W/hits.txt ]; then for b in $B; do $S view -F 0x900 $b $(cat $W/hits.txt); done | awk -F'\t' '{print "@"$1"\n"$10"\n+\n"$11}' >> $W/$s.fq; fi
+    if [ -s $W/hits.txt ]; then for b in $B; do $S view -F 0x900 $(tflag $b) $b $(cat $W/hits.txt); done | awk -F'\t' '{print "@"$1"\n"$10"\n+\n"$11}' >> $W/$s.fq; fi
     awk 'NR%4==1 {k=!s[$1]++} k' $W/$s.fq > $W/$s.u.fq
     $MM -ax $X -N 20 -p 0.5 -t $T $MD/$SM.$s.mmi $W/$s.u.fq 2> /dev/null > $W/$s.dip.sam
     $MM -ax $X -N 20 -p 0.5 -t $T $W/cand.fa $W/$s.u.fq 2> /dev/null > $W/$s.cand.sam

@@ -14,6 +14,9 @@
 set -euo pipefail
 D=$1; OUT=$2; V=${3:-v11}; FILL=${4:-}; cd $D; mkdir -p $OUT/{patch,norm_${V}_patched,inputs_${V}_patched,check}
 S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools
+# ONT alignments are CRAM 3.1 since 2026-11-30 (the BAMs were removed): -T needs the reference of the CRAM, washu_v131/cram_refs/norm_<v>.<person>.fa.gz (person = the onPANxxx target in the name, else the read owner)
+cramref () { local f=${1##*/} p v; [[ $f =~ \.(v11|v131)\.cram$ ]] || { echo "ERROR cramref: no version in $1" >&2; return 1; }; v=${BASH_REMATCH[1]}; if [[ $f =~ on(PAN0[0-9]+) ]]; then p=${BASH_REMATCH[1]}; else p=$(echo $f | cut -d. -f2); fi; echo /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/cram_refs/norm_$v.$p.fa.gz; }
+tflag () { case $1 in *.cram) echo -T $(cramref $1);; esac; }
 M=/gnu/store/7xpn4bkg6jknk3mzdk0alkrxz5i40j8c-minimap2-2.24/bin/minimap2
 BGZ=$(ls -d /gnu/store/*htslib-1.19*/bin/bgzip | head -1)
 T=$SLURM_CPUS_PER_TASK
@@ -57,8 +60,8 @@ log "anchor: DAD $DC 1-$P kept, SELF frame $SC from $((Q + 1)), exact run ending
 
 # 2. DAD reads on SELF.p chr9q end
 R="$SC:$((Q - 50000))-$LS"
-ls ont/SRR*.PAN011.onPAN027.$V.bam > $W/cross.txt
-$S merge -@ 8 -R "$R" -b $W/cross.txt -o $W/cross_all.bam
+ls ont/SRR*.PAN011.onPAN027.$V.cram > $W/cross.txt
+$S merge -@ 8 --reference $(cramref $(head -1 $W/cross.txt)) -R "$R" -b $W/cross.txt -o $W/cross_all.bam
 $S view -@ 8 -b -q 20 -F 0x704 $W/cross_all.bam -o $W/cross.bam; $S index $W/cross.bam
 NR=$($S view -c -F 0x800 $W/cross.bam "$SC:$((Q + 1))-$LS")
 log "DAD cross BAMs $(wc -l < $W/cross.txt), reads MAPQ>=20 primary over the frame: $NR"

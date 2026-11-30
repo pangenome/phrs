@@ -15,10 +15,10 @@ W=/scratch/$USER.hrt.$SLURM_JOB_ID; mkdir -p $W; trap 'rm -rf $W' EXIT
 printf "sample\tversion\tregion\tlabel\treads\tbams\tsnv\tdepth_median\n" > $O
 while read -r SM V REG LAB; do H=${REG%%#chr*}
   for RD in hifi ont; do
-    if [ $RD = hifi ]; then ls hifi/bam/*.$SM.$V.bam > $W/b.txt; X="-B -I"; else ls ont_full/SRR*.$SM.$V.bam > $W/b.txt; X="-X ont"; fi
+    if [ $RD = hifi ]; then ls hifi/bam/*.$SM.$V.bam > $W/b.txt; X="-B -I"; else ls ont_full/SRR*.$SM.$V.cram > $W/b.txt; X="-X ont"; fi
     n=$($B mpileup $X -Ou -f norm_$V/$H.fa.gz -r "$REG" -q 20 --max-depth 2000 -a AD,DP -b $W/b.txt 2> /dev/null \
       | $B call -m --ploidy 1 -v -Ou 2> /dev/null | $B view -i 'QUAL>=20' -v snps -H | wc -l)
-    dp=$($S depth -a -Q 20 -r "$REG" -f $W/b.txt | awk '{d=0; for (i=3;i<=NF;i++) d+=$i; print d}' | sort -n | awk '{a[NR]=$1} END {print a[int((NR+1)/2)]}')
+    dp=$($S depth -a -Q 20 --reference norm_$V/$H.fa.gz -r "$REG" -f $W/b.txt | awk '{d=0; for (i=3;i<=NF;i++) d+=$i; print d}' | sort -n | awk '{a[NR]=$1} END {print a[int((NR+1)/2)]}')
     printf "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n" $SM $V "$REG" $LAB $RD $(wc -l < $W/b.txt) $n $dp | tee -a $O
   done
 done < $R
