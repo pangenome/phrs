@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Whole-flank long-read check: for every base x of each flank (names contig:a-b_chrN_parm|qarm, 1-based), the number
 of primary alignments that span it with >= --anchor bp on both sides (any MAPQ), from the HPRC release-2 ONT read
-alignments to the same assembly (Flagger supplementary, over HTTPS). A BREAK is a run of bases, >= --anchor bp from the
+alignments to the same assembly (Flagger supplementary, over HTTPS; --platform ont or hifi). A BREAK is a run of bases, >= --anchor bp from the
 flank edges, that no read spans: the two sides are never adjacent in a read, the signature of a false join. For each
 break we give its distance from the telomere end, its length, and the reads covering the base --anchor bp before and
 after it (telomere side / far side). Output per flank: reads, median coverage, minimum span, breaks, seconds, bytes."""
@@ -14,6 +14,7 @@ ap.add_argument("--flanks", required=True, help="one flank name per line")
 ap.add_argument("--workdir", required=True)
 ap.add_argument("--anchor", type=int, default=5000)
 ap.add_argument("--jobs", type=int, default=8)
+ap.add_argument("--platform", choices=["ont", "hifi"], default="ont")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 S3 = "https://s3-us-west-2.amazonaws.com/human-pangenomics"
@@ -23,12 +24,10 @@ OP = re.compile(r"(\d+)([MIDNSHP=X])")
 log = lambda m: (sys.stderr.write(f"[{time.strftime('%H:%M:%S')}] {m}\n"), sys.stderr.flush())
 
 
-def ont_bam(sample):
-    x = urllib.request.urlopen(f"{S3}?list-type=2&prefix={QC}/{sample}/hprc_r2/assembly_qc/read_alignments/ont/", timeout=60).read().decode()
+def read_bam(sample):
+    x = urllib.request.urlopen(f"{S3}?list-type=2&prefix={QC}/{sample}/hprc_r2/assembly_qc/read_alignments/{a.platform}/", timeout=60).read().decode()
     keys = [k for k in re.findall(r"<Key>([^<]+)</Key>", x) if k.endswith(".bam")]
-    if len(keys) != 1:
-        raise SystemExit(f"FATAL: {sample}: {len(keys)} ONT BAMs")
-    return f"{S3}/{keys[0]}"
+    return f"{S3}/{keys[0]}" if len(keys) == 1 else None  # None: the sample has no (or several) {a.platform} BAMs, reported before the scan
 
 
 def scan(bam, nm):
@@ -72,27 +71,34 @@ for nm in names:
     if not NAME.match(nm):
         raise SystemExit(f"FATAL: cannot parse {nm}")
     by[NAME.match(nm).group(2)].append(nm)
-log(f"{len(names)} flanks from {len(by)} samples, anchor {a.anchor}, jobs {a.jobs}")
+log(f"{len(names)} flanks from {len(by)} samples, anchor {a.anchor}, jobs {a.jobs}, platform {a.platform}")
+bams = {sm: read_bam(sm) for sm in sorted(by)}
+for sm in [sm for sm in by if bams[sm] is None]:
+    log(f"SKIPPED sample {sm}: no single {a.platform} BAM in the HPRC supplementary QC bucket, {len(by.pop(sm))} flanks not scanned")
 a.out = os.path.abspath(a.out); os.makedirs(a.workdir, exist_ok=True); os.chdir(a.workdir)  # htslib saves remote BAM indexes here
 
 
+import threading
+HDR = "flank\tsample\treads\tmedian_cov\tmin_span\tbreaks\tbreaks(dist_from_telomere:len:cov_telomere_side/cov_far_side)\tseconds\tsam_bytes\n"
+fh = open(a.out, "w"); fh.write(HDR); fh.flush(); lock = threading.Lock(); rows = []  # one row per flank written as soon as it is done
+
+
 def run_sample(sm):
-    bam = ont_bam(sm); res = []
+    bam = bams[sm]
     for nm in by[sm]:
         for k in range(4):
             try:
-                res.append(scan(bam, nm)); break
+                r = scan(bam, nm); break
             except (RuntimeError, subprocess.TimeoutExpired) as ex:
                 if k == 3:
                     raise SystemExit(f"FATAL: {nm}: {ex}")
                 log(f"retry {k + 1}: {nm}: {ex}"); time.sleep(30 * (k + 1))
-        log("\t".join(res[-1]))
-    return res
+        with lock:
+            rows.append(r); fh.write("\t".join(r) + "\n"); fh.flush()
+        log("\t".join(r))
 
 
 with ThreadPoolExecutor(a.jobs) as ex:
-    rows = [x for v in ex.map(run_sample, sorted(by)) for x in v]
-with open(a.out, "w") as fh:
-    fh.write("flank\tsample\treads\tmedian_cov\tmin_span\tbreaks\tbreaks(dist_from_telomere:len:cov_telomere_side/cov_far_side)\tseconds\tsam_bytes\n")
-    fh.writelines("\t".join(r) + "\n" for r in rows)
+    list(ex.map(run_sample, sorted(by)))
+fh.close()
 log(f"done: {sum(r[5] != '0' for r in rows)} of {len(rows)} flanks with a break")
