@@ -1,5 +1,27 @@
 # Is the similarity-contact association a repeat-clustering artefact? Partial Mantel test
 
+> **RECONCILED 2026-11-29.** This note reports an independent, deliberately *coarse* partial Mantel
+> (456 arm pairs, three covariates) that was run before Andrea's version landed. **Her analysis is the
+> reference** and supersedes the numbers in the Results table below: 803 pairs, twelve covariates, and
+> critically **contact propensity**, which is the strongest confound in the data (rho = +0.32 to +0.52
+> with contact) and which my model omitted. With it included the association attenuates by 0.04-0.06
+> rather than by 0.002, so my correction was too weak.
+>
+> | dataset | simple Mantel | **partial (hers, 12 covariates)** |
+> |---|---|---|
+> | CHM13 Hi-C | 0.748 | **0.684** |
+> | HG002 Hi-C | 0.657 | **0.619** |
+> | HG002 CiFi | 0.304 | **0.260** |
+>
+> Source: `paper_prep/_brainstorming/clean28_contact/armcov_final/armcov_rep.inter.txt`. Her repeat
+> covariates also come from a pooled 12-individual source because, in her words, "HG002 RepeatMasker L1
+> unusable" - so the L1 column here (from the HG00232 RepeatMasker BED) should not be reused.
+>
+> **The conclusion is unchanged and now rests on the stronger model:** the similarity-contact
+> association survives control for compartment, Alu, L1, arm type, PHR length, chromosome size and
+> contact propensity, so it is not a repeat-state or compartment artefact. What follows is kept as the
+> independent replication and as the record of what the coarse model looked like.
+
 Andrea's revision plan listed a "planned check: a partial Mantel that also controls for A/B compartment and
 Alu/L1 density of each PHR". This note reports that check, run on HG002.
 
@@ -30,7 +52,7 @@ Covariates are used two ways, because they test different mechanisms:
 | mean e1 | +0.077 | 0.10 |
 | same compartment (A/B) | -0.021 | 0.68 |
 
-| Mantel test | r | p |
+| Mantel test (**coarse model: 456 pairs, 3 covariates, no contact propensity**) | r | p |
 |---|---|---|
 | simple, jaccard ~ contact | +0.754 | 0.0001 |
 | partial, controlling \|dAlu\|, \|dL1\|, \|dcomp\| | +0.756 | 0.0001 |
@@ -38,13 +60,17 @@ Covariates are used two ways, because they test different mechanisms:
 
 ## Reading
 
+**These are the coarse-model numbers; the reference values are in the box at the top.**
+
 **The repeat-clustering signature is present and small.** Alu-rich chromosome ends do contact each other
 more (r = +0.150, p = 0.0011), and Alu-rich pairs are also slightly more similar in sequence (mean Alu vs
 jaccard r = +0.078). That is the Lu et al. 2021 effect, visible in this dataset.
 
-**It does not explain the result.** Controlling for it leaves the similarity-contact association at
-r = +0.756 to +0.758 against +0.754 uncontrolled: the confound accounts for essentially none of the
-association. So the proximity result is not a repeat-state artefact, and the A/B compartment assignment is
+**It does not explain the result, though the coarse model overstates that.** Controlling for repeat
+content and compartment leaves the association at r = +0.756 to +0.758 against +0.754 uncontrolled in
+this model - a change of 0.002 - but that model omits contact propensity, and Andrea's fuller model
+attenuates the association by 0.04-0.06 (0.657 -> 0.619 in HG002 Hi-C, 0.748 -> 0.684 in CHM13 Hi-C).
+The correct statement of magnitude is hers, not mine. So the proximity result is not a repeat-state artefact, and the A/B compartment assignment is
 not driving it either.
 
 ## Scope of this test

@@ -1073,3 +1073,19 @@ One provenance question is recorded in `response/notes/ed7_dice_value_discrepanc
 quotes IMPG dice 0.9918 for the released chr9q haplotype in the tract, while recomputation from the
 competitive run gives 0.9935-0.9945 depending on the statistic. The manuscript is internally consistent at
 0.9918 (three mentions, no competing value), so this is a provenance question rather than an inconsistency.
+
+## Repeat-confound note reconciled to Andrea's fuller partial Mantel
+
+Date: 2026-11-29
+
+My coarse partial Mantel (456 arm pairs, three covariates) was superseded by hers (803 pairs, twelve
+covariates, including contact propensity, which correlates +0.32 to +0.52 with contact and which my model
+omitted). Reference values: CHM13 Hi-C 0.748 -> 0.684, HG002 Hi-C 0.657 -> 0.619, HG002 CiFi 0.304 -> 0.260.
+The association survives in all datasets, so the conclusion - not a repeat-state or compartment artefact -
+stands on the stronger model; my attenuation figure (0.002) was too small. Her repeat covariates come from a
+pooled 12-individual source because HG002 RepeatMasker L1 is unusable, so the L1 column derived from the
+HG00232 BED should not be reused.
+
+Also confirmed with proper matching: her caliper-0.25 control (SMD < 0.1) leaves the assay split intact -
+Pore-C +0.227/+0.235 and CiFi +0.131 to +0.250 with CIs excluding zero, Hi-C +0.022/+0.049 with CIs
+spanning zero.
