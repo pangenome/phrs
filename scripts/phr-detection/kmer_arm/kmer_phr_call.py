@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Alignment-free PHR call from the mash reference stage (kmer_chunk.sbatch, chunk_*.ref.tsv), compared with the paper call.
-usage: kmer_phr_call.py FAI PAPER_LEN_TSV OUT_PREFIX D STOP MINREF CHUNK.ref.tsv...
+usage: kmer_phr_call.py FAI PAPER_LEN_TSV OUT_PREFIX D STOP MINREF|paperN CHUNK.ref.tsv...
+paperN (all-vs-all tables of kmerall_next.py): a window passes when >= 2 chromosomes (own counts) have >= N flanks; partners = other chromosomes with >= N.
 Window i of a flank = 5 kb at i*5 kb from the telomere (q arms reverse-complemented by kmer_windows.py).
 A window passes when a window of another chromosome, in MINREF or more reference flanks of other samples, is at mash distance <= D
 (arms column of kmer_reduce.py; files without it: closest other arm only, MINREF must be 1). Windows dropped for N (no row) fail.
@@ -12,7 +13,8 @@ in any window of the PHR (pending windows included, as in the paper).
 Out: OUT.tsv (per flank), OUT.diff.tsv (flanks where the calls differ, sorted by |d start| + |d end|), OUT.arms.tsv (per arm),
 OUT.regions.tsv (mash PHRs in flank coordinates: seq, start, end, for extract_phr_fasta.sbatch). Log to stderr."""
 import sys, re, collections, datetime
-FAI, PAPER, OUT, D, STOP, MINREF = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), int(sys.argv[5]), int(sys.argv[6]); FILES = sys.argv[7:]
+FAI, PAPER, OUT, D, STOP = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), int(sys.argv[5]); FILES = sys.argv[7:]
+PAPERRULE = sys.argv[6].startswith("paper"); MINREF = int(sys.argv[6][5:] if PAPERRULE else sys.argv[6])
 log = lambda m: print(f"[{datetime.datetime.now():%F %T}] {m}", file=sys.stderr, flush=True)
 P = re.compile(r"^((([^#]+)#[^#]+)#[^:]+:\d+-\d+_(chr[0-9XY]+)_(p|q)arm)\|(\d+)\|\d+$")
 log(f"FAI {FAI}, paper {PAPER}, out {OUT}, D {D}, stop {STOP}, min reference flanks {MINREF}, {len(FILES)} chunk files")
@@ -24,9 +26,14 @@ for f in FILES:
         c = l.rstrip("\n").split("\t"); m = P.match(c[0]); ncol.add(len(c))
         if not m: raise SystemExit(f"FATAL: bad window name {c[0]} in {f}")
         fl, ch, i = m.group(1), m.group(4), int(m.group(6)); nrow += 1
-        if len(c) == 6:
+        if len(c) == 6 and PAPERRULE:
+            cc = collections.Counter()
+            for x in ([] if c[5] == "." else c[5].split(",")): a, n = x.rsplit(":", 1); cc[a[:-1]] += int(n)
+            big = {k for k, v in cc.items() if v >= MINREF}; ok = len(big) >= 2
+            pas[fl][i] = ok; part[fl][i] = big - {ch}; npass += ok; continue
+        elif len(c) == 6:
             oth = set() if c[5] == "." else {a[:-1] for a, n in (x.rsplit(":", 1) for x in c[5].split(",")) if float(n) >= MINREF and a[:-1] != ch}
-        elif MINREF == 1:  # old 5-column files: closest other arm only (same-chromosome best: pass only if n_arms shows a third arm)
+        elif MINREF == 1 and not PAPERRULE:  # old 5-column files: closest other arm only (same-chromosome best: pass only if n_arms shows a third arm)
             ok = c[3] != "NA" and float(c[3]) <= D and (c[2][:-1] != ch or int(c[4]) >= (3 if c[1] != "NA" else 2))
             oth = {c[2][:-1]} if ok and c[2][:-1] != ch else ({"other"} if ok else set())
         else: raise SystemExit(f"FATAL: {f} has no arms column, MINREF {MINREF} needs it")
