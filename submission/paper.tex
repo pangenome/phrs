@@ -166,9 +166,9 @@ chr5p, chr8q, chr11q, chr14q, chr18q) contained no PHR under our detection
 criteria. We extracted the 500 kb flank inward from each telomere and aligned the
 flank set in a separate, complete all-against-all comparison (not the sampled
 whole-genome survey set), without restricting comparisons to homologous
-chromosomes, and called a PHR where consecutive 5\,kb windows each contained at least
+chromosomes, and called a PHR from the telomere inward to the last 5\,kb window that contained at least
 five alignments from each of at least two chromosomes, including the source
-chromosome, at $\geq 95\%$ identity (Methods).
+chromosome, at $\geq 95\%$ identity, bridging up to three windows that did not (Methods).
 Walking inward from each telomere until inter-chromosomal similarity disappears,
 we found that PHRs span tens to hundreds of kilobases (median 105 kb, mean 144 kb;
 Fig.~\ref{fig:fig1}B).
@@ -887,6 +887,9 @@ query returned at least five alignments from each of at least two
 chromosomes, including its own (so pseudoautosomal Xp/Yp and Xq/Yq, with a
 single partner, are also detected), at a minimum identity of 95\% and minimum
 output length of 3 kb.
+A PHR runs from the telomere to the last passing window: failed windows that are followed by a
+passing window before the fourth consecutive failure stay in the PHR. In this way 2,136 PHRs bridge
+internal gaps of 5--15\,kb, and 44 PHRs begin with 5 or 10\,kb that failed next to the telomere.
 This defined 15,668 PHRs from the 18,826 retained flanks (83.2\%).
 The arm-level result does not depend on the stopping rule or on the scan length. Stopping after one,
 two or three failed windows gives 15,624, 15,664 and 15,668 PHRs, and limiting the inward scan to
