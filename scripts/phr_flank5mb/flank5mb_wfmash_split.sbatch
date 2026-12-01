@@ -19,10 +19,11 @@
 # --stage L (optional): the first task on a node copies FA_GZ, .fai, .gzi and wfmash to the node-local dir L (under a
 # lock) and checks the copy against FA_GZ.md5 (md5sum of FA_GZ) and cmp for the rest; later tasks on that node read
 # from L, so moosefs serves one 25 GB read per node instead of one per task.
-# usage: sbatch --array=1-N%M flank5mb_wfmash_split.sbatch --flanks FA_GZ --targets TXT --parts K --parallel P --out-dir DIR [--stage L]
+# --extra "ARGS" (optional): more wfmash arguments after -p 95 (e.g. "-F 0.01"), logged.
+# usage: sbatch --array=1-N%M flank5mb_wfmash_split.sbatch --flanks FA_GZ --targets TXT --parts K --parallel P --out-dir DIR [--stage L] [--extra ARGS]
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-while [ $# -gt 0 ]; do case $1 in --flanks) FA=$2;; --targets) TG=$2;; --parts) K=$2;; --parallel) P=$2;; --out-dir) O=$2;; --stage) L=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
+while [ $# -gt 0 ]; do case $1 in --flanks) FA=$2;; --targets) TG=$2;; --parts) K=$2;; --parallel) P=$2;; --out-dir) O=$2;; --stage) L=$2;; --extra) X=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in FA TG K P O SLURM_ARRAY_TASK_ID; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
 WF=/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin/wfmash; BGZ=$(ls -d /gnu/store/*htslib-1.19*/bin/bgzip | head -1)
@@ -51,8 +52,9 @@ N=${SLURM_CPUS_PER_TASK:-16}; T=$((N / P)); [ $((T * P)) -eq $N ] || { echo "ERR
 mkdir -p /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/wfsplit.XXXX); trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
 cut -f1 $FA.fai | awk -v k=$K -v w=$W '{print > (w "/q" (NR - 1) % k ".txt")}'
 log "target $SEQ ($LEN bp), queries $(wc -l < $FA.fai) flanks in $K lists ($(wc -l $W/q*.txt | head -$K | awk '{printf "%s ", $1}')), $P at a time with $T threads, host $(hostname), $($WF --version 2>&1 | head -1), node free memory $(free -g | awk '/Mem/ {print $7}') GB"
-export WF TM FA SEQ W T
-seq 0 $((K - 1)) | xargs -P $P -I{} bash -c 'set -euo pipefail; $TM -v -o $W/q{}.time $WF -p 95 --target-prefix "$SEQ" -A $W/q{}.txt -t $T $FA --quiet > $W/q{}.paf'
+X=${X:-}; log "extra wfmash arguments: '${X}'"
+export WF TM FA SEQ W T X
+seq 0 $((K - 1)) | xargs -P $P -I{} bash -c 'set -euo pipefail; $TM -v -o $W/q{}.time $WF -p 95 $X --target-prefix "$SEQ" -A $W/q{}.txt -t $T $FA --quiet > $W/q{}.paf'
 for i in $(seq 0 $((K - 1))); do
   log "part $i: $(wc -l < $W/q$i.paf) records; $(awk -F': ' '/Elapsed|User time|System time|Maximum resident/ {printf "%s %s; ", $1, $2}' $W/q$i.time | sed 's/\t//g')"
 done
