@@ -5,7 +5,7 @@ Window i of a flank = 5 kb at i*5 kb from the telomere (q arms reverse-complemen
 A window passes when a window of another chromosome, in MINREF or more reference flanks of other samples, is at mash distance <= D
 (arms column of kmer_reduce.py; files without it: closest other arm only, MINREF must be 1). Windows dropped for N (no row) fail.
 Scan from the telomere as find-multichr-regions-incremental.py does: failing windows stay pending, a pass adds them,
-STOP consecutive failures end the scan. PHR = first to last passing window. Windows past (L-5000)//5000+1 are ignored (partial).
+STOP consecutive failures end the scan. PHR = window 0 (the failing windows before the first pass are pending and join, as in the paper) to the last passing window. Windows past (L-5000)//5000+1 are ignored (partial).
 Coordinates in the output are bp from the telomere ([start, end)); the paper call is converted (q arm: L - end, L - start).
 Partners = chromosomes other than the own one: paper chrs_involved (chrN tokens), mash = chromosomes with >= MINREF reference flanks
 in any window of the PHR (pending windows included, as in the paper).
@@ -56,8 +56,8 @@ for fl in sorted(pas):
         else:
             fail += 1
             if fail >= STOP: break
-    ms, me = (None, None) if first is None else (first * 5000, (last + 1) * 5000)
-    mp = set().union(*(part[fl].get(i, set()) for i in range(first, last + 1))) if first is not None else set()
+    ms, me = (None, None) if first is None else (0, (last + 1) * 5000)
+    mp = set().union(*(part[fl].get(i, set()) for i in range(0, last + 1))) if first is not None else set()
     ps, pe, pp = paper.get(fl, (None, None, set())); inpaper = fl in paper
     ml = 0 if ms is None else me - ms; pl = 0 if ps is None else pe - ps
     dst = abs((ms or 0) - (ps or 0)) if (ms is None) == (ps is None) else max(ml, pl)
