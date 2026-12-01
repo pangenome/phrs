@@ -25,7 +25,7 @@ for f in FILES:
         if not m: raise SystemExit(f"FATAL: bad window name {c[0]} in {f}")
         fl, ch, i = m.group(1), m.group(4), int(m.group(6)); nrow += 1
         if len(c) == 6:
-            oth = {a[:-1] for a, n in (x.rsplit(":", 1) for x in c[5].split(",")) if c[5] != "." and float(n) >= MINREF and a[:-1] != ch}
+            oth = set() if c[5] == "." else {a[:-1] for a, n in (x.rsplit(":", 1) for x in c[5].split(",")) if float(n) >= MINREF and a[:-1] != ch}
         elif MINREF == 1:  # old 5-column files: closest other arm only (same-chromosome best: pass only if n_arms shows a third arm)
             ok = c[3] != "NA" and float(c[3]) <= D and (c[2][:-1] != ch or int(c[4]) >= (3 if c[1] != "NA" else 2))
             oth = {c[2][:-1]} if ok and c[2][:-1] != ch else ({"other"} if ok else set())
