@@ -1089,3 +1089,26 @@ HG00232 BED should not be reused.
 Also confirmed with proper matching: her caliper-0.25 control (SMD < 0.1) leaves the assay split intact -
 Pore-C +0.227/+0.235 and CiFi +0.131 to +0.250 with CIs excluding zero, Hi-C +0.022/+0.049 with CIs
 spanning zero.
+
+## Specificity and alignment-free validation written into the manuscript
+
+Date: 2026-12-01
+
+Added to Results (after the flanking-control paragraph): the partial Mantel result (803 arm pairs, six
+covariates entered as pair sums and absolute differences, including contact propensity; 0.748 -> 0.684
+CHM13 Hi-C, 0.657 -> 0.619 HG002 Hi-C, 0.485 -> 0.370 Pore-C, 0.304 -> 0.260 CiFi, p < 1e-4), the
+matched-duplication contrast (Pore-C +0.227/+0.235, CiFi +0.154/+0.131, Hi-C +0.022/+0.049 and
+CHM13 Hi-C -0.031/-0.082 with intervals spanning zero), and the explicit framing that sequence-contact
+concordance is a gradient rather than a property exclusive to PHR sequence.
+
+Added two Methods subsections: "Contact controls: partial Mantel and matched duplications" and
+"Alignment-free check of PHR calling" (mash k=21 sketches of all 19,195 flanks screened against the 25
+CHM13 chromosomes supplied as sequence; own chromosome 0.972, best other 0.207, 4.4% of flanks matching
+another chromosome better than their own; obligate ends first; the seven no-signal arms ranking last;
+all ten closest arm pairs within-community).
+
+**KaryoScope decision:** `scripts/phr-detection/ks_call_phrs.py` stays in the repository as an exploration
+script. It is not cited, not described in Methods, and no published result depends on it; the
+alignment-free check above covers referee #3 point 6 instead, using only mash.
+
+Build: exit 0, 0 undefined.
