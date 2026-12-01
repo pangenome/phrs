@@ -24,7 +24,9 @@ for f in FILES:
     for l in open(f):
         c = l.rstrip("\n").split("\t"); m = P.match(c[0])
         if not m or m.group(1) not in calls: continue
-        ch = m.group(2); oth = (c[3] != "NA" and float(c[3]) <= 0.05 and c[2][:-1] != ch) or (len(c) == 6 and c[5] != "." and any(x.split(":")[0][:-1] != ch for x in c[5].split(",")))
+        ch = m.group(2)  # pass rule of kmer_phr_call.py: arms column if present, else closest other arm (same chromosome only with a third arm in n_arms)
+        if len(c) == 6: oth = c[5] != "." and any(x.split(":")[0][:-1] != ch for x in c[5].split(","))
+        else: oth = c[3] != "NA" and float(c[3]) <= 0.05 and (c[2][:-1] != ch or int(c[4]) >= (3 if c[1] != "NA" else 2))
         mash[m.group(1)][int(m.group(4))] = (c[1] != "NA", bool(oth), c[2], c[3])
 selfd = collections.defaultdict(dict)
 for l in gzip.open(SELF, "rt"):
