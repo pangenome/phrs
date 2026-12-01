@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure of the PAR1 61 bp minisatellite (DXYS20) in Xp flanks: per flank the array (1 kb bins), the X+Y partner flanks aligned per 5 kb
+"""Figure of the PAR1 61 bp minisatellite (DXYS20) in Xp flanks: per flank the array (1 kb bins), the smaller of the X and Y partner flank counts aligned per 5 kb
 window (target PAF, >= 3 kb), the windows the paper caller failed, the paper PHR end and the mash PHR end. Page 1: the flanks where the
 paper PHR ends within 50 kb; page 2: the same number of flanks where it continues, with the closest array lengths; page 3: per partner,
 target-array kb covered vs the partner's own array length.
@@ -20,16 +20,16 @@ for l in open(PRE + ".bins.tsv"):
     if c[0] != "flank": bins[c[0]][int(c[1])] = float(c[2])
 for l in open(PRE + ".windows.tsv"):
     c = l.rstrip("\n").split("\t")
-    if c[0] != "flank": win[c[0]][int(c[1])] = (int(c[2]) + int(c[3]), c[4])
+    if c[0] != "flank": win[c[0]][int(c[1])] = (min(int(c[2]), int(c[3])), c[4])  # the paper needs >= 5 from each of 2 chromosomes: X and Y
 stop = sorted([f for f in fl if fl[f]["pl"] <= 50000], key=lambda f: fl[f]["al"])
 cont = [f for f in fl if fl[f]["pl"] > 50000]; used = set(); match = []
 for f in stop:
     g = min((x for x in cont if x not in used), key=lambda x: abs(fl[x]["al"] - fl[f]["al"])); used.add(g); match.append(g)
 match.sort(key=lambda f: fl[f]["al"])
 arr_cm = LinearSegmentedColormap.from_list("arr", ["#ffffff", "#d95f02"]); cov_cm = LinearSegmentedColormap.from_list("cov", ["#f0f0f0", "#08519c"])
-norm = LogNorm(1, 400)
+norm = LogNorm(1, 100)
 def page(pdf, names, title):
-    fig, ax = plt.subplots(figsize=(11, 0.42 * len(names) + 1.6))
+    fig, ax = plt.subplots(figsize=(11, 0.42 * len(names) + 2.6))
     for r, f in enumerate(names):
         y = len(names) - 1 - r; d = fl[f]
         for b, v in bins[f].items():
@@ -45,10 +45,10 @@ def page(pdf, names, title):
     for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
     h = [plt.Rectangle((0, 0), 1, 1, color="#d95f02"), plt.Rectangle((0, 0), 1, 1, color="#08519c"), plt.Line2D([], [], marker="x", color="#cb181d", ls=""),
          plt.Line2D([], [], color="black", lw=2), plt.Line2D([], [], color="#1b9e77", lw=1.5)]
-    ax.legend(h, ["61 bp array (1 kb bins, 12-mer period 61/122 bp)", "X+Y flanks aligned >= 3 kb per 5 kb window (white = 0, darker = up to 400)",
+    ax.legend(h, ["61 bp array (1 kb bins, 12-mer period 61/122 bp)", "min(X, Y) partner flanks aligned >= 3 kb per 5 kb window (white = 0, dark = 100+)",
                   "window failed in the paper caller", "paper PHR end", "mash PHR (arrow = continues past 150 kb)"], fontsize=7, loc="upper center",
-              bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False)
-    fig.subplots_adjust(left=0.27, right=0.98, top=0.95, bottom=0.2 if len(names) < 15 else 0.11); pdf.savefig(fig); return fig
+              bbox_to_anchor=(0.5, -0.06), ncol=2, frameon=False)
+    fig.subplots_adjust(left=0.27, right=0.98, top=0.96, bottom=0.16); pdf.savefig(fig); return fig
 with PdfPages(OUT) as pdf:
     f1 = page(pdf, stop, f"Xp flanks where the paper PHR ends within 50 kb ({len(stop)} of {len(fl)})"); f1.savefig(OUT.replace(".pdf", ".p1.png"), dpi=150)
     f2 = page(pdf, match, f"Xp flanks where the paper PHR continues, closest array lengths ({len(match)})"); f2.savefig(OUT.replace(".pdf", ".p2.png"), dpi=150)
