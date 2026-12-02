@@ -3,17 +3,22 @@
 Page 1: one panel per flank, 0-250 kb from the telomere: telomere repeats, TAR1, N run, the outer piece (telomere to N) and where it is
 copied inside the flank (minimap2 asm20), ONT and HiFi depth per 1 kb, and the stretches that no read crosses with 5 kb on both sides.
 Page 2: every checked join: ONT reads crossing the N run vs depth of the outer piece relative to a unique stretch.
-usage: plot_undecided_joins.py BINS.tsv PROFILE_ONT.tsv PROFILE_HIFI.tsv CHECK.tsv OUT.pdf"""
+A band under the pieces gives the KaryoScope chromosome assignment of each segment (HKS_human_CHM13_v2 labels: a CHM13 chromosome, or a
+class such as autosome or submetacentric when the k-mers are shared by several chromosomes).
+usage: plot_undecided_joins.py BINS.tsv PROFILE_ONT.tsv PROFILE_HIFI.tsv CHECK.tsv KS_COLORS.tsv OUT.pdf"""
 import sys, collections
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
-BINS, PONT, PHIFI, CHK, OUT = sys.argv[1:6]
+BINS, PONT, PHIFI, CHK, KSC, OUT = sys.argv[1:7]
+kcol = {c[1]: c[2] for c in (l.rstrip("\n").split("\t") for l in open(KSC)) if c[0] == "chromosome"}
+kchr = collections.defaultdict(list)
 XMAX = 250
 feat = collections.defaultdict(list)
 for l in open(BINS):
     c = l.rstrip("\n").split("\t")
     if c[2] in ("TEL", "TAR1", "N"): feat[c[0]].append((c[2], int(c[3]) / 1000, int(c[4]) / 1000))
+    elif c[2] == "chr": kchr[c[0]].append((c[5], int(c[3]) / 1000, int(c[4]) / 1000))
 prof = collections.defaultdict(dict)
 for f, pl in ((PONT, "ont"), (PHIFI, "hifi")):
     for l in open(f):
@@ -51,6 +56,11 @@ with PdfPages(OUT) as pdf:
         if r["copy_offset_kb"] != "NA":
             c0 = n1 + float(r["copy_offset_kb"]); c1 = c0 + n0 * float(r["copy_cover"])
             ax.add_patch(plt.Rectangle((c0, top * 0.86), c1 - c0, top * 0.07, facecolor="none", edgecolor=col, hatch="////", lw=1))
+        for lab_, s, L in kchr[f]:  # KaryoScope chromosome band
+            if s > XMAX: continue
+            if lab_ not in kcol: sys.exit(f"FATAL no KaryoScope colour for {lab_}")
+            ax.add_patch(plt.Rectangle((s, top * 0.74), min(L, XMAX - s), top * 0.08, color=kcol[lab_], lw=0))
+            if lab_.startswith("chr") and L >= 12: ax.text(s + min(L, XMAX - s) / 2, top * 0.78, lab_[3:], ha="center", va="center", fontsize=6, color="white", fontweight="bold")
         for k, s, L in feat[f]:
             if s > XMAX: continue
             c = {"TEL": "black", "TAR1": "#e7298a", "N": "#636363"}[k]
@@ -64,9 +74,9 @@ with PdfPages(OUT) as pdf:
     axs[-1].set_xlabel("distance from the telomere (kb)")
     h = [plt.Line2D([], [], color="#252525", lw=1), plt.Line2D([], [], color="#969696", lw=1), plt.Rectangle((0, 0), 1, 1, color="#fdd0a2"),
          plt.Rectangle((0, 0), 1, 1, color="#999999", alpha=0.6), plt.Rectangle((0, 0), 1, 1, facecolor="none", edgecolor="#555555", hatch="////"),
-         plt.Rectangle((0, 0), 1, 1, color="black"), plt.Rectangle((0, 0), 1, 1, color="#e7298a"), plt.Rectangle((0, 0), 1, 1, color="#636363")]
+         plt.Rectangle((0, 0), 1, 1, color="black"), plt.Rectangle((0, 0), 1, 1, color="#e7298a"), plt.Rectangle((0, 0), 1, 1, color="#636363"), plt.Rectangle((0, 0), 1, 1, color=kcol["autosome"])]
     fig.legend(h, ["ONT depth", "HiFi depth", "no ONT read crosses (5 kb each side)", "outer piece (telomere to N run)", "its copy inside the flank",
-                   "telomere repeat", "TAR1", "N run"], loc="lower center", ncol=4, fontsize=8, frameon=False)
+                   "telomere repeat", "TAR1", "N run", "KaryoScope: shared by several chromosomes\n(coloured = one chromosome, number in white)"], loc="lower center", ncol=3, fontsize=8, frameon=False)
     fig.subplots_adjust(left=0.07, right=0.99, top=0.97, bottom=0.09, hspace=0.55); pdf.savefig(fig); fig.savefig(OUT.replace(".pdf", ".p1.png"), dpi=130)
     fig, ax = plt.subplots(figsize=(7, 5))
     for g, (lab, col) in G.items():
