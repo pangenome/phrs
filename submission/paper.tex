@@ -341,16 +341,13 @@ the whole arm matrix is not a two-class statistic and is insensitive to a
 background common to both classes; on it the PHR windows exceed the flanks in
 both haplotypes at each of the three resolutions tested, and the gap widens as bins get
 finer (10\,kb: 0.705 against 0.379 in HG002, 0.717 against 0.342 in CHM13).
-Both statistics are biased in the same conservative direction by multi-mapping.
-Placement among $k$ equally scoring loci is uniform, so a specific contact is
-attenuated by roughly $1/k$ per end, and $1/k^2$ for a PHR--PHR contact; the
-attenuation is symmetric across community classes, because a misplaced read is
-as likely to land between communities as within one. Misplacement therefore
-drives $\rho$ down and $B/W$ up, towards the null, and the uniquely mappable
-flank windows carry essentially none of it. PHR-window enrichment is thus a
-lower bound, and the bound is set by the biased measurement, which already
-exceeds the unbiased flank value on the rank metric. A multi-mapping artefact
-predicts the reverse ordering there, PHR below flank, which is not observed.
+Misplaced reads could create this pattern on their own, because a read from one PHR is most likely to be placed on the PHRs most similar to it.
+To measure this, we simulated reads whose two ends come from the same chromosome end, so that every contact between two ends is a mapping error, and we processed them with the same pipelines and with error profiles sampled from the real reads (Methods).
+In HG002 Hi-C, the rate at which reads from one PHR were placed on another followed the sequence similarity of the two PHRs (Spearman $\rho=0.774$ over 2,830 pairs).
+The simulated matrices alone gave an arm-level Mantel $\rho$ of 0.755 to 0.815 in Hi-C and 0.643 in Pore-C at 50\,kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity and the flank comparison above does not exclude them.
+Scaled to the depth of each dataset, placement errors explain up to 55.7\% of the contacts between PHRs in HG002 Hi-C, up to 85.9\% in CHM13 Hi-C, 9.0\% to 82.0\% in Pore-C and 2.8\% to 7.9\% in CiFi.
+After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel $\rho$ stayed significant in every assay ($p<10^{-4}$, 10,000 permutations): 0.404 at 50\,kb and 0.574 at 20\,kb in HG002 Hi-C, 0.468 and 0.661 in CHM13 Hi-C, 0.479 and 0.473 in Pore-C, 0.546 and 0.684 in Pore-C with multi-mapping reads kept, and 0.427 and 0.502 in CiFi with multi-mapping reads kept.
+Hi-C restricted to uniquely mapped reads (MAPQ $\geq2$ on both reads) gave $\rho=0.487$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
 
 The association also survives controls for the properties that could produce it without any exchange.
 In one partial Mantel test over 803 arm pairs, controlling simultaneously for A/B compartment, Alu and L1
@@ -1120,6 +1117,18 @@ of 48, then chr14q, chr11q, chr2p, chr18q, chr5p). Grouping the arms by \texttt{
 recovers the sequence communities: all ten closest arm pairs are within-community, and within-community
 distances are 0.58 of between-community distances. None of the five alignment parameters enters this test.
 
+We also repeated the PHR call itself without alignments. We cut every flank into the same 5\,kb windows from the
+telomere, sketched each window with \texttt{mash} ($k=21$, 1,000 hashes) and compared it with every window of all
+18,827 flanks, counting another flank as sharing the window when one of its windows lay within a \texttt{mash}
+distance of 0.05 (about 95\% identity). A window passed when at least two chromosomes, its own counting as one,
+each had at least five such flanks, and the scan from the telomere stopped after four consecutive failed windows,
+as in the alignment call. Of the 18,826 flanks, both calls found a PHR in 15,668, the k-mer call alone in 413
+and the alignment call alone in none. The PHR ends agreed exactly in 12,634 of the 15,668 shared PHRs and within
+5\,kb in 14,752, and the partner chromosomes were identical in 10,809 and overlapped by at least 80\% (Jaccard
+index) in 14,108. The k-mer PHRs lay on the same 41 arms, plus 5--10\,kb next to the telomere on 371 chr8q
+flanks, whose telomeric windows matched flanks of chr9 (all 371), chr16 (370) and chr3 (289), and 10\,kb on one chr5p flank; the other
+k-mer-only PHRs were 5--15\,kb long.
+
 \subsection*{Hi-C, Pore-C and CiFi pipeline}
 
 All human contact maps come from somatic cell lines, none from germ cells. The HG002 Hi-C, Pore-C
@@ -1127,16 +1136,11 @@ and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the othe
 lymphoblastoid cell lines, and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete
 hydatidiform mole \cite{Nurk2022}. The mouse contact maps come from spermatocytes at successive
 meiotic stages \cite{Zuo2021}.
-We reprocessed Hi-C, Pore-C and CiFi from raw reads
-against the corresponding T2T reference (CHM13v2.0 or the matched HPRC v2
-haplotype), keeping multi-mapping reads. Standard pipelines apply a
-mapping-quality filter that drops multi-mapping reads, but subtelomeric PHRs are
-so similar across chromosomes that their reads map to several places at once, so
-this filter removes exactly the signal we analyze. We processed Pore-C (NlaIII) and CiFi (DpnII) with pore-c-py 2.1.5, minimap2 2.30 and pairtools 1.1.3, and Hi-C with HiC-Pro 3.0.0 and
-Bowtie2 2.5.3, binning contacts with cooler 0.10.4 and samtools 1.23 under Python 3.12.12 (numpy 1.26.4, pandas 3.0.0, scipy 1.17.0). Because we apply no mapping-quality filter, a read mapping equally well to
-several paralogous ends is kept and placed at one of them at random rather than
-discarded. PHR-internal contacts are therefore aggregate signal over these
-near-identical ends, not reads confidently assigned to a single end. We generated contact matrices at 5, 10, 20, 50 and 100 kb resolution.
+We reprocessed Hi-C, Pore-C and CiFi from raw reads against the corresponding T2T reference (CHM13v2.0 or the matched HPRC v2 haplotype).
+We processed Pore-C (NlaIII) and CiFi (DpnII) with pore-c-py 2.1.5, minimap2 2.30 and pairtools 1.1.3, and Hi-C with HiC-Pro 3.0.0 and Bowtie2 2.5.3, binning contacts with cooler 0.10.4 and samtools 1.23 under Python 3.12.12 (numpy 1.26.4, pandas 3.0.0, scipy 1.17.0).
+For Hi-C we kept multi-mapping reads (HiC-Pro \texttt{MIN\_MAPQ} 0, \texttt{RM\_MULTI} 0, Bowtie2 local mode), so a read that maps equally well to several paralogous ends is placed at one of them at random, and contact inside PHRs is an aggregate over these near-identical ends.
+For Pore-C and CiFi, \texttt{pairtools parse2} kept only uniquely mapped monomers (its default \texttt{--min-mapq 1}); we also rebuilt both with multi-mapping monomers kept (\texttt{--min-mapq 0}).
+We generated contact matrices at 5, 10, 20, 50 and 100 kb resolution.
 For the per-PHR-pair analyses (Fig.~\ref{fig:fig4}A, Extended Data
 Fig.~\ref{fig:ed1} and Fig.~\ref{fig:fig4}C) we summed the balanced contacts over
 the valid bin-pairs spanning the two PHR windows and divided by the number of
@@ -1171,10 +1175,32 @@ whereas $\rho$ is a rank correlation over all arm pairs and is invariant to a
 background shared by both classes. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0267 for
 PHR windows and 0.0021 for the flanks while $\rho$ is 0.657 and 0.520; in CHM13
 Hi-C the same comparison gives 0.0706 against 0.0567 and 0.656 against 0.522.
-Because uniform placement of a multi-mapping read attenuates a specific contact
-by about $1/k$ per end symmetrically across community classes, both PHR-window
-statistics are biased towards the null, and the PHR-window enrichment they
-report is a lower bound.
+
+\subsection*{Read-level simulation of placement errors}
+
+For each chromosome end we defined an end domain (the PHR window plus its 100\,kb centromere-ward flank) and simulated reads with no contact between ends.
+For Hi-C, the first read of each pair started uniformly in the end domain and the second lay at a distance $s$ with $P(s)\propto1/s$ on [1\,kb, 500\,kb], towards the telomere or the centromere at random, at 40 read pairs per kb of end domain (863,400 pairs over 77 HG002 ends, 425,600 over 38 CHM13 ends).
+For Pore-C and CiFi, each read held $K\geq2$ monomers ($K-2$ Poisson with mean 2, at most 20), each the NlaIII or DpnII restriction fragment at a position drawn in the same way, joined by the restriction site, at 20 reads per kb of end domain.
+We ran two error models.
+In the first, Hi-C reads (250\,bp in HG002, 150\,bp in CHM13, as the real reads) carried 0.2\% substitutions, Pore-C reads 0.5\% substitutions, 0.25\% insertions and 0.25\% deletions, and CiFi reads one tenth of these rates.
+In the second, each simulated Hi-C read took the length, base qualities and mismatch positions of a random real read of the same mate, with random bases over its 5$'$ soft clip and the sequence of the partner locus over its 3$'$ soft clip, and each Pore-C read took the substitution, insertion and deletion rates of a random real read and each monomer the soft-clipped fractions of a random real monomer.
+We sampled the real reads at regular intervals along every input file (every 3,000th Hi-C read in HG002, every 1,500th in CHM13, every 2,000th Pore-C read), because the first reads of a file carry more errors than the rest.
+Mapped with the same options, the second model matched the real reads in mismatches per aligned base (HG002 Hi-C read 1: 1.17\% simulated, 1.15\% real) and in the fraction of pairs passing MAPQ $\geq1$ and $\geq2$ (58.5\% and 7.2\% simulated, 54.7\% and 7.48\% real).
+We processed the simulated reads with the pipelines above and counted the contacts placed in the PHR of another end.
+The corrected values in the Results use the second model, except CiFi, for which only the first model was run.
+
+\subsection*{Depth calibration and subtraction of expected errors}
+
+For each end we computed a scale factor, the ratio of real to simulated raw cis contacts inside its PHR window at 5\,kb.
+For a pair of ends, the expected false contacts are the simulated contacts multiplied by a scale factor, and we took the smaller and the larger of the two ends' factors as lower and upper bounds.
+We subtracted the upper bound from each raw matrix pixel by pixel at the resolution of each statistic (50 and 20\,kb), set negative pixels to zero, balanced the matrix as for the original one and recomputed the arm-level Mantel test.
+As controls, the subtraction applied to a simulated matrix in place of a real one left no contact between ends, and without subtraction the procedure reproduced the original tables exactly.
+
+\subsection*{Hi-C with uniquely mapped reads}
+
+From the HiC-Pro valid pairs we kept the pairs with MAPQ $\geq1$ or $\geq2$ on both reads and built the matrices as above.
+In this setup Bowtie2 gives multi-mapping reads MAPQ 0 or 1, so MAPQ $\geq2$ keeps uniquely mapped reads.
+Because the default \texttt{cooler balance} filter masks low-coverage bins, which in CHM13 at MAPQ $\geq2$ removed the bins of 19 of 38 PHR windows, we balanced the CHM13 matrices with \texttt{--mad-max 0}, which kept all 38.
 
 \subsection*{Population differentiation}
 
