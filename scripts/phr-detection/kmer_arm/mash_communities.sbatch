@@ -8,15 +8,15 @@
 # Communities from mash Jaccard instead of pggb + odgi Jaccard. PHR FASTA -> mash sketch (k 21, s 10000, per sequence) -> mash dist -t
 # all vs all -> 1 - Jaccard RDS (mash_dist_rds.R, Spearman vs the paper's pggb RDS) -> the paper's commands: detect_communities.R arm and
 # sequence level, upgma_arms.R, arm_leiden_seeds.R (N seeds, reference = paper arm Leiden), compare_partitions.py vs the paper.
-# usage: sbatch mash_communities.sbatch PHR_FA_GZ OUT_DIR SEEDS
+# usage: sbatch mash_communities.sbatch PHR_FA_GZ OUT_DIR SEEDS [REF_RDS|-]   (- : no sequence-level comparison, e.g. other PHR names)
 set -euxo pipefail
-FA=$1; O=$2; N=$3; K=21; S=10000
+FA=$1; O=$2; N=$3; K=21; S=10000; RR=${4:-}
 D=/moosefs/guarracino/HPRCv2/PHR_III; KD=$D/flank5mb/kmer
 export PATH=/gnu/store/zpvpvr4lmqlsb07lcapwjjh4ybp1cba6-mash-2.1/bin:$PATH
 P=/gnu/store/0hfxwjm2jip5i3ydmyy60w44cy466283-profile; export R_LIBS_SITE=$P/site-library; R=$P/bin/Rscript
 PY=/gnu/store/0lgafk053frwnlxa6fqdd0xk357mh6gd-python-3.11.14/bin/python3
 DC=/moosefs/guarracino/HPRCv2/scripts/community/detect_communities.R; CR=$D/similarity_clean
-REF_RDS=$D/similarity/hprcv2.1Mb.subtelo.dist_matrix.rds; REF_ARM=$D/similarity/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv
+REF_RDS=${RR:-$D/similarity/hprcv2.1Mb.subtelo.dist_matrix.rds}; REF_ARM=$D/similarity/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv
 REF_LEI=$D/similarity/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv
 log () { echo "[$(date -Is)] $*"; }
 W=/scratch/$USER/tmp/phrs/mashcomm.$SLURM_JOB_ID; mkdir -p $W $O; trap 'rm -rf $W' EXIT
