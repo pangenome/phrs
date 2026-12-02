@@ -351,6 +351,23 @@ flank windows carry essentially none of it. PHR-window enrichment is thus a
 lower bound, and the bound is set by the biased measurement, which already
 exceeds the unbiased flank value on the rank metric. A multi-mapping artefact
 predicts the reverse ordering there, PHR below flank, which is not observed.
+
+The association also survives controls for the properties that could produce it without any exchange.
+In one partial Mantel test over 803 arm pairs, controlling simultaneously for A/B compartment, Alu and L1
+content of each end (as pair sums and as absolute differences), arm type, median PHR length,
+chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.684 in
+CHM13 Hi-C, from 0.657 to 0.619 in HG002 Hi-C, from 0.485 to 0.370 in HG002 Pore-C and from 0.304 to
+0.260 in HG002 CiFi, remaining significant throughout ($p<10^{-4}$, Methods). Contact propensity is the
+strongest of these covariates (rank correlation with contact $+0.32$ to $+0.52$) and the largest single
+reason the controlled value is lower. Against non-telomeric segmental duplications matched to the PHR
+pairs on identity, length and copy number, with standardized mean differences below 0.1, PHRs exceed the
+controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
+intervals excluding zero, but not in Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($-0.031$ and
+$-0.082$), where the intervals span zero. The advantage over matched unique flanking sequence is of
+similar size (0.657 against 0.520 in HG002 and 0.656 against 0.522 in CHM13). We therefore describe
+sequence-contact concordance as a gradient: strongest for PHR sequence, weaker but present for matched
+unique flanking sequence, and weaker again, or not resolvable by proximity ligation, for matched
+non-telomeric duplications - rather than as a property exclusive to PHR sequence.
 A Pore-C contact matrix \cite{Ulahannan2019} ordered by sequence community shows
 the same community block structure after observed/expected inter-chromosomal
 normalization, which accounts for baseline differences in inter-chromosomal
@@ -1069,6 +1086,39 @@ consistent with C6 representing a broad, softly bounded neighborhood in the
 similarity matrix. Because this resampling does not reconstruct the full
 15,668-sequence Jaccard matrix, it is not a test of the Leiden partition
 itself.
+
+\subsection*{Contact controls: partial Mantel and matched duplications}
+
+We asked whether the similarity-contact association survives the properties that could produce it without
+exchange. For each contact dataset we assembled the arm-pair matrix of sequence similarity, of contact, and
+of six covariates per pair, each entered twice, as the pair sum and as the absolute difference between the
+two arms: A/B compartment (mean first eigenvector per arm), Alu and L1 content of the terminal 500 kb
+(RepeatMasker, pooled across twelve individuals because the HG002 annotation could not be used for L1), arm
+type (p or q), median PHR length, chromosome size, and contact propensity (each arm's mean contact with all
+other arms, log-transformed). We report the simple Mantel and the partial Mantel obtained by regressing
+both axes on the covariates and correlating the residuals, with 10,000 label permutations; 803 arm pairs
+per dataset.
+
+For the duplication control we drew pairs of segmental duplications from the same genome, matched to the
+PHR pairs by caliper matching on identity, alignment length and family copy number (caliper 0.25,
+standardized mean differences below 0.1 for each covariate), excluding pericentromeric loci, and computed
+the same similarity-contact correlation. The contrast between PHR pairs and matched control pairs is
+reported per dataset with a bootstrap interval over pairs.
+
+\subsection*{Alignment-free check of PHR calling}
+
+Because the PHR definition depends on five alignment parameters, we also asked whether sharing is
+detectable without alignments at all. We sketched all 19,195 telomere-anchored 500 kb flanks with
+\texttt{mash} ($k=21$, 100,000 hashes) and screened each flank against each of the 25 CHM13 chromosomes
+supplied as sequence, so that the reference k-mer set is complete rather than sketched; the screen reports
+the fraction of a flank's sampled k-mers present in each chromosome. A flank's own chromosome accounts for
+a median 0.972 of its k-mers and its best other chromosome for 0.207, and only 4.4\% of flanks match
+another chromosome better than their own. The most shared ends are the obligate ones (chrYp 0.943,
+chr22p 0.909, chr13p 0.906, chr15p 0.904, chr14p 0.893, chr21p 0.878) followed by chr3q at 0.461, and the
+seven arms on which the alignment caller found no sharing rank at the bottom of the same list (chr3p last
+of 48, then chr14q, chr11q, chr2p, chr18q, chr5p). Grouping the arms by \texttt{mash} distance alone
+recovers the sequence communities: all ten closest arm pairs are within-community, and within-community
+distances are 0.58 of between-community distances. None of the five alignment parameters enters this test.
 
 \subsection*{Hi-C, Pore-C and CiFi pipeline}
 
