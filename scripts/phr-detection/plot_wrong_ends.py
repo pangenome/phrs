@@ -143,7 +143,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
         XR = max(xrr(r) for r in rr); TL = max(r["T"] for r in rr) / 1000
         for k, r in enumerate(rr):
             a1 = fig.add_subplot(gs[3 * k + 1]); a2 = fig.add_subplot(gs[3 * k + 2]); nm = r["flank"]
-            ys = {"asm": 4, "piece": 3, "fh": 2, "fo": 1, "nf": 0}; L1 = {}; L2 = {}; LC = {}; Tk = r["T"] / 1000  # per-row legends; flank offset from the contig end
+            ys = {"asm": 3, "fh": 2, "fo": 1, "nf": 0}; L1 = {}; L2 = {}; LC = {}; Tk = r["T"] / 1000  # per-row legends; flank offset from the contig end
             # x range: up to 30 kb past the join and its copy (at least 50 kb); ends without a join inside the flank in full
             xr = XR
             a1.add_patch(plt.Rectangle((-Tk, ys["asm"]), Tk, 1.0, color="black", lw=0, zorder=2))
@@ -159,11 +159,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
                 a1.add_patch(plt.Rectangle((s0 / 1000, ys["asm"] + (0.1 if kd == "chr" else 0.0)), max(L0 / 1000, 0.6 if kd != "chr" else 0), 0.8 if kd == "chr" else 1.0, color=c, lw=0, zorder=2 if kd != "chr" else 1))
             if r["join"]:
                 J = r["join"][0] / 1000
-                if not r["ctrl"]: a1.add_patch(plt.Rectangle((-Tk, ys["piece"] + 0.15), J + Tk, 0.7, color=gc, alpha=0.6, lw=0))
-                for c0, c1, _ in r["copy"]: a1.add_patch(plt.Rectangle((c0 / 1000 - Tk, ys["piece"] + 0.15), (c1 - c0) / 1000, 0.7, facecolor="none", edgecolor=gc, hatch="////", lw=0.8))
                 for a in (a1, a2): a.axvline(J, color=gc, lw=0.8, ls="--")
-                L1["outer piece (telomere to join, dashed line)"] = plt.Rectangle((0, 0), 1, 1, color=gc, alpha=0.6)
-                if r["copy"]: L1["its copy in the same flank"] = plt.Rectangle((0, 0), 1, 1, facecolor="none", edgecolor=gc, hatch="////")
             for key, iv in (("fh", r["flagger_hifi"]), ("fo", r["flagger_ont"]), ("nf", r["nucflag"])):
                 if iv is None: a1.text(1, ys[key] + 0.5, "no data", fontsize=7, va="center", color="#969696"); continue
                 for s0, e0, lab in iv:
@@ -173,7 +169,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
                         if x1 - x0 >= (xr + TL) * 0.0095 * len(t):  # label inside the bar when it fits
                             a1.text((x0 + x1) / 2, ys[key] + 0.5, t, fontsize=6.5, ha="center", va="center", color="white" if lab in ("Err", "MISJOIN", "Col", "COLLAPSE", "Hap", "HET") else "black", zorder=3)
                         L1[f"{'NucFlag' if key == 'nf' else 'Flagger'} {lab}"] = plt.Rectangle((0, 0), 1, 1, color=QCOL[lab])
-            a1.set_xlim(-TL, xr); a1.set_ylim(0, 5); a1.set_yticks([v + 0.5 for v in ys.values()]); a1.set_yticklabels(["assembly", "outer piece", "Flagger HiFi", "Flagger ONT", "NucFlag"], fontsize=7.5)
+            a1.set_xlim(-TL, xr); a1.set_ylim(0, 4); a1.set_yticks([v + 0.5 for v in ys.values()]); a1.set_yticklabels(["assembly", "Flagger HiFi", "Flagger ONT", "NucFlag"], fontsize=7.5)
             ymax = 1
             for pl, cc in (("ont", "#252525"), ("hifi", "#969696")):
                 p = prof.get((nm, pl), {})
@@ -210,8 +206,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
             a1.set_title(tt, fontsize=9.5, loc="left", pad=2)
         a2.set_xlabel("kb from the end of the terminal telomere (telomere left of 0)", fontsize=11)
         R_ = lambda c, **k: plt.Rectangle((0, 0), 1, 1, color=c, **k)
-        hl = [(R_("black"), "telomere repeat"), (R_("#e7298a"), "TAR1"), (R_("#636363"), "N run"), (R_(gc, alpha=0.6), "outer piece: telomere to join (dashed line)"),
-              (plt.Rectangle((0, 0), 1, 1, facecolor="none", edgecolor=gc, hatch="////"), "copy of the outer piece in the same end"),
+        hl = [(R_("black"), "telomere repeat"), (R_("#e7298a"), "TAR1"), (R_("#636363"), "N run"), (plt.Line2D([], [], color=gc, lw=1, ls="--"), "join"),
               (plt.Line2D([], [], color="#252525", lw=1), "ONT depth"),
               (plt.Line2D([], [], color="#969696", lw=1), "HiFi depth"), (R_("#fdd0a2"), "no ONT read crosses")]
         fig.legend([h for h, _ in hl], [t for _, t in hl], loc="upper left", bbox_to_anchor=(0.05, 1 - 0.5 / hh), ncol=5, fontsize=9.5, frameon=False, handlelength=1.4, columnspacing=1.2)
