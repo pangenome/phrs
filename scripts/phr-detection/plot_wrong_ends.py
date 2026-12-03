@@ -191,12 +191,6 @@ with PdfPages(f"{OUT}.pdf") as pdf:
                 a_, b_ = (s0 if s0 == 0 else s0 + 5), e0 - 5
                 if b_ <= a_: m = (s0 + e0) / 2; a_, b_ = m - 0.3, m + 0.3
                 if a_ - Tk < xr: a2.axvspan(a_ - Tk, b_ - Tk, color="#fdd0a2", lw=0, zorder=0)
-            for pl, cc in (("ont", "#b2182b"), ("hifi", "#ef8a62")):
-                p = prof.get((nm, pl), {})
-                tx = [x + 0.5 - Tk for x in p if x - Tk < xr and p[x][2] > 0]
-                if tx:
-                    a2.scatter(tx, [ymax * (1.18 if pl == "ont" else 1.06)] * len(tx), marker="v", s=55, color=cc, zorder=3, edgecolor="white", lw=0.4)
-                    L2[f"{'ONT' if pl == 'ont' else 'HiFi'} reads ending in telomere repeat"] = plt.Line2D([], [], marker="v", color=cc, lw=0)
             a2.set_ylim(0, ymax * 1.3); a2.set_xlim(-TL, xr); a2.tick_params(labelsize=8); a2.set_ylabel("depth", fontsize=8)
             a1.legend(list(LC.values()), list(LC.keys()), loc="center left", bbox_to_anchor=(1.005, 0.5), fontsize=7.5, ncol=1 if len(LC) <= 6 else 2, frameon=False,
                       handlelength=1.2, columnspacing=0.8, labelspacing=0.2, title="chromosome", title_fontsize=7.5)
@@ -211,7 +205,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
             cp = f"; outer piece copied: {r['cover']:.0%} at {r['identity']:.2%}" if r["cover"] is not None and r["identity"] is not None else ("; outer piece not found elsewhere in the flank" if r["cover"] == 0 else "")
             if r["join"]:
                 tc = sum(v for v in (r["telclip_ont"], r["telclip_hifi"]) if v)
-                tt = f"{r['short']}: join at {r['join'][0] / 1000:.1f} kb, {f(r['cross_ont'])} ONT reads cross it" + ("" if r["ctrl"] else f", {tc} reads end in telomere repeat there")
+                tt = f"{r['short']}: join at {r['join'][0] / 1000:.1f} kb, {f(r['cross_ont'])} ONT reads cross it"
             else: tt = f"{r['short']}: {notes[nm] or 'no join inside the end'}"
             a1.set_title(tt, fontsize=9.5, loc="left", pad=2)
         a2.set_xlabel("kb from the end of the terminal telomere (telomere left of 0)", fontsize=11)
@@ -219,8 +213,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
         hl = [(R_("black"), "telomere repeat"), (R_("#e7298a"), "TAR1"), (R_("#636363"), "N run"), (R_(gc, alpha=0.6), "outer piece: telomere to join (dashed line)"),
               (plt.Rectangle((0, 0), 1, 1, facecolor="none", edgecolor=gc, hatch="////"), "copy of the outer piece in the same end"),
               (plt.Line2D([], [], color="#252525", lw=1), "ONT depth"),
-              (plt.Line2D([], [], color="#969696", lw=1), "HiFi depth"), (R_("#fdd0a2"), "no ONT read crosses"),
-              (plt.Line2D([], [], marker="v", color="#b2182b", lw=0, markersize=8), "ONT reads ending in telomere repeat"), (plt.Line2D([], [], marker="v", color="#ef8a62", lw=0, markersize=8), "HiFi reads ending in telomere repeat")]
+              (plt.Line2D([], [], color="#969696", lw=1), "HiFi depth"), (R_("#fdd0a2"), "no ONT read crosses")]
         fig.legend([h for h, _ in hl], [t for _, t in hl], loc="upper left", bbox_to_anchor=(0.05, 1 - 0.5 / hh), ncol=5, fontsize=9.5, frameon=False, handlelength=1.4, columnspacing=1.2)
         fig.text(0.05, 1 - 0.42 / hh, "0 = end of the terminal telomere; assembly colours = chromosome of origin (KaryoScope), listed at right",
                  fontsize=9.5, color="#555555")
