@@ -195,7 +195,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
                 p = prof.get((nm, pl), {})
                 tx = [x + 0.5 - Tk for x in p if x - Tk < xr and p[x][2] > 0]
                 if tx:
-                    a2.scatter(tx, [ymax * (1.18 if pl == "ont" else 1.06)] * len(tx), marker="v", s=9, color=cc, zorder=3, lw=0)
+                    a2.scatter(tx, [ymax * (1.18 if pl == "ont" else 1.06)] * len(tx), marker="v", s=55, color=cc, zorder=3, edgecolor="white", lw=0.4)
                     L2[f"{'ONT' if pl == 'ont' else 'HiFi'} reads ending in telomere repeat"] = plt.Line2D([], [], marker="v", color=cc, lw=0)
             a2.set_ylim(0, ymax * 1.3); a2.set_xlim(-TL, xr); a2.tick_params(labelsize=8); a2.set_ylabel("depth", fontsize=8)
             a1.legend(list(LC.values()), list(LC.keys()), loc="center left", bbox_to_anchor=(1.005, 0.5), fontsize=7.5, ncol=1 if len(LC) <= 6 else 2, frameon=False,
@@ -220,7 +220,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
               (plt.Rectangle((0, 0), 1, 1, facecolor="none", edgecolor=gc, hatch="////"), "copy of the outer piece in the same end"),
               (plt.Line2D([], [], color="#252525", lw=1), "ONT depth"),
               (plt.Line2D([], [], color="#969696", lw=1), "HiFi depth"), (R_("#fdd0a2"), "no ONT read crosses"),
-              (plt.Line2D([], [], marker="v", color="#b2182b", lw=0), "ONT reads ending in telomere repeat"), (plt.Line2D([], [], marker="v", color="#ef8a62", lw=0), "HiFi reads ending in telomere repeat")]
+              (plt.Line2D([], [], marker="v", color="#b2182b", lw=0, markersize=8), "ONT reads ending in telomere repeat"), (plt.Line2D([], [], marker="v", color="#ef8a62", lw=0, markersize=8), "HiFi reads ending in telomere repeat")]
         fig.legend([h for h, _ in hl], [t for _, t in hl], loc="upper left", bbox_to_anchor=(0.05, 1 - 0.5 / hh), ncol=5, fontsize=9.5, frameon=False, handlelength=1.4, columnspacing=1.2)
         fig.text(0.05, 1 - 0.42 / hh, "0 = end of the terminal telomere; assembly colours = chromosome of origin (KaryoScope), listed at right",
                  fontsize=9.5, color="#555555")
