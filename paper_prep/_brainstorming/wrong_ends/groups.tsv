@@ -1,27 +1,27 @@
 flank	group	note
-HG04157#1#CM088413.1:182454938-182954937_chr5_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG00438#1#CM089168.1:17554-517553_chr2_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG03874#2#CM089474.1:184379812-184879811_chr5_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG01952#1#CM087980.1:9486-509485_chr16_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG01167#1#JBIREP010000009.1:5161-505160_chr10_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG00438#1#CM089167.1:12734-512733_chr1_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG02391#1#JBHDXJ010000066.1:39309454-39809453_chr21_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG00733#1#CM099629.1:181289586-181789585_chr5_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG01784#1#CM087569.1:12792-512791_chr5_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG03942#1#CM088399.1:7944-507943_chr19_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-NA19338#2#CM087773.1:191090544-191590543_chr4_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG02257#2#CM089258.1:190294234-190794233_chr4_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-NA19700#1#CM089620.1:181336470-181836469_chr5_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG00146#2#CM090038.1:135992477-136492476_chr10_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG01928#1#CM088988.1:171676088-172176087_chr6_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-NA19338#2#CM087771.1:14624-514623_chr2_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG03942#1#CM088391.1:190873098-191373097_chr4_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG02083#1#CM086959.1:9058-509057_chr14_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG03470#2#CM091874.1:133668751-134168750_chr10_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-NA19185#1#CM087728.1:133919266-134419265_chr10_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG00253#2#JBIREK010000015.1:6633-506632_chr16_parm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG02965#1#CM087353.1:102342000-102841999_chr14_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
-HG03470#1#CM091830.1:83991168-84491167_chr17_qarm	Internal telomere next to an N run: a second chromosome end joined inside the end	
+HG04157#1#CM088413.1:182454938-182954937_chr5_qarm	Internal telomere+TAR1 next to an N run	
+HG00438#1#CM089168.1:17554-517553_chr2_parm	Internal telomere+TAR1 next to an N run	
+HG03874#2#CM089474.1:184379812-184879811_chr5_qarm	Internal telomere+TAR1 next to an N run	
+HG01952#1#CM087980.1:9486-509485_chr16_parm	Internal telomere+TAR1 next to an N run	
+HG01167#1#JBIREP010000009.1:5161-505160_chr10_parm	Internal telomere+TAR1 next to an N run	
+HG00438#1#CM089167.1:12734-512733_chr1_parm	Internal telomere+TAR1 next to an N run	
+HG02391#1#JBHDXJ010000066.1:39309454-39809453_chr21_qarm	Internal telomere+TAR1 next to an N run	
+HG00733#1#CM099629.1:181289586-181789585_chr5_qarm	Internal telomere+TAR1 next to an N run	
+HG01784#1#CM087569.1:12792-512791_chr5_parm	Internal telomere+TAR1 next to an N run	
+HG03942#1#CM088399.1:7944-507943_chr19_parm	Internal telomere+TAR1 next to an N run	
+NA19338#2#CM087773.1:191090544-191590543_chr4_qarm	Internal telomere+TAR1 next to an N run	
+HG02257#2#CM089258.1:190294234-190794233_chr4_qarm	Internal telomere+TAR1 next to an N run	
+NA19700#1#CM089620.1:181336470-181836469_chr5_qarm	Internal telomere+TAR1 next to an N run	
+HG00146#2#CM090038.1:135992477-136492476_chr10_qarm	Internal telomere+TAR1 next to an N run	
+HG01928#1#CM088988.1:171676088-172176087_chr6_qarm	Internal telomere+TAR1 next to an N run	
+NA19338#2#CM087771.1:14624-514623_chr2_parm	Internal telomere+TAR1 next to an N run	
+HG03942#1#CM088391.1:190873098-191373097_chr4_qarm	Internal telomere+TAR1 next to an N run	
+HG02083#1#CM086959.1:9058-509057_chr14_parm	Internal telomere+TAR1 next to an N run	no TAR1 at the join
+HG03470#2#CM091874.1:133668751-134168750_chr10_qarm	Internal telomere+TAR1 next to an N run	
+NA19185#1#CM087728.1:133919266-134419265_chr10_qarm	Internal telomere+TAR1 next to an N run	
+HG00253#2#JBIREK010000015.1:6633-506632_chr16_parm	Internal telomere+TAR1 next to an N run	
+HG02965#1#CM087353.1:102342000-102841999_chr14_qarm	Internal telomere+TAR1 next to an N run	
+HG03470#1#CM091830.1:83991168-84491167_chr17_qarm	Internal telomere+TAR1 next to an N run	
 NA18940#2#CM101724.1:7460-507459_chr16_parm	N run that no read crosses	
 NA20809#2#JBIREA010000057.1:99181185-99681184_chr1_qarm	N run that no read crosses	
 NA19468#2#CM087837.1:134000536-134500535_chr10_qarm	N run that no read crosses	

@@ -134,9 +134,9 @@ for gi, g in enumerate(order):
     for i in range(0, len(rr), PER): pages.append((gi, g, rr[i:i + PER]))
 with PdfPages(f"{OUT}.pdf") as pdf:
     for pn, (gi, g, rr) in enumerate(pages, 1):
-        nr = len(rr); hh = 1.6 * nr + 1.75; fig = plt.figure(figsize=(14, hh)); gs = fig.add_gridspec(3 * nr, 1, height_ratios=[0.42, 1.0, 0.75] * nr, hspace=0.06, top=1 - 1.2 / hh, bottom=0.5 / hh, left=0.05, right=0.86)
+        nr = len(rr); hh = 1.6 * nr + 1.75; fig = plt.figure(figsize=(14, hh)); gs = fig.add_gridspec(3 * nr, 1, height_ratios=[0.42, 1.0, 0.75] * nr, hspace=0.06, top=1 - 1.0 / hh, bottom=0.5 / hh, left=0.05, right=0.86)
         gc = GCOL[gi % len(GCOL)]; ng = sum(1 for r in rows if r["group"] == g); pg = [x for x in pages if x[1] == g]
-        fig.suptitle(f"{g}: {ng} ends" + (f" (page {pg.index((gi, g, rr)) + 1} of {len(pg)})" if len(pg) > 1 else ""), x=0.05, y=1 - 0.12 / hh, ha="left", fontsize=14, color=gc, fontweight="bold")
+        fig.suptitle(f"{g}: {ng} ends", x=0.05, y=1 - 0.12 / hh, ha="left", fontsize=14, color=gc, fontweight="bold")
         # one x range per page, so that 0 lines up: left = longest terminal telomere on the page, right = 30 kb past the farthest join or copy
         # (at least 50 kb; 500 kb when an end has no join inside the flank)
         xrr = lambda r: min(500, max(50, (r["join"][0] + r["join"][1]) / 1000 + 30, *[c1 / 1000 - r["T"] / 1000 + 30 for _, c1, _ in r["copy"]])) if r["join"] else 500
@@ -159,7 +159,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
                 a1.add_patch(plt.Rectangle((s0 / 1000, ys["asm"] + (0.1 if kd == "chr" else 0.0)), max(L0 / 1000, 0.6 if kd != "chr" else 0), 0.8 if kd == "chr" else 1.0, color=c, lw=0, zorder=2 if kd != "chr" else 1))
             if r["join"]:
                 J = r["join"][0] / 1000
-                for a in (a1, a2): a.axvline(J, color=gc, lw=0.8, ls="--")
+                for a in (a1, a2): a.axvline(J, color=gc, lw=1.8, ls="--")
             for key, iv in (("fh", r["flagger_hifi"]), ("fo", r["flagger_ont"]), ("nf", r["nucflag"])):
                 if iv is None: a1.text(1, ys[key] + 0.5, "no data", fontsize=7, va="center", color="#969696"); continue
                 for s0, e0, lab in iv:
@@ -186,8 +186,8 @@ with PdfPages(f"{OUT}.pdf") as pdf:
             for s0, e0 in runs:
                 a_, b_ = (s0 if s0 == 0 else s0 + 5), e0 - 5
                 if b_ <= a_: m = (s0 + e0) / 2; a_, b_ = m - 0.3, m + 0.3
-                if a_ - Tk < xr: a2.axvspan(a_ - Tk, b_ - Tk, color="#fdd0a2", lw=0, zorder=0)
-            a2.set_ylim(0, ymax * 1.3); a2.set_xlim(-TL, xr); a2.tick_params(labelsize=8); a2.set_ylabel("depth", fontsize=8)
+                if a_ - Tk < xr: a2.axvspan(a_ - Tk, b_ - Tk, color="#fdd0a2", alpha=0.5, lw=0, zorder=0)
+            a2.set_ylim(0, ymax * 1.3); a2.set_xlim(-TL, xr); a2.tick_params(labelsize=8); a2.set_yticks([t for t in a2.get_yticks() if 0 < t <= ymax * 1.3]); a2.set_ylabel("depth", fontsize=8)
             a1.legend(list(LC.values()), list(LC.keys()), loc="center left", bbox_to_anchor=(1.005, 0.5), fontsize=7.5, ncol=1 if len(LC) <= 6 else 2, frameon=False,
                       handlelength=1.2, columnspacing=0.8, labelspacing=0.2, title="chromosome", title_fontsize=7.5)
             plt.setp(a1.get_xticklabels(), visible=False); a1.tick_params(axis="x", length=0)
@@ -201,16 +201,14 @@ with PdfPages(f"{OUT}.pdf") as pdf:
             cp = f"; outer piece copied: {r['cover']:.0%} at {r['identity']:.2%}" if r["cover"] is not None and r["identity"] is not None else ("; outer piece not found elsewhere in the flank" if r["cover"] == 0 else "")
             if r["join"]:
                 tc = sum(v for v in (r["telclip_ont"], r["telclip_hifi"]) if v)
-                tt = f"{r['short']}: join at {r['join'][0] / 1000:.1f} kb, {f(r['cross_ont'])} ONT reads cross it"
+                tt = f"{r['short']}: join at {r['join'][0] / 1000:.1f} kb, {f(r['cross_ont'])} ONT reads cross it" + (f", {notes[nm]}" if notes[nm] else "")
             else: tt = f"{r['short']}: {notes[nm] or 'no join inside the end'}"
             a1.set_title(tt, fontsize=9.5, loc="left", pad=2)
         a2.set_xlabel("kb from the end of the terminal telomere (telomere left of 0)", fontsize=11)
         R_ = lambda c, **k: plt.Rectangle((0, 0), 1, 1, color=c, **k)
-        hl = [(R_("black"), "telomere repeat"), (R_("#e7298a"), "TAR1"), (R_("#636363"), "N run"), (plt.Line2D([], [], color=gc, lw=1, ls="--"), "join"),
+        hl = [(R_("black"), "telomere repeat"), (R_("#e7298a"), "TAR1"), (R_("#636363"), "N run"), (plt.Line2D([], [], color=gc, lw=1.8, ls="--"), "join"),
               (plt.Line2D([], [], color="#252525", lw=1), "ONT depth"),
-              (plt.Line2D([], [], color="#969696", lw=1), "HiFi depth"), (R_("#fdd0a2"), "no ONT read crosses")]
-        fig.legend([h for h, _ in hl], [t for _, t in hl], loc="upper left", bbox_to_anchor=(0.05, 1 - 0.5 / hh), ncol=5, fontsize=9.5, frameon=False, handlelength=1.4, columnspacing=1.2)
-        fig.text(0.05, 1 - 0.42 / hh, "0 = end of the terminal telomere; assembly colours = chromosome of origin (KaryoScope), listed at right",
-                 fontsize=9.5, color="#555555")
+              (plt.Line2D([], [], color="#969696", lw=1), "HiFi depth"), (R_("#fdd0a2", alpha=0.5), "no ONT read crosses")]
+        fig.legend([h for h, _ in hl], [t for _, t in hl], loc="upper center", bbox_to_anchor=(0.455, 1 - 0.32 / hh), ncol=5, fontsize=9.5, frameon=False, handlelength=1.4, columnspacing=1.2)
         pdf.savefig(fig); fig.savefig(f"{OUT}.p{pn}.png", dpi=130); plt.close(fig)
 log(f"{len(rows)} ends, {len(pages)} pages -> {OUT}.pdf, {OUT}.tsv")
