@@ -181,8 +181,16 @@ with PdfPages(f"{OUT}.pdf") as pdf:
                 xs = sorted(x for x in p if x - Tk < xr); ymax = max(ymax, max(p[x][0] for x in xs))
                 a2.plot([x + 0.5 - Tk for x in xs], [p[x][0] for x in xs], color=cc, lw=0.8); L2[f"{pl.upper() if pl == 'ont' else 'HiFi'} depth"] = plt.Line2D([], [], color=cc, lw=1)
             po = prof.get((nm, "ont"), {})
-            for x in sorted(po):
-                if x - Tk < xr and po[x][1] == 0: a2.axvspan(x - Tk, x + 1 - Tk, color="#fdd0a2", lw=0, zorder=0); L2["no ONT read crosses (5 kb each side)"] = plt.Rectangle((0, 0), 1, 1, color="#fdd0a2")
+            # stretches no ONT read crosses: runs of bins with span 0, minus the 5 kb anchor on each side that the span metric adds around a break
+            # (a run that starts at the contig end is shrunk on its inner side only); a run narrower than the two anchors is drawn as a 0.6 kb mark
+            zs = sorted(x for x in po if po[x][1] == 0); runs = []
+            for x in zs:
+                if runs and x == runs[-1][1]: runs[-1][1] = x + 1
+                else: runs.append([x, x + 1])
+            for s0, e0 in runs:
+                a_, b_ = (s0 if s0 == 0 else s0 + 5), e0 - 5
+                if b_ <= a_: m = (s0 + e0) / 2; a_, b_ = m - 0.3, m + 0.3
+                if a_ - Tk < xr: a2.axvspan(a_ - Tk, b_ - Tk, color="#fdd0a2", lw=0, zorder=0)
             for pl, cc in (("ont", "#b2182b"), ("hifi", "#ef8a62")):
                 p = prof.get((nm, pl), {})
                 tx = [x + 0.5 - Tk for x in p if x - Tk < xr and p[x][2] > 0]
@@ -205,7 +213,7 @@ with PdfPages(f"{OUT}.pdf") as pdf:
         hl = [(R_("black"), "telomere repeat"), (R_("#e7298a"), "TAR1"), (R_("#636363"), "N run"), (R_(gc, alpha=0.6), "outer piece: telomere to join (dashed line)"),
               (plt.Rectangle((0, 0), 1, 1, facecolor="none", edgecolor=gc, hatch="////"), "copy of the outer piece in the same end"),
               (plt.Line2D([], [], color="#252525", lw=1), "ONT depth"),
-              (plt.Line2D([], [], color="#969696", lw=1), "HiFi depth"), (R_("#fdd0a2"), "no ONT read crosses (5 kb each side)"),
+              (plt.Line2D([], [], color="#969696", lw=1), "HiFi depth"), (R_("#fdd0a2"), "no ONT read crosses"),
               (plt.Line2D([], [], marker="v", color="#b2182b", lw=0), "ONT reads ending in telomere repeat"), (plt.Line2D([], [], marker="v", color="#ef8a62", lw=0), "HiFi reads ending in telomere repeat")]
         fig.legend([h for h, _ in hl], [t for _, t in hl], loc="upper left", bbox_to_anchor=(0.05, 0.945), ncol=4, fontsize=7, frameon=False, handlelength=1.4, columnspacing=1.2)
         fig.text(0.05, 0.952, "assembly bar: CHM13 chromosome of each 1 kb (KaryoScope; per-row colours at right); 0 = first base after the terminal telomere; the x range of a page reaches 30 kb past its farthest join or copy; Flagger and NucFlag calls are labelled in their bars",
