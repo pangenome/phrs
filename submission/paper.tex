@@ -74,7 +74,7 @@ assemblies, comparing every chromosome end against every other, and find that
 high-identity pseudo-homolog regions~\cite{Guarracino2023} occur on 41 of 48 chromosome arms.
 These regions group into sequence communities, sets of chromosome ends that
 share duplicated sequence. Across these communities, copy-number enrichment is
-concentrated in gene modules associated with chromosome dynamics, intracellular
+concentrated in a few amplified gene families associated with chromosome dynamics, intracellular
 organization and germ-cell development.
 Human chromosome-contact maps show preferential proximity between subtelomeres
 with similar sequences, persisting even in adjacent flanks that lack the shared
@@ -255,6 +255,11 @@ one of their copies from a single family, and removing each term's largest contr
 leaves none of the 209 significant. The analysis therefore describes the
 abundance of a small number of amplified duplicon families, not a functional
 repertoire of the compartment.
+To ask whether these terms belong to chromosome ends or to duplicated sequence in general, we
+repeated the test with 192 segmental duplications away from chromosome ends, matched to the PHR
+duplications on identity, length and copy number, as the target (Methods). These control
+duplications carry 430 annotated copies and support 305 terms, and only 24 of the 209 PHR terms are
+among them, 21 of the 24 through SEPTIN14 copies.
 
 The families carrying the strongest copy-number signal fall into several
 functional systems whose distributions differ markedly across the PHR communities (Extended Data Fig.~\ref{fig:ed2}). The most
@@ -275,7 +280,11 @@ is enriched 25-fold relative to the rest of the genome and is carried by 19
 SEPTIN14-associated PHR copies, 9 loci spread over 10 chromosomes from a single
 family;
 broader enriched terms include spermatogenesis, germ-cell development, gamete
-generation and sexual reproduction. These SEPTIN14-associated copies also contribute septin and
+generation and sexual reproduction. SEPTIN14 copies in the control duplications carry
+spermatid development too (fold 5.4, within-family $q=0.0017$, not significant after the global
+Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome
+ends, whereas the DUX4 terms are absent from the control duplications, which hold one DUX4 copy.
+These SEPTIN14-associated copies also contribute septin and
 cytokinesis functions and are concentrated in community C3, with additional copies in
 communities C5, C11 and C12. Signaling functions associated with WBP1L/CXCL12 and ribosomal
 and nucleolar functions associated with RPL23A are also shared among several
@@ -1069,6 +1078,14 @@ $P\leq0.05$. We used an any-overlap definition of a PHR gene only to check
 sensitivity to PHR boundaries. After the tests were fixed, we mapped the
 contributing copies back to the 15 arm communities and grouped related terms
 into the six functional classes shown in Extended Data Fig.~\ref{fig:ed2}.
+
+As a duplication control we ran the same test, with the same fixed hypotheses, universe and
+thresholds, on a different target: 192 CHM13 segmental-duplication loci away from chromosome ends (114
+interstitial, 78 pericentromeric; 26.9 Mb), matched to the segmental duplications that overlap PHRs
+by caliper matching on identity, alignment length and family copy number (caliper 0.5). Only the
+membership of copies in the target changed, giving $K=430$ copies from 156 families. As a check, the
+48 segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered 208 of
+the 209 PHR terms among their 212.
 
 \subsection*{Hierarchical clustering and resampling controls}
 
