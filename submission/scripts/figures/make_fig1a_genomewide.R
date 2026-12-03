@@ -216,6 +216,7 @@ interchrom_counts <- parse_interchrom(data)
 #   - total_other_haplotypes: sum of haplotypes from other chromosomes
 all_chroms <- paste0("chr", c(1:22, "X", "Y", "M"))
 
+min_support <- 5  # as the PHR call: >= 5 alignments from each of >= 2 chromosomes (referee 1, minor 4)
 data$num_other_chroms <- 0L
 data$total_other_haplotypes <- 0L
 data$which_other_chroms <- NA_character_
@@ -223,11 +224,16 @@ data$which_other_chroms <- NA_character_
 for (i in 1:nrow(data)) {
   self_chr <- data$chromosome[i]
   counts_i <- interchrom_counts[i, ]
+  # PHR rule of Fig. 1B applied to the survey windows: a window is shared when at least 2 chromosomes, its own
+  # included, have at least min_support alignments, and a partner chromosome counts only with at least
+  # min_support. The survey table stores haplotypes per chromosome, and every haplotype contributes at least one
+  # alignment, so at least min_support haplotypes means at least min_support alignments.
+  self_ok <- !is.na(self_chr) && self_chr %in% all_chroms && counts_i[self_chr] >= min_support
   # Zero out self
   if (!is.na(self_chr) && self_chr %in% all_chroms) {
     counts_i[self_chr] <- 0
   }
-  nonzero <- counts_i[counts_i > 0]
+  nonzero <- if (self_ok) counts_i[counts_i >= min_support] else counts_i[0]
   data$num_other_chroms[i] <- length(nonzero)
   data$total_other_haplotypes[i] <- sum(nonzero)
   if (length(nonzero) > 0) {
