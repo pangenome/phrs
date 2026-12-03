@@ -29,9 +29,9 @@ HG03834#2#JBHDUX010000045.1:97206197-97706196_chr14_qarm	N run that no read cros
 HG03540#2#CM088067.1:30915-530914_chr11_parm	Short outer piece (< 10 kb) ending in telomere repeat	
 HG02074#2#JBHIGL010000005.1:9448-509447_chr1_parm	Short outer piece (< 10 kb) ending in telomere repeat	
 NA21102#2#CM094448.1:159939731-160439730_chr7_qarm	Short outer piece (< 10 kb) ending in telomere repeat	
-HG02922#1#JBHDVO010000052.1:158736849-159236848_chrX_qarm	Scaffolding chimeras and the known 18q error	whole flank is chr21-type acrocentric sequence: 10 kb of telomere repeat and an N run at 153.77 Mb, 5.46 Mb from the end
-HG03521#2#CM094434.1:207617369-208117368_chr3_qarm	Scaffolding chimeras and the known 18q error	whole flank is acrocentric sequence: chr3 ends in its telomere at the 100 bp N run 6.86 Mb from the end (201,257,892), no read crosses it
-NA18982#1#JBKABS010000018.1:83848607-84348606_chr18_qarm	Scaffolding chimeras and the known 18q error	whole flank is X/Y PAR1: chr18 joined to 966 kb of PAR1 across a 100 bp N run at 83.37 Mb (excluded in the original paper)
+HG02922#1#JBHDVO010000052.1:158736849-159236848_chrX_qarm	Scaffolding chimeras and the known 18q error	whole end is chr21-type acrocentric sequence (join 5.46 Mb from the end)
+HG03521#2#CM094434.1:207617369-208117368_chr3_qarm	Scaffolding chimeras and the known 18q error	whole end is acrocentric sequence (join 6.86 Mb from the end)
+NA18982#1#JBKABS010000018.1:83848607-84348606_chr18_qarm	Scaffolding chimeras and the known 18q error	whole end is X/Y PAR1 (join 0.97 Mb from the end)
 HG02717#1#CM088956.1:202190227-202690226_chr3_qarm	Controls: correct joins, N run crossed by reads	
 NA18565#1#CM094318.1:194716261-195216260_chr4_qarm	Controls: correct joins, N run crossed by reads	
 HG02145#1#CM099676.1:134109128-134609127_chr10_qarm	Controls: correct joins, N run crossed by reads	
