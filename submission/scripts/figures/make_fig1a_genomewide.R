@@ -130,7 +130,17 @@ bed_regions <- read_bed_regions(bed_file_path) %>%
   mutate(name = if_else(name == 'PHR-acro', 'PHR', name)) %>%
   mutate(name = if_else(name %in% c('PAR1', 'PAR2'), 'PAR', name)) %>%
   mutate(name = if_else(name %in% c('XTR1', 'XTR2'), 'XTR', name)) %>%
-  mutate(name = if_else(name == 'Centromere', 'CEN', name))
+  filter(name != 'Centromere')
+# Centromeres for all 24 chromosomes from one source, the CHM13v2.0 cytoband acen bands (p11.1 + q11.1
+# merged): the annotation BED had none for chrY (referee 1, minor 5).
+cen_acen <- read_tsv(file.path(root, "data/chm13v2.0_cytobands_allchrs.bed"),
+                     col_names = c("chromosome", "start", "end", "band", "stain"), col_types = "cddcc") %>%
+  filter(stain == "acen") %>% group_by(chromosome) %>%
+  summarise(start = min(start), end = max(end), .groups = "drop") %>%
+  mutate(start_mbp = start / 1e6, end_mbp = end / 1e6, name = "CEN")
+stopifnot(nrow(cen_acen) == 24)
+bed_regions <- bind_rows(mutate(bed_regions, name = as.character(name)), cen_acen)
+cat("Centromeres from cytoband acen:", nrow(cen_acen), "chromosomes\n")
 
 # Create color palette for BED regions if they exist
 if (!is.null(bed_regions)) {
@@ -386,7 +396,7 @@ p_inset <- ggplot(inset_heatmap_filtered,
             size = 2.9, show.legend = FALSE) +
   scale_color_identity() +
   scale_fill_gradientn(
-    colors = c("white", "#deebf7", "#9ecae1", "#4292c6", "#08306b"),
+    colors = c("white", "#e5f5e0", "#a1d99b", "#41ab5d", "#00441b"),
     limits = c(0, max(inset_heatmap_filtered$haplo_count, na.rm = TRUE)),
     breaks = scales::pretty_breaks(n = 3),
     guide = "none"
@@ -477,7 +487,7 @@ p_inset2 <- ggplot(inset2_filtered,
             size = 2.9, show.legend = FALSE) +
   scale_color_identity() +
   scale_fill_gradientn(
-    colors = c("white", "#deebf7", "#9ecae1", "#4292c6", "#08306b"),
+    colors = c("white", "#e5f5e0", "#a1d99b", "#41ab5d", "#00441b"),
     limits = c(0, max(inset2_filtered$haplo_count, na.rm = TRUE)),
     breaks = scales::pretty_breaks(n = 3),
     guide = "none"
@@ -558,7 +568,7 @@ p_inset3 <- ggplot(inset3_filtered,
                    aes(x = position, y = source_chr, fill = haplo_count)) +
   geom_tile(width = tile_w3 * 1.05, height = 1) +
   scale_fill_gradientn(
-    colors = c("white", "#deebf7", "#9ecae1", "#4292c6", "#08306b"),
+    colors = c("white", "#e5f5e0", "#a1d99b", "#41ab5d", "#00441b"),
     limits = c(0, max(inset3_filtered$haplo_count, na.rm = TRUE)),
     breaks = scales::pretty_breaks(n = 3),
     guide = "none"
@@ -671,9 +681,12 @@ p_karyogram_count_rainbow <- ggplot(karyogram_data)
 
 if (!is.null(bed_karyogram)) {
   p_karyogram_count_rainbow <- p_karyogram_count_rainbow +
+    # centromeres on the first row under each bar, PAR/PHR/XTR on a second row, so a centromere is never drawn
+    # over a PHR (referee 1, minor 5: chr14, chr15, chr21)
     geom_rect(data = bed_karyogram,
               aes(xmin = xs, xmax = xe,
-                  ymin = chrom_y - 0.40, ymax = chrom_y - 0.28,
+                  ymin = chrom_y - ifelse(name == "CEN", 0.40, 0.54),
+                  ymax = chrom_y - ifelse(name == "CEN", 0.28, 0.42),
                   fill = name),
               inherit.aes = FALSE) +
     scale_fill_manual(values = bed_colors, name = "Region",
