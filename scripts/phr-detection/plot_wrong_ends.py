@@ -128,7 +128,7 @@ with open(f"{OUT}.tsv", "w") as o:
         j = r["join"] or (None, None, None, None); fmt = lambda v, f: "NA" if v is None else format(v, f)
         o.write(f"{r['flank']}\t{r['group']}\t{r['T']}\t{fmt(j[0] / 1000 if j[0] is not None else None, '.1f')}\t{fmt(j[1], 'd')}\t{j[2] or 'NA'}\t{j[3] or 'NA'}\t"
                 f"{fmt(r['cover'], '.3f')}\t{fmt(r['identity'], '.4f')}\t{fmt(r['cross_ont'], 'd')}\t{fmt(r['cross_hifi'], 'd')}\t{fmt(r['telclip_ont'], 'd')}\t{fmt(r['telclip_hifi'], 'd')}\n")
-PER = 9; pages = []
+PER = 10 ** 6; pages = []  # one page per group, never split
 for gi, g in enumerate(order):
     rr = [r for r in rows if r["group"] == g]
     for i in range(0, len(rr), PER): pages.append((gi, g, rr[i:i + PER]))
