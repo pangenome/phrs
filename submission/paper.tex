@@ -167,8 +167,7 @@ criteria. We extracted the 500 kb flank inward from each telomere and aligned th
 flank set in a separate, complete all-against-all comparison (not the sampled
 whole-genome survey set), without restricting comparisons to homologous
 chromosomes, and called a PHR from the telomere inward to the last 5\,kb window that contained at least
-five alignments from each of at least two chromosomes, including the source
-chromosome, at $\geq 95\%$ identity, bridging up to three windows that did not (Methods).
+five alignments from each of at least two chromosomes at $\geq 95\%$ identity, bridging up to three windows that did not (Methods).
 Walking inward from each telomere until inter-chromosomal similarity disappears,
 we found that PHRs span tens to hundreds of kilobases (median 105 kb, mean 144 kb;
 Fig.~\ref{fig:fig1}B).
@@ -909,8 +908,8 @@ interval queries \cite{pangenome_graphs_impg_IMPG2023}. Starting at each
 telomere, we queried 5 kb windows in 5 kb steps, stopping after four consecutive
 windows failed the detection criteria. A window passed when the direct IMPG
 query returned at least five alignments from each of at least two
-chromosomes, including its own (so pseudoautosomal Xp/Yp and Xq/Yq, with a
-single partner, are also detected), at a minimum identity of 95\% and minimum
+chromosomes, which may include its own (so pseudoautosomal Xp/Yp and Xq/Yq,
+aligned only by chrX and chrY, are also detected), at a minimum identity of 95\% and minimum
 output length of 3 kb.
 A PHR runs from the telomere to the last passing window: failed windows that are followed by a
 passing window before the fourth consecutive failure stay in the PHR. In this way 2,136 PHRs bridge
