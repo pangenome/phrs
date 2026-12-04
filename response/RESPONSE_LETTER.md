@@ -428,9 +428,10 @@ Methods "Hierarchical clustering and resampling controls" (C6).
 We agree that the PHR definition propagates downstream, and we revisited it in four ways.
 
 *A final flank set.*
-While we checked the flanks for this point, we found 33 chromosome ends with an assembly error at the telomere join, where no ONT read crosses the join.
+While we checked the flanks for this point, we found 33 chromosome ends with an assembly error near the telomere, and we excluded them (Methods, Exclusions and flank extraction).
 They fall in four groups, an internal telomere and TAR1 next to an N run (23 ends), an N run that no read crosses (4), a short outer piece ending in telomeric repeat (3), and scaffolding chimeras, including the NA18982 18q flank that the submitted version already excluded (3).
-Response Figure 1 shows the 33 ends with the read evidence, next to 8 control ends whose joins reads do cross [PLACEMENT: ED or letter only].
+In 30 of them no ONT read crosses the join, 0 to 445 kb from the terminal telomere, whereas 10 to 22 ONT reads cross the N runs of 8 control ends whose joins are correct.
+The release labels 26 of the 33 as telomere-to-telomere scaffolds and none as gapless telomere-to-telomere contigs.
 We also found that the default wfmash minimizer frequency filter dropped the DXYS20 minisatellite array on Xp, so that no mapping started there.
 When we reran wfmash with `-F 0.01` on the 419 X and Y p-arm targets, Xp PHRs shorter than 50 kb went from 22 to 1, and no other arm changed.
 We excluded the 33 ends and reran wfmash with `-F 0.01` on all targets, and we are redoing the PHR call and everything downstream of it on this final set [FINAL SET].
@@ -1116,7 +1117,7 @@ Repository README.
 | Code deposited in a DOI-minting repository and cited | open, Zenodo DOI to be supplied by the authors [TODO] |
 | Ethics statement in Methods | open, to be supplied by the authors [TODO] |
 | Extended Data as .jpg, .tif or .eps | done, 8 figures as .tif in `submission/fig/ExtendedDataFigures/tif/` |
-| At most 10 Extended Data items | 8 figures and 2 tables, 10 items, so adding Response Figure 1 as Extended Data needs one item removed [PLACEMENT: ED or letter only] |
+| At most 10 Extended Data items | 8 figures and 2 tables, 10 items; the 33 excluded ends are described in Methods only, with no figure |
 | Source Data, one file per figure | open [TODO] |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |

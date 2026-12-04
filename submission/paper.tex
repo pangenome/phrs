@@ -893,13 +893,26 @@ chromosome arm it spans, its p-arm, its q-arm, or both arms when it crosses the
 centromere. At every telomere-bearing end we trimmed the telomeric repeat and
 retained the 500 kb immediately internal to it as the flank, so a
 centromere-spanning contig yields both a p-arm and a q-arm flank, producing
-18,827 candidate flanks across the 48 arms. We then excluded the chr18q flank of
-NA18982 haplotype 1 (contig JBKABS010000018.1) as a scaffolding chimera, since in
-the whole-genome wfmash alignments its first 83.37 Mb map to chr18 and a terminal
-966 kb (83.38--84.35 Mb) map to chrX PAR1, joined across a 100 bp gap of Ns,
-leaving 18,826 flanks for the all-against-all alignment and PHR calling.
+18,827 candidate flanks across the 48 arms.
+
+We then checked each chromosome end for assembly joins that the reads do not support. In every flank
+we marked runs of Ns and internal telomeric arrays (at least 2 kb with at least 90\% TTAGGG hexamers,
+at least 2 kb from the flank end), and at each candidate join we counted the ONT and HiFi reads of the
+same individual that cross it with at least 5 kb on each side and the reads whose soft-clipped part is
+telomeric repeat. We excluded 33 flanks. In 30, no ONT read crosses the join, 0 to 445 kb from the
+terminal telomere (median 57 kb), whereas 10 to 22 ONT reads cross the N runs of eight control flanks
+whose joins are correct: in 23 an internal telomeric array followed by TAR1 lies next to a run of Ns,
+in 4 only a run of Ns marks the join, and in 3 a piece shorter than 10 kb ending in telomeric repeat
+follows the join. The other 3 are scaffolding chimeras: the chr18q flank of NA18982 haplotype 1
+(contig JBKABS010000018.1), whose first 83.37 Mb map to chr18 and a terminal 966 kb (83.38--84.35 Mb)
+to chrX PAR1 across a 100 bp gap of Ns, and the chr3q flank of HG03521 haplotype 2 and the chrXq flank
+of HG02922 haplotype 1, which continue across a 100 bp gap of Ns, after 6 and 10 kb of telomeric
+repeat, into acrocentric short-arm sequence. The release labels 26 of the 33 as telomere-to-telomere
+scaffolds and none as gapless telomere-to-telomere contigs. This left 18,794 flanks for the
+all-against-all alignment and PHR calling.
 
 \subsection*{Alignment, implicit pangenome graph and PHR detection}
+% FINAL SET: 18,826 flanks, 15,668 PHRs, 83.2%, wfmash -F 0.01 (DXYS20 on Xp) to update from the final call (jobs 2926910 -> 2927016)
 
 We aligned all 18,826 flank sequences all-against-all with wfmash
 v0.23.0~\cite{wfmash} at 95\% minimum identity. Every flank was therefore
