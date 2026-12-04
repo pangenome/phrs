@@ -1,14 +1,4 @@
-3q: terminal window 201100000-201105948 shorter than 50000 bp, profile starts at 201000000
-5q: terminal window 182000000-182045439 shorter than 50000 bp, profile starts at 181900000
-6q: terminal window 172100000-172126628 shorter than 50000 bp, profile starts at 172000000
-9q: terminal window 150600000-150617247 shorter than 50000 bp, profile starts at 150500000
-11q: terminal window 135100000-135127769 shorter than 50000 bp, profile starts at 135000000
-12q: terminal window 133300000-133324548 shorter than 50000 bp, profile starts at 133200000
-16q: terminal window 96300000-96330374 shorter than 50000 bp, profile starts at 96200000
-18q: terminal window 80500000-80542538 shorter than 50000 bp, profile starts at 80400000
-19q: terminal window 61700000-61707364 shorter than 50000 bp, profile starts at 61600000
-20q: terminal window 66200000-66210255 shorter than 50000 bp, profile starts at 66100000
-22q: terminal window 51300000-51324926 shorter than 50000 bp, profile starts at 51200000
+q-end profiles from data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000-qend.tsv.gz: 1200 windows anchored at the q telomere
 span 5.0 Mb = 50 windows; partner chromosome counted at >= 47 haplotypes; reference ends ['13p', '14p', '15p', '21p', '22p', 'Xp', 'Xq']; reference profile first 10 windows 3.1,1.9,2.7,2.3,1.9,1.4,1.7,1.4,1.6,2.3
 end	r	p_circular	terminal_window_partners	max_partners_in_span	verdict
 1p	0.379	0.040	8	10	same profile
@@ -30,24 +20,24 @@ end	r	p_circular	terminal_window_partners	max_partners_in_span	verdict
 20p	0.438	0.020	13	13	same profile
 1q	0.438	0.020	5	5	same profile
 2q	0.438	0.020	11	11	same profile
-3q	0.419	0.020	10	10	same profile
-4q	0.507	0.020	1	1	same profile
-5q	0.448	0.020	11	11	same profile
-6q	0.443	0.020	9	9	same profile
+3q	0.406	0.020	10	10	same profile
+4q	0.383	0.040	1	1	same profile
+5q	0.433	0.020	14	14	same profile
+6q	0.423	0.020	9	9	same profile
 7q	NA	NA	0	0	no sharing in span
 8q	NA	NA	0	0	no sharing in span
-9q	0.439	0.020	8	8	same profile
-10q	0.507	0.020	1	1	same profile
+9q	0.434	0.020	9	9	same profile
+10q	0.383	0.040	1	1	same profile
 11q	NA	NA	0	0	no sharing in span
 12q	NA	NA	0	0	no sharing in span
 13q	NA	NA	0	0	no sharing in span
 14q	NA	NA	0	0	no sharing in span
-15q	0.433	0.020	7	7	same profile
-16q	0.448	0.020	8	8	same profile
+15q	0.451	0.020	9	9	same profile
+16q	0.439	0.020	10	10	same profile
 17q	0.438	0.020	5	5	same profile
 18q	NA	NA	0	0	no sharing in span
 19q	0.438	0.020	4	4	same profile
-20q	0.438	0.020	7	7	same profile
+20q	0.448	0.020	8	8	same profile
 21q	0.438	0.020	7	7	same profile
-22q	NA	NA	0	0	no sharing in span
-SUMMARY: 39 ends tested; 27 share the reference profile (circular-shift p < 0.05); 11 without sharing in the span; 1 with sharing but not significant
+22q	0.438	0.020	7	7	same profile
+SUMMARY: 39 ends tested; 28 share the reference profile (circular-shift p < 0.05); 10 without sharing in the span; 1 with sharing but not significant

@@ -802,9 +802,9 @@ Discussion, first paragraph and the paragraph on what initiates the loop.
 We defined the pattern and tested it as the referee proposed.
 For each chromosome end we took the number of other chromosomes reached by at least 47 haplotypes in each 100 kb window over the 5 Mb next to the telomere, and we correlated it with the mean profile of the acrocentric short arms and the two X pseudoautosomal ends.
 For each end the null is the correlation after circularly shifting its own profile by 1 to 49 windows, which keeps its autocorrelation and breaks its alignment to the telomere.
-Of the 28 other chromosome ends that share sequence with another chromosome within 5 Mb of the telomere, 27 match the control profile, with sharing highest in the windows next to the telomere and falling inward (p < 0.05), and the exception, 6p, reaches a single partner chromosome.
-The other 11 ends share no sequence above this threshold.
-Counting a partner at 1, 5 or 24 haplotypes instead of 47, 29, 28 and 28 of the 39 ends match the profile.
+Of the 29 other chromosome ends that share sequence with another chromosome within 5 Mb of the telomere, 28 match the control profile, with sharing highest in the windows next to the telomere and falling inward (p < 0.05), and the exception, 6p, reaches a single partner chromosome.
+The other 10 ends share no sequence above this threshold.
+Counting a partner at 1, 5 or 24 haplotypes instead of 47, 31, 30 and 29 of the 39 ends match the profile.
 The Results now state the profile and these counts instead of "the same pattern recurs at most other chromosome ends".
 
 **Changes.**
@@ -1271,7 +1271,7 @@ Line numbers refer to the files as of 2026-12-03.
 | IMPG commit f773342 | R2 code | submission/paper.tex | 906 |
 | 41 of 48 arms | R3-M1 | submission/paper.tex | 569 |
 | 100 kb windows, 5 Mb, 1 to 49 windows | R3-M2 | submission/paper.tex | 878-883 |
-| 27 of 28 ends with sharing, 11 without, 6p one partner; 29, 28, 28 at 1, 5, 24 haplotypes | R3-M2 | scripts/ci/end_profile_crosscorr.txt | SUMMARY line and per-end rows |
+| 28 of 29 ends with sharing, 10 without, 6p one partner; 31, 30, 29 at 1, 5, 24 haplotypes | R3-M2 | scripts/ci/end_profile_crosscorr.txt | SUMMARY line and per-end rows |
 | 803 arm pairs, 652 in CHM13 | R3-M3 | submission/paper.tex | 1114-1115 |
 | partial Mantel 0.748/0.684, 0.657/0.619, 0.485/0.370, 0.304/0.260 | R3-M3 | submission/paper.tex | 362-365 |
 | +0.32 to +0.52 | R3-M3 | submission/paper.tex | 366 |

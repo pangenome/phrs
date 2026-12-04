@@ -16,6 +16,7 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000.tsv.gz")
 ap.add_argument("--min-haps", type=int, default=47)
 ap.add_argument("--span-mb", type=float, default=5.0)
+ap.add_argument("--qend-windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000-qend.tsv.gz", help="survey table of 100 kb windows anchored at the q telomere ([L - (i + 1) * 100 kb, L - i * 100 kb), fig1a_qend.sbatch): q-end profiles come from it")
 ap.add_argument("--min-window-bp", type=int, default=50000, help="a terminal window shorter than this is not measured by the survey (impg needs --min-transitive-len 50000 bp): the q-end profile starts at the last full window")
 ap.add_argument("--alpha", type=float, default=0.05)
 a = ap.parse_args()
@@ -29,15 +30,26 @@ for f in rows:
     parts = [] if len(f) < 8 or not f[7] else [p.rsplit("-", 1) for p in f[7].split(",")]
     val[(c, s)] = len({x for x, n in parts if x not in (c, "chrUn") and int(n) >= a.min_haps})
 n = int(a.span_mb * 10)
+qval = {}
+if a.qend_windows:
+    for l in gzip.open(a.qend_windows, "rt"):
+        if l.startswith("chrom"): continue
+        f = l.rstrip("\n").split("\t"); c = f[0].split("#")[-1]
+        parts = [] if len(f) < 8 or not f[7] else [p.rsplit("-", 1) for p in f[7].split(",")]
+        qval[(c, int(f[1]))] = len({x for x, k in parts if x not in (c, "chrUn") and int(k) >= a.min_haps})
+    print(f"q-end profiles from {a.qend_windows}: {len(qval)} windows anchored at the q telomere")
 prof = {}
 for c in size:
     if c == "chrM":
         continue
     p = [val.get((c, i * 100000), 0) for i in range(n)]
-    last = last_ok[c]  # start of the last window of at least --min-window-bp
-    if last != (size[c] - 1) // 100000 * 100000:
-        print(f"{c.replace('chr', '')}q: terminal window {(size[c] - 1) // 100000 * 100000}-{size[c]} shorter than {a.min_window_bp} bp, profile starts at {last}")
-    q = [val.get((c, last - i * 100000), 0) for i in range(n)]
+    if a.qend_windows:
+        q = [qval[(c, size[c] - (i + 1) * 100000)] for i in range(n)]
+    else:
+        last = last_ok[c]  # start of the last window of at least --min-window-bp
+        if last != (size[c] - 1) // 100000 * 100000:
+            print(f"{c.replace('chr', '')}q: terminal window {(size[c] - 1) // 100000 * 100000}-{size[c]} shorter than {a.min_window_bp} bp, profile starts at {last}")
+        q = [val.get((c, last - i * 100000), 0) for i in range(n)]
     prof[c.replace("chr", "") + "p"], prof[c.replace("chr", "") + "q"] = p, q
 ref_ends = ["13p", "14p", "15p", "21p", "22p", "Xp", "Xq"]
 ref = [st.mean(prof[e][i] for e in ref_ends) for i in range(n)]
