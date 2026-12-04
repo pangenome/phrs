@@ -17,13 +17,14 @@
 #   v7/ (v7_copy_enrichment.py V7_RUN_PROTOCOL.md test_v7_copy_enrichment.py), ref/ (committed V7 outputs + manifest),
 #   data/ (hprcv2.1Mb.subtelo.arm-leiden.communities.tsv chm13v2.0_cytobands_allchrs.bed)
 set -euxo pipefail
-IN=$1; OUT_BASE=$2
+IN=$1; OUT_BASE=$2; PAIRS=$3   # matched-SD pairs table, file name inside $IN
+test -s "$IN/$PAIRS"
 MIRROR=/moosefs/erikg/phrs
 PY=/gnu/store/0lgafk053frwnlxa6fqdd0xk357mh6gd-python-3.11.14/bin/python3
 W=/scratch/guarracino/tmp/phrs/m9sd.$SLURM_JOB_ID
 E=$W/repo/paper_prep/_brainstorming/chm13_copy_enrichment
 trap 'st=$?; echo "exit status $st at line $LINENO $(date "+%F %T %Z")"; if [ $st -ne 0 ] && [ -d "$W/out" ]; then cp -r "$W/out" "$OUT_BASE/failed.$SLURM_JOB_ID"; fi; rm -rf "$W"' EXIT
-echo "start $(date '+%F %T %Z') host $(hostname) job $SLURM_JOB_ID IN $IN OUT_BASE $OUT_BASE"
+echo "start $(date '+%F %T %Z') host $(hostname) job $SLURM_JOB_ID IN $IN OUT_BASE $OUT_BASE PAIRS $PAIRS"
 test ! -e "$OUT_BASE/out.$SLURM_JOB_ID"
 mkdir -p "$E/ontology_v6/results/release" "$E/ontology_v7" "$W/repo/data" "$W/out"
 for b in 640e4289b516674c1307135c4751317e3065b6ab:ontology_v6/GENOMEWIDE_SOURCE_MAP.tsv.gz \
@@ -55,7 +56,7 @@ cp "$E/ontology_v7/V7_VALIDATION.json" "$E/ontology_v7/FINAL_V7_REPORT.md" "$W/o
 # (2) the three targets through the same V7 inference code
 echo "M9 SD enrichment start $(date '+%F %T %Z')"
 $PY "$IN/m9_matched_sd_enrichment.py" "$E/ontology_v7" "$IN/chm13.phrs.v7_37intervals.bed" \
-  "$IN/chm13_msd_cen_c0.5.pairs.tsv" "$IN/ref/TERM_RESULTS.tsv.gz" "$W/out/m9sd" 2> >(tee "$W/out/m9sd.log" >&2)
+  "$IN/$PAIRS" "$IN/ref/TERM_RESULTS.tsv.gz" "$W/out/m9sd" 2> >(tee "$W/out/m9sd.log" >&2)
 echo "M9 SD enrichment end $(date '+%F %T %Z')"
 cp -r "$W/out" "$OUT_BASE/out.$SLURM_JOB_ID"
 ls -la "$OUT_BASE/out.$SLURM_JOB_ID" "$OUT_BASE/out.$SLURM_JOB_ID/m9sd"

@@ -255,10 +255,10 @@ leaves none of the 209 significant. The analysis therefore describes the
 abundance of a small number of amplified duplicon families, not a functional
 repertoire of the compartment.
 To ask whether these terms belong to chromosome ends or to duplicated sequence in general, we
-repeated the test with 192 segmental duplications away from chromosome ends, matched to the PHR
+repeated the test with 137 segmental duplications away from chromosome ends, matched to the PHR
 duplications on identity, length and copy number, as the target (Methods). These control
-duplications carry 430 annotated copies and support 305 terms, and only 24 of the 209 PHR terms are
-among them, 21 of the 24 through SEPTIN14 copies.
+duplications carry 357 annotated copies and support 272 terms, and only 17 of the 209 PHR terms are
+among them, 15 of the 17 through SEPTIN14 copies.
 
 The families carrying the strongest copy-number signal fall into several
 functional systems whose distributions differ markedly across the PHR communities (Extended Data Fig.~\ref{fig:ed2}). The most
@@ -280,7 +280,7 @@ SEPTIN14-associated PHR copies, 9 loci spread over 10 chromosomes from a single
 family;
 broader enriched terms include spermatogenesis, germ-cell development, gamete
 generation and sexual reproduction. SEPTIN14 copies in the control duplications carry
-spermatid development too (fold 5.4, within-family $q=0.0017$, not significant after the global
+spermatid development too (fold 5.1, within-family $q=0.012$, not significant after the global
 Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome
 ends, whereas the DUX4 terms are absent from the control duplications, which hold one DUX4 copy.
 These SEPTIN14-associated copies also contribute septin and
@@ -365,7 +365,7 @@ CHM13 Hi-C, from 0.657 to 0.619 in HG002 Hi-C, from 0.485 to 0.370 in HG002 Pore
 0.260 in HG002 CiFi, remaining significant throughout ($p<10^{-4}$, Methods). Contact propensity is the
 strongest of these covariates (rank correlation with contact $+0.32$ to $+0.52$) and the largest single
 reason the controlled value is lower. Against non-telomeric segmental duplications matched to the PHR
-pairs on identity, length and copy number, with standardized mean differences below 0.1, PHRs exceed the
+pairs on identity, length and copy number, with standardized mean differences of 0.13 or less, PHRs exceed the
 controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
 intervals excluding zero, but not in Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($-0.031$ and
 $-0.082$), where the intervals span zero. The advantage over matched unique flanking sequence is of
@@ -1081,10 +1081,10 @@ contributing copies back to the 15 arm communities and grouped related terms
 into the six functional classes shown in Extended Data Fig.~\ref{fig:ed2}.
 
 As a duplication control we ran the same test, with the same fixed hypotheses, universe and
-thresholds, on a different target: 192 CHM13 segmental-duplication loci away from chromosome ends (114
-interstitial, 78 pericentromeric; 26.9 Mb), matched to the segmental duplications that overlap PHRs
-by caliper matching on identity, alignment length and family copy number (caliper 0.5). Only the
-membership of copies in the target changed, giving $K=430$ copies from 156 families. As a check, the
+thresholds, on a different target: 137 CHM13 segmental-duplication loci away from chromosome ends (74
+interstitial, 63 pericentromeric; 23.1 Mb), the CHM13 control set of the contact analysis (Contact
+controls, below). Only the
+membership of copies in the target changed, giving $K=357$ copies from 135 families. As a check, the
 48 segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered 208 of
 the 209 PHR terms among their 212.
 
@@ -1111,13 +1111,16 @@ two arms: A/B compartment (mean first eigenvector per arm), Alu and L1 content o
 (RepeatMasker, pooled across twelve individuals because the HG002 annotation could not be used for L1), arm
 type (p or q), median PHR length, chromosome size, and contact propensity (each arm's mean contact with all
 other arms, log-transformed). We report the simple Mantel and the partial Mantel obtained by regressing
-both axes on the covariates and correlating the residuals, with 10,000 label permutations; 803 arm pairs
-per dataset.
+both axes on the covariates and correlating the residuals, with 10,000 label permutations, on 803 pairs
+of 41 arms in each HG002 dataset and 652 pairs of 37 arms in CHM13 Hi-C (arms with contacts).
 
-For the duplication control we drew pairs of segmental duplications from the same genome, matched to the
-PHR pairs by caliper matching on identity, alignment length and family copy number (caliper 0.25,
-standardized mean differences below 0.1 for each covariate), excluding pericentromeric loci, and computed
-the same similarity-contact correlation. The contrast between PHR pairs and matched control pairs is
+For the duplication control we drew pairs of segmental duplications from the same genome (SEDEF), with
+both loci at least 1 Mb from chromosome ends and outside acrocentric short arms (interstitial and
+pericentromeric), matched to the PHR pairs by caliper matching on identity, alignment length and family
+copy number (caliper 0.25, up to three controls per PHR pair, without replacement), and computed the same
+similarity-contact correlation on the PHR pairs that found controls (85 of 347 in CHM13, 215 of 734 in
+HG002). Standardized mean differences against these PHR pairs were 0.06 or less in HG002 and 0.13 or less
+in CHM13. The CHM13 control loci are also the target of the enrichment control above. The contrast between PHR pairs and matched control pairs is
 reported per dataset with a bootstrap interval over pairs.
 
 \subsection*{Alignment-free check of PHR calling}

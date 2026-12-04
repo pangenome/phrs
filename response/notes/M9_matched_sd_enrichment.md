@@ -4,6 +4,19 @@ Referee #1 asked whether the PHR ontology enrichments are specific to PHRs or ge
 We ran the paper's V7 enrichment code, unchanged, with the matched non-subtelomeric segmental duplications (SDs) from R1-M5 as the target set, and compared the result with the PHR result.
 Companion note on family dependence of the PHR result: `/home/guarracino/git/phrs/response/notes/M9_enrichment_dependence.md`.
 
+## Final control set (caliper 0.25), used in the paper
+
+On 2026-12-03 we made the enrichment control and the contact control use one set: `chm13_msd_cen_c0.25.pairs.tsv` (md5 f2946e80fc661f336e52112a6e4f0589), the CHM13 set of the contact control (R1-M5).
+Job 2938154 (`m9_matched_sd_enrichment.sbatch IN OUT chm13_msd_cen_c0.25.pairs.tsv`), outputs in `/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/m9_enrichment/out.2938154`, compact copies in `/home/guarracino/git/phrs/scripts/ci/m9_matched_sd_enrichment.{comparison.tsv,summary.json,log}`.
+Control target: 137 loci (74 interstitial, 63 pericentromeric, 23,055,442 bp), 0 overlapping PHR intervals, K = 357 copies from 135 families, 272 supported terms.
+17 of the 209 PHR terms are also supported in the control (15 through SEPTIN14, 2 through WASHC1), 192 are PHR-only.
+Spermatid development (GO:0007286) in the control: 8 of 357 copies, all SEPTIN14, fold 5.13, p = 2.5e-4, BH q = 0.012, Holm 1.0 (not supported), against 19 of 187 PHR copies, fold 25.4.
+Zygotic genome activation (R-HSA-9819196) in the control: 2 of 357 copies (1 DUX4), fold 1.57, p = 0.37.
+After leave-largest-family-out, 0 of 209 PHR terms and 5 of 272 control terms survive.
+SD_PHR check: 208 of 209 PHR terms among 212.
+The V7 rerun gate gave the same result as job 2926764 (all counts and decisions equal, TERM_RESULTS.tsv.gz differs only at rounding).
+The sections below describe the first run on the caliper 0.5 set (job 2926764), which the paper no longer uses.
+
 ## Answer in one paragraph
 
 We reproduced the published V7 PHR run (209 supported terms, all 18 validation checks PASS, every count and every decision identical to the committed table).
