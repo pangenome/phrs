@@ -11,6 +11,11 @@ import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
+import bisect, gzip
+
+# Optional repeat mask (--mask): flank -> (merged starts, merged ends, cumulative masked bp before each interval)
+MASK = None
+mask_stats = defaultdict(int)
 
 # Thread-safe print lock
 print_lock = threading.Lock()
@@ -44,6 +49,11 @@ def parse_args():
     parser.add_argument('--sequences', default=None,
                         help='Optional: file with one sequence name per line; process only these '
                              '(each must be in the impg index)')
+    parser.add_argument('--mask', default=None,
+                        help='Repeat mask TSV(.gz): flank, start, end, class (flank coordinates, 0-based). With it, a '
+                             'window with fewer than --min-output-length unmasked bp fails without a query, and an impg '
+                             'output interval counts only if it keeps at least --min-output-length unmasked bp')
+    parser.add_argument('--mask-classes', default=None, help='Comma-separated classes of --mask to use (required with --mask)')
     parser.add_argument('--verbose', action='store_true',
                         help='Print progress and query counts to stderr')
     return parser.parse_args()
@@ -150,6 +160,13 @@ def query_impg_window(paf_list, impg_index, seq_name, start, end, min_identity, 
         if len(fields) < 1:
             continue
         target_name = fields[0]
+        if MASK is not None:
+            ts, te = int(fields[1]), int(fields[2])
+            keep = (te - ts) - masked_bp(target_name, ts, te) >= min_output_length
+            with print_lock:
+                mask_stats['intervals_kept' if keep else 'intervals_dropped_masked'] += 1
+            if not keep:
+                continue
         # Chromosome-level counts (for early stopping logic)
         # Extract chr from _chrN_parm/_qarm suffix (not contig name)
         t_parts = target_name.rsplit('_', 2)
@@ -170,6 +187,46 @@ def query_impg_window(paf_list, impg_index, seq_name, start, end, min_identity, 
             chrarm_counts[chrarm] += 1
 
     return chr_counts, chrarm_counts
+
+
+def load_mask(path, classes):
+    """Merged masked intervals per flank for the chosen classes."""
+    iv = defaultdict(list); n = defaultdict(int)
+    with (gzip.open(path, 'rt') if path.endswith('.gz') else open(path)) as f:
+        for line in f:
+            name, s, e, c = line.rstrip('\n').split('\t')
+            n[c] += 1
+            if c in classes:
+                iv[name].append((int(s), int(e)))
+    missing = classes - set(n)
+    if missing:
+        sys.exit(f"FATAL: --mask-classes {sorted(missing)} not in {path} (classes there: {dict(n)})")
+    mask = {}
+    for name, v in iv.items():
+        v.sort(); st, en, cum = [], [], []
+        for s, e in v:
+            if st and s <= en[-1]:
+                en[-1] = max(en[-1], e)
+            else:
+                st.append(s); en.append(e)
+        tot = 0
+        for s, e in zip(st, en):
+            cum.append(tot); tot += e - s
+        mask[name] = (st, en, cum)
+    print(f"mask {path}: rows per class {dict(n)}; classes used {sorted(classes)}; flanks with masked bp {len(mask)}; "
+          f"masked bp {sum(c[-1] + e[-1] - s[-1] for s, e, c in mask.values())}", file=sys.stderr, flush=True)
+    return mask
+
+
+def masked_bp(name, s, e):
+    """Masked bp of [s, e) on flank name."""
+    if name not in MASK:
+        return 0
+    st, en, cum = MASK[name]
+    def upto(x):  # masked bp in [0, x)
+        i = bisect.bisect_right(st, x) - 1
+        return 0 if i < 0 else cum[i] + min(en[i], x) - st[i]
+    return upto(e) - upto(s)
 
 
 def process_sequence(seq_name, paf_list, args, seq_lengths=None):
@@ -213,11 +270,16 @@ def process_sequence(seq_name, paf_list, args, seq_lengths=None):
     window_details = []
 
     for start, end in all_windows:
-        chr_counts, chrarm_counts = query_impg_window(
-            paf_list, args.impg_index, seq_name, start, end,
-            args.min_identity, args.min_output_length
-        )
-        query_count += 1
+        if MASK is not None and (end - start) - masked_bp(seq_name, start, end) < args.min_output_length:
+            chr_counts, chrarm_counts = {}, {}  # window mostly masked: fails without a query
+            with print_lock:
+                mask_stats['windows_failed_masked'] += 1
+        else:
+            chr_counts, chrarm_counts = query_impg_window(
+                paf_list, args.impg_index, seq_name, start, end,
+                args.min_identity, args.min_output_length
+            )
+            query_count += 1
 
         # Early stopping uses chromosome-level counts (unchanged behavior)
         chrs_present = count_chrs_with_signal(chr_counts, args.min_count)
@@ -278,7 +340,12 @@ def process_sequence(seq_name, paf_list, args, seq_lengths=None):
     return (seq_name, arm, self_chr, region_start, region_end, chrs_str, arms_str, query_count, window_details)
 
 def main():
+    global MASK
     args = parse_args()
+    if (args.mask is None) != (args.mask_classes is None):
+        sys.exit("FATAL: --mask and --mask-classes go together")
+    if args.mask:
+        MASK = load_mask(args.mask, set(args.mask_classes.split(',')))
 
     # Load sequence lengths from FAI if provided
     seq_lengths = None
@@ -367,6 +434,8 @@ def main():
         print(f"\nTotal impg queries: {total_queries}", file=sys.stderr)
         print(f"Maximum possible queries: {max_queries}", file=sys.stderr)
         print(f"Queries saved: {max_queries - total_queries} ({savings:.1f}%)", file=sys.stderr)
+    if MASK is not None:
+        print(f"mask: {dict(mask_stats)}", file=sys.stderr)
 
 if __name__ == '__main__':
     main()

@@ -7,18 +7,18 @@
 # PAFs: copy the PAFs to node /scratch, impg index, find-multichr-regions-incremental.py with window 5 kb, step 5 kb,
 # identity 0.95, output length 3 kb, >= 2 chromosomes with >= 5 records, stop after 4 failing windows.
 # usage: sbatch flank5mb_phr_call.sbatch --paf-dir DIR --fai FAI --max BP --impg BIN --caller PY --out PREFIX [--sequences FILE]
-#        [--keep FILE --prefix STR]: only the PAFs of the targets in FILE (named PREFIX<target, :@#- as _>.paf.gz), and in
+#        [--extra "CALLER ARGS"] [--keep FILE --prefix STR]: only the PAFs of the targets in FILE (named PREFIX<target, :@#- as _>.paf.gz), and in
 #        them only the records whose query is in FILE (an all-vs-all among the FILE flanks)
 # Outputs PREFIX.calls.tsv, PREFIX.per_window.tsv, PREFIX.caller.log
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-SEQS=""; KEEP=""; PFX=""
+SEQS=""; KEEP=""; PFX=""; EXTRA=""
 while [ $# -gt 0 ]; do case $1 in --paf-dir) PD=$2;; --fai) FAI=$2;; --max) MAX=$2;; --impg) IMPG=$2;; --caller) PY=$2;;
-  --out) O=$2;; --sequences) SEQS=$2;; --keep) KEEP=$2;; --prefix) PFX=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
+  --out) O=$2;; --sequences) SEQS=$2;; --keep) KEEP=$2;; --prefix) PFX=$2;; --extra) EXTRA=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in PD FAI MAX IMPG PY O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
 N=${SLURM_CPUS_PER_TASK:-48}; TH=$(( N * 5 / 6 ))
-log "host $(hostname), cpus $N, caller threads $TH; paf dir $PD ($(ls $PD | grep -c 'paf.gz$') PAFs); fai $FAI ($(wc -l < $FAI) sequences); max $MAX; impg $IMPG ($($IMPG --version)); caller $PY (md5 $(md5sum < $PY | cut -c1-32)); sequences ${SEQS:-all}; keep ${KEEP:-all} (prefix '$PFX')"
+log "host $(hostname), cpus $N, caller threads $TH; paf dir $PD ($(ls $PD | grep -c 'paf.gz$') PAFs); fai $FAI ($(wc -l < $FAI) sequences); max $MAX; impg $IMPG ($($IMPG --version)); caller $PY (md5 $(md5sum < $PY | cut -c1-32)); sequences ${SEQS:-all}; keep ${KEEP:-all} (prefix '$PFX'); extra caller arguments '${EXTRA}' (later values override the fixed ones)"
 mkdir -p /scratch/guarracino/tmp/phrs $(dirname $O); W=$(mktemp -d /scratch/guarracino/tmp/phrs/phrcall.XXXX)
 trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
 t0=$(date +%s); mkdir $W/paf
@@ -38,7 +38,7 @@ mkdir $W/bin; ln -s $IMPG $W/bin/impg; export PATH=$W/bin:$PATH; [ "$(command -v
 t0=$(date +%s)
 python3 $PY --paf-list $W/paf.list -i $W/idx.impg --fai $FAI --window 5000 --step 5000 --max $MAX \
   --min-identity 0.95 --min-output-length 3000 --min-diff-chrs 2 --min-count 5 --min-consecutive-stop 4 \
-  ${SEQS:+--sequences $SEQS} --per-window-output $W/per_window.tsv --threads $TH --verbose > $W/calls.tsv 2> $W/caller.log
+  ${SEQS:+--sequences $SEQS} --per-window-output $W/per_window.tsv --threads $TH --verbose $EXTRA > $W/calls.tsv 2> $W/caller.log || { echo "ERROR caller failed, caller.log tail:"; tail -30 $W/caller.log; exit 1; }
 log "caller $(( $(date +%s) - t0 )) s; $(tail -3 $W/caller.log | tr '\n' ' ')"
 log "calls: $(( $(wc -l < $W/calls.tsv) - 1 )) sequences, $(awk -F'\t' 'NR > 1 && $4 != "."' $W/calls.tsv | wc -l) with a region; per-window rows $(( $(wc -l < $W/per_window.tsv) - 1 ))"
 for f in calls.tsv per_window.tsv caller.log; do cp $W/$f $O.$f.part && mv $O.$f.part $O.$f; done
