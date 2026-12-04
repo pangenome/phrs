@@ -36,7 +36,7 @@ window_size <- '100kb'
 l_size <- '50000'
 num_haplo <- 466
 num_sample <- 234
-data <- read_tsv(file.path(root, "data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000.tsv.gz"))
+data <- read_tsv(file.path(root, "data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000.tsv.gz"))  # impg query -x -m 5 --min-identity 0.98 --min-transitive-len 50000 -l 3000 (flank5mb/check/fig1a, job 2939259)
 
 # Parse the chroms-num_haplotypes column to extract chromosome information
 parse_chroms_column <- function(chroms_str) {

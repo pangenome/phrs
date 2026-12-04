@@ -13,7 +13,7 @@ import argparse, gzip, statistics as st
 from collections import defaultdict
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument("--windows", default="data/hprc25272.CHM13.w100kb-xm5-id098-l5k.tsv.gz")
+ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000.tsv.gz")
 ap.add_argument("--min-haps", type=int, default=47)
 ap.add_argument("--span-mb", type=float, default=5.0)
 ap.add_argument("--alpha", type=float, default=0.05)

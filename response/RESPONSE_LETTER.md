@@ -23,7 +23,6 @@ We are redoing the PHR call on a final flank set (see Referee #1, major point 8)
 We excluded 33 chromosome ends with assembly errors at the telomere join, where no ONT read crosses the join.
 We also reran wfmash with `-F 0.01` on all targets, because the default minimizer frequency filter dropped the DXYS20 array on Xp.
 Every number that depends on the PHR set carries the tag [FINAL SET], and we will update it before submission.
-Numbers from the genome-wide survey of Fig. 1A carry [FIG1A 3KB], because we are redrawing Fig. 1A with a 3 kb minimum alignment length.
 Items of the redrawn Fig. 4A carry [FIG4A].
 Items we have not yet written into the manuscript carry [TODO].
 
@@ -553,15 +552,15 @@ Introduction, last paragraph.
 > We assume these are telomeric or subtelomeric repeats rather than PHRs, but the reader would be better served if the panels agreed, or if called PHRs had their own track in 1A.
 
 **Response.**
-The two panels apply different rules, and we now state the difference in the legend.
-In Fig. 1A a partner counts when a single haplotype reaches it, whereas a PHR in Fig. 1B needs at least five alignments from each of at least two chromosomes, so ends with sharing in a few haplotypes only show signal in 1A and no PHR in 1B.
-The region track of Fig. 1A marks the called PHRs.
+The signal at chr3p and chr8q in the submitted Fig. 1A came from short sequences, 87 bp to 2.5 kb, reached through transitive alignment hops.
+We redrew Fig. 1A keeping only sequences reached over at least 3 kb.
+In the new panel none of the seven arms without PHRs (chr2p, chr3p, chr5p, chr8q, chr11q, chr14q, chr18q) shows a partner chromosome in its terminal 500 kb, even at a single haplotype, so the two panels agree.
+The legend states the rule of each panel, and the region track of Fig. 1A marks the called PHRs.
 The referee's reading of chr8q agrees with our alignment-free call, which finds sharing only in the first 5 to 10 kb of 371 chr8q flanks, in telomeric windows that match chr9, chr16 and chr3 [FINAL SET].
-We are redrawing Fig. 1A with a 3 kb minimum alignment length, and we will check chr3p and chr8q in the new panel against the legend [FIG1A 3KB].
 
 **Changes.**
 Fig. 1A legend.
-Fig. 1A redrawn [FIG1A 3KB].
+Fig. 1A redrawn with a 3 kb minimum length, legend, and Methods "Genome-wide survey".
 
 ### Minor point 5
 
@@ -570,11 +569,11 @@ Fig. 1A redrawn [FIG1A 3KB].
 **Response.**
 We drew the centromeres of all 24 chromosomes from the CHM13 cytoband annotation on their own row, so chrY, chr14 and chr21 have their centromere and no centromere lies over a PHR.
 We gave the insets a green scale, distinct from Fig. 1B.
-We will keep both changes in the redrawn panel [FIG1A 3KB].
+Both changes are in the redrawn panel.
 We will mark the acrocentric PHRs as a separate class in the region track, as PHRs on the short arms proximal to the rDNA arrays [TODO].
 
 **Changes.**
-Fig. 1A (centromere row, inset colour scale), redrawn [FIG1A 3KB].
+Fig. 1A (centromere row, inset colour scale), redrawn.
 Fig. 1A region track, acrocentric short-arm PHR class [TODO].
 
 ### Minor point 6
@@ -585,9 +584,9 @@ Fig. 1A region track, acrocentric short-arm PHR class [TODO].
 **Response.**
 We quantified it as the referee proposed.
 We call a 100 kb window shared when at least one chromosome other than its own is reached by at least 47 haplotypes (10%).
-The 1.6% of windows that lie within 1 Mb of a chromosome end (504 of 31,185) hold 11.0% of the shared windows (124 of 1,132) [FIG1A 3KB].
-We permuted the shared label 10,000 times among windows of the same inter-chromosomal segmental-duplication density class, and the expected share at the ends is 6.1% (95% interval 5.1-7.1%), so the observed share is 1.8 times the expected (p = 0.0001) [FIG1A 3KB].
-With density classes of any duplication the expected share is 4.0% [FIG1A 3KB].
+The 1.6% of windows that lie within 1 Mb of a chromosome end (504 of 31,185) hold 15.9% of the shared windows (106 of 668).
+We permuted the shared label 10,000 times among windows of the same inter-chromosomal segmental-duplication density class, and the expected share at the ends is 8.1% (95% interval 6.6-9.6%), so the observed share is 2.0 times the expected (p = 0.0001).
+With density classes of any duplication the expected share is 5.4%.
 We also state that most shared windows lie elsewhere, in interstitial and pericentromeric duplications, as the referee saw.
 
 **Changes.**
@@ -793,7 +792,7 @@ Discussion, first paragraph and the paragraph on what initiates the loop.
 We defined the pattern and tested it as the referee proposed.
 For each chromosome end we took the number of other chromosomes reached by at least 47 haplotypes in each 100 kb window over the 5 Mb next to the telomere, and we correlated it with the mean profile of the acrocentric short arms and the two X pseudoautosomal ends.
 For each end the null is the correlation after circularly shifting its own profile by 1 to 49 windows, which keeps its autocorrelation and breaks its alignment to the telomere.
-29 of the other 39 chromosome ends share the control profile, with sharing highest in the windows next to the telomere and falling inward (p < 0.05), and 8 ends share no sequence with another chromosome above this threshold within 5 Mb of the telomere [FIG1A 3KB].
+20 of the other 39 chromosome ends share the control profile, with sharing highest in the windows next to the telomere and falling inward (p < 0.05), 11 ends share no sequence with another chromosome above this threshold within 5 Mb of the telomere, and 8 share sequence with a profile that does not match (5q, 6p, 6q, 9q, 16q, 19q, 20q and 3q).
 The Results now state the profile and these counts instead of "the same pattern recurs at most other chromosome ends".
 
 **Changes.**
@@ -1230,13 +1229,13 @@ Line numbers refer to the files as of 2026-12-03.
 | `-F 0.01` rerun on all targets | Tags, R1-M8 | user facts 2026-12-03 | wfmash rerun with `-F 0.01` on all targets |
 | ~2.7 Mb PAR1 | R1-m8 | PEER_REVIEW.md | 87 (referee's number) |
 | five alignments, two chromosomes | R1-m4, R1-M8 | submission/paper.tex | 169-170, 909-913 |
-| 47 haplotypes (10%), 504 of 31,185, 124 of 1,132 | R1-m6, R3-M2 | submission/paper.tex | 869-872 |
+| 47 haplotypes (10%), 504 of 31,185, 106 of 668 | R1-m6, R3-M2 | submission/paper.tex | Methods "Genome-wide survey"; scripts/ci/end_concentration_sd_null.txt |
 | centromeres of all 24 chromosomes, green insets | R1-m5 | git commit b667b00 | "centromeres of all 24 chromosomes from cytoband acen on their own row (chrY added, none drawn over a PHR)" and "insets in green" |
 | Fig. 3 label 'SEDEF Segmental Dups' cut to 'EDEF' | R3-minor 1 | response/POINT_BY_POINT.md | 52 |
 | NOR spelled out at single use | R3-minor 2 | git commit bb79ed7 | "spell out nucleolus organizer regions (NOR was undefined, single use)" |
 | repository README | R1 code, R5 code | git commit 39fcc58 | "R5 code remark: root README with repository layout and run steps" |
 | 1.6%, 11.0%, 1.8 times, p = 0.0001 | R1-m6 | submission/paper.tex | 152-155 ("11\%"), 871 ("11.0\%") |
-| 6.1% (5.1-7.1%), 4.0% | R1-m6 | submission/paper.tex | 876-877 |
+| 8.1% (6.6-9.6%), 5.4%, 2.0x | R1-m6 | scripts/ci/end_concentration_sd_null.txt | inter-chromosomal and any-SD null lines |
 | 626 of 2,830 with Jaccard 0 | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 98-99 "Zero Jaccard is kept (626 of the 2,830 Pore-C 50 kb rows", table row 185 |
 | 0.054 Pore-C 20 kb O/E | R1-m7, R3-M4 | submission/paper.tex | 807-809 |
 | CHM13 B/W 0.0706, 0.0567 | R1-m7 | submission/paper.tex | 1198 |
@@ -1258,7 +1257,7 @@ Line numbers refer to the files as of 2026-12-03.
 | IMPG commit f773342 | R2 code | submission/paper.tex | 906 |
 | 41 of 48 arms | R3-M1 | submission/paper.tex | 569 |
 | 100 kb windows, 5 Mb, 1 to 49 windows | R3-M2 | submission/paper.tex | 878-883 |
-| 29 of 39 ends, p < 0.05, 8 ends | R3-M2 | submission/paper.tex | 157-161 |
+| 20 of 39 ends, 11 without sharing, 8 not significant | R3-M2 | scripts/ci/end_profile_crosscorr.txt | SUMMARY line and per-end rows |
 | 803 arm pairs, 652 in CHM13 | R3-M3 | submission/paper.tex | 1114-1115 |
 | partial Mantel 0.748/0.684, 0.657/0.619, 0.485/0.370, 0.304/0.260 | R3-M3 | submission/paper.tex | 362-365 |
 | +0.32 to +0.52 | R3-M3 | submission/paper.tex | 366 |
