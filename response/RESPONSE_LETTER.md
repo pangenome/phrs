@@ -303,7 +303,17 @@ At 50 and 20 kb it is 0.404 and 0.574 in HG002 Hi-C, 0.468 and 0.661 in CHM13 Hi
 We rebuilt the Hi-C matrices with pairs that have MAPQ ≥ 2 on both reads, which in this Bowtie2 setup keeps uniquely mapped reads, and the arm-level Mantel ρ is 0.487 in HG002 and 0.503 in CHM13 at 50 kb (p < 10^-4) [FINAL SET].
 For Pore-C and CiFi our main matrices already keep only uniquely mapped monomers (`pairtools parse2` default `--min-mapq 1`), and we rebuilt both with multi-mapping monomers kept as a comparison.
 We restricted reads and monomers by mapping quality, and we did not build a bin-level mappability mask.
-We will decide whether to add an analysis restricted to uniquely mappable bins [TODO].
+*Uniquely mappable bins.*
+We also ran the restricted analysis the referee asks for.
+From the realistic read simulation we know, for every simulated read, where it comes from and where the pipeline placed it.
+We called a 50 kb bin uniquely mappable when at least 95% of the reads simulated from it return to its own chromosome (maternal or paternal) and at most 5% of the reads placed in it come from another chromosome.
+These bins cover 4.1% of the PHR sequence in HG002 (0.57 of 13.89 Mb, 15 arms) and 14.0% in CHM13 (0.96 of 6.84 Mb, 14 arms), and no acrocentric short arm keeps any.
+With a 1% limit instead of 5%, at most 3 arms keep a bin, too few for a test.
+We rebuilt the arm-level contact matrices from these bins only, with the published procedure, after checking that the same code on all bins reproduces the published matrices exactly (maximum difference 0) and the published Mantel values (0.748, 0.657, 0.485 and 0.304).
+On the arms that keep unique bins, the arm-level Mantel ρ is 0.272 in HG002 Hi-C (15 arms, 103 pairs, p = 0.002) against 0.835 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, p = 0.16) against 0.810, and -0.035 in Pore-C (9 arms with contacts, 34 pairs, p = 0.6) against 0.510, and CiFi keeps contacts on only 4 arms.
+So restricting to uniquely mappable bins removes 86 to 96% of the PHR sequence, which by construction is the sequence shared between chromosomes, and on the small remainder the association persists only in HG002 Hi-C.
+We read this as the limit of what proximity ligation can resolve inside shared sequence, and we rely on the simulation-based subtraction of expected placement errors (above) as the test of whether misplacement explains the association.
+We state the restricted analysis in Methods ("Read-level simulation of placement errors").
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", first two paragraphs rewritten.
@@ -356,14 +366,14 @@ The zygotene maximum is therefore a feature of the satellite-rich p-arm ends, as
 We removed "strongest at the zygotene bouquet" from the abstract and from the Results (major point 7), and we now state that the human contact maps are somatic and that the meiotic-stage data come only from mouse (Discussion).
 Of the 27 mouse arms with PHRs, 20 are p-arm ends and 7 are q-arm ends.
 As the referee notes, mouse chromosomes are telocentric, so the 20 p-arm flanks are the centromere-side ends.
-We will name them in Methods [TODO].
+They are the ends of all 19 autosomes and chrX, and the 7 q-arm ends are those of chr8, chr9, chr10, chr11, chr17, chr19 and chrX (Methods, mouse pipeline).
 We now read the mouse result as proximity between similar subtelomeres at zygotene, which the bouquet or chromocenter clustering of these satellite-rich ends can produce (Results, mouse paragraph).
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", mouse paragraphs (satellite fraction, r = 0.79, arm-type split).
 Abstract (stage wording).
 Discussion, last paragraph (somatic human maps, meiotic data only from mouse).
-Methods "Mouse pipeline", list of centromere-side ends [TODO].
+Methods "Mouse pipeline", list of centromere-side ends.
 
 ### Major point 7
 
@@ -918,12 +928,12 @@ The second measures order and orientation of the shared modules along the chromo
 Across 764 arm pairs and 9.6 Gbp of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is negligible and does not improve within communities [FINAL SET].
 Community membership tracks the module repertoire (Jaccard 0.83 within against 0.57 between communities, permutation p = 5 × 10^-10) and the length of the shared blocks (median 13.3 against 9.9 kb), rather than their arrangement [FINAL SET].
 The referee's distinction therefore holds in the data, and the communities share sequence content in a consistent orientation, not a conserved order.
-We will replace "similar subtelomeric PHR profiles" in the Fig. 2B legend by "similar PHR sequence content" [TODO].
+We replaced "similar subtelomeric PHR profiles" in the Fig. 2B legend by "similar PHR sequence content".
 
 **Changes.**
 Discussion, first paragraph (module architecture).
 New Extended Data Fig. 3.
-Fig. 2B legend wording [TODO].
+Fig. 2B legend wording.
 
 ### Major point 8
 
@@ -1024,7 +1034,9 @@ The zygotic genome activation terms rest on DUX4 copies alone, so their strength
 In CHM13, 65 of the 187 annotated PHR copies carry zygotic genome activation [FINAL SET].
 We now state this dependence in the Results.
 We did not run the enrichment per HPRC assembly, for the reason the referee gives.
-We will recompute the test for zygotic genome activation with the DUX4 copy numbers of short-array haplotypes, to show at which copy number the term stops being significant [TODO].
+We recomputed the exact test of zygotic genome activation with fewer DUX4 copies in the PHR target and changed nothing else.
+The term stays significant after the global Holm correction down to 6 copies (fold 29.8, Holm 0.003) and fails at 5 (Holm 0.086).
+All 279 haplotypes with both 4q and 10q assembled carry at least 15 DUX4 copies at the two ends together (median 46, maximum 122), so in every one of them the term would remain significant, with a fold enrichment that follows the array length (69.6 at 15 copies, 171.3 at 45, 220.9 for CHM13's 65 PHR copies).
 The other families also vary, and the matched-duplication control shows that the enrichment as a whole describes which families are amplified at chromosome ends (Referee #1, major point 9).
 
 **Changes.**

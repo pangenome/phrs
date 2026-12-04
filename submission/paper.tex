@@ -270,7 +270,9 @@ the cell cycle are concentrated in the community C1 exchange network linking 4q 
 These terms rest on DUX4 copies alone, so their strength follows the array length of
 the reference assembly: CHM13 carries 34 copies on each of 4q and 10q, above the haplotype
 medians of 25 and 20, and an assembly with short arrays would carry the same terms on
-fewer copies.
+fewer copies. Recomputing the test with fewer DUX4 copies in PHRs, zygotic genome activation stays
+significant after the global Holm correction down to 6 copies, and every one of the 279 haplotypes
+with both ends assembled carries at least 15 at 4q and 10q together (median 46).
 By contrast, functions involved in intracellular organization and chromosome
 dynamics are distributed across multiple communities. A recurrent WASH/DDX11
 module spans six communities, combining WASH-associated endosomal actin and
@@ -758,7 +760,7 @@ The authors declare no competing interests.
     distinct regions of the layout.
     \textbf{(B)} Arm-level Jaccard similarity heatmap ($41 \times 41$), shown
     twice. \emph{Left}, ordered by an average-linkage dendrogram that
-    places arms with similar subtelomeric PHR profiles adjacent (p-arms red,
+    places arms with similar PHR sequence content adjacent (p-arms red,
     q-arms blue), showing locally dense blocks on a broader similarity continuum.
     \emph{Right}, the same matrix ordered by the 15 arm-level communities
     (\textbf{Methods}), with community color bands.}
@@ -1230,6 +1232,7 @@ We sampled the real reads at regular intervals along every input file (every 3,0
 Mapped with the same options, the second model matched the real reads in mismatches per aligned base (HG002 Hi-C read 1: 1.17\% simulated, 1.15\% real) and in the fraction of pairs passing MAPQ $\geq1$ and $\geq2$ (58.5\% and 7.2\% simulated, 54.7\% and 7.48\% real).
 We processed the simulated reads with the pipelines above and counted the contacts placed in the PHR of another end.
 The corrected values in the Results use the second model, except CiFi, for which only the first model was run.
+From the same simulation we also marked, at 50\,kb, the bins whose simulated reads return to their own chromosome in at least 95\% of cases and receive at most 5\% of reads from another chromosome. These bins cover 4.1\% of the PHR sequence in HG002 and 14.0\% in CHM13, on 15 and 14 arms, and the arm-level Mantel $\rho$ restricted to them is reported in the response to the referees.
 
 \subsection*{Depth calibration and subtraction of expected errors}
 
@@ -1277,7 +1280,9 @@ phased into parental haplotypes; we mapped them to the combined B6+CAST T2T
 reference, keeping multi-mapping reads exactly as in the human pipeline. For each meiotic
 prophase stage we computed the Spearman correlation between length-normalized contact and
 PHR Jaccard similarity over the 1{,}135 inter-chromosomal PHR pairs (1 Mb flanks, 20 kb
-windows). The pairs share chromosome ends, so we kept pair resolution and handled the
+windows). Mouse chromosomes are telocentric, so their p-arm flanks are the centromere-side ends: the PHRs
+lie on the centromere-side ends of all 19 autosomes and chrX and on the q-arm ends of chr8, chr9,
+chr10, chr11, chr17, chr19 and chrX. The pairs share chromosome ends, so we kept pair resolution and handled the
 dependence in the inference. The correlation is the slope of an ordinary least-squares
 regression of rank-standardized contact on rank-standardized similarity; its variance is the
 two-way cluster-robust estimate \cite{Cameron2011multiway} over the two arms of each pair,

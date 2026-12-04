@@ -3,12 +3,10 @@
 
 Mappability comes from the read-level simulation (sim_hic_null.py, realistic profile): every simulated pair carries its true
 positions in its name (s<n>:<chr1>:<pos1>:<strand1>:<chr2>:<pos2>:<strand2>, first column of sim.allValidPairs), and
-eval.reads.tsv (read = s<n>, side 1 or 2) gives where the pipeline placed each side and on which chromosome end (assigned_end, NA outside every end domain). The error that matters for contacts
-between ends is a read placed on another chromosome end, so we compare ends with the haplotype removed (chr8_MATERNAL_p and
-chr8_PATERNAL_p are the same end chr8_p). A read stays unless the pipeline places it on another end (a read placed outside
-every end domain, assigned_end NA, creates no contact between ends). A placed read is foreign when it lands on an end that is
-not its true end (true_end NA, a read from outside every end domain, counts as foreign). Per bin of size RES we count reads
-that start there (origin) and how many stay, and reads placed there and how many are foreign. A bin is unique when origin >= MIN_ORIGIN, stay / origin >= 1 - MAX_OUT and
+eval.reads.tsv (read = s<n>, side 1 or 2) gives where the pipeline placed each side. We compare chromosomes with the haplotype removed (chr8_MATERNAL and chr8_PATERNAL are both chr8): a read
+stays when the pipeline places it on its own chromosome, anywhere, and a placed read is foreign when it comes from another
+chromosome. Per bin of size RES we count reads that start there (origin) and how many stay, and reads placed there and how
+many are foreign. A bin is unique when origin >= MIN_ORIGIN, stay / origin >= 1 - MAX_OUT and
 foreign / placed <= MAX_FOREIGN. Bins the simulation does not cover (origin < MIN_ORIGIN) are not unique.
 
 For each contact map NAME=MCOOL:REGIONS_BED we rebuild the arm-level matrix exactly as analyze_hic_communities.py
@@ -48,10 +46,10 @@ with open(a.reads) as f:
         t = truth[c[ix["read"]]]
         tchr, tpos = (t[0], t[1]) if side == "1" else (t[2], t[3])
         tb = (tchr, (tpos - 1) // a.res); mb = (c[ix["assigned_chrom"]], (int(c[ix["assigned_pos"]]) - 1) // a.res)
-        te, ae = (re.sub(r"_(MATERNAL|PATERNAL)", "", c[ix[k]]) for k in ("true_end", "assigned_end"))
+        tc, ac = (re.sub(r"_(MATERNAL|PATERNAL)$", "", x) for x in (tchr, c[ix["assigned_chrom"]]))
         origin[tb] += 1; placed[mb] += 1; n += 1
-        if ae in (".", "NA") or te == ae: stay[tb] += 1
-        if ae not in (".", "NA") and te != ae: foreign[mb] += 1
+        if tc == ac: stay[tb] += 1
+        else: foreign[mb] += 1
 uniq = {b for b in origin if origin[b] >= a.min_origin and stay[b] / origin[b] >= 1 - a.max_out
         and foreign[b] / placed[b] <= a.max_foreign}
 log(f"simulated read sides {n} (without a pair in {a.pairs}: {miss}); bins with origin reads {len(origin)}, with >= {a.min_origin} {sum(v >= a.min_origin for v in origin.values())}, unique {len(uniq)}")

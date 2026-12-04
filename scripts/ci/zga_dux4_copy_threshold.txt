@@ -1,0 +1,16 @@
+check: CHM13 (D = 65) p 2.346e-118 (V7 table 2.346e-118)
+D 65	fold 220.9	p 2.35e-118	Holm 7.33e-114
+D 45	fold 171.3	p 7.4e-79	Holm 2.31e-74
+D 30	fold 125.4	p 7.42e-50	Holm 2.32e-45
+D 20	fold 89.5	p 3.07e-31	Holm 9.59e-27
+D 15	fold 69.6	p 2.43e-22	Holm 7.59e-18
+D 10	fold 48.1	p 6.56e-14	Holm 2.05e-09
+D 8	fold 39.1	p 9.86e-11	Holm 3.08e-06
+D 6	fold 29.8	p 1.02e-07	Holm 0.00319
+D 5	fold 25.0	p 2.74e-06	Holm 0.0855
+D 4	fold 20.2	p 6.29e-05	Holm 1
+D 3	fold 15.3	p 0.00119	Holm 1
+D 2	fold 10.3	p 0.0175	Holm 1
+D 1	fold 5.2	p 0.179	Holm 1
+smallest D with global Holm <= 0.05: 6
+haplotypes with both 4q and 10q flanks 279 of 433; 4q + 10q DUX4 copies median 46, min 15, max 122; below 6: 0
