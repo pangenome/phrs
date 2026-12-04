@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trim extra sequence beyond the telomere at one q end (terminal rule; the read vote cannot reject extra tip sequence).
 
-usage: tip_trim.py SAMTOOLS BGZIP NORM_FA CONTIG KEEP_TO BAM[,BAM...] IN_DIR OUT_DIR
+usage: tip_trim.py SAMTOOLS BGZIP NORM_FA CONTIG KEEP_TO BAM_OR_CRAM[,...] IN_DIR OUT_DIR   (run from the washu dir: CRAM references in cram_refs/)
 Rule (2026-11-23, user yes), checked on NORM_FA (the assembly the BAMs are aligned to), keep CONTIG 1..KEEP_TO:
   1. the 2,000 bp before KEEP_TO are >= 90% TTAGGG (canonical telomere);
   2. the removed tail is < 50% TTAGGG (not canonical telomere);
@@ -20,7 +20,9 @@ p1 = keep2k.count("TTAGGG") * 6 / 2000; p2 = tail.count("TTAGGG") * 6 / len(tail
 log(f"{C} in {nf}: length {L}, keep 1..{K}, remove {L - K} bp; TTAGGG before {p1:.3f} (>= 0.9), tail {p2:.3f} (< 0.5)")
 A = L - 30000; ends = []
 for b in bams:
-    for l in subprocess.run([S, "view", "-F", "0x904", b, f"{C}:{A}-{A}"], capture_output=True, text=True, check=True).stdout.splitlines():
+    m = re.search(r"\.(PAN\d+)\.(v11|v131)\.cram$", b)  # ONT alignments are CRAM since 2026-11-30: reference cram_refs/norm_<v>.<person>.fa.gz
+    if b.endswith(".cram") and not m: sys.exit(f"ERROR cannot tell the CRAM reference of {b}")
+    for l in subprocess.run([S, "view", "-F", "0x904"] + (["-T", f"cram_refs/norm_{m.group(2)}.{m.group(1)}.fa.gz"] if m else []) + [b, f"{C}:{A}-{A}"], capture_output=True, text=True, check=True).stdout.splitlines():
         f = l.split("\t"); r, q = int(f[3]), 0
         for k, op in re.findall(r"(\d+)([MIDNSHP=X])", f[5]):
             k = int(k)

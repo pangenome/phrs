@@ -9,7 +9,7 @@ Coordinates are 0-based, end excluded. G1 piece on the final assembly: polish ed
 sequence before and after the piece in the pre-polish assembly is searched in the final contig within +- 2 kb of the
 expected position (pre-polish position + shift of the previous piece on the contig), with anchors of 1, 5 and 20 kb in turn,
 first at the piece border, then 100 bp away from it (polish can edit the border); the first anchor found once gives the
-coordinate, otherwise NA and a log line. end_replace: [pos, end) -> [junction, end); tip_trim: [keep, end) -> [end, end).
+coordinate, otherwise NA and a log line. end_replace: [pos, end) -> [junction, end); tip_trim: [keep, end) -> [end, end); seq_edit: checked inside the end_replace row, no own row.
 merqury k-mers per change: error k-mer starts in the interval +- 1 kb (same window as g1_merqury_filter.py).
 out: OUT_PREFIX.changes.tsv, OUT_PREFIX.summary.tsv; log on stderr.
 """
@@ -97,6 +97,10 @@ for l in list(open(FX))[1:]:
         an = get(f"{D}/{cf}", c, pos - 2000, pos).upper(); x, n1 = find(o, an, Lo - 100000, Lo)
         if x is None or s[-2000:] != an: sys.exit(f"ERROR {step} {c}: anchor found {n1} times in the original end; final ends with it: {s[-2000:] == an}")
         a, b, fa_, fe_ = x + 2000, Lo, Lf, Lf
+    elif step == "seq_edit":  # a point edit inside an earlier end_replace of the same contig: no row of its own, that row covers it
+        eL, eO, eR, eN = src.split(":"); k = eL + eN + eR; n = s.count(k); er = [r for r in rows if r[3] == c and r[4] == "end_replace"]
+        if n != 1 or not er or s.find(k) < er[0][10]: sys.exit(f"ERROR {step} {c}: {eL}[{eN}]{eR} occurs {n} times in the final, end_replace rows {len(er)}")
+        log(f"{step} {c}: {eL}[{eO}->{eN}]{eR} at {s.find(k) + len(eL)} in the final, inside fix:end_replace (final from {er[0][10]})"); continue
     else: sys.exit(f"ERROR unknown step {step}")
     rows.append([V, SM, h, c, step, f"fix:{step}", a, b, b - a, nN(o[a:b]), fa_, fe_, fe_ - fa_, nN(s[fa_:fe_]), "NA", "NA", "NA",
                  kmers(po, c, a, b), kmers(pf, c, fa_, fe_), why])
