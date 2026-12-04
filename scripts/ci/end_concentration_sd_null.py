@@ -20,6 +20,7 @@ ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l5
 ap.add_argument("--sd", required=True, help="chm13v2.0_SD.bed (partner location in column 4)")
 ap.add_argument("--min-haps", type=int, default=47, help="10%% of 466 haplotypes")
 ap.add_argument("--end-mb", type=float, default=1.0)
+ap.add_argument("--min-window-bp", type=int, default=50000, help="windows shorter than this are not measured by the survey (impg needs --min-transitive-len 50000 bp) and are dropped")
 ap.add_argument("--classes", default="0,0.001,0.1,0.25,0.5,0.75,1.01")
 ap.add_argument("--perm", type=int, default=10000)
 ap.add_argument("--seed", type=int, default=20261124)
@@ -59,12 +60,14 @@ rows = [l.rstrip("\n").split("\t") for l in gzip.open(a.windows, "rt") if not l.
 size = defaultdict(int)  # chromosome length = end of its last window (the windows tile each chromosome)
 for f in rows:
     size[f[0].split("#")[-1]] = max(size[f[0].split("#")[-1]], int(f[2]))
-W = []
+W = []; short = []
 for f in rows:
     c = f[0].split("#")[-1]
     if c == "chrM":
         continue
     s, e = int(f[1]), int(f[2])
+    if e - s < a.min_window_bp:
+        short.append(f"{c}:{s}-{e}"); continue
     parts = [] if len(f) < 8 or not f[7] else [p.rsplit("-", 1) for p in f[7].split(",")]
     partners = {x for x, n in parts if x not in (c, "chrUn") and int(n) >= a.min_haps}
     end = s < a.end_mb * 1e6 or e > size[c] - a.end_mb * 1e6
@@ -74,6 +77,7 @@ edges = [float(x) for x in a.classes.split(",")]
 cls = lambda x: bisect.bisect_right(edges, x) - 1
 n_sh = sum(w["shared"] for w in W)
 obs = sum(w["shared"] and w["end"] for w in W) / n_sh
+print(f"dropped {len(short)} windows shorter than {a.min_window_bp} bp (not measured): {short}")
 print(f"windows {len(W)}, at an end {sum(w['end'] for w in W)} ({sum(w['end'] for w in W) / len(W):.4f}); "
       f"shared (>= 1 other chromosome, >= {a.min_haps} haplotypes) {n_sh}; shared at an end "
       f"{sum(w['shared'] and w['end'] for w in W)} = {obs:.4f} of shared windows")

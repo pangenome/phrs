@@ -1,17 +1,18 @@
-windows 31185, at an end 504 (0.0162); shared (>= 1 other chromosome, >= 47 haplotypes) 668; shared at an end 106 = 0.1587 of shared windows
+dropped 11 windows shorter than 50000 bp (not measured): ['chr3:201100000-201105948', 'chr5:182000000-182045439', 'chr6:172100000-172126628', 'chr9:150600000-150617247', 'chr11:135100000-135127769', 'chr12:133300000-133324548', 'chr16:96300000-96330374', 'chr18:80500000-80542538', 'chr19:61700000-61707364', 'chr20:66200000-66210255', 'chr22:51300000-51324926']
+windows 31174, at an end 493 (0.0158); shared (>= 1 other chromosome, >= 47 haplotypes) 668; shared at an end 106 = 0.1587 of shared windows
 -- null within inter-chromosomal SD density classes [0.0, 0.001, 0.1, 0.25, 0.5, 0.75, 1.01]
-   class 0.0-0.001: windows 25940, shared 84, at an end 311, shared at an end 17
-   class 0.001-0.1: windows 3513, shared 4, at an end 50, shared at an end 0
+   class 0.0-0.001: windows 25939, shared 84, at an end 310, shared at an end 17
+   class 0.001-0.1: windows 3512, shared 4, at an end 49, shared at an end 0
    class 0.1-0.25: windows 273, shared 10, at an end 17, shared at an end 2
    class 0.25-0.5: windows 282, shared 26, at an end 19, shared at an end 11
    class 0.5-0.75: windows 182, shared 35, at an end 13, shared at an end 11
-   class 0.75-1.01: windows 995, shared 509, at an end 94, shared at an end 65
-   expected share of shared windows at an end 0.0810 (95% 0.0659-0.0958); observed 0.1587; enrichment 1.96x; one-sided p 0.0001 (10000 permutations)
+   class 0.75-1.01: windows 986, shared 509, at an end 85, shared at an end 65
+   expected share of shared windows at an end 0.0745 (95% 0.0599-0.0898); observed 0.1587; enrichment 2.13x; one-sided p 0.0001 (10000 permutations)
 -- null within any SD density classes [0.0, 0.001, 0.1, 0.25, 0.5, 0.75, 1.01]
-   class 0.0-0.001: windows 24055, shared 83, at an end 164, shared at an end 17
-   class 0.001-0.1: windows 4145, shared 4, at an end 160, shared at an end 0
+   class 0.0-0.001: windows 24054, shared 83, at an end 163, shared at an end 17
+   class 0.001-0.1: windows 4144, shared 4, at an end 159, shared at an end 0
    class 0.1-0.25: windows 440, shared 9, at an end 30, shared at an end 2
    class 0.25-0.5: windows 456, shared 24, at an end 25, shared at an end 11
    class 0.5-0.75: windows 306, shared 24, at an end 17, shared at an end 8
-   class 0.75-1.01: windows 1783, shared 524, at an end 108, shared at an end 68
-   expected share of shared windows at an end 0.0536 (95% 0.0389-0.0674); observed 0.1587; enrichment 2.96x; one-sided p 0.0001 (10000 permutations)
+   class 0.75-1.01: windows 1774, shared 524, at an end 99, shared at an end 68
+   expected share of shared windows at an end 0.0497 (95% 0.0359-0.0644); observed 0.1587; enrichment 3.19x; one-sided p 0.0001 (10000 permutations)

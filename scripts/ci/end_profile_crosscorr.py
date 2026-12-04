@@ -16,14 +16,16 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000.tsv.gz")
 ap.add_argument("--min-haps", type=int, default=47)
 ap.add_argument("--span-mb", type=float, default=5.0)
+ap.add_argument("--min-window-bp", type=int, default=50000, help="a terminal window shorter than this is not measured by the survey (impg needs --min-transitive-len 50000 bp): the q-end profile starts at the last full window")
 ap.add_argument("--alpha", type=float, default=0.05)
 a = ap.parse_args()
 rows = [l.rstrip("\n").split("\t") for l in gzip.open(a.windows, "rt") if not l.startswith("chrom")]
-size, val = defaultdict(int), {}
+size, val, last_ok = defaultdict(int), {}, defaultdict(int)
 for f in rows:
     c = f[0].split("#")[-1]
     s, e = int(f[1]), int(f[2])
     size[c] = max(size[c], e)
+    if e - s >= a.min_window_bp: last_ok[c] = max(last_ok[c], s)
     parts = [] if len(f) < 8 or not f[7] else [p.rsplit("-", 1) for p in f[7].split(",")]
     val[(c, s)] = len({x for x, n in parts if x not in (c, "chrUn") and int(n) >= a.min_haps})
 n = int(a.span_mb * 10)
@@ -32,7 +34,9 @@ for c in size:
     if c == "chrM":
         continue
     p = [val.get((c, i * 100000), 0) for i in range(n)]
-    last = (size[c] - 1) // 100000 * 100000
+    last = last_ok[c]  # start of the last window of at least --min-window-bp
+    if last != (size[c] - 1) // 100000 * 100000:
+        print(f"{c.replace('chr', '')}q: terminal window {(size[c] - 1) // 100000 * 100000}-{size[c]} shorter than {a.min_window_bp} bp, profile starts at {last}")
     q = [val.get((c, last - i * 100000), 0) for i in range(n)]
     prof[c.replace("chr", "") + "p"], prof[c.replace("chr", "") + "q"] = p, q
 ref_ends = ["13p", "14p", "15p", "21p", "22p", "Xp", "Xq"]
