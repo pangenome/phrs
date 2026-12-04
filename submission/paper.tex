@@ -1326,7 +1326,7 @@ output with ALNtoPAF on one thread, which gave output identical to sweepga's on 
 of 180,083 lines). We filtered to 18:18 mapping classes and summarized the
 query in non-overlapping 2 kb windows, excluding centromeric windows, windows
 without alignment support, and windows with inter-chromosomal alignment depth
-above 100. For each retained window we computed impg 0.4.1 similarity and kept
+above 100. For each retained window we computed impg 0.4.1 (commit 3485adf) similarity and kept
 the best same-chromosome or homologous parental match and the best
 non-homologous parental match, assigning the window to the non-homologous class
 only when the non-homologous match was the most similar. The identity margin of
@@ -1351,7 +1351,7 @@ the daughter's paternal chr9q and of every competing paternal end from the corre
 father's chr9q haplotypes 1 and 2, his chr3q, chr19q and chr1p, and his chr2p as a no-signal control,
 with p ends reverse-complemented so that the telomere comes last), added the released chr9q haplotype 2,
 placed all in one FASTA, aligned them all-against-all with sweepga (many-to-many mappings, no scaffold
-jumps, FastGA frequency 5000 so that no candidate is filtered out), and scored them with impg 0.4.1
+jumps, FastGA frequency 5000 so that no candidate is filtered out), and scored them with impg 0.4.1 (commit 3485adf)
 similarity in 2\,kb windows of the daughter's chr9q in graph mode (\texttt{-{}-gfa-engine poa}). For each
 window and candidate we kept the best-scoring pair and averaged over the ten windows of the called tract
 (\texttt{PAN027\#2\#chr9:136,168,000--136,188,000}) and over the other windows.
