@@ -2,7 +2,7 @@
 #SBATCH -c 48
 #SBATCH --mem=340G
 #SBATCH -t 3-00:00:00
-#SBATCH --exclude=octopus05,octopus06,tux06,tux07,tux08,tux09
+#SBATCH --exclude=octopus05,octopus06,octopus07
 # PHR calls with the paper's caller and parameters (scripts/phr-detection/PIPELINE.md, stage 4) on a set of all-vs-one
 # PAFs: copy the PAFs to node /scratch, impg index, find-multichr-regions-incremental.py with window 5 kb, step 5 kb,
 # identity 0.95, output length 3 kb, >= 2 chromosomes with >= 5 records, stop after 4 failing windows.
