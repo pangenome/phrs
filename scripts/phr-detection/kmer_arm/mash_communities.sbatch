@@ -33,7 +33,8 @@ log "sequence-level Leiden"; $R $DC --cached-rds $O/dist_matrix.rds --organism h
 log "compare with the paper"
 $PY $KD/compare_partitions.py $REF_LEI $O/arm.arm-leiden.communities.tsv arm-leiden
 log "arm Leiden seeds"
-awk -F'\t' 'NR == 1 {print; next} {print $1 "\t" $2}' $REF_LEI > $W/ref.tsv
+awk -F'\t' 'NR == FNR {if (FNR > 1) m[$1]; next} FNR == 1 || ($1 in m) {print $1 "\t" $2}' $O/arm.dist_matrix.tsv $REF_LEI > $W/ref.tsv
+log "paper arms without PHRs in this FASTA (left out of the reference): $(awk -F'\t' 'NR == FNR {if (FNR > 1) m[$1]; next} FNR > 1 && !($1 in m) {printf "%s ", $1}' $O/arm.dist_matrix.tsv $REF_LEI)"
 awk -F'\t' 'NR == FNR {a[$1]; next} FNR > 1 && !($1 in a) {print $1 "\textra_" $1}' $W/ref.tsv $O/arm.dist_matrix.tsv > $W/extra.tsv
 log "arms outside the paper's 41: $(cut -f1 $W/extra.tsv | tr '\n' ' ')"; cat $W/extra.tsv >> $W/ref.tsv
 $R $CR/arm_leiden_seeds.R $O/arm.dist_matrix.tsv $W/ref.tsv $N $O/arm-leiden
