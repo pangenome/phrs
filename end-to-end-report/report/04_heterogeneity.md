@@ -161,7 +161,29 @@ Notable patterns: chr16_q (C3) cross-arm is 70% AFR (60/86), consistent with the
 | chr4_q | C1 | 150 kb | 160 kb | 0.014 | Cross shorter |
 | chr10_q | C1 | 145 kb | 135 kb | 0.028 | Cross longer |
 
-**Conclusion.** Length differences confirm structurally distinct subtelomeric haplotype classes. Cross-arm sequences at chr6_p are shorter (100 kb vs 153 kb), while cross-arm sequences at chr9_q are longer (305 kb vs 225 kb), consistent with gain of foreign duplicon content in exchange events. chrX_p (C15) shows the most extreme difference: cross-arm sequences (500 kb) are 25x longer than self (20 kb), because nearly all chrX_p sequences cluster with chrY_p (PAR1 sharing) and the rare "self" haplotypes are truncated. Mefford & Trask (2002, citing Wilkie et al. 1991) reported a "260 kb size difference between the largest and smallest chr16_p subtelomere alleles," with "the longer form accounting for ~30% of alleles."
+**Conclusion.** Length differences confirm structurally distinct subtelomeric haplotype classes. Cross-arm sequences at chr6_p are shorter (100 kb vs 153 kb), while cross-arm sequences at chr9_q are longer (305 kb vs 225 kb), consistent with gain of foreign duplicon content in exchange events. chrX_p (C15) shows the most extreme difference: cross-arm sequences (500 kb) are 25x longer than self (20 kb), because nearly all chrX_p sequences cluster with chrY_p (PAR1 sharing) and the rare "self" haplotypes are truncated. Mefford & Trask (2002, citing Wilkie et al. 1991) reported a "260 kb size difference between the largest and smallest chr16_p subtelomere alleles," with "the longer form accounting for ~30% of alleles." That specific claim is tested in the next section.
+
+### 16p subtelomeric allele-size polymorphism
+
+**What it does.** Tests the claim of Wilkie et al. (1991), repeated by Flint et al. (1997) and Mefford & Trask (2002), that 16p subtelomere alleles differ in size by up to about 260 kb and that the long form accounts for about 30% of alleles.
+
+**How.** We measured the allele size directly as the distance from the 16p telomere (start of the telomere-trimmed 5 Mb flank) to POLR3K, the first unique gene of CHM13 16p (chr16:39,992-47,144), with the first 5 kb of LUC7L, beyond the alpha-globin cluster that Wilkie et al. used as the marker, as a check (`scripts/two_domain/p16_anchor_map.sbatch`: minimap2 2.24 -cx asm5, flanks as queries; per flank and anchor the hit with most matching bases covering >= 90% of the anchor at >= 95% identity on the + strand). We dropped the 3 16p flanks of the 33 ends excluded for assembly errors. `scripts/two_domain/p16_allele_size.py` splits short and long alleles at the widest gap between consecutive sorted sizes inside the 5th-95th percentile range, genotypes the individuals with both haplotypes measured, runs the Hardy-Weinberg exact test (Wigginton et al. 2005), and compares each allele with the PHR length of the same haplotype in the final PHR set.
+
+**Key metrics.** POLR3K placed in 436 of 439 16p flanks (no hit passing the filters in HG01358#2, HG02109#1 and HG02486#2). Distance from the telomere 19.0 to 420.0 kb; the widest gap, 64.6 kb, lies between 108.9 and 173.4 kb. Short alleles: n = 317, median 37.2 kb (19.0-108.9 kb). Long alleles: n = 119, median 220.0 kb (173.4-420.0 kb). Long-allele fraction 27.3%. Class medians differ by 182.8 kb; the largest and smallest alleles differ by 401.0 kb. LUC7L lies a median 143.0 kb beyond POLR3K (CHM13 142.8 kb) and gives the same class in 434 of 434 flanks with both anchors. Individuals with both haplotypes: 203 (short/short 112, short/long 71, long/long 20); heterozygosity 0.350 observed and 0.397 expected, Hardy-Weinberg exact p = 0.11. The PHR length of the same haplotype separates the two classes without error: short alleles carry PHRs of 10-95 kb (median 25 kb), long alleles 160-410 kb (median 210 kb), 436 of 436 on the same side of 128 kb.
+
+| Telomere to POLR3K | Haplotypes |
+|---|---|
+| 0-50 kb | 310 |
+| 50-100 kb | 0 |
+| 100-150 kb | 7 |
+| 150-200 kb | 2 |
+| 200-250 kb | 86 |
+| 250-300 kb | 21 |
+| 300-450 kb | 10 |
+
+**Result.** The 16p subtelomere has two allele classes in the pangenome (7 short alleles lie at 100-109 kb, the others below 50 kb), at the published frequency (27.3% long against about 30%) and at Hardy-Weinberg proportions. The long class is itself variable (173-420 kb to POLR3K), so the size difference depends on which alleles are compared: 183 kb between the class medians and 401 kb between the extremes, which brackets the 260 kb of Wilkie et al. The extra sequence of the long alleles is sequence shared with other chromosome ends: the PHR of a long allele extends a median 210 kb against 25 kb for a short allele.
+
+**Conclusion.** The 16p allele-size polymorphism is confirmed with a direct sequence measure on 436 haplotypes, and the extent of inter-chromosomal sharing (PHR length) is a faithful proxy for it at this locus. An earlier version of this section used the PHR length of the submitted PHR set as the allele size (`scripts/two_domain/16p_allele_polymorphism.py`); the direct measure gives the same classes and frequency.
 
 ### Gene repertoire replacement scoring
 
@@ -297,6 +319,12 @@ The overall Spearman correlation between breakpoint position and median ITS posi
 | `/moosefs/guarracino/HPRCv2/scripts/similarity/test_two_domain_changepoint.py` | Two-domain changepoint + TTAGGG co-localization |
 | `/moosefs/guarracino/HPRCv2/scripts/similarity/extract_rm_ttaggg_subtelomeric.py` | RepeatMasker telomeric annotations |
 | `/moosefs/guarracino/HPRCv2/scripts/similarity/compute_its_breakpoint_coloc.py` | ITS-breakpoint co-localization |
+| `scripts/two_domain/p16_anchor_map.sbatch` | 16p telomere-to-POLR3K and LUC7L distances on the 5 Mb flanks (moosefs) |
+| `scripts/two_domain/p16_allele_size.py` | 16p allele classes, genotypes, Hardy-Weinberg, PHR agreement (in-repo) |
+| `scripts/two_domain/16p_allele_polymorphism.py` | earlier proxy: 16p PHR length as allele size (in-repo) |
+| `scripts/two_domain/graph_block_sharing.py` | Per-node and per-block sharing breadth from the pggb graph (block-length polarity; needs moosefs) |
+| `scripts/two_domain/test_two_domain_block_length.py` | Block-length polarity tests Q1-Q3 (needs moosefs) |
+| `scripts/two_domain/f7501_sharing.py` | f7501 low-copy block: fixed 3q/15q/19p copies, variable copies elsewhere (needs moosefs) |
 
 **Input data:**
 | File | Description |
@@ -313,6 +341,7 @@ The overall Spearman correlation between breakpoint position and median ITS posi
 | `/moosefs/guarracino/HPRCv2/PHR_III/heterogeneity/fst_superpop_matrix.tsv` | Pairwise Fst (5 superpopulations) |
 | `/moosefs/guarracino/HPRCv2/PHR_III/plots/two_domain_test.tsv` | Per-arm Spearman gradient (48 arms) |
 | `/moosefs/guarracino/HPRCv2/PHR_III/plots/two_domain_changepoint.tsv` | Per-arm breakpoint analysis (41 arms) |
+| `data/hprcv2.16p_alleles.tsv` | 16p telomere-to-POLR3K and LUC7L distances, allele class and final-set PHR length per haplotype (439 rows) |
 
 
 ---

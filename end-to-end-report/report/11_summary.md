@@ -56,5 +56,10 @@
     - *Key metrics*: TTAGGG co-localization within 25 kb on 11/19 arms. Breakpoints 10–445 kb.
     - *Conclusion*: Extends the model from the handful of arms originally characterized by FISH to the entire human chromosome complement.
 
+13. **chr16p subtelomeric allele-size polymorphism confirmed with a direct sequence measure.**
+    - *What*: Tests the claim of Wilkie et al. (1991), repeated by Flint et al. (1997) and Mefford & Trask (2002), that 16p alleles differ by up to about 260 kb, with the long form at about 30% of alleles.
+    - *Key metrics*: distance from the 16p telomere to POLR3K in 436 haplotypes: short alleles median 37.2 kb (n = 317), long alleles median 220.0 kb (n = 119, 173-420 kb); long fraction 27.3%; class medians differ by 183 kb and the extremes by 401 kb; 203 individuals at Hardy-Weinberg (exact p = 0.11); the PHR length of the same haplotype gives the same class in 436 of 436.
+    - *Conclusion*: Two allele classes at the published frequency and Hardy-Weinberg proportions; the size difference brackets the 260 kb estimate; the extra sequence of the long allele is sequence shared with other chromosome ends.
+
 ---
 
