@@ -1220,7 +1220,8 @@ Every contact matrix (HG002 and CHM13 Hi-C, HG002 Pore-C and CiFi) was balanced 
 iterative correction (ICE) with cooler, ignoring the main diagonal and the two next to it
 (\texttt{--ignore-diags 2}) \cite{hic3d_imakaev2012}. We built arm-level
 matrices from the balanced values: for two arms we summed the contacts between each pair of their
-regions that lie on different chromosomes (in HG002 the maternal and paternal copies of each arm),
+regions that lie on different sequences of the assembly (in HG002 the maternal and paternal copies of a
+chromosome are different sequences),
 averaged these sums over the region pairs, divided the average by the summed length of the regions of
 the two arms, set the diagonal to zero and divided every value by the largest one. We applied no
 observed/expected normalization. The $B/W$ values, the within/between tests, the Mantel tests and the
