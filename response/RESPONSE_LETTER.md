@@ -479,7 +479,10 @@ We corrected the Methods and Results to state the rule as coded.
 Requiring 3, 6 or 15 chromosomes per window instead of 2 leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs) [FINAL SET].
 We characterize the terminal sequence in a new Results section, where we show that the first 2 kb inside the telomere is the CpG-island TERRA promoter, a copy-variable repeat family shared between ends.
 We repeated the call with repeats masked after the alignment, using the RepeatMasker annotation of each assembly: only alignments that keep 3 kb of unmasked sequence count, and windows with less than 3 kb of unmasked sequence are skipped, so the scan walks through repeat-dense stretches.
-We will report the PHRs and communities with satellites (including TAR1) and interstitial telomeric repeats masked, and with transposable elements also masked [TODO].
+Masking satellites (including TAR1) and interstitial telomeric repeats gives 15,620 PHRs (15,641 unmasked) on the same 41 arms, with a median length of 100 kb (105 kb unmasked).
+Masking transposable elements as well gives 13,946 PHRs on 40 arms, with a median length of 115 kb, and the median PHR keeps 95.8% of its unmasked length.
+Of the 1,696 PHRs lost, 1,628 lie on four ends, 12q (449, all of its PHRs), 13q (446), 7q (423) and 1q (310), whose shared sequence is therefore mostly transposable elements.
+We will report the communities from the masked PHRs [TODO].
 
 **Changes.**
 Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (PHR rule as coded, 5 Mb sentence [TODO]).
