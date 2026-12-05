@@ -451,9 +451,9 @@ Of the 1,084 PHRs that reached 500 kb (of 15,646), 716 are on the acrocentric sh
 The other four end between 500 and 615 kb [FINAL SET].
 Within 500 kb the PHR length is identical in 96.1% of flanks, the 41 arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at 100 kb [FINAL SET].
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
-The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and none of the 31 CHM13 PHRs that make it up reaches 295 kb, so the flank does not censor it [FINAL SET].
+The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and the longest of the 31 CHM13 PHRs that make it up is 295 kb, so the flank does not censor it.
 We keep Fig. 1B as it is, with its legend stating that saturation at 500 kb reflects the input flank size, and we will add the 5 Mb result as a sentence after the PHR length distribution [TODO].
-We will also restrict "walking inward from each telomere until inter-chromosomal similarity disappears" to the ends that do not reach the flank edge [TODO].
+We restricted "walking inward from each telomere until inter-chromosomal similarity disappears" to the 14,531 of 15,641 PHRs that end inside the flank, and we give the 1,110 that reach its edge, 718 on the acrocentric short arms, 388 on Xp and Yp and 4 on other ends, as lower bounds.
 
 *Parameters and their sensitivity.*
 Stopping after one, two or three failed windows instead of four gives 15,624, 15,664 and 15,668 PHRs, and limiting the inward scan to 25 to 400 kb gives 15,668, all on the same 41 arms [FINAL SET].
@@ -1357,3 +1357,4 @@ Line numbers refer to the files as of 2026-12-03.
 15. "Walking inward until similarity disappears".
     `submission/paper.tex` (171) still uses this phrase for all PHRs, although the 5 Mb run (`response/notes/M8_5mb_recall.md`) shows that 1,084 PHRs were cut at the flank edge.
     We marked the change [TODO].
+    Resolved 2026-12-05: paper.tex now restricts the phrase to the 14,531 PHRs that end inside the flank and gives the 1,110 at the edge as lower bounds.
