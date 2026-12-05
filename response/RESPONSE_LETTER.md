@@ -463,7 +463,13 @@ We sketched every 5 kb window of every flank with mash and counted another flank
 Of the 18,826 flanks, both calls find a PHR in 15,668, the k-mer call alone in 413 and the alignment call alone in none [FINAL SET].
 The k-mer PHRs lie on the same 41 arms, plus 5 to 10 kb next to the telomere on 371 chr8q flanks, whose telomeric windows match flanks of chr9, chr16 and chr3, and 10 kb on one chr5p flank [FINAL SET].
 In a mash screen of all 19,195 flanks against each CHM13 chromosome, chr3p ranks last of 48 arms in sharing with another chromosome, chr14q, chr11q, chr2p, chr18q and chr5p rank 41 to 47, and chr8q ranks 31 [FINAL SET].
-We will add per-arm detection power and a comparison with the Ambrosini duplicon annotation [TODO].
+We compared the PHRs with the Ambrosini duplicon annotation (Additional data file 3 of Ambrosini et al. 2007, 1,151 modules and 2,045 aligned duplicons, BLAST at 90% identity or more on repeat-masked 500 kb subtelomere assemblies).
+For each of the 40 ends that the annotation covers outside the pseudoautosomal regions, we measured the sequence that has a duplicon on another subtelomere and the extent of that sequence from the telomere.
+At 95% identity, the identity of our call, 30 ends carry both shared duplicons (3 kb or more) and PHRs, 6 carry neither (2p, 3p, 5p, 8q, 11q and 14q, all PHR-free in our call), no end carries shared duplicons without PHRs, and 4 carry PHRs without shared duplicons (7q, 12q, 13q and 20p).
+Across the 40 ends, the extent of the shared duplicons from the telomere correlates with our median PHR length (Spearman ρ = 0.82).
+Of the four PHR-only ends, Ambrosini et al. report an unsequenced gap next to the telomere of 20p, with a subtelomeric repeat region that hybridization shows to be extensive and to contain large duplicons, and the PHRs of 7q, 12q and 13q are 61 to 71% transposable elements (median), which their repeat-masked search does not align.
+At their own 90% threshold, 2p and 5p also carry 36 and 49 kb of shared duplicons, which fall below 95% identity except for 1.7 kb on 5p.
+We will add per-arm detection power [TODO].
 
 *Recovered fractions of the known systems.*
 At 5 Mb the Xp and Yp PHRs end at a median of 2.44 Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough [FINAL SET].
