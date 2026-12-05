@@ -162,7 +162,7 @@ Methods), and the exception, 6p, reaches a single partner chromosome. The other 
 sequence above this threshold, and the seven arms without PHRs (below) share none in their terminal
 500\,kb even at a single haplotype.
 
-Applying this approach to 465 near-complete assemblies, we identified 15,668
+Applying this approach to 465 near-complete assemblies, we identified 15,641
 PHRs on 41 of the 48 chromosome arms; the remaining seven arms (chr2p, chr3p,
 chr5p, chr8q, chr11q, chr14q, chr18q) contained no PHR under our detection
 criteria. We extracted the 500 kb flank inward from each telomere and aligned the
@@ -180,7 +180,7 @@ length of PAR2 \cite{sexchrompars_bellott2024}.
 \subsection*{Community structure of subtelomeric sharing}
 
 To measure how much sequence chromosome ends share, we built an explicit
-pangenome graph from all 15,668 PHR sequences
+pangenome graph from all 15,641 PHR sequences
 \cite{Garrison2024pggb,pangenome_graphs_unbiased_GarrisonGuarracino2023}. Unlike
 the implicit alignment graph used for the survey, which follows sampled
 alignments on demand, this graph materializes the aligned sequence structure:
@@ -307,6 +307,7 @@ or whether they were amplified in place cannot be decided from presence alone.
 
 If the exchange compartment were a distinct population-genetic entity, cross-arm sequence
 sharing should show population differentiation unlike the rest of the genome. It does not.
+% FINAL SET + LABELS: F_ST below used labels with HG02109 as EAS, HG06807 as EUR and NA21309 as SAS (all AFR, data/hprcv2.sample_superpopulation.tsv); recompute on the final set
 Hudson $F_{ST}$ between AFR and each non-African superpopulation computed on the
 community-restricted arms gives 0.10--0.15 (block-jackknife 95\% CI +0.02 to +0.24 across ten
 arm/community blocks), against matched genome-wide continental values of 0.07--0.15 for the same
@@ -857,9 +858,12 @@ The authors declare no competing interests.
 \subsection*{Whole-genome implicit pangenome survey}
 
 The dataset comprised 464 haplotype-resolved HPRC v2 assemblies from 232
-individuals plus CHM13v2.0, for 465 near-complete assemblies, with
-superpopulation labels assigned at the HPRC individual level
-\cite{hprc_hprcv2_2025,Nurk2022}. For the whole-genome survey we
+individuals plus CHM13v2.0, for 465 near-complete assemblies \cite{hprc_hprcv2_2025,Nurk2022}.
+We took superpopulation labels from the HPRC sample metadata and, for the 29 individuals without one
+there, the population from the International Genome Sample Resource, the HPRC release 2 sample table
+or Genome in a Bottle, assigning the Barbadian (ACB), St.\ Louis African American (ASL) and Maasai
+(MKK) individuals to AFR, the Ashkenazi Jewish HG002 to EUR and the Han Chinese HG005 to EAS
+(70 AFR, 44 AMR, 51 EAS, 31 EUR and 36 SAS individuals). For the whole-genome survey we
 added GRCh38, giving 466 input sequences, and used wfmash v0.23.0~\cite{wfmash}
 (\texttt{-p 95 -P inf}) to align 25,272 sampled ordered target--query
 pairs, representing 11.6\% of the $466^{2}$ possible ordered pairs.
@@ -922,10 +926,12 @@ scaffolds and none as gapless telomere-to-telomere contigs. This left 18,794 fla
 all-against-all alignment and PHR calling.
 
 \subsection*{Alignment, implicit pangenome graph and PHR detection}
-% FINAL SET: 18,826 flanks, 15,668 PHRs, 83.2%, wfmash -F 0.01 (DXYS20 on Xp) to update from the final call (jobs 2926910 -> 2927016)
+% FINAL SET: updated from the final call w500final33.f773342 (scripts/phr-detection/phr_call_summary.py). Still from the submitted set: stop-rule, scan-length and chromosome-count sensitivity, mash call.
 
-We aligned all 18,826 flank sequences all-against-all with wfmash
-v0.23.0~\cite{wfmash} at 95\% minimum identity. Every flank was therefore
+We aligned all 18,794 flank sequences all-against-all with wfmash
+v0.23.0~\cite{wfmash} at 95\% minimum identity, filtering only minimizers that make up more than 1\%
+of the total (\texttt{-F 0.01} instead of the default 0.0002), so that mappings can start in high-copy arrays such as the DXYS20
+minisatellite on Xp. Every flank was therefore
 compared with every other without restricting comparisons to homologous
 chromosomes. We indexed this pairwise alignment set with IMPG v0.4.1 (commit f773342) for direct
 interval queries \cite{pangenome_graphs_impg_IMPG2023}. Starting at each
@@ -936,9 +942,9 @@ chromosomes, which may include its own (so pseudoautosomal Xp/Yp and Xq/Yq,
 aligned only by chrX and chrY, are also detected), at a minimum identity of 95\% and minimum
 output length of 3 kb.
 A PHR runs from the telomere to the last passing window: failed windows that are followed by a
-passing window before the fourth consecutive failure stay in the PHR. In this way 2,136 PHRs bridge
-internal gaps of 5--15\,kb, and 44 PHRs begin with 5 or 10\,kb that failed next to the telomere.
-This defined 15,668 PHRs from the 18,826 retained flanks (83.2\%).
+passing window before the fourth consecutive failure stay in the PHR. In this way 1,956 PHRs bridge
+internal gaps of 5--15\,kb, and 41 PHRs begin with 5 or 10\,kb that failed next to the telomere.
+This defined 15,641 PHRs from the 18,794 retained flanks (83.2\%).
 The arm-level result does not depend on the stopping rule or on the scan length. Stopping after one,
 two or three failed windows gives 15,624, 15,664 and 15,668 PHRs, and limiting the inward scan to
 25--400\,kb gives 15,668, all on the same 41 arms. Requiring 3, 6 or 15 chromosomes per window instead
@@ -1034,7 +1040,7 @@ on another chromosome and the allelic divergence of the end (Spearman, 10,000 pe
 
 \subsection*{Pangenome graph, similarity and community detection}
 
-We extracted the 15,668 called PHR intervals and supplied those sequences as the
+We extracted the 15,641 called PHR intervals and supplied those sequences as the
 input to pggb v0.7.4 (commit 498c5d7, with wfmash v0.23.0, seqwish v0.7.11, smoothxg v0.8.2, odgi v0.9.2, GFAffix v0.2.1 and vg v1.62.0) at 95\% identity, giving an explicit graph with 477,726 nodes and 786,318 edges. We computed all-pairs length-weighted Jaccard similarity from this graph with odgi, giving a $15{,}668 \times
 15{,}668$ matrix
 \cite{Garrison2024pggb,pangenome_graphs_odgi_GuarracinoHeumos2022,andreace2023pangenome,heumos2024nfcore}.

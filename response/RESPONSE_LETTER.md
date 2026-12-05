@@ -695,8 +695,8 @@ We added a population-stratified analysis and a descriptive summary.
 Hudson F_ST between AFR and each non-African superpopulation, computed on the community-restricted arms, is 0.10 to 0.15 (block-jackknife 95% CI +0.02 to +0.24 across ten arm/community blocks), against matched genome-wide continental values of 0.07 to 0.15 for the same superpopulation labels and the same metric (ratios 0.72 to 1.44) [FINAL SET].
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
 Across the ten blocks the AFR-versus-non-African values span -0.08 to +0.35, and they do not track sequence sharing (r = +0.07 between block-mean within-community Jaccard distance and F_ST, ten blocks) [FINAL SET].
-In the descriptive summary, all five superpopulations carry PHRs on the same 41 arms with the same median PHR length of 105 kb [FINAL SET].
-We will add the per-superpopulation table of PHR counts, lengths and community shares as a Supplementary Table [TODO].
+In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table).
+We will add the community shares of each superpopulation to this table [TODO].
 
 **Changes.**
 New Results section "Communities carry ordinary continental population structure".

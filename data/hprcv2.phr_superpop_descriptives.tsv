@@ -1,0 +1,7 @@
+superpopulation	individuals	haplotypes	flanks	phrs	phr_fraction	arms_with_phrs	median_phr_kb	phrs_at_flank_edge
+AFR	70	140	5709	4749	0.832	41	105.0	337
+AMR	44	88	3557	2970	0.835	41	105.0	200
+CHM13	1	1	46	38	0.826	38	135.0	6
+EAS	51	102	4038	3366	0.834	41	105.0	238
+EUR	31	62	2518	2088	0.829	41	105.0	155
+SAS	36	72	2926	2430	0.830	41	105.0	174
