@@ -942,9 +942,12 @@ This defined 15,668 PHRs from the 18,826 retained flanks (83.2\%).
 The arm-level result does not depend on the stopping rule or on the scan length. Stopping after one,
 two or three failed windows gives 15,624, 15,664 and 15,668 PHRs, and limiting the inward scan to
 25--400\,kb gives 15,668, all on the same 41 arms. Requiring 3, 6 or 15 chromosomes per window instead
-of 2 leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs). The 95\% identity, the
-five-alignment minimum and the 5\,kb window are fixed in the stored alignment index and were not
-varied.
+of 2 leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs). On the 18,794 flanks of the final set,
+raising the identity from 95\% to 97\% or 99\% gives 15,613 and 13,824 PHRs (15,641 at 95\%) on 41 and
+40 arms, the 99\% call losing the 445 PHRs of 7q. Requiring 10 alignments per chromosome instead of 5
+gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10\,kb
+on 5p, shared with 11p. The alignments hold no record below 95\% identity, and the 5\,kb window is fixed
+in the stored alignment index.
 
 \subsection*{The terminal CpG island, GC content and annotatability}
 

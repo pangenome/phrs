@@ -478,8 +478,11 @@ As coded, a window passes with at least five alignments from each of at least tw
 We corrected the Methods and Results to state the rule as coded.
 Requiring 3, 6 or 15 chromosomes per window instead of 2 leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs) [FINAL SET].
 We characterize the terminal sequence in a new Results section, where we show that the first 2 kb inside the telomere is the CpG-island TERRA promoter, a copy-variable repeat family shared between ends.
-We have not yet run a repeat-masked PHR call.
-We will mask TAR1, subterminal satellite, interstitial telomeric sequence and transposable elements, repeat the call and the communities, and report how many PHRs and communities survive [TODO].
+We repeated the call with repeats masked after the alignment, so that a window needs 3 kb of unmasked sequence and only alignments that keep 3 kb of unmasked sequence count, using the RepeatMasker annotation of each assembly.
+Masking satellites (including TAR1) and interstitial telomeric repeats gives 15,604 PHRs (15,641 unmasked) on the same 41 arms, with a median length of 100 kb (105 kb unmasked).
+Masking transposable elements as well gives 11,002 PHRs on 39 arms (7q and 12q lost) with a median of 20 kb, so most of the shared sequence beyond the first tens of kb consists of transposable elements, which are part of the duplicated blocks.
+We rebuilt the communities from mash distances of the masked PHRs: against the 15 arm-level communities of the paper, the adjusted Rand index is 0.70 unmasked (also 0.70 for mash on the submitted PHRs, so this is the difference between mash and pggb), 0.65 with satellites and telomeric repeats masked (15 communities) and 0.51 with transposable elements also masked (10 communities on 39 arms).
+We will report the communities from the pggb graphs of the masked PHRs [TODO].
 
 **Changes.**
 Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (PHR rule as coded, 5 Mb sentence [TODO]).
@@ -904,11 +907,16 @@ We tested each threshold that the stored alignments let us vary, and we repeated
   Limiting the inward scan to 25 to 400 kb gives 15,668 PHRs on the same 41 arms, and extending the flank to 5 Mb lengthens only the PHRs on the acrocentric short arms and on Xp and Yp, with the same 41 arms (Referee #1, major point 8) [FINAL SET].
 - At least two chromosomes.
   Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs) [FINAL SET].
-- The 95% identity, the five-alignment minimum and the 5 kb window are fixed in the stored alignment index, and we did not vary them.
+- The 95% identity.
+  On the 18,794 flanks of the final set, raising the identity to 97% or 99% gives 15,613 and 13,824 PHRs (15,641 at 95%), on 41 and 40 arms.
+  The 99% call loses the 445 PHRs of 7q and shortens or removes PHRs on 12q (448 removed), 13q (447) and 17p (325), so these ends share sequence at 95 to 99% identity.
+  The alignments hold no record below 95% identity, so we cannot lower it.
+- Five alignments per chromosome.
+  Requiring 10 alignments instead of 5 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10 kb on 5p, shared with 11p.
+- The 5 kb window is fixed in the stored alignment index, and we did not vary it.
   We repeated the call with mash distances on 5 kb windows, without alignments, and both calls find a PHR in 15,668 flanks, the k-mer call alone in 413 and the alignment call alone in none, on the same 41 arms plus 5 to 10 kb next to the telomere on 371 chr8q flanks [FINAL SET].
 
-The arm count therefore changes with the number of chromosomes required per window and not with the other thresholds we could vary.
-We will decide whether to vary the identity threshold and the five-alignment minimum in the rerun on the final flank set [TODO].
+The arm count therefore stays at 41 under every threshold we varied except two, the number of chromosomes required per window (37 to 40 arms) and a 99% identity (40 arms, 7q lost).
 
 **Changes.**
 Methods "Alignment, implicit pangenome graph and PHR detection" (sensitivity).
