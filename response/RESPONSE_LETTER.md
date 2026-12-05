@@ -490,7 +490,7 @@ We will report the communities from the masked PHRs [TODO].
 
 **Changes.**
 Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (PHR rule as coded, 5 Mb sentence [TODO]).
-Methods "Alignment, implicit pangenome graph and PHR detection" (identity 97% and 99%, 3 and 10 alignments, repeat-masked calls).
+Methods "Alignment, implicit pangenome graph and PHR detection" (identity 97% and 99%, 3 and 10 alignments, repeat-masked calls, recovered fractions of PAR2, 4q/10q and 10p/18p).
 Fig. 1B legend (saturation at 500 kb).
 Methods "Exclusions and flank extraction" (final flank set [FINAL SET]).
 Methods "Alignment, implicit pangenome graph and PHR detection" (rule as coded, failed windows bridged inside a PHR, stopping-rule, scan-length and chromosome-count sensitivity).
