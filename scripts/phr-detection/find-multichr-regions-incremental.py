@@ -54,6 +54,9 @@ def parse_args():
                              'window with fewer than --min-output-length unmasked bp fails without a query, and an impg '
                              'output interval counts only if it keeps at least --min-output-length unmasked bp')
     parser.add_argument('--mask-classes', default=None, help='Comma-separated classes of --mask to use (required with --mask)')
+    parser.add_argument('--masked-window', choices=['fail', 'skip'], default='fail',
+                        help='With --mask, a mostly masked window either fails (counts toward --min-consecutive-stop) or is '
+                             'skipped (neither passes nor fails; it joins the PHR only if a later window passes)')
     parser.add_argument('--verbose', action='store_true',
                         help='Print progress and query counts to stderr')
     return parser.parse_args()
@@ -271,9 +274,12 @@ def process_sequence(seq_name, paf_list, args, seq_lengths=None):
 
     for start, end in all_windows:
         if MASK is not None and (end - start) - masked_bp(seq_name, start, end) < args.min_output_length:
-            chr_counts, chrarm_counts = {}, {}  # window mostly masked: fails without a query
-            with print_lock:
-                mask_stats['windows_failed_masked'] += 1
+            with print_lock:  # window mostly masked: no query; fails, or is skipped (pending, no failure counted)
+                mask_stats[f'windows_{args.masked_window}_masked'] += 1
+            if args.masked_window == 'skip':
+                pending_windows.append({'start': start, 'end': end, 'chrs': set(), 'arms': set()})
+                continue
+            chr_counts, chrarm_counts = {}, {}
         else:
             chr_counts, chrarm_counts = query_impg_window(
                 paf_list, args.impg_index, seq_name, start, end,

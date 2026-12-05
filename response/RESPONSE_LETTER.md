@@ -478,11 +478,8 @@ As coded, a window passes with at least five alignments from each of at least tw
 We corrected the Methods and Results to state the rule as coded.
 Requiring 3, 6 or 15 chromosomes per window instead of 2 leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs) [FINAL SET].
 We characterize the terminal sequence in a new Results section, where we show that the first 2 kb inside the telomere is the CpG-island TERRA promoter, a copy-variable repeat family shared between ends.
-We repeated the call with repeats masked after the alignment, so that a window needs 3 kb of unmasked sequence and only alignments that keep 3 kb of unmasked sequence count, using the RepeatMasker annotation of each assembly.
-Masking satellites (including TAR1) and interstitial telomeric repeats gives 15,604 PHRs (15,641 unmasked) on the same 41 arms, with a median length of 100 kb (105 kb unmasked).
-Masking transposable elements as well gives 11,002 PHRs on 39 arms (7q and 12q lost) with a median of 20 kb, so most of the shared sequence beyond the first tens of kb consists of transposable elements, which are part of the duplicated blocks.
-We rebuilt the communities from mash distances of the masked PHRs: against the 15 arm-level communities of the paper, the adjusted Rand index is 0.70 unmasked (also 0.70 for mash on the submitted PHRs, so this is the difference between mash and pggb), 0.65 with satellites and telomeric repeats masked (15 communities) and 0.51 with transposable elements also masked (10 communities on 39 arms).
-We will report the communities from the pggb graphs of the masked PHRs [TODO].
+We repeated the call with repeats masked after the alignment, using the RepeatMasker annotation of each assembly: only alignments that keep 3 kb of unmasked sequence count, and windows with less than 3 kb of unmasked sequence are skipped, so the scan walks through repeat-dense stretches.
+We will report the PHRs and communities with satellites (including TAR1) and interstitial telomeric repeats masked, and with transposable elements also masked [TODO].
 
 **Changes.**
 Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (PHR rule as coded, 5 Mb sentence [TODO]).
