@@ -1363,9 +1363,9 @@ Line numbers refer to the files as of 2026-12-03.
     The table rows R1-M4, R1-M5 and R1-M8 are also stale against paper.tex (simulation, matched control and alignment-free call now in the paper).
 14. Mouse bouquet wording.
     `submission/paper.tex` (401-403) still reads the mouse result "as proximity between similar subtelomeres in the bouquet", which conflicts with the concession in this letter that chromocenter clustering cannot be excluded for p-arm ends.
-    We marked the change [TODO].
+    We marked the change.
     Resolved 2026-12-03: paper.tex now gives the bouquet or chromocenter clustering.
 15. "Walking inward until similarity disappears".
     `submission/paper.tex` (171) still uses this phrase for all PHRs, although the 5 Mb run (`response/notes/M8_5mb_recall.md`) shows that 1,084 PHRs were cut at the flank edge.
-    We marked the change [TODO].
+    We marked the change.
     Resolved 2026-12-05: paper.tex now restricts the phrase to the 14,531 PHRs that end inside the flank and gives the 1,110 at the edge as lower bounds.
