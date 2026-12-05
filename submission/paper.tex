@@ -379,11 +379,9 @@ sequence-contact concordance as a gradient: strongest for PHR sequence, weaker b
 unique flanking sequence, and weaker again, or not resolvable by proximity ligation, for matched
 non-telomeric duplications - rather than as a property exclusive to PHR sequence.
 A Pore-C contact matrix \cite{Ulahannan2019} ordered by sequence community shows
-the same community block structure after observed/expected inter-chromosomal
-normalization, which accounts for baseline differences in inter-chromosomal
-contact so that broad nuclear-contact biases do not masquerade as community
-structure (Fig.~\ref{fig:fig4}B)
-\cite{hic3d_liebermanaiden2009,hic3d_imakaev2012}.
+the same community block structure (Fig.~\ref{fig:fig4}B), with inter-chromosomal contacts
+of the ICE-balanced matrix \cite{hic3d_imakaev2012} normalized by the length of the PHR
+regions of the two arms (Methods).
 The same within-community enrichment holds in the HG002 CiFi contact map
 \cite{hic3d_cifi2025}.
 Subtelomeric sequence similarity predicts contact between non-homologous mouse chromosome
@@ -810,8 +808,9 @@ The authors declare no competing interests.
     the pangenome graph; \emph{y}, their length-normalized 3D contact at the
     PHRs' exact coordinates in the same HG002 Pore-C map at 20 kb (log scale, zero-contact
     pairs at the axis floor; line, linear fit).
-    \textbf{(B)} HG002 Pore-C contact matrix at 20 kb, ordered by sequence community after
-    observed/expected inter-chromosomal normalization; within-community contacts
+    \textbf{(B)} HG002 Pore-C contact matrix at 20 kb, ordered by sequence community
+    (inter-chromosomal contacts of the ICE-balanced matrix, normalized by PHR region length and scaled
+    to the largest value, Methods); within-community contacts
     are enriched ($B/W = 0.054$, between/within).
     \textbf{(C)} Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST
     T2T assemblies; 20 kb contacts over 1 Mb flanks). Left, one dot per
@@ -1217,7 +1216,15 @@ We report each Spearman correlation as a descriptive measure of how strongly
 similarity tracks contact, not a p-value, because the pairs are not independent
 (the same subtelomere recurs in many pairs).
 
-Community-ordered contact matrices used observed/expected inter-chromosomal normalization \cite{hic3d_liebermanaiden2009,hic3d_imakaev2012}.
+Every contact matrix (HG002 and CHM13 Hi-C, HG002 Pore-C and CiFi) was balanced genome-wide by
+iterative correction (ICE) with cooler, ignoring the main diagonal and the two next to it
+(\texttt{--ignore-diags 2}) \cite{hic3d_imakaev2012}. We built arm-level
+matrices from the balanced values: for two arms we summed the contacts between each pair of their
+regions that lie on different chromosomes (in HG002 the maternal and paternal copies of each arm),
+averaged these sums over the region pairs, divided the average by the summed length of the regions of
+the two arms, set the diagonal to zero and divided every value by the largest one. We applied no
+observed/expected normalization. The $B/W$ values, the within/between tests, the Mantel tests and the
+community-ordered matrices all use these arm-level matrices.
 
 For the community-level contact analysis we classified each inter-chromosomal
 arm pair as within-community or between-community using the arm-level Leiden

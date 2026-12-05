@@ -623,10 +623,11 @@ We do not filter pairs on similarity, so these pairs stay in the panel, and the 
 
 *B/W labelled per assay.*
 In the legend and text we will give each B/W value with its assay, genome, resolution and normalization.
-The 0.054 of Fig. 4B is HG002 Pore-C at 20 kb after observed/expected inter-chromosomal normalization.
+The 0.054 of Fig. 4B is HG002 Pore-C at 20 kb.
 The 0.0280 and 0.0013 of the Results are HG002 Hi-C at 20 kb for PHR windows and flanks, and at 50 kb the values are 0.0267 and 0.0021 [FINAL SET].
 In CHM13 Hi-C at 50 kb they are 0.0706 and 0.0567 [FINAL SET].
-We will state the normalization of the Hi-C B/W values in Methods [TODO].
+All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced contacts between the PHR regions of two arms on different chromosomes, divided by the summed length of the regions and scaled to the largest value.
+The submitted text called this an observed/expected normalization, which was wrong, and we corrected the Results, the Fig. 4B legend and the Methods.
 
 *Pair inclusion.*
 Each point is one unordered pair of the PHR sequences of one genome, because a contact map holds only its own sample.
@@ -864,8 +865,8 @@ The referee is right, and the submitted interpretation was wrong.
 Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0013) show stronger enrichment than the PHR windows (0.0280) at 20 kb in HG002 Hi-C [FINAL SET].
 We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (0.657 for PHR windows against 0.520 for flanks in HG002, 0.656 against 0.522 in CHM13) [FINAL SET].
 We explain the difference between the two statistics in the Results and Methods, and we no longer use the flank comparison to exclude placement errors (Referee #1, major point 4).
-The 0.054 of Fig. 4B comes from a different assay and normalization, HG002 Pore-C at 20 kb after observed/expected inter-chromosomal normalization.
-We will label each B/W value with its assay, genome, resolution and normalization in the text and legends, and state the normalization of the Hi-C values in Methods [FIG4A] [TODO].
+The 0.054 of Fig. 4B comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
+We will label each B/W value with its assay, genome and resolution in the text and legends [FIG4A] [TODO].
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", first paragraph.
