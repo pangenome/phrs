@@ -13,7 +13,7 @@
 #
 # Inputs:
 #   --phr-tsv : per-PHR cross-chromosome involvement file
-#               (default /home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/
+#               (default /home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/
 #                        all-vs-all.p95.id95.len.tsv ; canonical path is
 #                /moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.p95.id95.len.tsv)
 #   --ref-dist: 41/42x42 arm-level reference distance matrix to sanity-check
@@ -45,9 +45,9 @@ get_arg <- function(name, default) {
   if (length(i) == 1 && i < length(args)) args[i + 1] else default
 }
 PHR_TSV  <- get_arg("phr-tsv",
-                    "/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/all-vs-all.p95.id95.len.tsv")
+                    "/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/all-vs-all.p95.id95.len.tsv")
 REF_DIST <- get_arg("ref-dist",
-                    "/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/hic_validation/arm_dist_matrix.tsv")
+                    "/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/hic_validation/arm_dist_matrix.tsv")
 B        <- as.integer(get_arg("B", "1000"))
 SEED     <- as.integer(get_arg("seed", "20260518"))
 OUT_DIR  <- get_arg("out-dir", "/tmp/d_m9_bootstrap")

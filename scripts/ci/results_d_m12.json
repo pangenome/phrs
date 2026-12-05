@@ -189,7 +189,7 @@
         "chrY_q"
       ],
       "arm_dist_matrix": "/home/guarracino/Dropbox/working/Garrison/hprcv2/PHR_III/hic_validation/arm_dist_matrix.tsv",
-      "hic_matrix": "/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/hic_validation/res_50kb/chm13_contact_matrix.tsv"
+      "hic_matrix": "/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/hic_validation/res_50kb/chm13_contact_matrix.tsv"
     }
   },
   "mantel_fisher_z": {

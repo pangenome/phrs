@@ -40,7 +40,7 @@ involvement, and then runs `ape::nj()` plus UPGMA
 The input path is parameterized as `--phr-tsv`. The default in the script is:
 
 ```text
-/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/all-vs-all.p95.id95.len.tsv
+/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/all-vs-all.p95.id95.len.tsv
 ```
 
 with the canonical moosefs path documented in the header as:

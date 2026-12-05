@@ -143,7 +143,7 @@ actually quotes.
     (Feb 2026; 42 × 42 arms)
   - `/home/guarracino/Dropbox/working/Garrison/hprcv2/PHR_III/hic_validation/hg002_contact_matrix.tsv`
     (Feb 2026; 48 × 48 arms, 42 common with arm_dist)
-  - `/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/hic_validation/res_50kb/chm13_contact_matrix.tsv`
+  - `/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/hic_validation/res_50kb/chm13_contact_matrix.tsv`
     (Feb 2026; 48 × 48 arms, 42 common)
 * **Method.** Spearman rank correlation on the off-diagonal upper-triangle
   pairs of two symmetric matrices (arm-level Jaccard **similarity** = 1 −

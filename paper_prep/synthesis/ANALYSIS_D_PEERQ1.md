@@ -199,7 +199,7 @@ At time of writing (worker `.wg-worktrees/agent-207`,
 local copy of the `.allValidPairs` files. The only Hi-C contact data
 available locally were:
 
-- `/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/HiC/CHM13.mcool` (342 MB; resolutions 10/50/100/160/640 kb);
+- `/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/HiC/CHM13.mcool` (342 MB; resolutions 10/50/100/160/640 kb);
 - `/home/guarracino/Dropbox/working/Garrison/hprcv2/submission_Randiak/data/HG002.mcool` (42 MB; resolutions 10/20/40/80/160 kb; HiC-Pro config `MIN_MAPQ = 0`, `RM_MULTI = 1` — already a multi-mapper-removed run with a different binning grid and different PHR coordinates from v5).
 
 Neither file is the v5 random-placement mcool, neither file ships at the

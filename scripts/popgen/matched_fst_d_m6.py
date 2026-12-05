@@ -63,7 +63,7 @@ P_THRESHOLD = 0.05
 # Default location: local Dropbox mirror of moosefs PHR_III.
 DEFAULT_INPUT_CANDIDATES = [
     "/moosefs/guarracino/HPRCv2/PHR_III/heterogeneity/cross_arm_superpop_enrichment.tsv",
-    "/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/heterogeneity/cross_arm_superpop_enrichment.tsv",
+    "/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/heterogeneity/cross_arm_superpop_enrichment.tsv",
 ]
 
 # Published 1000 Genomes Project Hudson F_ST baselines for the same five

@@ -51,7 +51,7 @@ FIG_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 15-community arm-level Leiden partition (k=15) for HPRCv2 41 signal-bearing
 # subtelomeric arms.  Recovered from
-# /home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/enrichment/community_summary_table.tsv
+# /home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/enrichment/community_summary_table.tsv
 # (Dropbox-vendored copy of the canonical
 # hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv).
 # Arm naming convention: chrN<p|q>.  41 arms total (acrocentric q-arms and most

@@ -25,7 +25,7 @@ suppressPackageStartupMessages({
 
 ARM_DIST_TSV  <- "/home/guarracino/Dropbox/working/Garrison/hprcv2/PHR_III/hic_validation/arm_dist_matrix.tsv"
 HG002_HIC_TSV <- "/home/guarracino/Dropbox/working/Garrison/hprcv2/PHR_III/hic_validation/hg002_contact_matrix.tsv"
-CHM13_HIC_TSV <- "/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/hic_validation/res_50kb/chm13_contact_matrix.tsv"
+CHM13_HIC_TSV <- "/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/hic_validation/res_50kb/chm13_contact_matrix.tsv"
 
 PEDIGREE_NUM <- 494L
 PEDIGREE_DEN <- 538L

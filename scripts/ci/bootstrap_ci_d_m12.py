@@ -65,7 +65,7 @@ from scipy.stats import spearmanr
 
 ARM_DIST_TSV = "/home/guarracino/Dropbox/working/Garrison/hprcv2/PHR_III/hic_validation/arm_dist_matrix.tsv"
 HG002_HIC_TSV = "/home/guarracino/Dropbox/working/Garrison/hprcv2/PHR_III/hic_validation/hg002_contact_matrix.tsv"
-CHM13_HIC_TSV = "/home/guarracino/Desktop/Garrison/HPRCv2/PHR_III/hic_validation/res_50kb/chm13_contact_matrix.tsv"
+CHM13_HIC_TSV = "/home/guarracino/Desktop/Dropbox-ASU/Garrison/HPRCv2/PHR_III/hic_validation/res_50kb/chm13_contact_matrix.tsv"
 
 # Pedigree within-Leiden numerator/denominator from
 # end-to-end-report/report/14_pedigree_recombination.md.
