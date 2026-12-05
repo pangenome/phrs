@@ -20,10 +20,11 @@
 # lock) and checks the copy against FA_GZ.md5 (md5sum of FA_GZ) and cmp for the rest; later tasks on that node read
 # from L, so moosefs serves one 25 GB read per node instead of one per task.
 # --extra "ARGS" (optional): more wfmash arguments after -p 95 (e.g. "-F 0.01"), logged.
-# usage: sbatch --array=1-N%M flank5mb_wfmash_split.sbatch --flanks FA_GZ --targets TXT --parts K --parallel P --out-dir DIR [--stage L] [--extra ARGS]
+# --queries TXT (optional): query names (default every name of FA_GZ.fai), split round-robin into the K lists.
+# usage: sbatch --array=1-N%M flank5mb_wfmash_split.sbatch --flanks FA_GZ --targets TXT --parts K --parallel P --out-dir DIR [--stage L] [--extra ARGS] [--queries TXT]
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-while [ $# -gt 0 ]; do case $1 in --flanks) FA=$2;; --targets) TG=$2;; --parts) K=$2;; --parallel) P=$2;; --out-dir) O=$2;; --stage) L=$2;; --extra) X=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
+while [ $# -gt 0 ]; do case $1 in --flanks) FA=$2;; --targets) TG=$2;; --parts) K=$2;; --parallel) P=$2;; --out-dir) O=$2;; --stage) L=$2;; --extra) X=$2;; --queries) Q=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in FA TG K P O SLURM_ARRAY_TASK_ID; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
 WF=/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin/wfmash; BGZ=$(ls -d /gnu/store/*htslib-1.19*/bin/bgzip | head -1)
@@ -50,8 +51,9 @@ if [ -n "${L:-}" ]; then
 fi
 N=${SLURM_CPUS_PER_TASK:-16}; T=$((N / P)); [ $((T * P)) -eq $N ] || { echo "ERROR $N cores not divisible by P $P"; exit 2; }
 mkdir -p /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/wfsplit.XXXX); trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
-cut -f1 $FA.fai | awk -v k=$K -v w=$W '{print > (w "/q" (NR - 1) % k ".txt")}'
-log "target $SEQ ($LEN bp), queries $(wc -l < $FA.fai) flanks in $K lists ($(wc -l $W/q*.txt | head -$K | awk '{printf "%s ", $1}')), $P at a time with $T threads, host $(hostname), $($WF --version 2>&1 | head -1), node free memory $(free -g | awk '/Mem/ {print $7}') GB"
+if [ -n "${Q:-}" ]; then awk 'NR == FNR {f[$1]; next} !($1 in f) {print "ERROR query not in fai: " $1; e = 1} END {exit e}' <(cut -f1 $FA.fai) $Q; QS=$Q; else cut -f1 $FA.fai > $W/allq.txt; QS=$W/allq.txt; fi
+awk -v k=$K -v w=$W '{print > (w "/q" (NR - 1) % k ".txt")}' $QS
+log "target $SEQ ($LEN bp), queries ${Q:-all of $FA.fai}: $(cat $W/q*.txt | wc -l) flanks in $K lists ($(wc -l $W/q*.txt | head -$K | awk '{printf "%s ", $1}')), $P at a time with $T threads, host $(hostname), $($WF --version 2>&1 | head -1), node free memory $(free -g | awk '/Mem/ {print $7}') GB"
 X=${X:-}; log "extra wfmash arguments: '${X}'"
 export WF TM FA SEQ W T X
 seq 0 $((K - 1)) | xargs -P $P -I{} bash -c 'set -euo pipefail; $TM -v -o $W/q{}.time $WF -p 95 $X --target-prefix "$SEQ" -A $W/q{}.txt -t $T $FA --quiet > $W/q{}.paf'
