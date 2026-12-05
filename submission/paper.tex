@@ -948,6 +948,13 @@ raising the identity from 95\% to 97\% or 99\% gives 15,613 and 13,824 PHRs (15,
 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10\,kb
 on 5p, shared with 11p. The alignments hold no record below 95\% identity, and the 5\,kb window is fixed
 in the stored alignment index.
+We also masked repeats after the alignment, with the RepeatMasker annotation of each assembly: an
+alignment counts only if it keeps 3\,kb of unmasked sequence, and a window with less than 3\,kb of
+unmasked sequence is skipped. Masking satellites, including TAR1, and interstitial telomeric repeats
+gives 15,620 PHRs on the same 41 arms. Masking transposable elements as well gives 13,946 PHRs on 40
+arms. Of the 1,696 PHRs lost, 1,628 lie on 12q, 13q, 7q and 1q, where transposable elements cover a
+median of 61--74\% of the PHR (49\% in the PHRs that remain), and 1,270 of the 1,696 keep no window
+with 3\,kb of unmasked sequence, so the masked call has almost nothing left to test on these ends.
 
 \subsection*{The terminal CpG island, GC content and annotatability}
 
