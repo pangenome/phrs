@@ -467,7 +467,7 @@ We compared the PHRs with the Ambrosini duplicon annotation (Additional data fil
 For each of the 40 ends that the annotation covers outside the pseudoautosomal regions, we measured the sequence that has a duplicon on another subtelomere and the extent of that sequence from the telomere.
 At 95% identity, the identity of our call, 30 ends carry both shared duplicons (3 kb or more) and PHRs, 6 carry neither (2p, 3p, 5p, 8q, 11q and 14q, all PHR-free in our call), no end carries shared duplicons without PHRs, and 4 carry PHRs without shared duplicons (7q, 12q, 13q and 20p).
 Across the 40 ends, the extent of the shared duplicons from the telomere correlates with our median PHR length (Spearman ρ = 0.82).
-Of the four PHR-only ends, Ambrosini et al. report an unsequenced gap next to the telomere of 20p, with a subtelomeric repeat region that hybridization shows to be extensive and to contain large duplicons, and the PHRs of 7q, 12q and 13q are 61 to 71% transposable elements (median), which their repeat-masked search does not align.
+Of the four PHR-only ends, Ambrosini et al. report an unsequenced gap next to the telomere of 20p, with a subtelomeric repeat region that hybridization shows to be extensive and to contain large duplicons, and on 7q, 12q and 13q the PHRs that transposable-element masking removes (423 of 445, 449 of 449 and 446 of 449) are 61 to 71% transposable elements (medians), which their repeat-masked search does not align.
 At their own 90% threshold, 2p and 5p also carry 36 and 49 kb of shared duplicons, which fall below 95% identity except for 1.7 kb on 5p.
 We will add per-arm detection power [TODO].
 
