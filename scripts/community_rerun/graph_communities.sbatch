@@ -36,7 +36,9 @@ $R $DC --similarity $T --organism human --level sequence --k-nn 50 --k-nn-scan 1
   --resolution-min 0.1 --resolution-max 3.0 --resolution-step 0.1 --output-prefix $O/seq
 rm $T; log "removed $T"
 log "arm-level Leiden, 1,000 seeds"
-$R $SD/arm_leiden_seeds.R $O/arm.dist_matrix.tsv $S/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv 1000 $O/arm-leiden
+awk -F'\t' 'NR == FNR {if (FNR > 1) m[$1]; next} FNR == 1 || ($1 in m)' $O/arm.dist_matrix.tsv $S/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv > $O/arm-leiden.reference.tsv
+log "paper arms without PHRs in this graph (left out of the seed reference): $(awk -F'\t' 'NR == FNR {if (FNR > 1) m[$1]; next} FNR > 1 && !($1 in m) {printf "%s ", $1}' $O/arm.dist_matrix.tsv $S/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv)"
+$R $SD/arm_leiden_seeds.R $O/arm.dist_matrix.tsv $O/arm-leiden.reference.tsv 1000 $O/arm-leiden
 log "comparisons"
 cmp () { log "compare $1 vs $2"; $PY $SD/compare_partitions.py $1 $2 "$3"; }
 cmp $O/arm.arm-leiden.communities.tsv $S/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv "arm Leiden: new graph vs paper"
