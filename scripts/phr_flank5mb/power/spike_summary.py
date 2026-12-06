@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """R1-M8 detection power: summary of one spiked condition. For each target flank the insert covers distances [P, P + L) from the
 telomere, with P = 0 for --mode telomere and P = the PHR length in the final call for --mode after_phr.
-A target is detected fully when its PHR in the spiked call reaches P + L - 5000 (window granularity), partly when its PHR is
-longer than P. Prints counts and the median, minimum and maximum of (PHR - P) / L over the targets.
+A target is detected partly when its PHR in the spiked call is longer than P, fully when it is also at least P + L - 5000
+(window granularity). Prints counts and the median, minimum and maximum of (PHR - P) / L over the targets.
 usage: spike_summary.py INSERT_TSV TARGETS_TXT CALLS_TSV MODE LABEL"""
 import csv, statistics as st, sys
 ins_f, tg_f, calls_f, mode, lab = sys.argv[1:6]
@@ -17,5 +17,5 @@ for t in tg:
     r = ins[t]; L = int(r["insert_end"]) - int(r["insert_start"])
     if L <= 0: sys.exit(f"FATAL {t}: insert length {L}")
     P = int(r["phr_length_final"]) if mode == "after_phr" else 0
-    full += ln[t] >= P + L - 5000; part += ln[t] > P; frac.append((ln[t] - P) / L)
+    full += ln[t] > P and ln[t] >= P + L - 5000; part += ln[t] > P; frac.append((ln[t] - P) / L)
 print(f"{lab}\ttargets {len(tg)}\tfull {full}\tpartly {part}\tmedian (PHR - P) / L {st.median(frac):.3f}\tmin {min(frac):.3f}\tmax {max(frac):.3f}")
