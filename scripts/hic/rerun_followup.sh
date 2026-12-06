@@ -7,7 +7,7 @@
 # 2026-11-26 ran it so, and corrected_res_stats.sbatch (50 and 20 kb) ran after them on the mq0 matrices.
 # usage: bash rerun_followup.sh porec|cifi [RERUN_DIR (default simhic/rerun_mapq/ASSAY)] [TAG for the output names]
 set -euxo pipefail
-AS=$1; RD=${2:-}; TG=${3:-}; Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic; HC=/moosefs/guarracino/HPRCv2/PHR_III/HiC; A=/moosefs/guarracino/HPRCv2/PHR_III/analysis/human/community_based/50000bp
+AS=$1; RD=${2:-}; TG=${3:-}; Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; HC=/moosefs/guarracino/HPRCv2/PHR_III/HiC; A=${SIMA:-/moosefs/guarracino/HPRCv2/PHR_III/analysis/human/community_based}/50000bp
 PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3; R=${RD:-$Q/rerun_mapq/$AS}; FAI=$HC/HG002/HG002.fa.gz.fai; SM=HG002_$AS
 $PY $Q/compare_cool.py $R/mq1/$AS.mcool $HC/HG002/${AS}_output/$AS.mcool
 for mq in 1 0; do for r in 50000 20000; do bash $Q/contact_stats.sbatch --sample $SM --matrix $R/mq$mq/$AS.mcool --resolution $r --fai $FAI --out $R/stats_mq${mq}_$r; done; done

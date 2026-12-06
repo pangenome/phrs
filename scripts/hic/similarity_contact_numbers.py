@@ -156,7 +156,11 @@ ev = collections.defaultdict(list)
 for l in open(f"{S}/sim_log_lines.tsv"):
     k, t = l.rstrip("\n").split("\t", 1)
     if t.startswith("evaluate:") and "of another arm" in t: ev[k].append(float(re.search(r"of another arm \d+ \(([0-9.]+)\)", t).group(1)))  # order: --min-mapq 1, then 0
-for lab, cl, re_ in (("Pore-C (unique = --min-mapq 1, then 0)", "simporec.2882915", "wsim_porec.2889814"), ("CiFi", "simcifi.2882916", None)):
+def job(n):  # sim_log_lines.tsv key (log name <job name>.<job ID>) of the one simulation job named n
+    k = [x for x in ev if x.rsplit(".", 1)[0] == n]
+    if len(k) != 1: sys.exit(f"FATAL {len(k)} logs of job {n} in sim_log_lines.tsv: {k}")
+    return k[0]
+for lab, cl, re_ in (("Pore-C (unique = --min-mapq 1, then 0)", job("simporec"), job("wsim_porec")), ("CiFi", job("simcifi"), None)):
     rows.append([lab, pc(ev[cl][1]), pc(ev[re_][1]) if re_ else "", pc(ev[cl][0], 2), pc(ev[re_][0], 2) if re_ else "", ""])
 table(["simulation", "all reads, clean", "all reads, realistic", "unique, clean", "unique, realistic", "pairs passing MAPQ >= 1 / >= 2 (realistic Hi-C)"], rows)
 mis = collections.defaultdict(float)  # mean of the two directional rates of an unordered pair of ends on different arms

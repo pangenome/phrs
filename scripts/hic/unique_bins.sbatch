@@ -13,8 +13,10 @@
 set -euxo pipefail
 SD=$1; O=$2; [ -e $O ] && { echo "ERROR $O exists"; exit 1; }; mkdir -p $O
 log () { echo "[$(date -Is)] $*"; }
-B=/moosefs/guarracino/HPRCv2/PHR_III; HC=$B/HiC; Q=$B/simhic; A=$B/analysis/human/community_based/50000bp
+B=/moosefs/guarracino/HPRCv2/PHR_III; HC=$B/HiC; Q=${SIMQ:-$B/simhic}; A=${SIMA:-$B/analysis/human/community_based}/50000bp
 PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
+CALLS=${PHR_TSV:-$SD/all-vs-all.1Mb.p95.id95.len.tsv}; DIST=${ARM_DIST:-$SD/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv}  # PHR calls and arm distances: the environment of the run (contact_stats.sbatch names), else the copies in SD
+log "Q $Q; A $A; calls $CALLS ($(md5sum < $CALLS | cut -c1-32)); arm distances $DIST ($(md5sum < $DIST | cut -c1-32))"
 log "host $(hostname); script md5 $(md5sum < $SD/unique_bins_contacts.py | cut -c1-32)"
 for T in 0.01 0.05; do
 $PY $SD/unique_bins_contacts.py --reads $Q/null_wprof_pk40/eval.reads.tsv --pairs $Q/null_wprof_pk40/sim.allValidPairs --res 50000 \
@@ -37,8 +39,8 @@ for v in all unique; do
     C="$C $n=$O/$g.t$T.$n.$v.tsv"
   done
   [ -n "$C" ] || { log "t$T $v: no contact map left for the Mantel"; continue; }
-  $PY $SD/contact_controls_r3m3.py --dist $SD/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv --contact $C --cytobands $SD/chm13v2.0_cytobands_allchrs.bed \
-    --calls $SD/all-vs-all.1Mb.p95.id95.len.tsv --perm 10000 --inter --out $O/mantel.t$T.$v.tsv > $O/mantel.t$T.$v.txt 2>&1
+  $PY $SD/contact_controls_r3m3.py --dist $DIST --contact $C --cytobands $SD/chm13v2.0_cytobands_allchrs.bed \
+    --calls $CALLS --perm 10000 --inter --out $O/mantel.t$T.$v.tsv > $O/mantel.t$T.$v.txt 2>&1
   log "mantel t$T $v: $(grep -P '\tmantel\tall\t' $O/mantel.t$T.$v.tsv | cut -f1,4,5,6,7 | tr '\n' ' ')"
 done
 done

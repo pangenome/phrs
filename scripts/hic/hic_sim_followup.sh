@@ -7,7 +7,7 @@
 # usage: bash hic_sim_followup.sh HG002|CHM13 SIMDIR TAG
 set -euxo pipefail
 SM=$1; D=$2; T=$3; s=$(echo $SM | tr A-Z a-z)
-Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic; HC=/moosefs/guarracino/HPRCv2/PHR_III/HiC; A=/moosefs/guarracino/HPRCv2/PHR_III/analysis/human/community_based/50000bp
+Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; HC=/moosefs/guarracino/HPRCv2/PHR_III/HiC; A=${SIMA:-/moosefs/guarracino/HPRCv2/PHR_III/analysis/human/community_based}/50000bp
 PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3; DOM=$Q/${s}_null.domains.tsv; FAI=$HC/$SM/$SM.fa.gz.fai
 $PY $Q/sim_hic_rates.v2.py $D/sim.allValidPairs $D/eval.reads.tsv $D/rates_by_mapq.tsv
 for r in 50000 20000; do bash $Q/contact_stats.sbatch --sample $SM --matrix $D/sim.mcool --resolution $r --fai $FAI --out $D/stats_$r; done

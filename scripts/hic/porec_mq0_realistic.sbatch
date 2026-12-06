@@ -10,7 +10,7 @@
 # usage: sbatch porec_mq0_realistic.sbatch   (run in simhic; output names end in _wprof, new)
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic; HC=/moosefs/guarracino/HPRCv2/PHR_III/HiC; A=/moosefs/guarracino/HPRCv2/PHR_III/analysis/human/community_based/50000bp
+Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; HC=/moosefs/guarracino/HPRCv2/PHR_III/HiC; A=${SIMA:-/moosefs/guarracino/HPRCv2/PHR_III/analysis/human/community_based}/50000bp
 PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3; R=$Q/rerun_mapq/porec_v2; S=$Q/porec_null_wprof
 for f in $Q/calib/hg002_porec_mq0_v2_wprof.summary.tsv $Q/corrected_res/hg002_porec_mq0_wprof; do [ -e $f ] && { echo "ERROR $f exists"; exit 1; }; done
 echo "[$(date -Is)] host $(hostname); real $R/mq0/porec.mcool; sim $S/sim.mq0.mcool"

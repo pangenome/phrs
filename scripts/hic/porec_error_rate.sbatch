@@ -16,7 +16,7 @@ for v in AS NR RK O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }
 PF=${PF:-}
 log () { echo "[$(date -Is)] $*"; }
 export PATH=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin:$PATH
-B=/moosefs/guarracino/HPRCv2; H=$B/PHR_III/HiC/HG002; Q=$B/PHR_III/simhic; N=${SLURM_CPUS_PER_TASK:?}
+B=/moosefs/guarracino/HPRCv2; H=$B/PHR_III/HiC/HG002; Q=${SIMQ:-$B/PHR_III/simhic}; N=${SLURM_CPUS_PER_TASK:?}
 case $AS in
   porec) EZ=NlaIII; PR=map-ont; SITE=CATG; ER="0.005 0.0025 0.0025"; IN=$B/data/PoreC/HG002/HG002_1_Dorado_v4_R1041_PoreC_400bps_sup.fastq.gz;;
   cifi)  EZ=DpnII; PR=map-hifi; SITE=GATC; ER="0.0005 0.00025 0.00025"; IN=$B/data/CiFi/HG002/HG002_DpnII_CiFi.HiFi_v3.0_hifi_reads.bam;;

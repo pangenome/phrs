@@ -14,7 +14,7 @@ F=1
 while [ $# -gt 0 ]; do case $1 in --sample) SM=$2;; --domains) DOM=$2;; --sim) SIM=$2;; --real) REAL=$2;; --fai) FAI=$2;; --out) O=$2;; --factor) F=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in SM DOM SIM REAL FAI O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
-Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic; E=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin
+Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; E=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin
 [ -e $O ] && { echo "ERROR $O exists"; exit 1; }; mkdir -p $O /scratch/$USER/tmp/phrs
 W=$(mktemp -d /scratch/$USER/tmp/phrs/corrres.XXXX); trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
 log "host $(hostname); sample $SM; sim $SIM; real $REAL; out $O; factor $F"

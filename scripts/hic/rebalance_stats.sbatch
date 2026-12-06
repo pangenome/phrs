@@ -14,7 +14,7 @@ BA=""
 while [ $# -gt 0 ]; do case $1 in --sample) SM=$2;; --mcool) MC=$2;; --fai) FAI=$2;; --domains) DOM=$2;; --balance-args) BA=$2;; --out) O=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in SM MC FAI DOM O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
-Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic; C=/moosefs/guarracino/condatools/hicexplorer/3.7.4/bin/cooler; PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
+Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; C=/moosefs/guarracino/condatools/hicexplorer/3.7.4/bin/cooler; PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
 [ -e $O ] && { echo "ERROR $O exists"; exit 1; }; mkdir -p $O /scratch/$USER/tmp/phrs
 W=$(mktemp -d /scratch/$USER/tmp/phrs/rebal.XXXX); trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
 log "host $(hostname); sample $SM; mcool $MC; balance args '$BA'; $($C --version)"

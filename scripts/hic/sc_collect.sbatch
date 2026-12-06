@@ -15,7 +15,7 @@
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
 O=$1; [ -e $O ] && { echo "ERROR $O exists"; exit 1; }; mkdir -p $O/global_test $O/errrate
-B=/moosefs/guarracino/HPRCv2/PHR_III; Q=$B/simhic; M=$B/matched_sd; A=$B/analysis/human/community_based; HC=$B/HiC
+B=/moosefs/guarracino/HPRCv2/PHR_III; Q=${SIMQ:-$B/simhic}; M=$B/matched_sd; A=${SIMA:-$B/analysis/human/community_based}; HC=$B/HiC
 PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
 log () { echo "[$(date -Is)] $*"; }
 g () { [ -e "$2" ] || { echo "ERROR missing $2"; exit 1; }; cp "$2" $O/global_test/$1.global_test.tsv; }
@@ -37,12 +37,13 @@ for d in $Q/errrate* ; do if [ -e $d/rates.tsv ]; then cp $d/rates.tsv $O/errrat
 log "copied $(ls $O/global_test | wc -l) global tests, $(ls $O/errrate | wc -l) error-rate tables"
 for f in chm13_hic_50000 chm13_hic_mapq2_50000; do cp $M/contacts/$f.pairs.tsv $O/sd_$f.pairs.tsv; done
 cp $(ls $M/pggb_chm13_cen/*.smooth.final.similarity.tsv.gz) $O/sd_graph_chm13.similarity.tsv.gz
-cp $Q/logs/rerun_cifi.2887441.log.filtered $O/rerun_cifi.log.filtered
-grep -h 'differing pixels' $Q/logs/rerun_followup_cifi.2887971.log | grep -v '^+' > $O/rerun_cifi.compare.txt
+# log names carry job IDs: SC_* in the environment for a rerun, else the 2026-11 jobs
+cp ${SC_LOG_RERUN_CIFI:-$Q/logs/rerun_cifi.2887441.log.filtered} $O/rerun_cifi.log.filtered
+grep -h 'differing pixels' ${SC_LOG_FU_CIFI:-$Q/logs/rerun_followup_cifi.2887971.log} | grep -v '^+' > $O/rerun_cifi.compare.txt
 # simulate / evaluate lines of every simulation (logs named in the md sections 6 and 9)
-for L in simhic.2882447 simhic13b.2887477 simporec.2882915 simcifi.2882916 wsim_hg002.2889804 wsim_chm13.2889810 wsim_porec.2889814; do
+for L in ${SC_SIM_LOGS:-simhic.2882447 simhic13b.2887477 simporec.2882915 simcifi.2882916 wsim_hg002.2889804 wsim_chm13.2889810 wsim_porec.2889814}; do
   grep -h -E '^(simulate|evaluate|profiles)|min-mapq [01]:|HiC-Pro done' $Q/logs/$L.log | grep -v '^+' | sed "s/^/$L\t/"; done > $O/sim_log_lines.tsv
-grep -h -E '^total [0-9]+; MAPQ' $Q/logs/mapqHG002.2882731.log $Q/logs/mapqCHM13.2882732.log | grep -v '^+' > $O/mapq_filter_counts.txt
+grep -h -E '^total [0-9]+; MAPQ' ${SC_MAPQ_LOGS:-$Q/logs/mapqHG002.2882731.log $Q/logs/mapqCHM13.2882732.log} | grep -v '^+' > $O/mapq_filter_counts.txt
 log "$(wc -l < $O/sim_log_lines.tsv) simulation log lines; MAPQ filter counts: $(cat $O/mapq_filter_counts.txt | tr '\n' ' ')"
 $PY - $O $M $HC $Q <<'PY'
 import collections, gzip, statistics, sys

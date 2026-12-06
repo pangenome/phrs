@@ -14,7 +14,7 @@ while [ $# -gt 0 ]; do case $1 in --sample) SM=$2;; --fastq) FQ=$2;; --read-len)
 for v in SM FQ RL NR ER O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 PF=${PF:-}; MT=${MT:-1}; SK=${SK:-0}
 log () { echo "[$(date -Is)] $*"; }
-Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic; H=/moosefs/guarracino/HPRCv2/PHR_III/HiC/$SM; SIF=/moosefs/guarracino/sifs/hicpro-latest.simg
+Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; H=/moosefs/guarracino/HPRCv2/PHR_III/HiC/$SM; SIF=/moosefs/guarracino/sifs/hicpro-latest.simg
 E=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin; N=${SLURM_CPUS_PER_TASK:?}; s=$(echo $SM | tr A-Z a-z)
 [ -e $O ] && { echo "ERROR $O exists"; exit 1; }; mkdir -p $O /scratch/$USER/tmp/phrs
 W=$(mktemp -d /scratch/$USER/tmp/phrs/errrate.XXXX); trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT

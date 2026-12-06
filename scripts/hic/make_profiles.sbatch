@@ -18,7 +18,7 @@ trap 'echo "exit status $? at line ${LINENO}"' EXIT
 while [ $# -gt 0 ]; do case $1 in --assay) AS=$2;; --sample) SM=$2;; --files) FS=$2;; --every) K=$2;; --out) O=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in AS SM FS K O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
-E=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin; Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic; H=/moosefs/guarracino/HPRCv2/PHR_III/HiC/$SM
+E=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin; Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; H=/moosefs/guarracino/HPRCv2/PHR_III/HiC/$SM
 SIF=/moosefs/guarracino/sifs/hicpro-latest.simg; HP=/usr/local/anaconda/envs/HiC-Pro_v3.0.0/bin; N=${SLURM_CPUS_PER_TASK:?}
 [ -e $O ] && { echo "ERROR $O exists"; exit 1; }; mkdir -p $(dirname $O) /scratch/$USER/tmp/phrs
 W=$(mktemp -d /scratch/$USER/tmp/phrs/prof.XXXX); trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT

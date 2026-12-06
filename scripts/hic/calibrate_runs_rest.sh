@@ -2,7 +2,7 @@
 # Rest of calibrate_runs.sh after its run stopped at hg002_hic_mapq2 (an end without simulated cis contacts, now handled
 # by calibrate_artefact.py): Hi-C MAPQ >= 2 (sim MAPQ >= 2 mcools already built by calibrate_runs.sh), Pore-C and CiFi.
 set -euxo pipefail
-Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic; HC=/moosefs/guarracino/HPRCv2/PHR_III/HiC; A=/moosefs/guarracino/HPRCv2/PHR_III/analysis/human/community_based/50000bp
+Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; HC=/moosefs/guarracino/HPRCv2/PHR_III/HiC; A=${SIMA:-/moosefs/guarracino/HPRCv2/PHR_III/analysis/human/community_based}/50000bp
 PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3; O=$Q/calib
 run () { $PY $Q/calibrate_artefact.py $Q/$1 $Q/$2 $3 $A/$4 $O/$5; }
 run hg002_null.domains.tsv null_pk40/sim.mapq2.mcool $Q/mapq/HG002.mapq2.mcool hg002_phr_pair_correlation.tsv hg002_hic_mapq2
