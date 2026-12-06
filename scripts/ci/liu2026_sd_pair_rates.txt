@@ -1,0 +1,12 @@
+pairs 4762 (skipped without both rates 0); CHM13 PHR intervals 38
+clusters 1094
+both: pairs 114, clusters 1, median rate 4.890e-09, median pDist 0.0198
+one: pairs 122, clusters 4, median rate 3.635e-09, median pDist 0.0300
+none_end: pairs 43, clusters 26, median rate 3.070e-09, median pDist 0.0681
+none_interstitial: pairs 4483, clusters 1073, median rate 2.750e-09, median pDist 0.0722
+one - none_end: observed 5.650e-10, 95% cluster-bootstrap interval -1.944e-09 to 1.282e-08, one-sided p 0.1 (9819 of 9999 replicates with both groups)
+none_end - none_interstitial: observed 3.195e-10, 95% cluster-bootstrap interval -3.550e-10 to 9.400e-10, one-sided p 0.15 (9999 of 9999 replicates with both groups)
+one - none_interstitial: observed 8.845e-10, 95% cluster-bootstrap interval -1.466e-09 to 1.316e-08, one-sided p 0.068 (9819 of 9999 replicates with both groups)
+both - one: observed 1.255e-09, 95% cluster-bootstrap interval 1.235e-09 to 1.480e-09, one-sided p 0.00016 (6297 of 9999 replicates with both groups)
+both - none_end: observed 1.820e-09, 95% cluster-bootstrap interval 1.355e-09 to 2.300e-09, one-sided p 0.00016 (6297 of 9999 replicates with both groups)
+both - none_interstitial: observed 2.139e-09, 95% cluster-bootstrap interval 1.622e-09 to 2.390e-09, one-sided p 0.00016 (6297 of 9999 replicates with both groups)
