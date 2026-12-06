@@ -469,7 +469,14 @@ At 95% identity, the identity of our call, 30 ends carry both shared duplicons (
 Across the 40 ends, the extent of the shared duplicons from the telomere correlates with our median PHR length (Spearman ρ = 0.82).
 Of the four PHR-only ends, Ambrosini et al. report an unsequenced gap next to the telomere of 20p, with a subtelomeric repeat region that hybridization shows to be extensive and to contain large duplicons, and on 7q, 12q and 13q the PHRs that transposable-element masking removes (423 of 445, 449 of 449 and 446 of 449) are 61 to 71% transposable elements (medians), which their repeat-masked search does not align.
 At their own 90% threshold, 2p and 5p also carry 36 and 49 kb of shared duplicons, which fall below 95% identity except for 1.7 kb on 5p.
-We will add per-arm detection power [TODO].
+We measured per-arm detection power by spiking shared sequence into the flanks and repeating the alignment and the call with the paper's parameters.
+In every haplotype of each of the seven PHR-free arms we replaced the L bp next to the telomere with the L bp next to the 16q telomere of the same haplotype (sequence that 16q shares with other ends), carrying exactly the substitutions that give identity D to the donor, for L = 5, 20 and 50 kb and D = 95, 97 and 99%, and called 40 haplotypes per arm and condition.
+As controls we placed the same inserts right after the natural PHR of 4p, 12p and 17p.
+At 99% identity the call finds the insert in 39 or 40 of 40 haplotypes on every PHR-free arm already at 5 kb, and in 40 of 40 at 20 and 50 kb; at 97% in 36 to 39 of 40 at 5 kb and 40 of 40 at 20 and 50 kb; at 95%, the call's identity threshold, in 1 to 11 of 40 at 5 kb and 37 to 40 of 40 at 20 and 50 kb.
+The controls behave the same way: at 97 and 99% the 4p and 12p PHRs extend over 20 and 50 kb inserts in 40 of 40 haplotypes.
+On 17p the PHR extends in at most 35 of 40, because in the other 5 haplotypes the call from the 40 spiked flanks alone truncates the natural PHR (from 50 to 80 kb to 5 to 25 kb in the same call on the unmodified flanks), so the insert lies out of reach.
+The spiked calls use the alignments of the 40 spiked flanks only, without the records in which these flanks are queries of other ends, so they are a lower bound of the full call.
+The seven arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of 20 kb or more at 97% identity, and of 5 kb or more at 99%.
 
 *Recovered fractions of the known systems.*
 At 5 Mb the Xp and Yp PHRs end at a median of 2.44 Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough [FINAL SET].
