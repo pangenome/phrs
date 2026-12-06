@@ -3,7 +3,7 @@
 #SBATCH -c 16
 #SBATCH --mem=64G
 #SBATCH -t 1-00:00:00
-#SBATCH --exclude=octopus02,octopus05,octopus06,octopus07,tux06,tux07,tux08,tux09
+#SBATCH --exclude=octopus02,octopus05,octopus06,octopus07
 # All-vs-one wfmash on the 5 Mb flanks with the paper's call (wfmash v0.23.0-41 -p 95 --target-prefix <flank> on the
 # whole flank FASTA), with the queries split into K lists (-A, round-robin over the .fai names), P parts at a time with
 # 16/P threads each.
