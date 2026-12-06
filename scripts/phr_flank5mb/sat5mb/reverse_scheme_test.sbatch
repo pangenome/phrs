@@ -21,8 +21,8 @@ log "targets $(wc -l < $TG); own PAFs $(wc -l < $W/own.txt); other PAFs $(wc -l 
 while read f; do zcat $f | awk -F'\t' 'NR == FNR {k[$1]; next} $1 in k' $K - | $BGZ > $O/paf/$(basename $f); done < $W/own.txt
 export TG W
 xargs -P 16 -I{} bash -c 'set -eo pipefail; zcat {} | awk -F"\t" "NR == FNR {k[\$1]; next} \$1 in k" $TG - > $W/$(basename {} .paf.gz).rev' < $W/other.txt
-cat $W/*.rev | $BGZ > $O/paf/reverse.paf.gz
-log "reverse records $(cat $W/*.rev | wc -l) from $(ls $W/*.rev | wc -l) PAFs; own records $(for f in $O/paf/$PF*.paf.gz; do zcat $f; done | wc -l)"
+find $W -name '*.rev' -print0 | xargs -0 cat | $BGZ > $O/paf/reverse.paf.gz
+log "reverse records $(zcat $O/paf/reverse.paf.gz | wc -l) from $(find $W -name '*.rev' | wc -l) PAFs; own records $(for f in $O/paf/$PF*.paf.gz; do zcat $f; done | wc -l)"
 bash $P/flank5mb/sat5mb/flank5mb_phr_call.sbatch --paf-dir $O/paf --sequences $TG --fai $P/hprcv2.1Mb.telo_500kb_trimmed.fa.gz.fai --max 500000 \
   --impg /gnu/store/p8prk9q2g3cp4331xh0gkylyk2zv0lvn-impg-0.4.1-1.f773342/bin/impg --caller $P/flank5mb/check/mask/find-multichr-regions-incremental.py --out $O/call
 log done
