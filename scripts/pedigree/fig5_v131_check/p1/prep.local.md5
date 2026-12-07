@@ -1,0 +1,15 @@
+3338acba0786c0597b6c54340df3a96b  ed4_windows.sh
+7bfc7891293067011f10967e7e4bb779  fig5_align_chunk.sbatch
+6094733f1bd4060e30c78b7069cc57e3  fig5d_competition.sbatch
+ead799133deda199d50f5d78eb22898b  fig5_inputs_final.sbatch
+d9f652565f8860902703af13772648df  fig5_ribbon_plotter.py
+155620e9cbc06fdacdd936695721700c  fig5_runs.sh
+4d925eea388fffc83333782ebd7eaa24  fig5_similarity_s.sbatch
+348a9ee5bfc9bb3abc14a0fb223886ed  g1_finals_p1.tsv
+8ec6c1ece95c6d888bb2fae51127ca42  kid_phase.sbatch
+2dc55a7261fa05736c21a8d3a5c83dac  merqury_run.sbatch
+51f43780daf8be72f67604d653b9d403  p1_post.sbatch
+b44ea89c3b7a45f50a3ace3bc6514d99  pedigree_run_stats.py
+97f9e15333b475b78e3068581eb62c94  perm_pair_scan.sbatch
+74b52437c5b9d5774d5a1cac972c8088  sweepga_end_reach.py
+1e8cb59582cf06236c82d3d583f1c21c  sweepga_end_reach.sbatch
