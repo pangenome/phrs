@@ -964,6 +964,13 @@ gives 15,620 PHRs on the same 41 arms. Masking transposable elements as well giv
 arms. Of the 1,696 PHRs lost, 1,628 lie on 12q, 13q, 7q and 1q, where transposable elements cover a
 median of 61--74\% of the PHR (49\% in the PHRs that remain), and 1,270 of the 1,696 keep no window
 with 3\,kb of unmasked sequence, so the masked call has almost nothing left to test on these ends.
+We rebuilt the pggb graph and the communities on both masked PHR sets. With satellites and
+interstitial telomeric repeats masked, UPGMA gives the same 14 clusters, and arm-level Leiden differs
+from our 15 communities only by the split of C3 that is the most frequent partition of the seed study
+below (adjusted Rand index 0.88). With transposable elements also masked, Leiden gives 17 communities
+on 40 arms (adjusted Rand index 0.72): C1, C7, C11, C12, C14, C15 and the single-arm communities of 16p, 17p and 4p are unchanged, C3 splits in the
+same way, 13q joins 10p and 18p, 17q separates from the other C6 arms, 9p separates from C5, and 7q
+stands alone because 12q has no PHR left.
 To measure how much of known shared systems the call recovers, we compared the CHM13 PHRs with the
 T2T annotation of the pseudoautosomal regions and with the T2T segmental-duplication calls of CHM13
 \cite{Nurk2022}. Inside the flank, the PHRs cover 99.7\% of PAR2, 98.2\% and 99.4\% of the
