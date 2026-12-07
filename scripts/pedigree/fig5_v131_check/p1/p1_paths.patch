@@ -1,0 +1,408 @@
+diff --git a/scripts/pedigree/fig5_v131_check/fig5_inputs_final.sbatch b/scripts/pedigree/fig5_v131_check/fig5_inputs_final.sbatch
+index 0f4e464..bbfdec0 100644
+--- a/scripts/pedigree/fig5_v131_check/fig5_inputs_final.sbatch
++++ b/scripts/pedigree/fig5_v131_check/fig5_inputs_final.sbatch
+@@ -6,6 +6,7 @@
+ #SBATCH --exclude=octopus05,octopus06
+ # Fig5 inputs of the 3 comparisons from the final corrected assemblies (one folder with SM#{1,2}.fa.gz per person)
+ # usage: sbatch fig5_inputs_final.sbatch --washu D --mom DIR --dad DIR --self DIR --kid DIR --ref-inputs DIR --ref-kid DIR --out DIR
++#   [--kid-h2 chr1,chr3,...]  (KID.m chromosomes taken from hap2, comma or space separated; default the v1.0 list below)
+ # Same names as the original inputs (build_inputs.sh, fig5_kidm_inputs.sbatch): query = PAN027#1 (mat) or PAN027#2 (pat)
+ # contigs as they are; KID.m query = hap2 for chr1 3 4 5 7 9 12 14 15 18 21 22 X, hap1 for the rest, all named
+ # PAN028#1#chrN (sweepga sees one query genome); target = parent h1 + h2 renamed PAN0xx#H#chrN -> PAN0xx#joint#hH_chrN,
+@@ -14,13 +15,14 @@
+ # are listed in the log. New dir only.
+ set -euxo pipefail
+ trap 'echo "exit status $? at line ${LINENO}"' EXIT
+-while [ $# -gt 0 ]; do case $1 in --washu) D=$2;; --mom) M=$2;; --dad) F=$2;; --self) P=$2;; --kid) K=$2;; --ref-inputs) RI=$2;; --ref-kid) RK=$2;; --out) O=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
++H2L="chr1 chr3 chr4 chr5 chr7 chr9 chr12 chr14 chr15 chr18 chr21 chr22 chrX"
++while [ $# -gt 0 ]; do case $1 in --washu) D=$2;; --mom) M=$2;; --dad) F=$2;; --self) P=$2;; --kid) K=$2;; --ref-inputs) RI=$2;; --ref-kid) RK=$2;; --out) O=$2;; --kid-h2) H2L=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
+ for v in D M F P K RI RK O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
+ log () { echo "[$(date -Is)] $*"; }
+ cd $D; S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools
+ [ -e $O ] && { echo "ERROR $O exists; use a new dir"; exit 1; }
+ mkdir -p $O
+-log "inputs: MOM $M, DAD $F, SELF $P, KID $K; reference names $RI, $RK"
++log "inputs: MOM $M, DAD $F, SELF $P, KID $K; reference names $RI, $RK; KID.m hap2 chromosomes: $H2L"
+ joint () {  # $1 assembly dir, $2 sample, $3 reference target fai: contigs in the reference order
+   cut -f1 $3 | while read -r t; do h=${t#*#joint#h}; h=${h%%_*}; $S faidx $1/$2#$h.fa.gz "$2#$h#${t#*_}" | sed "1s/.*/>$t/"; done; }
+ check () {  # $1 new fai, $2 reference fai, $3 label
+@@ -31,7 +33,7 @@ for x in "PAN027mat_vs_PAN010_joint 1 $M PAN010" "PAN027pat_vs_PAN011_joint 2 $F
+   zcat $P/PAN027#$2.fa.gz > $O/$1.query.fa; joint $3 $4 $RI/$1.target.fa.fai > $O/$1.target.fa
+   for t in query target; do $S faidx $O/$1.$t.fa; check $O/$1.$t.fa.fai $RI/$1.$t.fa.fai "$1 $t"; done
+ done
+-C=PAN028mat_vs_PAN027_joint; H2=" chr1 chr3 chr4 chr5 chr7 chr9 chr12 chr14 chr15 chr18 chr21 chr22 chrX "
++C=PAN028mat_vs_PAN027_joint; H2=" ${H2L//,/ } "
+ cut -f1 $K/PAN028#1.fa.gz.fai | while read -r c; do n=${c##*#}; case "$H2" in *" $n "*) h=2;; *) h=1;; esac; printf "PAN028#1#$n\tPAN028#$h#$n\n"; done > $O/names.tsv
+ while IFS=$'\t' read -r q s; do $S faidx $K/${s%#chr*}.fa.gz "$s" | sed "1s/.*/>$q/"; done < $O/names.tsv > $O/$C.query.fa
+ joint $P PAN027 $RK/$C.target.fa.fai > $O/$C.target.fa
+diff --git a/scripts/pedigree/fig5_v131_check/fig5d_competition.sbatch b/scripts/pedigree/fig5_v131_check/fig5d_competition.sbatch
+index 5766172..f8647cb 100644
+--- a/scripts/pedigree/fig5_v131_check/fig5d_competition.sbatch
++++ b/scripts/pedigree/fig5_v131_check/fig5d_competition.sbatch
+@@ -5,7 +5,9 @@
+ #SBATCH -t 12:00:00
+ #SBATCH --exclude=octopus05,octopus06,octopus11
+ # Fig. 5d candidate competition on the final corrected v1.1 assemblies (g1_finals.tsv), every candidate end offered at once.
+-# usage: sbatch fig5d_competition.sbatch OUT_DIR   (run from the washu_v131 dir; OUT_DIR new, on moosefs; work on node scratch)
++# usage: sbatch fig5d_competition.sbatch OUT_DIR [FINALS_TSV VERSION RELEASED_DIR TRACT_START TRACT_END]
++#   (run from the washu_v131 dir; OUT_DIR new, on moosefs; work on node scratch). Defaults: scripts_tmp/g1_finals.tsv v11 norm_v11
++#   136168000 136188000. The tract is given on PAN027#2#chr9 of RELEASED_DIR and taken at the same distance from its end.
+ # Candidates: the terminal 200 kb of each end (q arms as assembled; p arms reverse-complemented so that the telomere is last):
+ #   SELFp_chr9q (PAN027#2#chr9, the daughter's paternal chr9q), DAD_chr9h2_CORR (final), DAD_chr9h2_ORIG (released norm_v11),
+ #   DAD_chr9h1, DAD_chr3h2, DAD_chr19h2 (q), DAD_chr1h1, DAD_chr2p_CONTROL (h1, p): the names of the 2026-11-18 run
+@@ -19,13 +21,15 @@
+ set -euxo pipefail
+ OUT=$(realpath -m $1); [ -e $OUT ] && { echo "ERROR $OUT exists"; exit 1; }
+ D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; cd $D; T=$D/scripts_tmp
++FT=${2:-$T/g1_finals.tsv}; V=${3:-v11}; REL=${4:-norm_v11}; TS=${5:-136168000}; TE=${6:-136188000}
+ S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools; BGZ=$(ls -d /gnu/store/*htslib-1.19*/bin/bgzip | head -1)
+ SWEEPGA=/home/erikg/.cargo/bin/sweepga; IMPG=/home/erikg/.cargo/bin/impg; export PATH=/home/erikg/.cargo/bin:$PATH
+ mkdir -p /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/f5d.XXXX)
+ trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT; trap 'exit 143' TERM
+ log () { echo "[$(date -Is)] $*"; }
+-fin () { awk -F'\t' -v s=$1 '$1 == "v11" && $2 == s {print $3}' $T/g1_finals.tsv; }
+-SELF=$(fin PAN027); DAD=$(fin PAN011); log "host $(hostname); SELF $SELF; DAD $DAD; work $W; $($SWEEPGA --version); $($IMPG --version)"
++fin () { awk -F'\t' -v s=$1 -v v=$V '$1 == v && $2 == s {print $3}' $FT; }
++SELF=$(fin PAN027); DAD=$(fin PAN011); [ -n "$SELF" ] && [ -n "$DAD" ] || { echo "ERROR no $V rows for PAN027/PAN011 in $FT"; exit 1; }
++log "host $(hostname); finals $FT version $V; SELF $SELF; DAD $DAD; released $REL; tract $TS-$TE; work $W; $($SWEEPGA --version); $($IMPG --version)"
+ E=200000
+ end () {  # FASTA CONTIG NAME p|q -> the 200 kb end as a FASTA record named NAME
+   local L; L=$(awk -v c="$2" '$1 == c {print $2}' "$1.fai")
+@@ -34,7 +38,7 @@ end () {  # FASTA CONTIG NAME p|q -> the 200 kb end as a FASTA record named NAME
+ }
+ { end $SELF/PAN027#2.fa.gz 'PAN027#2#chr9' SELFp_chr9q q
+   end $DAD/PAN011#2.fa.gz 'PAN011#2#chr9' DAD_chr9h2_CORR q
+-  end norm_v11/PAN011#2.fa.gz 'PAN011#2#chr9' DAD_chr9h2_ORIG q
++  end $REL/PAN011#2.fa.gz 'PAN011#2#chr9' DAD_chr9h2_ORIG q
+   end $DAD/PAN011#1.fa.gz 'PAN011#1#chr9' DAD_chr9h1 q
+   end $DAD/PAN011#2.fa.gz 'PAN011#2#chr3' DAD_chr3h2 q
+   end $DAD/PAN011#2.fa.gz 'PAN011#2#chr19' DAD_chr19h2 q
+@@ -42,7 +46,7 @@ end () {  # FASTA CONTIG NAME p|q -> the 200 kb end as a FASTA record named NAME
+   end $DAD/PAN011#1.fa.gz 'PAN011#1#chr2' DAD_chr2p_CONTROL p; } > $W/candidates.fa
+ $S faidx $W/candidates.fa; cat $W/candidates.fa.fai
+ [ $(wc -l < $W/candidates.fa.fai) -eq 8 ] && [ $(awk -v e=$E '$2 != e' $W/candidates.fa.fai | wc -l) -eq 0 ] || { echo "ERROR not 8 candidates of $E bp"; exit 1; }
+-LS=$(awk '$1 == "PAN027#2#chr9" {print $2}' norm_v11/PAN027#2.fa.gz.fai); TA=$((136168000 - (LS - E))); TB=$((136188000 - (LS - E)))
++LS=$(awk '$1 == "PAN027#2#chr9" {print $2}' $REL/PAN027#2.fa.gz.fai); TA=$((TS - (LS - E))); TB=$((TE - (LS - E)))
+ [ $TA -ge 0 ] && [ $TB -le $E ] || { echo "ERROR tract $TA-$TB outside the segment"; exit 1; }
+ log "released SELF.p chr9 length $LS; tract on SELFp_chr9q: $TA-$TB"
+ cd $W
+diff --git a/scripts/pedigree/fig5_v131_check/ed4_windows.sh b/scripts/pedigree/fig5_v131_check/ed4_windows.sh
+index ea8a92c..e1ffbb7 100644
+--- a/scripts/pedigree/fig5_v131_check/ed4_windows.sh
++++ b/scripts/pedigree/fig5_v131_check/ed4_windows.sh
+@@ -1,15 +1,19 @@
+ #!/bin/bash
+ # Extended Data Fig. 4 inputs: the six telomere-first 60 kb ends (q ends reverse-complemented), FASTA on stdout.
+-# usage: ssh octopus01 bash -s < ed4_windows.sh > data/ed4_pairwise_windows.fa; then FastGA -T8 -f8192 -s200 -c70 -i0.6 -pafx w.fa w.fa > data/ed4_pairwise.paf
++# usage: ssh octopus01 bash -s [-- VERSION RELEASED_DIR FINALS_TSV] < ed4_windows.sh > data/ed4_pairwise_windows.fa
++#   (defaults v11 norm_v11 scripts_tmp/g1_finals.tsv); then FastGA -T8 -f8192 -s200 -c70 -i0.6 -pafx w.fa w.fa > data/ed4_pairwise.paf
+ #   (FAtoGDB and GIXmake in PATH) and ed4_pairwise_dotplot.py data/ed4_pairwise_windows.fa data/ed4_pairwise.paf 21149 41149 OUT
+ set -euo pipefail
+ D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; cd $D
+ S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools
+-fin () { awk -F'\t' -v s=$1 '$1 == "v11" && $2 == s {print $3}' scripts_tmp/g1_finals.tsv; }
+-SELF=$(fin PAN027); DAD=$(fin PAN011)
++V=${1:-v11}; REL=${2:-norm_v11}; FT=${3:-scripts_tmp/g1_finals.tsv}
++FTC=$(cat $FT)  # read once: FT may be a pipe, e.g. <(printf ...)
++fin () { awk -F'\t' -v s=$1 -v v=$V '$1 == v && $2 == s {print $3}' <<< "$FTC"; }
++SELF=$(fin PAN027); DAD=$(fin PAN011); [ -n "$SELF" ] && [ -n "$DAD" ] || { echo "ERROR no $V rows for PAN027/PAN011 in $FT" >&2; exit 1; }
++echo "finals $FT version $V, released $REL" >&2
+ w () { local L; L=$(awk -v c="$2" '$1 == c {print $2}' "$1.fai"); $S faidx -i "$1" "$2:$((L - 59999))-$L" | sed "1s/.*/>$3/"; echo "$3 $1 $2 length $L" >&2; }
+ w $SELF/PAN027#2.fa.gz 'PAN027#2#chr9' SELF.p.chr9q
+-w norm_v11/PAN011#2.fa.gz 'PAN011#2#chr9' DAD.h2.chr9q.released
++w $REL/PAN011#2.fa.gz 'PAN011#2#chr9' DAD.h2.chr9q.released
+ w $DAD/PAN011#2.fa.gz 'PAN011#2#chr9' DAD.h2.chr9q.corrected
+ w $DAD/PAN011#2.fa.gz 'PAN011#2#chr3' DAD.h2.chr3q
+ w $DAD/PAN011#1.fa.gz 'PAN011#1#chr3' DAD.h1.chr3q
+diff --git a/scripts/pedigree/fig5_v131_check/perm_pair_scan.sbatch b/scripts/pedigree/fig5_v131_check/perm_pair_scan.sbatch
+index 7230f59..bfa7427 100644
+--- a/scripts/pedigree/fig5_v131_check/perm_pair_scan.sbatch
++++ b/scripts/pedigree/fig5_v131_check/perm_pair_scan.sbatch
+@@ -6,7 +6,9 @@
+ #SBATCH --exclude=octopus05,octopus06,octopus11
+ # R1-M2 false-positive control: the final Fig5 scan on a permuted parent-child pair, i.e. a child haplotype against the
+ # parent who did not transmit it (no identical-by-descent homolog in the target).
+-# usage: sbatch perm_pair_scan.sbatch CID QUERY_CID TARGET_CID
++# usage: sbatch perm_pair_scan.sbatch CID QUERY_CID TARGET_CID [ROOT INPUTS SCRIPTS]
++#   defaults: ROOT washu_v131/fig5_final, INPUTS inputs_v11f3 (a folder inside ROOT), SCRIPTS washu_v131/scripts_tmp;
++#   inputs are linked in ROOT/inputs_perm, results go to ROOT/perm/CID
+ #   query  = fig5_final/inputs_v11f3/QUERY_CID.query.fa  (the final corrected inputs)
+ #   target = fig5_final/inputs_v11f3/TARGET_CID.target.fa
+ #   e.g. PAN027pat_vs_PAN010_joint PAN027pat_vs_PAN011_joint PAN027mat_vs_PAN010_joint (SELF.p against MOM)
+@@ -16,13 +18,14 @@
+ # Runs are drawn afterwards with fig5_runs.sh on the copied class winners.
+ set -euxo pipefail
+ CID=$1; QC=$2; TC=$3
+-D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; F=$D/fig5_final; SC=$D/scripts_tmp; IN=$F/inputs_perm; O=$F/perm/$CID
++D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; F=${4:-$D/fig5_final}; FI=${5:-inputs_v11f3}; SC=${6:-$D/scripts_tmp}; IN=$F/inputs_perm; O=$F/perm/$CID
+ log () { echo "[$(date '+%F %T')] $*"; }
+-log "host=$(hostname) cid=$CID query=$QC target=$TC cpus=$SLURM_CPUS_PER_TASK"
++log "host=$(hostname) cid=$CID query=$QC target=$TC cpus=$SLURM_CPUS_PER_TASK root=$F inputs=$FI scripts=$SC"
++[ -s $F/$FI/$QC.query.fa ] && [ -s $F/$FI/$TC.target.fa ] || { echo "ERROR missing $F/$FI/$QC.query.fa or $F/$FI/$TC.target.fa"; exit 1; }
+ [ ! -e $O ] || { echo "ERROR $O exists"; exit 1; }
+ mkdir -p $IN $O
+-for x in query.fa query.fa.fai; do ln -s ../inputs_v11f3/$QC.$x $IN/$CID.$x; done
+-for x in target.fa target.fa.fai; do ln -s ../inputs_v11f3/$TC.$x $IN/$CID.$x; done
++for x in query.fa query.fa.fai; do ln -s ../$FI/$QC.$x $IN/$CID.$x; done
++for x in target.fa target.fa.fai; do ln -s ../$FI/$TC.$x $IN/$CID.$x; done
+ ls -lL $IN/$CID.*
+ S=/scratch/$USER/tmp/phrs/perm.$SLURM_JOB_ID; mkdir -p $S; trap 'rc=$?; rm -rf $S; echo "exit status $rc"' EXIT
+ log "step 1 alignment"
+diff --git a/scripts/pedigree/fig5_v131_check/pedigree_run_stats.py b/scripts/pedigree/fig5_v131_check/pedigree_run_stats.py
+index bcff9bf..628b359 100644
+--- a/scripts/pedigree/fig5_v131_check/pedigree_run_stats.py
++++ b/scripts/pedigree/fig5_v131_check/pedigree_run_stats.py
+@@ -13,17 +13,23 @@ Null: 10,000 permutations of the donor arms over all runs (keeps the per-arm cou
+ Merqury QC: error k-mer starts (assembly 21-mers absent from the person's Illumina reads) inside the query and the donor
+   interval, on the final assemblies: merqury tags g1v11b (PAN010, PAN028), g1v11f (PAN011), g1v11d (PAN027); expected =
+   the haplotype's genome-wide rate x interval length (rates from SUMMARY_DIR/v11.SAMPLE.summary.tsv, g1_changes_report.py).
++Environment (defaults = the corrected v1.1 run): PRS_ANNOT (D/annot_v11), PRS_MERQURY (D/merqury),
++  PRS_TAGS (PAN010=g1v11b,PAN028=g1v11b,PAN011=g1v11f,PAN027=g1v11d), PRS_SUMMARY_GLOB (v11.*.summary.tsv, inside SUMMARY_DIR),
++  PRS_KID2 (KID.m hap2 chromosomes, 1,3,4,5,7,9,12,14,15,18,21,22,X).
+ out: OUT_PREFIX.runs.tsv (one row per run), OUT_PREFIX.summary.tsv; log on stderr.
+ """
+ import bisect, collections, csv, glob, gzip, math, os, random, sys
+ D, K15, SD, OUT = sys.argv[1:5]; specs = sys.argv[5:]
+ def log(m): print(m, file=sys.stderr, flush=True)
+-TAG = {"PAN010": "g1v11b", "PAN028": "g1v11b", "PAN011": "g1v11f", "PAN027": "g1v11d"}
+-KID2 = {f"chr{c}" for c in (1, 3, 4, 5, 7, 9, 12, 14, 15, 18, 21, 22, "X")}
++TAG = dict(x.split("=") for x in os.environ.get("PRS_TAGS", "PAN010=g1v11b,PAN028=g1v11b,PAN011=g1v11f,PAN027=g1v11d").split(","))
++KID2 = {f"chr{c}" for c in os.environ.get("PRS_KID2", "1,3,4,5,7,9,12,14,15,18,21,22,X").split(",")}
++ANNOT = os.environ.get("PRS_ANNOT", f"{D}/annot_v11"); MQ = os.environ.get("PRS_MERQURY", f"{D}/merqury")
++SG = os.environ.get("PRS_SUMMARY_GLOB", "v11.*.summary.tsv")
++log(f"python {sys.version.split()[0]}; annot {ANNOT}; merqury {MQ} tags {TAG}; rates {SD}/{SG}; KID.m hap2 {sorted(KID2)}")
+ com = {r["ChromArm"]: r["Community"] for r in csv.DictReader(open(K15), delimiter="\t")}
+ cen = {}; HN = {"haplotype1": "1", "maternal": "1", "haplotype2": "2", "paternal": "2"}
+ for sm in TAG:
+-    for l in open(f"{D}/annot_v11/{sm}.polished.cenSat.active_hor.bed"):
++    for l in open(f"{ANNOT}/{sm}.polished.cenSat.active_hor.bed"):
+         f = l.split("\t"); _, ch, hn = f[0].split("."); k = f"{sm}#{HN[hn]}#{ch}"; a, b = int(f[1]), int(f[2])
+         cen[k] = (min(a, cen.get(k, (a, b))[0]), max(b, cen.get(k, (a, b))[1]))
+ mq = {}
+@@ -31,13 +37,13 @@ def kmers(sm, contig):
+     h = contig.split("#")[1]
+     if (sm, h) not in mq:
+         p = collections.defaultdict(list)
+-        for l in gzip.open(f"{D}/merqury/{TAG[sm]}/{sm}/{sm}_hap{h}_only.bed.gz", "rt"):
++        for l in gzip.open(f"{MQ}/{TAG[sm]}/{sm}/{sm}_hap{h}_only.bed.gz", "rt"):
+             f = l.split("\t"); p[f[0]].append(int(f[1]))
+         for v in p.values(): v.sort()
+         mq[(sm, h)] = p; log(f"merqury {TAG[sm]} {sm} hap{h}: {sum(len(v) for v in p.values())} error k-mers")
+     v = mq[(sm, h)].get(contig, []); return v
+ rate = {}
+-for f in glob.glob(f"{SD}/v11.*.summary.tsv"):
++for f in glob.glob(f"{SD}/{SG}"):
+     for r in csv.DictReader(open(f), delimiter="\t"): rate[(r["sample"], r["haplotype"])] = int(r["merqury_kmers_final"]) / int(r["final_bp"])
+ if len(rate) != 8: sys.exit(f"ERROR {len(rate)} haplotype rates, expected 8")
+ def arm(contig, a, b):
+diff --git a/scripts/pedigree/fig5_v131_check/kid_phase.sbatch b/scripts/pedigree/fig5_v131_check/kid_phase.sbatch
+index 1dc374b..bb2b0e1 100644
+--- a/scripts/pedigree/fig5_v131_check/kid_phase.sbatch
++++ b/scripts/pedigree/fig5_v131_check/kid_phase.sbatch
+@@ -4,22 +4,22 @@
+ #SBATCH --mem=96G
+ #SBATCH -t 12:00:00
+ # KID maternal copy per chromosome
+-# args: WASHU, VERSION (v11|v131), OUT_DIR
++# args: WASHU, VERSION (v11|v131|any label), OUT_DIR [ASM_DIR, default norm_VERSION]
+ # minimap2 2.31 -x asm5: PAN028 hap1 + hap2 (query) on PAN027 hap1 + hap2 (target, SELF).
+ # Per KID contig: aligned bp and identity (sum matches / sum block length, primary, MAPQ >= 5)
+ # on the same-name SELF chromosome, per SELF hap. The KID.m copy is the one at transmission grade (>= 0.998).
+ # out: OUT_DIR/kid_phase.<v>.tsv (kid_contig, self_hap, aligned_bp, identity, kid_len)
+ set -euo pipefail
+-D=$1; V=$2; O=$3; cd $D; mkdir -p $O
++D=$1; V=$2; O=$3; A=${4:-norm_$V}; cd $D; mkdir -p $O
+ M=$D/scripts_tmp/minimap2-2.31/minimap2
+ W=/scratch/$USER.kidphase.$SLURM_JOB_ID; mkdir -p $W; trap 'rm -rf $W' EXIT
+ log () { echo "[$(date -Is)] $*"; }
+-zcat norm_$V/PAN027#1.fa.gz norm_$V/PAN027#2.fa.gz > $W/self.fa
+-zcat norm_$V/PAN028#1.fa.gz norm_$V/PAN028#2.fa.gz > $W/kid.fa
+-log "SELF $(grep -c '>' $W/self.fa) contigs, KID $(grep -c '>' $W/kid.fa) contigs, host $(hostname)"
++zcat $A/PAN027#1.fa.gz $A/PAN027#2.fa.gz > $W/self.fa
++zcat $A/PAN028#1.fa.gz $A/PAN028#2.fa.gz > $W/kid.fa
++log "assemblies $A; SELF $(grep -c '>' $W/self.fa) contigs, KID $(grep -c '>' $W/kid.fa) contigs, host $(hostname)"
+ $M -t 32 -I 8G -x asm5 -c --secondary=no $W/self.fa $W/kid.fa 2> $W/mm2.log > $W/kid_on_self.paf
+ log "PAF lines $(wc -l < $W/kid_on_self.paf); minimap2 log tail: $(tail -2 $W/mm2.log | tr '\n' ' ')"
+-cat norm_$V/PAN028#1.fa.gz.fai norm_$V/PAN028#2.fa.gz.fai | cut -f1,2 > $W/kid.len
++cat $A/PAN028#1.fa.gz.fai $A/PAN028#2.fa.gz.fai | cut -f1,2 > $W/kid.len
+ awk -F'\t' -v OFS='\t' 'NR==FNR {L[$1]=$2; next} $12>=5 {split($1,q,"#"); split($6,t,"#"); if (q[3]!=t[3]) next;
+   k=$1"\t"t[2]; m[k]+=$10; b[k]+=$11; a[k]+=$4-$3} END {for (k in m) {split(k,x,"\t"); print k, a[k], sprintf("%.5f", m[k]/b[k]), L[x[1]]}}' \
+   $W/kid.len $W/kid_on_self.paf | sort -t'#' -k3,3V -k2,2n > $O/kid_phase.$V.tsv
+diff --git a/scripts/pedigree/fig5_v131_check/merqury_run.sbatch b/scripts/pedigree/fig5_v131_check/merqury_run.sbatch
+index 48e1c5e..7c0326f 100644
+--- a/scripts/pedigree/fig5_v131_check/merqury_run.sbatch
++++ b/scripts/pedigree/fig5_v131_check/merqury_run.sbatch
+@@ -5,11 +5,11 @@
+ #SBATCH -t 1-00:00:00
+ #SBATCH --exclude=octopus05,octopus06
+ # merqury QV and error k-mers, one diploid
+-# args: WASHU, SAMPLE, NORM_DIR (e.g. norm_v11), TAG (e.g. v11)
++# args: WASHU, SAMPLE, NORM_DIR (e.g. norm_v11), TAG (e.g. v11) [OUT_ROOT, default WASHU/merqury]
+ # merqury v1.4.1 (scripts_tmp/merqury-1.4.1), meryl 1.4.1 k=21 from short/meryl/<SAMPLE>.k21.meryl (Illumina, own reads).
+-# out: WASHU/merqury/<TAG>/<SAMPLE>/ (<SAMPLE>.qv, <SAMPLE>.<hap>.qv, *_only.bed = assembly k-mers absent from reads)
++# out: OUT_ROOT/<TAG>/<SAMPLE>/ (<SAMPLE>.qv, <SAMPLE>.<hap>.qv, *_only.bed = assembly k-mers absent from reads)
+ set -euo pipefail
+-D=$1; SM=$2; N=$3; TAG=$4; cd $D; O=$D/merqury/$TAG/$SM; mkdir -p $O
++D=$1; SM=$2; N=$3; TAG=$4; cd $D; O=${5:-$D/merqury}/$TAG/$SM; mkdir -p $O
+ G=/gnu/store; export MERQURY=$D/scripts_tmp/merqury-1.4.1
+ export PATH=$G/8zwv41mb9sgb08652jfn9s4h697550v9-meryl-1.4.1/bin:$G/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin:$G/18fiwlwr3d3jglkcypdv5250d098ax12-bedtools-2.31.1/bin:$PATH
+ mkdir -p /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/merqury.XXXX); trap 'rm -rf $W' EXIT
+diff --git a/scripts/pedigree/fig5_v131_check/fig5_runs.sh b/scripts/pedigree/fig5_v131_check/fig5_runs.sh
+index 97f581f..4b168db 100644
+--- a/scripts/pedigree/fig5_v131_check/fig5_runs.sh
++++ b/scripts/pedigree/fig5_v131_check/fig5_runs.sh
+@@ -2,10 +2,11 @@
+ # Fig5 drawn runs from class winners
+ # args: CLASS_WINNERS_TSV_GZ, CID, FAI_DIR, OUT_DIR
+ # Runs the unchanged submission/scripts/figures/fig5_ribbon_plotter.py (copy at /tmp/guarracino.fig5_ribbon_plotter.py,
+-# only ROOT parents[4] -> parents[1] changed). Writes OUT_DIR/CID.whole_genome_ribbon_runs.tsv (+ svg, summary).
++# only ROOT parents[4] -> parents[1] changed; another copy with FIG5_PLOTTER=PATH). Writes OUT_DIR/CID.whole_genome_ribbon_runs.tsv (+ svg, summary).
+ set -euo pipefail
+ CW=$1; CID=$2; FAI=$3; OUT=$4
+-P=/tmp/guarracino.fig5_ribbon_plotter.py
++P=${FIG5_PLOTTER:-/tmp/guarracino.fig5_ribbon_plotter.py}
++[ -s "$P" ] || { echo "missing plotter $P" >&2; exit 1; }
+ case $CID in
+   PAN027pat_vs_PAN010_*) L=("PAN027 paternal" "PAN010 h1" "PAN010 h2");;  # permuted pair (R1-M2 control)
+   PAN027mat_vs_PAN011_*) L=("PAN027 maternal" "PAN011 h1" "PAN011 h2");;  # permuted pair (R1-M2 control)
+diff --git a/submission/scripts/figures/make_fig5_zoom.R b/submission/scripts/figures/make_fig5_zoom.R
+index f1acdf6..961b332 100644
+--- a/submission/scripts/figures/make_fig5_zoom.R
++++ b/submission/scripts/figures/make_fig5_zoom.R
+@@ -11,6 +11,10 @@
+ # Naming follows PEDIGREE_NAMING.md: PAN027 = SELF (focal), PAN011 = DAD,
+ # PAN010 = MOM, PAN028 = KID, KID's father = PARTNER (unsampled). The retired
+ # KID-side panel (21p/4p) is not built: it was called on KID's paternal copy.
++# Environment (defaults = the v1.1 panel): FIG5_ZOOM_REL / FIG5_ZOOM_CORR (released / corrected class winners),
++# FIG5_ZOOM_SHIFT (bp added to the 9q3q window and tract, v1.1 -> the drawn coordinates, e.g. 7731 for v1.3.1 and patch1),
++# FIG5_ZOOM_REL_SHIFT / FIG5_ZOOM_CORR_SHIFT (bp added to each table's positions to reach the drawn coordinates),
++# FIG5_ZOOM_OUTDIR (where the canonical panel is written, default submission/fig/MainFigures).
+ 
+ suppressPackageStartupMessages({library(ggplot2); library(data.table)})
+ 
+@@ -20,15 +24,19 @@ root  <- if (length(.f)) normalizePath(file.path(dirname(.f), "..", "..", ".."))
+ mfig  <- file.path(root, "submission/fig/MainFigures")
+ rarg  <- .args[grep("^--out=", .args)]
+ REVIEW <- length(rarg) > 0
++env <- function(k, d) { v <- Sys.getenv(k); if (nzchar(v)) v else d }
++mfig  <- env("FIG5_ZOOM_OUTDIR", mfig)
+ outdir <- if (REVIEW) sub("^--out=", "", rarg) else mfig
+-pat <- file.path(root, "data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
++pat <- env("FIG5_ZOOM_REL", file.path(root, "data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz"))
+ p28 <- file.path(root, "data/fig5_PAN028mat_vs_PAN027_joint.class_winners.impg_similarity.tsv.gz")
+ # the same comparison on the final corrected v1.1 assemblies (18:18 filter, 2 Mb query pieces; scripts/pedigree/fig5_v131_check)
+-patc <- file.path(root, "data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
++patc <- env("FIG5_ZOOM_CORR", file.path(root, "data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz"))
++SH <- as.numeric(env("FIG5_ZOOM_SHIFT", "0")); RSH <- as.numeric(env("FIG5_ZOOM_REL_SHIFT", "0")); CSH <- as.numeric(env("FIG5_ZOOM_CORR_SHIFT", "0"))
++cat("zoom inputs: released", pat, "shift", RSH, "; corrected", patc, "shift", CSH, "; 9q3q window shift", SH, "\n")
+ TEXT <- "#202124"; GREY <- "#6f6f6f"
+ 
+ cfgs <- list(
+-  list(id="9q3q", file=pat, corr=patc, qchr="chr9",  lo=136130000, hi=136190000, tlo=136164000, thi=136188000,
++  list(id="9q3q", file=pat, corr=patc, qchr="chr9",  lo=136130000 + SH, hi=136190000 + SH, tlo=136164000 + SH, thi=136188000 + SH, fsh=RSH, csh=CSH,
+        donor="chr3q", own="chr9q released", owncorr="chr9q corrected", legend="DAD h2:",  col="#D95F02", ylo=0.97, xlab="SELF.p.chr9q position (Mb)",  tract="former tract, 20 kb"),
+   list(id="5q1p", file=pat, qchr="chr5",  lo=182020000, hi=182100000, tlo=182052000, thi=182080000,
+        donor="1p/5q ancestral homology", own="DAD.h1.chr5q (homolog)",  col="#1F77B4", ylo=0.95, xlab="SELF.p.chr5q position (Mb)",  tract="1p/5q ancestral homology, 28 kb"),
+@@ -37,13 +45,14 @@ cfgs <- list(
+ )
+ 
+ build <- function(cfg) {
+-  dt <- fread(cmd = sprintf("zcat %s", shQuote(cfg$file)))
++  fsh <- if (is.null(cfg$fsh)) 0 else cfg$fsh; csh <- if (is.null(cfg$csh)) 0 else cfg$csh
++  dt <- fread(cmd = sprintf("zcat %s", shQuote(cfg$file)))[, `:=`(start = start + fsh, end = end + fsh)]
+   d  <- dt[query_chrom == cfg$qchr & start >= cfg$lo & end <= cfg$hi,
+            .(mid = (start + 1000) / 1e6, winner_class, id = estimated.identity)]
+   d[, series := ifelse(winner_class == "same_chrom", cfg$own, cfg$donor)]
+   lev <- c(cfg$donor, cfg$own); COL <- setNames(c(cfg$col, GREY), lev)
+   if (!is.null(cfg$corr)) {  # corrected assemblies: their same-chromosome series is added, the donor series is taken from them
+-    dc <- fread(cmd = sprintf("zcat %s", shQuote(cfg$corr)))[query_chrom == cfg$qchr & start >= cfg$lo & end <= cfg$hi,
++    dc <- fread(cmd = sprintf("zcat %s", shQuote(cfg$corr)))[, `:=`(start = start + csh, end = end + csh)][query_chrom == cfg$qchr & start >= cfg$lo & end <= cfg$hi,
+             .(mid = (start + 1000) / 1e6, winner_class, id = estimated.identity)]
+     dc[, series := ifelse(winner_class == "same_chrom", cfg$owncorr, cfg$donor)]
+     d <- rbind(d[series == cfg$own], dc); lev <- c(cfg$donor, cfg$own, cfg$owncorr)
+diff --git a/submission/scripts/figures/make_fig5_panels.sh b/submission/scripts/figures/make_fig5_panels.sh
+index 4a2e441..e3a5bb5 100644
+--- a/submission/scripts/figures/make_fig5_panels.sh
++++ b/submission/scripts/figures/make_fig5_panels.sh
+@@ -7,7 +7,7 @@ set -euxo pipefail
+ cd "$(git rev-parse --show-toplevel)"
+ 
+ PLOTTER=submission/scripts/figures/fig5_ribbon_plotter.py
+-OUT=submission/fig/MainFigures
++OUT=${FIG5_PANELS_OUT:-submission/fig/MainFigures}; mkdir -p "$OUT"
+ TMP=$(mktemp -d)
+ trap 'rm -rf "$TMP"' EXIT
+ 
+@@ -72,5 +72,5 @@ gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.
+ # (scripts/pedigree/fig5_v131_check: fig5_align_chunk.sbatch, fig5_similarity_s.sbatch; washu_v131/fig5_final/n18/pat).
+ # Only PAR1 is coloured: no chr9q/chr3q or chr1p/chr5q run remains.
+ # CROP_X0 100 (not 165): at 165 the middle row label is cut to "ELF.p"
+-CROP_X0=100 CROP_W=3500 ONLY_CATEGORIES="PAR_XY" gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.h2 (PAN011)" ED7C_paternal_corrected fig5_corrected_v11_
++CROP_X0=100 CROP_W=3500 ONLY_CATEGORIES="PAR_XY" gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.h2 (PAN011)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_corrected_v11_}"
+ echo "done: $OUT/Fig5C_paternal.{pdf,png} $OUT/ED7C_paternal_corrected.{pdf,png}"
+diff --git a/submission/scripts/make_pedigree_source_data.py b/submission/scripts/make_pedigree_source_data.py
+index 767f317..9c6dc8e 100644
+--- a/submission/scripts/make_pedigree_source_data.py
++++ b/submission/scripts/make_pedigree_source_data.py
+@@ -9,10 +9,17 @@ ED7 B: the 2 kb windows of panel B (make_fig5_zoom.R, SELF.p chr9 136.13-136.19
+ ED7 C: the 51 drawn non-homologous runs (scripts/pedigree/fig5_v131_check/results/fig5_final/PAN027pat_vs_PAN011_joint.whole_genome_ribbon_runs.tsv);
+   the grey same-chromosome chains come from the corrected class-winner table, which is in data/.
+ out: submission/source_data/Source_Data_ED4.xlsx, Source_Data_ED7.xlsx
++Environment (defaults = the v1.1 files above): PSD_OUT, PSD_ED4_PAF, PSD_REL, PSD_CORR (class winners), PSD_RUNS (ED7 C runs),
++  PSD_SHIFT (bp added to the ED7 B window 136,130,000-136,190,000, e.g. 7731 for v1.3.1 and patch1 coordinates),
++  PSD_REL_SHIFT / PSD_CORR_SHIFT (bp added to a table's positions before the window test; rows keep their own coordinates).
+ """
+ import csv, gzip, os
+ import openpyxl
+-OUT = "submission/source_data"; os.makedirs(OUT, exist_ok=True)
++E = os.environ.get; OUT = E("PSD_OUT", "submission/source_data"); os.makedirs(OUT, exist_ok=True); SH = int(E("PSD_SHIFT", "0"))
++ED4 = E("PSD_ED4_PAF", "data/ed4_pairwise.paf"); REL = E("PSD_REL", "data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
++CORR = E("PSD_CORR", "data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
++RUNS = E("PSD_RUNS", "scripts/pedigree/fig5_v131_check/results/fig5_final/PAN027pat_vs_PAN011_joint.whole_genome_ribbon_runs.tsv")
++print(f"inputs: ED4 {ED4}; ED7B released {REL}, corrected {CORR}, window shift {SH}; ED7C {RUNS}; out {OUT}")
+ def save(name, sheets):
+     wb = openpyxl.Workbook(); wb.remove(wb.active)
+     for k, rows in sheets.items():
+@@ -21,17 +28,17 @@ def save(name, sheets):
+     wb.save(f"{OUT}/{name}.xlsx")
+     print(f"wrote {OUT}/{name}.xlsx: " + ", ".join(f"{k} {len(v) - 1} rows" for k, v in sheets.items()))
+ paf = [("query", "query_length", "query_start", "query_end", "strand", "target", "target_length", "target_start", "target_end", "matches", "block_length", "identity")]
+-for l in open("data/ed4_pairwise.paf"):
++for l in open(ED4):
+     f = l.split("\t"); paf.append((f[0], int(f[1]), int(f[2]), int(f[3]), f[4], f[5], int(f[6]), int(f[7]), int(f[8]), int(f[9]), int(f[10]), round(int(f[9]) / int(f[10]), 6)))
+ save("Source_Data_ED4", {"ED4": paf})
+-def win(path, release, classes):
++def win(path, release, classes, fs=0):
+     rows = []
+     for r in csv.DictReader(gzip.open(path, "rt"), delimiter="\t"):
+-        if r["query_chrom"] == "chr9" and int(r["start"]) >= 136130000 and int(r["end"]) <= 136190000 and r["winner_class"] in classes:
++        if r["query_chrom"] == "chr9" and int(r["start"]) + fs >= 136130000 + SH and int(r["end"]) + fs <= 136190000 + SH and r["winner_class"] in classes:
+             rows.append((release, int(r["start"]), int(r["end"]), r["winner_class"], r["other_seq"], float(r["estimated.identity"])))
+     return rows
+ b = [("assemblies", "SELF.p_chr9_start", "SELF.p_chr9_end", "winner_class", "father_sequence", "best_match_identity")]
+-b += win("data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz", "released", {"same_chrom"})
+-b += win("data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz", "corrected", {"same_chrom", "interchrom"})
+-c = [tuple(l.rstrip("\n").split("\t")) for l in open("scripts/pedigree/fig5_v131_check/results/fig5_final/PAN027pat_vs_PAN011_joint.whole_genome_ribbon_runs.tsv")]
++b += win(REL, "released", {"same_chrom"}, int(E("PSD_REL_SHIFT", "0")))
++b += win(CORR, "corrected", {"same_chrom", "interchrom"}, int(E("PSD_CORR_SHIFT", "0")))
++c = [tuple(l.rstrip("\n").split("\t")) for l in open(RUNS)]
+ save("Source_Data_ED7", {"ED7B": b, "ED7C": c})
+diff --git a/paper_prep/figures/fig5_concerted/figure_fig5_concerted.py b/paper_prep/figures/fig5_concerted/figure_fig5_concerted.py
+index fa9f4c1..8206b10 100644
+--- a/paper_prep/figures/fig5_concerted/figure_fig5_concerted.py
++++ b/paper_prep/figures/fig5_concerted/figure_fig5_concerted.py
+@@ -122,9 +122,11 @@ ax.legend(loc="lower right")
+ 
+ # ---- d: candidate competition at 9q, inside vs outside the tract
+ ax = fig.add_subplot(gs[1, 1])
+-cand = list(csv.DictReader(open("candidate_block_identity_9q.tsv"), delimiter="\t"))
++_cf = os.environ.get("FIG5D_CANDIDATES", "candidate_block_identity_9q.tsv")
++cand = list(csv.DictReader(open(_cf), delimiter="\t"))
+ SD["d"] = [tuple(cand[0].keys())] + [tuple(c.values()) for c in cand]
+-_pw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../scripts/pedigree/fig5_v131_check/results/fig5d_competition/per_window.tsv")
++_pw = os.environ.get("FIG5D_PER_WINDOW", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../scripts/pedigree/fig5_v131_check/results/fig5d_competition/per_window.tsv"))
++print(f"Fig. 5d inputs: {_cf}, {_pw}")
+ SD["d_windows"] = [tuple(l.rstrip("\n").split("\t")) for l in open(_pw)]  # per 2 kb window, best pair per candidate (fig5d_competition.sbatch)
+ cand = cand[::-1]
+ names = [c["candidate"] for c in cand]
