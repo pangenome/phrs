@@ -2,10 +2,11 @@
 # Fig5 drawn runs from class winners
 # args: CLASS_WINNERS_TSV_GZ, CID, FAI_DIR, OUT_DIR
 # Runs the unchanged submission/scripts/figures/fig5_ribbon_plotter.py (copy at /tmp/guarracino.fig5_ribbon_plotter.py,
-# only ROOT parents[4] -> parents[1] changed). Writes OUT_DIR/CID.whole_genome_ribbon_runs.tsv (+ svg, summary).
+# only ROOT parents[4] -> parents[1] changed; another copy with FIG5_PLOTTER=PATH). Writes OUT_DIR/CID.whole_genome_ribbon_runs.tsv (+ svg, summary).
 set -euo pipefail
 CW=$1; CID=$2; FAI=$3; OUT=$4
-P=/tmp/guarracino.fig5_ribbon_plotter.py
+P=${FIG5_PLOTTER:-/tmp/guarracino.fig5_ribbon_plotter.py}
+[ -s "$P" ] || { echo "missing plotter $P" >&2; exit 1; }
 case $CID in
   PAN027pat_vs_PAN010_*) L=("PAN027 paternal" "PAN010 h1" "PAN010 h2");;  # permuted pair (R1-M2 control)
   PAN027mat_vs_PAN011_*) L=("PAN027 maternal" "PAN011 h1" "PAN011 h2");;  # permuted pair (R1-M2 control)

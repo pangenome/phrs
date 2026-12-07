@@ -7,7 +7,7 @@ set -euxo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
 PLOTTER=submission/scripts/figures/fig5_ribbon_plotter.py
-OUT=submission/fig/MainFigures
+OUT=${FIG5_PANELS_OUT:-submission/fig/MainFigures}; mkdir -p "$OUT"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
@@ -72,5 +72,5 @@ gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.
 # (scripts/pedigree/fig5_v131_check: fig5_align_chunk.sbatch, fig5_similarity_s.sbatch; washu_v131/fig5_final/n18/pat).
 # Only PAR1 is coloured: no chr9q/chr3q or chr1p/chr5q run remains.
 # CROP_X0 100 (not 165): at 165 the middle row label is cut to "ELF.p"
-CROP_X0=100 CROP_W=3500 ONLY_CATEGORIES="PAR_XY" gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.h2 (PAN011)" ED7C_paternal_corrected fig5_corrected_v11_
+CROP_X0=100 CROP_W=3500 ONLY_CATEGORIES="PAR_XY" gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.h2 (PAN011)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_corrected_v11_}"
 echo "done: $OUT/Fig5C_paternal.{pdf,png} $OUT/ED7C_paternal_corrected.{pdf,png}"

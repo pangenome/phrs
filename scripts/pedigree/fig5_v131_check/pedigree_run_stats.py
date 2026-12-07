@@ -13,17 +13,23 @@ Null: 10,000 permutations of the donor arms over all runs (keeps the per-arm cou
 Merqury QC: error k-mer starts (assembly 21-mers absent from the person's Illumina reads) inside the query and the donor
   interval, on the final assemblies: merqury tags g1v11b (PAN010, PAN028), g1v11f (PAN011), g1v11d (PAN027); expected =
   the haplotype's genome-wide rate x interval length (rates from SUMMARY_DIR/v11.SAMPLE.summary.tsv, g1_changes_report.py).
+Environment (defaults = the corrected v1.1 run): PRS_ANNOT (D/annot_v11), PRS_MERQURY (D/merqury),
+  PRS_TAGS (PAN010=g1v11b,PAN028=g1v11b,PAN011=g1v11f,PAN027=g1v11d), PRS_SUMMARY_GLOB (v11.*.summary.tsv, inside SUMMARY_DIR),
+  PRS_KID2 (KID.m hap2 chromosomes, 1,3,4,5,7,9,12,14,15,18,21,22,X).
 out: OUT_PREFIX.runs.tsv (one row per run), OUT_PREFIX.summary.tsv; log on stderr.
 """
 import bisect, collections, csv, glob, gzip, math, os, random, sys
 D, K15, SD, OUT = sys.argv[1:5]; specs = sys.argv[5:]
 def log(m): print(m, file=sys.stderr, flush=True)
-TAG = {"PAN010": "g1v11b", "PAN028": "g1v11b", "PAN011": "g1v11f", "PAN027": "g1v11d"}
-KID2 = {f"chr{c}" for c in (1, 3, 4, 5, 7, 9, 12, 14, 15, 18, 21, 22, "X")}
+TAG = dict(x.split("=") for x in os.environ.get("PRS_TAGS", "PAN010=g1v11b,PAN028=g1v11b,PAN011=g1v11f,PAN027=g1v11d").split(","))
+KID2 = {f"chr{c}" for c in os.environ.get("PRS_KID2", "1,3,4,5,7,9,12,14,15,18,21,22,X").split(",")}
+ANNOT = os.environ.get("PRS_ANNOT", f"{D}/annot_v11"); MQ = os.environ.get("PRS_MERQURY", f"{D}/merqury")
+SG = os.environ.get("PRS_SUMMARY_GLOB", "v11.*.summary.tsv")
+log(f"python {sys.version.split()[0]}; annot {ANNOT}; merqury {MQ} tags {TAG}; rates {SD}/{SG}; KID.m hap2 {sorted(KID2)}")
 com = {r["ChromArm"]: r["Community"] for r in csv.DictReader(open(K15), delimiter="\t")}
 cen = {}; HN = {"haplotype1": "1", "maternal": "1", "haplotype2": "2", "paternal": "2"}
 for sm in TAG:
-    for l in open(f"{D}/annot_v11/{sm}.polished.cenSat.active_hor.bed"):
+    for l in open(f"{ANNOT}/{sm}.polished.cenSat.active_hor.bed"):
         f = l.split("\t"); _, ch, hn = f[0].split("."); k = f"{sm}#{HN[hn]}#{ch}"; a, b = int(f[1]), int(f[2])
         cen[k] = (min(a, cen.get(k, (a, b))[0]), max(b, cen.get(k, (a, b))[1]))
 mq = {}
@@ -31,13 +37,13 @@ def kmers(sm, contig):
     h = contig.split("#")[1]
     if (sm, h) not in mq:
         p = collections.defaultdict(list)
-        for l in gzip.open(f"{D}/merqury/{TAG[sm]}/{sm}/{sm}_hap{h}_only.bed.gz", "rt"):
+        for l in gzip.open(f"{MQ}/{TAG[sm]}/{sm}/{sm}_hap{h}_only.bed.gz", "rt"):
             f = l.split("\t"); p[f[0]].append(int(f[1]))
         for v in p.values(): v.sort()
         mq[(sm, h)] = p; log(f"merqury {TAG[sm]} {sm} hap{h}: {sum(len(v) for v in p.values())} error k-mers")
     v = mq[(sm, h)].get(contig, []); return v
 rate = {}
-for f in glob.glob(f"{SD}/v11.*.summary.tsv"):
+for f in glob.glob(f"{SD}/{SG}"):
     for r in csv.DictReader(open(f), delimiter="\t"): rate[(r["sample"], r["haplotype"])] = int(r["merqury_kmers_final"]) / int(r["final_bp"])
 if len(rate) != 8: sys.exit(f"ERROR {len(rate)} haplotype rates, expected 8")
 def arm(contig, a, b):

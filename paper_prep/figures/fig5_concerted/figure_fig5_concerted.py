@@ -122,9 +122,11 @@ ax.legend(loc="lower right")
 
 # ---- d: candidate competition at 9q, inside vs outside the tract
 ax = fig.add_subplot(gs[1, 1])
-cand = list(csv.DictReader(open("candidate_block_identity_9q.tsv"), delimiter="\t"))
+_cf = os.environ.get("FIG5D_CANDIDATES", "candidate_block_identity_9q.tsv")
+cand = list(csv.DictReader(open(_cf), delimiter="\t"))
 SD["d"] = [tuple(cand[0].keys())] + [tuple(c.values()) for c in cand]
-_pw = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../scripts/pedigree/fig5_v131_check/results/fig5d_competition/per_window.tsv")
+_pw = os.environ.get("FIG5D_PER_WINDOW", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../scripts/pedigree/fig5_v131_check/results/fig5d_competition/per_window.tsv"))
+print(f"Fig. 5d inputs: {_cf}, {_pw}")
 SD["d_windows"] = [tuple(l.rstrip("\n").split("\t")) for l in open(_pw)]  # per 2 kb window, best pair per candidate (fig5d_competition.sbatch)
 cand = cand[::-1]
 names = [c["candidate"] for c in cand]

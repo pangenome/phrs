@@ -11,6 +11,10 @@
 # Naming follows PEDIGREE_NAMING.md: PAN027 = SELF (focal), PAN011 = DAD,
 # PAN010 = MOM, PAN028 = KID, KID's father = PARTNER (unsampled). The retired
 # KID-side panel (21p/4p) is not built: it was called on KID's paternal copy.
+# Environment (defaults = the v1.1 panel): FIG5_ZOOM_REL / FIG5_ZOOM_CORR (released / corrected class winners),
+# FIG5_ZOOM_SHIFT (bp added to the 9q3q window and tract, v1.1 -> the drawn coordinates, e.g. 7731 for v1.3.1 and patch1),
+# FIG5_ZOOM_REL_SHIFT / FIG5_ZOOM_CORR_SHIFT (bp added to each table's positions to reach the drawn coordinates),
+# FIG5_ZOOM_OUTDIR (where the canonical panel is written, default submission/fig/MainFigures).
 
 suppressPackageStartupMessages({library(ggplot2); library(data.table)})
 
@@ -20,15 +24,19 @@ root  <- if (length(.f)) normalizePath(file.path(dirname(.f), "..", "..", ".."))
 mfig  <- file.path(root, "submission/fig/MainFigures")
 rarg  <- .args[grep("^--out=", .args)]
 REVIEW <- length(rarg) > 0
+env <- function(k, d) { v <- Sys.getenv(k); if (nzchar(v)) v else d }
+mfig  <- env("FIG5_ZOOM_OUTDIR", mfig)
 outdir <- if (REVIEW) sub("^--out=", "", rarg) else mfig
-pat <- file.path(root, "data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
+pat <- env("FIG5_ZOOM_REL", file.path(root, "data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz"))
 p28 <- file.path(root, "data/fig5_PAN028mat_vs_PAN027_joint.class_winners.impg_similarity.tsv.gz")
 # the same comparison on the final corrected v1.1 assemblies (18:18 filter, 2 Mb query pieces; scripts/pedigree/fig5_v131_check)
-patc <- file.path(root, "data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
+patc <- env("FIG5_ZOOM_CORR", file.path(root, "data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz"))
+SH <- as.numeric(env("FIG5_ZOOM_SHIFT", "0")); RSH <- as.numeric(env("FIG5_ZOOM_REL_SHIFT", "0")); CSH <- as.numeric(env("FIG5_ZOOM_CORR_SHIFT", "0"))
+cat("zoom inputs: released", pat, "shift", RSH, "; corrected", patc, "shift", CSH, "; 9q3q window shift", SH, "\n")
 TEXT <- "#202124"; GREY <- "#6f6f6f"
 
 cfgs <- list(
-  list(id="9q3q", file=pat, corr=patc, qchr="chr9",  lo=136130000, hi=136190000, tlo=136164000, thi=136188000,
+  list(id="9q3q", file=pat, corr=patc, qchr="chr9",  lo=136130000 + SH, hi=136190000 + SH, tlo=136164000 + SH, thi=136188000 + SH, fsh=RSH, csh=CSH,
        donor="chr3q", own="chr9q released", owncorr="chr9q corrected", legend="DAD h2:",  col="#D95F02", ylo=0.97, xlab="SELF.p.chr9q position (Mb)",  tract="former tract, 20 kb"),
   list(id="5q1p", file=pat, qchr="chr5",  lo=182020000, hi=182100000, tlo=182052000, thi=182080000,
        donor="1p/5q ancestral homology", own="DAD.h1.chr5q (homolog)",  col="#1F77B4", ylo=0.95, xlab="SELF.p.chr5q position (Mb)",  tract="1p/5q ancestral homology, 28 kb"),
@@ -37,13 +45,14 @@ cfgs <- list(
 )
 
 build <- function(cfg) {
-  dt <- fread(cmd = sprintf("zcat %s", shQuote(cfg$file)))
+  fsh <- if (is.null(cfg$fsh)) 0 else cfg$fsh; csh <- if (is.null(cfg$csh)) 0 else cfg$csh
+  dt <- fread(cmd = sprintf("zcat %s", shQuote(cfg$file)))[, `:=`(start = start + fsh, end = end + fsh)]
   d  <- dt[query_chrom == cfg$qchr & start >= cfg$lo & end <= cfg$hi,
            .(mid = (start + 1000) / 1e6, winner_class, id = estimated.identity)]
   d[, series := ifelse(winner_class == "same_chrom", cfg$own, cfg$donor)]
   lev <- c(cfg$donor, cfg$own); COL <- setNames(c(cfg$col, GREY), lev)
   if (!is.null(cfg$corr)) {  # corrected assemblies: their same-chromosome series is added, the donor series is taken from them
-    dc <- fread(cmd = sprintf("zcat %s", shQuote(cfg$corr)))[query_chrom == cfg$qchr & start >= cfg$lo & end <= cfg$hi,
+    dc <- fread(cmd = sprintf("zcat %s", shQuote(cfg$corr)))[, `:=`(start = start + csh, end = end + csh)][query_chrom == cfg$qchr & start >= cfg$lo & end <= cfg$hi,
             .(mid = (start + 1000) / 1e6, winner_class, id = estimated.identity)]
     dc[, series := ifelse(winner_class == "same_chrom", cfg$owncorr, cfg$donor)]
     d <- rbind(d[series == cfg$own], dc); lev <- c(cfg$donor, cfg$own, cfg$owncorr)

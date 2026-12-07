@@ -5,7 +5,9 @@
 #SBATCH -t 12:00:00
 #SBATCH --exclude=octopus05,octopus06,octopus11
 # Fig. 5d candidate competition on the final corrected v1.1 assemblies (g1_finals.tsv), every candidate end offered at once.
-# usage: sbatch fig5d_competition.sbatch OUT_DIR   (run from the washu_v131 dir; OUT_DIR new, on moosefs; work on node scratch)
+# usage: sbatch fig5d_competition.sbatch OUT_DIR [FINALS_TSV VERSION RELEASED_DIR TRACT_START TRACT_END]
+#   (run from the washu_v131 dir; OUT_DIR new, on moosefs; work on node scratch). Defaults: scripts_tmp/g1_finals.tsv v11 norm_v11
+#   136168000 136188000. The tract is given on PAN027#2#chr9 of RELEASED_DIR and taken at the same distance from its end.
 # Candidates: the terminal 200 kb of each end (q arms as assembled; p arms reverse-complemented so that the telomere is last):
 #   SELFp_chr9q (PAN027#2#chr9, the daughter's paternal chr9q), DAD_chr9h2_CORR (final), DAD_chr9h2_ORIG (released norm_v11),
 #   DAD_chr9h1, DAD_chr3h2, DAD_chr19h2 (q), DAD_chr1h1, DAD_chr2p_CONTROL (h1, p): the names of the 2026-11-18 run
@@ -19,13 +21,15 @@
 set -euxo pipefail
 OUT=$(realpath -m $1); [ -e $OUT ] && { echo "ERROR $OUT exists"; exit 1; }
 D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; cd $D; T=$D/scripts_tmp
+FT=${2:-$T/g1_finals.tsv}; V=${3:-v11}; REL=${4:-norm_v11}; TS=${5:-136168000}; TE=${6:-136188000}
 S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools; BGZ=$(ls -d /gnu/store/*htslib-1.19*/bin/bgzip | head -1)
 SWEEPGA=/home/erikg/.cargo/bin/sweepga; IMPG=/home/erikg/.cargo/bin/impg; export PATH=/home/erikg/.cargo/bin:$PATH
 mkdir -p /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/f5d.XXXX)
 trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT; trap 'exit 143' TERM
 log () { echo "[$(date -Is)] $*"; }
-fin () { awk -F'\t' -v s=$1 '$1 == "v11" && $2 == s {print $3}' $T/g1_finals.tsv; }
-SELF=$(fin PAN027); DAD=$(fin PAN011); log "host $(hostname); SELF $SELF; DAD $DAD; work $W; $($SWEEPGA --version); $($IMPG --version)"
+fin () { awk -F'\t' -v s=$1 -v v=$V '$1 == v && $2 == s {print $3}' $FT; }
+SELF=$(fin PAN027); DAD=$(fin PAN011); [ -n "$SELF" ] && [ -n "$DAD" ] || { echo "ERROR no $V rows for PAN027/PAN011 in $FT"; exit 1; }
+log "host $(hostname); finals $FT version $V; SELF $SELF; DAD $DAD; released $REL; tract $TS-$TE; work $W; $($SWEEPGA --version); $($IMPG --version)"
 E=200000
 end () {  # FASTA CONTIG NAME p|q -> the 200 kb end as a FASTA record named NAME
   local L; L=$(awk -v c="$2" '$1 == c {print $2}' "$1.fai")
@@ -34,7 +38,7 @@ end () {  # FASTA CONTIG NAME p|q -> the 200 kb end as a FASTA record named NAME
 }
 { end $SELF/PAN027#2.fa.gz 'PAN027#2#chr9' SELFp_chr9q q
   end $DAD/PAN011#2.fa.gz 'PAN011#2#chr9' DAD_chr9h2_CORR q
-  end norm_v11/PAN011#2.fa.gz 'PAN011#2#chr9' DAD_chr9h2_ORIG q
+  end $REL/PAN011#2.fa.gz 'PAN011#2#chr9' DAD_chr9h2_ORIG q
   end $DAD/PAN011#1.fa.gz 'PAN011#1#chr9' DAD_chr9h1 q
   end $DAD/PAN011#2.fa.gz 'PAN011#2#chr3' DAD_chr3h2 q
   end $DAD/PAN011#2.fa.gz 'PAN011#2#chr19' DAD_chr19h2 q
@@ -42,7 +46,7 @@ end () {  # FASTA CONTIG NAME p|q -> the 200 kb end as a FASTA record named NAME
   end $DAD/PAN011#1.fa.gz 'PAN011#1#chr2' DAD_chr2p_CONTROL p; } > $W/candidates.fa
 $S faidx $W/candidates.fa; cat $W/candidates.fa.fai
 [ $(wc -l < $W/candidates.fa.fai) -eq 8 ] && [ $(awk -v e=$E '$2 != e' $W/candidates.fa.fai | wc -l) -eq 0 ] || { echo "ERROR not 8 candidates of $E bp"; exit 1; }
-LS=$(awk '$1 == "PAN027#2#chr9" {print $2}' norm_v11/PAN027#2.fa.gz.fai); TA=$((136168000 - (LS - E))); TB=$((136188000 - (LS - E)))
+LS=$(awk '$1 == "PAN027#2#chr9" {print $2}' $REL/PAN027#2.fa.gz.fai); TA=$((TS - (LS - E))); TB=$((TE - (LS - E)))
 [ $TA -ge 0 ] && [ $TB -le $E ] || { echo "ERROR tract $TA-$TB outside the segment"; exit 1; }
 log "released SELF.p chr9 length $LS; tract on SELFp_chr9q: $TA-$TB"
 cd $W
