@@ -1078,6 +1078,9 @@ communities were inferred with the Leiden algorithm (R, igraph) after converting
 $w_{ij} = \exp(-d_{ij} / \mathrm{median}(d))$ and scanning Leiden resolution from
 0.1 to 3.0; we selected the maximum-silhouette partition, 15 communities at
 resolution 1.16, and the same community count held across resolutions 1.13--1.18.
+Leiden starts from a random seed, so we repeated the resolution scan and the final partition with 1,000 seeds on the arm-level matrix of the final PHR set.
+They gave four distinct partitions: the 15 communities reported here in 213 seeds, a 15-community partition in 754 seeds (mean silhouette 0.351 against 0.336), a 13-community partition in 32 seeds and a fourth 15-community partition in one seed.
+The 754-seed partition differs from ours only in C3 and the single-arm community C8 (15q): it groups 3q, 11p, 15q and 19p in one community and 7p, 9q and 16q in another, and all other communities are identical.
 We classified every pair of arms assigned to the same community as either
 same-type (p--p or q--q) or mixed (p--q) and compared the
 within-community counts with the corresponding counts across all

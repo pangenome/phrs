@@ -408,8 +408,7 @@ The referee is right that the excess comes from these communities, and the other
 *Stability of C6.*
 We agree that C6 is softly bounded, and we write so in Results and Methods, where we report that the exact six-arm grouping is unstable under bootstrap resampling of the PHRs.
 In an alignment-free check that replaces the graph distance by a k-mer (mash) distance, Leiden gives 16 arm-level communities against our 15 (adjusted Rand index 0.70), and the differences fall in C3, C6, the 2q/20p pair and the placement of 4p [FINAL SET].
-In a Leiden seed study on the set without 28 wrong joins, our partition comes out in 212 of 1,000 seeds and a partition that splits C3 in 783 [FINAL SET].
-We will report community stability across seeds in Methods on the final set [TODO].
+In Methods we now report community stability across 1,000 Leiden seeds on the final set: our partition comes out in 213 seeds, and a partition that splits C3 into 3q, 11p, 15q, 19p and 7p, 9q, 16q, with all other communities identical, in 754 seeds (mean silhouette 0.351 against 0.336).
 
 *The causal sentence.*
 We removed "PHR sharing is therefore constrained by chromosome-arm context".
