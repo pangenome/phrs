@@ -8,21 +8,21 @@
 #SBATCH -o /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/logs/patch1pkg.%j.log
 # v1.3.1-patch1 package (user 2026-12-02/04): corrected assemblies of g1_finals_patch1.tsv and their tables, in $D/release_v1.3.1-patch1 (new).
 # assemblies/: hard links to the finals (FASTA, .fai, .gzi; no copy); manifest.tsv (bytes, contigs, bp, md5); original_contig_lengths.tsv (norm_v131).
-# tables/: per person v131p1.<SM>.{changes,summary}.tsv (g1_changes_report.py, merqury tag v131p1rv), .family_sites.tsv and .family_summary.tsv
+# tables/: per person v131p1.<SM>.{changes,summary}.tsv (g1_changes_report.py, merqury tag of the finals list, column 4), .family_sites.tsv and .family_summary.tsv
 #   (family_sites.py), .reverts.tsv (revert_list.py: single differences put back to the released allele).
 # corrections/: corrections.{tsv,bed} (error_nature.py .nature.tsv/.errors.bed, all changes), corrections.subtelomeres.{tsv,bed}
 #   (changes with release interval within 500 kb of a contig end).
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; T=$D/scripts_tmp; cd $D; O=$D/release_v1.3.1-patch1; FT=$T/g1_finals_patch1.tsv; MQ=v131p1rv; SUB=500000
+D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; T=$D/scripts_tmp; cd $D; O=$D/release_v1.3.1-patch1; FT=$T/g1_finals_patch1.tsv; SUB=500000
 S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools; MM=$T/minimap2-2.31/minimap2
 log () { echo "[$(date -Is)] $*"; }
 [ -e $O ] && { echo "ERROR $O exists"; exit 1; }
 mkdir -p /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/patch1pkg.XXXX); export TMPDIR=$W
 trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
-mkdir -p $O/assemblies $O/tables $O/corrections; log "start on $(hostname): finals $FT, merqury tag $MQ, out $O"
+mkdir -p $O/assemblies $O/tables $O/corrections; log "start on $(hostname): finals $FT, out $O"; cat $FT
 printf "version\tsample\thaplotype\tpath\tbytes\tcontigs\tbp\tmd5\n" > $O/manifest.tsv; printf "version\tsample\thaplotype\tcontig\tlength\n" > $O/original_contig_lengths.tsv
-tail -n +2 $FT | while IFS=$'\t' read -r v sm dir; do
+tail -n +2 $FT | while IFS=$'\t' read -r v sm dir MQ; do
   R=$dir/..; for f in changes summary raised; do [ -s $R/report.$MQ.$f.tsv ] || { echo "ERROR missing $R/report.$MQ.$f.tsv"; exit 1; }; done
   [ $(wc -l < $R/report.$MQ.raised.tsv) -eq 1 ] || { echo "ERROR $sm has changes that raise error k-mers"; exit 1; }
   cp $R/report.$MQ.changes.tsv $O/tables/v131p1.$sm.changes.tsv; cp $R/report.$MQ.summary.tsv $O/tables/v131p1.$sm.summary.tsv

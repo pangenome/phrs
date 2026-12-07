@@ -29,23 +29,24 @@ def tsv(p): return list(csv.DictReader(open(p), delimiter="\t"))
 def save(fig, name):
     fig.savefig(f"{O}/{name}", dpi=DPI, facecolor=SURF); plt.close(fig); log(f"wrote {O}/{name}")
 def title(fig, t, s):
-    fig.text(0.04, 0.93, t, fontsize=24, weight="bold", color=INK); fig.text(0.04, 0.885, s, fontsize=14, color=INK2)
+    fig.text(0.5, 0.935, t, fontsize=24, weight="bold", color=INK, ha="center"); fig.text(0.5, 0.89, s, fontsize=13, color=INK2, ha="center")
 lens = collections.defaultdict(dict)
 for r in tsv(f"{R}/original_contig_lengths.tsv"): lens[(r["version"], r["sample"], int(r["haplotype"]))][r["contig"]] = int(r["length"])
 CHR = [f"chr{i}" for i in range(1, 23)] + ["chrX", "chrY"]
-def legend(fig, present, y):
-    hs = [Rectangle((0, 0), 1, 1, color=k, label=lab) for c, k, lab in CLS if c in present]
-    fig.legend(handles=hs, loc="upper left", ncol=len(hs), frameon=False, fontsize=11, bbox_to_anchor=(0.035, y), handlelength=1.2, columnspacing=1.4)
+def legend(fig, n, y):  # one entry per class present, with its count (tip_trim counted with the end fixes)
+    hs = [Rectangle((0, 0), 1, 1, color=k, label=f"{lab} ({n[c] + (n['tip_trim'] if c == 'end_replace' else 0)})") for c, k, lab in CLS if n[c] or (c == "end_replace" and n["tip_trim"])]
+    fig.legend(handles=hs, loc="upper center", ncol=len(hs), frameon=False, fontsize=12, bbox_to_anchor=(0.5, y), handlelength=1.2, columnspacing=2.0)
 for v, lab, pre, td in VERS:
     chg = tsv(f"{R}/corrections/corrections.tsv"); summ = {(r["sample"], int(r["haplotype"])): r for sm, _ in PEOPLE for r in tsv(f"{R}/{td}/{pre}.{sm}.summary.tsv")}
     n = collections.Counter(r["class"] for r in chg); log(f"{lab}: {len(chg)} changes, classes {dict(n)}")
     # genome wide
     fig = plt.figure(figsize=(W, H))
-    title(fig, f"Where the {lab} assemblies had errors, and what kind", f"{len(chg)} corrections on the released coordinates (ticks at least 1.5 Mb wide); upper bar h1, lower h2 (PAN027 h1 maternal)")
+    title(fig, f"The {len(chg)} corrections of {lab}", "positions on v1.3.1, haplotype 1 upper bar, haplotype 2 lower bar; QV = Merqury, v1.3.1 → patch1")
     for k, (sm, nm) in enumerate(PEOPLE):
-        ax = fig.add_axes([0.04 + k * 0.24, 0.07, 0.21, 0.63]); ax.text(0, 1.075, f"{sm} ({nm})", transform=ax.transAxes, fontsize=14, weight="bold")
-        q = "QV " + "   ".join(f"h{h} {float(summ[(sm, h)]['QV_orig']):.2f} → {float(summ[(sm, h)]['QV_final']):.2f}" for h in (1, 2))
-        ax.text(0, 1.015, q, transform=ax.transAxes, ha="left", va="bottom", fontsize=9.5, color=INK2)
+        ax = fig.add_axes([0.055 + k * 0.237, 0.075, 0.205, 0.60]); nc = sum(r["sample"] == sm for r in chg)
+        ax.text(0.5, 1.115, f"{sm} ({nm})", transform=ax.transAxes, fontsize=14, weight="bold", ha="center", va="bottom")
+        q = f"{nc} corrections\nQV " + ",  ".join(f"h{h} {float(summ[(sm, h)]['QV_orig']):.2f} → {float(summ[(sm, h)]['QV_final']):.2f}" for h in (1, 2))
+        ax.text(0.5, 1.015, q, transform=ax.transAxes, ha="center", va="bottom", fontsize=9.5, color=INK2, linespacing=1.4)
         chrs = [c for c in CHR if f"{sm}#1#{c}" in lens[(v, sm, 1)] or f"{sm}#2#{c}" in lens[(v, sm, 2)]]
         for i, c in enumerate(chrs):
             for h in (1, 2):
@@ -58,7 +59,5 @@ for v, lab, pre, td in VERS:
         ax.set_ylim(-0.7, len(chrs) - 0.3); ax.set_xlim(0, 260); ax.set_yticks(range(len(chrs))); ax.set_yticklabels([c[3:] for c in chrs][::-1], fontsize=9.5)
         ax.set_xlabel("position (Mb)", fontsize=11); ax.tick_params(axis="x", labelsize=10); ax.tick_params(axis="y", length=0)
         for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
-    legend(fig, set(n) | ({"end_replace"} if n["tip_trim"] else set()), 0.865)
-    fig.text(0.04, 0.80, "   ".join(f"{lab_}: {n[c] + (n['tip_trim'] if c == 'end_replace' else 0)}" for c, _, lab_ in CLS if n[c] or (c == "end_replace" and n["tip_trim"]))
-             + "      QV = merqury, own Illumina 21-mers", fontsize=11, color=INK2)
+    legend(fig, n, 0.87)
     save(fig, f"genome_wide_{lab}.png")

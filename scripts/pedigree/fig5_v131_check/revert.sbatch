@@ -25,7 +25,10 @@ if [ -s $P/dropped.txt ]; then X=$(paste -sd, $P/dropped.txt); [ $EX = none ] &&
 log "start $SM $V on $(hostname): from $P, family $FP (on $FF), exclude $EX, out $OUT"
 mkdir -p $OUT/applied2; cp $P/tasks.tsv $P/merqury_filter.keep.txt $OUT/; cp $P/applied2/corrections.tsv $P/applied2/trim.tsv $OUT/applied2/
 if [ -e $P/dropped.txt ]; then cp $P/dropped.txt $OUT/; else : > $OUT/dropped.txt; fi
-python3 $T/revert_list.py $S $D $V $SM $FP.sites.tsv $FF $EX $OUT/reverts.tsv
-python3 $T/revert_apply.py $S $BGZ $P/final $OUT/final $OUT/reverts.tsv
+python3 $T/revert_list.py $S $D $V $SM $FP.sites.tsv $FF $EX $OUT/reverts.new.tsv
+python3 $T/revert_apply.py $S $BGZ $P/final $OUT/final $OUT/reverts.new.tsv
+# reverts.tsv = all reverts on top of the release: those of DIR (an earlier revert round) and the new ones
+if [ -s $P/reverts.tsv ]; then cmp <(head -1 $P/reverts.tsv) <(head -1 $OUT/reverts.new.tsv); { cat $P/reverts.tsv; tail -n +2 $OUT/reverts.new.tsv; } > $OUT/reverts.tsv
+else cp $OUT/reverts.new.tsv $OUT/reverts.tsv; fi
 for h in 1 2; do log "hap $h length $(cut -f2 $P/final/$SM#$h.fa.gz.fai | paste -sd+ | bc) -> $(cut -f2 $OUT/final/$SM#$h.fa.gz.fai | paste -sd+ | bc)"; done
-log "DONE $SM: $(($(wc -l < $OUT/reverts.tsv) - 1)) reverts"
+log "DONE $SM: $(($(wc -l < $OUT/reverts.new.tsv) - 1)) new reverts, $(($(wc -l < $OUT/reverts.tsv) - 1)) in all"

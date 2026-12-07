@@ -30,17 +30,17 @@ Every coordinate in this folder is 0-based, end excluded, on the released v1.3.1
 **3. Check against the relatives, one difference at a time.**
 - For every difference between the released and the corrected sequence we took both versions with 100 bp on each side and searched them, base for base, in the released assemblies of the relatives (PAN010 and PAN011 against PAN027 and PAN028, PAN027 against PAN010, PAN011 and PAN028, PAN028 against PAN027).
 - When the relatives carried only the released version on the same chromosome and the person's Merqury error k-mers rose at that difference, we put the released base back.
-- We put back 108 differences (PAN010 11, PAN011 48, PAN027 7, PAN028 42). 95 of them are 1 bp insertions or deletions, 92 of these inside a run of the same base. One is the 4-A run at PAN011 haplotype 2 chr9q 133,686,745, where 57 of the 59 HiFi reads with this context and all 39 copies of the same context at the chromosome ends of the four people carry 4 A.
+- We put back 110 differences (PAN010 11, PAN011 50, PAN027 7, PAN028 42). 95 of them are 1 bp insertions or deletions, 92 of these inside a run of the same base. One is the 4-A run at PAN011 haplotype 2 chr9q 133,686,745, where 57 of the 59 HiFi reads with this context and all 39 copies of the same context at the chromosome ends of the four people carry 4 A.
 
 ## Numbers
 
 | sample | G1 pieces | end fixes | changes | within 500 kb of a chromosome end | differences put back after the family check |
 |---|---|---|---|---|---|
 | PAN010 | 90 | 0 | 90 | 16 | 11 |
-| PAN011 | 87 | 1 | 88 | 7 | 48 |
+| PAN011 | 87 | 1 | 88 | 7 | 50 |
 | PAN027 | 44 | 1 | 45 | 11 | 7 |
 | PAN028 | 88 | 0 | 88 | 17 | 42 |
-| all | 309 | 2 | 311 | 51 | 108 |
+| all | 309 | 2 | 311 | 51 | 110 |
 
 No change raises the Merqury error k-mers within 1 kb in the corrected assemblies.
 Merqury QV (k = 21, the person's own Illumina reads) rose in all 8 haplotypes.
@@ -49,7 +49,7 @@ Merqury QV (k = 21, the person's own Illumina reads) rose in all 8 haplotypes.
 |---|---|---|---|---|---|
 | PAN010 | 1 | 56.8222 | 57.1689 | 131,818 | 121,702 |
 | PAN010 | 2 | 57.5283 | 57.5644 | 112,530 | 111,598 |
-| PAN011 | 1 | 59.4083 | 59.6961 | 72,810 | 68,141 |
+| PAN011 | 1 | 59.4083 | 59.6962 | 72,810 | 68,140 |
 | PAN011 | 2 | 57.6663 | 58.1285 | 104,882 | 94,293 |
 | PAN027 | 1 | 59.6687 | 60.1302 | 68,406 | 61,510 |
 | PAN027 | 2 | 60.8181 | 60.8944 | 52,626 | 51,710 |
@@ -78,7 +78,7 @@ Kind of error (311 changes): 222 indels shorter than 50 bp only, 63 with an inse
 - `tables/v131p1.SAMPLE.family_sites.tsv`: the relatives check after the corrections, one row per difference (released and corrected interval, Merqury error k-mers, `call` over all copies, `call_same_chr` over the copies on the same chromosome, and per relative the copies that carry each version). `call`: `corrected` (relatives carry only the corrected version), `released` (only the released one), `both`, `neither` (no exact copy in the relatives).
 - `tables/v131p1.SAMPLE.family_summary.tsv`: the same calls counted per change.
 - `tables/v131p1.SAMPLE.reverts.tsv`: the differences we put back to the released version, with their sequence context.
-- `vcf/SAMPLE.hapH.vcf.gz` (with .csi): every base difference between v1.3.1 and v1.3.1-patch1 on the released coordinates, one haploid VCF per haplotype (8,331 records in all). REF is the released sequence, ALT the patch1 sequence. INFO gives the change (`CHANGE`, `STEP`) and the relatives check of the differences in the record (`FAMILY`). We checked that `bcftools consensus` of the released haplotype with this VCF gives the patch1 FASTA, identical in all 23 contigs of all 8 haplotypes.
+- `vcf/SAMPLE.hapH.vcf.gz` (with .csi): every base difference between v1.3.1 and v1.3.1-patch1 on the released coordinates, one haploid VCF per haplotype (8,329 records in all). REF is the released sequence, ALT the patch1 sequence. INFO gives the change (`CHANGE`, `STEP`) and the relatives check of the differences in the record (`FAMILY`). We checked that `bcftools consensus` of the released haplotype with this VCF gives the patch1 FASTA, identical in all 23 contigs of all 8 haplotypes.
 - `chain/SAMPLE.hapH.v1.3.1_to_patch1.chain`: UCSC chain from the released to the patch1 coordinates (written by the same `bcftools consensus`), to lift annotations with liftOver or CrossMap.
 - `zoom_data/`: the data behind `figures/3_largest_corrections.png`.
 - `endfix_reads/`: the data behind `figures/4_end_fixes.png`. `windows.tsv` gives the two windows (junction - 40 kb to the contig end, released and patch1 coordinates). `reads.tsv` has one row per alignment record of the person's HiFi and ONT reads in those windows, mapped once to the released and once to the patch1 diploid with the whole-genome parameters (label `FIX_TECH_rel` or `_fin`, flag, position, MAPQ, read length, clipped bases, NM).
@@ -99,5 +99,6 @@ The scripts are in `scripts/pedigree/fig5_v131_check/` of https://github.com/pan
 
 ## Notes for the release
 
+- **Two more differences put back in PAN011 haplotype 1, chr16 (final reverts rv2 and rv3).** The two 1 bp substitutions of change `142.g142` at 0-based 92,991,331 and 92,991,321 of `PAN011#1#chr16` (VCF POS 92,991,332 and 92,991,322, `FAMILY=released`: the relatives carry the released base) are not in `vcf/PAN011.hap1.vcf.gz` and its collaborator copy any more. We removed the two records, rebuilt the consensus and checked it. The consensus of the old VCF has the M5 of all 23 contigs of the package of 2026-12-04, and the consensus of the new VCF differs from it in no contig but chr16, and there in exactly 2 bases (the released base instead of the corrected one). Chain files are unchanged (the substitutions do not move coordinates). The QV and error k-mers of PAN011 haplotype 1 in the table above are those measured on this assembly on 2026-12-05 (68,140 and 59.6962). The per-change tables (`tables/v131p1.PAN011.*`, `corrections/`) and the figures still list the state before these two reverts (PAN011 haplotype 1, change `142.g142`: 2 substitutions more, 2 rows missing in `reverts.tsv`).
 - **PAN010 haplotype 2, chrXp, 0-4 kb.** The (CCCCAA)n tract is absent from her Illumina reads. We left it as is.
 - **D4Z4 on chr10q.** The PAN011 haplotype-2 array has two lengths in his ONT reads: 8 of 16 spanning reads match the assembly (about 8 units) and 8 carry a 32.6-39.5 kb longer array. PAN027's paternal copy has the long array in all 45 spanning reads. We did not change these arrays.

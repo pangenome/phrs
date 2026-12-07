@@ -5,7 +5,8 @@ usage: g1_changes_report.py SAMTOOLS D VERSION SAMPLE APPLIED2_DIR FINAL_DIR FIX
 Inputs in D: norm_VERSION/SAMPLE#{1,2}.fa.gz (original release), APPLIED2_DIR (G1 round 2: corrections.tsv and the pre-polish
 SAMPLE#{1,2}.fa), FINAL_DIR/SAMPLE#{1,2}.fa.gz (corrected), FIXES_TSV (g1_manual_fixes.tsv), merqury/<tag>/SAMPLE/
 SAMPLE_hap{1,2}_only.bed.gz (error k-mers = assembly 21-mers absent from the Illumina reads) and SAMPLE.qv.
-Coordinates are 0-based, end excluded. G1 piece on the final assembly: polish edits only inside pieces (a few bp), so the
+Coordinates are 0-based, end excluded. Each G1 interval is widened, if needed, until the 1 kb before and after it are the same in
+the release and the final (polish can edit a few bases next to a piece; a WIDEN log line says by how much). G1 piece on the final assembly: polish edits only inside pieces (a few bp), so the
 sequence before and after the piece in the pre-polish assembly is searched in the final contig within +- 2 kb of the
 expected position (pre-polish position + shift of the previous piece on the contig), with anchors of 1, 5 and 20 kb in turn,
 first at the piece border, then 100 bp away from it (polish can edit the border); the first anchor found once gives the
@@ -60,6 +61,15 @@ def lift(s, fa, c, p, exp, left):  # final position of pre-polish position p (ex
 def find(s, a, lo_, hi_):  # unique position of a in s[lo_:hi_]
     w = s[max(0, lo_):hi_]; n = w.count(a)
     return (max(0, lo_) + w.find(a), n) if n == 1 else (None, n)
+def widen(rl, fl, rr, fr, a, b, fa_, fe_, lab):  # smallest shifts that make the 1 kb (or the rest of the contig) before and after the interval equal
+    def first(x_r, x_f, left):
+        for x in range(0, 1001):
+            if left: u, v = x_r[:len(x_r) - x], x_f[:len(x_f) - x]; u, v = u[-1000:], v[-1000:]
+            else: u, v = x_r[x:x + 1000], x_f[x:x + 1000]
+            if u == v and (len(u) == 1000 or len(x_r) == len(x_f)): return x
+        sys.exit(f"ERROR {lab}: release and final still differ 1,000 bp {'before' if left else 'after'} the piece")
+    xl, xr = first(rl, fl, True), first(rr, fr, False)
+    return a - xl, b + xr, fa_ - xl, fe_ + xr
 fs = {}
 def final_seq(h, c):  # one contig cached
     if (h, c) not in fs: fs.clear(); fs[(h, c)] = get(fin[h], c)
@@ -79,7 +89,10 @@ for l in open(f"{A2}/corrections.tsv"):
     else: fe_, n2 = lift(s, pre[h], c, ne, ne + (fa_ - ns if fa_ is not None else last[1]), False)
     if fa_ is None or fe_ is None:
         na += 1; log(f"NA {loc} {c}: left anchor {n1}, right anchor {n2} (occurrences within +- {TOL} bp of the expected position)"); fa_ = fe_ = None
-    else: last[1] = fe_ - ne
+    else:
+        last[1] = fe_ - ne; a0, b0 = a, b; a, b, fa_, fe_ = widen(get(orig[h], c, max(0, a - 2000), a), s[max(0, fa_ - 2000):fa_],
+                                                                 get(orig[h], c, b, min(lo[h][c], b + 2000)), s[fe_:fe_ + 2000], a, b, fa_, fe_, f"{loc} {c}")
+        if (a, b) != (a0, b0): log(f"WIDEN {loc} {c}: release [{a0}, {b0}) -> [{a}, {b}) (bases differ next to the piece)")
     on = nN(get(orig[h], c, a, b))
     fN = nN(s[fa_:fe_]) if fa_ is not None else "NA"
     rows.append([V, SM, h, c, "G1", loc, a, b, b - a, on, fa_ if fa_ is not None else "NA", fe_ if fe_ is not None else "NA",
@@ -105,6 +118,8 @@ for l in list(open(FX))[1:]:
     rows.append([V, SM, h, c, step, f"fix:{step}", a, b, b - a, nN(o[a:b]), fa_, fe_, fe_ - fa_, nN(s[fa_:fe_]), "NA", "NA", "NA",
                  kmers(po, c, a, b), kmers(pf, c, fa_, fe_), why])
 rows.sort(key=lambda r: (r[2], [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", r[3])], r[6]))
+for r0, r1 in zip(rows, rows[1:]):
+    if r0[3] == r1[3] and r1[6] < r0[7]: sys.exit(f"ERROR overlapping changes {r0[5]} and {r1[5]} on {r0[3]}")
 with open(f"{OUT}.changes.tsv", "w") as o:
     o.write("\t".join(cols) + "\n"); o.writelines("\t".join(map(str, r)) + "\n" for r in rows)
 qo, qf = qv(MQO), qv(MQF)
