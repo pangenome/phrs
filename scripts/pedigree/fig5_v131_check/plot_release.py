@@ -28,8 +28,8 @@ def hapname(sm, h):
 def tsv(p): return list(csv.DictReader(open(p), delimiter="\t"))
 def save(fig, name):
     fig.savefig(f"{O}/{name}", dpi=DPI, facecolor=SURF); plt.close(fig); log(f"wrote {O}/{name}")
-def title(fig, t, s):
-    fig.text(0.5, 0.935, t, fontsize=24, weight="bold", color=INK, ha="center"); fig.text(0.5, 0.89, s, fontsize=13, color=INK2, ha="center")
+def title(fig, t):
+    fig.text(0.5, 0.935, t, fontsize=24, weight="bold", color=INK, ha="center")
 lens = collections.defaultdict(dict)
 for r in tsv(f"{R}/original_contig_lengths.tsv"): lens[(r["version"], r["sample"], int(r["haplotype"]))][r["contig"]] = int(r["length"])
 CHR = [f"chr{i}" for i in range(1, 23)] + ["chrX", "chrY"]
@@ -41,9 +41,9 @@ for v, lab, pre, td in VERS:
     n = collections.Counter(r["class"] for r in chg); log(f"{lab}: {len(chg)} changes, classes {dict(n)}")
     # genome wide
     fig = plt.figure(figsize=(W, H))
-    title(fig, f"The {len(chg)} corrections of {lab}", "positions on v1.3.1, haplotype 1 upper bar, haplotype 2 lower bar; QV = Merqury, v1.3.1 → patch1")
+    title(fig, f"WashU pedigree corrections for {lab}")
     for k, (sm, nm) in enumerate(PEOPLE):
-        ax = fig.add_axes([0.055 + k * 0.237, 0.075, 0.205, 0.60]); nc = sum(r["sample"] == sm for r in chg)
+        ax = fig.add_axes([0.055 + k * 0.237, 0.075, 0.205, 0.655]); nc = sum(r["sample"] == sm for r in chg)
         ax.text(0.5, 1.115, f"{sm} ({nm})", transform=ax.transAxes, fontsize=14, weight="bold", ha="center", va="bottom")
         q = f"{nc} corrections\nQV " + ",  ".join(f"h{h} {float(summ[(sm, h)]['QV_orig']):.2f} → {float(summ[(sm, h)]['QV_final']):.2f}" for h in (1, 2))
         ax.text(0.5, 1.015, q, transform=ax.transAxes, ha="center", va="bottom", fontsize=9.5, color=INK2, linespacing=1.4)
@@ -59,5 +59,5 @@ for v, lab, pre, td in VERS:
         ax.set_ylim(-0.7, len(chrs) - 0.3); ax.set_xlim(0, 260); ax.set_yticks(range(len(chrs))); ax.set_yticklabels([c[3:] for c in chrs][::-1], fontsize=9.5)
         ax.set_xlabel("position (Mb)", fontsize=11); ax.tick_params(axis="x", labelsize=10); ax.tick_params(axis="y", length=0)
         for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
-    legend(fig, n, 0.87)
+    legend(fig, n, 0.905)
     save(fig, f"genome_wide_{lab}.png")
