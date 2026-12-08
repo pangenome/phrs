@@ -1,0 +1,89 @@
+CHM13_HiC: arms with no contact to any other arm, dropped from the controlled statistics: ['chr13_q']
+CHM13_HiC: arm covariates ['compartment', 'alu', 'l1'] added as pair sum and |difference|
+CHM13_HiC: 37 arms (not in the similarity matrix or without PHR calls: []), 666 pairs
+HG002_HiC: arm covariates ['compartment', 'alu', 'l1'] added as pair sum and |difference|
+HG002_HiC: 41 arms (not in the similarity matrix or without PHR calls: []), 820 pairs
+HG002_PoreC: arm covariates ['compartment', 'alu', 'l1'] added as pair sum and |difference|
+HG002_PoreC: 41 arms (not in the similarity matrix or without PHR calls: []), 820 pairs
+HG002_CiFi: arm covariates ['compartment', 'alu', 'l1'] added as pair sum and |difference|
+HG002_CiFi: 41 arms (not in the similarity matrix or without PHR calls: []), 820 pairs
+CHM13_HiC	mantel	all arms	arms 38	pairs 703	rho 0.655	p 0.0001
+CHM13_HiC	mantel	all	arms 37	pairs 666	rho 0.726	p 0.0001
+CHM13_HiC	partial	all	arms 37	pairs 666	rho 0.668	p 0.0001
+CHM13_HiC	oe	all	arms 37	pairs 666	rho 0.479	p 0.0001
+   covariate same arm type: rho with contact 0.090, with similarity 0.103
+   covariate acrocentric p arms: rho with contact -0.383, with similarity -0.311
+   covariate X/Y arms: rho with contact -0.170, with similarity -0.367
+   covariate log median PHR length: rho with contact -0.066, with similarity -0.129
+   covariate log chromosome sizes: rho with contact 0.077, with similarity -0.029
+   covariate |log size difference|: rho with contact 0.050, with similarity 0.119
+   covariate log contact propensity: rho with contact 0.507, with similarity 0.454
+   covariate compartment sum: rho with contact 0.068, with similarity 0.111
+   covariate |compartment difference|: rho with contact -0.160, with similarity -0.059
+   covariate alu sum: rho with contact 0.306, with similarity 0.134
+   covariate |alu difference|: rho with contact -0.142, with similarity -0.215
+   covariate l1 sum: rho with contact 0.060, with similarity -0.156
+   covariate |l1 difference|: rho with contact -0.194, with similarity -0.289
+CHM13_HiC	mantel	same-type pairs	pairs 324	rho 0.770	p 0.0001
+CHM13_HiC	mantel	p-q pairs	pairs 342	rho 0.679	p 0.0001
+CHM13_HiC	mantel	without acrocentric p and X/Y	pairs 435	rho 0.782	p 0.0001
+HG002_HiC	mantel	all arms	arms 41	pairs 820	rho 0.655	p 0.0001
+HG002_HiC	mantel	all	arms 41	pairs 820	rho 0.655	p 0.0001
+HG002_HiC	partial	all	arms 41	pairs 820	rho 0.565	p 0.0001
+HG002_HiC	oe	all	arms 41	pairs 820	rho 0.621	p 0.0001
+   covariate same arm type: rho with contact 0.072, with similarity 0.095
+   covariate acrocentric p arms: rho with contact -0.290, with similarity -0.284
+   covariate X/Y arms: rho with contact -0.134, with similarity -0.445
+   covariate log median PHR length: rho with contact 0.001, with similarity -0.195
+   covariate log chromosome sizes: rho with contact 0.015, with similarity 0.066
+   covariate |log size difference|: rho with contact -0.071, with similarity 0.069
+   covariate log contact propensity: rho with contact 0.335, with similarity -0.002
+   covariate compartment sum: rho with contact 0.318, with similarity 0.299
+   covariate |compartment difference|: rho with contact -0.254, with similarity -0.236
+   covariate alu sum: rho with contact 0.271, with similarity 0.010
+   covariate |alu difference|: rho with contact -0.258, with similarity -0.419
+   covariate l1 sum: rho with contact 0.255, with similarity 0.240
+   covariate |l1 difference|: rho with contact -0.256, with similarity -0.242
+HG002_HiC	mantel	same-type pairs	pairs 400	rho 0.614	p 0.0001
+HG002_HiC	mantel	p-q pairs	pairs 420	rho 0.698	p 0.0001
+HG002_HiC	mantel	without acrocentric p and X/Y	pairs 496	rho 0.734	p 0.0001
+HG002_PoreC	mantel	all arms	arms 41	pairs 820	rho 0.485	p 0.0001
+HG002_PoreC	mantel	all	arms 41	pairs 820	rho 0.485	p 0.0001
+HG002_PoreC	partial	all	arms 41	pairs 820	rho 0.363	p 0.0001
+HG002_PoreC	oe	all	arms 41	pairs 820	rho 0.405	p 0.0001
+   covariate same arm type: rho with contact 0.098, with similarity 0.095
+   covariate acrocentric p arms: rho with contact -0.235, with similarity -0.284
+   covariate X/Y arms: rho with contact -0.122, with similarity -0.445
+   covariate log median PHR length: rho with contact -0.009, with similarity -0.195
+   covariate log chromosome sizes: rho with contact 0.091, with similarity 0.066
+   covariate |log size difference|: rho with contact 0.029, with similarity 0.069
+   covariate log contact propensity: rho with contact 0.318, with similarity 0.272
+   covariate compartment sum: rho with contact 0.218, with similarity 0.299
+   covariate |compartment difference|: rho with contact -0.249, with similarity -0.236
+   covariate alu sum: rho with contact 0.200, with similarity 0.010
+   covariate |alu difference|: rho with contact -0.121, with similarity -0.419
+   covariate l1 sum: rho with contact 0.148, with similarity 0.240
+   covariate |l1 difference|: rho with contact -0.152, with similarity -0.242
+HG002_PoreC	mantel	same-type pairs	pairs 400	rho 0.492	p 0.0001
+HG002_PoreC	mantel	p-q pairs	pairs 420	rho 0.475	p 0.0001
+HG002_PoreC	mantel	without acrocentric p and X/Y	pairs 496	rho 0.504	p 0.0001
+HG002_CiFi	mantel	all arms	arms 41	pairs 820	rho 0.306	p 0.0001
+HG002_CiFi	mantel	all	arms 41	pairs 820	rho 0.306	p 0.0001
+HG002_CiFi	partial	all	arms 41	pairs 820	rho 0.228	p 0.0001
+HG002_CiFi	oe	all	arms 41	pairs 820	rho 0.290	p 0.0001
+   covariate same arm type: rho with contact 0.011, with similarity 0.095
+   covariate acrocentric p arms: rho with contact -0.025, with similarity -0.284
+   covariate X/Y arms: rho with contact -0.064, with similarity -0.445
+   covariate log median PHR length: rho with contact 0.090, with similarity -0.195
+   covariate log chromosome sizes: rho with contact -0.044, with similarity 0.066
+   covariate |log size difference|: rho with contact -0.034, with similarity 0.069
+   covariate log contact propensity: rho with contact 0.263, with similarity 0.207
+   covariate compartment sum: rho with contact 0.035, with similarity 0.299
+   covariate |compartment difference|: rho with contact -0.039, with similarity -0.236
+   covariate alu sum: rho with contact 0.091, with similarity 0.010
+   covariate |alu difference|: rho with contact -0.130, with similarity -0.419
+   covariate l1 sum: rho with contact 0.064, with similarity 0.240
+   covariate |l1 difference|: rho with contact -0.105, with similarity -0.242
+HG002_CiFi	mantel	same-type pairs	pairs 400	rho 0.355	p 0.0001
+HG002_CiFi	mantel	p-q pairs	pairs 420	rho 0.262	p 0.0001
+HG002_CiFi	mantel	without acrocentric p and X/Y	pairs 496	rho 0.311	p 0.0001
