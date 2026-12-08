@@ -20,7 +20,7 @@ trap 'rm -rf "$TMP"' EXIT
 # indistinguishable from standing polymorphism among the grandparents' haplotypes.
 ONLY_CATEGORIES="PAR_XY,chr9_chr3_candidate"
 
-CROP_Y0=75; CROP_H=565; CROP_X0=165; CROP_W=$((3600 - CROP_X0))
+CROP_Y0=75; CROP_H=565; CROP_X0=100; CROP_W=$((3600 - CROP_X0))  # 100, not 165: at 165 the middle row label is cut to "ELF.p"
 
 gen () {  # id  query_label  h1_label  h2_label  out_base  [data_prefix (default fig5_)]
   local id="$1" q="$2" h1="$3" h2="$4" base="$5" dp="${6:-fig5_}"
