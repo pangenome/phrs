@@ -41,7 +41,7 @@ if [ $MODE = main ] || [ $MODE = stats ]; then
   for SM in PAN010 PAN011 PAN027 PAN028; do
     { printf "version\tsample\thaplotype\tfinal_bp\tmerqury_kmers_final\n"
       for h in 1 2; do
-        n=$(zcat $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz | wc -l); bp=$(awk -F'\t' '{s += $2} END {printf "%d", s}' "$R/assemblies/$SM#$h.fa.gz.fai")
+        n=$(zcat $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz | wc -l); bp=$(awk -F'\t' '{s += $2} END {printf "%.0f", s}' "$R/assemblies/$SM#$h.fa.gz.fai")
         m=$(awk -F'\t' -v s=$SM -v h=$h '$2 == s && $3 == h {print $7}' $R/manifest.tsv)
         [ "$bp" = "$m" ] || { echo "ERROR $SM#$h fai length $bp, manifest $m"; exit 1; }
         printf "p1\t$SM\t$h\t$bp\t$n\n"; done; } > $P1/rates/p1.$SM.summary.tsv
