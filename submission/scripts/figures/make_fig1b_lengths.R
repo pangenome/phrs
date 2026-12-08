@@ -112,7 +112,7 @@ panel_labels <- data.frame(
 x_breaks_p <- seq(0, search_window_kbp, by = 100)
 x_breaks_q <- q_panel_start_kbp + seq(0, search_window_kbp, by = 100)
 x_breaks <- c(x_breaks_p, x_breaks_q)
-x_labels <- c(as.character(x_breaks_p), as.character(x_breaks_p))
+x_labels <- rep(sub(paste0("^", search_window_kbp, "$"), paste0(search_window_kbp, "+"), as.character(x_breaks_p)), 2)
 
 theme_heatstrip_slide <- function(base_size = 16) {
   theme_minimal(base_size = base_size) +
