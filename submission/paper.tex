@@ -345,10 +345,10 @@ The 100\,kb immediately centromere-ward of each PHR carries no shared paralogous
 sequence and is uniquely mappable, and so provides the control for this
 multi-mapping concern. Two statistics on the identical arm-pair set order the two
 window types oppositely. The binary contrast $B/W$ is 0.0267 in PHR windows and
-0.0021 in the flanks at 50\,kb, and 0.0280 against 0.0013 at 20\,kb, which places
+0.0021 in the flanks at 50\,kb, and 0.0282 against 0.0013 at 20\,kb, which places
 the unique-sequence flanks above the PHR windows; the arm-level Mantel $\rho$
-between sequence similarity and contact does the opposite, 0.657 against 0.520 in
-HG002 and 0.656 against 0.522 in CHM13 ($p<10^{-4}$). The disagreement is a
+between sequence similarity and contact does the opposite, 0.655 against 0.522 in
+HG002 and 0.655 against 0.525 in CHM13 ($p<10^{-4}$). The disagreement is a
 property of the two statistics rather than of the data: $B/W$ is a ratio of class
 means and is carried by whichever term moves, so it tracks contact that crosses a
 community boundary rather than the contact the partition adds (Methods). A rank correlation over
@@ -367,16 +367,16 @@ Hi-C restricted to uniquely mapped reads (MAPQ $\geq2$ on both reads) gave $\rho
 The association also survives controls for the properties that could produce it without any exchange.
 In one partial Mantel test over 803 arm pairs in HG002 and 652 in CHM13, controlling simultaneously for A/B compartment, Alu and L1
 content of each end (as pair sums and as absolute differences), arm type, median PHR length,
-chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.684 in
-CHM13 Hi-C, from 0.657 to 0.619 in HG002 Hi-C, from 0.485 to 0.370 in HG002 Pore-C and from 0.304 to
-0.260 in HG002 CiFi, remaining significant throughout ($p<10^{-4}$, Methods). Contact propensity is the
-strongest of these covariates (rank correlation with contact $+0.32$ to $+0.52$) and the largest single
+chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.685 in
+CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to
+0.262 in HG002 CiFi, remaining significant throughout ($p<10^{-4}$, Methods). Contact propensity is the
+strongest of these covariates (rank correlation with contact $+0.27$ to $+0.52$) and the largest single
 reason the controlled value is lower. Against non-telomeric segmental duplications matched to the PHR
-pairs on identity, length and copy number, with standardized mean differences of 0.13 or less, PHRs exceed the
+pairs on identity, length and copy number, with standardized mean differences of 0.11 or less, PHRs exceed the
 controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
-intervals excluding zero, but not in Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($-0.031$ and
-$-0.082$), where the intervals span zero. The advantage over matched unique flanking sequence is of
-similar size (0.657 against 0.520 in HG002 and 0.656 against 0.522 in CHM13). We therefore describe
+intervals excluding zero, but not in Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($+0.048$ and
+$-0.044$), where the intervals span zero. The advantage over matched unique flanking sequence is of
+similar size (0.655 against 0.522 in HG002 and 0.655 against 0.525 in CHM13). We therefore describe
 sequence-contact concordance as a gradient: strongest for PHR sequence, weaker but present for matched
 unique flanking sequence, and weaker again, or not resolvable by proximity ligation, for matched
 non-telomeric duplications - rather than as a property exclusive to PHR sequence.
@@ -1195,8 +1195,8 @@ For the duplication control we drew pairs of segmental duplications from the sam
 both loci at least 1 Mb from chromosome ends and outside acrocentric short arms (interstitial and
 pericentromeric), matched to the PHR pairs by caliper matching on identity, alignment length and family
 copy number (caliper 0.25, up to three controls per PHR pair, without replacement), and computed the same
-similarity-contact correlation on the PHR pairs that found controls (85 of 347 in CHM13, 215 of 734 in
-HG002). Standardized mean differences against these PHR pairs were 0.06 or less in HG002 and 0.13 or less
+similarity-contact correlation on the PHR pairs that found controls (100 of 357 in CHM13, 215 of 734 in
+HG002). Standardized mean differences against these PHR pairs were 0.06 or less in HG002 and 0.11 or less
 in CHM13. The CHM13 control loci are also the target of the enrichment control above. The contrast between PHR pairs and matched control pairs is
 reported per dataset with a bootstrap interval over pairs.
 
@@ -1280,8 +1280,8 @@ this comparison, rank the two window types oppositely: $B/W$ is a ratio of two
 class means and is dominated by contact crossing the community boundary,
 whereas $\rho$ is a rank correlation over all arm pairs and is invariant to a
 background shared by both classes. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0267 for
-PHR windows and 0.0021 for the flanks while $\rho$ is 0.657 and 0.520; in CHM13
-Hi-C the same comparison gives 0.0706 against 0.0567 and 0.656 against 0.522.
+PHR windows and 0.0021 for the flanks while $\rho$ is 0.655 and 0.522; in CHM13
+Hi-C the same comparison gives 0.0705 against 0.0567 and 0.655 against 0.525.
 
 \subsection*{Read-level simulation of placement errors}
 

@@ -1,0 +1,4 @@
+set	pairs	rho	ci_low	ci_high	pairs_jaccard_gt0	rho_jaccard_gt0
+PHR	835	0.5812	0.4215	0.7289	555	0.7418
+control	8780	0.5303	0.4545	0.6021	2508	0.6077
+PHR_minus_control	NA	0.0508	-0.1219	0.2120	NA	NA

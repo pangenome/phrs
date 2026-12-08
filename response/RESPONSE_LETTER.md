@@ -286,9 +286,9 @@ We agree with the referee's reading of the flank control and we added the simula
 *The flank control.*
 The 100 kb immediately centromere-ward of each PHR carries no shared paralogous sequence and is uniquely mappable, so it is the first of the two options the referee lists.
 We now report two statistics on the identical arm-pair set.
-The binary contrast B/W is 0.0267 in PHR windows and 0.0021 in the flanks at 50 kb, and 0.0280 against 0.0013 at 20 kb (HG002 Hi-C) [FINAL SET].
+The binary contrast B/W is 0.0267 in PHR windows and 0.0021 in the flanks at 50 kb, and 0.0282 against 0.0013 at 20 kb (HG002 Hi-C).
 B/W therefore places the flanks above the PHR windows, as the referee read.
-The arm-level Mantel ρ between sequence similarity and contact orders the two window types the other way, 0.657 against 0.520 in HG002 and 0.656 against 0.522 in CHM13 [FINAL SET].
+The arm-level Mantel ρ between sequence similarity and contact orders the two window types the other way, 0.655 against 0.522 in HG002 and 0.655 against 0.525 in CHM13.
 B/W is a ratio of two class means, so it follows contact that crosses a community boundary, whereas the Mantel ρ is a rank correlation over the whole arm matrix.
 We agree that the flank comparison by itself does not exclude placement errors, and we no longer use it as that test.
 
@@ -335,11 +335,11 @@ New Methods sections "Read-level simulation of placement errors", "Depth calibra
 We ran this control, and the answer depends on the assay.
 We drew pairs of segmental duplications from the same genome (SEDEF), with both loci at least 1 Mb from chromosome ends and outside acrocentric short arms, so interstitial and pericentromeric.
 We matched them to the PHR pairs by caliper matching on identity, alignment length and family copy number (caliper 0.25, up to three controls per PHR pair, without replacement).
-The PHR pairs that found controls are 85 of 347 in CHM13 and 215 of 734 in HG002, and the standardized mean differences are 0.06 or less in HG002 and 0.13 or less in CHM13 [FINAL SET].
-In CHM13 the control set has 137 loci (74 interstitial, 63 pericentromeric), and we used the same set as the target of the enrichment control (major point 9).
+The PHR pairs that found controls are 100 of 357 in CHM13 and 215 of 734 in HG002, and the standardized mean differences are 0.06 or less in HG002 and 0.11 or less in CHM13.
+In CHM13 the control set has 155 loci (84 interstitial, 71 pericentromeric), and we used the same set as the target of the enrichment control (major point 9) [FINAL SET].
 We computed the same similarity-contact correlation on the same contact matrices.
-PHR pairs exceed the matched controls by +0.227 and +0.235 in Pore-C at 20 and 50 kb and by +0.154 and +0.131 in CiFi, with bootstrap intervals that exclude zero [FINAL SET].
-In HG002 Hi-C the differences are +0.022 and +0.049 and in CHM13 Hi-C -0.031 and -0.082, with intervals that span zero [FINAL SET].
+PHR pairs exceed the matched controls by +0.227 and +0.235 in Pore-C at 20 and 50 kb and by +0.154 and +0.131 in CiFi, with bootstrap intervals that exclude zero.
+In HG002 Hi-C the differences are +0.022 and +0.049 and in CHM13 Hi-C +0.048 and -0.044, with intervals that span zero.
 By the referee's criterion, the subtelomeric relationship is steeper in the two multi-way long-read assays and not in Hi-C, where we cannot separate it from a generic property of high-identity duplications.
 We also controlled the association for covariates in a partial Mantel test (Referee #3, major point 3).
 We therefore describe sequence-contact concordance as a gradient, strongest for PHR sequence, weaker but present for matched unique flanking sequence, and weaker again, or not resolvable by proximity ligation, for matched non-telomeric duplications.
@@ -638,14 +638,14 @@ Methods "Whole-genome implicit pangenome survey".
 We are redrawing Fig. 4A, and we will make the following changes [FIG4A].
 
 *Points on the vertical axis.*
-These are PHR pairs with Jaccard similarity 0, which share no graph node, 626 of 2,830 pairs in HG002 Pore-C [FINAL SET] [FIG4A].
+These are PHR pairs with Jaccard similarity 0, which share no graph node, 630 of 2,830 pairs in HG002 Pore-C [FIG4A].
 We do not filter pairs on similarity, so these pairs stay in the panel, and the legend will say so.
 
 *B/W labelled per assay.*
 In the legend and text we will give each B/W value with its assay, genome, resolution and normalization.
 The 0.054 of Fig. 4B is HG002 Pore-C at 20 kb.
-The 0.0280 and 0.0013 of the Results are HG002 Hi-C at 20 kb for PHR windows and flanks, and at 50 kb the values are 0.0267 and 0.0021 [FINAL SET].
-In CHM13 Hi-C at 50 kb they are 0.0706 and 0.0567 [FINAL SET].
+The 0.0282 and 0.0013 of the Results are HG002 Hi-C at 20 kb for PHR windows and flanks, and at 50 kb the values are 0.0267 and 0.0021.
+In CHM13 Hi-C at 50 kb they are 0.0705 and 0.0567.
 All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced contacts between the PHR regions of two arms on different chromosomes, divided by the summed length of the regions and scaled to the largest value.
 The submitted text called this an observed/expected normalization, which was wrong, and we corrected the Results, the Fig. 4B legend and the Methods.
 
@@ -657,7 +657,7 @@ HG002 Hi-C now has all 2,830 pairs (the submitted table had 2,413, because the e
 We will put this rule in the legend of Fig. 4A and Extended Data Fig. 1 [FIG4A].
 
 *Non-zero CiFi pairs.*
-At 50 kb, 2,468 of the 2,757 CiFi pairs have zero contact, which leaves 289 non-zero pairs [FINAL SET].
+At 50 kb, 2,468 of the 2,757 CiFi pairs have zero contact, which leaves 289 non-zero pairs.
 We will give the number for the 20 kb panel in the legend of Extended Data Fig. 1 [FIG4A].
 
 *Hi-C against Pore-C.*
@@ -858,8 +858,8 @@ We now interpret contact at a PHR window as an aggregate over its near-identical
 
 *Covariates.*
 In one partial Mantel test, over 803 arm pairs in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity, each entered as the pair sum and the absolute difference [FINAL SET].
-The correlation falls from 0.748 to 0.684 in CHM13 Hi-C, from 0.657 to 0.619 in HG002 Hi-C, from 0.485 to 0.370 in HG002 Pore-C and from 0.304 to 0.260 in HG002 CiFi, and it stays significant throughout (p < 10^-4) [FINAL SET].
-Contact propensity is the strongest of these covariates (rank correlation with contact +0.32 to +0.52) and the largest single reason the controlled value is lower [FINAL SET].
+The correlation falls from 0.748 to 0.685 in CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to 0.262 in HG002 CiFi, and it stays significant throughout (p < 10^-4).
+Contact propensity is the strongest of these covariates (rank correlation with contact +0.27 to +0.52) and the largest single reason the controlled value is lower [FINAL SET].
 Every PHR starts at the telomere, so telomere position is fixed by design, and median PHR length enters as a covariate.
 We also compared PHR pairs with matched non-telomeric segmental duplications, and PHR pairs exceed the controls in Pore-C and CiFi but not in Hi-C (Referee #1, major point 5).
 
@@ -883,8 +883,8 @@ New Methods sections "Contact controls: partial Mantel and matched duplications"
 
 **Response.**
 The referee is right, and the submitted interpretation was wrong.
-Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0013) show stronger enrichment than the PHR windows (0.0280) at 20 kb in HG002 Hi-C [FINAL SET].
-We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (0.657 for PHR windows against 0.520 for flanks in HG002, 0.656 against 0.522 in CHM13) [FINAL SET].
+Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0013) show stronger enrichment than the PHR windows (0.0282) at 20 kb in HG002 Hi-C.
+We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (0.655 for PHR windows against 0.522 for flanks in HG002, 0.655 against 0.525 in CHM13).
 We explain the difference between the two statistics in the Results and Methods, and we no longer use the flank comparison to exclude placement errors (Referee #1, major point 4).
 The 0.054 of Fig. 4B comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
 We will label each B/W value with its assay, genome and resolution in the text and legends [FIG4A] [TODO].
@@ -1218,8 +1218,8 @@ Line numbers refer to the files as of 2026-12-03.
 | 62,500 generations | R1-M3 | submission/paper.tex | 622, 1688 |
 | R 1.00, 1.82, 5.93, 44.0, 1/(R-1) 1.22 to 0.023 | R1-M3 | submission/paper.tex | 1688-1693 |
 | 100 kb flank | R1-M4 | submission/paper.tex | 337-338 |
-| B/W 0.0267/0.0021 (50 kb), 0.0280/0.0013 (20 kb) | R1-M4, R1-m7, R3-M4 | submission/paper.tex | 340-341 |
-| Mantel 0.657/0.520, 0.656/0.522 | R1-M4, R3-M4 | submission/paper.tex | 343-344 |
+| B/W 0.0267/0.0021 (50 kb), 0.0282/0.0013 (20 kb) | R1-M4, R1-m7, R3-M4 | submission/paper.tex | 340-341 |
+| Mantel 0.655/0.522, 0.655/0.525 | R1-M4, R3-M4 | submission/paper.tex | 343-344 |
 | 1.17% vs 1.15%, 58.5% vs 54.7%, 7.2% vs 7.48% | R1-M4 | submission/paper.tex | 1209 |
 | ρ = 0.775 over 2,830 pairs | R1-M4, R1-m7, R3-M3 | submission/paper.tex | 354 |
 | simulated Mantel 0.755-0.815, 0.643 | R1-M4, R1-m7 | submission/paper.tex | 355 |
@@ -1228,9 +1228,9 @@ Line numbers refer to the files as of 2026-12-03.
 | MAPQ ≥ 2 0.492, 0.503 | R1-M4, R3-M3 | submission/paper.tex | 358 |
 | `--min-mapq 1` | R1-M4 | submission/paper.tex | 1163 |
 | 1 Mb from ends, caliper 0.25, three controls | R1-M5 | submission/paper.tex | 1118-1120 |
-| 85 of 347, 215 of 734, SMD 0.06 and 0.13 | R1-M5 | submission/paper.tex | 1121-1123 |
+| 100 of 357, 215 of 734, SMD 0.06 and 0.11 | R1-M5 | submission/paper.tex | 1121-1123 |
 | 137 loci, 74, 63 | R1-M5, R1-M9 | submission/paper.tex | 1084-1085 |
-| +0.227, +0.235, +0.154, +0.131, +0.022, +0.049, -0.031, -0.082 | R1-M5 | submission/paper.tex | 368-371 |
+| +0.227, +0.235, +0.154, +0.131, +0.022, +0.049, +0.048, -0.044 | R1-M5 | submission/paper.tex | 368-371 |
 | 88%, 0.885, 0.004, r = 0.79 | R1-M6 | submission/paper.tex | 397-399 |
 | p-p 0.285, 0.508, 0.323, 0.023, n = 722 | R1-M6 | submission/paper.tex | 407-408 |
 | q-q 0.352, 0.338, 0.406, 0.420, n = 42 | R1-M6 | submission/paper.tex | 409-410 |
@@ -1281,14 +1281,14 @@ Line numbers refer to the files as of 2026-12-03.
 | repository README | R1 code, R5 code | git commit 39fcc58 | "R5 code remark: root README with repository layout and run steps" |
 | 1.6%, 11.0%, 1.8 times, p = 0.0001 | R1-m6 | submission/paper.tex | 152-155 ("11\%"), 871 ("11.0\%") |
 | 7.5% (6.2-8.8%), 5.0%, 2.0x | R1-m6 | scripts/ci/end_concentration_sd_null.txt | inter-chromosomal and any-SD null lines |
-| 626 of 2,830 with Jaccard 0 | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 98-99 "Zero Jaccard is kept (626 of the 2,830 Pore-C 50 kb rows", table row 185 |
+| 630 of 2,830 with Jaccard 0 | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 98-99 "Zero Jaccard is kept (626 of the 2,830 Pore-C 50 kb rows", table row 185 |
 | 0.054 Pore-C 20 kb O/E | R1-m7, R3-M4 | submission/paper.tex | 807-809 |
-| CHM13 B/W 0.0706, 0.0567 | R1-m7 | submission/paper.tex | 1198 |
+| CHM13 B/W 0.0705, 0.0567 | R1-m7 | submission/paper.tex | 1198 |
 | 77 sequences, 2,926, 96, 2,830 | R1-m7, R5-L193 | submission/paper.tex | 1172-1174 |
 | 2,830 (2,413 in the submitted table), 2,757, 688 (38 sequences) | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 140-145 |
 | CiFi 2,468 of 2,757 zero, 289 non-zero | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 186, 192-193 (289 = 2,757 - 2,468) |
 | corrected Mantel 0.490 HG002 Hi-C, 0.477 Pore-C | R1-m7 | submission/paper.tex | 357 |
-| simple Mantel 0.657 HG002 Hi-C, 0.485 Pore-C | R1-m7 | submission/paper.tex | 362-365 (partial Mantel, values before control) |
+| simple Mantel 0.655 HG002 Hi-C, 0.483 Pore-C | R1-m7 | submission/paper.tex | 362-365 (partial Mantel, values before control) |
 | 92 kb (chrX 10,000-102,000), 46 kb (106,000-152,000) | R1-m8 | response/02_letter_draft_v1.md | 182 |
 | 18 kb, 10 kb interior runs, 131 Mb | R1-m8 | submission/paper.tex | 1384-1386 |
 | 4 of 58, 48 kb of 1,146 kb | R1-m8 | submission/paper.tex, response/02_letter_draft_v1.md | paper 1382-1386, draft 190 |
@@ -1304,8 +1304,8 @@ Line numbers refer to the files as of 2026-12-03.
 | 100 kb windows, 5 Mb, 1 to 49 windows | R3-M2 | submission/paper.tex | 878-883 |
 | 28 of 30 ends with sharing, 9 without, 6p one partner, 3p four; 31, 30, 28 at 1, 5, 24 haplotypes | R3-M2 | scripts/ci/end_profile_crosscorr.txt | SUMMARY line and per-end rows |
 | 803 arm pairs, 652 in CHM13 | R3-M3 | submission/paper.tex | 1114-1115 |
-| partial Mantel 0.748/0.684, 0.657/0.619, 0.485/0.370, 0.304/0.260 | R3-M3 | submission/paper.tex | 362-365 |
-| +0.32 to +0.52 | R3-M3 | submission/paper.tex | 366 |
+| partial Mantel 0.748/0.685, 0.655/0.617, 0.483/0.369, 0.302/0.262 | R3-M3 | submission/paper.tex | 362-365 |
+| +0.27 to +0.52 | R3-M3 | submission/paper.tex | 366 |
 | 764 arm pairs, 9.6 Gbp, 98.6% | R3-M7 | submission/paper.tex | 1501-1503 |
 | Jaccard 0.83 vs 0.57, p = 5 × 10^-10, 13.3 vs 9.9 kb | R3-M7 | submission/paper.tex | 1505-1507 |
 | 5 kb windows, 500 kb flanks | R5-L86 | submission/paper.tex | 166-170, 907-909 |
@@ -1339,7 +1339,7 @@ Line numbers refer to the files as of 2026-12-03.
    This needs a check on the redrawn panel [FIG4A].
 5. Matched-duplication contact contrasts.
    `response/notes/matched_sd_specificity_result.md` gives the caliper 0.5 set (Pore-C +0.227 and +0.219, CiFi +0.145 and +0.120, HG002 Hi-C -0.010 and -0.004, CHM13 Hi-C -0.012 and -0.070, SMD up to -0.63).
-   `submission/paper.tex` (368-371, 1120-1123) gives the caliper 0.25 set (Pore-C +0.227 and +0.235, CiFi +0.154 and +0.131, Hi-C +0.022 and +0.049, CHM13 -0.031 and -0.082, SMD 0.13 or less).
+   `submission/paper.tex` (368-371, 1120-1123) gives the caliper 0.25 set (Pore-C +0.227 and +0.235, CiFi +0.154 and +0.131, Hi-C +0.022 and +0.049, CHM13 +0.048 and -0.044, SMD 0.11 or less; CHM13 rerun on the final PHR set, matched_sd/final33).
    We used paper.tex.
 6. Enrichment control.
    The later sections of `response/notes/M9_matched_sd_enrichment.md` (from line 22) describe the caliper 0.5 run (192 loci, 430 copies, 305 terms, 24 of 209 shared).

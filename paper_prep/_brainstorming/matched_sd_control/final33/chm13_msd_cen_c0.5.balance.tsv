@@ -1,0 +1,6 @@
+set	n	identity_mean	log10_len_mean	log2_copies_mean	smd_identity	smd_log10_len	smd_log2_copies
+PHR_all	357	0.9638	4.2338	4.0908	0.000	0.000	0.000
+PHR_matched	179	0.9542	3.9619	3.9745	-0.430	-0.443	-0.294
+PHR_unmatched	178	0.9735	4.5073	4.2078	0.433	0.446	0.296
+candidates	10609	0.9336	3.7274	2.7118	-1.346	-0.826	-3.487
+matched_controls	498	0.9520	3.9421	3.8997	-0.528	-0.476	-0.483
