@@ -9,15 +9,15 @@
 script_dir <- if (length(.this_file)) normalizePath(dirname(.this_file)) else getwd()
 repo_root  <- normalizePath(file.path(script_dir, "..", "..", ".."))
 
-fig_out_dir <- file.path(repo_root, "submission/fig/MainFigures")
+fig_out_dir <- Sys.getenv("OUT_DIR", file.path(repo_root, "submission/fig/MainFigures"))
 dir.create(fig_out_dir, recursive = TRUE, showWarnings = FALSE)
 out_dir <- file.path(tempdir(), "fig4b_aux")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-mat_path      <- file.path(repo_root, "data/hg002_porec_contact_matrix_20000bp.tsv")
+mat_path      <- Sys.getenv("FIG4B_MATRIX", file.path(repo_root, "data/hg002_porec_contact_matrix_20000bp.tsv"))
 v2_comm_path  <- file.path(repo_root, "data/hg002_porec_hic.arm-leiden.communities.tsv")
 seq_comm_path <- file.path(repo_root, "data/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv")
-global_path   <- file.path(repo_root, "data/hg002_porec_global_test_20000bp.tsv")
+global_path   <- Sys.getenv("FIG4B_GLOBAL", file.path(repo_root, "data/hg002_porec_global_test_20000bp.tsv"))
 v3_asset      <- file.path(repo_root, "slides/v2-review-zoom/_revision_assets/v3/10a_axis_box_fix/candidate_10a_axis_box_fix.png")
 v3_generator  <- file.path(repo_root, "slides/v2-review-zoom/_revision_assets/v3/10a_axis_box_fix/make_10a_axis_box_fix.R")
 v3_audit      <- file.path(repo_root, "slides/v2-review-zoom/_revision_assets/v3/10a_axis_box_fix/matrix_order_audit.tsv")

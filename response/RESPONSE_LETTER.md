@@ -23,7 +23,6 @@ We are redoing the PHR call on a final flank set (see Referee #1, major point 8)
 We excluded 33 chromosome ends with assembly errors at the telomere join, where no ONT read crosses the join.
 We also reran wfmash with `-F 0.01` on all targets, because the default minimizer frequency filter dropped the DXYS20 array on Xp.
 Every number that depends on the PHR set carries the tag [FINAL SET], and we will update it before submission.
-Items of the redrawn Fig. 4A carry [FIG4A].
 Items we have not yet written into the manuscript carry [TODO].
 
 ## Summary of the main changes
@@ -336,7 +335,7 @@ We ran this control, and the answer depends on the assay.
 We drew pairs of segmental duplications from the same genome (SEDEF), with both loci at least 1 Mb from chromosome ends and outside acrocentric short arms, so interstitial and pericentromeric.
 We matched them to the PHR pairs by caliper matching on identity, alignment length and family copy number (caliper 0.25, up to three controls per PHR pair, without replacement).
 The PHR pairs that found controls are 100 of 357 in CHM13 and 215 of 734 in HG002, and the standardized mean differences are 0.06 or less in HG002 and 0.11 or less in CHM13.
-In CHM13 the control set has 155 loci (84 interstitial, 71 pericentromeric), and we used the same set as the target of the enrichment control (major point 9) [FINAL SET].
+In CHM13 the control set has 155 loci (84 interstitial, 71 pericentromeric), and we used the same set as the target of the enrichment control (major point 9).
 We computed the same similarity-contact correlation on the same contact matrices.
 PHR pairs exceed the matched controls by +0.227 and +0.235 in Pore-C at 20 and 50 kb and by +0.154 and +0.131 in CiFi, with bootstrap intervals that exclude zero.
 In HG002 Hi-C the differences are +0.022 and +0.049 and in CHM13 Hi-C +0.048 and -0.044, with intervals that span zero.
@@ -547,7 +546,7 @@ The abstract now says that copy-number enrichment is concentrated in a few ampli
 Abstract.
 Results "Functional enrichment within subtelomeric PHRs", rewritten.
 Methods "Copy-number-aware gene ontology enrichment", new paragraph on the duplication control.
-Extended Data Fig. 2 [FINAL SET].
+Extended Data Fig. 2.
 
 ### Major point 10
 
@@ -636,15 +635,15 @@ Methods "Whole-genome implicit pangenome survey".
 > We would be happy if the authors could comment on that.
 
 **Response.**
-We are redrawing Fig. 4A, and we will make the following changes [FIG4A].
+We redrew Fig. 4A and Fig. 4B on the final PHR set and made the following changes.
 
 *Points on the vertical axis.*
-These are PHR pairs with Jaccard similarity 0, which share no graph node, 630 of 2,830 pairs in HG002 Pore-C [FIG4A].
-We do not filter pairs on similarity, so these pairs stay in the panel, and the legend will say so.
+These are PHR pairs with Jaccard similarity 0, which share no graph node, 630 of 2,830 pairs in HG002 Pore-C.
+We do not filter pairs on similarity, so these pairs stay in the panel, and the legend now says so.
 
 *B/W labelled per assay.*
 In the legend and text we will give each B/W value with its assay, genome, resolution and normalization.
-The 0.054 of Fig. 4B is HG002 Pore-C at 20 kb.
+The B/W of Fig. 4B is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.056 on the final PHR set.
 The 0.0282 and 0.0013 of the Results are HG002 Hi-C at 20 kb for PHR windows and flanks, and at 50 kb the values are 0.0267 and 0.0021.
 In CHM13 Hi-C at 50 kb they are 0.0705 and 0.0567.
 All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced contacts between the PHR regions of two arms on different chromosomes, divided by the summed length of the regions and scaled to the largest value.
@@ -652,14 +651,14 @@ The submitted text called this an observed/expected normalization, which was wro
 
 *Pair inclusion.*
 Each point is one unordered pair of the PHR sequences of one genome, because a contact map holds only its own sample.
-In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 4A [FINAL SET].
+In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 4A.
 The other panels differ for three reasons.
 HG002 Hi-C now has all 2,830 pairs (the submitted table had 2,413, because the earlier run of the per-pair script dropped 417 pairs that have valid bins in the balanced matrix, and rerunning the same script on the same matrix keeps them), CiFi (2,757) lacks one PHR sequence of chr13p, and CHM13 Hi-C (688) comes from a different genome with 38 PHR sequences.
-We will put this rule in the legend of Fig. 4A and Extended Data Fig. 1 [FIG4A].
+We put this rule in the legends of Fig. 4A and Extended Data Fig. 1.
 
 *Non-zero CiFi pairs.*
 At 50 kb, 2,468 of the 2,757 CiFi pairs have zero contact, which leaves 289 non-zero pairs.
-We will give the number for the 20 kb panel in the legend of Extended Data Fig. 1 [FIG4A].
+At 20 kb, the resolution of Extended Data Fig. 1, 264 of the 2,757 pairs have non-zero contact, and the legend gives this number.
 
 *Hi-C against Pore-C.*
 We think that read placement explains most of the difference.
@@ -667,11 +666,12 @@ Our Hi-C matrices keep multi-mapping reads and place them at random among equall
 In the simulation the misplaced Hi-C reads follow sequence similarity (ρ = 0.775), and placement errors alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C against 0.660 in Pore-C.
 In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.485), a difference of 0.170.
 After we subtract the expected errors, the arm-level Mantel ρ at 50 kb is 0.490 in HG002 Hi-C and 0.477 in Pore-C, a difference of 0.013, so the correction removes 92% of the gap.
-We will add this comment to the Results [TODO].
+We added this comment to the Results.
 
 **Changes.**
-Fig. 4A redrawn, Fig. 4A, Fig. 4B and Extended Data Fig. 1 legends [FIG4A].
+Fig. 4A and Fig. 4B redrawn on the final PHR set, Fig. 4A, Fig. 4B and Extended Data Fig. 1 legends.
 Methods "Hi-C, Pore-C and CiFi pipeline", paragraph on pair formation.
+Results "Subtelomere similarity mirrors physical proximity", paragraph on placement errors (Hi-C against Pore-C).
 
 ### Minor point 8
 
@@ -860,7 +860,7 @@ We now interpret contact at a PHR window as an aggregate over its near-identical
 *Covariates.*
 In one partial Mantel test, over 803 arm pairs in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity, each entered as the pair sum and the absolute difference [FINAL SET].
 The correlation falls from 0.748 to 0.685 in CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to 0.262 in HG002 CiFi, and it stays significant throughout (p < 10^-4).
-Contact propensity is the strongest of these covariates (rank correlation with contact +0.27 to +0.52) and the largest single reason the controlled value is lower [FINAL SET].
+Contact propensity is the strongest of these covariates (rank correlation with contact +0.27 to +0.52) and the largest single reason the controlled value is lower.
 Every PHR starts at the telomere, so telomere position is fixed by design, and median PHR length enters as a covariate.
 We also compared PHR pairs with matched non-telomeric segmental duplications, and PHR pairs exceed the controls in Pore-C and CiFi but not in Hi-C (Referee #1, major point 5).
 
@@ -887,13 +887,13 @@ The referee is right, and the submitted interpretation was wrong.
 Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0013) show stronger enrichment than the PHR windows (0.0282) at 20 kb in HG002 Hi-C.
 We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (0.655 for PHR windows against 0.522 for flanks in HG002, 0.655 against 0.525 in CHM13).
 We explain the difference between the two statistics in the Results and Methods, and we no longer use the flank comparison to exclude placement errors (Referee #1, major point 4).
-The 0.054 of Fig. 4B comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
-We will label each B/W value with its assay, genome and resolution in the text and legends [FIG4A] [TODO].
+The B/W of Fig. 4B (0.054 submitted, 0.056 on the final PHR set) comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
+We labelled each B/W value with its assay, genome and resolution in the text and legends.
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", first paragraph.
 Methods "Hi-C, Pore-C and CiFi pipeline", B/W paragraph.
-Fig. 4B legend [FIG4A].
+Fig. 4B legend.
 
 ### Major point 5
 
@@ -1105,7 +1105,7 @@ Discussion, last paragraph.
 **Response.**
 We did not filter on similarity or contact.
 The 15,668 PHRs are called across 465 assemblies, whereas a contact map holds only its own sample, so we form pairs within one genome [FINAL SET].
-In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 4A [FINAL SET].
+In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 4A.
 We now state this in Methods.
 
 **Changes.**
@@ -1283,7 +1283,7 @@ Line numbers refer to the files as of 2026-12-03.
 | 1.6%, 11.0%, 1.8 times, p = 0.0001 | R1-m6 | submission/paper.tex | 152-155 ("11\%"), 871 ("11.0\%") |
 | 7.5% (6.2-8.8%), 5.0%, 2.0x | R1-m6 | scripts/ci/end_concentration_sd_null.txt | inter-chromosomal and any-SD null lines |
 | 630 of 2,830 with Jaccard 0 | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 98-99 "Zero Jaccard is kept (626 of the 2,830 Pore-C 50 kb rows", table row 185 |
-| 0.054 Pore-C 20 kb O/E | R1-m7, R3-M4 | submission/paper.tex | 807-809 |
+| 0.056 Pore-C 20 kb | R1-m7, R3-M4 | submission/paper.tex | 824 |
 | CHM13 B/W 0.0705, 0.0567 | R1-m7 | submission/paper.tex | 1198 |
 | 77 sequences, 2,926, 96, 2,830 | R1-m7, R5-L193 | submission/paper.tex | 1172-1174 |
 | 2,830 (2,413 in the submitted table), 2,757, 688 (38 sequences) | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 140-145 |
@@ -1331,13 +1331,13 @@ Line numbers refer to the files as of 2026-12-03.
    In the letter we quote only the six names in order.
    Resolved 2026-12-03: paper.tex now gives ranks 41 to 47 for the five and rank 31 for chr8q, and the letter says the same.
 3. CiFi pointwise ρ.
-   The Extended Data Fig. 1 legend in `submission/paper.tex` (1463) gives ρ = 0.196 (n = 2,757), and `response/notes/R5_pairs_filter_and_R3_thresholds.md` (193) gives ρ = 0.191 for the same n.
+   The Extended Data Fig. 1 legend in `submission/paper.tex` (1566) gave ρ = 0.196 (n = 2,757) before the final PHR set and now gives 0.198, and `response/notes/R5_pairs_filter_and_R3_thresholds.md` (193) gives ρ = 0.191 for the same n.
    The note uses the 50 kb table and the figure uses 20 kb.
-   The 289 non-zero CiFi pairs in the letter come from the 50 kb table, and the 20 kb number is still open [FIG4A].
+   The 289 non-zero CiFi pairs in the letter come from the 50 kb table, and the 20 kb table of the final PHR set has 264 (2,493 of 2,757 zero).
 4. The "points on the vertical axis" of Fig. 4A.
    `response/notes/R5_pairs_filter_and_R3_thresholds.md` (190-191) calls the vertical-axis pile the 1,585 zero-contact pairs, but the referee separates the zero-contact floor from the points on the vertical axis.
    In the letter we read the vertical-axis points as the pairs with Jaccard 0 (626 of 2,830 in the same note, lines 98-99).
-   This needs a check on the redrawn panel [FIG4A].
+   On the final PHR set the HG002 Pore-C 20 kb table has 630 pairs with Jaccard 0 among 2,830, and these are the points on the vertical axis of the redrawn panel.
 5. Matched-duplication contact contrasts.
    `response/notes/matched_sd_specificity_result.md` gives the caliper 0.5 set (Pore-C +0.227 and +0.219, CiFi +0.145 and +0.120, HG002 Hi-C -0.010 and -0.004, CHM13 Hi-C -0.012 and -0.070, SMD up to -0.63).
    `submission/paper.tex` (368-371, 1120-1123) gives the caliper 0.25 set (Pore-C +0.227 and +0.235, CiFi +0.154 and +0.131, Hi-C +0.022 and +0.049, CHM13 +0.048 and -0.044, SMD 0.11 or less; CHM13 rerun on the final PHR set, matched_sd/final33).

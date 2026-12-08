@@ -344,11 +344,11 @@ near-identical copies rather than reads uniquely assigned to a single PHR.
 The 100\,kb immediately centromere-ward of each PHR carries no shared paralogous
 sequence and is uniquely mappable, and so provides the control for this
 multi-mapping concern. Two statistics on the identical arm-pair set order the two
-window types oppositely. The binary contrast $B/W$ is 0.0267 in PHR windows and
+window types oppositely. In HG002 Hi-C the binary contrast $B/W$ is 0.0267 in PHR windows and
 0.0021 in the flanks at 50\,kb, and 0.0282 against 0.0013 at 20\,kb, which places
 the unique-sequence flanks above the PHR windows; the arm-level Mantel $\rho$
-between sequence similarity and contact does the opposite, 0.655 against 0.522 in
-HG002 and 0.655 against 0.525 in CHM13 ($p<10^{-4}$). The disagreement is a
+between sequence similarity and contact does the opposite at 50\,kb, 0.655 against 0.522 in
+HG002 Hi-C and 0.655 against 0.525 in CHM13 Hi-C ($p<10^{-4}$). The disagreement is a
 property of the two statistics rather than of the data: $B/W$ is a ratio of class
 means and is carried by whichever term moves, so it tracks contact that crosses a
 community boundary rather than the contact the partition adds (Methods). A rank correlation over
@@ -363,6 +363,8 @@ The simulated matrices alone gave an arm-level Mantel $\rho$ of 0.746 to 0.811 i
 Scaled to the depth of each dataset, placement errors explain up to 55.8\% of the contacts between PHRs in HG002 Hi-C, up to 86.1\% in CHM13 Hi-C, 8.6\% to 78.8\% in Pore-C and 3.0\% to 7.5\% in CiFi.
 After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel $\rho$ stayed significant in every assay ($p<10^{-4}$, 10,000 permutations): 0.490 at 50\,kb and 0.569 at 20\,kb in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi-C, 0.477 and 0.471 in Pore-C, 0.542 and 0.658 in Pore-C with multi-mapping reads kept, and 0.423 and 0.500 in CiFi with multi-mapping reads kept.
 Hi-C restricted to uniquely mapped reads (MAPQ $\geq2$ on both reads) gave $\rho=0.492$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
+We attribute to placement errors most of the difference between HG002 Hi-C and HG002 Pore-C before the correction (arm-level Mantel $\rho$ 0.655 against 0.485 at 50\,kb), because our Hi-C matrices keep multi-mapping reads and place each at random among its equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers (Methods).
+After the correction the two assays give 0.490 and 0.477, so the correction removes 92\% of the difference.
 
 The association also survives controls for the properties that could produce it without any exchange.
 In one partial Mantel test over 803 arm pairs in HG002 and 652 in CHM13, controlling simultaneously for A/B compartment, Alu and L1
@@ -812,11 +814,14 @@ The authors declare no competing interests.
     pseudo-homolog regions (PHRs); \emph{x}, their Jaccard sequence similarity in
     the pangenome graph; \emph{y}, their length-normalized 3D contact at the
     PHRs' exact coordinates in the same HG002 Pore-C map at 20 kb (log scale, zero-contact
-    pairs at the axis floor; line, linear fit).
+    pairs at the axis floor; line, linear fit). The 2,830 dots are all pairs of the 77 HG002 PHR
+    sequences on 41 arms (2,926 pairs) minus the 96 pairs on the same chromosome, with no filter
+    on similarity, so the 630 pairs that share no graph node sit on the vertical axis at
+    Jaccard 0.
     \textbf{(B)} HG002 Pore-C contact matrix at 20 kb, ordered by sequence community
     (inter-chromosomal contacts of the ICE-balanced matrix, normalized by PHR region length and scaled
     to the largest value, Methods); within-community contacts
-    are enriched ($B/W = 0.054$, between/within).
+    are enriched (HG002 Pore-C at 20 kb, $B/W = 0.056$, between/within).
     \textbf{(C)} Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST
     T2T assemblies; 20 kb contacts over 1 Mb flanks). Left, one dot per
     inter-chromosomal mouse PHR sequence pair, with zygotene contact
@@ -1560,7 +1565,10 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     genome as Fig.~\ref{fig:fig4}A, different assay; $\rho = 0.618$,
     $n = 2{,}830$), and HG002 CiFi ($\rho = 0.198$, $n = 2{,}757$; CiFi is the
     sparsest assay, $\sim$90\% of pairs zero-contact, consistent with the weakest
-    effect size).}
+    effect size, 264 of the 2,757 pairs have non-zero contact).
+    Pairs are formed as in Fig.~\ref{fig:fig4}A within one genome, all pairs of its PHR
+    sequences on different chromosomes; CiFi lacks one PHR sequence of chr13p, and CHM13
+    has 38 PHR sequences.}
   \label{fig:ed1}
 \end{figure}
 

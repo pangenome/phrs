@@ -37,7 +37,7 @@ Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_
 Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.clean28.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.bed data/all-vs-all.1Mb.p95.id95.len.clean28.tsv data/chm13.chrom.sizes   # Fig2bc on the graph without the 28 ends; without arguments it redraws the March matrix
 DATA_DIR=data/final33 Rscript submission/scripts/figures/make_fig4a_human_scatter.R      # Fig4a  HG002 Pore-C all-points rho=0.376 n=2830 (single panel), tables from the final graph (33 ends excluded, pggb_final33/cascade/seqlevel); without DATA_DIR it uses the March tables in data/
 DATA_DIR=data/final33 Rscript submission/scripts/figures/make_ed1_human_contacts.R     # ED1    3-panel replicate on the final graph: CHM13 Hi-C 0.738/688, HG002 Hi-C 0.618/2830, HG002 CiFi 0.198/2757 (20 kbp); without DATA_DIR it uses the March tables in data/
-Rscript submission/scripts/figures/make_fig4b_porec_community.R    # Fig4b  Pore-C contact matrix ordered by sequence community
+FIG4B_MATRIX=data/final33/hg002_porec_contact_matrix_20000bp.tsv FIG4B_GLOBAL=data/final33/hg002_porec_global_test_20000bp.tsv Rscript submission/scripts/figures/make_fig4b_porec_community.R    # Fig4b  Pore-C contact matrix ordered by sequence community, final PHR set (B/W 0.056)
 Rscript submission/scripts/figures/make_fig4c_mouse_zygotene.R     # Fig4c  mouse 20kb per-pair: zygo rho=0.614 n=1135; trajectory lepto/zygo/pachy/diplo 0.419/0.614/0.576/0.245 (needs the 4 mouse_*_phr_20000bp_seqlevel.tsv)
 ```
 
