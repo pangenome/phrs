@@ -453,7 +453,7 @@ The other four end between 500 and 615 kb [FINAL SET].
 Within 500 kb the PHR length is identical in 96.1% of flanks, the 41 arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at 100 kb [FINAL SET].
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
 The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and the longest of the 31 CHM13 PHRs that make it up is 295 kb, so the flank does not censor it.
-We keep Fig. 1B as it is, with its legend stating that saturation at 500 kb reflects the input flank size, and we will add the 5 Mb result as a sentence after the PHR length distribution [TODO].
+We relabelled the last length column of Fig. 1B as 500+, and its legend now states that PHRs in that column reach the edge of the 500 kb flank, so their length is a lower bound. We will add the 5 Mb result as a sentence after the PHR length distribution [TODO].
 We restricted "walking inward from each telomere until inter-chromosomal similarity disappears" to the 14,531 of 15,641 PHRs that end inside the flank, and we give the 1,110 that reach its edge, 718 on the acrocentric short arms, 388 on Xp and Yp and 4 on other ends, as lower bounds.
 
 *Parameters and their sensitivity.*
