@@ -19,8 +19,8 @@ zcat $N/$SM#1.fa.gz > $W/${SM}_hap1.fasta; zcat $N/$SM#2.fa.gz > $W/${SM}_hap2.f
 log "$SM $TAG host $(hostname), meryl $(meryl --version 2>&1 | head -1), bedtools $(bedtools --version), Rscript $(which Rscript 2>/dev/null || echo none)"
 cd $W; export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 bash $MERQURY/merqury.sh reads.meryl ${SM}_hap1.fasta ${SM}_hap2.fasta $SM > merqury.log 2>&1 || log "WARN merqury exit $? (plots need R; QV files checked below)"
-ls $SM*.qv >/dev/null || { tail -30 merqury.log; exit 1; }
-cp $SM*.qv $SM*completeness.stats merqury.log $O/ 2>/dev/null || true
+for f in $SM.qv $SM.${SM}_hap1.qv $SM.${SM}_hap2.qv ${SM}_hap1_only.bed ${SM}_hap2_only.bed; do [ -s $f ] || { echo "ERROR merqury output $f missing or empty"; tail -30 merqury.log; exit 1; }; done
+cp $SM*.qv $SM*completeness.stats merqury.log $O/
 for b in *_only.bed; do [ -s $b ] && gzip -c $b > $O/$b.gz; done
 for f in $SM*.qv; do log "$f: $(tr '\n' ';' < $f)"; done
 log "error k-mer positions: $(for b in *_only.bed; do echo "$b $(wc -l < $b)"; done | tr '\n' ';')"

@@ -37,6 +37,7 @@ if [ $MODE = main ] || [ $MODE = stats ]; then
   runs PAN027pat_vs_PAN011_joint $D/inputs_v131 $P1/n18_rel131/pat $P1/runs_rel131/pat
   fi
   # genome-wide Merqury rates, as g1_changes_report.py: error k-mers (lines of the _only.bed) / haplotype length (fai, with N)
+  for SM in PAN010 PAN011 PAN027 PAN028; do for h in 1 2; do [ -s $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz ] || { echo "ERROR missing $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz"; exit 1; }; done; done
   [ ! -e $P1/rates ] || { echo "ERROR $P1/rates exists"; exit 1; }; mkdir -p $P1/rates
   for SM in PAN010 PAN011 PAN027 PAN028; do
     { printf "version\tsample\thaplotype\tfinal_bp\tmerqury_kmers_final\n"
