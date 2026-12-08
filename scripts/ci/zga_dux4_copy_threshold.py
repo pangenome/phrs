@@ -4,15 +4,17 @@ a haplotype with fewer DUX4 copies? We redo the exact hypergeometric upper tail 
 ZGA term with D DUX4 copies in the PHR target instead of CHM13's 65 (all 65 PHR ZGA copies are DUX4), changing only D:
 a = D, K = 187 - 65 + D, N = 31,966 - 65 + D, non-PHR term copies c = 50; global Holm for the top-ranked term = p x 31,235
 hypotheses. Then we count the DUX4 copies at 4q plus 10q of every haplotype with both flanks (dux4_copies_per_window.tsv).
-usage: zga_dux4_copy_threshold.py DUX4_COPIES_TSV"""
+usage: zga_dux4_copy_threshold.py DUX4_COPIES_TSV [K P_V7]  (final PHR set: K 189, P_V7 5.4474887893119799e-118)"""
 import collections, statistics as st, sys
+K_IN, P_V7 = (int(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 2 else (187, 2.346e-118)
 from scipy.stats import hypergeom
-N0, K0, A0, C, H = 31966, 187, 65, 50, 31235
+N0, K0, A0, C, H = 31966, K_IN, 65, 50, 31235
 def test(a):
     K, N = K0 - A0 + a, N0 - A0 + a
     p = hypergeom.sf(a - 1, N, a + C, K)
     return p, min(1.0, p * H), (a / K) / (C / (N - K))
-p0 = test(A0)[0]; print(f"check: CHM13 (D = 65) p {p0:.4g} (V7 table 2.346e-118)")
+p0 = test(A0)[0]; print(f"check: CHM13 (D = 65, K = {K0}) p {p0:.4g} (V7 table {P_V7:.4g})")
+if abs(p0 / P_V7 - 1) > 1e-3: sys.exit(f"p {p0} differs from the V7 table {P_V7}")
 for a in (65, 45, 30, 20, 15, 10, 8, 6, 5, 4, 3, 2, 1):
     p, h, f = test(a); print(f"D {a}\tfold {f:.1f}\tp {p:.3g}\tHolm {h:.3g}")
 thr = min(a for a in range(1, A0 + 1) if test(a)[1] <= 0.05)

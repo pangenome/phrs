@@ -1,0 +1,28 @@
+{
+  "K": {
+    "midpoint": 189,
+    "overlap": 195
+  },
+  "N": 31966,
+  "ledger_rows": 17625,
+  "supported": {
+    "midpoint": 211,
+    "overlap": 210
+  },
+  "supported_by_collection": {
+    "midpoint": {
+      "GO_BP": 122,
+      "GO_CC": 37,
+      "GO_MF": 45,
+      "Reactome": 7
+    },
+    "overlap": {
+      "GO_BP": 122,
+      "GO_CC": 38,
+      "GO_MF": 44,
+      "Reactome": 6
+    }
+  },
+  "validation_passed": 18,
+  "validation_total": 18
+}

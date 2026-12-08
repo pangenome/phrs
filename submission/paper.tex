@@ -249,20 +249,20 @@ using a copy-number-aware comparison of Gene Ontology (GO)
 in CHM13 against all annotated gene copies elsewhere in the genome, with each
 duplicated copy counted separately rather than collapsed by gene name or family
 (Methods). Two features of the input bound what the comparison can say. Of the
-402 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term
+404 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term
 and cannot enter the test at all, over half of them uncharacterised \texttt{LOC}
-loci; the result therefore rests on the 187 annotated copies. Those 187 copies
-derive from only 39 gene families, and eight families contribute 142 of them.
-The consequence is direct: 124 of the 209 significantly enriched terms draw every
+loci; the result therefore rests on the 189 annotated copies. Those 189 copies
+derive from only 40 gene families, and eight families contribute 143 of them.
+The consequence is direct: 124 of the 211 significantly enriched terms draw every
 one of their copies from a single family, and removing each term's largest contributing family
-leaves none of the 209 significant. The analysis therefore describes the
+leaves none of the 211 significant. The analysis therefore describes the
 abundance of a small number of amplified duplicon families, not a functional
 repertoire of the compartment.
 To ask whether these terms belong to chromosome ends or to duplicated sequence in general, we
-repeated the test with 137 segmental duplications away from chromosome ends, matched to the PHR
+repeated the test with 155 segmental duplications away from chromosome ends, matched to the PHR
 duplications on identity, length and copy number, as the target (Methods). These control
-duplications carry 357 annotated copies and support 272 terms, and only 17 of the 209 PHR terms are
-among them, 15 of the 17 through SEPTIN14 copies.
+duplications carry 404 annotated copies and support 288 terms, and only 21 of the 211 PHR terms are
+among them, 19 of the 21 through SEPTIN14 copies.
 
 The families carrying the strongest copy-number signal fall into several
 functional systems whose distributions differ markedly across the PHR communities (Extended Data Fig.~\ref{fig:ed2}). The most
@@ -286,7 +286,7 @@ SEPTIN14-associated PHR copies, 9 loci spread over 10 chromosomes from a single
 family;
 broader enriched terms include spermatogenesis, germ-cell development, gamete
 generation and sexual reproduction. SEPTIN14 copies in the control duplications carry
-spermatid development too (fold 5.1, within-family $q=0.012$, not significant after the global
+spermatid development too (fold 4.5, within-family $q=0.023$, not significant after the global
 Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome
 ends, whereas the DUX4 terms are absent from the control duplications, which hold one DUX4 copy.
 These SEPTIN14-associated copies also contribute septin and
@@ -1110,12 +1110,12 @@ functional gene'' link; copies with ambiguous, type-only or unsupported evidence
 were left unannotated and contributed no terms. This kept the number of genomic
 copies separate from the source used to annotate them.
 
-The test universe is therefore smaller than the number of copies: 402 gene copies
-have midpoints inside PHRs, and 187 of them carry at least one usable term, the
+The test universe is therefore smaller than the number of copies: 404 gene copies
+have midpoints inside PHRs, and 189 of them carry at least one usable term, the
 remaining 215 having no GO or Reactome assignment (52\% of those are
-uncharacterised \texttt{LOC} loci). K = 187 was tested across 31{,}235
+uncharacterised \texttt{LOC} loci). K = 189 was tested across 31{,}235
 term-by-set combinations, with the copy-number-aware background described above,
-and 209 terms passed; 124 of those 209 draw every copy from a single gene family,
+and 211 terms passed; 124 of those 211 draw every copy from a single gene family,
 which is reported alongside each term so that family-driven results are not read
 as compartment-wide functional statements.
 
@@ -1132,7 +1132,7 @@ PHR and non-PHR, so that no term was chosen after seeing its result.
 A copy entered the analysis if it carried at least one GO or Reactome
 assignment, giving a fixed universe of $N=31{,}966$ copies. We called a gene a
 PHR gene when its annotation midpoint fell inside a CHM13 PHR, which placed
-$K=187$ copies in PHRs and $31{,}779$ outside; a further 215 of the 402 copies
+$K=189$ copies in PHRs and $31{,}777$ outside; a further 215 of the 404 copies
 with midpoints in PHRs had no confident annotation, and we kept them as a
 coverage limitation. The rest of the genome was the background, with no
 sampling, permutation or spatial matching. For each term we compared the number
@@ -1158,12 +1158,12 @@ contributing copies back to the 15 arm communities and grouped related terms
 into the six functional classes shown in Extended Data Fig.~\ref{fig:ed2}.
 
 As a duplication control we ran the same test, with the same fixed hypotheses, universe and
-thresholds, on a different target: 137 CHM13 segmental-duplication loci away from chromosome ends (74
-interstitial, 63 pericentromeric; 23.1 Mb), the CHM13 control set of the contact analysis (Contact
+thresholds, on a different target: 155 CHM13 segmental-duplication loci away from chromosome ends (84
+interstitial, 71 pericentromeric; 25.4 Mb), the CHM13 control set of the contact analysis (Contact
 controls, below). Only the
-membership of copies in the target changed, giving $K=357$ copies from 135 families. As a check, the
-48 segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered 208 of
-the 209 PHR terms among their 212.
+membership of copies in the target changed, giving $K=404$ copies from 146 families. As a check, the
+53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered 210 of
+the 211 PHR terms among their 212.
 
 \subsection*{Hierarchical clustering and resampling controls}
 

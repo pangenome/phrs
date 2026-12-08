@@ -524,20 +524,21 @@ New Results section "The exchange junction is a copy-variable TERRA promoter".
 
 **Response.**
 The referee's arithmetic is correct and we made all three changes.
-Of the 402 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term and cannot enter the test, and over half of these are uncharacterised `LOC` loci [FINAL SET].
-The 187 annotated copies derive from only 39 gene families, and eight families contribute 142 of them [FINAL SET].
-124 of the 209 enriched terms draw every one of their copies from a single family [FINAL SET].
-The 19 SEPTIN14-associated copies behind the 25-fold spermatid development term lie at 9 loci on 10 chromosomes, so they are one family, as the referee says [FINAL SET].
+We report the counts on the final PHR set, whose CHM13 PHR on 8p grows from 10 to 30 kb and on 17p from 15 to 45 kb and takes in two more annotated copies (RPL23AP53 on 8p and SCGB1C2 on 17p), so 402, 187 and 209 become 404, 189 and 211.
+Of the 404 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term and cannot enter the test, and over half of these are uncharacterised `LOC` loci.
+The 189 annotated copies derive from only 40 gene families, and eight families contribute 143 of them.
+124 of the 211 enriched terms draw every one of their copies from a single family.
+The 19 SEPTIN14-associated copies behind the 25-fold spermatid development term lie at 9 loci on 10 chromosomes, so they are one family, as the referee says.
 
 *Copies collapsed to families.*
-When we remove each term's largest contributing family, none of the 209 terms stays significant [FINAL SET].
+When we remove each term's largest contributing family, none of the 211 terms stays significant.
 
 *Matched non-subtelomeric duplications as target.*
-We repeated the test, with the same fixed hypotheses, universe and thresholds, on 137 CHM13 segmental-duplication loci away from chromosome ends (74 interstitial, 63 pericentromeric, 23.1 Mb), the same set as the CHM13 contact control of major point 5.
-These control duplications carry 357 annotated copies from 135 families and support 272 terms, and only 17 of the 209 PHR terms are among them, 15 of the 17 through SEPTIN14 copies [FINAL SET].
-SEPTIN14 copies in the control duplications carry spermatid development too (fold 5.1, within-family q = 0.012, not significant after the global Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome ends.
+We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5.
+These control duplications carry 404 annotated copies from 146 families and support 288 terms, and only 21 of the 211 PHR terms are among them, 19 of the 21 through SEPTIN14 copies.
+SEPTIN14 copies in the control duplications carry spermatid development too (fold 4.5, within-family q = 0.023, not significant after the global Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome ends.
 The DUX4 terms are absent from the control duplications, which hold one DUX4 copy.
-As a check, the 48 segmental-duplication loci that overlap PHRs, run as a target in the same way, recover 208 of the 209 PHR terms among their 212 [FINAL SET].
+As a check, the 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recover 210 of the 211 PHR terms among their 212.
 
 *The abstract.*
 The abstract now says that copy-number enrichment is concentrated in a few amplified gene families, and the Results end the enrichment paragraph with "The analysis therefore describes the abundance of a small number of amplified duplicon families, not a functional repertoire of the compartment".
@@ -1062,12 +1063,12 @@ The referee is right that the result depends on the assembly.
 Across the HPRC haplotypes, gene annotation transferred to each assembly places a median of 25 DUX4/DUX4L copies on 4q (range 2 to 82, 357 haplotypes) and 20 on 10q (range 1 to 77, 355 haplotypes) [FINAL SET].
 CHM13 carries 34 copies on each of 4q and 10q, above both medians.
 The zygotic genome activation terms rest on DUX4 copies alone, so their strength follows the array length of the reference, and an assembly with short arrays would carry the same terms on fewer copies.
-In CHM13, 65 of the 187 annotated PHR copies carry zygotic genome activation [FINAL SET].
+In CHM13, 65 of the 189 annotated PHR copies carry zygotic genome activation.
 We now state this dependence in the Results.
 We did not run the enrichment per HPRC assembly, for the reason the referee gives.
 We recomputed the exact test of zygotic genome activation with fewer DUX4 copies in the PHR target and changed nothing else.
-The term stays significant after the global Holm correction down to 6 copies (fold 29.8, Holm 0.003) and fails at 5 (Holm 0.086).
-All 279 haplotypes with both 4q and 10q assembled carry at least 15 DUX4 copies at the two ends together (median 46, maximum 122), so in every one of them the term would remain significant, with a fold enrichment that follows the array length (69.6 at 15 copies, 171.3 at 45, 220.9 for CHM13's 65 PHR copies).
+The term stays significant after the global Holm correction down to 6 copies (fold 29.3, Holm 0.003) and fails at 5 (Holm 0.092).
+All 279 haplotypes with both 4q and 10q assembled carry at least 15 DUX4 copies at the two ends together (median 46, maximum 122), so in every one of them the term would remain significant, with a fold enrichment that follows the array length (68.6 at 15 copies, 169.2 at 45, 218.6 for CHM13's 65 PHR copies).
 The other families also vary, and the matched-duplication control shows that the enrichment as a whole describes which families are amplified at chromosome ends (Referee #1, major point 9).
 
 **Changes.**
@@ -1257,15 +1258,15 @@ Line numbers refer to the files as of 2026-12-03.
 | mash distance 0.05, 18,826 flanks, 15,668, 413, none | R1-M8, R3-M6, R5-L86 | submission/paper.tex | 1143-1147 |
 | 371 chr8q flanks, chr9, chr16, chr3, one chr5p flank | R1-M8, R1-m4, R3-M6 | submission/paper.tex | 1149-1151 |
 | 19,195 flanks, chr3p last of 48 | R1-M8 | submission/paper.tex | 1129, 1136-1137 |
-| 402, 215, 187 | R1-M9 | submission/paper.tex | 248-251 |
-| 39 families, 142 copies from eight | R1-M9 | submission/paper.tex | 251 |
-| 124 of 209, none of 209 | R1-M9 | submission/paper.tex | 252-254 |
-| 19 copies, 9 loci, 10 chromosomes, 25-fold | R1-M9 | submission/paper.tex | 277-280 |
-| 23.1 Mb, 357 copies, 135 families | R1-M9 | submission/paper.tex | 1085-1087 |
-| 272 terms, 17 of 209, 15 of 17 | R1-M9 | submission/paper.tex | 259-261 |
-| fold 5.1, q = 0.012 | R1-M9 | submission/paper.tex | 283-284 |
-| one DUX4 copy in control | R1-M9 | submission/paper.tex | 285 |
-| 48 loci, 208 of 209, 212 | R1-M9 | submission/paper.tex | 1087-1089 |
+| 404, 215, 189 | R1-M9 | submission/paper.tex | 252-254 |
+| 40 families, 143 copies from eight | R1-M9 | submission/paper.tex | 255 |
+| 124 of 211, none of 211 | R1-M9 | submission/paper.tex | 256-258 |
+| 19 copies, 9 loci, 10 chromosomes, 25-fold | R1-M9 | submission/paper.tex | 284-285 |
+| 155 loci, 25.4 Mb, 404 copies, 146 families | R1-M9 | submission/paper.tex | 1161-1164 |
+| 288 terms, 21 of 211, 19 of 21 | R1-M9 | submission/paper.tex | 264-265 |
+| fold 4.5, q = 0.023 | R1-M9 | submission/paper.tex | 289 |
+| one DUX4 copy in control | R1-M9 | submission/paper.tex | 291 |
+| 53 loci, 210 of 211, 212 | R1-M9 | submission/paper.tex | 1165-1166 |
 | 42 and 80 of 96 tips, 32%, 0.165 My, 117 genomes | R1-M10 | submission/paper.tex | 669-681 |
 | nine references | R1-M10 | response/POINT_BY_POINT.md | 40 "9 references added" |
 | 465 assemblies | R1-m2, R3-M1 | submission/paper.tex | 133-134 |
@@ -1310,7 +1311,7 @@ Line numbers refer to the files as of 2026-12-03.
 | Jaccard 0.83 vs 0.57, p = 5 × 10^-10, 13.3 vs 9.9 kb | R3-M7 | submission/paper.tex | 1505-1507 |
 | 5 kb windows, 500 kb flanks | R5-L86 | submission/paper.tex | 166-170, 907-909 |
 | CHM13 34 copies on 4q and 10q | R5-L152 | submission/paper.tex | 269-270 |
-| 65 of 187 copies carry ZGA | R5-L152 | response/notes/M9_matched_sd_enrichment.md | 26 "zygotic genome activation, R-HSA-9819196, 65 of 187 PHR copies" |
+| 65 of 189 copies carry ZGA | R5-L152 | paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/m9/M9_SD_COMPARISON.tsv | R-HSA-9819196 PHR_a 65, PHR_K 189 |
 | GM24385, CHM13hTERT, spermatocytes | R5-L189 | submission/paper.tex | 1155-1159 |
 | 11.6%, 3.5%, 22%, 16%, 466 sequences | R5-L348 | submission/paper.tex | 859-864 |
 | 25,272 pairs | (Methods context) | submission/paper.tex | 141, 859 |
@@ -1343,7 +1344,7 @@ Line numbers refer to the files as of 2026-12-03.
    We used paper.tex.
 6. Enrichment control.
    The later sections of `response/notes/M9_matched_sd_enrichment.md` (from line 22) describe the caliper 0.5 run (192 loci, 430 copies, 305 terms, 24 of 209 shared).
-   Its first section and `submission/paper.tex` (258-261, 1083-1089) agree on the caliper 0.25 run (137 loci, 357 copies, 272 terms, 17 of 209).
+   Its first section describes the caliper 0.25 run on the 37-interval PHR BED (137 loci, 357 copies, 272 terms, 17 of 209), and `submission/paper.tex` (264-265, 1161-1166) gives the rerun on the final PHR set (155 loci, 404 copies, 288 terms, 21 of 211, job 2973591).
    We used paper.tex.
 7. Competitive pedigree test values.
    `response/notes/fig5_retraction_and_concerted_evolution_story.md` gives graph dice 0.9990 for chr3q, 0.9940 for the released chr9q and 0.9930 for chr9q haplotype 1, on earlier assemblies.

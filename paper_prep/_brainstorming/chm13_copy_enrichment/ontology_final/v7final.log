@@ -1,0 +1,40 @@
+2026-12-08 16:28:22 UTC input /scratch/guarracino/tmp/phrs/ontofin.2973591/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v7/v7_copy_enrichment.py bytes 45197 sha256 cdd4ef4128293a00d8afa9f6bb6fb249d3c2d13736488298e2acb8e37b038bd9
+2026-12-08 16:28:22 UTC input /mnt/sdb1/scratch/guarracino/tmp/phrs/ontofin.2973591/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/GENOMEWIDE_SOURCE_MAP.tsv.gz bytes 9360422 sha256 b4e5eac770afce707774c7f324cfb9cbd6eb4d59200ef82898e853fc454afffb
+2026-12-08 16:28:22 UTC input /mnt/sdb1/scratch/guarracino/tmp/phrs/ontofin.2973591/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/PHYSICAL_COPY_TERM_EDGES.tsv.gz bytes 46221785 sha256 b6c03aed0066f40575da96dc1aa047088a637a8efd26d2dd84e1460cc2d1b0c0
+2026-12-08 16:28:22 UTC input /mnt/sdb1/scratch/guarracino/tmp/phrs/ontofin.2973591/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/FROZEN_HYPOTHESES.tsv.gz bytes 610333 sha256 9125a02140d9d2226c804095af89708556521b495f3fc9d4d2fd9a76c6725e47
+2026-12-08 16:28:22 UTC input /mnt/sdb1/scratch/guarracino/tmp/phrs/ontofin.2973591/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/results/release/EXACT_TERM_CONTRIBUTORS.tsv.gz bytes 389691 sha256 f4d65ac44610e5d78215635c9f9191460fc1147a0eb38dc90b8b3e42b0d06d30
+2026-12-08 16:28:22 UTC input /scratch/guarracino/tmp/phrs/ontofin.2973591/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/COPY_SOURCE_EVIDENCE.tsv.gz bytes 4339464 sha256 36c82dd9f73f50b01113db2da691f6f3ccab4927952d3688d1c31b28150d319f
+2026-12-08 16:28:22 UTC input /moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/in/chm13.phrs.v7_37intervals.bed bytes 3612 sha256 03cc73f049e9625d131137d8ab7fbc5f52833c2aade52b9b6635d5a874b55cb9
+2026-12-08 16:28:22 UTC input /moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/in/chm13.phrs.final.bed bytes 1089 sha256 95c221415532a87a7ff43377c7985cd7ff581c47c73d9d265219cc6290bdee1b
+2026-12-08 16:28:22 UTC input /mnt/sdb1/scratch/guarracino/tmp/phrs/ontofin.2973591/repo/data/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv bytes 582 sha256 d40c642af21028671321ea956578fb69901811192fc0b498bcc03406fc917e4a
+2026-12-08 16:28:22 UTC V7 frozen-input validation PASS
+2026-12-08 16:28:22 UTC COPY_SOURCE_EVIDENCE.tsv.gz sha256 = V6 audited manifest
+2026-12-08 16:28:40 UTC copies 61312; edges 2929709; hypotheses 31235; evidence routes 61312
+2026-12-08 16:28:40 UTC chm13.phrs.v7_37intervals.bed: 37 intervals, 6,014,981 bp
+2026-12-08 16:28:40 UTC regression: chm13.phrs.v7_37intervals.bed membership vs frozen columns: 0 of 61312 rows differ
+2026-12-08 16:28:41 UTC regression: rebuilt contributor ledger 17579 rows vs V6 release 17579; differing rows 0
+2026-12-08 16:28:41 UTC chm13.phrs.final.bed: 38 intervals, 6,840,000 bp
+2026-12-08 16:28:41 UTC midpoint: PHR copies all 402 -> 404, eligible 187 -> 189; gained 2 (eligible 2), lost 0 (eligible 0)
+2026-12-08 16:28:41 UTC   midpoint gained CHM13v2.0|chr17:43010-44511|+|SCGB1C2 eligible 1 source SCGB1C2
+2026-12-08 16:28:41 UTC   midpoint gained CHM13v2.0|chr8:5121-29123|-|RPL23AP53 eligible 1 source RPL23A
+2026-12-08 16:28:41 UTC overlap: PHR copies all 412 -> 414, eligible 193 -> 195; gained 2 (eligible 2), lost 0 (eligible 0)
+2026-12-08 16:28:41 UTC   overlap gained CHM13v2.0|chr17:43010-44511|+|SCGB1C2 eligible 1 source SCGB1C2
+2026-12-08 16:28:41 UTC   overlap gained CHM13v2.0|chr8:28942-44149|+|ZNF596 eligible 1 source ZNF596
+2026-12-08 16:28:43 UTC final contributor ledger 17625 rows -> /scratch/guarracino/tmp/phrs/ontofin.2973591/out/v7final/V6_EXACT_TERM_CONTRIBUTORS.final.tsv.gz
+2026-12-08 16:28:43 UTC EXPECTED_K set to the final eligible PHR copies {'midpoint': 189, 'overlap': 195} (frozen release: 187 / 193)
+2026-12-08 16:28:55 UTC validation FAIL inherited_v6_frozen_objects: {"status": "FAIL", "errors": ["v6_exact_contributor_checksum"], "v6_copy_map_sha256": "b4e5eac770afce707774c7f324cfb9cbd6eb4d59200ef82898e853fc454afffb", "v6_copy_edges_sha256": "b6c03aed0066f40575da96dc1aa047088a637a8efd26d2dd84e1460cc2d1b0c0", "v6_hypothesis_catalog_sha256": "9125a02140d9d2226c804095af89708556521b495f3fc9d4d2fd9a76c6725e47", "v6_exact_contributors_sha256": "920004c30174345162433
+2026-12-08 16:28:55 UTC validation FAIL contributor_ledger_inherited_and_statused: 17625
+2026-12-08 16:28:55 UTC validation: 16 of 18 checks PASS; the 2 failures are the expected new-ledger checks
+2026-12-08 16:28:55 UTC final-set re-evaluation inherited_v6_frozen_objects: PASS {"status": "FAIL", "errors": ["v6_exact_contributor_checksum"], "v6_copy_map_sha256": "b4e5eac770afce707774c7f324cfb9cbd6eb4d59200ef82898e853fc454afffb", "v6_copy_edges_sha256": "b6c03aed0066f40575da96dc1aa047088a637a8efd26d2dd84e1460cc2d1b0c0", "v6_hypothesis_catalog_sha256": "9125a02140d9d2226c804
+2026-12-08 16:28:55 UTC final-set re-evaluation contributor_ledger_inherited_and_statused: PASS {"rows": 17625, "final_phr_ledger_rows": 17625}
+2026-12-08 16:28:55 UTC V7_VALIDATION on the final PHR set: PASS 18 of 18
+2026-12-08 16:28:55 UTC summary {"K": {"midpoint": 189, "overlap": 195}, "N": 31966, "ledger_rows": 17625, "supported": {"midpoint": 211, "overlap": 210}, "supported_by_collection": {"midpoint": {"GO_BP": 122, "GO_MF": 45, "GO_CC": 37, "Reactome": 7}, "overlap": {"GO_BP": 122, "GO_MF": 44, "GO_CC": 38, "Reactome": 6}}, "validation_passed": 18, "validation_total": 18}
+2026-12-08 16:28:55 UTC output COMMUNITY_TERM_SUMMARY.tsv bytes 1389512 sha256 efc0db39539db0355897478ac693442d0c923dd6ab38b4e561007795d9896cc9
+2026-12-08 16:28:55 UTC output EXACT_TERM_CONTRIBUTORS.tsv.gz bytes 410651 sha256 32ec525b569c2e1e6733dde944de5b20020e365a5377ae9e7e113a24047e37fc
+2026-12-08 16:28:55 UTC output MAPPING_COVERAGE.tsv bytes 712 sha256 bf76f50825f56510d002cb5af7e9292fc76bf53543d1395b7091e84caab4ce46
+2026-12-08 16:28:55 UTC output NAMED_COHORT_AUDIT.tsv bytes 1666 sha256 39883c07e9087775e53580016a10b33b3b4841a65b7c70362b2a2595054f8c2d
+2026-12-08 16:28:55 UTC output SUMMARY.json bytes 450 sha256 5c9a37d7d97efdb20cc69d078d7dca9a7793f139f58a5a37dd7c1f11c25792d1
+2026-12-08 16:28:55 UTC output TERM_RESULTS.tsv.gz bytes 2948625 sha256 509c032bdd74b5bdac7d2aae1467edf852b2cb5ae648ed81ea47edcc615ccb1d
+2026-12-08 16:28:55 UTC output V6_EXACT_TERM_CONTRIBUTORS.final.tsv.gz bytes 390878 sha256 920004c30174345162433f63da8ccc3ffaa86fd78f4562f28426b66eb74b32bd
+2026-12-08 16:28:55 UTC output V7_VALIDATION.json bytes 10730 sha256 d1c6d8a71eff010798e80e40ec56fa750b5b310b08408db1b88f463251c6ff6a
+2026-12-08 16:28:55 UTC done

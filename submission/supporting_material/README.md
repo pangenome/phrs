@@ -11,10 +11,12 @@ expected in the query and donor intervals.
 
 ## Extended Data Figure 2 copy-number ontology tables
 
-`ED_Fig2_supported_ontology_terms.tsv` contains exactly the 209 primary
-midpoint-supported exact V7 `(collection, relation, term_id)` rows. It is a
-field-preserving subset of
-`paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v7/TERM_RESULTS.tsv.gz`,
+`ED_Fig2_supported_ontology_terms.tsv` contains exactly the 211 primary
+midpoint-supported exact V7 `(collection, relation, term_id)` rows of the run on the
+final PHR set (`data/chm13.phrs.final.bed`, job 2973591, `scripts/ci/ontology_final_phr.py`).
+It is a field-preserving subset of that run's `TERM_RESULTS.tsv.gz`
+(`/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2973591/v7final/`,
+sha256 in `paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/LARGE_OUTPUTS_ON_MOOSEFS.sha256`),
 ordered by the frozen integer `hypothesis_index`. The table retains the exact
 physical-copy 2-by-2 counts, eligible-universe sizes, copy fractions, fold and
 odds-ratio summaries, exact upper-tail P value, within-collection BH q value,
@@ -34,8 +36,12 @@ Both tables are rebuilt deterministically from retained V7 and community
 attribution artifacts by running:
 
 ```bash
-python3 submission/scripts/make_ed2_supporting_material.py
+ED2_V7_DIR=/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2973591/v7final \
+  ED2_HEATMAP_DIR=/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2973591/heatmap \
+  ED2_SUPPORTED=211 ED2_K=189 python3 submission/scripts/make_ed2_supporting_material.py
 ```
+
+Without the four variables the script rebuilds the tables of the frozen V7 release on the 37-interval PHR BED (209 terms, K = 187).
 
 Stable repository paths:
 

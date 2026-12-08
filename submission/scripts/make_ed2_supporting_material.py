@@ -10,13 +10,14 @@ this script.
 from __future__ import annotations
 
 import csv
+import os
 import gzip
 from pathlib import Path
 
 
 REPO = Path(__file__).resolve().parents[2]
-V7 = REPO / "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v7"
-HEATMAP = V7 / "community_attribution/functional_component_heatmap"
+V7 = Path(os.environ.get("ED2_V7_DIR", REPO / "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v7"))
+HEATMAP = Path(os.environ.get("ED2_HEATMAP_DIR", V7 / "community_attribution/functional_component_heatmap"))
 OUT = REPO / "submission/supporting_material"
 
 TERM_COLUMNS = (
@@ -109,12 +110,13 @@ def build_supported_terms() -> list[dict[str, str]]:
     ]
     supported.sort(key=lambda row: int(row["hypothesis_index"]))
 
-    assert len(supported) == 209
+    n_sup, k_phr = int(os.environ.get("ED2_SUPPORTED", 209)), int(os.environ.get("ED2_K", 187))
+    assert len(supported) == n_sup
     assert len(
         {(row["collection"], row["relation"], row["term_id"]) for row in supported}
-    ) == 209
-    assert all(row["K_phr_total"] == "187" for row in supported)
-    assert all(row["nonphr_total"] == "31779" for row in supported)
+    ) == n_sup
+    assert all(row["K_phr_total"] == str(k_phr) for row in supported)
+    assert all(row["nonphr_total"] == str(31966 - k_phr) for row in supported)
     assert all(row["N_eligible_total"] == "31966" for row in supported)
     return supported
 

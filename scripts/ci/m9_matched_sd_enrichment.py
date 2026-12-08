@@ -17,7 +17,8 @@ Family dependence (as response/notes/M9_enrichment_dependence.md, source family 
 hypothesis with a_T > 0, remove the target copies of the term's largest family (ties: smallest family id);
   M9 rule:   p' = P[X >= a - aF | N, M, K - KF] (background held), BH within collection + global Holm over all rows;
   symmetric: p' = P[X >= a - aF | N - GF, M - mFT, K - KF], the family removed from the background as well.
-usage: m9_matched_sd_enrichment.py V7_DIR PHR_BED PAIRS_TSV REF_TERM_RESULTS OUT_DIR"""
+usage: m9_matched_sd_enrichment.py V7_DIR PHR_BED PAIRS_TSV REF_TERM_RESULTS OUT_DIR
+(env M9_PHR_FROZEN=0 for a PHR_BED other than the frozen V6 one, with REF_TERM_RESULTS from ontology_final_phr.py)"""
 import collections, hashlib, importlib.util, json, sys, time
 from pathlib import Path
 
@@ -77,7 +78,10 @@ if ov: die("control SD loci overlap PHR intervals")
 mem = {t: membership(iv) for t, iv in targets.items()}
 bad = sum(mem["PHR"][0][r["copy_id"]] != int(r["phr_midpoint_cn"]) or mem["PHR"][1][r["copy_id"]] != int(r["phr_any_overlap_cn"]) for r in copies)
 log(f"PHR membership recomputed from {bed_path.name} vs frozen phr_midpoint_cn/phr_any_overlap_cn: {bad} of {len(copies)} rows differ")
-if bad: die("PHR membership does not reproduce the frozen V6 columns")
+import os
+FROZEN = os.environ.get("M9_PHR_FROZEN", "1") == "1"  # 0: PHR_BED is a new PHR set, REF_TERM_RESULTS its own V7 run (ontology_final_phr.py)
+if bad and FROZEN: die("PHR membership does not reproduce the frozen V6 columns")
+if not FROZEN: log(f"M9_PHR_FROZEN=0: new PHR set, {bad} copies change membership; PHR target is checked against {ref_path}")
 both = sum(mem["PHR"][0][r["copy_id"]] and mem["SD_CTRL"][0][r["copy_id"]] for r in copies)
 log(f"copies with midpoint in both PHR and SD_CTRL: {both}")
 for t, (mid, ovl) in mem.items():
