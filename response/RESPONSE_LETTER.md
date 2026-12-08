@@ -653,7 +653,7 @@ The submitted text called this an observed/expected normalization, which was wro
 Each point is one unordered pair of the PHR sequences of one genome, because a contact map holds only its own sample.
 In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 4A [FINAL SET].
 The other panels differ for three reasons.
-HG002 Hi-C (2,413) loses 417 of the 2,830 pairs because every bin spanning them is masked in the balanced matrix, CiFi (2,757) lacks one PHR sequence of chr13p, and CHM13 Hi-C (688) comes from a different genome with 38 PHR sequences [FINAL SET].
+HG002 Hi-C now has all 2,830 pairs (the submitted table had 2,413, because the earlier run of the per-pair script dropped 417 pairs that have valid bins in the balanced matrix, and rerunning the same script on the same matrix keeps them), CiFi (2,757) lacks one PHR sequence of chr13p, and CHM13 Hi-C (688) comes from a different genome with 38 PHR sequences.
 We will put this rule in the legend of Fig. 4A and Extended Data Fig. 1 [FIG4A].
 
 *Non-zero CiFi pairs.*
@@ -1285,7 +1285,7 @@ Line numbers refer to the files as of 2026-12-03.
 | 0.054 Pore-C 20 kb O/E | R1-m7, R3-M4 | submission/paper.tex | 807-809 |
 | CHM13 B/W 0.0706, 0.0567 | R1-m7 | submission/paper.tex | 1198 |
 | 77 sequences, 2,926, 96, 2,830 | R1-m7, R5-L193 | submission/paper.tex | 1172-1174 |
-| 2,413 (417 lost), 2,757, 688 (38 sequences) | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 140-145 |
+| 2,830 (2,413 in the submitted table), 2,757, 688 (38 sequences) | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 140-145 |
 | CiFi 2,468 of 2,757 zero, 289 non-zero | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 186, 192-193 (289 = 2,757 - 2,468) |
 | corrected Mantel 0.490 HG002 Hi-C, 0.477 Pore-C | R1-m7 | submission/paper.tex | 357 |
 | simple Mantel 0.657 HG002 Hi-C, 0.485 Pore-C | R1-m7 | submission/paper.tex | 362-365 (partial Mantel, values before control) |
