@@ -16,11 +16,11 @@ import argparse, bisect, gzip, random, re, sys
 from collections import defaultdict
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000.tsv.gz")
+ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz")
 ap.add_argument("--sd", required=True, help="chm13v2.0_SD.bed (partner location in column 4)")
 ap.add_argument("--min-haps", type=int, default=47, help="10%% of 466 haplotypes")
 ap.add_argument("--end-mb", type=float, default=1.0)
-ap.add_argument("--min-window-bp", type=int, default=50000, help="windows shorter than this are not measured by the survey (impg needs --min-transitive-len 50000 bp) and are dropped")
+ap.add_argument("--min-window-bp", type=int, default=10000, help="windows shorter than this are not measured by the survey (impg needs --min-transitive-len 10000 bp) and are dropped")
 ap.add_argument("--classes", default="0,0.001,0.1,0.25,0.5,0.75,1.01")
 ap.add_argument("--perm", type=int, default=10000)
 ap.add_argument("--seed", type=int, default=20261124)

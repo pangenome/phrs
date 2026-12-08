@@ -13,11 +13,11 @@ import argparse, gzip, statistics as st
 from collections import defaultdict
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000.tsv.gz")
+ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz")
 ap.add_argument("--min-haps", type=int, default=47)
 ap.add_argument("--span-mb", type=float, default=5.0)
-ap.add_argument("--qend-windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000-qend.tsv.gz", help="survey table of 100 kb windows anchored at the q telomere ([L - (i + 1) * 100 kb, L - i * 100 kb), fig1a_qend.sbatch): q-end profiles come from it")
-ap.add_argument("--min-window-bp", type=int, default=50000, help="a terminal window shorter than this is not measured by the survey (impg needs --min-transitive-len 50000 bp): the q-end profile starts at the last full window")
+ap.add_argument("--qend-windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000-qend.tsv.gz", help="survey table of 100 kb windows anchored at the q telomere ([L - (i + 1) * 100 kb, L - i * 100 kb), fig1a_qend.sbatch): q-end profiles come from it")
+ap.add_argument("--min-window-bp", type=int, default=10000, help="a terminal window shorter than this is not measured by the survey (impg needs --min-transitive-len 10000 bp): the q-end profile starts at the last full window")
 ap.add_argument("--alpha", type=float, default=0.05)
 a = ap.parse_args()
 rows = [l.rstrip("\n").split("\t") for l in gzip.open(a.windows, "rt") if not l.startswith("chrom")]

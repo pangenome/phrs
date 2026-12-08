@@ -33,10 +33,10 @@ dpi <- 300
 prefix <- 'hprc25272' # hprc25272 or hprc7524
 suffix <- 'wf' # wf or fg
 window_size <- '100kb'
-l_size <- '50000'
+l_size <- '10000'
 num_haplo <- 466
 num_sample <- 234
-data <- read_tsv(file.path(root, "data/hprc25272-wf.CHM13.100kb-xm5-id098-l50000-o3000.tsv.gz"))  # impg query -x -m 5 --min-identity 0.98 --min-transitive-len 50000 -l 3000 (flank5mb/check/fig1a, job 2939259)
+data <- read_tsv(file.path(root, "data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz"))  # impg query -x -m 5 --min-identity 0.98 --min-transitive-len 10000 -l 3000 (flank5mb/check/fig1a/fig1a_table_tl.sbatch 10000, jobs 2946343, 2970673, 2972807)
 
 # Parse the chroms-num_haplotypes column to extract chromosome information
 parse_chroms_column <- function(chroms_str) {
@@ -127,7 +127,7 @@ read_bed_regions <- function(bed_path) {
 # Read the BED file
 bed_regions <- read_bed_regions(bed_file_path) %>%
   filter(name != 'PHR-sex') %>%
-  mutate(name = if_else(name == 'PHR-acro', 'PHR', name)) %>%
+  mutate(name = if_else(name == 'PHR-acro', 'Acrocentric PHR', name)) %>%
   mutate(name = if_else(name %in% c('PAR1', 'PAR2'), 'PAR', name)) %>%
   mutate(name = if_else(name %in% c('XTR1', 'XTR2'), 'XTR', name)) %>%
   filter(name != 'Centromere')
@@ -139,7 +139,14 @@ cen_acen <- read_tsv(file.path(root, "data/chm13v2.0_cytobands_allchrs.bed"),
   summarise(start = min(start), end = max(end), .groups = "drop") %>%
   mutate(start_mbp = start / 1e6, end_mbp = end / 1e6, name = "CEN")
 stopifnot(nrow(cen_acen) == 24)
-bed_regions <- bind_rows(mutate(bed_regions, name = as.character(name)), cen_acen)
+# PHRs of this study on CHM13 (final call, 38 ends; simhic_final33/chm13_phr.bed); the annotation BED holds only the
+# rDNA-proximal acrocentric short-arm PHRs of Guarracino et al. 2023 (PHR-acro), drawn as their own class (referee 1, minor 5).
+phr_final <- read_tsv(file.path(root, "data/chm13.phrs.final.bed"), col_names = c("chromosome", "start", "end", "arm"),
+                      col_types = "cddc") %>%
+  mutate(start_mbp = start / 1e6, end_mbp = end / 1e6, name = "PHR") %>% select(-arm)
+stopifnot(nrow(phr_final) == 38)
+bed_regions <- bind_rows(mutate(bed_regions, name = as.character(name)), cen_acen, phr_final)
+cat("PHRs of this study on CHM13:", nrow(phr_final), "; acrocentric PHRs (2023):", sum(bed_regions$name == "Acrocentric PHR"), "\n")
 cat("Centromeres from cytoband acen:", nrow(cen_acen), "chromosomes\n")
 
 # Create color palette for BED regions if they exist
@@ -156,6 +163,7 @@ if (!is.null(bed_regions)) {
     "CEN"  = "black",
     "PAR"  = "#E69F00",   # strong orange
     "PHR"  = "#009E73",   # strong teal
+    "Acrocentric PHR" = "#CC79A7",   # reddish purple
     "XTR"  = "#0072B2"    # strong blue
   )
   # Keep only labels present in the data
@@ -277,7 +285,7 @@ if (!is.null(bed_karyogram)) {
                   ymin = chrom_y - 0.44, ymax = chrom_y + 0.12,
                   fill = name),
               inherit.aes = FALSE, alpha = 0.6) +
-    scale_fill_manual(values = bed_colors, name = "Region",
+    scale_fill_manual(values = bed_colors, name = "Region", breaks = names(bed_colors),
                       guide = guide_legend(override.aes = list(alpha = 1),
                                            keywidth = unit(0.5, "cm"),
                                            keyheight = unit(0.5, "cm"))) +
@@ -409,7 +417,7 @@ p_inset <- ggplot(inset_heatmap_filtered,
   theme_minimal() +
   theme(
     axis.text.x = element_text(size = 11),
-    axis.text.y = element_text(size = 11),
+    axis.text.y = element_text(size = 9),
     axis.title.x = element_text(size = 11),
     plot.title = element_text(size = 13, face = "bold", hjust = 0.5),
     panel.grid = element_blank(),
@@ -499,7 +507,7 @@ p_inset2 <- ggplot(inset2_filtered,
   theme_minimal() +
   theme(
     axis.text.x = element_text(size = 11),
-    axis.text.y = element_text(size = 11),
+    axis.text.y = element_text(size = 9),
     axis.title.x = element_text(size = 11),
     plot.title = element_text(size = 13, face = "bold", hjust = 0.5),
     panel.grid = element_blank(),
@@ -689,7 +697,7 @@ if (!is.null(bed_karyogram)) {
                   ymax = chrom_y - ifelse(name == "CEN", 0.28, 0.42),
                   fill = name),
               inherit.aes = FALSE) +
-    scale_fill_manual(values = bed_colors, name = "Region",
+    scale_fill_manual(values = bed_colors, name = "Region", breaks = names(bed_colors),
                       guide = guide_legend(keywidth = unit(0.5, "cm"),
                                            keyheight = unit(0.5, "cm"))) +
     new_scale_fill()
