@@ -28,18 +28,20 @@ runs () {  # CID INPUTS_DIR SIMILARITY_DIR OUT_DIR
   bash $SC/fig5_runs.sh $3/outputs/$1.class_winners.impg_similarity.tsv.gz $1 $2 $4
   log "$1 runs by category (runs, bp): $(awk -F'\t' 'NR > 1 {n[$NF]++; b[$NF] += $10} END {for (c in n) printf "%s %d %d; ", c, n[c], b[c]}' $4/$1.whole_genome_ribbon_runs.tsv)"
 }
-if [ $MODE = main ]; then
+if [ $MODE = main ] || [ $MODE = stats ]; then
   KID2=$3
+  if [ $MODE = main ]; then  # stats: rates and statistics only, on the runs of an earlier main run
   runs PAN027pat_vs_PAN011_joint $P1/inputs $P1/n18/pat $P1/runs/pat
   runs PAN027mat_vs_PAN010_joint $P1/inputs $P1/n18/mat $P1/runs/mat
   runs PAN028mat_vs_PAN027_joint $P1/inputs $P1/n18/kid $P1/runs/kid
   runs PAN027pat_vs_PAN011_joint $D/inputs_v131 $P1/n18_rel131/pat $P1/runs_rel131/pat
+  fi
   # genome-wide Merqury rates, as g1_changes_report.py: error k-mers (lines of the _only.bed) / haplotype length (fai, with N)
   [ ! -e $P1/rates ] || { echo "ERROR $P1/rates exists"; exit 1; }; mkdir -p $P1/rates
   for SM in PAN010 PAN011 PAN027 PAN028; do
     { printf "version\tsample\thaplotype\tfinal_bp\tmerqury_kmers_final\n"
       for h in 1 2; do
-        n=$(zcat $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz | wc -l); bp=$(awk -F'\t' '{s += $2} END {print s}' "$R/assemblies/$SM#$h.fa.gz.fai")
+        n=$(zcat $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz | wc -l); bp=$(awk -F'\t' '{s += $2} END {printf "%d", s}' "$R/assemblies/$SM#$h.fa.gz.fai")
         m=$(awk -F'\t' -v s=$SM -v h=$h '$2 == s && $3 == h {print $7}' $R/manifest.tsv)
         [ "$bp" = "$m" ] || { echo "ERROR $SM#$h fai length $bp, manifest $m"; exit 1; }
         printf "p1\t$SM\t$h\t$bp\t$n\n"; done; } > $P1/rates/p1.$SM.summary.tsv
