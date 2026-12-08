@@ -292,15 +292,15 @@ We agree that the flank comparison by itself does not exclude placement errors, 
 *Read-level simulation.*
 For each chromosome end we simulated reads whose two ends come from the same end, so that every contact between two ends is a mapping error, and we processed them with the same pipelines as the real data, on the assembly of the same genome.
 The error profiles come from the real reads, sampled along every input file, and the mapped simulated reads match the real ones (HG002 Hi-C read 1 mismatches per aligned base 1.17% simulated against 1.15% real, pairs passing MAPQ ≥ 1 58.5% against 54.7%, MAPQ ≥ 2 7.2% against 7.48%).
-In HG002 Hi-C the rate at which reads from one PHR were placed on another follows the sequence similarity of the two PHRs, with Spearman ρ = 0.774 over 2,830 pairs [FINAL SET].
+In HG002 Hi-C the rate at which reads from one PHR were placed on another follows the sequence similarity of the two PHRs, with Spearman ρ = 0.775 over 2,830 pairs.
 This is the mis-assignment against Jaccard similarity the referee asked for, and it confirms the concern.
-The simulated matrices alone give an arm-level Mantel ρ of 0.755 to 0.815 in Hi-C and 0.643 in Pore-C at 50 kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity [FINAL SET].
-Scaled to the depth of each dataset, placement errors explain up to 55.7% of the contacts between PHRs in HG002 Hi-C, up to 85.9% in CHM13 Hi-C, 9.0% to 82.0% in Pore-C and 2.8% to 7.9% in CiFi [FINAL SET].
-After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel ρ stays significant in every assay (p < 10^-4, 10,000 permutations) [FINAL SET].
-At 50 and 20 kb it is 0.404 and 0.574 in HG002 Hi-C, 0.468 and 0.661 in CHM13 Hi-C, 0.479 and 0.473 in Pore-C, 0.546 and 0.684 in Pore-C with multi-mapping reads kept, and 0.427 and 0.502 in CiFi with multi-mapping reads kept [FINAL SET].
+The simulated matrices alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C and 0.660 in Pore-C at 50 kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity.
+Scaled to the depth of each dataset, placement errors explain up to 55.8% of the contacts between PHRs in HG002 Hi-C, up to 86.1% in CHM13 Hi-C, 8.6% to 78.8% in Pore-C and 3.0% to 7.5% in CiFi.
+After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel ρ stays significant in every assay (p < 10^-4, 10,000 permutations).
+At 50 and 20 kb it is 0.490 and 0.569 in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi-C, 0.477 and 0.471 in Pore-C, 0.542 and 0.658 in Pore-C with multi-mapping reads kept, and 0.423 and 0.500 in CiFi with multi-mapping reads kept.
 
 *Uniquely mapped reads and monomers.*
-We rebuilt the Hi-C matrices with pairs that have MAPQ ≥ 2 on both reads, which in this Bowtie2 setup keeps uniquely mapped reads, and the arm-level Mantel ρ is 0.487 in HG002 and 0.503 in CHM13 at 50 kb (p < 10^-4) [FINAL SET].
+We rebuilt the Hi-C matrices with pairs that have MAPQ ≥ 2 on both reads, which in this Bowtie2 setup keeps uniquely mapped reads, and the arm-level Mantel ρ is 0.492 in HG002 and 0.503 in CHM13 at 50 kb (p < 10^-4).
 For Pore-C and CiFi our main matrices already keep only uniquely mapped monomers (`pairtools parse2` default `--min-mapq 1`), and we rebuilt both with multi-mapping monomers kept as a comparison.
 We restricted reads and monomers by mapping quality, and we did not build a bin-level mappability mask.
 *Uniquely mappable bins.*
@@ -660,9 +660,9 @@ We will give the number for the 20 kb panel in the legend of Extended Data Fig. 
 *Hi-C against Pore-C.*
 We think that read placement explains most of the difference.
 Our Hi-C matrices keep multi-mapping reads and place them at random among equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers.
-In the simulation the misplaced Hi-C reads follow sequence similarity (ρ = 0.774), and placement errors alone give an arm-level Mantel ρ of 0.755 to 0.815 in Hi-C against 0.643 in Pore-C [FINAL SET].
-In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.657 against 0.485) [FINAL SET].
-After we subtract the expected errors, the arm-level Mantel ρ at 50 kb is 0.404 in HG002 Hi-C and 0.479 in Pore-C, so Hi-C no longer exceeds Pore-C [FINAL SET].
+In the simulation the misplaced Hi-C reads follow sequence similarity (ρ = 0.775), and placement errors alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C against 0.660 in Pore-C.
+In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.485), a difference of 0.170.
+After we subtract the expected errors, the arm-level Mantel ρ at 50 kb is 0.490 in HG002 Hi-C and 0.477 in Pore-C, a difference of 0.013, so the correction removes 92% of the gap.
 We will add this comment to the Results [TODO].
 
 **Changes.**
@@ -847,8 +847,8 @@ We did all three of the options the referee lists, and added the covariates.
 
 *Simulation, unique reads and aggregate interpretation.*
 We simulated reads with no contact between ends and processed them with the same pipelines (Referee #1, major point 4).
-Misplaced Hi-C reads follow the sequence similarity of the two PHRs (ρ = 0.774 over 2,830 pairs), and placement errors explain up to 55.7% of the contacts between PHRs in HG002 Hi-C [FINAL SET].
-After we subtract the upper bound of the expected errors, the arm-level Mantel ρ stays significant in every assay (p < 10^-4), and with uniquely mapped Hi-C reads (MAPQ ≥ 2 on both reads) it is 0.487 in HG002 and 0.503 in CHM13 at 50 kb [FINAL SET].
+Misplaced Hi-C reads follow the sequence similarity of the two PHRs (ρ = 0.775 over 2,830 pairs), and placement errors explain up to 55.8% of the contacts between PHRs in HG002 Hi-C.
+After we subtract the upper bound of the expected errors, the arm-level Mantel ρ stays significant in every assay (p < 10^-4), and with uniquely mapped Hi-C reads (MAPQ ≥ 2 on both reads) it is 0.492 in HG002 and 0.503 in CHM13 at 50 kb.
 Pore-C and CiFi keep only uniquely mapped monomers in our main matrices.
 We now interpret contact at a PHR window as an aggregate over its near-identical copies rather than as reads uniquely assigned to a single PHR.
 
@@ -1217,11 +1217,11 @@ Line numbers refer to the files as of 2026-12-03.
 | B/W 0.0267/0.0021 (50 kb), 0.0280/0.0013 (20 kb) | R1-M4, R1-m7, R3-M4 | submission/paper.tex | 340-341 |
 | Mantel 0.657/0.520, 0.656/0.522 | R1-M4, R3-M4 | submission/paper.tex | 343-344 |
 | 1.17% vs 1.15%, 58.5% vs 54.7%, 7.2% vs 7.48% | R1-M4 | submission/paper.tex | 1209 |
-| ρ = 0.774 over 2,830 pairs | R1-M4, R1-m7, R3-M3 | submission/paper.tex | 354 |
+| ρ = 0.775 over 2,830 pairs | R1-M4, R1-m7, R3-M3 | submission/paper.tex | 354 |
 | simulated Mantel 0.755-0.815, 0.643 | R1-M4, R1-m7 | submission/paper.tex | 355 |
-| 55.7%, 85.9%, 9.0-82.0%, 2.8-7.9% | R1-M4, R3-M3 | submission/paper.tex | 356 |
-| p < 10^-4, 10,000 permutations, corrected Mantel 0.404/0.574, 0.468/0.661, 0.479/0.473, 0.546/0.684, 0.427/0.502 | R1-M4, R1-m7 | submission/paper.tex | 357 |
-| MAPQ ≥ 2 0.487, 0.503 | R1-M4, R3-M3 | submission/paper.tex | 358 |
+| 55.8%, 86.1%, 8.6-78.8%, 3.0-7.5% | R1-M4, R3-M3 | submission/paper.tex | 356 |
+| p < 10^-4, 10,000 permutations, corrected Mantel 0.490/0.569, 0.467/0.657, 0.477/0.471, 0.542/0.658, 0.423/0.500 | R1-M4, R1-m7 | submission/paper.tex | 357 |
+| MAPQ ≥ 2 0.492, 0.503 | R1-M4, R3-M3 | submission/paper.tex | 358 |
 | `--min-mapq 1` | R1-M4 | submission/paper.tex | 1163 |
 | 1 Mb from ends, caliper 0.25, three controls | R1-M5 | submission/paper.tex | 1118-1120 |
 | 85 of 347, 215 of 734, SMD 0.06 and 0.13 | R1-M5 | submission/paper.tex | 1121-1123 |
@@ -1283,7 +1283,7 @@ Line numbers refer to the files as of 2026-12-03.
 | 77 sequences, 2,926, 96, 2,830 | R1-m7, R5-L193 | submission/paper.tex | 1172-1174 |
 | 2,413 (417 lost), 2,757, 688 (38 sequences) | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 140-145 |
 | CiFi 2,468 of 2,757 zero, 289 non-zero | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 186, 192-193 (289 = 2,757 - 2,468) |
-| corrected Mantel 0.404 HG002 Hi-C, 0.479 Pore-C | R1-m7 | submission/paper.tex | 357 |
+| corrected Mantel 0.490 HG002 Hi-C, 0.477 Pore-C | R1-m7 | submission/paper.tex | 357 |
 | simple Mantel 0.657 HG002 Hi-C, 0.485 Pore-C | R1-m7 | submission/paper.tex | 362-365 (partial Mantel, values before control) |
 | 92 kb (chrX 10,000-102,000), 46 kb (106,000-152,000) | R1-m8 | response/02_letter_draft_v1.md | 182 |
 | 18 kb, 10 kb interior runs, 131 Mb | R1-m8 | submission/paper.tex | 1384-1386 |
@@ -1351,7 +1351,7 @@ Line numbers refer to the files as of 2026-12-03.
    We used paper.tex.
 9. Multi-mapping argument of the old letter.
    `response/02_letter_draft_v1.md` (35-67) argues that misplacement is symmetric, that MAPQ filtering is not a valid control and that the flank B/W shows a "13.5-fold strengthening".
-   `submission/paper.tex` (352-358) now reports that misplaced reads follow similarity (ρ = 0.774), that a rank statistic cannot separate errors from proximity, and a MAPQ ≥ 2 rebuild.
+   `submission/paper.tex` (352-358) now reports that misplaced reads follow similarity (ρ = 0.775), that a rank statistic cannot separate errors from proximity, and a MAPQ ≥ 2 rebuild.
    We did not reuse the old argument.
 10. Base-level conversion counts.
     In `response/02_letter_draft_v1.md` (87), 1,508 single-individual events plus 5,518 shared events make 7,026, not the 7,085 events of line 86.

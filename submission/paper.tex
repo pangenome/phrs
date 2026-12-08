@@ -358,11 +358,11 @@ both haplotypes at each of the three resolutions tested, and the gap widens as b
 finer (10\,kb: 0.705 against 0.379 in HG002, 0.717 against 0.342 in CHM13).
 Misplaced reads could create this pattern on their own, because a read from one PHR is most likely to be placed on the PHRs most similar to it.
 To measure this, we simulated reads whose two ends come from the same chromosome end, so that every contact between two ends is a mapping error, and we processed them with the same pipelines and with error profiles sampled from the real reads (Methods).
-In HG002 Hi-C, the rate at which reads from one PHR were placed on another followed the sequence similarity of the two PHRs (Spearman $\rho=0.774$ over 2,830 pairs).
-The simulated matrices alone gave an arm-level Mantel $\rho$ of 0.755 to 0.815 in Hi-C and 0.643 in Pore-C at 50\,kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity and the flank comparison above does not exclude them.
-Scaled to the depth of each dataset, placement errors explain up to 55.7\% of the contacts between PHRs in HG002 Hi-C, up to 85.9\% in CHM13 Hi-C, 9.0\% to 82.0\% in Pore-C and 2.8\% to 7.9\% in CiFi.
-After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel $\rho$ stayed significant in every assay ($p<10^{-4}$, 10,000 permutations): 0.404 at 50\,kb and 0.574 at 20\,kb in HG002 Hi-C, 0.468 and 0.661 in CHM13 Hi-C, 0.479 and 0.473 in Pore-C, 0.546 and 0.684 in Pore-C with multi-mapping reads kept, and 0.427 and 0.502 in CiFi with multi-mapping reads kept.
-Hi-C restricted to uniquely mapped reads (MAPQ $\geq2$ on both reads) gave $\rho=0.487$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
+In HG002 Hi-C, the rate at which reads from one PHR were placed on another followed the sequence similarity of the two PHRs (Spearman $\rho=0.775$ over 2,830 pairs).
+The simulated matrices alone gave an arm-level Mantel $\rho$ of 0.746 to 0.811 in Hi-C and 0.660 in Pore-C at 50\,kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity and the flank comparison above does not exclude them.
+Scaled to the depth of each dataset, placement errors explain up to 55.8\% of the contacts between PHRs in HG002 Hi-C, up to 86.1\% in CHM13 Hi-C, 8.6\% to 78.8\% in Pore-C and 3.0\% to 7.5\% in CiFi.
+After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel $\rho$ stayed significant in every assay ($p<10^{-4}$, 10,000 permutations): 0.490 at 50\,kb and 0.569 at 20\,kb in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi-C, 0.477 and 0.471 in Pore-C, 0.542 and 0.658 in Pore-C with multi-mapping reads kept, and 0.423 and 0.500 in CiFi with multi-mapping reads kept.
+Hi-C restricted to uniquely mapped reads (MAPQ $\geq2$ on both reads) gave $\rho=0.492$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
 
 The association also survives controls for the properties that could produce it without any exchange.
 In one partial Mantel test over 803 arm pairs in HG002 and 652 in CHM13, controlling simultaneously for A/B compartment, Alu and L1
