@@ -19,4 +19,4 @@ The 53 SD loci overlapping PHRs recover 210 of the 211 PHR terms among their 212
 Zygotic genome activation in the control: 4 copies (3 DUXA, 1 DUX4).
 DUX4 copy threshold (`/home/guarracino/git/phrs/scripts/ci/zga_dux4_copy_threshold.final.txt`): still 6 copies (fold 29.3, Holm 0.0035), fails at 5 (Holm 0.092).
 
-Files here: `SUMMARY.json`, `V7_VALIDATION.json`, `MAPPING_COVERAGE.tsv`, `NAMED_COHORT_AUDIT.tsv`, `v7final.log`; `m9/` (summary, comparison table, log); `community_attribution/` and `heatmap/` (compact tables).
+Files here: `SUMMARY.json`, `V7_VALIDATION.json`, `MAPPING_COVERAGE.tsv`, `NAMED_COHORT_AUDIT.tsv` and `v7final.log`, with the M9 summary, comparison table and log in `m9/` and compact tables in `community_attribution/` and `heatmap/`.
