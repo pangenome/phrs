@@ -222,11 +222,11 @@ All three of the referee's concerns were correct.
 - A false-positive estimate from permuted parent-child pairs.
   We ran the same scan, with the same parameters, on the two permuted pairs that this family allows, the paternal haplotype of PAN027 (mother) against PAN010 (grandmother), and her maternal haplotype against PAN011 (grandfather).
   Neither parent transmitted these copies, so the target holds no identical-by-descent homolog.
-  - Runs between non-acrocentric chromosome ends number 13 (226 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions.
-  - Runs between acrocentric short arms number 197 and 206, against 47 and 9 in the true paternal and maternal transmissions.
+  - Runs between non-acrocentric chromosome ends number 13 (218 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions.
+  - Runs between acrocentric short arms number 198 and 204, against 18 and 7 in the true paternal and maternal transmissions.
   - The withdrawn candidates come back.
-    The first pair calls the same pairs of ends, chr1p/chr5q (5 runs) and chr9q/chr3q (one run at 136.19-136.20 Mb, next to the former tract).
-    In these runs the own chr1p and chr9q of PAN010 (grandmother) did align, at identity 0.928-0.996 and 0.9975, but her chr5q and chr3q matched better (0.999 and 0.9995).
+    The first pair calls the same pairs of ends, chr1p/chr5q (5 runs) and chr9q/chr3q (one run at 136.198-136.214 Mb of the version 1.3.1 assembly, next to the former tract).
+    In these runs the own chr1p and chr9q of PAN010 (grandmother) did align, at identity 0.928-0.996 and 0.9906, but her chr5q and chr3q matched better (0.999 and 0.9926).
 
   The scan therefore calls such runs when the transmitted homolog is absent, and not when it is present.
   The misassembled chr9q and the seed-frequency loss of the chr5q of PAN011 removed the homolog in the same way from the original calls.
@@ -1208,7 +1208,7 @@ Line numbers refer to the files as of 2026-12-03.
 | dice 1.0000, 0.9985, 0.9918, no alignment, last 3 Mb | R1-M2 | submission/paper.tex | 519-520, 532-533, 537-538 |
 | 0.15%, 0.52% | R1-M2 | submission/paper.tex | 534-536 |
 | 20 kb tract | R1-M2 | submission/paper.tex | 537 |
-| permuted pairs 13 (226 kb), 9 (134 kb), 0 | R1-M2 | response/02_letter_draft_v1.md, response/POINT_BY_POINT.md | draft 158, POINT_BY_POINT 122 |
+| permuted pairs 13 (218 kb), 9 (134 kb), 0; 198 and 204 acrocentric | R1-M2 | washu_v131/p1/perm/<pair>/runs/*.whole_genome_ribbon_runs.tsv | other_nonacro + chr9_chr3_candidate (perm_post 2972734) |
 | 197, 206, 47, 9 acrocentric runs | R1-M2 | response/02_letter_draft_v1.md | 159 |
 | 5 runs, 136.19-136.20 Mb, 0.928-0.996, 0.9975, 0.999, 0.9995 | R1-M2 | response/02_letter_draft_v1.md | 160 |
 | 1,000 bp, 20 kb anchor | R1-M2 | release_v1.3.1-patch1/corrections/corrections.tsv | row fix:end_replace |
