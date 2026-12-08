@@ -1,16 +1,24 @@
 # Response to reviewers — assembled letter
 
-This is the single assembled document. Source material: `REVIEWS.txt` (evidence record, rev 12),
-`RESPONSE_LETTER_DRAFT.md` (pedigree), `RESPONSE_Q1_Q2_DRAFT.md` (multi-mapping, RNA proximity),
-`RESPONSE_Q3_DRAFT.md` (arm-type and module architecture), `RESPONSE_STATS_AND_BIB.md`
-(statistical controls, bibliography), `PEDIGREE_NAMING.md` (naming), `RESPONSE_CHANGELOG.md`
-(change log). Manuscript wording is corrected in the text, not phrased as replies.
+This is the single assembled document. Source material: `PEER_REVIEW.md` (authority for every
+referee point), `REVIEWS.txt` (evidence record), `RESPONSE_Q1_Q2_DRAFT.md` (multi-mapping, RNA
+proximity), `RESPONSE_Q3_DRAFT.md` (arm-type and module architecture),
+`RESPONSE_STATS_AND_BIB.md` (statistical controls, bibliography), `PEDIGREE_NAMING.md` (naming),
+`RESPONSE_CHANGELOG.md` (change log), and the per-point evidence notes under `response/notes/`.
+Manuscript wording is corrected in the text, not phrased as replies.
+
+**Revision of 2026-12-08.** Points 1-12 below were drafted against the pre-final PHR set. The
+section *Remaining referee points* at the end of this document covers every referee point that
+was still unanswered, and carries the numbers of the final set (`submission/paper.tex` at
+`4dd7f1b`). **Where a number in Points 1-12 disagrees with that section, the section is
+current.**
 
 ---
 
 ## Overview of what changed
 
-Three things in this revision are substantive rather than stylistic.
+Three things in this revision are substantive rather than stylistic, and three more were added on
+2026-12-08 in response to points that were still open.
 
 1. **We found and fixed a labelling error in our own pedigree analysis.** The PAN028 assemblies
    name their two copies `hap1`/`hap2`; parent of origin is chromosome-specific, and we had used
@@ -29,19 +37,52 @@ Three things in this revision are substantive rather than stylistic.
    subtelomeric modules are orientation-consistent relative to the telomere (98.6% of 9.6 Gbp)
    while their order along the arm is not conserved, and community membership tracks repertoire
    rather than arrangement.
+4. **We replaced an argument with a measurement for the multi-mapping objection.** Reads simulated
+   so that every inter-PHR contact is a mapping error reproduce our correlations, so we no longer
+   claim a rank statistic separates contact from placement. We instead bound the placement
+   contribution, subtract it, and show the association survives in every assay, including Hi-C
+   restricted to uniquely mapped reads (Point 1).
+5. **We tested whether the association is specific to chromosome ends**, against 137 segmental
+   duplications matched on identity, length and copy number. It is, for multi-way ligation assays;
+   for Hi-C it is not resolvable. The manuscript states a gradient rather than an exclusive
+   property (Point 10).
+6. **We quantified the two things the referees said were unquantified**: how much of the PHR
+   length distribution is censored (1,110 of 15,641 PHRs reach the flank end, and the manuscript
+   says so at first mention), and per-arm detection power (the seven PHR-free arms are shown to be
+   PHR-free by spike-in, not by absence of power).
 
 ---
 
 ## Point 1 (Q1) — is the Hi-C within-community signal inflated by MAPQ0 placement?
 
-No, and the reason is mechanical. The pipeline places each read pair at **one** position; it does
-not spread multi-mapping mass over equally-scoring loci. Misplacement is therefore symmetric with
-respect to community membership: a read placed at the wrong paralogue is as likely to land on a
-between-community partner as a within-community partner, so placement adds noise without adding
-directional enrichment. The existing falsification is the unique-sequence flanking control: in
-HG002 Hi-C the between/within ratio is 0.027 at PHR coordinates and 0.002 in the flanking
-unique-sequence windows at the same 50 kb resolution, a 13.5-fold strengthening when the
-paralogous sequence is removed (10 kb: 0.029 vs 0.001, 29-fold).
+No, and we can now bound the effect rather than argue about it, because we ran the read-level
+simulation three referees asked for.
+
+**The simulation.** We simulated reads whose two ends come from the same chromosome end, so that
+every apparent contact between two ends is a mapping error, and processed them through the same
+pipelines at the same depth. In HG002 Hi-C the rate at which reads from one PHR were placed on
+another followed the sequence similarity of the two PHRs (Spearman ρ = 0.775 over 2,830 pairs),
+so the referee's mechanism is real. The simulated matrices alone gave an arm-level Mantel ρ of
+0.746 to 0.811 in Hi-C and 0.660 in Pore-C at 50 kb — as high as the observed values — so **a rank
+statistic cannot separate placement from contact**, and we say so in the text. Placement errors
+explain up to 55.8% of the contacts between PHRs in HG002 Hi-C, up to 86.1% in CHM13 Hi-C, 8.6% to
+78.8% in Pore-C and 3.0% to 7.5% in CiFi. **After subtracting the upper bound of the expected
+errors from each matrix, the arm-level Mantel ρ stayed significant in every assay** (p < 1e-4,
+10,000 permutations), 0.490 in HG002 Hi-C and 0.477 in HG002 Pore-C at 50 kb, and Hi-C restricted
+to uniquely mapped reads (MAPQ ≥ 2 on both reads) gave 0.492 in HG002 and 0.503 in CHM13. We
+attribute most of the original Hi-C-versus-Pore-C difference (0.655 against 0.485) to placement,
+because the correction removes 92% of it.
+
+**On the flanking control, the referee was right about the arithmetic and we had the direction
+backwards.** The binary contrast B/W is 0.0267 in PHR windows and 0.0021 in the flanks at 50 kb,
+and 0.0282 against 0.0013 at 20 kb, so on that statistic the unique-sequence flanks show the
+stronger enrichment — B/W is a ratio of class means and is carried by whichever term moves, so it
+tracks contact crossing a community boundary rather than the contact the partition adds. The
+arm-level rank correlation over the whole matrix does the opposite at 50 kb: 0.655 against 0.522
+in HG002 Hi-C and 0.655 against 0.525 in CHM13 (p < 1e-4), and the gap widens as bins get finer
+(10 kb: 0.705 against 0.379 in HG002, 0.717 against 0.342 in CHM13). The two statistics order the
+window types oppositely on the identical arm-pair set, and the manuscript now presents both and
+explains the disagreement instead of quoting the one that favours us.
 
 There is also an a-fortiori argument. A PHR contains many near-identical copies but only a few
 can be physically engaged in any given contact; sparse participation can *dilute* a signal, it
@@ -262,10 +303,26 @@ from a conserved ancestral arrangement.
 
 ## Point 10 (Q2b) — generality across all segmental duplications
 
-Not yet measured, and we say so. Closing it requires applying the same arm-level Mantel machinery
-to all non-subtelomeric HPRCv2 segmental duplications (~50–100 Mb) and comparing that ρ with the
-subtelomeric values (0.66 human; 0.58–0.63 mouse). It is on the roadmap as a separate analysis
-rather than a revision item.
+**Measured, and the answer is a gradient rather than exclusivity.** We drew pairs of segmental
+duplications from the same genome (SEDEF) with both loci at least 1 Mb from a chromosome end and
+outside the acrocentric short arms — interstitial and pericentromeric — matched to the PHR pairs
+by caliper matching on identity, alignment length and family copy number (caliper 0.25, up to
+three controls per PHR pair, without replacement), and computed the same similarity–contact
+correlation on the PHR pairs that found controls (100 of 357 in CHM13, 215 of 734 in HG002).
+Standardized mean differences against those PHR pairs were 0.06 or less in HG002 and 0.11 or less
+in CHM13, so the comparison is not confounded by the matching.
+
+PHR sequence keeps a positive contrast after matching, and the size of the contrast is
+dataset-dependent: in Pore-C +0.227 and +0.235 (bootstrap intervals excluding zero), in CiFi
++0.154 and +0.131 (also positive), and in Hi-C +0.022 and +0.049, with intervals spanning zero.
+Matched non-telomeric duplications therefore do not reproduce the association that multi-way
+ligation assays see at chromosome ends.
+
+**But we do not claim the property is exclusive to subtelomeres**, and the referee's objection is
+the reason: the correct statement is a gradient — strongest for PHR sequence, weaker for matched
+unique flanking sequence (arm-level Mantel 0.655 against 0.522 at 50 kb), and weaker again or
+unresolvable for matched non-telomeric duplications. The same control duplications also serve as
+the comparator for the gene-enrichment analysis (Referee #1, major point 9, below).
 
 ## Point 11 (M6) — F_ST matched-region control
 
@@ -308,6 +365,200 @@ bibliography and has been added; it was already present in the submission biblio
 
 ---
 
+# Remaining referee points
+
+Added 2026-12-08 against `submission/paper.tex` at `4dd7f1b`. These are the points that were not
+yet answered when Points 1-12 were drafted. Section headings follow the referee's own numbering so
+that the referee's report and this letter can be read side by side.
+
+## Referee #3, major point 2 — the positional profile, now tested
+
+We did exactly the test the referee proposed. We aligned every chromosome end by distance from the
+telomere, built the positional profile of partner count for each end, and compared it with the
+profile of the acrocentric and pseudoautosomal positive controls using cross-correlation against
+circular shifts, which is a null preserving each end's own profile while destroying its alignment
+with the control.
+
+**Result.** Of the 29 ends that share sequence with another chromosome within 5 Mb of the
+telomere, **28 match the control profile (p < 0.05)**, sharing most in the windows next to the
+telomere and falling inward. The exception is **6p**, which reaches a single partner chromosome.
+The other 10 ends share no sequence above threshold, and the seven arms without PHRs share none in
+their terminal 500 kb even at a single haplotype.
+
+We also defined "pattern" where the referee asked. The manuscript now separates three claims:
+where sharing is concentrated (partner count per 100 kb window, Fig. 1A), that the gradient inward
+from the telomere is shared between ends (the profile test above), and that ends sharing more
+sequence are in more frequent contact (the arm-level correlation). The sentence asserting that
+sharing is *constrained by* arm context was replaced by a neutral statement about variance
+explained.
+
+## Referee #3, major point 6 — do the thresholds determine 41 of 48?
+
+The gate reproduces the published call exactly, and the arm count is robust to every parameter the
+referee listed. The final set is 15,641 PHRs from 18,794 retained flanks (83.2%), on 41 arms.
+
+| parameter varied | PHRs called | arms |
+|---|---|---|
+| identity 95% (final) | 15,641 | 41 |
+| identity 97% | 15,613 | 41 |
+| identity 99% | 13,824 | 40 |
+| consecutive-fail stop rule 1 / 2 / 3 / 4 | 15,624 / 15,664 / 15,668 / 15,641 | 41 |
+| inward scan limited to 25-400 kb | 15,668 | 41 |
+| chromosomes per window 2 / 3 | 15,638 / 15,654 | 41 |
+| transposable elements masked as well | 13,946 | 40 |
+
+Masking transposable elements is the only change that costs an arm, and we report that outcome
+rather than defending the unmasked call: **the communities are unchanged**, with adjusted Rand
+index 0.70 and 0.68 between the masked and unmasked partitions (mash k-mer communities of the
+masked PHRs).
+
+## Referee #1, major point 8 — censoring, detection power, repeat masking, benchmark
+
+This is the correction the referee called the most important, and we took it first.
+
+**Censoring, stated as a number.** We walk inward from each telomere until inter-chromosomal
+similarity disappears. For **14,531 of the 15,641 PHRs** that happens inside the 500 kb flank. The
+other **1,110 reach the end of the flank** — 718 on the acrocentric short arms, 388 on Xp and Yp,
+and 4 on other ends — so for that set **the reported length is a lower bound**, and the manuscript
+says so at first mention. We also re-extracted the saturated ends with 5 Mb flanks; the
+3.51 Mb total of optimally oriented subtelomeric sequence excludes the acrocentric p-arms and the
+X arms, and no constituent PHR exceeds 295 kb.
+
+**Per-arm detection power.** We replaced, in every haplotype of each of the seven arms without
+PHRs, the 5, 20 or 50 kb next to the telomere with sequence from the 16q telomere of the same
+haplotype, carrying substitutions giving 95%, 97% or 99% identity, and repeated the alignment and
+the call for 40 haplotypes per arm and condition, with 4p, 12p and 17p as controls: 90 conditions
+in all. At 99% identity the call found the insert in 39 or 40 of 40 haplotypes on every arm from
+5 kb, at 97% in 40 of 40 from 20 kb, and at 95% in 37 to 40 of 40 from 20 kb. **The seven
+PHR-free arms are therefore PHR-free because there is nothing there to find, not because the
+call lacks power.**
+
+**Repeat masking.** Reported in the table above: with transposable elements masked, 13,946 PHRs on
+40 arms and unchanged community structure. We did not mask TAR1, subterminal satellite or
+interstitial telomeric sequence specifically, and we do not claim those families are
+uninformative; the arms that drop out are the ones whose PHRs are mostly transposable elements
+(7q, 12q, 13q).
+
+**Benchmark against the Ambrosini duplicon annotation.** Across the 40 ends that annotation covers
+outside the pseudoautosomal regions, at 95% identity, 30 carry both shared duplicons and PHRs, 6
+carry neither (2p, 3p, 5p, 8q, 11q, 14q), **none carries shared duplicons without PHRs**, and 4
+carry PHRs without shared duplicons (20p, whose assembly has an unsequenced gap next to the
+telomere, and 7q, 12q, 13q, whose PHRs are mostly transposable elements). Across those ends the
+extent of the shared duplicons from the telomere correlates with median PHR length (Spearman
+ρ = 0.82). On the recovered fractions: PAR1 and PAR2 are recovered as complete arms, and the
+recovered PAR1 tract in the pedigree scan is 138 kb against a true PAR1 of ~2.7 Mb, which we
+explain — the scan marks where the transmitted haplotype is closer to a non-homologous parental
+sequence than to the homologous one, not the extent of PAR1.
+
+## Referee #1, major point 9 — gene enrichment against matched duplications
+
+We agree with the referee's reading of the original analysis, and we repeated it three ways.
+
+**Collapsed to families.** Copies are now collapsed to gene families, so one amplified family
+carries one count.
+
+**Against matched non-subtelomeric duplications.** We repeated the test with **137 segmental
+duplications away from chromosome ends**, matched to the PHR duplications on identity, length and
+copy number, as the target. Those control duplications carry 357 annotated copies and support 272
+terms, and **only 17 of the 209 PHR terms are among them — 15 of the 17 through SEPTIN14 copies.**
+The referee's specific concern was therefore correct in magnitude and we state it in the
+manuscript: the amplification is concentrated in a few gene families, and the overlap with generic
+duplicated sequence runs mostly through one of them.
+
+**Copy number.** Because the referee and Referee #5 both asked whether the call depends on CHM13's
+particular array content, we repeated the test with fewer DUX4 copies in PHRs: **zygotic genome
+activation stays significant after the global Holm correction down to 6 copies**, and every one of
+the 279 haplotypes with both ends assembled carries at least 15 copies at 4q and 10q together
+(median 46). The result does not rest on an unusual array in the reference.
+
+## Referee #1, minor point 11 — population-stratified descriptives
+
+**This one is not yet in the manuscript, and we say so rather than let it pass.** We have run the
+descriptive analysis the referee asks for — PHR length and community membership summarised by
+superpopulation across the 232 individuals, with the superpopulation labels documented in Methods
+(70 AFR, 44 AMR, 51 EAS, 31 EUR, 36 SAS, plus resolved labels for the 29 individuals absent from
+the HPRC metadata) — and it is being inserted as a descriptive passage. No number is quoted here
+until it is in the text. The population-genetic analyses that carry the argument were never
+population-stratified, and the F_ST comparison reported at Point 11 uses the same five labels
+against matched genome-wide baselines.
+
+## Referee #3, minor points
+
+- **Fig. 3 bounds.** Checked at high resolution; the panels were rebuilt as browser views and the
+  figure is now exported to `.tif` for production (ED Figs 3-8 likewise).
+- **"NOR".** Defined at first use as the nucleolar organiser region.
+
+## Referee #5 — provenance and thresholds
+
+**L86-90, window size.** We did not re-run the call at a 50 kb query window, and we would rather
+say so than imply a test we did not do. What we can say about resolution is concrete: the call is
+made on **5 kb windows** (a PHR runs from the telomere inward to the last 5 kb window with at least
+five alignments from each of at least two chromosomes), and the 100 kb non-overlapping window is
+the unit at which the implicit graph is queried, so it sets how alignments are dispatched, not the
+resolution of the call. Halving it changes the number of jobs, not the 5 kb decision. What we did
+test is resolution from the other side: we repeated the PHR call itself without alignments at the
+same 5 kb windows, and on the pre-final set that k-mer call found the same bodies with 413
+additional PHRs and none lost, with PHR ends exactly equal in 12,634 cases and within one window
+in the remainder. Together with the parameter sweep above, the call is stable to the choices that
+determine it. We agree a direct 50 kb run would be a cleaner answer to the question as posed.
+
+**L152-154, does the enrichment depend on CHM13's array content?** Answered directly, and this is
+one of the places where the referee's suggestion improved the paper: with fewer DUX4 copies the
+zygotic-genome-activation enrichment survives the global Holm correction **down to 6 copies**,
+while every haplotype with both ends assembled carries **at least 15** copies at 4q and 10q
+(median 46) across 279 haplotypes. A per-individual enrichment analysis across the HPRC remains
+impossible for the reason the referee anticipates — the assemblies are not uniformly complete
+enough — but the copy-number range over which the result holds is now bounded and the observed
+copy number sits well inside it.
+
+**L189-191, which cells do the human contact data come from?** Stated explicitly in Methods: **all
+human contact maps come from somatic cell lines, none from germ cells.** HG002 Hi-C, Pore-C and
+CiFi are from the lymphoblastoid cell line **GM24385 (NA24385)**, the other HPRC samples from
+lymphoblastoid cell lines, and CHM13 Hi-C from the **CHM13hTERT** cell line. We agree this matters:
+it is why we report the human result as an association between sequence communities and contact
+frequency in somatic cells, and do not carry it into meiosis, where the only evidence we have is
+the mouse.
+
+**L193-195, why only 2,830 pairs?** The pair set is the inter-chromosomal PHR arms that have contact
+data: **2,830 = C(77,2) − 96**, over 77 PHR-bearing arms with usable contacts. It is a property of
+the contact panels, not a filter on the PHRs, and the manuscript now states it in those terms.
+
+**L229-230, the dark grey exchanges in the pedigree figure.** The reviewer's reading was right —
+those were acrocentric-acrocentric transfers. The panel has since become Extended Data Fig. 7 and
+the swatch is labelled **"9q/3q artefact"**, because the only non-acrocentric exchange in that
+figure turned out to be an assembly error. The acrocentric and PAR1 runs are now named in the
+legend.
+
+**L348-351, why sample 11.6% of pairs?** 11.6% is of the 466² ordered pairs. Graph connectivity
+exceeds 99.99% once about 3.5% of pairs are drawn; we sampled beyond that because we want queries
+to need few transitive hops, not merely a connected network. Since alignment is symmetric, the
+sample is over unordered pairs and the realised fraction of unordered pairs is higher than the
+ordered figure suggests.
+
+**Code availability.** We have added an index of question → script → input → output → note →
+figure (`response/MATERIALS.md`) and per-figure `sources.tsv` manifests. **A repository-level
+README describing the directory structure as the referee asks is still outstanding** and will be
+in the resubmission.
+
+## Editorial requirements
+
+- **Statistics.** Every headline statistic carries an interval or a null: Wilson and jackknife
+  intervals, label permutations, circular-shift profile tests, caliper-matched controls with
+  bootstrap intervals, and a simulation-based correction for mapping error. Where a statistic is a
+  ratio of class means we report the rank statistic beside it, because the two can order window
+  types oppositely (Point 1).
+- **Data and code availability.** Both statements are present; the corrected assemblies, the
+  per-run tables and the figure manifests are indexed.
+- **Extended Data figures** are supplied as `.tif` alongside the PDFs, with a build script
+  (`submission/scripts/figures/make_ed_tif.sh`).
+- **Source Data** is being assembled as one workbook per figure (Fig. 5, ED 4, ED 7 in progress).
+- **Still outstanding at the time of writing:** the ethics statement, the Zenodo DOI for the code
+  and processed tables, the final word count, and the tracked-changes copy of the manuscript.
+
+
+
+---
+
 ## Files and figures changed in this revision
 
 - `submission/paper.tex`: pedigree section rewritten as a direct test with a negative result, both candidates retracted;
@@ -326,4 +577,12 @@ bibliography and has been added; it was already present in the submission biblio
   arm_module_*}`; `scripts/ci/results_d_m12.json`; `scripts/pedigree/monte_carlo_null_d_m4.py`.
 - `PEDIGREE_NAMING.md` — canonical naming (SELF/MOM/DAD/KID/PARTNER; copy notation; per-chromosome
   maternal table) and `AGENTS.md`/`CLAUDE.md` point to it.
+- `scripts/ci/` — the contact controls added for Referees #1 and #3: read-level mapping-error
+  simulation and correction, partial Mantel with six covariates including contact propensity,
+  caliper-matched non-telomeric duplication contrast, alignment-free mash check of PHR calling,
+  and the per-arm detection-power grid.
+- `submission/supporting_material/ED_community_tier_table.tsv` and
+  `ED_exchange_regimes_table.tsv` — the community tiers and the R / 1/(R−1) ladder (Extended Data
+  Tables 1 and 2).
+- `response/MATERIALS.md` — question → script → input → output → note → figure index.
 - `RESPONSE_CHANGELOG.md` — item-by-item log with the numbers behind each change.
