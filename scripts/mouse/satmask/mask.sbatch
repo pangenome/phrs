@@ -16,7 +16,6 @@ G=${GUIX:-/usr/local/bin/guix}; M=/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T; 
 F=$M/subtelo_1Mb/mouse_subtelo_1Mb_trimmed.fa.gz
 W=/scratch/guarracino/tmp/phrs/satmask_rm.${SLURM_JOB_ID:-$(hostname -s).$$}; mkdir -p $W; trap 'rm -rf $W' EXIT; cd $W
 zcat $F > flanks.fa; grep -c ">" flanks.fa
-$G describe 2>&1 | head -3 || true
 $G shell repeat-masker -- RepeatMasker -v 2>&1 | head -3
 $G shell repeat-masker -- RepeatMasker -pa 4 -species "Mus musculus" -no_is -dir $W/rm flanks.fa > $O/repeatmasker.log 2>&1
 tail -5 $O/repeatmasker.log
