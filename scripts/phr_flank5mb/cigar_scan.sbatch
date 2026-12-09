@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH -p workers,highmem,1tbmem -c 16 --mem 16G -t 12:00:00 --exclude octopus05,octopus06,octopus07
+# BUG (2026-12-08): keeps only the last cg:Z of a line, so it misses merged lines; use scripts/impg_check/paf_integrity.sbatch.
 # Scan every PAF that job 2973090 loaded (sat5mb/paf_F001 and sat5mb/paf_rev_F001) for cg:Z CIGAR
 # operations outside [0-9=XIDM] and for lines without 12 columns or without cg:Z.
 # Output scan.tsv: file, records, records with other ops, lines without cg:Z, first record with other ops, first line without cg:Z.
