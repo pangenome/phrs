@@ -13,7 +13,7 @@ old numbers: `MainFigures/Fig4*` is Fig. 3, `MainFigures/Fig5_concerted_evolutio
 | Figure | Files | Generator |
 |---|---|---|
 | Fig. 1A | `Fig1a_genomewide.pdf` | HPRCv2 repo `plot-impg-coverage.inter-chr-map.R` (external clone, below) |
-| Fig. 1B | `Fig1b_lengths.{pdf,png}` | `make_fig1b_lengths.R` (here), input `data/all-vs-all.1Mb.p95.id95.len.tsv` (submitted set; `.final33.tsv` is the final set) |
+| Fig. 1B | `Fig1b_lengths.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv` (final set; without the argument the script reads the submitted set) |
 | Fig. 2A | `Fig2a_pggb_layout.png` | `make_fig2a_pggb_layout.R` (here), final graph, 754-seed partition (command below) |
 | Fig. 2B | `Fig2bc_jaccard.{pdf,png}` | `make_fig2bc_jaccard_heatmaps.R` (here), final-graph matrix, 754-seed partition |
 | Fig. 3A | `Fig4a_human_scatter.pdf` | `make_fig4a_human_scatter.R` (here) |
