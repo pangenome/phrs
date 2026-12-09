@@ -443,7 +443,7 @@ They fall in four groups, an internal telomere and TAR1 next to an N run (23 end
 In 30 of them no ONT read crosses the join, 0 to 445 kb from the terminal telomere, whereas 10 to 22 ONT reads cross the N runs of 8 control ends whose joins are correct.
 The release labels 26 of the 33 as telomere-to-telomere scaffolds and none as gapless telomere-to-telomere contigs.
 We also found that the default wfmash minimizer frequency filter dropped the DXYS20 minisatellite array on Xp, so that no mapping started there.
-When we reran wfmash with `-F 0.01` on the 419 X and Y p-arm targets, Xp PHRs shorter than 50 kb went from 22 to 1, and no other arm changed.
+When we reran wfmash with `-F 0.01` on the 419 X and Y p-arm targets, Xp PHRs shorter than 50 kb went from 22 to 1, and only Xp and Yp PHRs changed.
 Response Figure 1 shows one Xp flank, HG03139#2, where with the default filter 0 to 15 X and Y p flanks align in each 5 kb window inside the array and the PHR stops at 20 kb, against 180 to 340 flanks and a PHR of 500 kb with `-F 0.01`. Across the 419 targets 26 PHRs change, 25 longer and 1 shorter (65 to 60 kb).
 We excluded the 33 ends and reran wfmash with `-F 0.01` on all targets, and we are redoing the PHR call and everything downstream of it on this final set [FINAL SET].
 
