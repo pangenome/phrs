@@ -286,6 +286,8 @@ def main():
     ap.add_argument("--out", default=os.path.join(
         "scripts", "cladistics", "phr_call_threshold_sensitivity.tsv"))
     ap.add_argument("--window", type=int, default=PUB_WINDOW)
+    ap.add_argument("--no-chimera", action="store_true",
+                    help="the flank set has no chimera flank to drop (final set, which excludes it upstream)")
     args = ap.parse_args()
 
     print(f"reading per-window table {args.per_window}", file=sys.stderr)
@@ -298,7 +300,11 @@ def main():
           f"{len(published)} flanks", file=sys.stderr)
 
     # Drop the chimera so the walk covers exactly the published flank set.
-    if CHIMERA_SUBSTR not in all_seqs:
+    if args.no_chimera:
+        if CHIMERA_SUBSTR in all_seqs:
+            raise SystemExit(f"--no-chimera given but {CHIMERA_SUBSTR} is in the per-window table")
+        print("no chimera flank to drop (--no-chimera)", file=sys.stderr)
+    elif CHIMERA_SUBSTR not in all_seqs:
         raise SystemExit(f"expected chimera flank not found in per-window table: "
                          f"{CHIMERA_SUBSTR}")
     seqs = {s: v for s, v in all_seqs.items() if s != CHIMERA_SUBSTR}

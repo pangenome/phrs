@@ -458,7 +458,7 @@ We relabelled the last length column of Fig. 1B as 500+, and its legend now stat
 We restricted "walking inward from each telomere until inter-chromosomal similarity disappears" to the 14,531 of 15,641 PHRs that end inside the flank, and we give the 1,110 that reach its edge, 718 on the acrocentric short arms, 388 on Xp and Yp and 4 on other ends, as lower bounds.
 
 *Parameters and their sensitivity.*
-Stopping after one, two or three failed windows instead of four gives 15,624, 15,664 and 15,668 PHRs, and limiting the inward scan to 25 to 400 kb gives 15,668, all on the same 41 arms [FINAL SET].
+Stopping after one, two or three failed windows instead of four gives 15,600, 15,638 and 15,641 PHRs, and limiting the inward scan to 25 to 400 kb gives 15,641, all on the same 41 arms [FINAL SET].
 The 95% identity, the five-alignment minimum and the 5 kb window are fixed in the stored alignment index, and we did not vary them.
 We therefore also repeated the PHR call without alignments, which uses none of these parameters.
 We sketched every 5 kb window of every flank with mash and counted another flank as sharing the window when one of its windows lay within a mash distance of 0.05, with the same window and stopping rules.
@@ -495,7 +495,7 @@ In PAR1 the runs therefore mark where the paternal X of PAN027 (mother) matches 
 The referee reads the rule correctly.
 As coded, a window passes with at least five alignments from each of at least two chromosomes, and the flank's own chromosome may count but is not required, so five alignments from one other chromosome plus the own chromosome can pass a window.
 We corrected the Methods and Results to state the rule as coded.
-Requiring 3, 6 or 15 chromosomes per window instead of 2 leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs) [FINAL SET].
+Requiring 3, 6 or 15 chromosomes per window instead of 2 leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs) [FINAL SET].
 We characterize the terminal sequence in a new Results section, where we show that the first 2 kb inside the telomere is the CpG-island TERRA promoter, a copy-variable repeat family shared between ends.
 We repeated the call with repeats masked after the alignment, using the RepeatMasker annotation of each assembly: only alignments that keep 3 kb of unmasked sequence count, and windows with less than 3 kb of unmasked sequence are skipped, so the scan walks through repeat-dense stretches.
 Masking satellites (including TAR1) and interstitial telomeric repeats gives 15,620 PHRs (15,641 unmasked) on the same 41 arms, with a median length of 100 kb (105 kb unmasked).
@@ -927,11 +927,11 @@ Methods "Hi-C, Pore-C and CiFi pipeline" (cell types) and "Mouse pipeline".
 **Response.**
 We tested each threshold that the stored alignments let us vary, and we repeated the call without alignments.
 - Four consecutive failed windows.
-  Stopping after one, two or three failed windows gives 15,624, 15,664 and 15,668 PHRs, all on the same 41 arms [FINAL SET].
+  Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, all on the same 41 arms [FINAL SET].
 - The 500 kb flank.
-  Limiting the inward scan to 25 to 400 kb gives 15,668 PHRs on the same 41 arms, and extending the flank to 5 Mb lengthens only the PHRs on the acrocentric short arms and on Xp and Yp, with the same 41 arms (Referee #1, major point 8) [FINAL SET].
+  Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb lengthens only the PHRs on the acrocentric short arms and on Xp and Yp, with the same 41 arms (Referee #1, major point 8) [FINAL SET].
 - At least two chromosomes.
-  Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs) [FINAL SET].
+  Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs) [FINAL SET].
 - The 95% identity.
   On the 18,794 flanks of the final set, raising the identity to 97% or 99% gives 15,613 and 13,824 PHRs (15,641 at 95%), on 41 and 40 arms.
   The 99% call loses the 445 PHRs of 7q and shortens or removes PHRs on 12q (448 removed), 13q (447) and 17p (325), so these ends share sequence at 95 to 99% identity.
@@ -1042,7 +1042,7 @@ The submitted text did not separate two steps, and we rewrote it.
 We use the 100 kb windows only for the genome-wide survey of Fig. 1A.
 We call PHRs in a separate, complete all-against-all alignment of the 500 kb telomere-anchored flanks, in 5 kb windows walked inward from each telomere, so the PHR call is already ten times finer than the 50 kb windows the referee suggests.
 The stopping rule, the scan length and the number of chromosomes per window change the number of PHRs as follows [FINAL SET].
-Stopping after one, two or three failed windows gives 15,624, 15,664 and 15,668 PHRs, limiting the scan to 25 to 400 kb gives 15,668, and requiring 3, 6 or 15 chromosomes per window gives 14,369, 13,422 and 10,030 PHRs.
+Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, limiting the scan to 25 to 400 kb gives 15,641, and requiring 3, 6 or 15 chromosomes per window gives 14,343, 13,372 and 10,010 PHRs.
 An alignment-free call with the same 5 kb windows finds a PHR in all 15,668 flanks of the alignment call and in 413 more (Referee #3, major point 6) [FINAL SET].
 
 **Changes.**
@@ -1254,8 +1254,8 @@ Line numbers refer to the files as of 2026-12-03.
 | 28 wrong ends | R1-M8 | response/notes/M8_5mb_recall.md | 3 "28 ends removed, 18,799 flanks" |
 | 3.51 Mb | R1-M8 | submission/paper.tex | 175 |
 | 31 CHM13 PHRs, 295 kb | R1-M8 | response/notes/M8_flank_censoring.md | 38-41 "none of those 31 reaches even 295 kb" |
-| 15,624, 15,664, 15,668, 25-400 kb | R1-M8, R3-M6, R5-L86 | submission/paper.tex | 918-920 |
-| 3, 6, 15 chromosomes, 40, 38, 37 arms, 14,369, 13,422, 10,030 | R1-M8, R3-M6, R5-L86 | submission/paper.tex | 920-921 |
+| 15,600, 15,638, 15,641, 25-400 kb | R1-M8, R3-M6, R5-L86 | scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv | 2026-12-09 |
+| 3, 6, 15 chromosomes, 40, 38, 37 arms, 14,343, 13,372, 10,010 | R1-M8, R3-M6, R5-L86 | scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv | 2026-12-09 |
 | mash distance 0.05, 18,826 flanks, 15,668, 413, none | R1-M8, R3-M6, R5-L86 | submission/paper.tex | 1143-1147 |
 | 371 chr8q flanks, chr9, chr16, chr3, one chr5p flank | R1-M8, R1-m4, R3-M6 | submission/paper.tex | 1149-1151 |
 | 19,195 flanks, chr3p last of 48 | R1-M8 | submission/paper.tex | 1129, 1136-1137 |

@@ -931,7 +931,7 @@ scaffolds and none as gapless telomere-to-telomere contigs. This left 18,794 fla
 all-against-all alignment and PHR calling.
 
 \subsection*{Alignment, implicit pangenome graph and PHR detection}
-% FINAL SET: updated from the final call w500final33.f773342 (scripts/phr-detection/phr_call_summary.py). Still from the submitted set: stop-rule, scan-length and chromosome-count sensitivity, mash call.
+% FINAL SET: updated from the final call w500final33.f773342 (scripts/phr-detection/phr_call_summary.py); stop-rule, scan-length and chromosome-count sensitivity from scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv. Still from the submitted set: mash call.
 
 We aligned all 18,794 flank sequences all-against-all with wfmash
 v0.23.0~\cite{wfmash} at 95\% minimum identity, filtering only minimizers that make up more than 1\%
@@ -951,9 +951,9 @@ passing window before the fourth consecutive failure stay in the PHR. In this wa
 internal gaps of 5--15\,kb, and 41 PHRs begin with 5 or 10\,kb that failed next to the telomere.
 This defined 15,641 PHRs from the 18,794 retained flanks (83.2\%).
 The arm-level result does not depend on the stopping rule or on the scan length. Stopping after one,
-two or three failed windows gives 15,624, 15,664 and 15,668 PHRs, and limiting the inward scan to
-25--400\,kb gives 15,668, all on the same 41 arms. Requiring 3, 6 or 15 chromosomes per window instead
-of 2 leaves 40, 38 and 37 arms (14,369, 13,422 and 10,030 PHRs). On the 18,794 flanks of the final set,
+two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, and limiting the inward scan to
+25--400\,kb gives 15,641, all on the same 41 arms. Requiring 3, 6 or 15 chromosomes per window instead
+of 2 leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs). On the 18,794 flanks of the final set,
 raising the identity from 95\% to 97\% or 99\% gives 15,613 and 13,824 PHRs (15,641 at 95\%) on 41 and
 40 arms, the 99\% call losing the 445 PHRs of 7q. Requiring 10 alignments per chromosome instead of 5
 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10\,kb
