@@ -17,12 +17,13 @@ Writes scripts/cladistics/arm_module_tiling.tsv, arm_module_blocks.tsv,
 arm_module_inversions.tsv.
 """
 from __future__ import annotations
-import collections, csv, glob, gzip, re, statistics as st
+import collections, csv, glob, gzip, os, re, statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAF_DIR = Path("/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95")
-ASSIGN = ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"
+PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95"))
+ASSIGN = Path(os.environ.get("MODULE_ASSIGN", ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))
+SUF = os.environ.get("MODULE_SUFFIX", "")  # output name suffix, e.g. ".freq754"
 NAMERE = re.compile(r"_(chr[0-9XY]+_[pq])arm")
 BIN = 25000
 
@@ -57,7 +58,7 @@ def main():
                 for b in range(b0, b1 + 1):
                     bins[(P, b)][X] += share
     # 1. tiling
-    with open(ROOT / "scripts/cladistics/arm_module_tiling.tsv", "w") as fh:
+    with open(ROOT / f"scripts/cladistics/arm_module_tiling{SUF}.tsv", "w") as fh:
         fh.write("arm\tbin\tstart\tend\tpartner_arm\tpartner_community\tbp\n")
         for (P, b), cnt in sorted(bins.items()):
             partner, bp = cnt.most_common(1)[0]
@@ -74,7 +75,7 @@ def main():
             continue
         rows.append([P, X, comm[P], comm[X], "same" if comm[P] == comm[X] else "diff",
                      len(ls), tot, f"{st.median(ls):.0f}", max(ls)])
-    with open(ROOT / "scripts/cladistics/arm_module_blocks.tsv", "w") as fh:
+    with open(ROOT / f"scripts/cladistics/arm_module_blocks{SUF}.tsv", "w") as fh:
         fh.write("arm\tpartner\tcomm_arm\tcomm_partner\trelation\tn_blocks\ttotal_bp\tmedian_block\tmax_block\n")
         for r in rows:
             fh.write("\t".join(map(str, r)) + "\n")
@@ -101,7 +102,7 @@ def main():
         big = max(det, key=lambda d: d[1])
         out.append([P, X, len(det), tot, f"{same_bp/tot:.3f}", big[1], f"{big[0]:.3f}"])
     out.sort(key=lambda r: -r[3])
-    with open(ROOT / "scripts/cladistics/arm_module_inversions.tsv", "w") as fh:
+    with open(ROOT / f"scripts/cladistics/arm_module_inversions{SUF}.tsv", "w") as fh:
         fh.write("arm\tpartner\tn_blocks\ttotal_bp\tsame_fraction\tlargest_block_bp\tlargest_block_telomere_offset\n")
         for r in out:
             fh.write("\t".join(map(str, r)) + "\n")

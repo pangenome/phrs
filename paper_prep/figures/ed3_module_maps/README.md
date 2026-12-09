@@ -9,4 +9,4 @@ This figure lives in `ed3_module_maps/` rather than `ed3/` because the legacy
 Extended Data ordering, not to the legacy directory names.
 
 Regenerate: `Rscript paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R`
-(input `module_tiling.tsv`, produced by `scripts/cladistics/arm_module_architecture.py`).
+(input `module_tiling.tsv`, produced by `scripts/cladistics/arm_module_architecture.py`; current file = `MODULE_ASSIGN=data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv MODULE_SUFFIX=.freq754` output `arm_module_tiling.freq754.tsv`).

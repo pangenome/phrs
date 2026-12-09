@@ -20,13 +20,14 @@ Writes scripts/cladistics/arm_module_order.tsv and prints the same-community vs
 different-community comparison.
 """
 from __future__ import annotations
-import argparse, collections, glob, gzip, itertools, json, re, statistics as st
+import argparse, collections, glob, gzip, itertools, json, os, re, statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAF_DIR = Path("/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95")
-ASSIGN = ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"
-OUT = ROOT / "scripts/cladistics/arm_module_order.tsv"
+PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95"))
+ASSIGN = Path(os.environ.get("MODULE_ASSIGN", ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))
+SUF = os.environ.get("MODULE_SUFFIX", "")  # output name suffix, e.g. ".freq754"
+OUT = ROOT / f"scripts/cladistics/arm_module_order{SUF}.tsv"
 NAMERE = re.compile(r"_(chr[0-9XY]+_[pq])arm")
 
 
