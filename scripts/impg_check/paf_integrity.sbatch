@@ -10,6 +10,7 @@
 # Usage: sbatch -o OUT/paf_integrity.%j.log [--export=ALL,SPAN=1] paf_integrity.sbatch OUT DIR [DIR ...]
 set -euxo pipefail
 O=${1:?out dir}; shift; SPAN=${SPAN:-0}; echo "span check: $SPAN"
+GAWK=/gnu/store/15pibsa0j48dafnamhv0g9b12xml7brj-gawk-5.3.0/bin/gawk; $GAWK --version | head -1  # tux nodes have only mawk
 echo "$(date) start on $(hostname), dirs: $*"
 find -L "$@" -maxdepth 1 -name "*.paf.gz" | sort > $O/integrity.files.txt
 echo "files $(wc -l < $O/integrity.files.txt)"
@@ -24,7 +25,7 @@ cat > $O/integrity.awk <<'AWK'
     if (bad || num[m] != "" || q != $4 - $3 || t != $9 - $8) { sp++; if (!first) first = NR ":span:" $1 ":" $3 "-" $4 ":q" q ":t" t } } }
 END { printf "%s\t%d\t%d\t%d\t%d\t%d\t%s\n", f, n, nf, nc, sp, (n > 0 && RT == ""), first }
 AWK
-xargs -P 16 -I{} bash -c "set -eo pipefail; zcat {} | gawk -F'\t' -v f={} -v SPAN=$SPAN -f $O/integrity.awk" < $O/integrity.files.txt > $O/integrity.tsv
+export GAWK; xargs -P 16 -I{} bash -c "set -eo pipefail; zcat {} | $GAWK -F'\t' -v f={} -v SPAN=$SPAN -f $O/integrity.awk" < $O/integrity.files.txt > $O/integrity.tsv
 echo "$(date) done: files $(wc -l < $O/integrity.tsv)"
 awk -F'\t' '{split($1, a, "/"); d = a[length(a) - 1]; r[d] += $2; nf[d] += $3; nc[d] += $4; sp[d] += $5; nn[d] += $6; if ($3 + $4 + $5 + $6 > 0) fb[d]++; nfile[d]++}
   END {for (d in r) print d, "files", nfile[d], "records", r[d], "lines_not_17_fields", nf[d], "lines_not_one_cg", nc[d], "span_mismatch", sp[d], "no_final_newline", nn[d], "files_with_problems", fb[d] + 0}' $O/integrity.tsv
