@@ -1,0 +1,13 @@
+[package]
+name = "impg_index_verify"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Same serialization crates and versions as impg 0.4.1 f773342 (its Cargo.lock): bincode 2.0.1 with serde, serde 1.0.228.
+bincode = { version = "=2.0.1", features = ["serde"] }
+serde = { version = "=1.0.228", features = ["derive"] }
+flate2 = "=1.1.9"
+
+[profile.release]
+opt-level = 3

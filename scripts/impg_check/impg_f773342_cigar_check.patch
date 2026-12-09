@@ -1,0 +1,45 @@
+diff --git a/src/impg.rs b/src/impg.rs
+index ce3c2c2..aff2d9b 100644
+--- a/src/impg.rs
++++ b/src/impg.rs
+@@ -517,6 +517,40 @@ impl Impg {
+                 // get_cigar_ops_from_bytes
+                 let cigar_str =
+                     std::str::from_utf8(&data_buffer).expect("Failed to parse CIGAR data as UTF-8");
++                // IMPG_CIGAR_CHECK (phrs audit): verify that the bytes read at the stored offset are a CIGAR
++                // whose spans equal the record coordinates; append mismatches (or every check with
++                // IMPG_CIGAR_CHECK_ALL=1) to $IMPG_CIGAR_CHECK_LOG. Behaviour is otherwise unchanged.
++                if let Ok(log_path) = std::env::var("IMPG_CIGAR_CHECK_LOG") {
++                    let (mut q, mut t, mut len, mut bad): (i64, i64, i64, Option<char>) = (0, 0, 0, None);
++                    for c in cigar_str.chars() {
++                        if c.is_ascii_digit() {
++                            len = len * 10 + (c as i64 - 48);
++                        } else {
++                            match c {
++                                = | X | M => { q += len; t += len }
++                                I => q += len,
++                                D => t += len,
++                                _ => { bad = Some(c); break }
++                            }
++                            len = 0;
++                        }
++                    }
++                    let mq = (metadata.query_end - metadata.query_start).abs() as i64;
++                    let mt = (metadata.target_end - metadata.target_start).abs() as i64;
++                    let (eq, et) = if metadata.is_reversed() { (mt, mq) } else { (mq, mt) };
++                    let fail = bad.is_some() || q != eq || t != et;
++                    if fail || std::env::var("IMPG_CIGAR_CHECK_ALL").is_ok() {
++                        use std::io::Write;
++                        let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&log_path)
++                            .unwrap_or_else(|e| panic!("IMPG_CIGAR_CHECK_LOG {}: {}", log_path, e));
++                        let head: String = cigar_str.chars().take(60).collect();
++                        writeln!(f, "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:?}\t{}",
++                            if fail { "FAIL" } else { "OK" }, alignment_file, metadata.data_offset(), metadata.data_bytes,
++                            metadata.is_reversed(), target_id, metadata.query_id, metadata.query_start, metadata.query_end,
++                            metadata.target_start, metadata.target_end, q, t, bad, head)
++                            .unwrap_or_else(|e| panic!("IMPG_CIGAR_CHECK_LOG write {}: {}", log_path, e));
++                    }
++                }
+                 parse_cigar_to_delta(cigar_str).unwrap_or_else(|e| {
+                     panic!(
+                         "Failed to parse CIGAR string '{}' in QueryMetadata: {:?}",
