@@ -840,11 +840,11 @@ The authors declare no competing interests.
 
 The dataset comprised 464 haplotype-resolved HPRC v2 assemblies from 232
 individuals plus CHM13v2.0, for 465 near-complete assemblies \cite{hprc_hprcv2_2025,Nurk2022}.
-We took superpopulation labels from the HPRC sample metadata and, for the 29 individuals without one
+We took superpopulation labels \cite{kgp_2015_global} from the HPRC sample metadata and, for the 29 individuals without one
 there, the population from the International Genome Sample Resource, the HPRC release 2 sample table
 or Genome in a Bottle, assigning the Barbadian (ACB), St.\ Louis African American (ASL) and Maasai
 (MKK) individuals to AFR, the Ashkenazi Jewish HG002 to EUR and the Han Chinese HG005 to EAS
-(70 AFR, 44 AMR, 51 EAS, 31 EUR and 36 SAS individuals). For the whole-genome survey we
+(70 AFR, 44 AMR, 51 EAS, 31 EUR and 36 SAS individuals). These continental labels are coarse groupings of continuous ancestry \cite{ancestry_lewis2022}, and we use them only to compare subtelomeric differentiation with the genome-wide differentiation between the same groups. For the whole-genome survey we
 added GRCh38, giving 466 input sequences, and used wfmash v0.23.0~\cite{wfmash}
 (\texttt{-p 95 -P inf}) to align 25,272 sampled ordered target--query
 pairs, representing 11.6\% of the $466^{2}$ possible ordered pairs.

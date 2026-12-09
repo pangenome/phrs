@@ -719,6 +719,7 @@ Methods "Pedigree direct-alignment windows" (pedigree runs and Leiden communitie
 
 **Response.**
 We added a population-stratified analysis and a descriptive summary.
+The referee's premise is supported: duplications are more often stratified between human populations than deletions (Sudmant et al. 2015, Science 349:aab3761), so we tested whether subtelomeric sharing differs between superpopulations more than the rest of the genome does.
 Hudson F_ST between AFR and each non-African superpopulation, computed on the community-restricted arms, is 0.10 to 0.13 (block-jackknife 95% CI -0.02 to +0.28 across five arm/community blocks), against matched genome-wide continental values of 0.07 to 0.15 for the same superpopulation labels and the same metric (ratios 0.86 to 1.47).
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
 Across the five blocks the AFR-versus-non-African values span +0.03 to +0.23, with a weak trend towards more differentiation on arms more distant from the rest of their community (r = +0.86 between block-mean within-community Jaccard distance and F_ST, five blocks, P = 0.06), which we do not interpret on five blocks. The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
@@ -727,7 +728,7 @@ Each community holds the same share of the PHRs of every superpopulation, within
 
 **Changes.**
 New Results section "Communities carry ordinary continental population structure".
-Methods "Population differentiation".
+Methods "Population differentiation" and label sources cited (1000 Genomes Project Consortium 2015; Lewis et al. 2022).
 Supplementary Table of descriptives [TODO].
 
 ### Minor point 12
