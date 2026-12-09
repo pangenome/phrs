@@ -716,9 +716,9 @@ Methods "Pedigree direct-alignment windows" (pedigree runs and Leiden communitie
 
 **Response.**
 We added a population-stratified analysis and a descriptive summary.
-Hudson F_ST between AFR and each non-African superpopulation, computed on the community-restricted arms, is 0.10 to 0.15 (block-jackknife 95% CI +0.02 to +0.24 across ten arm/community blocks), against matched genome-wide continental values of 0.07 to 0.15 for the same superpopulation labels and the same metric (ratios 0.72 to 1.44) [FINAL SET].
+Hudson F_ST between AFR and each non-African superpopulation, computed on the community-restricted arms, is 0.12 to 0.15 (block-jackknife 95% CI -0.04 to +0.30 across six arm/community blocks), against matched genome-wide continental values of 0.07 to 0.15 for the same superpopulation labels and the same metric (ratios 0.88 to 1.64).
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
-Across the ten blocks the AFR-versus-non-African values span -0.08 to +0.35, and they do not track sequence sharing (r = +0.07 between block-mean within-community Jaccard distance and F_ST, ten blocks) [FINAL SET].
+Across the six blocks the AFR-versus-non-African values span +0.03 to +0.35, with a weak trend towards more differentiation on arms more distant from the rest of their community (r = +0.65 between block-mean within-community Jaccard distance and F_ST, six blocks, P = 0.17). The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
 In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table).
 We will add the community shares of each superpopulation to this table [TODO].
 
@@ -1294,8 +1294,8 @@ Line numbers refer to the files as of 2026-12-03.
 | 92 kb (chrX 10,000-102,000), 46 kb (106,000-152,000) | R1-m8 | response/02_letter_draft_v1.md | 182 |
 | 18 kb, 10 kb interior runs, 131 Mb | R1-m8 | submission/paper.tex | 1384-1386 |
 | 4 of 58, 48 kb of 1,146 kb | R1-m8 | submission/paper.tex, response/02_letter_draft_v1.md | paper 1382-1386, draft 190 |
-| F_ST 0.10-0.15, +0.02 to +0.24, 0.07-0.15, 0.72-1.44 | R1-m11 | submission/paper.tex | 306-310 |
-| -0.08 to +0.35, r = +0.07 | R1-m11 | submission/paper.tex | 316-324 |
+| F_ST 0.12-0.15, -0.04 to +0.30, 0.07-0.15, 0.88-1.64, six blocks | R1-m11 | popgen_final33/fst/fin.matched.tsv (moosefs) | 2026-12-09 |
+| +0.03 to +0.35, r = +0.65, P = 0.17, PAR1 0.90-1.12 | R1-m11 | popgen_final33/fst/fin.blocks.tsv (moosefs), response/notes/popgen_final_set_chrXp.md | 2026-12-09 |
 | 41 arms, 105 kb median per superpopulation | R1-m11 | response/notes/D1_superpopulation_descriptives.md | 77-78 |
 | 25 (2-82, 357), 20 (1-77, 355) | R1-m12, R5-L152 | submission/paper.tex | 216-217 |
 | 21 arrays, seven individuals, 17 | R1-m12 | submission/paper.tex | 219-220 |

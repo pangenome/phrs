@@ -309,27 +309,28 @@ or whether they were amplified in place cannot be decided from presence alone.
 
 If the exchange compartment were a distinct population-genetic entity, cross-arm sequence
 sharing should show population differentiation unlike the rest of the genome. It does not.
-% FINAL SET + LABELS: F_ST below used labels with HG02109 as EAS, HG06807 as EUR and NA21309 as SAS (all AFR, data/hprcv2.sample_superpopulation.tsv); recompute on the final set
+% FINAL SET: F_ST from /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/fin.* (scripts/popgen/cross_arm_affinity.py, fst_from_affinity.py, labels data/hprcv2.sample_superpopulation.tsv); PAR1 note response/notes/popgen_final_set_chrXp.md
 Hudson $F_{ST}$ between AFR and each non-African superpopulation computed on the
-community-restricted arms gives 0.10--0.15 (block-jackknife 95\% CI +0.02 to +0.24 across ten
+community-restricted arms gives 0.12--0.15 (block-jackknife 95\% CI $-0.04$ to $+0.30$ across six
 arm/community blocks), against matched genome-wide continental values of 0.07--0.15 for the same
-superpopulation labels and the same metric (ratios 0.72--1.44; AFR--EAS +0.153 versus +0.144;
-AFR--EUR +0.108 versus +0.150). Within non-Africa the values are near zero or slightly negative,
-as they are genome-wide. Subtelomeric sharing therefore carries the continental structure
+superpopulation labels and the same metric (ratios 0.88--1.64; AFR--EAS +0.154 versus +0.144;
+AFR--EUR +0.132 versus +0.150). Within non-Africa the values are $-0.02$ to $+0.03$, against
+0.04--0.11 genome-wide. Subtelomeric sharing therefore carries the continental structure
 expected for these populations rather than a subtelomere-specific signature: the compartment is
 population-stratified like the rest of the genome, and exchange has not homogenised it across
 populations.
 
-The aggregate conceals how uneven that is. Across the ten arm/community blocks the AFR-versus-
-non-African values span $-0.08$ to $+0.35$ (s.d.\ 0.12 over 100 arm $\times$ pair estimates):
-one block is homogenised below the genome-wide level (C11/chr6q, $-0.08$; AFR--EUR $-0.25$),
-several are effectively undifferentiated (C1/chr10q $+0.02$, C6/chr22q $+0.03$), and others are
-as differentiated as any autosomal region (C3/chr16q $+0.35$, C15/chrXp $+0.28$). The direction
-of the AFR--EUR and AFR--SAS comparisons is towards less differentiation than genome-wide, but
-their jackknife intervals include the matched baseline, so we do not read that as a difference.
-Nor does differentiation track sequence sharing: the block means of within-community Jaccard
-distance and AFR-vs-non-African $F_{ST}$ are uncorrelated ($r = +0.07$, ten blocks), so the
-block-level values are heterogeneity rather than a gradient set by exchange intensity.
+The aggregate conceals how uneven that is. Across the six arm/community blocks the AFR-versus-
+non-African values span $+0.03$ to $+0.35$ (s.d.\ 0.10 over 60 arm $\times$ pair estimates):
+some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C3/chr9q $+0.07$), and others are
+as differentiated as any autosomal region (C3/chr16q $+0.35$, C5/chr6p $+0.18$). The AFR--AMR and
+AFR--SAS values lie above the matched baseline and AFR--EUR below it, but every jackknife interval
+includes the matched baseline, so we do not read these as differences. The two PAR1 blocks
+(C15/chrXp and C15/chrYp) do not enter the test: Xp and Yp carry the same sequence, so the
+cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
+does not separate them. Blocks whose arm is more distant from the rest of its community tend to be
+more differentiated (block means of within-community Jaccard distance against AFR-vs-non-African
+$F_{ST}$, $r = +0.65$, six blocks, $P = 0.17$), a trend we do not interpret on six blocks.
 
 \subsection*{Subtelomere similarity mirrors physical proximity}
 
@@ -1314,8 +1315,8 @@ Because the default \texttt{cooler balance} filter masks low-coverage bins, whic
 \subsection*{Population differentiation}
 
 Hudson $F_{ST}$ was computed per arm and per superpopulation pair from the same allele
-frequencies used for the community analyses, restricted to the ten arm/community blocks that
-carry the signal, and summarised per pair with a block jackknife over arms (10 blocks) giving a
+frequencies used for the community analyses, restricted to the six arm/community blocks that
+carry the signal, and summarised per pair with a block jackknife over arms (6 blocks) giving a
 95\% interval. Subtelomeric values were compared with matched genome-wide continental Hudson
 $F_{ST}$ for the same five superpopulation labels and the same metric (Bhatia et al.\ 2013,
 \emph{Genome Research} 23:1514, Table 1; Patterson et al.\ 2012, \emph{Genetics} 192:1065). The
