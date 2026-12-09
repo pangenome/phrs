@@ -962,8 +962,8 @@ New Methods section "Alignment-free check of PHR calling".
 We now call the Jaccard measure "pangenome similarity" and "shared sequence", and we added two positional analyses.
 The first is the positional profile test of Fig. 1A (major point 2).
 The second measures order and orientation of the shared modules along the chromosome ends (Extended Data Fig. 3).
-Across 764 arm pairs and 9.6 Gbp of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is negligible and does not improve within communities [FINAL SET].
-Community membership tracks the module repertoire (Jaccard 0.81 within against 0.57 between communities, one-sided Mann-Whitney p = 3 × 10^-8) and the length of the shared blocks (median 13.9 against 10.0 kb), rather than their arrangement [FINAL SET].
+Across 757 arm pairs and 9.5 Gbp of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is negligible and does not improve within communities [FINAL SET].
+Community membership tracks the module repertoire (Jaccard 0.81 within against 0.58 between communities, one-sided Mann-Whitney p = 3 × 10^-8) and the length of the shared blocks (median 13.9 against 9.9 kb), rather than their arrangement [FINAL SET].
 The referee's distinction therefore holds in the data, and the communities share sequence content in a consistent orientation, not a conserved order.
 We replaced "similar subtelomeric PHR profiles" in the Fig. 2B legend by "similar PHR sequence content".
 
@@ -1312,8 +1312,8 @@ Line numbers refer to the files as of 2026-12-03.
 | 803 arm pairs, 652 in CHM13 | R3-M3 | submission/paper.tex | 1114-1115 |
 | partial Mantel 0.748/0.685, 0.655/0.617, 0.483/0.369, 0.302/0.262 | R3-M3 | submission/paper.tex | 362-365 |
 | +0.27 to +0.52 | R3-M3 | submission/paper.tex | 366 |
-| 764 arm pairs, 9.6 Gbp, 98.6% | R3-M7 | submission/paper.tex | 1501-1503 |
-| Jaccard 0.81 vs 0.57, p = 3 × 10^-8, 13.9 vs 10.0 kb | R3-M7 | scripts/cladistics/arm_module_order.freq754.tsv, arm_module_blocks.freq754.tsv | 2026-12-09 |
+| 757 arm pairs, 9.5 Gbp, 98.6% | R3-M7 | scripts/cladistics/arm_module_orientation.final33.tsv | 2026-12-09 |
+| Jaccard 0.81 vs 0.58, p = 3 × 10^-8, 13.9 vs 9.9 kb | R3-M7 | scripts/cladistics/arm_module_order.final33.freq754.tsv, arm_module_blocks.final33.freq754.tsv | 2026-12-09 |
 | 5 kb windows, 500 kb flanks | R5-L86 | submission/paper.tex | 166-170, 907-909 |
 | CHM13 34 copies on 4q and 10q | R5-L152 | submission/paper.tex | 269-270 |
 | 65 of 189 copies carry ZGA | R5-L152 | paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/m9/M9_SD_COMPARISON.tsv | R-HSA-9819196 PHR_a 65, PHR_K 189 |
