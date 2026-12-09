@@ -24,10 +24,11 @@ We excluded 33 chromosome ends with assembly errors at the telomere join, where 
 We also reran wfmash with `-F 0.01` on all targets, because the default minimizer frequency filter dropped the DXYS20 array on Xp.
 Every number that depends on the PHR set carries the tag [FINAL SET], and we will update it before submission.
 Items we have not yet written into the manuscript carry [TODO].
+Figure numbers in our responses refer to the revised manuscript, and the quoted comments keep the submitted numbers: submitted Fig. 3 (browser views) is now Extended Data Fig. 9, Fig. 4 (contacts) is Fig. 3, Fig. 5 (pedigree) is Extended Data Fig. 7, and the new Fig. 4 shows concerted evolution.
 
 ## Summary of the main changes
 
-- We tested concerted evolution directly, with the three tests Referee #1 proposed (allelic against paralogous divergence along the chromosome end, duplicon copy trees, and gene conversion), in a new Results section and in Fig. 5a-c.
+- We tested concerted evolution directly, with the three tests Referee #1 proposed (allelic against paralogous divergence along the chromosome end, duplicon copy trees, and gene conversion), in a new Results section and in Fig. 4a-c.
 - We retracted both pedigree exchange candidates.
   We corrected the assemblies of all four pedigree members with each person's own reads (311 changes) and repeated the scan, which finds no exchange between non-homologous ends outside PAR1 and the acrocentric short arms.
 - We simulated read placement errors from the matched assemblies, rebuilt Hi-C with uniquely mapped reads, controlled the contact association for six covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
@@ -123,7 +124,7 @@ We kept "concerted" in the title because we now test it (minor point 13).
 
 **Changes.**
 New Results section "Non-homologous ends are homogenized, most strongly near the telomere".
-New Fig. 5a-c, Extended Data Fig. 5 (allelic, paralogous and community-level divergence), Extended Data Fig. 6 (ratio against distance from the telomere), Extended Data Fig. 8 (copy trees), Extended Data Tables 1 and 2.
+New Fig. 4a-c, Extended Data Fig. 5 (allelic, paralogous and community-level divergence), Extended Data Fig. 6 (ratio against distance from the telomere), Extended Data Fig. 8 (copy trees), Extended Data Tables 1 and 2.
 New Methods section "Tests of homogenization" (allelic and paralogous divergence, duplicon trees, gene conversion).
 Discussion, paragraph on the ratio of genealogical depths R.
 
@@ -212,7 +213,7 @@ All three of the referee's concerns were correct.
   That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.52% divergent (Extended Data Fig. 5e).
 
   The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence at all.
-  A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself, and we now present it as Extended Data Fig. 7D, next to the pedigree analysis it belongs to. Fig. 5d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
+  A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself, and we now present it as Extended Data Fig. 7D, next to the pedigree analysis it belongs to. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
   The pedigree figure moved to Extended Data Fig. 7, as a worked example of an assembly error that mimics an exchange.
 - A genome-wide distribution of identity margins.
   We no longer call a donor from a margin, and no candidate remains to locate on such a distribution.
@@ -397,7 +398,7 @@ The permutation null shuffles the similarity of each PHR pair only among PHR pai
 We also bootstrap over the 27 chromosome ends (10,000 replicates).
 The Spearman ρ is 0.42, 0.61, 0.58 and 0.25 at leptotene, zygotene, pachytene and diplotene, with 95% intervals of 0.37-0.47, 0.57-0.66, 0.53-0.62 and 0.19-0.30, and p = 10^-4 at the first three stages and 1.5 × 10^-3 at diplotene.
 
-*An explicit test for Fig. 4C.*
+*An explicit test for Fig. 3C.*
 We regress the difference of the standardized contacts of two stages on the shared similarity, with the same clustered variance and Holm correction over the six stage contrasts.
 Zygotene exceeds pachytene at pair resolution (paired contrast -0.038, 95% CI -0.067 to -0.009, p = 0.017), but the bootstrap over the 27 chromosome ends does not separate the two stages (95% CI -0.131 to +0.043).
 We therefore write that the association is elevated at zygotene and pachytene and lowest at diplotene, and we no longer write that it is strongest at the zygotene bouquet.
@@ -422,7 +423,7 @@ The Results now report the counts and the permutation p-values above without a c
 Abstract (stage wording).
 Results "Community structure of subtelomeric sharing", last paragraph (arm-type test).
 Results "Subtelomere similarity mirrors physical proximity", mouse paragraph.
-Fig. 4C legend.
+Fig. 3C legend.
 Methods "Mouse pipeline" and "Pangenome graph, similarity and community detection" (arm-type permutation).
 Methods "Hierarchical clustering and resampling controls" (C6).
 
@@ -577,7 +578,7 @@ Discussion, new paragraph "Exchange between non-homologous chromosome ends is no
 **Response.**
 We added a scope statement at the end of the Introduction.
 PHR calling, the sequence communities, population structure and the tests of homogenization compare the 465 assemblies with one another, without a reference.
-CHM13 is the coordinate system of the genome-wide survey (Fig. 1A) and of the browser views (Fig. 3), and its gene annotation is the substrate of the gene-copy enrichment (Extended Data Fig. 2).
+CHM13 is the coordinate system of the genome-wide survey (Fig. 1A) and of the browser views (Extended Data Fig. 9), and its gene annotation is the substrate of the gene-copy enrichment (Extended Data Fig. 2).
 The contact analyses use the assembly of the genome whose contacts we measured.
 
 **Changes.**
@@ -638,7 +639,7 @@ Methods "Whole-genome implicit pangenome survey".
 > We would be happy if the authors could comment on that.
 
 **Response.**
-We redrew Fig. 4A and Fig. 4B on the final PHR set and made the following changes.
+We redrew Fig. 3A and Fig. 3B on the final PHR set and made the following changes.
 
 *Points on the vertical axis.*
 These are PHR pairs with Jaccard similarity 0, which share no graph node, 630 of 2,830 pairs in HG002 Pore-C.
@@ -646,18 +647,18 @@ We do not filter pairs on similarity, so these pairs stay in the panel, and the 
 
 *B/W labelled per assay.*
 In the legend and text we will give each B/W value with its assay, genome, resolution and normalization.
-The B/W of Fig. 4B is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.052 on the final PHR set.
+The B/W of Fig. 3B is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.052 on the final PHR set.
 The 0.0284 and 0.0012 of the Results are HG002 Hi-C at 20 kb for PHR windows and flanks, and at 50 kb the values are 0.0263 and 0.0020.
 In CHM13 Hi-C at 50 kb they are 0.0671 and 0.0529.
 All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced contacts between the PHR regions of two arms on different chromosomes, divided by the summed length of the regions and scaled to the largest value.
-The submitted text called this an observed/expected normalization, which was wrong, and we corrected the Results, the Fig. 4B legend and the Methods.
+The submitted text called this an observed/expected normalization, which was wrong, and we corrected the Results, the Fig. 3B legend and the Methods.
 
 *Pair inclusion.*
 Each point is one unordered pair of the PHR sequences of one genome, because a contact map holds only its own sample.
-In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 4A.
+In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 3A.
 The other panels differ for three reasons.
 HG002 Hi-C now has all 2,830 pairs (the submitted table had 2,413, because the earlier run of the per-pair script dropped 417 pairs that have valid bins in the balanced matrix, and rerunning the same script on the same matrix keeps them), CiFi (2,757) lacks one PHR sequence of chr13p, and CHM13 Hi-C (688) comes from a different genome with 38 PHR sequences.
-We put this rule in the legends of Fig. 4A and Extended Data Fig. 1.
+We put this rule in the legends of Fig. 3A and Extended Data Fig. 1.
 
 *Non-zero CiFi pairs.*
 At 50 kb, 2,468 of the 2,757 CiFi pairs have zero contact, which leaves 289 non-zero pairs.
@@ -672,7 +673,7 @@ After we subtract the expected errors, the arm-level Mantel ρ at 50 kb is 0.490
 We added this comment to the Results.
 
 **Changes.**
-Fig. 4A and Fig. 4B redrawn on the final PHR set, Fig. 4A, Fig. 4B and Extended Data Fig. 1 legends.
+Fig. 3A and Fig. 3B redrawn on the final PHR set, Fig. 3A, Fig. 3B and Extended Data Fig. 1 legends.
 Methods "Hi-C, Pore-C and CiFi pipeline", paragraph on pair formation.
 Results "Subtelomere similarity mirrors physical proximity", paragraph on placement errors (Hi-C against Pore-C).
 
@@ -745,7 +746,7 @@ Our telomeres come from lymphoblastoid cell lines, whose telomeres lengthen afte
 Median telomere length per end correlates weakly with how homogenized the end is (Spearman ρ = 0.34 over 36 ends, permutation p = 0.04, and ρ = 0.03 when we include the acrocentric short arms and the sex chromosomes) [FINAL SET].
 
 **Changes.**
-Results "Community structure of subtelomeric sharing", C1 paragraph, and Fig. 3 legend (DUX4/DUX4L copies per haplotype).
+Results "Community structure of subtelomeric sharing", C1 paragraph, and Extended Data Fig. 9 legend (DUX4/DUX4L copies per haplotype).
 Discussion, telomere-length paragraph.
 Methods "Tests of homogenization" (telomere length).
 
@@ -755,7 +756,7 @@ Methods "Tests of homogenization" (telomere length).
 
 **Response.**
 We kept the title.
-We now test concerted evolution directly (major point 1, Results "Non-homologous ends are homogenized, most strongly near the telomere", Fig. 5).
+We now test concerted evolution directly (major point 1, Results "Non-homologous ends are homogenized, most strongly near the telomere", Fig. 4).
 The Abstract, Introduction and Discussion now call the exchange between non-homologous ends ectopic.
 
 **Changes.**
@@ -869,7 +870,7 @@ We also compared PHR pairs with matched non-telomeric segmental duplications, an
 
 *Non-independence.*
 For the arm-level statistics we permute arm labels, rows and columns together (10,000 permutations), which keeps the dependence between pairs that share an end.
-We report the pointwise Spearman correlations of Fig. 4A and Extended Data Fig. 1 as descriptive measures without a p-value.
+We report the pointwise Spearman correlations of Fig. 3A and Extended Data Fig. 1 as descriptive measures without a p-value.
 For mouse we use two-way clustered standard errors over both arms and a permutation null within arm pairs (Referee #1, major point 7).
 
 **Changes.**
@@ -890,13 +891,13 @@ The referee is right, and the submitted interpretation was wrong.
 Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0013) show stronger enrichment than the PHR windows (0.0282) at 20 kb in HG002 Hi-C.
 We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (0.655 for PHR windows against 0.522 for flanks in HG002, 0.655 against 0.525 in CHM13).
 We explain the difference between the two statistics in the Results and Methods, and we no longer use the flank comparison to exclude placement errors (Referee #1, major point 4).
-The B/W of Fig. 4B (0.054 submitted, 0.052 on the final PHR set) comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
+The B/W of Fig. 3B (0.054 submitted, 0.052 on the final PHR set) comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
 We labelled each B/W value with its assay, genome and resolution in the text and legends.
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", first paragraph.
 Methods "Hi-C, Pore-C and CiFi pipeline", B/W paragraph.
-Fig. 4B legend.
+Fig. 3B legend.
 
 ### Major point 5
 
@@ -999,7 +1000,7 @@ The genome browser had cut the track label "SEDEF Segmental Dups" to "EDEF Segme
 We found no other cut element.
 
 **Changes.**
-Fig. 3 panels.
+Extended Data Fig. 9 panels (submitted Fig. 3).
 
 ### Minor point 2
 
@@ -1108,7 +1109,7 @@ Discussion, last paragraph.
 **Response.**
 We did not filter on similarity or contact.
 The 15,668 PHRs are called across 465 assemblies, whereas a contact map holds only its own sample, so we form pairs within one genome [FINAL SET].
-In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 4A.
+In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 3A.
 We now state this in Methods.
 
 **Changes.**
@@ -1337,7 +1338,7 @@ Line numbers refer to the files as of 2026-12-03.
    The Extended Data Fig. 1 legend in `submission/paper.tex` (1566) gave ρ = 0.196 (n = 2,757) before the final PHR set and now gives 0.198, and `response/notes/R5_pairs_filter_and_R3_thresholds.md` (193) gives ρ = 0.191 for the same n.
    The note uses the 50 kb table and the figure uses 20 kb.
    The 289 non-zero CiFi pairs in the letter come from the 50 kb table, and the 20 kb table of the final PHR set has 264 (2,493 of 2,757 zero).
-4. The "points on the vertical axis" of Fig. 4A.
+4. The "points on the vertical axis" of Fig. 3A.
    `response/notes/R5_pairs_filter_and_R3_thresholds.md` (190-191) calls the vertical-axis pile the 1,585 zero-contact pairs, but the referee separates the zero-contact floor from the points on the vertical axis.
    In the letter we read the vertical-axis points as the pairs with Jaccard 0 (626 of 2,830 in the same note, lines 98-99).
    On the final PHR set the HG002 Pore-C 20 kb table has 630 pairs with Jaccard 0 among 2,830, and these are the points on the vertical axis of the redrawn panel.

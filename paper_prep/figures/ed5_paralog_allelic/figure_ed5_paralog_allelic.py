@@ -34,8 +34,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-K15 = ("/moosefs/guarracino/HPRCv2/PHR_III/similarity/"
-       "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
+K15 = os.environ.get("ED5_K15", "/moosefs/guarracino/HPRCv2/PHR_III/similarity/"
+                     "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
 C_ALLELE = "#4c72b0"
 C_IN = "#D95F02"
 C_OUT = "#757575"
@@ -197,21 +197,23 @@ def main():
                 continue
             if e1 not in bestp or r["d_median_record"] < bestp[e1][0]:
                 bestp[e1] = (r["d_median_record"], e2)
-    vals = sorted(v for v, _ in bestp.values())
-    axv = fig.add_axes([0.09, -0.16, 0.86, 0.12])
-    axv.scatter(vals, [0] * len(vals), s=26, color="#6a4c93", alpha=0.8, zorder=3)
-    axv.set_ylim(-1, 1)
-    axv.set_xlim(min(vals) * 0.8, max(vals) * 1.25)
-    axv.axvline(base, color=C_ALLELE, ls=":", lw=1.2, zorder=2)
-    axv.axvline(st.median(vals), color=C_IN, lw=1.5, zorder=2)
-    axv.set_xscale("log")
-    axv.set_yticks([])
-    axv.set_xlabel("closest partner on another chromosome, median divergence per end",
-                   fontsize=7.5)
-    axv.tick_params(labelsize=7)
-    axv.text(base * 1.03, 0.28, "allelic\n0.10%", color=C_ALLELE, fontsize=6)
-    axv.text(st.median(vals) * 1.03, 0.28, "median end\n%.2f%%" % (st.median(vals) * 100),
-             color=C_IN, fontsize=6)
+    short = lambda e: e.replace("chr", "").replace("_", "")
+    ends = sorted(bestp, key=lambda e: bestp[e][0])
+    vals = [bestp[e][0] for e in ends]
+    print(f"panel E: {len(ends)} ends with an inter-chromosomal partner")
+    axv = fig.add_axes([0.09, -0.24, 0.86, 0.15])
+    axv.scatter(range(len(ends)), vals, s=22, color="#6a4c93", alpha=0.8, zorder=3)
+    axv.axhline(base, color=C_ALLELE, ls=":", lw=1.2, zorder=2)
+    axv.axhline(st.median(vals), color=C_IN, lw=1.5, zorder=2)
+    axv.set_yscale("log")
+    axv.set_xlim(-0.8, len(ends) - 0.2)
+    axv.set_xticks(range(len(ends)))
+    axv.set_xticklabels([f"{short(e)} ({short(bestp[e][1])})" for e in ends], rotation=90, fontsize=6.5)
+    axv.set_ylabel("median divergence,\nclosest partner", fontsize=7.5)
+    axv.set_xlabel("chromosome end (its closest partner on another chromosome)", fontsize=7.5)
+    axv.tick_params(axis="y", labelsize=7)
+    axv.text(0.2, base * 1.08, "allelic %.2f%%" % (base * 100), color=C_ALLELE, fontsize=6)
+    axv.text(0.2, st.median(vals) * 1.08, "median end %.2f%%" % (st.median(vals) * 100), color=C_IN, fontsize=6)
     axv.set_title("E  every end's closest partner on ANOTHER chromosome", fontsize=9, loc="left")
 
     fig.suptitle("Subtelomeric divergence: allelic baseline, paralogous copies, and communities "

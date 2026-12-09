@@ -21,7 +21,7 @@ fraction of aligned bases at ≥99.5% identity (tail). Pairs within a community 
 to lower divergence but are enriched at high tail fractions.
 
 **e**, For each of 45 chromosome ends, the divergence of its closest partner on a different chromosome,
-measured as that partner's per-record median divergence. The allelic median (0.10%, dotted) and the
+measured as that partner's per-record median divergence. Ends are sorted and labelled with their partner in brackets. The allelic median (0.15%, dotted) and the
 per-end median (0.52%, solid) are marked; 11 of 45 ends find a partner within twice the allelic
 baseline.
 
