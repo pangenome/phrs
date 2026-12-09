@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """ED Fig 5 - scope of subtelomeric divergence: allelic vs paralogous vs community.
 
-Run from this directory:
-    python3 figure_ed5_paralog_allelic.py
+Run from this directory (paper version, 754-seed partition):
+    ED5_K15=../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv python3 figure_ed5_paralog_allelic.py
 
 
 Reads the cohort run of scripts/ci/hprc_heterolog_divergence.py (JSON with per-class
@@ -103,6 +103,7 @@ def main():
     intra_pt = [(r["d_median_record"], r["aligned_bp"]) for r in intra_rows]
     inter_pt = [(r["d_median_record"], r["aligned_bp"]) for r in inter_rows]
 
+    base = median_of(alle_pt) if alle_pt else 1e-3
     fig = plt.figure(figsize=(11.5, 7.4))
     gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.28)
 
@@ -122,13 +123,12 @@ def main():
     ax.set_ylabel("cumulative fraction of aligned bp")
     ax.set_title("A  allelic vs paralogous divergence", fontsize=9, loc="left")
     ax.legend(fontsize=6.5, loc="lower right")
-    ax.axvline(0.001, color=C_ALLELE, ls=":", lw=1)
-    ax.text(0.00105, 0.04, "allelic median\n0.10%", color=C_ALLELE, fontsize=6)
+    ax.axvline(base, color=C_ALLELE, ls=":", lw=1)
+    ax.text(base * 0.92, 0.9, "allelic median\n%.2f%%" % (base * 100), color=C_ALLELE, fontsize=6, ha="right")
 
     # ---- B: fold-change bars
     ax = fig.add_subplot(gs[0, 1])
-    base = median_of(alle_pt) if alle_pt else 1e-3
-    labs = ["allelic", "paralog\nall (record)", "paralog\nin-community\n(pair)", "paralog\nout-of-community\n(pair)",
+    labs = ["allelic", "paralog\nall (record)", "paralog\nin-\ncommunity\n(pair)", "paralog\nout-of-\ncommunity\n(pair)",
             "tightest\npair", "ancient dup\nfamilies"]
     # record-level medians (exact) for allelic/all-paralog; pair-level medians for the
     # community split (labelled as such), which the aggregator does not accumulate per record
@@ -149,7 +149,7 @@ def main():
     for i, v in enumerate(vals):
         ax.text(i, v * 1.12, f"{v:.1f}x" if v < 100 else "100-1000x", ha="center", fontsize=6.2)
     ax.axhspan(100, 1000, color="#cccccc", alpha=0.35, zorder=0)
-    ax.set_ylim(0.7, 2500)
+    ax.set_ylim(0.3, 2500)
 
     # ---- C: per-community cohesion
     ax = fig.add_subplot(gs[1, 0])
@@ -170,7 +170,7 @@ def main():
     ax.set_xlabel("within-community divergence / out-of-community divergence")
     ax.set_title("C  community cohesion is community-specific", fontsize=9, loc="left")
     ax.set_xlim(0.3, 1.15)
-    ax.text(1.005, -0.45, "no cohesion", fontsize=6, ha="right", color="#666666")
+    ax.text(1.01, len(rows) - 0.6, "no\ncohesion", fontsize=6, ha="left", color="#666666")
 
     # ---- D: two axes separate
     ax = fig.add_subplot(gs[1, 1])
