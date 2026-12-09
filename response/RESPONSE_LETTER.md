@@ -198,7 +198,7 @@ All three of the referee's concerns were correct.
   Every scan now aligns the transmitted haplotype to both haplotypes of the transmitting parent.
   At the former candidate we went further, because the set of candidates that reaches the aligner can create or remove a call.
   - We offered every competing paternal end at once, in one all-against-all alignment, with a seed-frequency threshold high enough to filter nothing.
-  - We scored each candidate with IMPG graph dice over the 20 kb tract (Fig. 5d).
+  - We scored each candidate with IMPG graph dice over the 20 kb tract (Extended Data Fig. 7D).
 
 | candidate (corrected assemblies, plus the released chr9q) | graph dice to the paternal chr9q of PAN027 (mother), across the tract |
 |---|---|
@@ -212,7 +212,7 @@ All three of the referee's concerns were correct.
   That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.52% divergent (Extended Data Fig. 5e).
 
   The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence at all.
-  A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself, and we now present it as Fig. 5d.
+  A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself, and we now present it as Extended Data Fig. 7D, next to the pedigree analysis it belongs to. Fig. 5d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
   The pedigree figure moved to Extended Data Fig. 7, as a worked example of an assembly error that mimics an exchange.
 - A genome-wide distribution of identity margins.
   We no longer call a donor from a margin, and no candidate remains to locate on such a distribution.
@@ -240,7 +240,7 @@ All three of the referee's concerns were correct.
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", rewritten as a direct test with a negative result.
 Abstract, last sentences.
-Fig. 5d (competitive similarity test).
+Extended Data Fig. 7D (competitive similarity test).
 Extended Data Fig. 4 (pairwise alignments at the former candidate locus, with the released and corrected chr9q) and Extended Data Fig. 7 (pedigree, released and corrected windows across the former tract, paternal scan on the corrected assemblies).
 Methods "Pedigree direct-alignment windows" (assembly correction, transmission scan, "Why a margin alone cannot identify a donor here", competitive similarity test, chromosome-copy assignment, runs and Leiden communities, assembly quality of the runs).
 Data availability (list of corrections and the rebuild script).

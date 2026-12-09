@@ -438,7 +438,7 @@ expected if exchange is most frequent at the chromosome tip.
 
 The topology of duplicon copies gives a second test. We built trees of the copies of
 24 gene families that have copies at two or more ends across the 465 haplotypes, together with the
-acrocentric short-arm repeat (20 haplotypes per family, Methods, Extended Data Fig.~\ref{fig:ed8}).
+acrocentric short-arm repeat (20 haplotypes per family, Methods, Fig.~\ref{fig:fig5}d, Extended Data Fig.~\ref{fig:ed8}).
 Where exchange is known to occur, in the acrocentric short arms and in all seven pseudoautosomal families
 (obligate crossover in PAR1), copies from different ends interleave, so the test detects exchange there.
 Outside these compartments the families split. Copies of each end form their own clade in FAM87,
@@ -843,17 +843,13 @@ The authors declare no competing interests.
     not a cohesive group. \textbf{(b)} Cumulative distribution of substitution divergence, weighted by
     aligned base pairs, for homologous copies of an arm (allelic, median 0.15\%) and copies on different
     chromosomes (paralogous, median 0.89\%). \textbf{(c)} Paralogous-to-allelic ratio against distance from
-    the telomere, one curve per arm (grey) and the median over 48 arms (black); the hatched zone is the
-    TERRA promoter array, a copy-variable repeat family in which the ratio is undefined. \textbf{(d)} All
-    candidate ends offered simultaneously to the same similarity computation and scored against the
-    daughter's paternal chr9q across the region previously called as an exchange: IMPG dice similarity for each candidate end, inside
-    (dark) and outside (light) the region previously called as an exchange, as the mean over 2\,kb windows.
-    The father's corrected chr9q, whose end we rebuilt from his own high-fidelity reads alone, matches at
-    1.0000 inside the tract and 0.9998 outside. His chr3q is second at 0.9985 inside the tract. The
-    released assembly matches at 0.9918, the same value as his chr1p in every window of its last 60\,kb,
-    because that tail is a copy of his chr1p. His own other chr9q haplotype has no alignment in the tract
-    (0.9072 over the 47 outside windows it covers), so a non-homologous end carries a block that one of
-    his homologous copies lacks.}
+    the telomere, one curve per arm (grey) and the median over 48 arms (black); the dotted line marks a ratio of 1; the hatched zone is the
+    TERRA promoter array, a copy-variable repeat family in which the ratio is undefined. \textbf{(d)} Copy trees of
+    four duplicon families (neighbour-joining topology, arbitrary root, as Extended Data
+    Fig.~\ref{fig:ed8}), with the chromosome arm of each copy in the strip below. In the acrocentric
+    short-arm repeat, DDX11L and OR4G, copies from different ends interleave (0 of 5, 3 of 15 and 0 of
+    6 ends form their own clade); in TUBB8 the copies of each end form their own clade (6 of 6), the
+    pattern of an old duplication without later exchange.}
   \label{fig:fig5}
 \end{figure}
 
@@ -1628,7 +1624,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     chr9q at 0.9908 (54,366\,bp, a tail that is a copy of his chr1p) and with his chr3q haplotype 1 at 0.9832.
     His other chr9q haplotype aligns only near the telomere (at most 4,585\,bp at 0.9226). Against the released
     assembly the chr3q end was the closest match, which is what suggested an interchromosomal donor; the
-    corrected assembly resolves the case in favour of the homologue (Fig.~\ref{fig:fig5}d). At these ends a
+    corrected assembly resolves the case in favour of the homologue (Extended Data Fig.~\ref{fig:ed7}D). At these ends a
     near-identical paralogue and a true donor are not separable by identity alone.}
   \label{fig:ed4}
 \end{figure}
@@ -1687,6 +1683,8 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     \fivesw{b8bdc3}~same chromosome\quad
     \fivesw{6f6f6f}~acrocentric\quad
     \fivesw{E7298A}~PAR1 (obligate)}
+  \\[8pt]\begin{overpic}[width=0.55\linewidth]{fig/ExtendedDataFigures/ED7D_candidates.pdf}%
+    \put(-3,56){\textbf{\large\sffamily D}}\end{overpic}
   \caption{\textbf{An assembly error in one paternal haplotype mimics an ectopic exchange.}
     \textbf{(A)} The WashU three-generation pedigree: grandparents PAN011 and
     PAN010, their daughter PAN027 and her daughter PAN028, whose father is
@@ -1708,7 +1706,15 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     is the only exchange outside the acrocentric short arms. Three thin runs join interior
     sequence to acrocentric short arms: the daughter's chr3 (96.79--96.80\,Mb, 18\,kb) and chr1
     (131.02--131.03\,Mb, 10\,kb) to her father's chr21p and chr22p, and her chr15p to his chr3
-    centromere region (99.41--99.42\,Mb, 10\,kb). None lies at a chromosome end.}
+    centromere region (99.41--99.42\,Mb, 10\,kb). None lies at a chromosome end.
+    \textbf{(D)} All candidate ends offered simultaneously to the same similarity computation and
+    scored against the daughter's paternal chr9q: IMPG dice similarity of each candidate end of PAN011,
+    inside (dark) and outside (light) the region previously called as an exchange, as the mean over
+    2\,kb windows. His corrected chr9q matches at 1.0000 inside the tract and 0.9998 outside, and his
+    chr3q is second at 0.9985 inside the tract. The released assembly matches at 0.9918, the same value
+    as his chr1p in every window of its last 60\,kb, because that tail is a copy of his chr1p. His
+    other chr9q haplotype has no alignment in the tract (0.9072 over the 47 outside windows it covers),
+    so a non-homologous end carries a block that one of his homologous copies lacks.}
   \label{fig:ed7}
 \end{figure}
 

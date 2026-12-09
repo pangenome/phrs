@@ -1112,3 +1112,5 @@ script. It is not cited, not described in Methods, and no published result depen
 alignment-free check above covers referee #3 point 6 instead, using only mash.
 
 Build: exit 0, 0 undefined.
+
+## 2026-12-08 17:55 MST Fig. 5 per Erik (meeting 2026-12-08): 5c full width, plain-number log axes, new 5d copy trees (ACRO_P_REPEAT, DDX11L, OR4G, TUBB8); former 5d moved to ED7D. compile.sh exit 0, 0 undefined in paper.log.
