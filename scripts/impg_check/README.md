@@ -34,3 +34,7 @@ The merged lines sit at the boundaries of the 16 parts that `flank5mb_wfmash_spl
 For the HG04199 target wfmash logged 198,206 mappings and the file has 165,123 (one part logged 10,551 and wrote 230).
 The script now checks each part (records equal to the mappings wfmash reports in the part's own stderr, 17 columns per line, final newline) and fails otherwise.
 `paf_integrity.sbatch` scans every PAF for lines without 17 columns, lines without exactly one `cg:Z`, a missing final newline and (with `SPAN=1`) CIGAR spans that differ from the coordinates (jobs 2975744 for the 500 kb PAFs, 2975745 for the 5 Mb PAFs).
+
+Scan results (2026-12-08, jobs 2975905 and 2975906): the 18,827 published 500 kb PAFs (372,850,139 records) have 0 problems; of 21,078 5 Mb PAFs, 4 have merged lines (the 3 own PAFs above and the reverse PAF of NA21102#2 chr4_parm), all written on tux09.
+`lost_parts_check.sh` finds parts lost whole (no merged line, empty GNU time output): 3 logs, all reverse targets on tux09; two of them failed and were rerun cleanly, the third (NA20806#1 chr7_parm) lost 8 of 68 records silently. The 500 kb logs have no lost part and no log with more mappings than records.
+Redone with `flank5mb_wfmash_split_checked.sbatch`: jobs 2975752 (3 own PAFs -> paf_F001_redo), 2976304 and 2976316 (2 reverse PAFs -> paf_rev_F001_redo).
