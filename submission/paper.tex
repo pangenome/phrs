@@ -232,12 +232,12 @@ pseudogenes (Fig.~\ref{fig:fig3}C).
 More broadly, characteristic subtelomeric duplicons, rather than community-specific protein-coding genes, define the communities
 \cite{Ambrosini2007}, and subtelomeric gene content is correspondingly dominated by pseudogenes and
 non-coding RNAs. Two communities consist of a single arm type: the five acrocentric short arms of
-C7 (10 p--p pairs) and the six q-arms of C6 (15 q--q pairs). Across all communities, 41 of 58
-within-community pairs (71\%) join two arms of the same type, against 400 of 820 (49\%) among all
-pairs of the 41 PHR-bearing arms (arm type permuted with community sizes fixed, $p = 0.005$).
-Without C7, C6 and the two pseudoautosomal communities, 14 of 31 within-community pairs (45\%) join
+C7 (10 p--p pairs) and the six q-arms of C6 (15 q--q pairs). Across all communities, 38 of 52
+within-community pairs (73\%) join two arms of the same type, against 400 of 820 (49\%) among all
+pairs of the 41 PHR-bearing arms (arm type permuted with community sizes fixed, $p = 0.003$).
+Without C7, C6 and the two pseudoautosomal communities, 11 of 25 within-community pairs (44\%) join
 arms of the same type, against 157 of 325 (48\%) among all pairs of the remaining 26 arms
-($p = 0.67$), so the other communities show no arm-type excess. The sequence immediately
+($p = 0.71$), so the other communities show no arm-type excess. The sequence immediately
 inside each telomere, where that exchange is concentrated, is itself a shared and copy-variable
 repeat family, which we characterise below.
 
@@ -290,7 +290,7 @@ spermatid development too (fold 4.5, within-family $q=0.023$, not significant af
 Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome
 ends, whereas the DUX4 terms are absent from the control duplications, which hold one DUX4 copy.
 These SEPTIN14-associated copies also contribute septin and
-cytokinesis functions and are concentrated in community C3, with additional copies in
+cytokinesis functions and are concentrated in communities C3 and C8 (six copies each), with additional copies in
 communities C5, C11 and C12. Signaling functions associated with WBP1L/CXCL12 and ribosomal
 and nucleolar functions associated with RPL23A are also shared among several
 otherwise distinct communities.
@@ -311,26 +311,26 @@ If the exchange compartment were a distinct population-genetic entity, cross-arm
 sharing should show population differentiation unlike the rest of the genome. It does not.
 % FINAL SET: F_ST from /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/fin.* (scripts/popgen/cross_arm_affinity.py, fst_from_affinity.py, labels data/hprcv2.sample_superpopulation.tsv); PAR1 note response/notes/popgen_final_set_chrXp.md
 Hudson $F_{ST}$ between AFR and each non-African superpopulation computed on the
-community-restricted arms gives 0.12--0.15 (block-jackknife 95\% CI $-0.04$ to $+0.30$ across six
+community-restricted arms gives 0.10--0.13 (block-jackknife 95\% CI $-0.02$ to $+0.28$ across five
 arm/community blocks), against matched genome-wide continental values of 0.07--0.15 for the same
-superpopulation labels and the same metric (ratios 0.88--1.64; AFR--EAS +0.154 versus +0.144;
-AFR--EUR +0.132 versus +0.150). Within non-Africa the values are $-0.02$ to $+0.03$, against
+superpopulation labels and the same metric (ratios 0.86--1.47; AFR--EAS +0.134 versus +0.144;
+AFR--EUR +0.129 versus +0.150). Within non-Africa the values are $-0.004$ to $+0.04$, against
 0.04--0.11 genome-wide. Subtelomeric sharing therefore carries the continental structure
 expected for these populations rather than a subtelomere-specific signature: the compartment is
 population-stratified like the rest of the genome, and exchange has not homogenised it across
 populations.
 
-The aggregate conceals how uneven that is. Across the six arm/community blocks the AFR-versus-
-non-African values span $+0.03$ to $+0.35$ (s.d.\ 0.10 over 60 arm $\times$ pair estimates):
-some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C3/chr9q $+0.07$), and others are
-as differentiated as any autosomal region (C3/chr16q $+0.35$, C5/chr6p $+0.18$). The AFR--AMR and
-AFR--SAS values lie above the matched baseline and AFR--EUR below it, but every jackknife interval
+The aggregate conceals how uneven that is. Across the five arm/community blocks the AFR-versus-
+non-African values span $+0.03$ to $+0.23$ (s.d.\ 0.09 over 50 arm $\times$ pair estimates):
+some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C6/chr19q $+0.07$), and others are
+as differentiated as any autosomal region (C8/chr16q $+0.23$, C5/chr6p $+0.18$). The AFR--AMR and
+AFR--SAS values lie above the matched baseline and AFR--EAS and AFR--EUR below it, but every jackknife interval
 includes the matched baseline, so we do not read these as differences. The two PAR1 blocks
 (C15/chrXp and C15/chrYp) do not enter the test: Xp and Yp carry the same sequence, so the
 cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
 does not separate them. Blocks whose arm is more distant from the rest of its community tend to be
 more differentiated (block means of within-community Jaccard distance against AFR-vs-non-African
-$F_{ST}$, $r = +0.65$, six blocks, $P = 0.17$), a trend we do not interpret on six blocks.
+$F_{ST}$, $r = +0.86$, five blocks, $P = 0.06$), a trend we do not interpret on five blocks.
 
 \subsection*{Subtelomere similarity mirrors physical proximity}
 
@@ -345,8 +345,8 @@ near-identical copies rather than reads uniquely assigned to a single PHR.
 The 100\,kb immediately centromere-ward of each PHR carries no shared paralogous
 sequence and is uniquely mappable, and so provides the control for this
 multi-mapping concern. Two statistics on the identical arm-pair set order the two
-window types oppositely. In HG002 Hi-C the binary contrast $B/W$ is 0.0267 in PHR windows and
-0.0021 in the flanks at 50\,kb, and 0.0282 against 0.0013 at 20\,kb, which places
+window types oppositely. In HG002 Hi-C the binary contrast $B/W$ is 0.0263 in PHR windows and
+0.0020 in the flanks at 50\,kb, and 0.0284 against 0.0012 at 20\,kb, which places
 the unique-sequence flanks above the PHR windows; the arm-level Mantel $\rho$
 between sequence similarity and contact does the opposite at 50\,kb, 0.655 against 0.522 in
 HG002 Hi-C and 0.655 against 0.525 in CHM13 Hi-C ($p<10^{-4}$). The disagreement is a
@@ -431,7 +431,7 @@ chromosomes (paralogous). Paralogous copies are six times more divergent overall
 against 0.15\%, Fig.~\ref{fig:fig5}b), and the ratio separates three regimes
 (Fig.~\ref{fig:fig5}a, Extended Data Table~\ref{tab:community_tiers}). Non-homologous copies are as
 similar as alleles in the acrocentric short arms and PAR1 (ratio 1.0), three to four times more
-divergent in C1, C11 and C3 (3.3--3.5), and 7 to 27 times in the other communities. Along the
+divergent in C1, C11, C3 and C8 (3.3--3.7), and 7 to 27 times in the other communities. Along the
 chromosome end the median ratio is 1.2--2.3 within the first 16\,kb and 6.6 at 200--500\,kb
 (Fig.~\ref{fig:fig5}c). A single duplication followed by independent divergence would leave the same
 divergence along the whole duplicated block. A ratio that falls toward the telomere is instead
@@ -458,7 +458,7 @@ events are supported by HiFi and ONT reads and are inherited. The maternal 18p o
 a 180\,bp tract of 18p-type sequence, and in both families the 1000 Genomes reads place the segment
 in the mother (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 34,418
 tracts, at 1,757 distinct positions, in which a haplotype is closer to another end than to its own
-arm, and 96\% of them are shared between individuals. They cover 6.3\% of the scored sequence in C3
+arm, and 96\% of them are shared between individuals. They cover 7.0\% of the scored sequence in C3, 5.3\% in C8
 and 3.4\% in C11, 0.07\% in C2, whose TUBB8 copies keep to their own ends, and 9.2\% in the
 acrocentric short arms. All 30 tracts we sampled are supported by HiFi reads, and 98.6\% of tracts
 avoid regions flagged by assembly quality control. Conversion is visible only where the converted
@@ -822,7 +822,7 @@ The authors declare no competing interests.
     \textbf{(B)} HG002 Pore-C contact matrix at 20 kb, ordered by sequence community
     (inter-chromosomal contacts of the ICE-balanced matrix, normalized by PHR region length and scaled
     to the largest value, Methods); within-community contacts
-    are enriched (HG002 Pore-C at 20 kb, $B/W = 0.056$, between/within).
+    are enriched (HG002 Pore-C at 20 kb, $B/W = 0.052$, between/within).
     \textbf{(C)} Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST
     T2T assemblies; 20 kb contacts over 1 Mb flanks). Left, one dot per
     inter-chromosomal mouse PHR sequence pair, with zygotene contact
@@ -840,7 +840,7 @@ The authors declare no competing interests.
     \textbf{(a)} For each Leiden community, median divergence among member arms divided by the median
     allelic divergence of those arms; 1.0 (dotted) means non-homologous copies are as similar as alleles.
     Acrocentric short arms (C7) and PAR1 (C15) sit at 1.0, complete mixing, and PAR2 (C14) at 1.4;
-    C1, C11 and C3 are cohesive at 3.3-3.5; the remainder are facultative, 7-27. C4 is a residual pairing,
+    C1, C11, C3 and C8 are cohesive at 3.3-3.7; the remainder are facultative, 7-27. C4 is a residual pairing,
     not a cohesive group. \textbf{(b)} Cumulative distribution of substitution divergence, weighted by
     aligned base pairs, for homologous copies of an arm (allelic, median 0.15\%) and copies on different
     chromosomes (paralogous, median 0.89\%). \textbf{(c)} Paralogous-to-allelic ratio against distance from
@@ -968,11 +968,9 @@ arms. Of the 1,696 PHRs lost, 1,628 lie on 12q, 13q, 7q and 1q, where transposab
 median of 61--74\% of the PHR (49\% in the PHRs that remain), and 1,270 of the 1,696 keep no window
 with 3\,kb of unmasked sequence, so the masked call has almost nothing left to test on these ends.
 We rebuilt the pggb graph and the communities on both masked PHR sets. With satellites and
-interstitial telomeric repeats masked, UPGMA gives the same 14 clusters, and arm-level Leiden differs
-from our 15 communities only by the split of C3 that is the most frequent partition of the seed study
-below (adjusted Rand index 0.88). With transposable elements also masked, Leiden gives 17 communities
-on 40 arms (adjusted Rand index 0.72): C1, C7, C11, C12, C14, C15 and the single-arm communities of 16p, 17p and 4p are unchanged, C3 splits in the
-same way, 13q joins 10p and 18p, 17q separates from the other C6 arms, 9p separates from C5, and 7q
+interstitial telomeric repeats masked, UPGMA gives the same 14 clusters, and arm-level Leiden gives
+our 15 communities exactly (adjusted Rand index 1.00). With transposable elements also masked, Leiden gives 17 communities
+on 40 arms (adjusted Rand index 0.84): C1, C3, C7, C8, C11, C12, C14, C15 and the single-arm communities of 16p, 17p and 4p are unchanged, 13q joins 10p and 18p, 17q separates from the other C6 arms, 9p separates from C5, and 7q
 stands alone because 12q has no PHR left.
 To measure how much of known shared systems the call recovers, we compared the CHM13 PHRs with the
 T2T annotation of the pseudoautosomal regions and with the T2T segmental-duplication calls of CHM13
@@ -1086,11 +1084,11 @@ community of the PHR paths crossing it. The arm-level distance matrix is the mea
 pairwise Jaccard distance between PHR sequences within each arm pair. From it, arm-level
 communities were inferred with the Leiden algorithm (R, igraph) after converting distances to graph weights
 $w_{ij} = \exp(-d_{ij} / \mathrm{median}(d))$ and scanning Leiden resolution from
-0.1 to 3.0; we selected the maximum-silhouette partition, 15 communities at
-resolution 1.16, and the same community count held across resolutions 1.13--1.18.
+0.1 to 3.0; we selected the maximum-silhouette partition (resolution 1.17 or 1.18 for the reported partition).
 Leiden starts from a random seed, so we repeated the resolution scan and the final partition with 1,000 seeds on the arm-level matrix of the final PHR set.
-They gave four distinct partitions: the 15 communities reported here in 213 seeds, a 15-community partition in 754 seeds (mean silhouette 0.351 against 0.336), a 13-community partition in 32 seeds and a fourth 15-community partition in one seed.
-The 754-seed partition differs from ours only in C3 and the single-arm community C8 (15q): it groups 3q, 11p, 15q and 19p in one community and 7p, 9q and 16q in another, and all other communities are identical.
+They gave four distinct partitions: a 15-community partition in 754 seeds, which we report, a second 15-community partition in 213 seeds (mean silhouette 0.336 against 0.351), a 13-community partition in 32 seeds and a fourth 15-community partition in one seed.
+The 213-seed partition differs from ours only in C3 (3q, 11p, 15q, 19p) and C8 (7p, 9q, 16q): it joins 3q, 7p, 9q, 11p, 16q and 19p in one community and leaves 15q alone, and all other communities are identical.
+The 754-seed and 213-seed partitions together account for 967 of the 1,000 seeds and share 13 of their 15 communities. Community assignment therefore summarises the strongest relationships between arms, and the boundary between C3 and C8 is not fixed by the data.
 We classified every pair of arms assigned to the same community as either
 same-type (p--p or q--q) or mixed (p--q) and compared the
 within-community counts with the corresponding counts across all
@@ -1215,7 +1213,7 @@ chr22p 0.909, chr13p 0.906, chr15p 0.904, chr14p 0.893, chr21p 0.878) followed b
 seven arms on which the alignment caller found no sharing rank low on the same list: chr3p last of 48,
 then chr14q, chr11q, chr2p, chr18q and chr5p at ranks 41 to 47, and chr8q at rank 31. Grouping the arms by \texttt{mash} distance alone
 recovers the sequence communities: all ten closest arm pairs are within-community, and within-community
-distances are 0.58 of between-community distances. None of the five alignment parameters enters this test.
+distances are 0.69 of between-community distances. None of the five alignment parameters enters this test.
 
 We also repeated the PHR call itself without alignments. We cut every flank into the same 5\,kb windows from the
 telomere, sketched each window with \texttt{mash} ($k=21$, 1,000 hashes) and compared it with every window of all
@@ -1281,9 +1279,9 @@ Mantel $\rho$ for the control, because they answer different questions and, for
 this comparison, rank the two window types oppositely: $B/W$ is a ratio of two
 class means and is dominated by contact crossing the community boundary,
 whereas $\rho$ is a rank correlation over all arm pairs and is invariant to a
-background shared by both classes. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0267 for
-PHR windows and 0.0021 for the flanks while $\rho$ is 0.655 and 0.522; in CHM13
-Hi-C the same comparison gives 0.0705 against 0.0567 and 0.655 against 0.525.
+background shared by both classes. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0263 for
+PHR windows and 0.0020 for the flanks while $\rho$ is 0.655 and 0.522; in CHM13
+Hi-C the same comparison gives 0.0671 against 0.0529 and 0.655 against 0.525.
 
 \subsection*{Read-level simulation of placement errors}
 
@@ -1315,8 +1313,8 @@ Because the default \texttt{cooler balance} filter masks low-coverage bins, whic
 \subsection*{Population differentiation}
 
 Hudson $F_{ST}$ was computed per arm and per superpopulation pair from the same allele
-frequencies used for the community analyses, restricted to the six arm/community blocks that
-carry the signal, and summarised per pair with a block jackknife over arms (6 blocks) giving a
+frequencies used for the community analyses, restricted to the five arm/community blocks that
+carry the signal, and summarised per pair with a block jackknife over arms (5 blocks) giving a
 95\% interval. Subtelomeric values were compared with matched genome-wide continental Hudson
 $F_{ST}$ for the same five superpopulation labels and the same metric (Bhatia et al.\ 2013,
 \emph{Genome Research} 23:1514, Table 1; Patterson et al.\ 2012, \emph{Genetics} 192:1065). The
@@ -1761,7 +1759,8 @@ C15 & Xp, Yp                           & 0.455 & 0.450 & \textbf{0.99} & 1.605 &
 C14 & Xq, Yq                           & 0.070 & 0.100 & \textbf{1.43} & 1.415 & 20.21 \\
 C1  & 4q, 10q                          & 0.190 & 0.620 & 3.26 & 1.990 & 10.47 \\
 C11 & 1p, 5q, 6q, 8p                   & 0.170 & 0.585 & 3.44 & 1.330 & 7.82 \\
-C3  & 3q, 7p, 9q, 11p, 16q, 19p        & 0.190 & 0.670 & 3.53 & 1.290 & 6.79 \\
+C3  & 3q, 11p, 15q, 19p                & 0.175 & 0.635 & 3.63 & 1.240 & 7.09 \\
+C8  & 7p, 9q, 16q                      & 0.170 & 0.630 & 3.71 & 1.285 & 7.56 \\
 C12 & 20p, 2q                          & 0.185 & 1.340 & 7.24 & 1.400 & 7.57 \\
 C5  & 6p, 9p, 12p, 20q                 & 0.140 & 1.365 & 9.75 & 1.310 & 9.36 \\
 C2  & 10p, 18p                         & 0.105 & 1.280 & 12.19 & 2.800 & 26.67 \\
