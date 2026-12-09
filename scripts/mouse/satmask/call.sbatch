@@ -9,6 +9,7 @@
 # Mouse 1 Mb PHR call -> PHR FASTA -> pggb -> odgi similarity -> arm-level distance matrix, with the commands and parameters of
 # /moosefs/guarracino/HPRCv2/scripts/mouse_pipeline/run_mouse_1Mb_pipeline.sh steps 3-8 (job 1691805, 2026-03-27), on a given
 # trimmed-flank FASTA. Differences from the original, all logged: impg is f773342 (the original binary no longer exists), the
+# gfaffix is the guix gfaffix 0.2.1 (same version as the original, whose /moosefs GFAffix build no longer exists), samtools 1.19 and htslib 1.19 from the guix store (compute nodes have none), the
 # caller is the paper version scripts/phr-detection/find-multichr-regions-incremental.py, threads 24 instead of 48 for wfmash, impg and odgi, and all work is
 # in node /scratch. Run once on the original flanks (control, must reproduce the published PHR table) and once on the masked flanks.
 # usage: sbatch call.sbatch FLANKS_FA_GZ OUTDIR CALLER
@@ -21,7 +22,7 @@ mkdir -p $O
 DB=/moosefs/guarracino/HPRCv2; G=${GUIX:-/usr/local/bin/guix}
 WFMASH=/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin/wfmash
 IMPG=/gnu/store/p8prk9q2g3cp4331xh0gkylyk2zv0lvn-impg-0.4.1-1.f773342/bin/impg
-export PATH="/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin:/moosefs/guarracino/pggb_wfmash023/seqwish/bin:/moosefs/guarracino/pggb_wfmash023/smoothxg/bin:/moosefs/guarracino/tools_for_genotyping/GFAffix/target/release:/moosefs/guarracino/pggb_wfmash023/smoothxg/deps/odgi/bin:/moosefs/guarracino/pggb_wfmash023/pggb:$PATH"
+export PATH="/gnu/store/4yjldswcvgyna7hzpiqdlr7q5ll50c4m-gfaffix-0.2.1/bin:/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin:/gnu/store/5xl62kic8mrb9p0sdwzf1wrf1cb0ar0y-htslib-1.19/bin:/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin:/moosefs/guarracino/pggb_wfmash023/seqwish/bin:/moosefs/guarracino/pggb_wfmash023/smoothxg/bin:/moosefs/guarracino/tools_for_genotyping/GFAffix/target/release:/moosefs/guarracino/pggb_wfmash023/smoothxg/deps/odgi/bin:/moosefs/guarracino/pggb_wfmash023/pggb:$PATH"
 $WFMASH --version; $IMPG --version; odgi version; which pggb seqwish smoothxg gfaffix samtools bgzip  # fails here if a tool is missing (lambda01 2026-12-09: no gfaffix)
 PY=/gnu/store/0lgafk053frwnlxa6fqdd0xk357mh6gd-python-3.11.14/bin/python3
 W=/scratch/guarracino/tmp/phrs/satmask_call.${SLURM_JOB_ID:-$(hostname -s).$$}; mkdir -p $W/paf; trap 'rm -rf $W' EXIT
@@ -60,6 +61,7 @@ echo "$(date) step 7: odgi similarity"
 odgi similarity -i $g -t $T -P --all | gzip -9 > $W/pggb/$n.similarity.tsv.gz
 echo "  pairs: $(zcat $W/pggb/$n.similarity.tsv.gz | wc -l)"
 mkdir -p $O/pggb; cp $W/pggb/*.similarity.tsv.gz $W/pggb/*.params.yml $W/pggb/*.log $W/pggb/*.final.og $O/pggb/
+cp $W/pggb/$n.similarity.tsv.gz $O/similarity.tsv.gz
 echo "$(date) step 8: arm-level distance matrix (detect_communities.R)"
 $G shell r r-tidyverse r-cluster r-igraph r-optparse -- Rscript $DB/scripts/community/detect_communities.R \
   --similarity $O/pggb/$n.similarity.tsv.gz --organism mouse --level arm --output-prefix $O/mouse > $O/detect_communities.log 2>&1
