@@ -449,7 +449,7 @@ We excluded the 33 ends and reran wfmash with `-F 0.01` on all targets, and we a
 
 *Right-censoring and 5 Mb flanks.*
 We repeated the alignment and the PHR call on 5 Mb flanks with the same caller and parameters, on the set without 28 wrong ends [FINAL SET].
-Of the 1,084 PHRs that reached 500 kb (of 15,646), 716 are on the acrocentric short arms (median 3.2 to 4.8 Mb, 387 still reach 5 Mb) and 364 on Xp and Yp (median 2.44 Mb, the PAR1 boundary) [FINAL SET].
+Of the 1,110 PHRs that reached 500 kb (of 15,641), 718 are on the acrocentric short arms (median 3.56 to 5.0 Mb per arm, 480 reach the end of the flank) and 388 on Xp and Yp (median 2.44 Mb, the PAR1 boundary) [FINAL SET].
 The other four end between 500 and 615 kb [FINAL SET].
 Within 500 kb the PHR length is identical in 96.1% of flanks, the 41 arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at 100 kb [FINAL SET].
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
@@ -1247,8 +1247,8 @@ Line numbers refer to the files as of 2026-12-03.
 | 20,000 permutations | R1-M7 | submission/paper.tex | 1020 |
 | mash: 16 communities, ARI 0.70, differences in C3, C6, 2q/20p, 4p | R1-M7 | response/notes/mash_vs_alignment_phrs_communities.md | 67 "Arm Leiden: 16 communities ... ARI 0.70", table 88-96 |
 | 212 of 1,000 seeds, 783 | R1-M7 | response/notes/mash_vs_alignment_phrs_communities.md | 16 |
-| 1,084 of 15,646 | R1-M8 | response/notes/M8_5mb_recall.md, response/notes/mash_vs_alignment_phrs_communities.md | M8 14, mash 34 "15,647 PHRs (15,646 at 500 kb)" |
-| 716, 3.2-4.8 Mb, 387, 364, 2.44 Mb | R1-M8 | response/notes/M8_5mb_recall.md | 14 |
+| 1,110 of 15,641 | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/sat5mb.targets.txt (1,110 flanks at the 500 kb edge, final set) | 2026-12-09 |
+| 718, 3.56-5.0 Mb, 480, 388, 2.44 Mb | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/F001fixed.f773342.sat1110.calls.tsv (identical to F001fixed.2c123bf), counted with scripts/phr_flank5mb/sat5mb/m8_numbers.py: per-arm medians, region end within 5 kb of the flank end | 2026-12-09 |
 | 500-615 kb | R1-M8 | response/notes/M8_5mb_recall.md | 15 |
 | 96.1%, 41 arms, 100 kb median | R1-M8 | response/notes/M8_5mb_recall.md | 16 |
 | 28 wrong ends | R1-M8 | response/notes/M8_5mb_recall.md | 3 "28 ends removed, 18,799 flanks" |
