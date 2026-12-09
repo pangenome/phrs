@@ -29,7 +29,7 @@ IN = os.environ.get("FIG5_INPUT_DIR")
 HET = os.path.join(IN, "hprc_het_final.json") if IN else "/moosefs/erikg/phrs_tmp/hprc_het_final.json"
 CUR = os.path.join(IN, "telomere_end_curves.json") if IN else "/moosefs/erikg/phrs_tmp/telomere_end_curves.json"
 K15 = (os.path.join(IN, "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv") if IN else
-       "/moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
+       os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv"))  # 754-seed partition
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREES = [(os.path.join(HERE, "../../../scripts/cladistics/duplicon_monophyly.json"), "ACRO_P_REPEAT")] + [
     (os.path.join(IN, "duplicon_monophyly_pangenome.json") if IN else
@@ -37,7 +37,7 @@ TREES = [(os.path.join(HERE, "../../../scripts/cladistics/duplicon_monophyly.jso
     for f in ("DDX11L", "OR4G", "TUBB8")]
 print(f"inputs: {HET} {CUR} {K15} {sorted({t[0] for t in TREES})}")
 TIER = {"C7": "#c0392b", "C15": "#8e44ad", "C14": "#9b59b6", "C1": "#2a9d8f",
-        "C11": "#1b6ca8", "C3": "#D95F02", "C2": "#7f7f7f", "C5": "#7f7f7f",
+        "C11": "#1b6ca8", "C3": "#D95F02", "C8": "#E6AB02", "C2": "#7f7f7f", "C5": "#7f7f7f",
         "C6": "#7f7f7f", "C12": "#7f7f7f", "C4": "#4d4d4d"}
 
 d = json.load(open(HET)); cur = json.load(open(CUR))
@@ -78,8 +78,9 @@ ax.xaxis.set_major_formatter(PLAIN)
 ax.set_xlabel("divergence among member arms / allelic divergence")
 ax.set_title("a  three exchange regimes", fontsize=FS_TITLE, loc="left")
 ax.text(1.12, 0.5, "complete mixing: acrocentric short arms, PAR1", fontsize=FS_NOTE, color="#c0392b", va="center")
-ax.text(5.0, 4.0, "cohesive", fontsize=FS_NOTE, color="#1b6ca8", va="center")
-ax.text(16.0, 7.0, "facultative", fontsize=FS_NOTE, color="#555555", va="center")
+_row = {r[0]: i for i, r in enumerate(rows)}  # tier labels sit on the C11 and C5 rows
+ax.text(5.0, _row["C11"], "cohesive", fontsize=FS_NOTE, color="#1b6ca8", va="center")
+ax.text(16.0, _row["C5"], "facultative", fontsize=FS_NOTE, color="#555555", va="center")
 _c4 = [i for i, r in enumerate(rows) if r[0] == "C4"]
 if _c4:
     ax.text(rows[_c4[0]][1] * 1.15, _c4[0], "residual\n(forced pairing)", fontsize=FS_NOTE, color="#4d4d4d", va="center")
