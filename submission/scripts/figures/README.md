@@ -6,28 +6,32 @@ base R, no moosefs). Run from the repo root unless noted, then rebuild:
 
 ## What is computed vs copied
 
-**9 figures are COMPUTED from `data/`** (a script plots them from numbers).
-**7 image files are VENDORED — copied, NOT computed here** (Fig3's 6 browser
-panels + Fig5): they are screenshots / pre-rendered PDFs whose generators need
-the live UCSC browser or off-repo moosefs data, so only the rendered images
-live in the repo.
+Numbering below is the current paper (4 main figures, ED1-ED9, since 2026-12-09). File names under `submission/fig/` keep the
+old numbers: `MainFigures/Fig4*` is Fig. 3, `MainFigures/Fig5_concerted_evolution.pdf` is Fig. 4, `MainFigures/Fig5A/5B*` and
+`ED7*` are ED7, `MainFigures/Fig3*_C*.png` is ED9. Every figure is computed by a script except ED9 (UCSC browser screenshots).
 
-| Figure | How | Generator / source |
+| Figure | Files | Generator |
 |---|---|---|
-| Fig1a | computed | HPRCv2 repo `plot-impg-coverage.inter-chr-map.R` (external clone) |
-| Fig1b | computed | `make_fig1b_lengths.R` (here) — per-end PHR length heatstrip (terminal 500 kbp, 10 kbp columns, q arms flipped); input `data/all-vs-all.1Mb.p95.id95.len.tsv` |
-| Fig2a | computed | `make_fig2a_pggb_layout.R` (here) — odgi layout main component, nodes colored by arm-level Leiden community (same palette as Fig2b); inputs `data/fig2a_pggb_layout.og.lay.tsv.gz` + `data/fig2a_node_community.tsv.gz` |
-| Fig2b+2c | computed | `make_fig2bc_jaccard_heatmaps.R` (here) — one combined `Fig2bc_jaccard` file, both panels + one shared legend |
-| Fig4a | computed | `make_fig4a_human_scatter.R` (here) — HG002 Pore-C all-points (single panel); full 2-panel HG002+CHM13 kept in `_backup/make_fig4a_human_scatter_full.R` |
-| Fig4b | computed | `make_fig4b_porec_community.R` (here) — Pore-C matrix + community colour bands/labels |
-| Fig4c | computed | `make_fig4c_mouse_zygotene.R` (here) — mouse all-points 20 kb: zygotene scatter + per-stage per-pair Spearman trajectory (peaks at bouquet); was ED1 |
-| ED1 | computed | `make_ed1_human_contacts.R` (here) — 3-panel all-points replicate of Fig4a across genomes/assays (CHM13 Hi-C, HG002 Hi-C, HG002 CiFi), 50 kbp |
-| **Fig3a/b/c (6 PNG)** | **VENDORED (not computed)** | UCSC hs1 browser screenshots in `slides/chm13-phr-ucsc-browser/_assets/ucsc/panels/` |
-| **Fig5 (PDF)** | **VENDORED (not computed)** | `end-to-end-report/pedigree-plots/washu/...untangle.pdf` |
+| Fig. 1A | `Fig1a_genomewide.pdf` | HPRCv2 repo `plot-impg-coverage.inter-chr-map.R` (external clone, below) |
+| Fig. 1B | `Fig1b_lengths.{pdf,png}` | `make_fig1b_lengths.R` (here), input `data/all-vs-all.1Mb.p95.id95.len.tsv` (submitted set; `.final33.tsv` is the final set) |
+| Fig. 2A | `Fig2a_pggb_layout.png` | `make_fig2a_pggb_layout.R` (here), final graph, 754-seed partition (command below) |
+| Fig. 2B | `Fig2bc_jaccard.{pdf,png}` | `make_fig2bc_jaccard_heatmaps.R` (here), final-graph matrix, 754-seed partition |
+| Fig. 3A | `Fig4a_human_scatter.pdf` | `make_fig4a_human_scatter.R` (here) |
+| Fig. 3B | `Fig4b_porec_community.pdf` | `make_fig4b_porec_community.R` (here), `FIG4B_COMMS` for the partition |
+| Fig. 3C | `Fig4c_mouse_zygotene.pdf` | `make_fig4c_mouse_zygotene.R` (here) |
+| Fig. 4 | `Fig5_concerted_evolution.pdf` | `paper_prep/figures/fig5_concerted/figure_fig5_concerted.py` |
+| ED1 | `ED_Fig1_human_contacts.pdf` | `make_ed1_human_contacts.R` (here) |
+| ED2 | `ED_Fig2_copy_number_ontology_heatmap.pdf` | `scripts/community_rerun/ed2_partition.sh` (runs `make_functional_component_heatmap.R` with a partition) |
+| ED3 | `ED_Fig3_module_maps.pdf` | `paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R` (tables from `scripts/cladistics/arm_module_*.py`) |
+| ED4 | `ED_Fig4_pairwise_alignments.pdf` | `scripts/pedigree/fig5_v131_check/p1/run_p1.sh` |
+| ED5 | `ED_Fig5_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
+| ED6 | `ED_Fig6_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
+| ED7 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png`, `ED7D_candidates.pdf` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here); panel D from `figure_fig5_concerted.py` |
+| ED8 | `ED_Fig8_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py` |
+| ED9 | `Fig3{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
 
-`paper.tex` includes vectors (`.pdf`) for every computed panel except Fig2a
-(`.png`); Fig2b/2c are a single combined `Fig2bc_jaccard.pdf`; the vendored
-Fig3 panels are `.png`.
+`paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED7C
+(`.png`); Fig. 2B is a single combined `Fig2bc_jaccard.pdf`; the ED9 browser panels are `.png`.
 
 ## Computed — scripts here (location-aware, run from anywhere)
 
@@ -71,12 +75,9 @@ cp /home/guarracino/Dropbox/git/HPRCv2/p_interchrom_karyogram_count_rainbow_inse
 ## VENDORED — copied, not computed
 
 ```bash
-# Fig3 — the May 2026 UCSC hs1 panels (slides/chm13-phr-ucsc-browser/_assets/ucsc/panels/, from
+# ED9 (submitted Fig. 3) — the May 2026 UCSC hs1 panels (slides/chm13-phr-ucsc-browser/_assets/ucsc/panels/, from
 #   slides/chm13-phr-ucsc-browser/_scripts/render_ucsc_browser_suite.py) without their 1 px border, with the cut "S" of
 #   "SEDEF Segmental Dups" completed from the "S" of "Scale" in the same image (6 white columns added on the left):
 python3 submission/scripts/figures/fix_fig3_sedef_label.py
 
-# Fig5 — pedigree untangle (generator is off-repo on moosefs; only the PDF is here)
-cp end-to-end-report/pedigree-plots/washu/PAN027.maternal_hap1_from_PAN010_mother.untangle.pdf \
-   $M/Fig5_pedigree_untangle.pdf
 ```
