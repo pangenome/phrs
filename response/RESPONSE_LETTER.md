@@ -963,7 +963,7 @@ We now call the Jaccard measure "pangenome similarity" and "shared sequence", an
 The first is the positional profile test of Fig. 1A (major point 2).
 The second measures order and orientation of the shared modules along the chromosome ends (Extended Data Fig. 3).
 Across 764 arm pairs and 9.6 Gbp of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is negligible and does not improve within communities [FINAL SET].
-Community membership tracks the module repertoire (Jaccard 0.81 within against 0.57 between communities, permutation p = 3 × 10^-8) and the length of the shared blocks (median 13.9 against 10.0 kb), rather than their arrangement [FINAL SET].
+Community membership tracks the module repertoire (Jaccard 0.81 within against 0.57 between communities, one-sided Mann-Whitney p = 3 × 10^-8) and the length of the shared blocks (median 13.9 against 10.0 kb), rather than their arrangement [FINAL SET].
 The referee's distinction therefore holds in the data, and the communities share sequence content in a consistent orientation, not a conserved order.
 We replaced "similar subtelomeric PHR profiles" in the Fig. 2B legend by "similar PHR sequence content".
 

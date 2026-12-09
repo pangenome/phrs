@@ -117,7 +117,8 @@ def main():
     print(f"order concordance (Spearman rho): same-community median {st.median(same):+.3f} "
           f"(n={len(same)}), different median {st.median(diff):+.3f} (n={len(diff)})")
     print(f"repertoire Jaccard:               same-community median {st.median(sj):.3f}, "
-          f"different median {st.median(dj):.3f}")
+          f"different median {st.median(dj):.3f}, one-sided Mann-Whitney p "
+          f"{__import__('scipy.stats', fromlist=['mannwhitneyu']).mannwhitneyu(sj, dj, alternative='greater').pvalue:.2e}")
     print(f"fraction of same-community pairs with rho>0.5: "
           f"{sum(1 for x in same if x>0.5)/len(same):.2f}; different: "
           f"{sum(1 for x in diff if x>0.5)/len(diff):.2f}")
