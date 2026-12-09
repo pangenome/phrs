@@ -1296,6 +1296,7 @@ Mapped with the same options, the second model matched the real reads in mismatc
 We processed the simulated reads with the pipelines above and counted the contacts placed in the PHR of another end.
 The corrected values in the Results use the second model, except CiFi, for which only the first model was run.
 From the same simulation we also marked, at 50\,kb, the bins whose simulated reads return to their own chromosome in at least 95\% of cases and receive at most 5\% of reads from another chromosome. These bins cover 4.1\% of the PHR sequence in HG002 and 14.0\% in CHM13, on 15 and 14 arms, and the arm-level Mantel $\rho$ restricted to them is reported in the response to the referees.
+The simulation code is in the repository: \texttt{scripts/hic/sim\_hic\_null.py} (Hi-C), \texttt{scripts/hic/sim\_porec\_null.py} (Pore-C and CiFi), \texttt{scripts/hic/sim\_hic\_rates.py} (placement rates by mapping quality) and \texttt{scripts/hic/simrerun/run\_simchain.sh}, which runs the whole chain.
 
 \subsection*{Depth calibration and subtraction of expected errors}
 

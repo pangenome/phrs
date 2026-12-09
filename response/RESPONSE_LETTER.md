@@ -316,11 +316,13 @@ On the arms that keep unique bins, the arm-level Mantel ρ is 0.272 in HG002 Hi-
 So restricting to uniquely mappable bins removes 86 to 96% of the PHR sequence, which by construction is the sequence shared between chromosomes, and on the small remainder the association persists only in HG002 Hi-C.
 We read this as the limit of what proximity ligation can resolve inside shared sequence, and we rely on the simulation-based subtraction of expected placement errors (above) as the test of whether misplacement explains the association.
 We state the restricted analysis in Methods ("Read-level simulation of placement errors").
+The simulation code is in the repository: scripts/hic/sim_hic_null.py (Hi-C), scripts/hic/sim_porec_null.py (Pore-C and CiFi), scripts/hic/sim_hic_rates.py (placement rates by mapping quality) and scripts/hic/simrerun/run_simchain.sh, which runs the whole chain. Methods give these paths.
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", first two paragraphs rewritten.
 Methods "Hi-C, Pore-C and CiFi pipeline" (multi-mapping treatment per assay, flank control with both statistics).
 New Methods sections "Read-level simulation of placement errors", "Depth calibration and subtraction of expected errors" and "Hi-C with uniquely mapped reads".
+Simulation code paths in Methods.
 
 ### Major point 5
 
@@ -720,7 +722,7 @@ Hudson F_ST between AFR and each non-African superpopulation, computed on the co
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
 Across the five blocks the AFR-versus-non-African values span +0.03 to +0.23, with a weak trend towards more differentiation on arms more distant from the rest of their community (r = +0.86 between block-mean within-community Jaccard distance and F_ST, five blocks, P = 0.06), which we do not interpret on five blocks. The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
 In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table).
-We will add the community shares of each superpopulation to this table [TODO].
+Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs; Supplementary Table).
 
 **Changes.**
 New Results section "Communities carry ordinary continental population structure".
@@ -753,7 +755,7 @@ Methods "Tests of homogenization" (telomere length).
 
 **Response.**
 We kept the title.
-We now test concerted evolution directly (major point 1, Results "Non-homologous ends are homogenized, most strongly near the telomere").
+We now test concerted evolution directly (major point 1, Results "Non-homologous ends are homogenized, most strongly near the telomere", Fig. 5).
 The Abstract, Introduction and Discussion now call the exchange between non-homologous ends ectopic.
 
 **Changes.**
