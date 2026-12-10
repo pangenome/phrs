@@ -404,14 +404,20 @@ $-0.038$, 95\% CI $-0.067$ to $-0.009$, $p = 0.017$), but a bootstrap over the 2
 does not separate the two stages (95\% CI $-0.131$ to $+0.043$).
 Collapsing the pairs to arm means reverses that ordering, so we do not use the arm-level
 summaries for inference; they are reported in Methods only as a display.
-A confound limits the interpretation: mouse p-arm flanks are 88\% satellite (mean satellite
-fraction 0.885, against 0.004 on q-arms), and satellite content tracks the sequence axis at
-$r = 0.79$, so in mouse the similarity that predicts contact is largely similarity of
-satellite sequence. The planar contact matrices are not satellite-maskable, so satellite and
-duplicon contributions cannot be separated here; we therefore read the mouse result as
-proximity between similar subtelomeres at zygotene, which the bouquet or chromocenter clustering of
-these satellite-rich ends can produce, rather than as evidence about which
-sequence class drives it. We compared stage-resolved Hi-C from inbred C57BL/6 (B6) spermatocytes mapped to a combined B6 and CAST T2T reference \cite{Francis2025,Zuo2021}, holding assemblies, PHR sequence identities and read-placement
+A confound limits the interpretation: mouse p-arm flanks are 95.9\% satellite (36.95 of
+38.54\,Mb, mostly major and minor satellite, against 0.14\% on q-arms), because the
+centromere of a telocentric chromosome sits next to its p-arm telomere. Satellite carries most
+of the shared sequence: when we mask it before calling, 12 PHRs on 9 arms remain instead of 49 on
+27, and only three arm pairs still share sequence (chr7p--chrXq, Jaccard 0.63; chr11q--chrXq,
+0.08; chr11q--chr7p, 0.06). These three pairs rank first, second and tenth in contact among
+35 arm pairs at 20\,kb at leptotene and pachytene, and the arm-level association persists
+($\rho = 0.31$--0.47, $p = 0.0003$--0.037 over the four stages, 20 and 50\,kb and three
+satellite thresholds). Removing only the satellite-rich contact bins while keeping the original
+PHRs also leaves the association positive ($\rho = 0.40$--0.81 at 20\,kb, all
+$p \leq 10^{-4}$). Similar non-satellite subtelomeres are therefore among the most contacting
+ends, but on three arm pairs this cannot resolve stages; we read the mouse result as proximity
+between similar subtelomeres, which the bouquet or chromocenter clustering of these
+satellite-rich ends can produce, rather than as evidence about which sequence class drives it. We compared stage-resolved Hi-C from inbred C57BL/6 (B6) spermatocytes mapped to a combined B6 and CAST T2T reference \cite{Francis2025,Zuo2021}, holding assemblies, PHR sequence identities and read-placement
 procedure constant across stages.
 In mouse, where detectable PHRs are concentrated on p-arms, the per-PHR-pair
 statistic peaks at zygotene for p-arm pairs. Restricting to inter-chromosomal pairs of the same
@@ -1345,6 +1351,14 @@ windows the four stages do not separate.
 We also computed this correlation within each arm class, using only
 inter-chromosomal pairs in which both PHRs lie on p-arms ($n = 722$) or both on
 q-arms ($n = 42$).
+To test the satellite confound we annotated the 78 mouse flanks with RepeatMasker 4.2.4 and the
+Dfam 4.0 library (\texttt{-species "Mus musculus"}) and took every Satellite-class interval as
+satellite. We masked these intervals with N and repeated the PHR call, graph and arm distance
+matrix on the masked flanks, and we recomputed the contact tables after dropping every contact
+bin at least 25\%, 50\% or 90\% satellite, on the original and on the masked PHRs. Before the
+masked runs we reproduced the published distance matrix and all eight contact tables exactly
+and the published arm-level Mantel values to the fourth decimal
+(\texttt{scripts/mouse/satmask/}).
 
 \subsection*{Pedigree direct-alignment windows}
 

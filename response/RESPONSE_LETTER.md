@@ -360,11 +360,14 @@ New Methods section "Contact controls: partial Mantel and matched duplications".
 > Please report mouse PHR repeat composition, re-run the stage analysis with satellite excluded, and state which mouse ends are centromeric.
 
 **Response.**
-The referee is right on the composition, and we now state it.
-Mouse p-arm flanks are 88% satellite (mean satellite fraction 0.885) against 0.004 on q-arms, and satellite content tracks the sequence axis at r = 0.79.
-In mouse, the similarity that predicts contact is therefore largely similarity of satellite sequence.
-We could not re-run the stage analysis with satellite masked, because the planar contact matrices are not satellite-maskable, and we cannot separate satellite and duplicon contributions.
-The closest test we have is the split by arm type, because the q-arm flanks are nearly satellite-free.
+The referee is right on the composition, and we now state it and re-ran the analysis with satellite excluded.
+We annotated the 78 mouse flanks with RepeatMasker 4.2.4 and the Dfam 4.0 library: satellite covers 95.9% of the p-arm flank sequence (36.95 of 38.54 Mb, mostly major satellite GSAT_MM and minor satellite SYNREP_MM) and 0.14% of the q-arm flank sequence.
+Before any masked run we reproduced the published distance matrix and all eight contact tables exactly, and the published arm-level Mantel values to the fourth decimal.
+Satellite carries most of the shared sequence: with satellite masked before calling, 12 PHRs on 9 arms remain instead of 49 on 27, and only three arm pairs still share sequence (chr7p-chrXq, Jaccard 0.63; chr11q-chrXq, 0.08; chr11q-chr7p, 0.06).
+These three pairs rank first, second and tenth in contact among 35 arm pairs at 20 kb at leptotene and pachytene, and the arm-level Mantel association persists (rho 0.31 to 0.47, p 0.0003 to 0.037 over the four stages, 20 and 50 kb, and contact bins dropped at 25%, 50% or 90% satellite).
+Dropping only the satellite-rich contact bins and keeping the original PHRs also leaves the association positive (rho 0.40 to 0.81 at 20 kb, all p <= 1e-4).
+Similar non-satellite subtelomeres are therefore among the most contacting mouse ends, but three arm pairs cannot resolve stages, so the stage comparison rests on the satellite-rich p-arm ends.
+The split by arm type shows the same, because the q-arm flanks are nearly satellite-free.
 Over pairs of two p-arm PHRs the correlation is 0.285, 0.508, 0.323 and 0.023 from leptotene to diplotene (n = 722), with its maximum at zygotene.
 Over pairs of two q-arm PHRs it is 0.352, 0.338, 0.406 and 0.420 (n = 42), with its maximum at diplotene.
 The zygotene maximum is therefore a feature of the satellite-rich p-arm ends, as the referee says, and we cannot exclude chromocenter clustering as its cause.
@@ -375,7 +378,8 @@ They are the ends of all 19 autosomes and chrX, and the 7 q-arm ends are those o
 We now read the mouse result as proximity between similar subtelomeres at zygotene, which the bouquet or chromocenter clustering of these satellite-rich ends can produce (Results, mouse paragraph).
 
 **Changes.**
-Results "Subtelomere similarity mirrors physical proximity", mouse paragraphs (satellite fraction, r = 0.79, arm-type split).
+Results "Subtelomere similarity mirrors physical proximity", mouse paragraphs (satellite fraction from Dfam 4.0, satellite-masked call and contact tests, arm-type split).
+Methods "Mouse pipeline", satellite annotation, masking and regression check (scripts/mouse/satmask/).
 Abstract (stage wording).
 Discussion, last paragraph (somatic human maps, meiotic data only from mouse).
 Methods "Mouse pipeline", list of centromere-side ends.
@@ -1239,7 +1243,7 @@ Line numbers refer to the files as of 2026-12-03.
 | 100 of 357, 215 of 734, SMD 0.06 and 0.11 | R1-M5 | submission/paper.tex | 1121-1123 |
 | 137 loci, 74, 63 | R1-M5, R1-M9 | submission/paper.tex | 1084-1085 |
 | +0.227, +0.235, +0.154, +0.131, +0.022, +0.049, +0.048, -0.044 | R1-M5 | submission/paper.tex | 368-371 |
-| 88%, 0.885, 0.004, r = 0.79 | R1-M6 | submission/paper.tex | 397-399 |
+| 95.9%, 0.14%, 12 PHRs on 9 arms, 3 arm pairs, ranks 1/2/10 of 35, rho 0.31-0.47, p 0.0003-0.037, rho 0.40-0.81 | R1-M6 | /moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/satmask/{mask/sat.flank.bed,masked_v3,contact_sat0*_maskedphr_v3,mantel} (Mantel rerun by me) | 2026-12-09 |
 | p-p 0.285, 0.508, 0.323, 0.023, n = 722 | R1-M6 | submission/paper.tex | 407-408 |
 | q-q 0.352, 0.338, 0.406, 0.420, n = 42 | R1-M6 | submission/paper.tex | 409-410 |
 | 27 arms, 20 p-arm, 7 q-arm | R1-M6 | response/notes/M6_mouse_satellite.md | 54-55, 192 "(20 p arms, 7 q arms)" |

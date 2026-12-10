@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Satellite mask from a RepeatMasker .out of the mouse 1 Mb trimmed flanks.
-Satellite = RepeatMasker class/family starting with 'Satellite' (major, minor and other satellite families of the library).
+Satellite = RepeatMasker class/family with a '/'-separated part starting with 'Satellite' (major, minor and other satellite families of the library).
 Writes: OUT.flank.bed (flank name, 0-based start, end, repeat name, class), OUT.chrom.bed (Hi-C cooler chromosome:
 B6#1#chrN -> chrN_PATERNAL, CAST#2#chrN -> chrN_MATERNAL, absolute 0-based coordinates; flank name start is 1-based),
 OUT.per_flank.tsv (flank, length, satellite bp, fraction, p/q), OUT.classes.tsv (bp per class over all flanks),
@@ -28,9 +28,10 @@ for i, l in enumerate(open(rmout)):
     if q not in seqs:
         raise SystemExit(f"FATAL RepeatMasker query {q} not in the FASTA (names cut at 50 characters?)")
     cls_bp[cl] += e - s + 1
-    if cl.startswith("Satellite"):
+    if any(t.startswith("Satellite") for t in cl.split("/")):  # Satellite, Satellite/centr, Tandem_Repeat/Satellite (Dfam 4.0 naming)
         iv[q].append((s - 1, e, rep, cl)); nsat += 1
 log(f"{nrec} RepeatMasker records, {nsat} satellite records")
+if nsat == 0: raise SystemExit("FATAL no satellite record: check the class names in the .out")
 def merge(x):
     out = []
     for s, e in sorted(x):
