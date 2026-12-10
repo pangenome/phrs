@@ -310,13 +310,13 @@ or whether they were amplified in place cannot be decided from presence alone.
 
 If the exchange compartment were a distinct population-genetic entity, cross-arm sequence
 sharing should show population differentiation unlike the rest of the genome. It does not.
-% FINAL SET: F_ST from /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/fin.* (scripts/popgen/cross_arm_affinity.py, fst_from_affinity.py, labels data/hprcv2.sample_superpopulation.tsv); PAR1 note response/notes/popgen_final_set_chrXp.md
+% FINAL SET: F_ST from /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/freq754_231x.* (231 individuals, HG00272 and CHM13 excluded at input; baseline fst/genomewide_hprcv2.tsv, scripts/popgen/genomewide_fst_hprcv2.py) (scripts/popgen/cross_arm_affinity.py, fst_from_affinity.py, labels data/hprcv2.sample_superpopulation.tsv); PAR1 note response/notes/popgen_final_set_chrXp.md
 Hudson $F_{ST}$ between AFR and each non-African superpopulation computed on the
 community-restricted arms gives 0.10--0.13 (block-jackknife 95\% CI $-0.02$ to $+0.28$ across five
-arm/community blocks), against matched genome-wide continental values of 0.07--0.15 for the same
-superpopulation labels and the same metric (ratios 0.86--1.47; AFR--EAS +0.134 versus +0.144;
-AFR--EUR +0.129 versus +0.150). Within non-Africa the values are $-0.004$ to $+0.04$, against
-0.04--0.11 genome-wide. Subtelomeric sharing therefore carries the continental structure
+arm/community blocks), against genome-wide values of 0.11--0.15 that we computed with the same
+estimator from 35.4 million biallelic autosomal SNVs of the same 231 individuals (ratios
+0.90--1.15; AFR--EAS +0.134 versus +0.148; AFR--EUR +0.127 versus +0.124). Within non-Africa the
+values are $-0.004$ to $+0.04$, against 0.03--0.10 genome-wide. Subtelomeric sharing therefore carries the continental structure
 expected for these populations rather than a subtelomere-specific signature: the compartment is
 population-stratified like the rest of the genome, and exchange has not homogenised it across
 populations.
@@ -324,9 +324,10 @@ populations.
 The aggregate conceals how uneven that is. Across the five arm/community blocks the AFR-versus-
 non-African values span $+0.03$ to $+0.23$ (s.d.\ 0.09 over 50 arm $\times$ pair estimates):
 some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C6/chr19q $+0.07$), and others are
-as differentiated as any autosomal region (C8/chr16q $+0.23$, C5/chr6p $+0.18$). The AFR--AMR and
-AFR--SAS values lie above the matched baseline and AFR--EAS and AFR--EUR below it, but every jackknife interval
-includes the matched baseline, so we do not read these as differences. The two PAR1 blocks
+as differentiated as any autosomal region (C8/chr16q $+0.23$, C5/chr6p $+0.18$). The AFR--EUR and
+AFR--SAS values lie above the genome-wide value and AFR--AMR and AFR--EAS below it, but every AFR jackknife interval
+includes the genome-wide value, so we do not read these as differences. Within non-Africa, AMR--EAS and EAS--SAS
+lie below their genome-wide values; no pair is more differentiated than the genome. The two PAR1 blocks
 (C15/chrXp and C15/chrYp) do not enter the test: Xp and Yp carry the same sequence, so the
 cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
 does not separate them. Blocks whose arm is more distant from the rest of its community tend to be
@@ -1291,15 +1292,17 @@ Because the default \texttt{cooler balance} filter masks low-coverage bins, whic
 Hudson $F_{ST}$ was computed per arm and per superpopulation pair from the same allele
 frequencies used for the community analyses, restricted to the five arm/community blocks that
 carry the signal, and summarised per pair with a block jackknife over arms (5 blocks) giving a
-95\% interval. Subtelomeric values were compared with matched genome-wide continental Hudson
-$F_{ST}$ for the same five superpopulation labels and the same metric (Bhatia et al.\ 2013,
-\emph{Genome Research} 23:1514, Table 1; Patterson et al.\ 2012, \emph{Genetics} 192:1065). The
-comparison is expressed as a difference and a ratio, and each pair is classified as equivalent,
-elevated or depressed with respect to the matched baseline
-(\texttt{scripts/popgen/matched\_fst\_d\_m6.py}). The baseline is the published genome-wide
-expectation for these labels rather than a cohort-internal window sample; sampling matched
-non-subtelomeric autosomal windows from the phased HPRC v2 VCF is the equivalent-length native
-control and is noted as the remaining step. We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
+95\% interval. We used the 231 individuals present in the HPRC v2 graph (HG00272 was held out of
+the graph by the HPRC) and excluded HG00272 and CHM13 from the subtelomeric analysis at input, so
+that both sides of the comparison use the same individuals. For the genome-wide baseline we took
+the HPRC v2 Minigraph-Cactus CHM13 VCF, kept the 35,395,303 biallelic SNVs on chr1--22 with at
+least two called haplotypes per superpopulation that are polymorphic in the 231 individuals,
+counted alleles per haplotype per superpopulation, and computed Hudson $F_{ST}$ as the ratio of
+averages \cite{subtel_popgen_bhatia2013}, with a delete-one-block jackknife over 582 blocks of
+5 Mb for the 95\% interval (\texttt{scripts/popgen/genomewide\_fst\_hprcv2.py}). The same
+comparison with the genome-wide values computed by the subtelomeric formula, $(H_T-H_S)/H_T$, gives
+the same result: every AFR pair and all non-African pairs except AMR--EAS include the genome-wide
+value. We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
 r2 provides local-ancestry calls (PCLAI) that are released in assembly, CHM13 and GRCh38
 coordinates; in assembly coordinates they cover 83--100\% of the terminal 500 kb of each contig
 we analysed, with window confidence of 885--1000 (lowest at the chr9q end), whereas the same

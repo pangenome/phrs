@@ -39,7 +39,7 @@ Figure numbers in our responses refer to the revised manuscript, and the quoted 
 - We redid the PHR call on a final flank set, repeated it on 5 Mb flanks, varied the stopping rule, the scan length and the number of chromosomes per window, and repeated it without alignments using k-mers.
 - We quantified the two claims that rested on Fig. 1A by eye, the concentration of sharing at chromosome ends against a segmental-duplication density null and the shared positional profile against circular shifts.
 - We separated sequence sharing, exchange and proximity in the Introduction and Discussion, added the comparative frame (great apes, common bean, yeasts, Plasmodium, vertebrates), and related the communities to the D4Z4 characterization of Xiao et al. 2026 and the end-specific telomere lengths of Karimian et al. 2024.
-- We added a population comparison (Hudson F_ST against matched genome-wide values), the cell type of every contact dataset, and the repository README the referees asked for.
+- We added a population comparison (Hudson F_ST against genome-wide values from the same individuals), the cell type of every contact dataset, and the repository README the referees asked for.
 
 ## Referee #1
 
@@ -720,7 +720,9 @@ Methods "Pedigree direct-alignment windows" (pedigree runs and Leiden communitie
 **Response.**
 We added a population-stratified analysis and a descriptive summary.
 The referee's premise is supported: duplications are more often stratified between human populations than deletions (Sudmant et al. 2015, Science 349:aab3761), so we tested whether subtelomeric sharing differs between superpopulations more than the rest of the genome does.
-Hudson F_ST between AFR and each non-African superpopulation, computed on the community-restricted arms, is 0.10 to 0.13 (block-jackknife 95% CI -0.02 to +0.28 across five arm/community blocks), against matched genome-wide continental values of 0.07 to 0.15 for the same superpopulation labels and the same metric (ratios 0.86 to 1.47).
+Hudson F_ST between AFR and each non-African superpopulation, computed on the community-restricted arms, is 0.10 to 0.13 (block-jackknife 95% CI -0.03 to +0.28 across five arm/community blocks), against genome-wide values of 0.11 to 0.15 that we computed with the same estimator from 35.4 million biallelic autosomal SNVs of the same 231 individuals in the HPRC v2 Minigraph-Cactus VCF (ratios 0.90 to 1.15; every AFR interval includes the genome-wide value).
+Within non-Africa the subtelomeric values are -0.004 to +0.04, against 0.03 to 0.10 genome-wide, and no pair is more differentiated than the genome (AMR-EAS and EAS-SAS are less differentiated).
+Both sides use the same 231 individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input.
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
 Across the five blocks the AFR-versus-non-African values span +0.03 to +0.23, with a weak trend towards more differentiation on arms more distant from the rest of their community (r = +0.86 between block-mean within-community Jaccard distance and F_ST, five blocks, P = 0.06), which we do not interpret on five blocks. The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
 In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table).
@@ -728,7 +730,7 @@ Each community holds the same share of the PHRs of every superpopulation, within
 
 **Changes.**
 New Results section "Communities carry ordinary continental population structure".
-Methods "Population differentiation" and label sources cited (1000 Genomes Project Consortium 2015; Lewis et al. 2022).
+Methods "Population differentiation" (genome-wide baseline computed on the same 231 individuals, scripts/popgen/genomewide_fst_hprcv2.py) and label sources cited (1000 Genomes Project Consortium 2015; Lewis et al. 2022).
 Supplementary Table of descriptives [TODO].
 
 ### Minor point 12
@@ -1298,8 +1300,8 @@ Line numbers refer to the files as of 2026-12-03.
 | 92 kb (chrX 10,000-102,000), 46 kb (106,000-152,000) | R1-m8 | response/02_letter_draft_v1.md | 182 |
 | 18 kb, 10 kb interior runs, 131 Mb | R1-m8 | submission/paper.tex | 1384-1386 |
 | 4 of 58, 48 kb of 1,146 kb | R1-m8 | submission/paper.tex, response/02_letter_draft_v1.md | paper 1382-1386, draft 190 |
-| F_ST 0.10-0.13, -0.02 to +0.28, 0.07-0.15, 0.86-1.47, five blocks | R1-m11 | popgen_final33/fst/freq754.matched.tsv (moosefs) | 2026-12-09 |
-| +0.03 to +0.23, r = +0.86, P = 0.06, PAR1 0.90-1.12 | R1-m11 | popgen_final33/fst/freq754.blocks.tsv + freq754.log (moosefs), response/notes/popgen_final_set_chrXp.md | 2026-12-09 |
+| F_ST 0.10-0.13, -0.03 to +0.28, 0.11-0.15, 0.90-1.15, -0.004 to +0.04, 0.03-0.10, five blocks, 231 individuals, 35.4 M SNVs | R1-m11 | popgen_final33/fst/freq754_231x.matched_hprcv2.tsv + genomewide_hprcv2.tsv (moosefs) | 2026-12-09 |
+| +0.03 to +0.23, r = +0.86, P = 0.06, PAR1 0.90-1.12 | R1-m11 | popgen_final33/fst/freq754_231x.blocks.tsv + freq754_231x.log (moosefs), response/notes/popgen_final_set_chrXp.md | 2026-12-09 |
 | 41 arms, 105 kb median per superpopulation | R1-m11 | response/notes/D1_superpopulation_descriptives.md | 77-78 |
 | 25 (2-82, 357), 20 (1-77, 355) | R1-m12, R5-L152 | submission/paper.tex | 216-217 |
 | 21 arrays, seven individuals, 17 | R1-m12 | submission/paper.tex | 219-220 |
