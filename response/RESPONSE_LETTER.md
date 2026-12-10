@@ -731,7 +731,7 @@ Each community holds the same share of the PHRs of every superpopulation, within
 **Changes.**
 New Results section "Communities carry ordinary continental population structure".
 Methods "Population differentiation" (genome-wide baseline computed on the same 231 individuals, scripts/popgen/genomewide_fst_hprcv2.py) and label sources cited (1000 Genomes Project Consortium 2015; Lewis et al. 2022).
-Supplementary Table of descriptives [TODO].
+Supplementary Tables of descriptives per superpopulation (data/hprcv2.phr_superpop_descriptives.tsv) and community shares per superpopulation (data/hprcv2.phr_superpop_community_shares.tsv).
 
 ### Minor point 12
 
