@@ -744,7 +744,7 @@ Supplementary Tables of descriptives per superpopulation (data/hprcv2.phr_superp
 
 **Response.**
 *Xiao et al. 2026.*
-Gene annotation transferred to each assembly places a median of 25 DUX4/DUX4L copies on 4q (range 2 to 82, 357 haplotypes) and 20 on 10q (range 1 to 77, 355 haplotypes), in line with D4Z4 array sizes on complete chromosome 4 assemblies [FINAL SET].
+Gene annotation transferred to each assembly places a median of 25 DUX4/DUX4L copies on 4q (range 2 to 82, 354 haplotypes) and 20 on 10q (range 1 to 77, 351 haplotypes), in line with D4Z4 array sizes on complete chromosome 4 assemblies [FINAL SET].
 For 21 arrays in seven individuals whose complete arrays Xiao et al. also counted on spanning nanopore reads, the two counts agree within one unit in 17.
 The read-level analysis of Xiao et al. further resolves the 4qA, 4qB, 10qA and 10qB haplotypes and in-cis duplications of the distal subtelomere on both arms, which we cite.
 
@@ -1072,7 +1072,7 @@ Methods "Alignment, implicit pangenome graph and PHR detection".
 
 **Response.**
 The referee is right that the result depends on the assembly.
-Across the HPRC haplotypes, gene annotation transferred to each assembly places a median of 25 DUX4/DUX4L copies on 4q (range 2 to 82, 357 haplotypes) and 20 on 10q (range 1 to 77, 355 haplotypes) [FINAL SET].
+Across the HPRC haplotypes, gene annotation transferred to each assembly places a median of 25 DUX4/DUX4L copies on 4q (range 2 to 82, 354 haplotypes) and 20 on 10q (range 1 to 77, 351 haplotypes) [FINAL SET].
 CHM13 carries 34 copies on each of 4q and 10q, above both medians.
 The zygotic genome activation terms rest on DUX4 copies alone, so their strength follows the array length of the reference, and an assembly with short arrays would carry the same terms on fewer copies.
 In CHM13, 65 of the 189 annotated PHR copies carry zygotic genome activation.
@@ -1116,7 +1116,7 @@ Discussion, last paragraph.
 
 **Response.**
 We did not filter on similarity or contact.
-The 15,668 PHRs are called across 465 assemblies, whereas a contact map holds only its own sample, so we form pairs within one genome [FINAL SET].
+The 15,641 PHRs are called across 465 assemblies, whereas a contact map holds only its own sample, so we form pairs within one genome [FINAL SET].
 In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 3A.
 We now state this in Methods.
 
@@ -1192,7 +1192,7 @@ Line numbers refer to the files as of 2026-12-03.
 | 419 targets, 22 to 1 | R1-M8 | response/notes/mash_vs_alignment_phrs_communities.md | 27 "reran wfmash with `-F 0.01` for the 419 X and Y p-arm targets ... Xp PHRs within 50 kb go from 22 to 1" |
 | 18,827 windows | R1-M1, R1-m12 | submission/paper.tex | 419 "the 18,827 telomere-anchored windows", 658 |
 | 0.89% vs 0.15% | R1-M1 | submission/paper.tex | 421-422 "median 0.89\% against 0.15\%" |
-| ratio 1.0, 3.3-3.5, 7-27 | R1-M1 | submission/paper.tex | 424-425 |
+| ratio 1.0, 3.3-3.7, 7-27 | R1-M1 | response/notes/community_freq754_impact.md (freq754 partition) | 2026-12-09 |
 | 1.2-2.3 within 16 kb, 6.6 at 200-500 kb | R1-M1 | submission/paper.tex | 426-427 |
 | 24 families, 20 haplotypes, seven PAR families | R1-M1 | submission/paper.tex | 432-434 |
 | 124 arms control | R1-M1 | submission/paper.tex | 970-971 "for all 124 arms tested" |
@@ -1308,7 +1308,7 @@ Line numbers refer to the files as of 2026-12-03.
 | F_ST 0.10-0.13, -0.03 to +0.28, 0.11-0.15, 0.90-1.15, -0.004 to +0.04, 0.03-0.10, five blocks, 231 individuals, 35.4 M SNVs | R1-m11 | popgen_final33/fst/freq754_231x.matched_hprcv2.tsv + genomewide_hprcv2.tsv (moosefs) | 2026-12-09 |
 | +0.03 to +0.23, r = +0.86, P = 0.06, PAR1 0.90-1.12 | R1-m11 | popgen_final33/fst/freq754_231x.blocks.tsv + freq754_231x.log (moosefs), response/notes/popgen_final_set_chrXp.md | 2026-12-09 |
 | 41 arms, 105 kb median per superpopulation | R1-m11 | response/notes/D1_superpopulation_descriptives.md | 77-78 |
-| 25 (2-82, 357), 20 (1-77, 355) | R1-m12, R5-L152 | submission/paper.tex | 216-217 |
+| 25 (2-82, 354), 20 (1-77, 351) | R1-m12, R5-L152 | scripts/cladistics/dux4_copies_per_window.tsv without the 33 ends of pggb_final33/remove33.txt (moosefs), CHM13 included | 2026-12-10 |
 | 21 arrays, seven individuals, 17 | R1-m12 | submission/paper.tex | 219-220 |
 | 12p and 17p first and fourth of 39, 23rd to 32nd | R1-m12 | submission/paper.tex | 658-660 |
 | ρ = 0.34, 36 ends, p = 0.04, ρ = 0.03 | R1-m12 | submission/paper.tex | 663-665 |
