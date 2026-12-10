@@ -366,6 +366,7 @@ Before any masked run we reproduced the published distance matrix and all eight 
 Satellite carries most of the shared sequence: with satellite masked before calling, 12 PHRs on 9 arms remain instead of 49 on 27, and only three arm pairs still share sequence (chr7p-chrXq, Jaccard 0.63; chr11q-chrXq, 0.08; chr11q-chr7p, 0.06).
 These three pairs rank first, second and tenth in contact among 35 arm pairs at 20 kb at leptotene and pachytene, and the arm-level Mantel association persists (rho 0.31 to 0.47, p 0.0003 to 0.037 over the four stages, 20 and 50 kb, and contact bins dropped at 25%, 50% or 90% satellite).
 Dropping only the satellite-rich contact bins and keeping the original PHRs also leaves the association positive (rho 0.40 to 0.81 at 20 kb, all p <= 1e-4).
+On the same 318 arm pairs, the association is 0.39, 0.57, 0.62 and 0.34 (leptotene to diplotene) with all contact bins and 0.80, 0.81, 0.79 and 0.80 without the bins that are at least half satellite, so contacts measured on satellite weaken the association rather than create it.
 Similar non-satellite subtelomeres are therefore among the most contacting mouse ends, but three arm pairs cannot resolve stages, so the stage comparison rests on the satellite-rich p-arm ends.
 The split by arm type shows the same, because the q-arm flanks are nearly satellite-free.
 Over pairs of two p-arm PHRs the correlation is 0.285, 0.508, 0.323 and 0.023 from leptotene to diplotene (n = 722), with its maximum at zygotene.
