@@ -7,7 +7,8 @@ superpopulation of each sequence from LABELS (CHM13 = EUR as in the R script), 2
 pair; per-pair mean and leave-one-block-out jackknife 95% interval (matched_fst_d_m6.block_jackknife_ci); comparison with
 the published genome-wide values (matched_fst_d_m6.PUBLISHED_FST_1000G_HGDP). Per block: mean AFR-vs-non-African F_ST and
 mean arm-level Jaccard distance between the block arm and the other arms of its community (ARM_DIST), and their Pearson r.
-usage: fst_from_affinity.py AFFINITY_TSV LABELS_TSV ARM_DIST_TSV SEED OUT_PREFIX [SAMPLE=SUPERPOP ...]"""
+SAMPLE=DROP removes that sample's sequences from every count (the affinity of the other sequences is unchanged).
+usage: fst_from_affinity.py AFFINITY_TSV LABELS_TSV ARM_DIST_TSV SEED OUT_PREFIX [SAMPLE=SUPERPOP|DROP ...]"""
 import collections, csv, itertools, math, re, statistics as st, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -24,6 +25,11 @@ for o in sys.argv[6:]:
 rows = list(csv.DictReader(open(aff), delimiter="\t"))
 miss = sorted({r["sample"] for r in rows} - set(lab))
 if miss: sys.exit(f"FATAL samples without a superpopulation: {miss}")
+drop = {s for s, p in lab.items() if p == "DROP"}
+if drop:
+    if drop - {r["sample"] for r in rows}: sys.exit(f"FATAL DROP samples not in the affinity table: {sorted(drop - {r['sample'] for r in rows})}")
+    n0 = len(rows); rows = [r for r in rows if r["sample"] not in drop]
+    log(f"dropped {n0 - len(rows)} sequences of {len(drop)} samples ({', '.join(sorted(drop))}): {len(rows)} sequences, {len({r['sample'] for r in rows})} samples left")
 blk = collections.defaultdict(lambda: {"cross": collections.Counter(), "self": collections.Counter(), "n": 0})
 for r in rows:
     b = blk[(r["community"], r["own_arm"])]; b["n"] += 1; b["cross" if r["cross"] == "1" else "self"][lab[r["sample"]]] += 1
