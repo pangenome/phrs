@@ -126,5 +126,6 @@ The size of rho changes with the contact threshold (all arm pairs, 20 kb: 0.40 t
 
 ## Open
 
-A per-arm-pair check of why rho rises when satellite bins are dropped at 0.5 and 0.9 (number of remaining bins per arm pair, which arm pairs move) is not done.
+Partial check (2026-12-10): on the same 318 arm pairs kept at threshold 0.5 (20 kb), Mantel with the unmasked contact gives 0.388/0.566/0.621/0.335 and with the satellite-dropped contact 0.804/0.807/0.790/0.801 (leptotene to diplotene, 2,000 permutations, seed 20260518), so the rise comes from the contact values of the same arm pairs, not from dropping 26 arm pairs.
+Which bins or arm pairs move the contact values is not tested.
 The difference between the rebuilt and the published pggb graph is not explained.
