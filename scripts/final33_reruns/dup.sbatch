@@ -28,7 +28,8 @@ trap 'rc=$?; rm -rf $W; echo "exit status $rc"' EXIT
 cd $R/repo
 t0=$(date +%s)
 TMPDIR=$W/tmp $TIME -v $PY scripts/cladistics/duplicon_monophyly.py --families-tsv scripts/cladistics/duplicon_families_pangenome.tsv --ref-max 4000 \
-  $EX --workscratch $W/work --msa-dir $W/out/msa --out-tsv $W/out/duplicon_monophyly.tsv --out-json $W/out/duplicon_monophyly_pangenome.json > $W/out/run.log 2>&1
+  $EX --workscratch $W/work --msa-dir $W/out/msa --out-tsv $W/out/duplicon_monophyly.tsv --out-json $W/out/duplicon_monophyly_pangenome.json > $R/logs/dup.$MODE.$SLURM_JOB_ID.run.log 2>&1 || { rc=$?; log "ERROR duplicon_monophyly.py exit $rc, last lines:"; tail -40 $R/logs/dup.$MODE.$SLURM_JOB_ID.run.log; exit $rc; }
+cp $R/logs/dup.$MODE.$SLURM_JOB_ID.run.log $W/out/run.log
 log "duplicon_monophyly.py $(( $(date +%s) - t0 )) s; $(awk '/FAILED/ {n++} END {print n + 0}' $W/out/run.log) failed families; $(grep 'Maximum resident' $W/out/run.log)"
 mkdir -p $OUT.part && cp -r $W/out/* $OUT.part/ && mv $OUT.part $OUT
 log "done: $(ls $OUT | tr '\n' ' ')"
