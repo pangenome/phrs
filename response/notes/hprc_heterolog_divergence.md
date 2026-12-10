@@ -363,3 +363,13 @@ The figure `heterolog_scope.pdf/.png` was regenerated from the final run: panel 
 (a smooth allelic ECDF with a real shoulder), panel E plots only inter-chromosomal partners with the
 allelic baseline and the per-end median marked, and panel C shows only communities with >= 3 internal
 pairs (C11 0.49x, C3 0.59x, C6 0.80x, C5 0.93x, C7 0.97x).
+
+## Regression of the published run (2026-12-10)
+
+We reran hprc_heterolog_divergence.py (same code apart from a --pafdir option) on local copies of the same 18,827 March PAFs (job 2985168, octopus02).
+The rerun counts 189,950,613 records against 189,770,640 in the published /moosefs/erikg/phrs_tmp/hprc_het_final.json (2026-11-02), 179,973 more (0.09%).
+All 721 arm pairs are present in both, 222 differ in record count and none has fewer records in the rerun (44,328 more records in 12 allelic self-pairs, 135,645 in 210 heterologous pairs).
+The per-pair medians and quartiles differ by at most 0.0001 (one bin) and d_sub by at most 2.4e-5, and the allelic and paralogous medians are unchanged.
+The 500 kb PAF set passed a full integrity scan on 2026-12-08 (0 problems in 372.9 million records), and all files date from 2026-03-20/21, so the files did not change.
+The published run used a reader that silently stopped a file at a read error, so we cannot recover which reads it lost or why.
+We replaced that reader in both divergence scripts with one that fails on any unreadable file (commit 0316783), and the final-set rerun uses it.
