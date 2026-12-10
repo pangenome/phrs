@@ -7,13 +7,14 @@ distance to the sequences of each other arm of the community, nearest other arm 
 arm order on ties, as the R loop), affinity = own / max(nearest, 1e-6), and the sequence is cross-arm when affinity > 1.0.
 Output: every sequence of a multi-arm community with its affinity (column cross = 1 when > 1.0), sample = text before the
 first '#'.
-usage: cross_arm_affinity.py SIMILARITY_TSV_GZ ARM_COMMUNITIES_TSV OUT_TSV"""
+EXCLUDE (optional, comma-separated samples) removes those samples' sequences before any distance is read.
+usage: cross_arm_affinity.py SIMILARITY_TSV_GZ ARM_COMMUNITIES_TSV OUT_TSV [EXCLUDE]"""
 import collections, gzip, math, re, sys, time
 from array import array
 
-sim, comm_path, out = sys.argv[1:4]
+sim, comm_path, out = sys.argv[1:4]; excl = set(sys.argv[4].split(",")) if len(sys.argv) > 4 else set()
 log = lambda *m: print(time.strftime("%Y-%m-%d %H:%M:%S %Z"), *m, file=sys.stderr, flush=True)
-log(f"inputs: similarity {sim}, communities {comm_path}, out {out}")
+log(f"inputs: similarity {sim}, communities {comm_path}, out {out}, excluded samples {sorted(excl)}")
 arm_comm, comm_arms = {}, collections.defaultdict(list)
 for l in open(comm_path).read().splitlines()[1:]:
     a, c = l.split("\t"); a = re.sub(r"_(p|q)$", r"_\1arm", a); arm_comm[a] = c; comm_arms[c].append(a)
@@ -34,6 +35,10 @@ with gzip.open(sim, "rt") as f:
         a = l.split("\t", 1)[0]; rows += 1
         if a not in seen: seen.add(a); names.append(a)
 log(f"pass 1: {rows:,} rows, {len(names)} sequences in group.a ({time.time() - t0:.0f} s)")
+if excl:
+    n0 = len(names); names = [n for n in names if n.split("#")[0] not in excl]
+    if n0 - len(names) == 0: sys.exit(f"FATAL no sequence of {sorted(excl)} in group.a")
+    log(f"excluded {n0 - len(names)} sequences of {sorted(excl)}: {len(names)} left")
 idx = {}
 for n in names:
     c = arm_comm.get(arm_of(n))
