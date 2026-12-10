@@ -117,19 +117,9 @@ def parse_cigar(cg):
 
 
 def _lines(path):
-    try:
-        with gzip.open(path, "rt", errors="replace") as fh:
-            for line in fh:
-                yield line
-        return
-    except (OSError, EOFError, gzip.BadGzipFile):
-        pass
-    try:
-        with open(path, "rt", errors="replace") as fh:
-            for line in fh:
-                yield line
-    except OSError:
-        return
+    """Yield lines of a gzipped PAF. A truncated or unreadable file raises (see hprc_heterolog_divergence.py)."""
+    with gzip.open(path, "rt") as fh:
+        yield from fh
 
 
 def process(path):

@@ -76,20 +76,11 @@ def binof(d):
 
 
 def _lines(path):
-    """Yield lines, tolerating plain-text or truncated gzip files."""
-    try:
-        with gzip.open(path, "rt", errors="replace") as fh:
-            for line in fh:
-                yield line
-        return
-    except (OSError, EOFError, gzip.BadGzipFile):
-        pass
-    try:
-        with open(path, "rt", errors="replace") as fh:
-            for line in fh:
-                yield line
-    except OSError:
-        return
+    """Yield lines of a gzipped PAF. A truncated or unreadable file raises: the published 2026-11-02 run used a
+    reader that silently stopped at read errors and counted 189,770,640 records where a full read of the same
+    18,827 files gives 189,950,613 (final33_reruns regression, 2026-12-10)."""
+    with gzip.open(path, "rt") as fh:
+        yield from fh
 
 
 def process(path):
