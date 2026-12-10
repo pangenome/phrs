@@ -2255,6 +2255,8 @@ def main():
     ap.add_argument("--ref-max", type=int, default=REF_MAX, help="clip the reference frame to this many bp")
     ap.add_argument("--min-ref-cov", type=float, default=MIN_REF_COV,
                     help="drop alignments covering less than this fraction of the reference (partial copies)")
+    ap.add_argument("--exclude", default=None, help="file of window names (e.g. pggb_final33/remove33.txt); their "
+                    "(sample, haplotype, arm) is dropped from the copy and flank substrates before sampling")
     ap.add_argument("--families-tsv", default=None,
                     help="replace the built-in families: TSV with label, comm, chrom, start, end, arms (comma), note")
     args = ap.parse_args()
@@ -2317,6 +2319,19 @@ def main():
     comms = load_communities()
     copies_sub = Substrate(COPIES_FA, "copies")
     flank_sub = Substrate(FLANK_FA, "flanks")
+    if args.exclude:
+        names = open(args.exclude).read().split()
+        drop = {parse_window_name(n)[:3] for n in names}
+        report["inputs"]["exclude"] = dict(path=args.exclude, n_names=len(names), dropped={})
+        for sub in (copies_sub, flank_sub):
+            n0 = sum(len(v) for v in sub.by_arm.values())
+            for arm in sub.by_arm:
+                sub.by_arm[arm] = [r for r in sub.by_arm[arm] if (r[0], r[1], arm) not in drop]
+            n1 = sum(len(v) for v in sub.by_arm.values())
+            report["inputs"]["exclude"]["dropped"][sub.tag] = n0 - n1
+            log("exclude %s: %d of %d names, dropped %d %s windows (%d kept)" % (args.exclude, len(drop), len(names), n0 - n1, sub.tag, n1))
+        if report["inputs"]["exclude"]["dropped"]["copies"] != len(drop):
+            die("exclude: %d keys but %d copy windows dropped" % (len(drop), report["inputs"]["exclude"]["dropped"]["copies"]))
     report["inputs"]["copies_fasta"]["arms"] = {
         k: len(v) for k, v in sorted(copies_sub.by_arm.items())}
     log("loaded substrates: %d copy windows, %d flank windows, %d labelled haplotypes"

@@ -193,10 +193,11 @@ def main():
     ap.add_argument("--workers", type=int, default=14)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--out", default="scripts/ci/telomere_distance_profile")
+    ap.add_argument("--pafdir", default=PAFDIR, help="directory of target-centric *.paf.gz (default: the March all-vs-all)")
     global OUT
     a = ap.parse_args()
     OUT = a.out
-    files = sorted(glob.glob(os.path.join(PAFDIR, "*.paf.gz")))
+    files = sorted(glob.glob(os.path.join(a.pafdir, "*.paf.gz")))
     if a.limit:
         import random
         random.seed(11)
