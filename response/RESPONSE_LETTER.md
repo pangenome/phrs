@@ -472,7 +472,7 @@ We therefore also repeated the PHR call without alignments, which uses none of t
 We sketched every 5 kb window of every flank with mash and counted another flank as sharing the window when one of its windows lay within a mash distance of 0.05, with the same window and stopping rules.
 Of the 18,794 flanks, both calls find a PHR in 15,641, the k-mer call alone in 413 and the alignment call alone in none.
 The k-mer PHRs lie on the same 41 arms, plus 5 to 10 kb next to the telomere on 371 chr8q flanks, whose telomeric windows match flanks of chr9, chr16 and chr3, and 10 kb on one chr5p flank.
-In a mash screen of all 19,195 flanks against each CHM13 chromosome, chr3p ranks last of 48 arms in sharing with another chromosome, chr14q, chr11q, chr2p, chr18q and chr5p rank 41 to 47, and chr8q ranks 31 [FINAL SET].
+In a mash screen of the 18,794 flanks against each CHM13 chromosome, chr3p ranks last of 48 arms in sharing with another chromosome, chr14q, chr11q, chr2p, chr18q and chr5p rank 41 to 47, and chr8q ranks 31.
 We compared the PHRs with the Ambrosini duplicon annotation (Additional data file 3 of Ambrosini et al. 2007, 1,151 modules and 2,045 aligned duplicons, BLAST at 90% identity or more on repeat-masked 500 kb subtelomere assemblies).
 For each of the 40 ends that the annotation covers outside the pseudoautosomal regions, we measured the sequence that has a duplicon on another subtelomere and the extent of that sequence from the telomere.
 At 95% identity, the identity of our call, 30 ends carry both shared duplicons (3 kb or more) and PHRs, 6 carry neither (2p, 3p, 5p, 8q, 11q and 14q, all PHR-free in our call), no end carries shared duplicons without PHRs, and 4 carry PHRs without shared duplicons (7q, 12q, 13q and 20p).
@@ -1270,7 +1270,7 @@ Line numbers refer to the files as of 2026-12-03.
 | 3, 6, 15 chromosomes, 40, 38, 37 arms, 14,343, 13,372, 10,010 | R1-M8, R3-M6, R5-L86 | scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv | 2026-12-09 |
 | mash distance 0.05, 18,794 flanks, 15,641, 413, none | R1-M8, R3-M6, R5-L86 | submission/paper.tex; flank5mb/kmer/kfinal33/run/call.tsv (moosefs, 2978589, 2026-12-11) | 1204-1214 |
 | 371 chr8q flanks, chr9, chr16, chr3, one chr5p flank | R1-M8, R1-m4, R3-M6 | submission/paper.tex | 1149-1151 |
-| 19,195 flanks, chr3p last of 48 | R1-M8 | submission/paper.tex | 1129, 1136-1137 |
+| 18,794 flanks, chr3p last of 48 | R1-M8 | final33_reruns/mash_screen (scripts/final33_reruns/mash_screen_chm13.sbatch, mash_screen_summary.py) | submission/paper.tex 1193-1200 |
 | 404, 215, 189 | R1-M9 | submission/paper.tex | 252-254 |
 | 40 families, 143 copies from eight | R1-M9 | submission/paper.tex | 255 |
 | 124 of 211, none of 211 | R1-M9 | submission/paper.tex | 256-258 |

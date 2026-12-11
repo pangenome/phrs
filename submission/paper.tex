@@ -1190,13 +1190,13 @@ reported per dataset with a bootstrap interval over pairs.
 \subsection*{Alignment-free check of PHR calling}
 
 Because the PHR definition depends on five alignment parameters, we also asked whether sharing is
-detectable without alignments at all. We sketched all 19,195 telomere-anchored 500 kb flanks with
-\texttt{mash} ($k=21$, 100,000 hashes) and screened each flank against each of the 25 CHM13 chromosomes
+detectable without alignments at all. We sketched the 18,794 telomere-anchored 500 kb flanks of the final set with
+\texttt{mash} ($k=21$, 100,000 hashes) and screened each flank against each of the 25 CHM13 v2.0 sequences (telomeric repeats trimmed)
 supplied as sequence, so that the reference k-mer set is complete rather than sketched; the screen reports
 the fraction of a flank's sampled k-mers present in each chromosome. A flank's own chromosome accounts for
-a median 0.972 of its k-mers and its best other chromosome for 0.207, and only 4.4\% of flanks match
+a median 0.972 of its k-mers and its best other chromosome for 0.206, and only 4.3\% of flanks match
 another chromosome better than their own. The most shared ends are the obligate ones (chrYp 0.943,
-chr22p 0.909, chr13p 0.906, chr15p 0.904, chr14p 0.893, chr21p 0.878) followed by chr3q at 0.461, and the
+chr13p 0.916, chr22p 0.912, chr15p 0.904, chr14p 0.892, chr21p 0.881) followed by chr3q at 0.461, and the
 seven arms on which the alignment caller found no sharing rank low on the same list: chr3p last of 48,
 then chr14q, chr11q, chr2p, chr18q and chr5p at ranks 41 to 47, and chr8q at rank 31. Grouping the arms by \texttt{mash} distance alone
 recovers the sequence communities: all ten closest arm pairs are within-community, and within-community

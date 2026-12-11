@@ -1,0 +1,3 @@
+set	flanks	own_median	best_other_median	best_other_q75	other_gt_own	other_gt_own_pct
+all	18827	0.972	0.206	0.362	809	4.3
+final	18794	0.972	0.206	0.362	805	4.3
