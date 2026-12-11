@@ -1,12 +1,31 @@
 # Source Data
 
-One spreadsheet per figure, one sheet per panel, as the journal asks.
+One spreadsheet per figure, one sheet per panel, as the journal asks. Each sheet holds the values drawn in the panel,
+after the same filters, ordering and transforms as the figure generator (`submission/scripts/figures/README.md`).
+Run every script from the repo root; each logs its inputs and rows kept and dropped, and checks the caption numbers.
 
 | file | sheets | written by |
 |---|---|---|
+| `Source_Data_Fig1.xlsx` | Fig1a (31,185 CHM13 100 kb windows with partner counts, the region track and the three inset matrices), Fig1b (PHR length bins per arm) | `submission/scripts/source_data/make_source_data_fig1.py` |
+| `Source_Data_Fig2.xlsx` | Fig2a (one row per graph node: both end coordinates as drawn, community, colour), Fig2b (similarity matrix in tree and community order, dendrogram, community bands) | `submission/scripts/source_data/make_source_data_fig2.py` |
+| `Source_Data_Fig3.xlsx` | Fig3a (2,830 HG002 Pore-C PHR pairs), Fig3b (77 x 77 matrix in drawn order, community blocks), Fig3c (1,135 zygotene pairs), Fig3c_trajectory | `submission/scripts/source_data/make_source_data_fig3.py` |
 | `Source_Data_Fig4.xlsx` | Fig4a (community ratios), Fig4b (cumulative divergence), Fig4c (per-arm ratio curves) and Fig4c_median, Fig4d (tip order and arm of every copy in the four trees) | `paper_prep/figures/fig5_concerted/figure_fig5_concerted.py` |
+| `Source_Data_ED1.xlsx` | ED1a (CHM13 Hi-C, 688 pairs), ED1b (HG002 Hi-C, 2,830), ED1c (HG002 CiFi, 2,757) | `submission/scripts/source_data/make_source_data_ed1.py` |
+| `Source_Data_ED2.xlsx` | ED2 (6 functional classes x 48 chromosome ends in drawn order, community row) | `submission/scripts/source_data/make_source_data_ed2.py` |
+| `Source_Data_ED3.xlsx` | ED3 (one row per 25 kb tile of the 12 drawn ends, partner arm, community, aligned bp, drawn labels) | `submission/scripts/source_data/make_source_data_ed3.py` |
+| `Source_Data_ED4.xlsx` | ED4a-ED4d | `submission/scripts/source_data/make_source_data_ed4.py` |
+| `Source_Data_ED5.xlsx` | ED5a (per-arm curves and median), ED5b (the 350 drawn end curves and community medians), ED5c and ED5c_box | `submission/scripts/source_data/make_source_data_ed5.py` |
 | `Source_Data_ED6.xlsx` | ED6B: 2 kb windows of panel B (released and corrected assemblies); ED6C: the 23 drawn non-homologous runs | `submission/scripts/make_pedigree_source_data.py` (on 2026-12-11 we renamed the file and sheets from ED7 to ED6 with identical cells, and removed the ED7D sheets of the deleted candidate panel and the dot-plot file of the deleted pairwise-alignment figure) |
+| `Source_Data_ED7.xlsx` | ED7 (tip order and arm of every copy, 25 trees), ED7_trees (per-tree counts and Newick topology) | `submission/scripts/source_data/make_source_data_ed7.py` |
+| `Source_Data_ED8.xlsx` | ED8a-c (browser window, PHR interval, partner chromosomes and UCSC position of each screenshot) | `submission/scripts/source_data/make_source_data_ed8.py` |
 
 ED6A is the pedigree drawing and has no data. The grey same-chromosome chains of ED6C come from
 `data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz`.
-Source Data for the other figures are not assembled yet.
+
+Inputs outside the repo (on `/moosefs`, read with `--json`; we built the sheets on 2026-12-11 from local copies with these sha256):
+
+| figure | input | sha256 |
+|---|---|---|
+| ED4 | `/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/hprc_het.json` | `64dc4ea7fc679456983afaac665732659709fb53cb04ddc3e61b772cfd02f40a` |
+| ED5 | `/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/telomere_end_curves.json` | `024b404df12c0795f66bac0bcfe1636b6e130552c81abc8ca8e7f30a6bb23a03` |
+| ED7 | `/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json` | `200e72bbee8b55867d2404d9065294728fa0554a25d166e4d62651d2bfc9d83c` |
