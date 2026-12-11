@@ -24,7 +24,7 @@ We excluded 33 chromosome ends with assembly errors at the telomere join, where 
 We also reran wfmash with `-F 0.01` on all targets, because the default minimizer frequency filter dropped the DXYS20 array on Xp.
 Every number that depends on the PHR set carries the tag [FINAL SET], and we will update it before submission.
 Items we have not yet written into the manuscript carry [TODO].
-Figure numbers in our responses refer to the revised manuscript, and the quoted comments keep the submitted numbers: submitted Fig. 3 (browser views) is now Extended Data Fig. 9, Fig. 4 (contacts) is Fig. 3, Fig. 5 (pedigree) is Extended Data Fig. 7, and the new Fig. 4 shows concerted evolution.
+Figure numbers in our responses refer to the revised manuscript, and the quoted comments keep the submitted numbers: submitted Fig. 3 (browser views) is now Extended Data Fig. 8, Fig. 4 (contacts) is Fig. 3, Fig. 5 (pedigree) is Extended Data Fig. 6, and the new Fig. 4 shows concerted evolution.
 
 ## Summary of the main changes
 
@@ -124,7 +124,7 @@ We kept "concerted" in the title because we now test it (minor point 13).
 
 **Changes.**
 New Results section "Non-homologous ends are homogenized, most strongly near the telomere".
-New Fig. 4a-c, Extended Data Fig. 5 (allelic, paralogous and community-level divergence), Extended Data Fig. 6 (ratio against distance from the telomere), Extended Data Fig. 8 (copy trees), Extended Data Tables 1 and 2.
+New Fig. 4a-c, Extended Data Fig. 4 (allelic, paralogous and community-level divergence), Extended Data Fig. 5 (ratio against distance from the telomere), Extended Data Fig. 7 (copy trees), Extended Data Tables 1 and 2.
 New Methods section "Tests of homogenization" (allelic and paralogous divergence, duplicon trees, gene conversion).
 Discussion, paragraph on the ratio of genealogical depths R.
 
@@ -199,7 +199,7 @@ All three of the referee's concerns were correct.
   Every scan now aligns the transmitted haplotype to both haplotypes of the transmitting parent.
   At the former candidate we went further, because the set of candidates that reaches the aligner can create or remove a call.
   - We offered every competing paternal end at once, in one all-against-all alignment, with a seed-frequency threshold high enough to filter nothing.
-  - We scored each candidate with IMPG graph dice over the 20 kb tract (Extended Data Fig. 7D).
+  - We scored each candidate with IMPG graph dice over the 20 kb tract (Methods).
 
 | candidate (corrected assemblies, plus the released chr9q) | graph dice to the paternal chr9q of PAN027 (mother), across the tract |
 |---|---|
@@ -210,14 +210,14 @@ All three of the referee's concerns were correct.
 
   The homologue wins.
   The difference between chr3q and the homologue is 0.15% in graph dice.
-  That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.52% divergent (Extended Data Fig. 5e).
+  That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.52% divergent (Extended Data Fig. 4e).
 
   The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence at all.
-  A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself, and we now present it as Extended Data Fig. 7D, next to the pedigree analysis it belongs to. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
-  The pedigree figure moved to Extended Data Fig. 7, as a worked example of an assembly error that mimics an exchange.
+  A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
+  The pedigree figure moved to Extended Data Fig. 6, as a worked example of an assembly error that mimics an exchange.
 - A genome-wide distribution of identity margins.
   We no longer call a donor from a margin, and no candidate remains to locate on such a distribution.
-  - We show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 7B).
+  - We show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6B).
   - We list every run of the final scan with its mean same-chromosome and non-homologous identity (`supporting_material/Fig5_pedigree_runs.tsv`).
 - A false-positive estimate from permuted parent-child pairs.
   We ran the same scan, with the same parameters, on the two permuted pairs that this family allows, the paternal haplotype of PAN027 (mother) against PAN010 (grandmother), and her maternal haplotype against PAN011 (grandfather).
@@ -241,8 +241,7 @@ All three of the referee's concerns were correct.
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", rewritten as a direct test with a negative result.
 Abstract, last sentences.
-Extended Data Fig. 7D (competitive similarity test).
-Extended Data Fig. 4 (pairwise alignments at the former candidate locus, with the released and corrected chr9q) and Extended Data Fig. 7 (pedigree, released and corrected windows across the former tract, paternal scan on the corrected assemblies).
+Extended Data Fig. 6 (pedigree, released and corrected windows across the former tract, paternal scan on the corrected assemblies).
 Methods "Pedigree direct-alignment windows" (assembly correction, transmission scan, "Why a margin alone cannot identify a donor here", competitive similarity test, chromosome-copy assignment, runs and Leiden communities, assembly quality of the runs).
 Data availability (list of corrections and the rebuild script).
 
@@ -583,7 +582,7 @@ Discussion, new paragraph "Exchange between non-homologous chromosome ends is no
 **Response.**
 We added a scope statement at the end of the Introduction.
 PHR calling, the sequence communities, population structure and the tests of homogenization compare the 465 assemblies with one another, without a reference.
-CHM13 is the coordinate system of the genome-wide survey (Fig. 1A) and of the browser views (Extended Data Fig. 9), and its gene annotation is the substrate of the gene-copy enrichment (Extended Data Fig. 2).
+CHM13 is the coordinate system of the genome-wide survey (Fig. 1A) and of the browser views (Extended Data Fig. 8), and its gene annotation is the substrate of the gene-copy enrichment (Extended Data Fig. 2).
 The contact analyses use the assembly of the genome whose contacts we measured.
 
 **Changes.**
@@ -693,7 +692,7 @@ Results "Subtelomere similarity mirrors physical proximity", paragraph on placem
 **Response.**
 - PAR1, 138 kb in the text against 92 kb in the figure.
   PAR1 gives two runs, 92 kb (chrX 10,000-102,000) and 46 kb (chrX 106,000-152,000).
-  The 138 kb is their sum, and the text, the Extended Data Fig. 7 legend and the run table now agree.
+  The 138 kb is their sum, and the text, the Extended Data Fig. 6 legend and the run table now agree.
 - PAR1 against its ~2.7 Mb (major point 8).
   We call a run only where the transmitted haplotype is closer to a non-homologous parental sequence than to the homologous one.
   In PAR1 the runs therefore mark where the paternal X of PAN027 (mother) matches the Yp of PAN011 (grandfather) better than his Xp, not the extent of PAR1.
@@ -714,7 +713,7 @@ Results "Subtelomere similarity mirrors physical proximity", paragraph on placem
 
 **Changes.**
 Results "Direct test for exchange between non-homologous ends".
-Extended Data Fig. 7 legend.
+Extended Data Fig. 6 legend.
 Methods "Pedigree direct-alignment windows" (pedigree runs and Leiden communities).
 
 ### Minor point 11
@@ -754,7 +753,7 @@ Our telomeres come from lymphoblastoid cell lines, whose telomeres lengthen afte
 Median telomere length per end correlates weakly with how homogenized the end is (Spearman ρ = 0.34 over 36 ends, permutation p = 0.04, and ρ = 0.03 when we include the acrocentric short arms and the sex chromosomes) [FINAL SET].
 
 **Changes.**
-Results "Community structure of subtelomeric sharing", C1 paragraph, and Extended Data Fig. 9 legend (DUX4/DUX4L copies per haplotype).
+Results "Community structure of subtelomeric sharing", C1 paragraph, and Extended Data Fig. 8 legend (DUX4/DUX4L copies per haplotype).
 Discussion, telomere-length paragraph.
 Methods "Tests of homogenization" (telomere length).
 
@@ -996,7 +995,7 @@ The evidence for exchange now comes from the population data (Results, "Non-homo
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", rewritten.
 Abstract.
-Extended Data Fig. 7.
+Extended Data Fig. 6.
 
 ### Minor point 1
 
@@ -1008,7 +1007,7 @@ The genome browser had cut the track label "SEDEF Segmental Dups" to "EDEF Segme
 We found no other cut element.
 
 **Changes.**
-Extended Data Fig. 9 panels (submitted Fig. 3).
+Extended Data Fig. 8 panels (submitted Fig. 3).
 
 ### Minor point 2
 
@@ -1132,11 +1131,11 @@ Methods "Hi-C, Pore-C and CiFi pipeline", paragraph on pair formation.
 
 **Response.**
 The referee's reading is correct.
-The pedigree figure is now Extended Data Fig. 7, and its legend and colour key state that grey ribbons are same-chromosome chains, dark grey ribbons join acrocentric short arms, and the pink ribbon marks PAR1.
+The pedigree figure is now Extended Data Fig. 6, and its legend and colour key state that grey ribbons are same-chromosome chains, dark grey ribbons join acrocentric short arms, and the pink ribbon marks PAR1.
 The Results give the runs between acrocentric short arms for each transmission (18 runs and 346 kb from PAN011 (grandfather) to PAN027 (mother), 7 runs and 160 kb from PAN010 (grandmother) to PAN027, 27 runs and 454 kb from PAN027 to PAN028 (granddaughter)) and state that this sharing is expected from the rDNA exchange system.
 
 **Changes.**
-Extended Data Fig. 7 legend and colour key.
+Extended Data Fig. 6 legend and colour key.
 Results "Direct test for exchange between non-homologous ends".
 
 ### L348-351

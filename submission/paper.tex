@@ -1443,9 +1443,7 @@ in its faster sketch mode is not used: it is a function of the k-mer Jaccard rat
 and it compresses differences between near-identical candidates. Candidate rankings are read directly from
 the graph dice values, with every candidate present at once and no dependence on a frequency threshold.
 
-The pairwise dot plots of Extended Data Fig.~\ref{fig:ed4} use permissive FastGA settings (seed
-frequency 8192, chain start threshold 200, minimum chain coverage 70\%, minimum identity 0.6) to retain
-short and repeat-rich matches that the scan threshold suppresses. We joined two
+We joined two
 neighboring windows into one run only when their query and donor intervals were
 directly adjacent, touching end to end with no gap, on the same donor
 chromosome, haplotype and sequence; we did not bridge gaps or chain non-adjacent
@@ -1608,25 +1606,6 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[htb!]
   \centering
-  \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig4_pairwise_alignments.pdf}
-  \caption{\textbf{Pairwise alignments at the candidate locus.}
-    Telomere-first 60\,kb ends from the corrected assemblies, plus the father's released chr9q haplotype 2: the
-    daughter's paternal chr9q (\texttt{SELF.p chr9q}), her father's chr9q haplotype 2 corrected and as released,
-    his chr3q haplotypes 2 and 1, and his chr9q haplotype 1. Each cell is a dot plot of that pair (FastGA all
-    against all, seed frequency 8192), each alignment coloured by its identity on a 98--100\% scale. The former
-    9q/3q tract on the daughter's chr9q is shaded. Her sequence aligns end to end with her father's corrected
-    chr9q at identity 0.9997 (58,679\,bp), with his chr3q haplotype 2 at 0.9962 (59,048\,bp), with his released
-    chr9q at 0.9908 (54,366\,bp, a tail that is a copy of his chr1p) and with his chr3q haplotype 1 at 0.9832.
-    His other chr9q haplotype aligns only near the telomere (at most 4,585\,bp at 0.9226). Against the released
-    assembly the chr3q end was the closest match, which is what suggested an interchromosomal donor; the
-    corrected assembly resolves the case in favour of the homologue (Extended Data Fig.~\ref{fig:ed7}D). At these ends a
-    near-identical paralogue and a true donor are not separable by identity alone.}
-  \label{fig:ed4}
-\end{figure}
-
-\clearpage
-\begin{figure}[htb!]
-  \centering
   \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig5_paralog_allelic_scope.pdf}
   \caption{\textbf{Allelic, paralogous and community-level divergence in human subtelomeres.}
     \textbf{a}, Cumulative distribution of substitution divergence between subtelomeric sequences,
@@ -1678,8 +1657,6 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     \fivesw{b8bdc3}~same chromosome\quad
     \fivesw{6f6f6f}~acrocentric\quad
     \fivesw{E7298A}~PAR1 (obligate)}
-  \\[8pt]\begin{overpic}[width=0.55\linewidth]{fig/ExtendedDataFigures/ED7D_candidates.pdf}%
-    \put(-3,56){\textbf{\large\sffamily D}}\end{overpic}
   \caption{\textbf{An assembly error in one paternal haplotype mimics an ectopic exchange.}
     \textbf{(A)} The WashU three-generation pedigree: grandparents PAN011 and
     PAN010, their daughter PAN027 and her daughter PAN028, whose father is
@@ -1701,15 +1678,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     is the only exchange outside the acrocentric short arms. Three thin runs join interior
     sequence to acrocentric short arms: the daughter's chr3 (96.79--96.80\,Mb, 18\,kb) and chr1
     (131.02--131.03\,Mb, 10\,kb) to her father's chr21p and chr22p, and her chr15p to his chr3
-    centromere region (99.41--99.42\,Mb, 10\,kb). None lies at a chromosome end.
-    \textbf{(D)} All candidate ends offered simultaneously to the same similarity computation and
-    scored against the daughter's paternal chr9q: IMPG dice similarity of each candidate end of PAN011,
-    inside (dark) and outside (light) the region previously called as an exchange, as the mean over
-    2\,kb windows. His corrected chr9q matches at 1.0000 inside the tract and 0.9998 outside, and his
-    chr3q is second at 0.9985 inside the tract. The released assembly matches at 0.9918, the same value
-    as his chr1p in every window of its last 60\,kb, because that tail is a copy of his chr1p. His
-    other chr9q haplotype has no alignment in the tract (0.9072 over the 47 outside windows it covers),
-    so a non-homologous end carries a block that one of his homologous copies lacks.}
+    centromere region (99.41--99.42\,Mb, 10\,kb). None lies at a chromosome end.}
   \label{fig:ed7}
 \end{figure}
 

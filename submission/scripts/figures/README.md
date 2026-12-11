@@ -6,9 +6,11 @@ base R, no moosefs). Run from the repo root unless noted, then rebuild:
 
 ## What is computed vs copied
 
-Numbering below is the current paper (4 main figures, ED1-ED9, since 2026-12-09). File names under `submission/fig/` keep the
-old numbers: `MainFigures/Fig4*` is Fig. 3, `MainFigures/Fig5_concerted_evolution.pdf` is Fig. 4, `MainFigures/Fig5A/5B*` and
-`ED7*` are ED7, `MainFigures/Fig3*_C*.png` is ED9. Every figure is computed by a script except ED9 (UCSC browser screenshots).
+Numbering below is the current paper (4 main figures, ED1-ED8, since 2026-12-10 when the pairwise-alignment figure and the
+candidate panel of the pedigree figure were removed). File names under `submission/fig/` keep the old numbers:
+`MainFigures/Fig4*` is Fig. 3, `MainFigures/Fig5_concerted_evolution.pdf` is Fig. 4, `ED_Fig5*` is ED4, `ED_Fig6*` is ED5,
+`MainFigures/Fig5A/5B*`, `ED7C*` and `tif/ED_Fig7_pedigree.tif` are ED6, `ED_Fig8*` is ED7, `MainFigures/Fig3*_C*.png` is ED8.
+Every figure is computed by a script except ED8 (UCSC browser screenshots).
 
 | Figure | Files | Generator |
 |---|---|---|
@@ -23,15 +25,14 @@ old numbers: `MainFigures/Fig4*` is Fig. 3, `MainFigures/Fig5_concerted_evolutio
 | ED1 | `ED_Fig1_human_contacts.pdf` | `make_ed1_human_contacts.R` (here) |
 | ED2 | `ED_Fig2_copy_number_ontology_heatmap.pdf` | `scripts/community_rerun/ed2_partition.sh` (runs `make_functional_component_heatmap.R` with a partition) |
 | ED3 | `ED_Fig3_module_maps.pdf` | `paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R` (tables from `scripts/cladistics/arm_module_*.py`) |
-| ED4 | `ED_Fig4_pairwise_alignments.pdf` | `scripts/pedigree/fig5_v131_check/p1/run_p1.sh` |
-| ED5 | `ED_Fig5_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
-| ED6 | `ED_Fig6_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
-| ED7 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png`, `ED7D_candidates.pdf` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here); panel D from `figure_fig5_concerted.py` |
-| ED8 | `ED_Fig8_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py` |
-| ED9 | `Fig3{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
+| ED4 | `ED_Fig5_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
+| ED5 | `ED_Fig6_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
+| ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here) |
+| ED7 | `ED_Fig8_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py` |
+| ED8 | `Fig3{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
 
-`paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED7C
-(`.png`); Fig. 2B is a single combined `Fig2bc_jaccard.pdf`; the ED9 browser panels are `.png`.
+`paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED6C
+(`.png`); Fig. 2B is a single combined `Fig2bc_jaccard.pdf`; the ED8 browser panels are `.png`.
 
 ## Computed — scripts here (location-aware, run from anywhere)
 
@@ -75,7 +76,7 @@ cp /home/guarracino/Dropbox/git/HPRCv2/p_interchrom_karyogram_count_rainbow_inse
 ## VENDORED — copied, not computed
 
 ```bash
-# ED9 (submitted Fig. 3) — the May 2026 UCSC hs1 panels (slides/chm13-phr-ucsc-browser/_assets/ucsc/panels/, from
+# ED8 (submitted Fig. 3) — the May 2026 UCSC hs1 panels (slides/chm13-phr-ucsc-browser/_assets/ucsc/panels/, from
 #   slides/chm13-phr-ucsc-browser/_scripts/render_ucsc_browser_suite.py) without their 1 px border, with the cut "S" of
 #   "SEDEF Segmental Dups" completed from the "S" of "Scale" in the same image (6 white columns added on the left):
 python3 submission/scripts/figures/fix_fig3_sedef_label.py
