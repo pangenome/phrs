@@ -11,7 +11,7 @@ We added the tests of concerted evolution that Referee #1 asked for, and they no
 We tested the contact analyses against simulated placement errors, uniquely mapped reads, covariates and matched segmental duplications, and we reduced the contact claims to what these controls support.
 We also redid the PHR call on a final flank set, and we mark every number that will change with it.
 Below we answer each point, quote the referee's comment verbatim, and name the sections and figures we changed.
-We will submit a tracked-changes PDF against the submitted version and give the final word count of the main text in the covering letter [TODO].
+We submit a tracked-changes PDF against the submitted version (`submission/paper_tracked_changes.pdf`, made by `submission/make_tracked_changes.sh`), and we will give the final word count of the main text in the covering letter [TODO].
 
 Yours sincerely,
 
@@ -1186,7 +1186,7 @@ Repository README.
 | Source Data, one file per figure | open [TODO] |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |
-| Tracked-changes PDF | open, latexdiff against the submitted version (commit cc7921d) [TODO] |
+| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (64 pages, 0 undefined references); rebuild with `submission/make_tracked_changes.sh` after the last text change |
 
 ## Sources of numbers (for checking)
 
