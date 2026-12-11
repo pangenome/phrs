@@ -269,7 +269,7 @@ The population data constrain exchange better, as a ratio of genealogical depths
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", last paragraph (no conflict with Lemmers et al. 2010).
 Discussion, paragraph on R, and Extended Data Table 2.
-We will add the Poisson upper bound of 1.0 event per transmission to the last paragraph of the pedigree Results [TODO].
+Results "Direct test for exchange between non-homologous ends", last paragraph: the Poisson 95% upper bound of 1.0 event per transmission.
 
 ### Major point 4
 
