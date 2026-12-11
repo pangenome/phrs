@@ -85,8 +85,8 @@ A single duplication followed by independent divergence would leave the same div
 We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
 
 *Duplicon copy trees.*
-We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, in 20 haplotypes per family [FINAL SET].
-As a control, the same procedure on the adjacent 100 kb of unique sequence recovers each individual's two haplotypes as sister copies for all 124 arms we tested [FINAL SET].
+We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, in 20 haplotypes per family.
+As a control, the same procedure on the adjacent 100 kb of unique sequence recovers each individual's two haplotypes as sister copies for all 124 arms we tested.
 Where exchange is known to occur, in the acrocentric short arms and in all seven pseudoautosomal families, copies from different arms interleave, so the test detects exchange where it is known.
 For the families the referee named, the D4Z4 copies interleave across ends, the TUBB8 copies form one clade per end, and in SEPTIN14 and OR4F only some ends form their own clade.
 Copies of each end also form their own clade in FAM87 and FRG2, and in IL9R and WASIR2 apart from their pseudoautosomal copies, which is the pattern of an old duplication without later exchange.

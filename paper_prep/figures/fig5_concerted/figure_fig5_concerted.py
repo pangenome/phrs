@@ -31,7 +31,7 @@ K15 = (os.path.join(IN, "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv") if 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREES = [(os.path.join(HERE, "../../../scripts/cladistics/duplicon_monophyly.json"), "ACRO_P_REPEAT")] + [
     (os.path.join(IN, "duplicon_monophyly_pangenome.json") if IN else
-     "/moosefs/guarracino/HPRCv2/PHR_III/conversion/m1c_fam/duplicon_monophyly_pangenome.json", f)
+     "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json", f)
     for f in ("DDX11L", "OR4G", "TUBB8")]
 print(f"inputs: {HET} {CUR} {K15} {sorted({t[0] for t in TREES})}")
 TIER = {"C7": "#c0392b", "C15": "#8e44ad", "C14": "#9b59b6", "C1": "#2a9d8f",

@@ -28,7 +28,7 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 | ED4 | `ED_Fig4_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
 | ED5 | `ED_Fig5_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
 | ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here) |
-| ED7 | `ED_Fig7_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py` |
+| ED7 | `ED_Fig7_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py --json <final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json> scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT` |
 | ED8 | `ED8{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
 
 `paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED6C (`ED7C_paternal_corrected.png`)
