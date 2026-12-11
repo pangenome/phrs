@@ -110,7 +110,7 @@ We applied three controls before counting.
 First, independent errors or recurrent mutations would scatter donor-type sites among own-arm sites, so for each haplotype window and donor arm we computed the exact expected number of runs if the two kinds of site were in random order, and we kept a run only when fewer than 0.05 runs at least as long are expected by chance in that window.
 Of 69,974 runs, 31,998 pass, with at most 561 expected by chance (false discovery rate at most 1.8%).
 Second, 2.9% of these events overlapped an HMM-Flagger call of the HPRC release against 0.68% of scored 2 kb bins, so we removed the 211 events that overlap a call and the 25 events of samples without Flagger calls.
-Third, we realigned the copies of a random sample of events with minimap2 instead of wfmash and recomputed the sites with the same thresholds, and 42 of 48 events found in one individual and 26 of 29 shared events reappear (68 of 77, 88%, 95% CI 79-94%).
+Third, we realigned the copies of a random sample of events with minimap2 instead of wfmash and recomputed the sites with the same thresholds, and 46 of 49 events found in one individual and 22 of 30 shared events reappear (68 of 79, 86%, 95% CI 77-92%).
 After these filters 7,184 events remain, with median length 456.5 bp and 4 donor-type sites.
 We find 1,507 of them in a single individual, 5,619 shared between individuals and 58 without an individual count at their locus, and 4,743 lie outside the 2 kb tracts.
 HiFi reads support all 30 events that we inspected in a sample drawn before filtering, with no read column inside any of them disagreeing with the assembly.

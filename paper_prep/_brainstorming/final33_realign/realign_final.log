@@ -1,0 +1,23 @@
+[2026-12-11 09:56:34 MST] start; minimap2 2.30-r1287, python Python 3.12.12, numpy 2.4.1
+[2026-12-11 09:56:39] stratum sig_one: 1531 events with span <= 20 kb, sampling 50
+[2026-12-11 09:56:39] stratum sig_shared: 5398 events with span <= 20 kb, sampling 30
+[2026-12-11 09:56:39] stratum nonsig: 4116 events with span <= 20 kb, sampling 30
+[2026-12-11 09:56:39] wrote /tmp/claude-1000/s/774553570830/scratchpad/realign_final/realign.sample.tsv: 110 events, seed 20261127
+[2026-12-11 09:56:39 MST] 107 PAFs needed
+[2026-12-11 10:09:22] wrote /tmp/claude-1000/s/774553570830/scratchpad/realign_final/realign.regions.txt (71970 regions) and /tmp/claude-1000/s/774553570830/scratchpad/realign_final/realign.copies.tsv (75029 copies)
+[2026-12-11 10:09:22 MST] 71970 regions
+[2026-12-11 10:10:10 MST] 71970 sequences extracted
+[2026-12-11 10:22:45] sig_one: 47 of 50 reproduced; wfmash Y-sites 216, kept 196
+[2026-12-11 10:22:45] sig_shared: 22 of 30 reproduced; wfmash Y-sites 412, kept 397
+[2026-12-11 10:22:45] nonsig: 26 of 30 reproduced; wfmash Y-sites 75, kept 68
+[2026-12-11 10:22:45] wrote /tmp/claude-1000/s/774553570830/scratchpad/realign_final/realign.events.tsv
+columns: ['event', 'stratum', 'target', 'start', 'end', 'community', 'primary_donor', 'n_sites_event', 'wfmash_y_sites', 'wfmash_a_sites_inside', 'copies_own', 'copies_donor', 'minimap2_aligned_own', 'minimap2_aligned_donor', 'minimap2_y_sites_kept', 'minimap2_y_sites_in_span', 'minimap2_a_sites_between', 'reproduced']
+all   sig_one: 47/50 (0.94, 0.84-0.98)
+all   sig_shared: 22/30 (0.73, 0.56-0.86)
+all   nonsig: 26/30 (0.87, 0.70-0.95)
+all   significant: 69/80 (0.86, 0.77-0.92)
+clean sig_one: 46/49 (0.94, 0.83-0.98)
+clean sig_shared: 22/30 (0.73, 0.56-0.86)
+clean nonsig: 0/0
+clean significant: 68/79 (0.86, 0.77-0.92)
+[2026-12-11 10:22:45 MST] done
