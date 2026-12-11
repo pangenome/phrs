@@ -470,8 +470,8 @@ render_plot <- function(path, device = c("png", "pdf")) {
   text(0.50, 0.94, "Pore-C contact (log scale)", adj = c(0.5, 1), cex = 1.4)
 }
 
-png_path <- file.path(fig_out_dir, "Fig4b_porec_community.png")
-pdf_path <- file.path(fig_out_dir, "Fig4b_porec_community.pdf")
+png_path <- file.path(fig_out_dir, "Fig3b_porec_community.png")
+pdf_path <- file.path(fig_out_dir, "Fig3b_porec_community.pdf")
 render_plot(png_path, "png")
 render_plot(pdf_path, "pdf")
 

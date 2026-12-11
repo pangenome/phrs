@@ -12,7 +12,7 @@
 #   data/mouse_{leptotene,zygotene,pachytene,diplotene}_phr_20000bp_seqlevel.tsv
 #   columns: ... chr_a arm_a chr_b arm_b ... jaccard hic_contact_raw hic_contact_norm hic_bins
 # Output (override dir with OUT_DIR=...):
-#   submission/fig/MainFigures/Fig4c_mouse_zygotene.{png,pdf}
+#   submission/fig/MainFigures/Fig3c_mouse_zygotene.{png,pdf}
 
 # Resolve the repo root from this script's own location
 # (submission/scripts/figures/), so it runs from any working directory.
@@ -113,10 +113,10 @@ draw <- function() {
   draw_meiosis()
 }
 
-png(file.path(out_dir, "Fig4c_mouse_zygotene.png"),
+png(file.path(out_dir, "Fig3c_mouse_zygotene.png"),
     width = 1950, height = 900, res = 180, type = "cairo"); draw(); dev.off()
-pdf(file.path(out_dir, "Fig4c_mouse_zygotene.pdf"),
+pdf(file.path(out_dir, "Fig3c_mouse_zygotene.pdf"),
     width = 10.83, height = 5.0); draw(); dev.off()
 
 cat(sprintf("mouse zygotene  n=%d  descriptive pointwise rho=%s\n", n, fmt_rho(rho)))
-cat("wrote ", file.path(out_dir, "Fig4c_mouse_zygotene.{png,pdf}"), "\n", sep = "")
+cat("wrote ", file.path(out_dir, "Fig3c_mouse_zygotene.{png,pdf}"), "\n", sep = "")

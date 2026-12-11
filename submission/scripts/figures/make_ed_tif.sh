@@ -2,7 +2,7 @@
 # Extended Data figures as 300 dpi LZW TIFF for Nature (one file per figure).
 # Every ED figure but the pedigree: the PDF that paper.tex includes, rasterized. Pedigree (ED6, label fig:ed6): the figure body of paper.tex (overpic panels A-C and the
 # match-type key) typeset alone at the paper's text width, then rasterized, so the TIFF matches the PDF of the paper.
-# Pedigree at 770 dpi: its 4.69 in width then keeps the 3,600 px of panel C (ED6C_paternal_corrected.png).
+# Pedigree at 770 dpi: its 4.69 in width then keeps the 3,600 px of panel C (ED7C_paternal_corrected.png).
 # usage (from submission/): bash scripts/figures/make_ed_tif.sh
 set -euxo pipefail
 cd "$(dirname "$0")/../.."

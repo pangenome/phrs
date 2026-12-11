@@ -13,9 +13,9 @@ out: submission/fig/MainFigures/<panel>.png (no border, as before); log on stder
 import sys
 from PIL import Image
 M, DX, DY = 6, 111, 80
-P = [("Fig3a_C1_chr4q", "chr4q_chr4_193304946_193574945"), ("Fig3a_C1_chr10q", "chr10q_chr10_134488135_134758134"),
-     ("Fig3b_C2_chr10p", "chr10p_chr10_1_105002"), ("Fig3b_C2_chr18p", "chr18p_chr18_1_397502"),
-     ("Fig3c_C11_chr5q", "chr5q_chr5_181752940_182045439"), ("Fig3c_C11_chr6q", "chr6q_chr6_171909129_172126628")]
+P = [("ED8a_C1_chr4q", "chr4q_chr4_193304946_193574945"), ("ED8a_C1_chr10q", "chr10q_chr10_134488135_134758134"),
+     ("ED8b_C2_chr10p", "chr10p_chr10_1_105002"), ("ED8b_C2_chr18p", "chr18p_chr18_1_397502"),
+     ("ED8c_C11_chr5q", "chr5q_chr5_181752940_182045439"), ("ED8c_C11_chr6q", "chr6q_chr6_171909129_172126628")]
 for name, win in P:
     a = Image.open(f"slides/chm13-phr-ucsc-browser/_assets/ucsc/panels/{win}.png").convert("RGB")
     im = a.crop((1, 1, a.width - 1, a.height - 1))

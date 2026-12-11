@@ -39,12 +39,12 @@
 %   Fig 2  Pangenome similarity structure + communities          (deck slides 6,10,12)
 %   Fig 3  Sequence similarity predicts 3D proximity             (deck slides 20,21,22)
 %          a HG002 Pore-C all-points scatter; b Pore-C community matrix; c mouse bouquet
-%          (files fig/MainFigures/Fig4*; numbered Fig 3 since 2026-12-09)
-%   Fig 4  Concerted evolution (file fig/MainFigures/Fig5_concerted_evolution.pdf)
+%          (files fig/MainFigures/Fig3*)
+%   Fig 4  Concerted evolution (file fig/MainFigures/Fig4_concerted_evolution.pdf)
 % Extended Data: ED1 = 3-panel replicate of Fig 3a across genomes/assays (CHM13
 % Hi-C, HG002 Hi-C, HG002 CiFi), all 20 kb all-points; ED2 = CHM13
-% copy-number-aware functional components across chromosome ends; ED7 = pedigree;
-% ED9 = browser views of C1, C2, C11 (former main Fig 3, files fig/MainFigures/Fig3*,
+% copy-number-aware functional components across chromosome ends; ED6 = pedigree;
+% ED8 = browser views of C1, C2, C11 (former main Fig 3, files fig/MainFigures/ED8*,
 % moved to Extended Data 2026-12-09, meeting 2026-12-08).
 % The mouse meiotic-bouquet result is Fig 3c; other reviewer-era analyses remain as text.
 % Figure-generation workflows are provided in the public analysis-code repository.
@@ -788,12 +788,12 @@ The authors declare no competing interests.
 \begin{figure}[h!]
   \centering
   % overpic 'percent' uses image WIDTH as 100 units for both axes, so the y of
-  % the top edge = 100*(height/width): Fig4a~92.8, Fig4b~103.9, Fig4c(wide)~53.8 (file names; printed as Fig. 3).
-  \begin{overpic}[width=0.50\linewidth]{fig/MainFigures/Fig4a_human_scatter.pdf}%
+  % the top edge = 100*(height/width): Fig3a~92.8, Fig3b~103.9, Fig3c(wide)~53.8.
+  \begin{overpic}[width=0.50\linewidth]{fig/MainFigures/Fig3a_human_scatter.pdf}%
     \put(1,90){\textbf{\large\sffamily A}}\end{overpic}\hfill
-  \begin{overpic}[width=0.447\linewidth]{fig/MainFigures/Fig4b_porec_community.pdf}%
+  \begin{overpic}[width=0.447\linewidth]{fig/MainFigures/Fig3b_porec_community.pdf}%
     \put(1,100){\textbf{\large\sffamily B}}\end{overpic}\\[6pt]
-  \begin{overpic}[width=\linewidth]{fig/MainFigures/Fig4c_mouse_zygotene.pdf}%
+  \begin{overpic}[width=\linewidth]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
     \put(1,50){\textbf{\large\sffamily C}}\end{overpic}
   \caption{\textbf{Sequence similarity tracks three-dimensional proximity.}
     \textbf{(A)} Each dot is one inter-chromosomal pair of HG002
@@ -820,7 +820,7 @@ The authors declare no competing interests.
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=\linewidth]{fig/MainFigures/Fig5_concerted_evolution.pdf}
+  \includegraphics[width=\linewidth]{fig/MainFigures/Fig4_concerted_evolution.pdf}
   \caption{\textbf{Concerted evolution of human subtelomeres.}
     \textbf{(a)} For each Leiden community, median divergence among member arms divided by the median
     allelic divergence of those arms; 1.0 (dotted) means non-homologous copies are as similar as alleles.
@@ -1651,7 +1651,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
       \put(1,50){\textbf{\large\sffamily A}}\end{overpic}\hfill
     \begin{overpic}[width=0.575\linewidth]{fig/MainFigures/Fig5B_zoom9q3q.pdf}%
       \put(-3.5,42){\textbf{\large\sffamily B}}\end{overpic}}\\[3pt]
-  \begin{overpic}[width=\linewidth]{fig/MainFigures/ED6C_paternal_corrected.png}%
+  \begin{overpic}[width=\linewidth]{fig/MainFigures/ED7C_paternal_corrected.png}%
     \put(0.4,13.5){\textbf{\large\sffamily C}}\end{overpic}\\[3pt]
   {\footnotesize\sffamily\textbf{Match type}\quad
     \fivesw{b8bdc3}~same chromosome\quad
@@ -1699,15 +1699,15 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[h!]
   \centering
-  \makebox[\linewidth][r]{\begin{overpic}[width=0.96\linewidth]{fig/MainFigures/Fig3a_C1_chr4q.png}%
+  \makebox[\linewidth][r]{\begin{overpic}[width=0.96\linewidth]{fig/MainFigures/ED8a_C1_chr4q.png}%
     \put(-4,13){\textbf{\large\sffamily A}}\end{overpic}}\\[1pt]
-  \makebox[\linewidth][r]{\includegraphics[width=0.96\linewidth]{fig/MainFigures/Fig3a_C1_chr10q.png}}\\[5pt]
-  \makebox[\linewidth][r]{\begin{overpic}[width=0.96\linewidth]{fig/MainFigures/Fig3b_C2_chr10p.png}%
+  \makebox[\linewidth][r]{\includegraphics[width=0.96\linewidth]{fig/MainFigures/ED8a_C1_chr10q.png}}\\[5pt]
+  \makebox[\linewidth][r]{\begin{overpic}[width=0.96\linewidth]{fig/MainFigures/ED8b_C2_chr10p.png}%
     \put(-4,11){\textbf{\large\sffamily B}}\end{overpic}}\\[1pt]
-  \makebox[\linewidth][r]{\includegraphics[width=0.96\linewidth]{fig/MainFigures/Fig3b_C2_chr18p.png}}\\[5pt]
-  \makebox[\linewidth][r]{\begin{overpic}[width=0.96\linewidth]{fig/MainFigures/Fig3c_C11_chr5q.png}%
+  \makebox[\linewidth][r]{\includegraphics[width=0.96\linewidth]{fig/MainFigures/ED8b_C2_chr18p.png}}\\[5pt]
+  \makebox[\linewidth][r]{\begin{overpic}[width=0.96\linewidth]{fig/MainFigures/ED8c_C11_chr5q.png}%
     \put(-4,49){\textbf{\large\sffamily C}}\end{overpic}}\\[1pt]
-  \makebox[\linewidth][r]{\includegraphics[width=0.96\linewidth]{fig/MainFigures/Fig3c_C11_chr6q.png}}
+  \makebox[\linewidth][r]{\includegraphics[width=0.96\linewidth]{fig/MainFigures/ED8c_C11_chr6q.png}}
   \caption{\textbf{Architecture of representative communities.}
     Sequence-level views (CHM13 coordinates, with PHR intervals, GC\%, segmental
     duplications and gene models) of three communities, so the duplicon content

@@ -140,21 +140,18 @@ the figures and the story is the talk deck and its transcript:
 - `paper_prep/paper figures for Concerted evolution and unorthodox recombination of human subtelomeres.pptx`
 - `paper_prep/Session7-PopulationGenomics.en.srt`
 
-Five main figures + one Extended Data figure, each built from specific deck slides:
+Four main figures and eight Extended Data figures (since 2026-12-10). The deck slides behind each:
 
-| Figure | Panels (files in `fig/`)                                                            | Deck slides |
-|--------|-------------------------------------------------------------------------------------|-------------|
-| **Fig 1** | `Fig1a_genomewide.pdf`, `Fig1b_lengths.pdf`                                      | 3, 4        |
-| **Fig 2** | `Fig2a_pggb_layout.png` (top), `Fig2bc_jaccard.pdf` (tree + community, below)    | 6, 10, 12 |
-| **Fig 3** | `Fig3a_C1_chr4q.png`+`Fig3a_C1_chr10q.png`; `Fig3b_C2_chr10p.png`+`Fig3b_C2_chr18p.png`; `Fig3c_C11_chr5q.png`+`Fig3c_C11_chr6q.png` | 14, 15, 16 |
-| **Fig 4** | `Fig4a_human_scatter.pdf` (HG002) + `Fig4b_porec_community.pdf`; `Fig4c_mouse_zygotene.pdf` | 20, 21, 22 |
-| **Fig 5** | `Fig5_pedigree_untangle.pdf`                                                      | 24          |
-| **ED 1**  | `ExtendedDataFigures/ED_Fig1_chm13_hic.pdf` (CHM13 Hi-C replicate of Fig4a)      | 21          |
+| Figure | Panels (files in `fig/`) | Deck slides |
+|--------|--------------------------|-------------|
+| **Fig 1** | `Fig1a_genomewide.pdf`, `Fig1b_lengths.pdf` | 3, 4 |
+| **Fig 2** | `Fig2a_pggb_layout.png` (top), `Fig2bc_jaccard.pdf` (tree + community, below) | 6, 10, 12 |
+| **Fig 3** | `Fig3a_human_scatter.pdf` (HG002) + `Fig3b_porec_community.pdf`; `Fig3c_mouse_zygotene.pdf` | 20, 21, 22 |
+| **Fig 4** | `Fig4_concerted_evolution.pdf` | |
+| **ED 1-8** | `ExtendedDataFigures/ED_FigN_*.pdf`, ED6 pedigree panels `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png`, ED8 browser panels `ED8{a,b,c}_C*.png` | ED8: 14, 15, 16; ED6: 24 |
 
-> **ASSET STATUS.** Fig1a, Fig1b, Fig2b/2c, Fig4a, Fig4b, Fig4c and Fig5 are
-> regenerated as vector PDFs by `scripts/figures/` (see
-> `scripts/figures/README.md`); Fig2a and the Fig3 browser panels are PNGs.
-> Re-run the relevant `scripts/figures/make_*.R` to rebuild any figure.
+> **ASSET STATUS.** `scripts/figures/README.md` lists every figure file and the script that makes it. Fig. 2A, ED6C and
+> the ED8 browser panels are PNGs, every other panel is a vector PDF.
 
 The earlier reviewer-driven analyses (within-community heterogeneity,
 population/$F_{\mathrm{ST}}$ structure, the full 3D forest plot and controls,
