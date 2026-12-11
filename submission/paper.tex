@@ -343,8 +343,9 @@ $F_{ST}$, $r = +0.86$, five blocks, $P = 0.06$), a trend we do not interpret on 
 To explore the three-dimensional configuration of these regions, we measured inter-chromosomal contact at PHR coordinates in Hi-C, Pore-C and CiFi maps. These assays quantify contact frequency between genomic regions as a proxy for nuclear proximity. Across all of them, contact between subtelomeres increases with their PHR sequence similarity.
 We measured this per inter-chromosomal PHR pair within a single genome in
 HG002 Pore-C (Fig.~\ref{fig:fig3}A; pointwise
-Spearman $\rho = 0.376$, $n = 2{,}830$), with contact increasing similarly in
-CHM13 Hi-C, HG002 Hi-C and HG002 CiFi (Extended Data Fig.~\ref{fig:ed1}).
+Spearman $\rho = 0.376$, $n = 2{,}830$; 95\% interval 0.25--0.50 from a bootstrap over chromosome ends), with contact increasing similarly in
+CHM13 Hi-C, HG002 Hi-C and HG002 CiFi ($\rho = 0.738$, 0.618 and 0.198, intervals 0.59--0.85, 0.46--0.76
+and 0.10--0.30, Extended Data Fig.~\ref{fig:ed1}).
 Because near-identical PHRs on non-homologous chromosomes cannot be told apart by
 read mapping, we interpret contact at a PHR window as an aggregate over its
 near-identical copies rather than reads uniquely assigned to a single PHR.
@@ -1239,7 +1240,13 @@ same chromosome leaves the 2,830 pairs of Fig.~\ref{fig:fig3}A.
 
 We report each Spearman correlation as a descriptive measure of how strongly
 similarity tracks contact, not a p-value, because the pairs are not independent
-(the same subtelomere recurs in many pairs).
+(the same subtelomere recurs in many pairs). For its uncertainty we resampled chromosome ends rather
+than pairs: each of 10,000 bootstrap replicates draws the arms with replacement and weights every pair
+by the product of the draw counts of its two arms (the two HG002 copies of an end share the arm and are
+drawn together), and we report the 2.5th and 97.5th percentiles of the weighted Spearman $\rho$.
+The permutation used for the mouse stages, which shuffles similarity only among PHR pairs of the same
+arm pair, does not apply here, because one genome gives at most four PHR pairs per arm pair (one in
+CHM13), so the variation in similarity lies between arm pairs, which the arm-level Mantel test permutes.
 
 Every contact matrix (HG002 and CHM13 Hi-C, HG002 Pore-C and CiFi) was balanced genome-wide by
 iterative correction (ICE) with cooler, ignoring the main diagonal and the two next to it

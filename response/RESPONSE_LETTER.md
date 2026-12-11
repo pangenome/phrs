@@ -403,6 +403,12 @@ The permutation null shuffles the similarity of each PHR pair only among PHR pai
 We also bootstrap over the 27 chromosome ends (10,000 replicates).
 The Spearman ρ is 0.42, 0.61, 0.58 and 0.25 at leptotene, zygotene, pachytene and diplotene, with 95% intervals of 0.37-0.47, 0.57-0.66, 0.53-0.62 and 0.19-0.30, and p = 10^-4 at the first three stages and 1.5 × 10^-3 at diplotene.
 
+*The same treatment of the human per-pair correlations.*
+We now give each human per-pair Spearman ρ an interval from a bootstrap over chromosome ends, with the same arm resampling and 10,000 replicates: HG002 Pore-C 0.376 (95% interval 0.25-0.50, 2,830 pairs), HG002 Hi-C 0.618 (0.46-0.76), CHM13 Hi-C 0.738 (0.59-0.85, 688 pairs) and HG002 CiFi 0.198 (0.10-0.30), all above zero.
+The two-way cluster-robust slope gives narrower intervals (for HG002 Pore-C 0.34-0.41), so we report the bootstrap.
+The within-arm-pair permutation does not apply to a single human genome, because an arm pair holds at most four PHR pairs (the two haplotypes of each end) and one in CHM13, so the permutation leaves almost all similarity in place (null mean 0.370 against the observed 0.376 in HG002 Pore-C).
+The variation in similarity is between arm pairs, and the arm-level Mantel test, which permutes whole arms, is the test of that association.
+
 *An explicit test for Fig. 3C.*
 We regress the difference of the standardized contacts of two stages on the shared similarity, with the same clustered variance and Holm correction over the six stage contrasts.
 Zygotene exceeds pachytene at pair resolution (paired contrast -0.038, 95% CI -0.067 to -0.009, p = 0.017), but the bootstrap over the 27 chromosome ends does not separate the two stages (95% CI -0.131 to +0.043).
@@ -427,9 +433,9 @@ The Results now report the counts and the permutation p-values above without a c
 **Changes.**
 Abstract (stage wording).
 Results "Community structure of subtelomeric sharing", last paragraph (arm-type test).
-Results "Subtelomere similarity mirrors physical proximity", mouse paragraph.
+Results "Subtelomere similarity mirrors physical proximity", first paragraph (human intervals) and mouse paragraph.
 Fig. 3C legend.
-Methods "Mouse pipeline" and "Pangenome graph, similarity and community detection" (arm-type permutation).
+Methods "Hi-C, Pore-C and CiFi pipeline" (bootstrap over chromosome ends), "Mouse pipeline" and "Pangenome graph, similarity and community detection" (arm-type permutation).
 Methods "Hierarchical clustering and resampling controls" (C6).
 
 ### Major point 8
