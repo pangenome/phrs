@@ -770,6 +770,7 @@ Methods "Tests of homogenization" (telomere length).
 
 **Response.**
 We kept the title.
+We kept "unorthodox" because the exchange we describe is of two kinds that "ectopic" or "non-allelic" would each cover only in part: recombination between non-homologous ends, and exchange among copies that are alleles and paralogs at once, such as the acrocentric short arms and PAR1, where non-homologous copies are as similar as alleles (Results, Extended Data Table 1).
 We now test concerted evolution directly (major point 1, Results "Non-homologous ends are homogenized, most strongly near the telomere", Fig. 4).
 The Abstract, Introduction and Discussion now call the exchange between non-homologous ends ectopic.
 
