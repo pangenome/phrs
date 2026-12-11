@@ -313,14 +313,17 @@ If the exchange compartment were a distinct population-genetic entity, cross-arm
 sharing should show population differentiation unlike the rest of the genome. It does not.
 % FINAL SET: F_ST from /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/freq754_231x.* (231 individuals, HG00272 and CHM13 excluded at input; baseline fst/genomewide_hprcv2.tsv, scripts/popgen/genomewide_fst_hprcv2.py) (scripts/popgen/cross_arm_affinity.py, fst_from_affinity.py, labels data/hprcv2.sample_superpopulation.tsv); PAR1 note response/notes/popgen_final_set_chrXp.md
 Hudson $F_{ST}$ between AFR and each non-African superpopulation computed on the
-community-restricted arms gives 0.10--0.13 (block-jackknife 95\% CI $-0.02$ to $+0.28$ across five
+community-restricted arms gives 0.10--0.13 (block-jackknife 95\% CI $-0.03$ to $+0.28$ across five
 arm/community blocks), against genome-wide values of 0.11--0.15 that we computed with the same
 estimator from 35.4 million biallelic autosomal SNVs of the same 231 individuals (ratios
 0.90--1.15; AFR--EAS +0.134 versus +0.148; AFR--EUR +0.127 versus +0.124). Within non-Africa the
 values are $-0.004$ to $+0.04$, against 0.03--0.10 genome-wide. Subtelomeric sharing therefore carries the continental structure
 expected for these populations rather than a subtelomere-specific signature: the compartment is
 population-stratified like the rest of the genome, and exchange has not homogenised it across
-populations.
+populations. All five superpopulations carry PHRs on the same 41 arms, with the same median PHR
+length of 105\,kb and 82.9--83.5\% of flanks carrying a PHR (Supplementary Table~2), and each
+community holds the same share of the PHRs of every superpopulation within 1.2 percentage points
+(Supplementary Table~3).
 
 The aggregate conceals how uneven that is. Across the five arm/community blocks the AFR-versus-
 non-African values span $+0.03$ to $+0.23$ (s.d.\ 0.09 over 50 arm $\times$ pair estimates):
@@ -340,8 +343,9 @@ $F_{ST}$, $r = +0.86$, five blocks, $P = 0.06$), a trend we do not interpret on 
 To explore the three-dimensional configuration of these regions, we measured inter-chromosomal contact at PHR coordinates in Hi-C, Pore-C and CiFi maps. These assays quantify contact frequency between genomic regions as a proxy for nuclear proximity. Across all of them, contact between subtelomeres increases with their PHR sequence similarity.
 We measured this per inter-chromosomal PHR pair within a single genome in
 HG002 Pore-C (Fig.~\ref{fig:fig3}A; pointwise
-Spearman $\rho = 0.376$, $n = 2{,}830$), with contact increasing similarly in
-CHM13 Hi-C, HG002 Hi-C and HG002 CiFi (Extended Data Fig.~\ref{fig:ed1}).
+Spearman $\rho = 0.376$, $n = 2{,}830$; 95\% interval 0.25--0.50 from a bootstrap over chromosome ends), with contact increasing similarly in
+CHM13 Hi-C, HG002 Hi-C and HG002 CiFi ($\rho = 0.738$, 0.618 and 0.198, intervals 0.59--0.85, 0.46--0.76
+and 0.10--0.30, Extended Data Fig.~\ref{fig:ed1}).
 Because near-identical PHRs on non-homologous chromosomes cannot be told apart by
 read mapping, we interpret contact at a PHR window as an aggregate over its
 near-identical copies rather than reads uniquely assigned to a single PHR.
@@ -371,7 +375,7 @@ We attribute to placement errors most of the difference between HG002 Hi-C and H
 After the correction the two assays give 0.490 and 0.477, so the correction removes 92\% of the difference.
 
 The association also survives controls for the properties that could produce it without any exchange.
-In one partial Mantel test over 803 arm pairs in HG002 and 652 in CHM13, controlling simultaneously for A/B compartment, Alu and L1
+In one partial Mantel test over the 803 pairs of arms on different chromosomes in HG002 and 652 in CHM13, controlling simultaneously for A/B compartment, Alu and L1
 content of each end (as pair sums and as absolute differences), arm type, median PHR length,
 chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.685 in
 CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to
@@ -551,7 +555,7 @@ paternal chr9q matches her father's chr9q at IMPG dice similarity 1.0000 across 
 second at 0.9985. The chr3-like character of the terminus is therefore real, but it
 is similarity between shared subtelomeric blocks rather than a donor relationship: a 0.15\%
 difference in dice, well inside the range we measure at chromosome ends generally, where the
-median end's closest non-homologous partner is 0.52\% divergent (Extended Data Fig.~\ref{fig:ed4}e).
+median end's closest non-homologous partner is 0.54\% divergent (Extended Data Fig.~\ref{fig:ed4}e).
 His other chr9q haplotype does not carry this sequence at all: the 20\,kb tract has no alignment within
 the last 3\,Mb of that haplotype. That the father's chr3q terminus matches his daughter's chr9q at 0.9985
 while one of his own chr9q copies lacks the sequence is the concerted-evolution signal itself: a
@@ -587,7 +591,7 @@ Zero events in three transmissions give a Poisson 95\% upper bound of 1.0 event 
 
 \subsection*{Discussion}
 
-Earlier work described human subtelomeres as mosaics of duplicated segments \cite{Linardopoulou2005} and showed that the acrocentric short arms form one recombining community \cite{Guarracino2023}. Across 465 assemblies we find that high-identity sharing extends to 41 of 48 arms and is organized into communities, in which the pseudoautosomal, acrocentric, 10p/18p and 4q/10q systems are local peaks within a broader continuum. The sharing reflects repeated exchange rather than independent duplication, because non-homologous ends are most alike near the telomere, their copies interleave in gene trees and conversion tracts pass from parent to child. Within a single family the exchange is not visible, and three transmissions in one pedigree show none outside PAR1 and the acrocentric short arms. Ends that share more sequence are also in more frequent contact, most strongly in meiotic prophase, an association that leaves open whether proximity causes exchange.
+Earlier work described human subtelomeres as mosaics of duplicated segments \cite{Linardopoulou2005} and showed that the acrocentric short arms form one recombining community \cite{Guarracino2023}. Across 465 assemblies we find that high-identity sharing extends to 41 of 48 arms and is organized into communities, in which the pseudoautosomal, acrocentric, 10p/18p and 4q/10q systems are local peaks within a broader continuum. The sharing reflects repeated exchange rather than independent duplication, because non-homologous ends are most alike near the telomere, their copies interleave in gene trees and conversion tracts pass from parent to child. Within a single family the exchange is not visible, and three transmissions in one pedigree show none outside PAR1 and the acrocentric short arms. Ends that share more sequence are also in more frequent contact, in human somatic cells and, in mouse, throughout meiotic prophase, an association that leaves open whether proximity causes exchange.
 The shared sequence itself has a consistent internal architecture
 (Extended Data Fig.~\ref{fig:ed3}). Across the 46 arm ends and
 9.5 Gbp of inter-arm alignment in the HPRCv2 all-vs-all maps, 98.6\% of matched base pairs
@@ -609,14 +613,14 @@ This compartment is also internally organized. Only two communities are built fr
 type: the acrocentric short arms of C7, which carry the ribosomal DNA arrays, and the six q-arms of
 C6, a softly bounded neighborhood whose basis is not yet clear. Their shared modules are
 orientation-consistent relative to the telomere while freely reassorted in order
-(Extended Data Fig.~\ref{fig:ed3}). The broader pattern is consistent with a simple,
-self-reinforcing model: telomere clustering at the meiotic nuclear envelope brings similar ends
-into a shared compartment, and the association between sequence similarity and contact is
-elevated at zygotene, when that clustering occurs, and at pachytene; proximity may then favour ectopic
-recombination that helps keep those sequences homogenized. Shared sequence and shared function then feed back to
-promote co-localization, so that sequence, function and three-dimensional
-proximity continually reinforce one another. The acrocentric short arms show
-the loop most cleanly: their shared rDNA draws them to the nucleolus, and
+(Extended Data Fig.~\ref{fig:ed3}). One model consistent with this pattern, which our data do not
+test, is that telomere clustering at the meiotic nuclear envelope brings similar ends into a shared
+compartment, where proximity favours ectopic recombination that keeps those sequences homogenized,
+and that shared sequence and shared function in turn promote co-localization. In mouse the
+association between sequence similarity and contact is elevated at zygotene, when that clustering
+occurs, and at pachytene, but our human contact maps come from somatic cells, so we cannot place
+the association in human meiosis. The acrocentric short arms are the case where this model has
+the most support: their shared rDNA draws them to the nucleolus, and
 nucleolar contact drives the ectopic recombination that homogenizes them
 \cite{Guarracino2023}. Population-scale recombination maps built from haplotype-resolved assemblies
 point the same way: the recombination rates of the two copies of a fixed segmental duplication are
@@ -978,8 +982,7 @@ alignment and the call for 40 haplotypes per arm and condition (as controls, the
 PHR of 4p, 12p and 17p). The spiked calls use only the alignments of the 40 spiked flanks as targets, a
 lower bound of the full call. At 99\% identity the call found the insert in 39 or 40 of 40 haplotypes on
 every arm from 5\,kb, at 97\% in 40 of 40 from 20\,kb, and at 95\% in 37 to 40 of 40 from 20\,kb
-(Supplementary Table).
-% Supplementary Table source: data/hprcv2.detection_power_grid.tsv (90 conditions); table not yet in the supplement
+(Supplementary Table~1).
 
 \subsection*{The terminal CpG island, GC content and annotatability}
 
@@ -1188,13 +1191,13 @@ reported per dataset with a bootstrap interval over pairs.
 \subsection*{Alignment-free check of PHR calling}
 
 Because the PHR definition depends on five alignment parameters, we also asked whether sharing is
-detectable without alignments at all. We sketched all 19,195 telomere-anchored 500 kb flanks with
-\texttt{mash} ($k=21$, 100,000 hashes) and screened each flank against each of the 25 CHM13 chromosomes
+detectable without alignments at all. We sketched the 18,794 telomere-anchored 500 kb flanks of the final set with
+\texttt{mash} ($k=21$, 100,000 hashes) and screened each flank against each of the 25 CHM13 v2.0 sequences (telomeric repeats trimmed)
 supplied as sequence, so that the reference k-mer set is complete rather than sketched; the screen reports
 the fraction of a flank's sampled k-mers present in each chromosome. A flank's own chromosome accounts for
-a median 0.972 of its k-mers and its best other chromosome for 0.207, and only 4.4\% of flanks match
+a median 0.972 of its k-mers and its best other chromosome for 0.206, and only 4.3\% of flanks match
 another chromosome better than their own. The most shared ends are the obligate ones (chrYp 0.943,
-chr22p 0.909, chr13p 0.906, chr15p 0.904, chr14p 0.893, chr21p 0.878) followed by chr3q at 0.461, and the
+chr13p 0.916, chr22p 0.912, chr15p 0.904, chr14p 0.892, chr21p 0.881) followed by chr3q at 0.461, and the
 seven arms on which the alignment caller found no sharing rank low on the same list: chr3p last of 48,
 then chr14q, chr11q, chr2p, chr18q and chr5p at ranks 41 to 47, and chr8q at rank 31. Grouping the arms by \texttt{mash} distance alone
 recovers the sequence communities: all ten closest arm pairs are within-community, and within-community
@@ -1237,7 +1240,13 @@ same chromosome leaves the 2,830 pairs of Fig.~\ref{fig:fig3}A.
 
 We report each Spearman correlation as a descriptive measure of how strongly
 similarity tracks contact, not a p-value, because the pairs are not independent
-(the same subtelomere recurs in many pairs).
+(the same subtelomere recurs in many pairs). For its uncertainty we resampled chromosome ends rather
+than pairs: each of 10,000 bootstrap replicates draws the arms with replacement and weights every pair
+by the product of the draw counts of its two arms (the two HG002 copies of an end share the arm and are
+drawn together), and we report the 2.5th and 97.5th percentiles of the weighted Spearman $\rho$.
+The permutation used for the mouse stages, which shuffles similarity only among PHR pairs of the same
+arm pair, does not apply here, because one genome gives at most four PHR pairs per arm pair (one in
+CHM13), so the variation in similarity lies between arm pairs, which the arm-level Mantel test permutes.
 
 Every contact matrix (HG002 and CHM13 Hi-C, HG002 Pore-C and CiFi) was balanced genome-wide by
 iterative correction (ICE) with cooler, ignoring the main diagonal and the two next to it
@@ -1280,7 +1289,7 @@ We sampled the real reads at regular intervals along every input file (every 3,0
 Mapped with the same options, the second model matched the real reads in mismatches per aligned base (HG002 Hi-C read 1: 1.17\% simulated, 1.15\% real) and in the fraction of pairs passing MAPQ $\geq1$ and $\geq2$ (58.5\% and 7.2\% simulated, 54.7\% and 7.48\% real).
 We processed the simulated reads with the pipelines above and counted the contacts placed in the PHR of another end.
 The corrected values in the Results use the second model, except CiFi, for which only the first model was run.
-From the same simulation we also marked, at 50\,kb, the bins whose simulated reads return to their own chromosome in at least 95\% of cases and receive at most 5\% of reads from another chromosome. These bins cover 4.1\% of the PHR sequence in HG002 and 14.0\% in CHM13, on 15 and 14 arms, and the arm-level Mantel $\rho$ restricted to them is reported in the response to the referees.
+From the same simulation we also marked, at 50\,kb, the bins whose simulated reads return to their own chromosome in at least 95\% of cases and receive at most 5\% of reads from another chromosome. These bins cover 4.5\% of the PHR sequence in HG002 and 13.9\% in CHM13, on 16 and 14 arms, and the arm-level Mantel $\rho$ restricted to them is reported in the response to the referees.
 The simulation code is in the repository: \texttt{scripts/hic/sim\_hic\_null.py} (Hi-C), \texttt{scripts/hic/sim\_porec\_null.py} (Pore-C and CiFi), \texttt{scripts/hic/sim\_hic\_rates.py} (placement rates by mapping quality) and \texttt{scripts/hic/simrerun/run\_simchain.sh}, which runs the whole chain.
 
 \subsection*{Depth calibration and subtraction of expected errors}

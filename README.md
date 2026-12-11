@@ -19,7 +19,7 @@ This is a research repository, not a software package. Most analyses read large 
 | `scripts/phr_flank5mb/` | PHR calls on 5 Mb flanks (extraction and all-vs-one alignment jobs) |
 | `scripts/cladistics/` | duplicon copy trees (`duplicon_monophyly.py`, `plot_duplicon_trees.py`), pangenome gene families, enrichment controls |
 | `scripts/conversion/` | gene-conversion tests: GENECONV wrapper, the cohort scans in 2 kb bins (`conversion_scan.py`) and at site level (`conversion_sites.py`), read and trio checks, known-answer tests (`test_*.py`) |
-| `scripts/ci/` | divergence and confidence-interval analyses (paralogous versus allelic divergence, Fig. 5 inputs) and the audit of numbers quoted in the response |
+| `scripts/ci/` | divergence and confidence-interval analyses (paralogous versus allelic divergence, Fig. 4 inputs) and the audit of numbers quoted in the response |
 | `scripts/hic/`, `scripts/human/`, `scripts/mouse/` | sequence-versus-contact analyses for Hi-C, Pore-C, CiFi and mouse meiotic Hi-C |
 | `scripts/popgen/` | population differentiation (Hudson F<sub>ST</sub>) |
 | `scripts/pedigree/` | the WashU pedigree analyses |
@@ -36,7 +36,7 @@ cd submission
 bash compile.sh
 ```
 
-Redraw a figure from its directory, for example Fig. 5 (Python, matplotlib). It reads its three inputs from
+Redraw a figure from its directory, for example Fig. 4 (Python, matplotlib). It reads its three inputs from
 `/moosefs`, or from a local copy of them named by `FIG5_INPUT_DIR`:
 
 ```

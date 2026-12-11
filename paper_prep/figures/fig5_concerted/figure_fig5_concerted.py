@@ -31,7 +31,7 @@ K15 = (os.path.join(IN, "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv") if 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREES = [(os.path.join(HERE, "../../../scripts/cladistics/duplicon_monophyly.json"), "ACRO_P_REPEAT")] + [
     (os.path.join(IN, "duplicon_monophyly_pangenome.json") if IN else
-     "/moosefs/guarracino/HPRCv2/PHR_III/conversion/m1c_fam/duplicon_monophyly_pangenome.json", f)
+     "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json", f)
     for f in ("DDX11L", "OR4G", "TUBB8")]
 print(f"inputs: {HET} {CUR} {K15} {sorted({t[0] for t in TREES})}")
 TIER = {"C7": "#c0392b", "C15": "#8e44ad", "C14": "#9b59b6", "C1": "#2a9d8f",
@@ -195,7 +195,7 @@ fig.savefig("figure_fig5_concerted.png", dpi=200, bbox_inches="tight")
 import openpyxl
 wb = openpyxl.Workbook(); wb.remove(wb.active)
 for k, v in SD.items():
-    ws = wb.create_sheet(f"Fig5{k}")
+    ws = wb.create_sheet(f"Fig4{k}")
     for r in v: ws.append(list(r))
-SDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../submission/source_data/Source_Data_Fig5.xlsx"); wb.save(SDF)
-print("wrote figure_fig5_concerted.pdf/.png and " + SDF + " (sheets " + ", ".join(f"Fig5{k} {len(v) - 1} rows" for k, v in SD.items()) + ")")
+SDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../submission/source_data/Source_Data_Fig4.xlsx"); wb.save(SDF)
+print("wrote figure_fig5_concerted.pdf/.png and " + SDF + " (sheets " + ", ".join(f"Fig4{k} {len(v) - 1} rows" for k, v in SD.items()) + ")")

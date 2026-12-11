@@ -14,16 +14,22 @@ grep -o 'fig/ExtendedDataFigures/ED_Fig[0-9]*_[A-Za-z0-9_]*\.pdf' paper.tex | wh
   b=$(basename "$f" .pdf); pdftoppm -r $DPI -tiff -tiffcompression lzw -singlefile "$f" $OUT/$b
   echo "$(date '+%F %T') $f -> $OUT/$b.tif $(identify -format '%wx%h px %x' $OUT/$b.tif) $(du -h $OUT/$b.tif | cut -f1)"
 done
-# ED6: lines from the \begin{figure} before \label{fig:ed6} up to the line before its \caption
-L=$(grep -n 'label{fig:ed6}' paper.tex | cut -d: -f1); [ -n "$L" ]
-S=$(head -n "$L" paper.tex | grep -n 'begin{figure}' | tail -1 | cut -d: -f1)
-C=$(sed -n "${S},${L}p" paper.tex | grep -n '\\caption' | head -1 | cut -d: -f1); C=$((S + C - 2))
-echo "ED6 body: paper.tex lines $((S + 1))-$C"
+# ED6 and ED8 (figures assembled in paper.tex from several panels): lines from the \begin{figure} before \label{fig:edN}
+# up to the line before its \caption, typeset alone at the paper's text width, then rasterized.
+# ED6 at 770 dpi (keeps the 3,600 px of panel C), ED8 at 400 dpi (keeps the 1,793 px of its browser panels at 0.96 text width).
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-{ printf '\\documentclass[varwidth=%s,border=4pt]{standalone}\n\\usepackage[HTML]{xcolor}\\usepackage{graphicx}\\usepackage{overpic}\n\\begin{document}\\centering\n' $TW
-  sed -n "$((S + 1)),${C}p" paper.tex; printf '\\end{document}\n'; } > $T/ed6.tex
-cat $T/ed6.tex
-TEXINPUTS=.:$T: pdflatex -interaction=nonstopmode -halt-on-error -output-directory $T $T/ed6.tex > $T/ed6.out || { cat $T/ed6.out; exit 1; }
-pdftoppm -r 770 -tiff -tiffcompression lzw -singlefile $T/ed6.pdf $OUT/ED_Fig6_pedigree
-echo "$(date '+%F %T') ED6 -> $OUT/ED_Fig6_pedigree.tif $(identify -format '%wx%h px %x' $OUT/ED_Fig6_pedigree.tif) $(du -h $OUT/ED_Fig6_pedigree.tif | cut -f1)"
+body () {  # LABEL DPI NAME
+  L=$(grep -n "label{fig:$1}" paper.tex | cut -d: -f1); [ -n "$L" ]
+  S=$(head -n "$L" paper.tex | grep -n 'begin{figure}' | tail -1 | cut -d: -f1)
+  C=$(sed -n "${S},${L}p" paper.tex | grep -n '\\caption' | head -1 | cut -d: -f1); C=$((S + C - 2))
+  echo "$1 body: paper.tex lines $((S + 1))-$C"
+  { printf '\\documentclass[varwidth=%s,border=4pt]{standalone}\n\\usepackage[HTML]{xcolor}\\usepackage{graphicx}\\usepackage{overpic}\n\\begin{document}\\centering\n' $TW
+    sed -n "$((S + 1)),${C}p" paper.tex; printf '\\end{document}\n'; } > $T/$1.tex
+  cat $T/$1.tex
+  TEXINPUTS=.:$T: pdflatex -interaction=nonstopmode -halt-on-error -output-directory $T $T/$1.tex > $T/$1.out || { cat $T/$1.out; exit 1; }
+  pdftoppm -r $2 -tiff -tiffcompression lzw -singlefile $T/$1.pdf $OUT/$3
+  echo "$(date '+%F %T') $1 -> $OUT/$3.tif $(identify -format '%wx%h px %x' $OUT/$3.tif) $(du -h $OUT/$3.tif | cut -f1)"
+}
+body ed6 770 ED_Fig6_pedigree
+body ed8 400 ED_Fig8_browser_views
 echo "$(date '+%F %T') done, $(ls $OUT/*.tif | wc -l) TIFF files"

@@ -21,7 +21,7 @@ alignments there are short and partly paralogous and the ratio is undefined rath
 Fig. 8), with the chromosome arm of each copy in the strip below. In the acrocentric short-arm repeat, DDX11L and
 OR4G, copies from different ends interleave (0 of 5, 3 of 15 and 0 of 6 ends form their own clade); in TUBB8 the
 copies of each end form their own clade (6 of 6). Trees: scripts/cladistics/duplicon_monophyly.json
-(ACRO_P_REPEAT) and conversion/m1c_fam/duplicon_monophyly_pangenome.json (the others), regime f8192, all blocks.
+(ACRO_P_REPEAT) and final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json (the others; final set, job 2991935), regime f8192, all blocks.
 The former panel d (candidate competition at the daughter's paternal chr9q) is now Extended Data Fig. 7D.
 
 Divergence in **a**-**c** is X/(=+X) from alignment CIGARs in 2 kb windows over the terminal 500 kb of

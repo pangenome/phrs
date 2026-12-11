@@ -1,0 +1,10 @@
+[2026-12-11 11:44:04] permutations 10000, bootstrap 10000, seed 20261211
+[2026-12-11 11:44:04] HG002_PoreC: data/final33/human_HG002_porec_20000bp_seqlevel.tsv: 2830 rows, kept 2830 inter-chromosomal pairs with contact (dropped 0: same chromosome or no contact value)
+[2026-12-11 11:44:10] HG002_PoreC: rho 0.376, 41 arms, 803 arm pairs, p within arm pair 0.056 (null mean 0.370), arm bootstrap 95% 0.249 to 0.496, clustered SE 0.018 (95% 0.340 to 0.412, p 1.5e-22)
+[2026-12-11 11:44:10] HG002_HiC: data/final33/human_HG002_hic_20000bp_seqlevel.tsv: 2830 rows, kept 2830 inter-chromosomal pairs with contact (dropped 0: same chromosome or no contact value)
+[2026-12-11 11:44:16] HG002_HiC: rho 0.618, 41 arms, 803 arm pairs, p within arm pair 0.0001 (null mean 0.603), arm bootstrap 95% 0.464 to 0.758, clustered SE 0.014 (95% 0.589 to 0.646, p 5e-34)
+[2026-12-11 11:44:16] CHM13_HiC: data/final33/human_CHM13_hic_20000bp_seqlevel.tsv: 688 rows, kept 688 inter-chromosomal pairs with contact (dropped 0: same chromosome or no contact value)
+[2026-12-11 11:44:19] CHM13_HiC: rho 0.738, 38 arms, 688 arm pairs, p within arm pair 1 (null mean 0.738), arm bootstrap 95% 0.593 to 0.847, clustered SE 0.023 (95% 0.691 to 0.786, p 2.3e-27)
+[2026-12-11 11:44:19] HG002_CiFi: data/final33/human_HG002_cifi_20000bp_seqlevel.tsv: 2757 rows, kept 2757 inter-chromosomal pairs with contact (dropped 0: same chromosome or no contact value)
+[2026-12-11 11:44:24] HG002_CiFi: rho 0.198, 41 arms, 803 arm pairs, p within arm pair 0.039 (null mean 0.190), arm bootstrap 95% 0.096 to 0.304, clustered SE 0.023 (95% 0.152 to 0.244, p 1.1e-10)
+[2026-12-11 11:44:24] wrote paper_prep/_brainstorming/final33_contact/pair_dependency/human_pair_dependency.tsv

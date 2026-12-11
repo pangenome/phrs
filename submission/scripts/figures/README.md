@@ -28,7 +28,7 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 | ED4 | `ED_Fig4_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
 | ED5 | `ED_Fig5_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
 | ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here) |
-| ED7 | `ED_Fig7_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py` |
+| ED7 | `ED_Fig7_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py --json <final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json> scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT` |
 | ED8 | `ED8{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
 
 `paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED6C (`ED7C_paternal_corrected.png`)
@@ -43,7 +43,7 @@ Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_
 Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.bed data/all-vs-all.1Mb.p95.id95.len.final33.tsv data/chm13.chrom.sizes   # Fig2bc on the final graph (33 ends excluded) with the 754-seed partition (2026-12-09); the clean28 inputs with data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv redraw the previous panel; without arguments it redraws the March matrix
 DATA_DIR=data/final33 Rscript submission/scripts/figures/make_fig4a_human_scatter.R      # Fig. 3A  HG002 Pore-C all-points rho=0.376 n=2830 (single panel), tables from the final graph (33 ends excluded, pggb_final33/cascade/seqlevel); without DATA_DIR it uses the March tables in data/
 DATA_DIR=data/final33 Rscript submission/scripts/figures/make_ed1_human_contacts.R     # ED1    3-panel replicate on the final graph: CHM13 Hi-C 0.738/688, HG002 Hi-C 0.618/2830, HG002 CiFi 0.198/2757 (20 kbp); without DATA_DIR it uses the March tables in data/
-FIG4B_MATRIX=data/final33/hg002_porec_contact_matrix_20000bp.tsv FIG4B_GLOBAL=data/final33/hg002_porec_global_test_20000bp.tsv Rscript submission/scripts/figures/make_fig4b_porec_community.R    # Fig. 3B  Pore-C contact matrix ordered by sequence community, final PHR set (B/W 0.056)
+FIG4B_MATRIX=data/final33/hg002_porec_contact_matrix_20000bp.tsv FIG4B_COMMS=paper_prep/_brainstorming/community_freq754/arm.communities.freq754.paper_names.tsv FIG4B_GLOBAL=paper_prep/_brainstorming/community_freq754/hg002_porec_global_test_20000bp.freq754.tsv Rscript submission/scripts/figures/make_fig4b_porec_community.R    # Fig. 3B  Pore-C contact matrix ordered by community, final PHR set, 754-seed partition (B/W 0.052; rerun 2026-12-11 gives a PNG identical to the submitted one)
 Rscript submission/scripts/figures/make_fig4c_mouse_zygotene.R     # Fig. 3C  mouse 20kb per-pair: zygo rho=0.614 n=1135; trajectory lepto/zygo/pachy/diplo 0.419/0.614/0.576/0.245 (needs the 4 mouse_*_phr_20000bp_seqlevel.tsv)
 ```
 
