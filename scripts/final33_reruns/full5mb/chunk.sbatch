@@ -19,7 +19,7 @@ while read x; do b=$(echo "$x" | tr ':@#-' '____').paf.gz
   else echo "ERROR no PAF for $x"; exit 1; fi; done < $W/T
 echo "own PAFs: saturated targets $ns, other targets $nr (rev + oth)"
 exp=$(awk -v k=$k '$1 == k {s += $2} END {print s + 0}' $O/counts/t*.tsv)
-find $O/revshard/k$k -name "*.paf.gz" | sort | xargs zcat | awk -v c=$W/shard.n '{print; n++} END {print n + 0 > c}' | $BGZ > $W/in/shard_k$k.paf.gz
+find $O/revshard/k$k -name "*.paf.gz" | sort | xargs zcat | awk -v c=$W/shard.n '{print; n++} END {print n + 0 > c}' | $BGZ -@ 4 > $W/in/shard_k$k.paf.gz
 got=$(cat $W/shard.n)
 echo "shard k$k records: copied $got, expected $exp"; [ "$got" -eq "$exp" ] || { echo "ERROR shard count differs"; exit 1; }
 bash $S/flank5mb_phr_call.sbatch --paf-dir $W/in --sequences $W/T --fai $P/hprcv2.telo_5Mb_trimmed.clean28.fa.gz.fai --max 5000000 \
