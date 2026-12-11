@@ -1191,24 +1191,24 @@ Repository README.
 ## Sources of numbers (for checking)
 
 Paths are relative to `/home/guarracino/git/phrs/`.
-Line numbers refer to the files as of 2026-12-03.
+Line numbers refer to the files as of 2026-12-11.
 
 | number | point | file | quote or line range |
 |---|---|---|---|
-| 311 changes | Summary, R1-M2 | submission/paper.tex | Methods "Assembly correction", "In total we made 311 changes" |
+| 311 changes | Summary, R1-M2 | submission/paper.tex | 1394 "In total we made 311 changes" |
 | 33 ends, groups 23/4/3/3, 8 controls | Tags, R1-M8 | user facts 2026-12-03, paper_prep/_brainstorming/wrong_ends/groups.tsv | 33 rows in four error groups, 8 rows "Controls: correct joins, N run crossed by reads" |
 | 419 targets, 22 to 1 | R1-M8 | response/notes/mash_vs_alignment_phrs_communities.md | 27 "reran wfmash with `-F 0.01` for the 419 X and Y p-arm targets ... Xp PHRs within 50 kb go from 22 to 1" |
-| 18,827 windows | R1-M1, R1-m12 | submission/paper.tex | 419 "the 18,827 telomere-anchored windows", 658 |
-| 0.89% vs 0.15% | R1-M1 | submission/paper.tex | 421-422 "median 0.89\% against 0.15\%" |
+| 18,794 windows | R1-M1, R1-m12 | submission/paper.tex | 441 "the 18,794 telomere-anchored windows" |
+| 0.89% vs 0.15% | R1-M1 | submission/paper.tex | 443-444 "median 0.89\%" |
 | ratio 1.0, 3.3-3.7, 7-27 | R1-M1 | response/notes/community_freq754_impact.md (freq754 partition) | 2026-12-09 |
-| 1.2-2.1 within 16 kb, 6.9 at 200-500 kb | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 444 |
-| 24 families, 20 haplotypes, seven PAR families | R1-M1 | submission/paper.tex | 432-434 |
-| 124 arms control | R1-M1 | submission/paper.tex | 970-971 "for all 124 arms tested" |
-| GENECONV 2 TUBB8, 1 SEPTIN14, 0 OR4F | R1-M1 | submission/paper.tex | 444-446 |
-| 38 kb, 180 bp | R1-M1 | submission/paper.tex | 447-449 |
-| 36,637 tracts, 1,681 positions, 97% | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 468-470 |
+| 1.2-2.1 within 16 kb, 6.9 at 200-500 kb | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 448 |
+| 24 families, 20 haplotypes, seven PAR families | R1-M1 | submission/paper.tex | 454-455 |
+| 124 arms control | R1-M1 | submission/paper.tex | 1033 "for all 124 arms tested" |
+| GENECONV 2 TUBB8, 1 SEPTIN14, 0 OR4F | R1-M1 | submission/paper.tex | 466-468 |
+| 38 kb, 180 bp | R1-M1 | submission/paper.tex | 470-471 |
+| 36,637 tracts, 1,681 positions, 97% | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 472-474 |
 | 6.9%, 5.2%, 3.4%, 0.07%, 12.2% | R1-M1 | final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11), conv.fraction (freq754) | 2026-12-11 |
-| 30 tracts, 98.5% | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 472 |
+| 30 tracts, 98.5% | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 476 |
 | 90%, 10%, 20 copies, two sites | R1-M1 base-level | response/02_letter_draft_v1.md | 73-75 |
 | 69,974, 31,998, 561, 1.8% | R1-M1 base-level | final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11), sites.runs | 2026-12-11 |
 | 2.9% vs 0.68%, 211, 25 | R1-M1 base-level | final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11), sites.flagger | 2026-12-11 |
@@ -1219,51 +1219,50 @@ Line numbers refer to the files as of 2026-12-03.
 | 7 of 18 | R1-M1 base-level | response/02_letter_draft_v1.md | 92 |
 | 63,011 bp, 60,307 bp, 10,434 bp | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
 | QV 56.82-60.82, 57.17-60.89, 752,530 to 689,068 | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
-| 2 Mb pieces, 18:18, 2 kb windows | R1-M2 | submission/paper.tex | 1305-1314 |
-| 10 kb, 0.95 runs | R1-M2 | submission/paper.tex | 1364 "runs of at least 10 kb with mean identity at least 0.95" |
-| PAR1 138 kb, 18 runs 346 kb | R1-M2, R5-L229 | submission/paper.tex | 550 |
-| 8 runs 170 kb, 27 runs 454 kb | R1-M2, R5-L229 | submission/paper.tex | 552-553 |
-| 54 of 58, 0.931, 0.836-0.973, 0.868, 0.862-0.897, p = 0.0011 | R1-M2 | submission/paper.tex | 1382-1389 |
-| ~150 kb, 100% 21-mers, 60 kb | R1-M2 | submission/paper.tex | 517, 522-523 |
-| threshold 48, 1.0000, 48 vs 1 sites | R1-M2 | submission/paper.tex | 544-546, 1326-1328 |
-| dice 1.0000, 0.9985, 0.9918, no alignment, last 3 Mb | R1-M2 | submission/paper.tex | 519-520, 532-533, 537-538 |
-| 0.15%, 0.52% | R1-M2 | submission/paper.tex | 534-536 |
-| 20 kb tract | R1-M2 | submission/paper.tex | 537 |
+| 2 Mb pieces, 18:18, 2 kb windows | R1-M2 | submission/paper.tex | 1402-1409, 1438 |
+| 10 kb, 0.95 runs | R1-M2 | submission/paper.tex | 1459 "runs of at least 10 kb with mean identity at least 0.95" |
+| PAR1 138 kb, 18 runs 346 kb | R1-M2, R5-L229 | submission/paper.tex | 572 |
+| 8 runs 170 kb, 27 runs 454 kb | R1-M2, R5-L229 | submission/paper.tex | 574-576 |
+| 54 of 58, 0.931, 0.836-0.973, 0.868, 0.862-0.897, p = 0.0011 | R1-M2 | submission/paper.tex | 1477-1490 |
+| ~150 kb, 100% 21-mers, 60 kb | R1-M2 | submission/paper.tex | 539-545 |
+| threshold 48, 1.0000, 48 vs 1 sites | R1-M2 | submission/paper.tex | 567 |
+| dice 1.0000, 0.9985, 0.9918, no alignment, last 3 Mb | R1-M2 | submission/paper.tex | 1678-1688 |
+| 0.15% (graph dice) | R1-M2 | submission/paper.tex | 556 |
+| 20 kb tract | R1-M2 | submission/paper.tex | 525 |
 | permuted pairs 13 (218 kb), 9 (134 kb), 0; 198 and 204 acrocentric | R1-M2 | washu_v131/p1/perm/<pair>/runs/*.whole_genome_ribbon_runs.tsv | other_nonacro + chr9_chr3_candidate (perm_post 2972734) |
 | 197, 206, 47, 9 acrocentric runs | R1-M2 | response/02_letter_draft_v1.md | 159 |
 | 5 runs, 136.19-136.20 Mb, 0.928-0.996, 0.9975, 0.999, 0.9995 | R1-M2 | response/02_letter_draft_v1.md | 160 |
 | 1,000 bp, 20 kb anchor | R1-M2 | release_v1.3.1-patch1/corrections/corrections.tsv | row fix:end_replace |
-| Merqury 1 and 0, 33.8 and 42.4, 26 and 49, 2.4 and 5.5 | R1-M2 | submission/paper.tex | 1403-1405 |
-| four 4q/10q transfers | R1-M3 | submission/paper.tex | 564-565 |
+| four 4q/10q transfers | R1-M3 | submission/paper.tex | 587 |
 | Poisson bound 1.0 per transmission | R1-M3 | response/02_letter_draft_v1.md | 173 "-ln 0.05 / 3" |
-| 62,500 generations | R1-M3 | submission/paper.tex | 622, 1688 |
-| R 1.00, 1.68, 5.93, 12.3 (C6), 1/(R-1) 1.47 to 0.088 | R1-M3 | submission/paper.tex (Extended Data Table 2); final33_reruns/report/numbers.final.tsv, tiers.final.tsv (moosefs, 2985195, 2026-12-11) | 1792-1800 |
-| 100 kb flank | R1-M4 | submission/paper.tex | 337-338 |
+| 62,500 generations | R1-M3 | submission/paper.tex | 649 |
+| R 1.00, 1.68, 5.93, 12.33 (C6), 1/(R-1) 1.47 to 0.088 | R1-M3 | submission/paper.tex (Extended Data Table 2); final33_reruns/report/numbers.final.tsv, tiers.final.tsv (moosefs, 2985195, 2026-12-11) | 1800-1809 |
+| 100 kb flank | R1-M4 | submission/paper.tex | 352 |
 | B/W 0.0263/0.0020 (50 kb), 0.0284/0.0012 (20 kb) | R1-M4, R1-m7, R3-M4 | paper_prep/_brainstorming/community_freq754/bw_freq754.tsv | 2026-12-09 |
-| Mantel 0.655/0.522, 0.655/0.525 | R1-M4, R3-M4 | submission/paper.tex | 343-344 |
-| 1.17% vs 1.15%, 58.5% vs 54.7%, 7.2% vs 7.48% | R1-M4 | submission/paper.tex | 1209 |
-| ρ = 0.775 over 2,830 pairs | R1-M4, R1-m7, R3-M3 | submission/paper.tex | 354 |
-| simulated Mantel 0.755-0.815, 0.643 | R1-M4, R1-m7 | submission/paper.tex | 355 |
-| 55.8%, 86.1%, 8.6-78.8%, 3.0-7.5% | R1-M4, R3-M3 | submission/paper.tex | 356 |
-| p < 10^-4, 10,000 permutations, corrected Mantel 0.490/0.569, 0.467/0.657, 0.477/0.471, 0.542/0.658, 0.423/0.500 | R1-M4, R1-m7 | submission/paper.tex | 357 |
-| MAPQ ≥ 2 0.492, 0.503 | R1-M4, R3-M3 | submission/paper.tex | 358 |
+| Mantel 0.655/0.522, 0.655/0.525 | R1-M4, R3-M4 | submission/paper.tex | 389 |
+| 1.17% vs 1.15%, 58.5% vs 54.7%, 7.2% vs 7.48% | R1-M4 | submission/paper.tex | 1289 |
+| ρ = 0.775 over 2,830 pairs | R1-M4, R1-m7, R3-M3 | submission/paper.tex | 369 |
+| simulated Mantel 0.746-0.811, 0.660 | R1-M4, R1-m7 | submission/paper.tex | 370 "0.746 to 0.811 in Hi-C and 0.660 in Pore-C" |
+| 55.8%, 86.1%, 8.6-78.8%, 3.0-7.5% | R1-M4, R3-M3 | submission/paper.tex | 371 |
+| p < 10^-4, 10,000 permutations, corrected Mantel 0.490/0.569, 0.467/0.657, 0.477/0.471, 0.542/0.658, 0.423/0.500 | R1-M4, R1-m7 | submission/paper.tex | 372 |
+| MAPQ ≥ 2 0.492, 0.503 | R1-M4, R3-M3 | submission/paper.tex | 373 |
 | `--min-mapq 1` | R1-M4 | submission/paper.tex | 1163 |
-| 1 Mb from ends, caliper 0.25, three controls | R1-M5 | submission/paper.tex | 1118-1120 |
-| 100 of 357, 215 of 734, SMD 0.06 and 0.11 | R1-M5 | submission/paper.tex | 1121-1123 |
-| 137 loci, 74, 63 | R1-M5, R1-M9 | submission/paper.tex | 1084-1085 |
-| +0.227, +0.235, +0.154, +0.131, +0.022, +0.049, +0.048, -0.044 | R1-M5 | submission/paper.tex | 368-371 |
+| 1 Mb from ends, caliper 0.25, three controls | R1-M5 | submission/paper.tex | 1185 |
+| 100 of 357, 215 of 734, SMD 0.06 and 0.11 | R1-M5 | submission/paper.tex | 1186-1187 |
+| 155 loci, 84, 71 | R1-M5, R1-M9 | submission/paper.tex | 1149 "155 CHM13 segmental-duplication loci away from chromosome ends (84" |
+| +0.227, +0.235, +0.154, +0.131, +0.022, +0.049, +0.048, -0.044 | R1-M5 | submission/paper.tex | 386-388 |
 | 95.9%, 0.14%, 12 PHRs on 9 arms, 3 arm pairs, ranks 1/2/10 of 35, rho 0.31-0.47, p 0.0003-0.037, rho 0.40-0.81 | R1-M6 | /moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/satmask/{mask/sat.flank.bed,masked_v3,contact_sat0*_maskedphr_v3,mantel} (Mantel rerun by me) | 2026-12-09 |
-| p-p 0.285, 0.508, 0.323, 0.023, n = 722 | R1-M6 | submission/paper.tex | 407-408 |
-| q-q 0.352, 0.338, 0.406, 0.420, n = 42 | R1-M6 | submission/paper.tex | 409-410 |
+| p-p 0.285, 0.508, 0.323, 0.023, n = 722 | R1-M6 | submission/paper.tex | 430 |
+| q-q 0.352, 0.338, 0.406, 0.420, n = 42 | R1-M6 | submission/paper.tex | 431-432 |
 | 27 arms, 20 p-arm, 7 q-arm | R1-M6 | response/notes/M6_mouse_satellite.md | 54-55, 192 "(20 p arms, 7 q arms)" |
-| 1,135 pairs, 27 arms, 344 arm pairs, 10,000 permutations | R1-M7 | submission/paper.tex | 1258, 1263-1266 |
-| ρ 0.42, 0.61, 0.58, 0.25, CIs 0.37-0.47, 0.57-0.66, 0.53-0.62, 0.19-0.30, p = 10^-4 and 1.5 × 10^-3 | R1-M7 | submission/paper.tex | 385-391 |
-| paired contrast -0.038, -0.067 to -0.009, p = 0.017, bootstrap -0.131 to +0.043 | R1-M7, R3-M5 | submission/paper.tex | 392-394 |
-| six stage contrasts, 10,000 bootstrap replicates | R1-M7 | submission/paper.tex | 1268-1270 |
-| arm-level 0.40, 0.58, 0.63, 0.33 | R1-M7 | submission/paper.tex | 1273-1274 |
+| 1,135 pairs, 27 arms, 344 arm pairs, 10,000 permutations | R1-M7 | submission/paper.tex | 1342-1351 |
+| ρ 0.42, 0.61, 0.58, 0.25, CIs 0.37-0.47, 0.57-0.66, 0.53-0.62, 0.19-0.30, p = 10^-4 and 1.5 × 10^-3 | R1-M7 | submission/paper.tex | 400-406 |
+| paired contrast -0.038, -0.067 to -0.009, p = 0.017, bootstrap -0.131 to +0.043 | R1-M7, R3-M5 | submission/paper.tex | 408-409 |
+| six stage contrasts, 10,000 bootstrap replicates | R1-M7 | submission/paper.tex | 1244 |
+| arm-level 0.40, 0.58, 0.63, 0.33 | R1-M7 | submission/paper.tex | 1359 |
 | 38 of 52 (73%), 400 of 820 (49%), p = 0.003; 11 of 25, p = 0.71 | R1-M7 | scripts/cladistics/peerq3_arm_type_asymmetry.py --assign (freq754) | 2026-12-09 |
-| 14 of 31 (45%), 157 of 325 (48%), p = 0.67 | R1-M7 | submission/paper.tex | 234-236 |
-| 20,000 permutations | R1-M7 | submission/paper.tex | 1020 |
+| 11 of 25 (44%), 157 of 325 (48%) | R1-M7 | submission/paper.tex | 240 "11 of 25 within-community pairs" |
+| 20,000 permutations | R1-M7 | submission/paper.tex | 1085 |
 | mash: 16 communities, ARI 0.81 vs the 754-seed partition (0.70 vs the 213-seed one), differences in C6, 2q/20p, 4p | R1-M7 | flank5mb/kmer/comm_final33*/arm.arm-leiden.communities.tsv (moosefs) | 2026-12-09 |
 | 212 of 1,000 seeds, 783 | R1-M7 | response/notes/mash_vs_alignment_phrs_communities.md | 16 |
 | 1,110 of 15,641 | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/sat5mb.targets.txt (1,110 flanks at the 500 kb edge, final set) | 2026-12-09 |
@@ -1271,26 +1270,26 @@ Line numbers refer to the files as of 2026-12-03.
 | 500-615 kb | R1-M8 | response/notes/M8_5mb_recall.md | 15 |
 | 96.1%, 41 arms, 100 kb median | R1-M8 | response/notes/M8_5mb_recall.md | 16 |
 | 28 wrong ends | R1-M8 | response/notes/M8_5mb_recall.md | 3 "28 ends removed, 18,799 flanks" |
-| 3.51 Mb | R1-M8 | submission/paper.tex | 175 |
+| 3.51 Mb | R1-M8 | submission/paper.tex | 181 |
 | 31 CHM13 PHRs, 295 kb | R1-M8 | response/notes/M8_flank_censoring.md | 38-41 "none of those 31 reaches even 295 kb" |
 | 15,600, 15,638, 15,641, 25-400 kb | R1-M8, R3-M6, R5-L86 | scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv | 2026-12-09 |
 | 3, 6, 15 chromosomes, 40, 38, 37 arms, 14,343, 13,372, 10,010 | R1-M8, R3-M6, R5-L86 | scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv | 2026-12-09 |
-| mash distance 0.05, 18,794 flanks, 15,641, 413, none | R1-M8, R3-M6, R5-L86 | submission/paper.tex; flank5mb/kmer/kfinal33/run/call.tsv (moosefs, 2978589, 2026-12-11) | 1204-1214 |
-| 371 chr8q flanks, chr9, chr16, chr3, one chr5p flank | R1-M8, R1-m4, R3-M6 | submission/paper.tex | 1149-1151 |
+| mash distance 0.05, 18,794 flanks, 15,641, 413, none | R1-M8, R3-M6, R5-L86 | submission/paper.tex; flank5mb/kmer/kfinal33/run/call.tsv (moosefs, 2978589, 2026-12-11) | 1209-1211 |
+| 371 chr8q flanks, chr9, chr16, chr3, one chr5p flank | R1-M8, R1-m4, R3-M6 | submission/paper.tex | 1215 |
 | 18,794 flanks, chr3p last of 48 | R1-M8 | final33_reruns/mash_screen (scripts/final33_reruns/mash_screen_chm13.sbatch, mash_screen_summary.py) | submission/paper.tex 1193-1200 |
-| 404, 215, 189 | R1-M9 | submission/paper.tex | 252-254 |
-| 40 families, 143 copies from eight | R1-M9 | submission/paper.tex | 255 |
-| 124 of 211, none of 211 | R1-M9 | submission/paper.tex | 256-258 |
-| 19 copies, 9 loci, 10 chromosomes, 25-fold | R1-M9 | submission/paper.tex | 284-285 |
-| 155 loci, 25.4 Mb, 404 copies, 146 families | R1-M9 | submission/paper.tex | 1161-1164 |
-| 288 terms, 21 of 211, 19 of 21 | R1-M9 | submission/paper.tex | 264-265 |
-| fold 4.5, q = 0.023 | R1-M9 | submission/paper.tex | 289 |
-| one DUX4 copy in control | R1-M9 | submission/paper.tex | 291 |
-| 53 loci, 210 of 211, 212 | R1-M9 | submission/paper.tex | 1165-1166 |
-| 42 and 80 of 96 tips, 32%, 0.165 My, 117 genomes | R1-M10 | submission/paper.tex | 669-681 |
+| 404, 215, 189 | R1-M9 | submission/paper.tex | 254-256, 1101-1104 |
+| 40 families, 143 copies from eight | R1-M9 | submission/paper.tex | 257 |
+| 124 of 211, none of 211 | R1-M9 | submission/paper.tex | 258 |
+| 19 copies, 9 loci, 10 chromosomes, 25-fold | R1-M9 | submission/paper.tex | 286-287 |
+| 155 loci, 25.4 Mb, 404 copies, 146 families | R1-M9 | submission/paper.tex | 1149-1152 |
+| 288 terms, 21 of 211, 19 of 21 | R1-M9 | submission/paper.tex | 266-267 |
+| fold 4.5, q = 0.023 | R1-M9 | submission/paper.tex | 291 |
+| one DUX4 copy in control | R1-M9 | submission/paper.tex | 293 |
+| 53 loci, 210 of 211, 212 | R1-M9 | submission/paper.tex | 1153-1154 |
+| 42 and 80 of 96 tips, 32%, 0.165 My, 117 genomes | R1-M10 | submission/paper.tex | 696-707 |
 | nine references | R1-M10 | response/POINT_BY_POINT.md | 40 "9 references added" |
-| 465 assemblies | R1-m2, R3-M1 | submission/paper.tex | 133-134 |
-| 232 individuals | R1-M2 | submission/paper.tex | 127 |
+| 465 assemblies | R1-m2, R3-M1 | submission/paper.tex | 136 |
+| 232 individuals | R1-M2 | submission/paper.tex | 129 |
 | version 1.3.1 assemblies | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
 | `-F 0.01` rerun on all targets | Tags, R1-M8 | user facts 2026-12-03 | wfmash rerun with `-F 0.01` on all targets |
 | ~2.7 Mb PAR1 | R1-m8 | PEER_REVIEW.md | 87 (referee's number) |
@@ -1300,43 +1299,43 @@ Line numbers refer to the files as of 2026-12-03.
 | Fig. 3 label 'SEDEF Segmental Dups' cut to 'EDEF' | R3-minor 1 | response/POINT_BY_POINT.md | 52 |
 | NOR spelled out at single use | R3-minor 2 | git commit bb79ed7 | "spell out nucleolus organizer regions (NOR was undefined, single use)" |
 | repository README | R1 code, R5 code | git commit 39fcc58 | "R5 code remark: root README with repository layout and run steps" |
-| 1.6%, 11.0%, 1.8 times, p = 0.0001 | R1-m6 | submission/paper.tex | 152-155 ("11\%"), 871 ("11.0\%") |
+| 1.6%, 14.9%, 502 of 31,183, 120 of 808, 2.0 times, p = 0.0001 | R1-m6 | submission/paper.tex | 155 "2.0 times the" |
 | 7.5% (6.2-8.8%), 5.0%, 2.0x | R1-m6 | scripts/ci/end_concentration_sd_null.txt | inter-chromosomal and any-SD null lines |
 | 630 of 2,830 with Jaccard 0 | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 98-99 "Zero Jaccard is kept (626 of the 2,830 Pore-C 50 kb rows", table row 185 |
 | 0.052 Pore-C 20 kb | R1-m7, R3-M4 | paper_prep/_brainstorming/community_freq754/bw_freq754.tsv | 2026-12-09 |
 | CHM13 B/W 0.0671, 0.0529 | R1-m7 | paper_prep/_brainstorming/community_freq754/bw_freq754.tsv | 2026-12-09 |
-| 77 sequences, 2,926, 96, 2,830 | R1-m7, R5-L193 | submission/paper.tex | 1172-1174 |
+| 77 sequences, 2,926, 96, 2,830 | R1-m7, R5-L193 | submission/paper.tex | 1238-1239 |
 | 2,830 (2,413 in the submitted table), 2,757, 688 (38 sequences) | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 140-145 |
 | CiFi 2,468 of 2,757 zero, 289 non-zero | R1-m7 | response/notes/R5_pairs_filter_and_R3_thresholds.md | 186, 192-193 (289 = 2,757 - 2,468) |
-| corrected Mantel 0.490 HG002 Hi-C, 0.477 Pore-C | R1-m7 | submission/paper.tex | 357 |
-| simple Mantel 0.655 HG002 Hi-C, 0.483 Pore-C | R1-m7 | submission/paper.tex | 362-365 (partial Mantel, values before control) |
+| corrected Mantel 0.490 HG002 Hi-C, 0.477 Pore-C | R1-m7 | submission/paper.tex | 372 |
+| simple Mantel 0.655 HG002 Hi-C, 0.483 Pore-C | R1-m7 | submission/paper.tex | 381 (partial Mantel, values before control) |
 | 92 kb (chrX 10,000-102,000), 46 kb (106,000-152,000) | R1-m8 | response/02_letter_draft_v1.md | 182 |
-| 18 kb, 10 kb interior runs, 131 Mb | R1-m8 | submission/paper.tex | 1384-1386 |
-| 4 of 58, 48 kb of 1,146 kb | R1-m8 | submission/paper.tex, response/02_letter_draft_v1.md | paper 1382-1386, draft 190 |
+| 18 kb, 10 kb interior runs, 131.0 Mb | R1-m8 | submission/paper.tex | 1479-1482 |
+| 4 of 58, 1,146 kb | R1-m8 | submission/paper.tex | 1477-1479 ("four exceptions"); the 48 kb is the sum 18 + 10 + 10 + 10 kb of the four runs at 1479-1482 |
 | F_ST 0.10-0.13, -0.03 to +0.28, 0.11-0.15, 0.90-1.15, -0.004 to +0.04, 0.03-0.10, five blocks, 231 individuals, 35.4 M SNVs | R1-m11 | popgen_final33/fst/freq754_231x.matched_hprcv2.tsv + genomewide_hprcv2.tsv (moosefs) | 2026-12-09 |
 | +0.03 to +0.23, r = +0.86, P = 0.06, PAR1 0.90-1.12 | R1-m11 | popgen_final33/fst/freq754_231x.blocks.tsv + freq754_231x.log (moosefs), response/notes/popgen_final_set_chrXp.md | 2026-12-09 |
 | 41 arms, 105 kb median per superpopulation | R1-m11 | response/notes/D1_superpopulation_descriptives.md | 77-78 |
 | 25 (2-82, 354), 20 (1-77, 351) | R1-m12, R5-L152 | scripts/cladistics/dux4_copies_per_window.tsv without the 33 ends of pggb_final33/remove33.txt (moosefs), CHM13 included | 2026-12-10 |
-| 21 arrays, seven individuals, 17 | R1-m12 | submission/paper.tex | 219-220 |
-| 12p and 17p first and fourth of 39, 23rd to 32nd | R1-m12 | submission/paper.tex | 658-660 |
-| ρ = 0.34, 36 ends, p = 0.04, ρ = 0.03 | R1-m12 | submission/paper.tex | 663-665 |
-| IMPG commit f773342 | R2 code | submission/paper.tex | 906 |
-| 41 of 48 arms | R3-M1 | submission/paper.tex | 569 |
-| 100 kb windows, 5 Mb, 1 to 49 windows | R3-M2 | submission/paper.tex | 878-883 |
+| 21 arrays, seven individuals, 17 | R1-m12 | submission/paper.tex | 211 |
+| 12p and 17p first and fourth of 39, 23rd to 32nd | R1-m12 | submission/paper.tex | 686-687 |
+| ρ = 0.34, 35 ends, p = 0.04, ρ = 0.01 | R1-m12 | submission/paper.tex | 689-692 |
+| IMPG commit f773342 | R2 code | submission/paper.tex | 924 |
+| 41 of 48 arms | R3-M1 | submission/paper.tex | 594 |
+| 100 kb windows, 5 Mb, 1 to 49 windows | R3-M2 | submission/paper.tex | 885-890 |
 | 28 of 30 ends with sharing, 9 without, 6p one partner, 3p four; 31, 30, 28 at 1, 5, 24 haplotypes | R3-M2 | scripts/ci/end_profile_crosscorr.txt | SUMMARY line and per-end rows |
-| 803 arm pairs, 652 in CHM13 | R3-M3 | submission/paper.tex | 1114-1115 |
-| partial Mantel 0.748/0.685, 0.655/0.617, 0.483/0.369, 0.302/0.262 | R3-M3 | submission/paper.tex | 362-365 |
-| +0.27 to +0.52 | R3-M3 | submission/paper.tex | 366 |
+| 803 arm pairs, 652 in CHM13 | R3-M3 | submission/paper.tex | 378, 1179-1180 |
+| partial Mantel 0.748/0.685, 0.655/0.617, 0.483/0.369, 0.302/0.262 | R3-M3 | submission/paper.tex | 380-382 |
+| +0.27 to +0.52 | R3-M3 | submission/paper.tex | 383 |
 | 757 arm pairs, 9.5 Gbp, 98.6% | R3-M7 | scripts/cladistics/arm_module_orientation.final33.tsv | 2026-12-09 |
 | Jaccard 0.81 vs 0.58, p = 3 × 10^-8, 13.9 vs 9.9 kb | R3-M7 | scripts/cladistics/arm_module_order.final33.freq754.tsv, arm_module_blocks.final33.freq754.tsv | 2026-12-09 |
-| 5 kb windows, 500 kb flanks | R5-L86 | submission/paper.tex | 166-170, 907-909 |
-| CHM13 34 copies on 4q and 10q | R5-L152 | submission/paper.tex | 269-270 |
+| 5 kb windows, 500 kb flanks | R5-L86 | submission/paper.tex | 165-180, 1206 |
+| CHM13 34 copies on 4q and 10q | R5-L152 | submission/paper.tex | 275 |
 | 65 of 189 copies carry ZGA | R5-L152 | paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/m9/M9_SD_COMPARISON.tsv | R-HSA-9819196 PHR_a 65, PHR_K 189 |
-| GM24385, CHM13hTERT, spermatocytes | R5-L189 | submission/paper.tex | 1155-1159 |
-| 11.6%, 3.5%, 22%, 16%, 466 sequences | R5-L348 | submission/paper.tex | 859-864 |
-| 25,272 pairs | (Methods context) | submission/paper.tex | 141, 859 |
+| GM24385, CHM13hTERT, spermatocytes | R5-L189 | submission/paper.tex | 1221-1222 |
+| 11.6%, 3.5%, 22%, 16%, 466 sequences | R5-L348 | submission/paper.tex | 867-868 |
+| 25,272 pairs | (Methods context) | submission/paper.tex | 143, 863 |
 | 8 ED figures as .tif | Editorial | submission/fig/ExtendedDataFigures/tif/ | 8 files listed on 2026-12-03 |
-| 8 ED figures and 2 ED tables | Editorial | submission/paper.tex | ED legends 1452-1620, ED tables 1628-1696 |
+| 8 ED figures and 2 ED tables | Editorial | submission/paper.tex | ED legends 1555-1735, ED tables 1743-1812 |
 | commit cc7921d | Editorial | user facts 2026-12-03 | submitted version |
 
 ## Disagreements found
@@ -1389,6 +1388,7 @@ Line numbers refer to the files as of 2026-12-03.
 12. Mash-only PHRs.
     `submission/paper.tex` (1146) gives 413 k-mer-only PHRs on 18,826 flanks, and `response/notes/mash_vs_alignment_phrs_communities.md` (49) gives 414 on 18,827 flanks, the extra one being the NA18982 18q flank.
     Consistent once the flank set is stated, and we used paper.tex.
+    Updated 2026-12-11: on the final set `submission/paper.tex` gives 413 k-mer-only PHRs on 18,794 flanks.
 13. Editor status in `response/POINT_BY_POINT.md` (60).
     It says "one combined Data and code availability" and ED files as pdf/png, whereas `submission/paper.tex` (1415, 1438) has two separate sections and the .tif files exist.
     The table rows R1-M4, R1-M5 and R1-M8 are also stale against paper.tex (simulation, matched control and alignment-free call now in the paper).
