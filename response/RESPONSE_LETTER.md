@@ -77,10 +77,10 @@ The referee is right that the submitted manuscript did not test concerted evolut
 We ran all three tests the referee proposed.
 
 *Allelic against paralogous divergence along the chromosome end.*
-Over every aligned base pair of the all-against-all alignment of the 18,827 [FINAL SET] telomere-anchored windows, we compared the divergence between copies of the same arm in different haplotypes (allelic) with the divergence between copies on different chromosomes (paralogous).
-Paralogous copies are 0.89% divergent against 0.15% for allelic copies (medians) [FINAL SET].
-The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 3.3 to 3.7 in communities C1, C11, C3 and C8, and 7 to 27 in the other communities [FINAL SET].
-Along the chromosome end the median ratio is 1.2 to 2.3 within the first 16 kb and 6.6 at 200 to 500 kb [FINAL SET].
+Over every aligned base pair of the all-against-all alignment of the 18,794 telomere-anchored windows, we compared the divergence between copies of the same arm in different haplotypes (allelic) with the divergence between copies on different chromosomes (paralogous).
+Paralogous copies are 0.89% divergent against 0.15% for allelic copies (medians).
+The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C11, C3 and C8, and 7 to 27 in the other communities.
+Along the chromosome end the median ratio is 1.2 to 2.1 within the first 16 kb and 6.9 at 200 to 500 kb.
 A single duplication followed by independent divergence would leave the same divergence along the whole duplicated block.
 We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
 
@@ -98,9 +98,9 @@ On the copy alignments of the duplicon families, GENECONV detects two events amo
 HiFi and ONT reads support both TUBB8 events, and the children inherited them.
 The maternal 18p of HG01884 ends in 38 kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a 180 bp tract of 18p-type sequence.
 In both families the 1000 Genomes reads place the segment in the mother.
-A scan of all windows in 2 kb bins finds 34,418 tracts at 1,757 distinct positions in which a haplotype is closer to another end than to its own arm, and 96% of them are shared between individuals [FINAL SET].
-They cover 7.0% of the scored sequence in C3, 5.3% in C8, 3.4% in C11, 0.07% in C2 and 9.2% in the acrocentric short arms [FINAL SET].
-HiFi reads support all 30 tracts we sampled, and 98.6% of tracts avoid regions that assembly quality control flags [FINAL SET].
+A scan of all windows in 2 kb bins finds 36,637 tracts at 1,681 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
+They cover 6.9% of the scored sequence in C3, 5.2% in C8, 3.4% in C11, 0.07% in C2 and 12.2% in the acrocentric short arms.
+HiFi reads support all 30 tracts we sampled [FINAL SET], and 98.5% of tracts avoid regions that assembly quality control flags.
 
 *A base-level scan (letter only).*
 The 2 kb scan cannot see conversion tracts shorter than a bin, so we also ran the same test at base resolution, and we report it here rather than in the manuscript.
@@ -108,11 +108,11 @@ At each position we compared the haplotype with the other haplotypes of its own 
 We called a donor-type site where at least 90% of the copies of another arm share the haplotype's base and at most 10% of the copies of its own arm do, and a tract where at least two donor-type sites run with no own-arm-type site between them.
 We applied three controls before counting.
 First, independent errors or recurrent mutations would scatter donor-type sites among own-arm sites, so for each haplotype window and donor arm we computed the exact expected number of runs if the two kinds of site were in random order, and we kept a run only when fewer than 0.05 runs at least as long are expected by chance in that window.
-Of 69,720 runs, 31,663 pass, with at most 554 expected by chance (false discovery rate at most 1.7%) [FINAL SET].
-Second, 2.8% of these events overlapped an HMM-Flagger call of the HPRC release against 0.66% of scored 2 kb bins, so we removed the 205 events that overlap a call and the 24 events of samples without Flagger calls [FINAL SET].
+Of 69,974 runs, 31,998 pass, with at most 561 expected by chance (false discovery rate at most 1.8%).
+Second, 2.9% of these events overlapped an HMM-Flagger call of the HPRC release against 0.68% of scored 2 kb bins, so we removed the 211 events that overlap a call and the 25 events of samples without Flagger calls.
 Third, we realigned the copies of a random sample of events with minimap2 instead of wfmash and recomputed the sites with the same thresholds, and 42 of 48 events found in one individual and 26 of 29 shared events reappear (68 of 77, 88%, 95% CI 79-94%).
-After these filters 7,085 events remain, with median length 396 bp and 4 donor-type sites [FINAL SET].
-We find 1,508 of them in a single individual, 5,518 shared between individuals and 59 without an individual count at their locus, and 4,739 lie outside the 2 kb tracts [FINAL SET].
+After these filters 7,184 events remain, with median length 456.5 bp and 4 donor-type sites.
+We find 1,507 of them in a single individual, 5,619 shared between individuals and 58 without an individual count at their locus, and 4,743 lie outside the 2 kb tracts.
 HiFi reads support all 30 events that we inspected in a sample drawn before filtering, with no read column inside any of them disagreeing with the assembly.
 With tracts of known size planted into real haplotypes, the base-level scan found 7 of 18, because it sees a conversion only where the donor differs from the replaced sequence at two or more sites, so these counts are a lower bound.
 For events shared by several individuals we cannot tell an old conversion from an ancestral state retained on some haplotypes without an outgroup, so we do not date them.
@@ -262,8 +262,8 @@ Three transmissions cannot constrain the rate more tightly than that.
 The population data constrain exchange better, as a ratio of genealogical depths R (Discussion and Extended Data Table 2).
 - In PAR1 a crossover is obligate in every male meiosis, yet two copies there still coalesce ~62,500 generations ago, because exchange makes the two loci a single pool.
 - R is 1.00 where mixing is complete (acrocentric short arms, PAR1, PAR2).
-  It is 1.82 at the telomeric end of the compartment, 5.93 for the average block and 44.0 in the weakest blocks [FINAL SET].
-- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.22 down to 0.023 [FINAL SET].
+  It is 1.68 at the telomeric end of the compartment, 5.93 for the average block and 27.2 in the weakest blocks (C4).
+- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.47 down to 0.038.
 
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", last paragraph (no conflict with Lemmers et al. 2010).
@@ -748,9 +748,9 @@ For 21 arrays in seven individuals whose complete arrays Xiao et al. also counte
 The read-level analysis of Xiao et al. further resolves the 4qA, 4qB, 10qA and 10qB haplotypes and in-cis duplications of the distal subtelomere on both arms, which we cite.
 
 *Karimian et al. 2024.*
-The telomere tracts assembled next to our 18,827 windows reproduce the shortest ends of that study, with 12p and 17p ranking first and fourth of 39 ends without the acrocentric short arms and the sex chromosomes, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd [FINAL SET].
+The telomere tracts assembled next to our 18,794 windows reproduce the shortest ends of that study, with 12p and 17p ranking first and fourth of 39 ends without the acrocentric short arms and the sex chromosomes, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd.
 Our telomeres come from lymphoblastoid cell lines, whose telomeres lengthen after immortalization, rather than from blood, which may explain the difference.
-Median telomere length per end correlates weakly with how homogenized the end is (Spearman ρ = 0.34 over 36 ends, permutation p = 0.04, and ρ = 0.03 when we include the acrocentric short arms and the sex chromosomes) [FINAL SET].
+Median telomere length per end correlates weakly with how homogenized the end is (Spearman ρ = 0.34 over 35 ends, permutation p = 0.04, and ρ = 0.01 when we include the acrocentric short arms and the sex chromosomes).
 
 **Changes.**
 Results "Community structure of subtelomeric sharing", C1 paragraph, and Extended Data Fig. 8 legend (DUX4/DUX4L copies per haplotype).
@@ -1192,20 +1192,20 @@ Line numbers refer to the files as of 2026-12-03.
 | 18,827 windows | R1-M1, R1-m12 | submission/paper.tex | 419 "the 18,827 telomere-anchored windows", 658 |
 | 0.89% vs 0.15% | R1-M1 | submission/paper.tex | 421-422 "median 0.89\% against 0.15\%" |
 | ratio 1.0, 3.3-3.7, 7-27 | R1-M1 | response/notes/community_freq754_impact.md (freq754 partition) | 2026-12-09 |
-| 1.2-2.3 within 16 kb, 6.6 at 200-500 kb | R1-M1 | submission/paper.tex | 426-427 |
+| 1.2-2.1 within 16 kb, 6.9 at 200-500 kb | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 444 |
 | 24 families, 20 haplotypes, seven PAR families | R1-M1 | submission/paper.tex | 432-434 |
 | 124 arms control | R1-M1 | submission/paper.tex | 970-971 "for all 124 arms tested" |
 | GENECONV 2 TUBB8, 1 SEPTIN14, 0 OR4F | R1-M1 | submission/paper.tex | 444-446 |
 | 38 kb, 180 bp | R1-M1 | submission/paper.tex | 447-449 |
-| 34,418 tracts, 1,757 positions, 96% | R1-M1 | submission/paper.tex | 450-452 |
-| 7.0%, 5.3%, 3.4%, 0.07%, 9.2% | R1-M1 | scripts/community_rerun/partition_impact.py conv (freq754) | 2026-12-09 |
-| 30 tracts, 98.6% | R1-M1 | submission/paper.tex | 454-455 |
+| 36,637 tracts, 1,681 positions, 97% | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 468-470 |
+| 6.9%, 5.2%, 3.4%, 0.07%, 12.2% | R1-M1 | final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11), conv.fraction (freq754) | 2026-12-11 |
+| 30 tracts, 98.5% | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 472 |
 | 90%, 10%, 20 copies, two sites | R1-M1 base-level | response/02_letter_draft_v1.md | 73-75 |
-| 69,720, 31,663, 554, 1.7% | R1-M1 base-level | response/02_letter_draft_v1.md | 81 |
-| 2.8% vs 0.66%, 205, 24 | R1-M1 base-level | response/02_letter_draft_v1.md | 82 |
+| 69,974, 31,998, 561, 1.8% | R1-M1 base-level | final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11), sites.runs | 2026-12-11 |
+| 2.9% vs 0.68%, 211, 25 | R1-M1 base-level | final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11), sites.flagger | 2026-12-11 |
 | 42 of 48, 26 of 29, 68 of 77, 88%, 79-94% | R1-M1 base-level | response/02_letter_draft_v1.md | 83 |
-| 7,085, 396 bp, 4 sites | R1-M1 base-level | response/02_letter_draft_v1.md | 86 |
-| 1,508, 5,518, 4,739 | R1-M1 base-level | response/02_letter_draft_v1.md | 87-88 |
+| 7,184, 456.5 bp, 4 sites | R1-M1 base-level | final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11), sites.flagger events | 2026-12-11 |
+| 1,507, 5,619, 58, 4,743 | R1-M1 base-level | final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11), sites.flagger events | 2026-12-11 |
 | 30 events | R1-M1 base-level | response/02_letter_draft_v1.md | 89 |
 | 7 of 18 | R1-M1 base-level | response/02_letter_draft_v1.md | 92 |
 | 63,011 bp, 60,307 bp, 10,434 bp | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
@@ -1228,7 +1228,7 @@ Line numbers refer to the files as of 2026-12-03.
 | four 4q/10q transfers | R1-M3 | submission/paper.tex | 564-565 |
 | Poisson bound 1.0 per transmission | R1-M3 | response/02_letter_draft_v1.md | 173 "-ln 0.05 / 3" |
 | 62,500 generations | R1-M3 | submission/paper.tex | 622, 1688 |
-| R 1.00, 1.82, 5.93, 44.0, 1/(R-1) 1.22 to 0.023 | R1-M3 | submission/paper.tex | 1688-1693 |
+| R 1.00, 1.68, 5.93, 27.2, 1/(R-1) 1.47 to 0.038 | R1-M3 | submission/paper.tex (Extended Data Table 2); final33_reruns/report/numbers.final.tsv, tiers.final.tsv (moosefs, 2985195, 2026-12-11) | 1792-1800 |
 | 100 kb flank | R1-M4 | submission/paper.tex | 337-338 |
 | B/W 0.0263/0.0020 (50 kb), 0.0284/0.0012 (20 kb) | R1-M4, R1-m7, R3-M4 | paper_prep/_brainstorming/community_freq754/bw_freq754.tsv | 2026-12-09 |
 | Mantel 0.655/0.522, 0.655/0.525 | R1-M4, R3-M4 | submission/paper.tex | 343-344 |

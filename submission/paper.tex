@@ -434,14 +434,14 @@ experiment.
 High identity between non-homologous ends does not by itself show concerted evolution, because a
 recent duplication leaves the same signature. Homogenization predicts more: copies at different ends
 should approach allelic divergence where exchange is frequent. We compared, over every aligned base
-pair of the all-against-all alignment of the 18,827 telomere-anchored windows, the divergence between
+pair of the all-against-all alignment of the 18,794 telomere-anchored windows, the divergence between
 copies of the same arm in different haplotypes (allelic) with that between copies on different
 chromosomes (paralogous). Paralogous copies are six times more divergent overall (median 0.89\%
 against 0.15\%, Fig.~\ref{fig:fig4}b), and the ratio separates three regimes
 (Fig.~\ref{fig:fig4}a, Extended Data Table~\ref{tab:community_tiers}). Non-homologous copies are as
 similar as alleles in the acrocentric short arms and PAR1 (ratio 1.0), three to four times more
-divergent in C1, C11, C3 and C8 (3.3--3.7), and 7 to 27 times in the other communities. Along the
-chromosome end the median ratio is 1.2--2.3 within the first 16\,kb and 6.6 at 200--500\,kb
+divergent in C1, C11, C3 and C8 (2.9--3.7), and 7 to 27 times in the other communities. Along the
+chromosome end the median ratio is 1.2--2.1 within the first 16\,kb and 6.9 at 200--500\,kb
 (Fig.~\ref{fig:fig4}c). A single duplication followed by independent divergence would leave the same
 divergence along the whole duplicated block. A ratio that falls toward the telomere is instead
 expected if exchange is most frequent at the chromosome tip.
@@ -465,11 +465,11 @@ in OR4F. Both TUBB8
 events are supported by HiFi and ONT reads and are inherited. The maternal 18p of HG01884 ends in
 38\,kb of 10p-type sequence, with the junction inside TUBB8B, and the maternal 10p of HG03239 carries
 a 180\,bp tract of 18p-type sequence, and in both families the 1000 Genomes reads place the segment
-in the mother (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 34,418
-tracts, at 1,757 distinct positions, in which a haplotype is closer to another end than to its own
-arm, and 96\% of them are shared between individuals. They cover 7.0\% of the scored sequence in C3, 5.3\% in C8
-and 3.4\% in C11, 0.07\% in C2, whose TUBB8 copies keep to their own ends, and 9.2\% in the
-acrocentric short arms. All 30 tracts we sampled are supported by HiFi reads, and 98.6\% of tracts
+in the mother (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 36,637
+tracts, at 1,681 distinct positions, in which a haplotype is closer to another end than to its own
+arm, and 97\% of them are shared between individuals. They cover 6.9\% of the scored sequence in C3, 5.2\% in C8
+and 3.4\% in C11, 0.07\% in C2, whose TUBB8 copies keep to their own ends, and 12.2\% in the
+acrocentric short arms. All 30 tracts we sampled are supported by HiFi reads, and 98.5\% of tracts
 avoid regions flagged by assembly quality control. Conversion is visible only where the converted
 segment differs from the sequence it replaced, so exchange between near-identical copies escapes
 detection \cite{Mansai2010} and these counts are a lower bound. The gradient toward the telomere, the interleaved
@@ -575,7 +575,7 @@ We conclude that this pedigree contains \textbf{no evidence of exchange between 
 outside the acrocentric short arms and the pseudoautosomal regions}. Within those two compartments such sharing
 is expected: PAR1 crosses over in every male meiosis, and the acrocentric short arms exchange sequence,
 including ribosomal DNA arrays, between non-homologous chromosomes \cite{Guarracino2023}. They are accordingly the only regions in which non-homologous copies
-are as similar as alleles (ratio 1.00 and 0.99; Extended Data Table~\ref{tab:community_tiers}). Acrocentric-acrocentric sharing
+are as similar as alleles (ratio 1.00 and 1.00; Extended Data Table~\ref{tab:community_tiers}). Acrocentric-acrocentric sharing
 appears in both germlines, consistent with the rDNA exchange system \cite{Guarracino2023}. Everywhere
 else the sharing we detect is family-level similarity between blocks that have been exchanging on a
 timescale far longer than a pedigree can observe, not a discrete event.
@@ -635,8 +635,8 @@ The same element bounds what the divergence profile can say. Because copy number
 promoter array differ between haplotypes, same-arm alignments inside the first few kilobases are
 fragmentary and partly paralogous, and no orthologous comparison survives there. We therefore do not
 extrapolate the ratio to the telomere itself and do not claim that it approaches one at the junction;
-the measured statement is that, one vote per chromosome arm, paralogues are about 1.8-fold more
-diverged than alleles just outside the excluded zone, against 6.6-fold in the far interior, so the
+the measured statement is that, one vote per chromosome arm, paralogues are about 1.7-fold more
+diverged than alleles just outside the excluded zone, against 6.9-fold in the far interior, so the
 terminal sequence is the most nearly interchangeable we can measure and the promoter array is where
 that measurement stops.
 
@@ -646,9 +646,9 @@ still coalesce ~62,500 generations ago, as do copies on different acrocentric sh
 exchange does not make a genealogy shallow, it makes both loci a single pool whose genealogy is as deep
 as the population's. What the data constrain is therefore a ratio of genealogical
 depths, $R$, and not an interval between exchanges: the average block's common ancestor is 5.9 times
-older than that of two alleles, the far interior 6.6 times, the telomeric end of the compartment 1.8
+older than that of two alleles, the far interior 6.9 times, the telomeric end of the compartment 1.7
 times, and where mixing is complete $R = 1$ (Extended Data Table~\ref{tab:exchange_regimes}). Mixing relative to complete
-mixing follows as $1/(R-1)$, running from 1.2 at the telomeric end to 0.02 in the weakest blocks. $R$ is
+mixing follows as $1/(R-1)$, running from 1.5 at the telomeric end to 0.04 in the weakest blocks. $R$ is
 the robust quantity: it is a ratio of two divergences measured identically in the same compartment, so
 the substitution rate cancels, whereas the absolute times inherit the uncertainty from GC-biased gene
 conversion in this GC-rich sequence and from the elevated paternal-germline rate.
@@ -678,14 +678,14 @@ subtelomeric gene within 5\,kb of its tract---overwhelmingly a DDX11L pseudogene
 how homogenized that arm is ($p = 0.85$). The homogenization is a property of the shared repeat
 architecture, not of the gene complement annotated alongside it.
 Telomere length is also specific to each chromosome end and conserved across individuals
-\cite{Karimian2024}. The telomere tracts assembled next to our 18,827 windows reproduce the shortest
+\cite{Karimian2024}. The telomere tracts assembled next to our 18,794 windows reproduce the shortest
 ends of that study, 12p and 17p ranking first and fourth of 39 ends without the acrocentric short
 arms and the sex chromosomes, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd. Our
 telomeres come from lymphoblastoid cell lines, whose telomeres lengthen after immortalization
 \cite{Lucas2026}, rather than from blood, which may explain the difference. Median
 telomere length per end correlates only weakly with how homogenized the end is (Spearman
-$\rho = 0.34$ over 36 such ends, permutation $p = 0.04$, longer telomeres at less homogenized ends,
-and $\rho = 0.03$ when the acrocentric and sex-chromosome ends are included). End-specific telomere
+$\rho = 0.34$ over 35 such ends, permutation $p = 0.04$, longer telomeres at less homogenized ends,
+and $\rho = 0.01$ when the acrocentric and sex-chromosome ends are included). End-specific telomere
 length and subtelomeric exchange are therefore at most weakly related.
 
 Exchange between non-homologous chromosome ends is not peculiar to humans. In chimpanzee and gorilla,
@@ -824,8 +824,8 @@ The authors declare no competing interests.
   \caption{\textbf{Concerted evolution of human subtelomeres.}
     \textbf{(a)} For each Leiden community, median divergence among member arms divided by the median
     allelic divergence of those arms; 1.0 (dotted) means non-homologous copies are as similar as alleles.
-    Acrocentric short arms (C7) and PAR1 (C15) sit at 1.0, complete mixing, and PAR2 (C14) at 1.4;
-    C1, C11, C3 and C8 are cohesive at 3.3-3.7; the remainder are facultative, 7-27. C4 is a residual pairing,
+    Acrocentric short arms (C7) and PAR1 (C15) sit at 1.0, complete mixing, and PAR2 (C14) at 1.25;
+    C1, C11, C3 and C8 are cohesive at 2.9-3.7; the remainder are facultative, 7-27. C4 is a residual pairing,
     not a cohesive group. \textbf{(b)} Cumulative distribution of substitution divergence, weighted by
     aligned base pairs, for homologous copies of an arm (allelic, median 0.15\%) and copies on different
     chromosomes (paralogous, median 0.89\%). \textbf{(c)} Paralogous-to-allelic ratio against distance from
@@ -1052,7 +1052,7 @@ compared tracts with HMM-Flagger v1.2.1 calls of the HPRC release and inspected 
 tracts found in one individual and 10 shared tracts.
 
 \emph{Telomere length.} We took the telomere tract that \texttt{seqtk telo} called next to each of
-the 18,827 windows (all windows have one), and per chromosome end the median over haplotypes. The
+the 18,794 windows (all windows have one), and per chromosome end the median over haplotypes. The
 assemblies come from lymphoblastoid cell lines, whose telomeres differ from those of blood
 \cite{Lucas2026}. We correlated the median with the ratio between the divergence to the closest arm
 on another chromosome and the allelic divergence of the end (Spearman, 10,000 permutations).
@@ -1746,18 +1746,18 @@ non-homologous copies are as similar as alleles.}
 \hline
 Community & Arms & Allelic & Internal par. & Ratio & Outside par. & Out. ratio \\
 \hline
-C7  & 13p, 14p, 15p, 21p, 22p          & 1.130 & 1.135 & \textbf{1.00} & 1.085 & 0.96 \\
-C15 & Xp, Yp                           & 0.455 & 0.450 & \textbf{0.99} & 1.605 & 3.53 \\
-C14 & Xq, Yq                           & 0.070 & 0.100 & \textbf{1.43} & 1.415 & 20.21 \\
-C1  & 4q, 10q                          & 0.190 & 0.620 & 3.26 & 1.990 & 10.47 \\
-C11 & 1p, 5q, 6q, 8p                   & 0.170 & 0.585 & 3.44 & 1.330 & 7.82 \\
-C3  & 3q, 11p, 15q, 19p                & 0.175 & 0.635 & 3.63 & 1.240 & 7.09 \\
-C8  & 7p, 9q, 16q                      & 0.170 & 0.630 & 3.71 & 1.285 & 7.56 \\
-C12 & 20p, 2q                          & 0.185 & 1.340 & 7.24 & 1.400 & 7.57 \\
+C7  & 13p, 14p, 15p, 21p, 22p          & 1.210 & 1.210 & \textbf{1.00} & 1.060 & 0.88 \\
+C15 & Xp, Yp                           & 0.480 & 0.480 & \textbf{1.00} & 1.610 & 3.35 \\
+C14 & Xq, Yq                           & 0.080 & 0.100 & \textbf{1.25} & 1.450 & 18.12 \\
+C1  & 4q, 10q                          & 0.210 & 0.600 & 2.86 & 1.980 & 9.43 \\
+C11 & 1p, 5q, 6q, 8p                   & 0.170 & 0.590 & 3.47 & 1.340 & 7.88 \\
+C3  & 3q, 11p, 15q, 19p                & 0.185 & 0.640 & 3.46 & 1.220 & 6.59 \\
+C8  & 7p, 9q, 16q                      & 0.170 & 0.630 & 3.71 & 1.280 & 7.53 \\
+C12 & 20p, 2q                          & 0.195 & 1.340 & 6.87 & 1.400 & 7.18 \\
 C5  & 6p, 9p, 12p, 20q                 & 0.140 & 1.365 & 9.75 & 1.310 & 9.36 \\
-C2  & 10p, 18p                         & 0.105 & 1.280 & 12.19 & 2.800 & 26.67 \\
-C6  & 1q, 13q, 17q, 19q, 21q, 22q      & 0.155 & 1.930 & 12.45 & 2.240 & 14.45 \\
-C4  & 7q, 12q                          & 0.150 & 4.070 & 27.13 & 2.390 & 15.93 \\
+C2  & 10p, 18p                         & 0.105 & 1.280 & 12.19 & 2.840 & 27.05 \\
+C6  & 1q, 13q, 17q, 19q, 21q, 22q      & 0.150 & 1.850 & 12.33 & 2.240 & 14.93 \\
+C4  & 7q, 12q                          & 0.150 & 4.080 & 27.20 & 2.410 & 16.07 \\
 \hline
 \end{tabular}}
 
@@ -1791,11 +1791,11 @@ the same axis.}
 Regime & $R$ & $T$ (generations) & $1/(R-1)$ \\
 \hline
 Complete mixing (acrocentric short arms, PAR1, PAR2) & 1.00 & 62,500 & $\infty$ \\
-Telomeric end (6--10\,kb)           & 1.82 & 113,750 & 1.22 \\
-Mid compartment (20--100\,kb)        & 3.44 & 215,000 & 0.41 \\
+Telomeric end (6--10\,kb)           & 1.68 & 105,000 & 1.47 \\
+Mid compartment (20--100\,kb)        & 3.09 & 193,125 & 0.48 \\
 Average block (length-weighted)     & 5.93 & 370,625 & 0.20 \\
-Far interior (200--500\,kb)          & 6.63 & 414,375 & 0.18 \\
-Weakest blocks                      & 44.0 & 2,750,000 & 0.023 \\
+Far interior (200--500\,kb)          & 6.91 & 431,875 & 0.17 \\
+Weakest blocks (C4)                 & 27.2 & 1,700,000 & 0.038 \\
 \hline
 \end{tabular}
 \end{table}
