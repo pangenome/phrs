@@ -7,7 +7,7 @@ Run every script from the repo root. Each script logs its inputs and rows kept a
 | file | sheets | written by |
 |---|---|---|
 | `Source_Data_Fig1.xlsx` | Fig1a (31,185 CHM13 100 kb windows with partner counts, the region track and the three inset matrices), Fig1b (PHR length bins per arm) | `submission/scripts/source_data/make_source_data_fig1.py` |
-| `Source_Data_Fig2.xlsx` | Fig2a (one row per graph node: both end coordinates as drawn, community, colour), Fig2b (similarity matrix in tree and community order, dendrogram, community bands) | `submission/scripts/source_data/make_source_data_fig2.py` |
+| `Source_Data_Fig2.xlsx` (27.6 MB, not in git, rebuild with the script) | Fig2a (one row per graph node: both end coordinates as drawn, community, colour), Fig2b (similarity matrix in tree and community order, dendrogram, community bands) | `submission/scripts/source_data/make_source_data_fig2.py` |
 | `Source_Data_Fig3.xlsx` | Fig3a (2,830 HG002 Pore-C PHR pairs), Fig3b (77 x 77 matrix in drawn order, community blocks), Fig3c (1,135 zygotene pairs), Fig3c_trajectory | `submission/scripts/source_data/make_source_data_fig3.py` |
 | `Source_Data_Fig4.xlsx` | Fig4a (community ratios), Fig4b (cumulative divergence), Fig4c (per-arm ratio curves) and Fig4c_median, Fig4d (tip order and arm of every copy in the four trees) | `paper_prep/figures/fig5_concerted/figure_fig5_concerted.py` |
 | `Source_Data_ED1.xlsx` | ED1a (CHM13 Hi-C, 688 pairs), ED1b (HG002 Hi-C, 2,830), ED1c (HG002 CiFi, 2,757) | `submission/scripts/source_data/make_source_data_ed1.py` |

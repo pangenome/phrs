@@ -1183,7 +1183,7 @@ Repository README.
 | Ethics statement in Methods | open, to be supplied by the authors [TODO] |
 | Extended Data as .jpg, .tif or .eps | done, 8 figures as .tif in `submission/fig/ExtendedDataFigures/tif/` |
 | At most 10 Extended Data items | 8 figures and 2 tables, 10 items; the 33 excluded ends are described in Methods only, with no figure |
-| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`); Fig. 2 written, 27.6 MB, not yet in the repository |
+| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`); `Source_Data_Fig2.xlsx` (27.6 MB) goes to the journal and Zenodo but not into git (user 2026-12-11), and `make_source_data_fig2.py` rebuilds it in 75 s |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |
 | Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (64 pages, 0 undefined references); rebuild with `submission/make_tracked_changes.sh` after the last text change |
