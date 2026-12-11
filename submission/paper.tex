@@ -1521,12 +1521,14 @@ No new human genomic data were generated in this study. The tables underlying th
 per-flank PHR calls, the arm-level similarity matrix, the community assignments and the per-pair
 similarity and contact values, are in the \texttt{data} directory of the code repository below.
 
-The chromosome-contact and annotation datasets we reanalyzed are public. HPRC v2
-Hi-C (CHM13, HG002 and four further samples), CHM13 Arima Hi-C, and the
-CHM13v2.0 RefSeq/Liftoff v5.2 annotation are in the HPRC data tables and S3
-bucket (\url{https://github.com/human-pangenomics/hprc_intermediate_assembly});
-HG002 Pore-C is the UCSC/GIAB R10.4.1 nanopore Pore-C release in the same
-bucket. HG002 CiFi is ENA run ERR14656265 in BioProject PRJEB83708 \cite{hic3d_cifi2025}. Mouse
+The chromosome-contact and annotation datasets we reanalyzed are public. HG002 Hi-C is the HPRC
+release listed in the HPRC data table \texttt{data\_hic\_pre\_release.index.csv} (18 FASTQ files under
+\url{s3://human-pangenomics/working/HPRC_PLUS/HG002/raw_data/hic/}), CHM13 Hi-C is the T2T Arima
+release (\url{s3://human-pangenomics/T2T/CHM13/arima/}) \cite{Nurk2022}, and the CHM13v2.0
+RefSeq/Liftoff v5.2 annotation is in the HPRC data tables and S3 bucket
+(\url{https://github.com/human-pangenomics/hprc_intermediate_assembly}). HG002 Pore-C is the UCSC/GIAB
+R10.4.1 nanopore Pore-C release
+(\url{s3://human-pangenomics/submissions/5b73fa0e-658a-4248-b2b8-cd16155bc157--UCSC_GIAB_R1041_nanopore/HG002_R1041_PoreC/Dorado_v4}). HG002 CiFi is ENA run ERR14656265 in BioProject PRJEB83708 \cite{hic3d_cifi2025}. Mouse
 meiotic Hi-C is GEO GSE155638 (runs SRR12376885--SRR12376892) \cite{Zuo2021}.
 The B6 and CAST T2T assemblies are in ENA BioProject PRJEB47108 (GCA\_964188535
 and GCA\_964188545) \cite{Francis2025}, and the WashU three-generation T2T
