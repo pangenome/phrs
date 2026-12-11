@@ -309,10 +309,10 @@ We restricted reads and monomers by mapping quality, and we did not build a bin-
 We also ran the restricted analysis the referee asks for.
 From the realistic read simulation we know, for every simulated read, where it comes from and where the pipeline placed it.
 We called a 50 kb bin uniquely mappable when at least 95% of the reads simulated from it return to its own chromosome (maternal or paternal) and at most 5% of the reads placed in it come from another chromosome.
-These bins cover 4.1% of the PHR sequence in HG002 (0.57 of 13.89 Mb, 15 arms) and 14.0% in CHM13 (0.96 of 6.84 Mb, 14 arms), and no acrocentric short arm keeps any.
-With a 1% limit instead of 5%, at most 3 arms keep a bin, too few for a test.
-We rebuilt the arm-level contact matrices from these bins only, with the published procedure, after checking that the same code on all bins reproduces the published matrices exactly (maximum difference 0) and the published Mantel values (0.748, 0.657, 0.485 and 0.304).
-On the arms that keep unique bins, the arm-level Mantel ρ is 0.272 in HG002 Hi-C (15 arms, 103 pairs, p = 0.002) against 0.835 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, p = 0.16) against 0.810, and -0.035 in Pore-C (9 arms with contacts, 34 pairs, p = 0.6) against 0.510, and CiFi keeps contacts on only 4 arms.
+These bins cover 4.5% of the PHR sequence in HG002 (0.62 of 13.90 Mb, 16 arms) and 13.9% in CHM13 (0.95 of 6.84 Mb, 14 arms), and no acrocentric short arm keeps any.
+With a 1% limit instead of 5%, 3 arms keep a bin in CHM13 and none in HG002, too few for a test.
+We rebuilt the arm-level contact matrices from these bins only, with the published procedure, after checking that the same code on all bins reproduces the arm-level matrices of the final PHR set exactly (maximum difference 0) and their Mantel values over pairs of arms on different chromosomes (0.748, 0.655, 0.483 and 0.302).
+On the arms that keep unique bins, the arm-level Mantel ρ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, p = 0.0003) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, p = 0.16) against 0.810, and 0.073 in Pore-C (10 arms with contacts, 43 pairs, p = 0.33) against 0.458, and CiFi keeps contacts on only 4 arms.
 So restricting to uniquely mappable bins removes 86 to 96% of the PHR sequence, which by construction is the sequence shared between chromosomes, and on the small remainder the association persists only in HG002 Hi-C.
 We read this as the limit of what proximity ligation can resolve inside shared sequence, and we rely on the simulation-based subtraction of expected placement errors (above) as the test of whether misplacement explains the association.
 We state the restricted analysis in Methods ("Read-level simulation of placement errors").
@@ -729,13 +729,13 @@ Within non-Africa the subtelomeric values are -0.004 to +0.04, against 0.03 to 0
 Both sides use the same 231 individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input.
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
 Across the five blocks the AFR-versus-non-African values span +0.03 to +0.23, with a weak trend towards more differentiation on arms more distant from the rest of their community (r = +0.86 between block-mean within-community Jaccard distance and F_ST, five blocks, P = 0.06), which we do not interpret on five blocks. The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
-In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table).
-Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs; Supplementary Table).
+In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table 2).
+Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs; Supplementary Table 3).
 
 **Changes.**
 New Results section "Communities carry ordinary continental population structure".
 Methods "Population differentiation" (genome-wide baseline computed on the same 231 individuals, scripts/popgen/genomewide_fst_hprcv2.py) and label sources cited (1000 Genomes Project Consortium 2015; Lewis et al. 2022).
-Supplementary Tables of descriptives per superpopulation (data/hprcv2.phr_superpop_descriptives.tsv) and community shares per superpopulation (data/hprcv2.phr_superpop_community_shares.tsv).
+Results, same section: one sentence with these descriptives, citing Supplementary Table 2 (descriptives per superpopulation) and Supplementary Table 3 (community shares per superpopulation).
 
 ### Minor point 12
 
@@ -869,7 +869,7 @@ Pore-C and CiFi keep only uniquely mapped monomers in our main matrices.
 We now interpret contact at a PHR window as an aggregate over its near-identical copies rather than as reads uniquely assigned to a single PHR.
 
 *Covariates.*
-In one partial Mantel test, over 803 arm pairs in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity, each entered as the pair sum and the absolute difference.
+In one partial Mantel test, over the 803 pairs of arms on different chromosomes in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity, each entered as the pair sum and the absolute difference.
 The correlation falls from 0.748 to 0.685 in CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to 0.262 in HG002 CiFi, and it stays significant throughout (p < 10^-4).
 Contact propensity is the strongest of these covariates (rank correlation with contact +0.27 to +0.52) and the largest single reason the controlled value is lower.
 Every PHR starts at the telomere, so telomere position is fixed by design, and median PHR length enters as a covariate.
@@ -922,11 +922,12 @@ We therefore write that the association is elevated at zygotene and pachytene an
 In mouse the p-arm flanks are mostly satellite, which limits what the stage profile can say (Referee #1, major point 6).
 We state in Methods that all human contact maps come from somatic cell lines, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic-stage data come only from mouse.
 We present the link between proximity and exchange as an association and leave open whether proximity causes exchange.
+In the Discussion we removed "most strongly in meiotic prophase" and the "self-reinforcing" loop, and we now present telomere clustering, ectopic recombination and co-localization as one model consistent with the pattern that our data do not test, adding that our human contact maps are somatic so we cannot place the association in human meiosis.
 
 **Changes.**
 Abstract.
 Results "Subtelomere similarity mirrors physical proximity", mouse paragraphs.
-Discussion, first and last paragraphs.
+Discussion, first paragraph, the model paragraph and the last paragraph.
 Methods "Hi-C, Pore-C and CiFi pipeline" (cell types) and "Mouse pipeline".
 
 ### Major point 6
@@ -1132,7 +1133,7 @@ Methods "Hi-C, Pore-C and CiFi pipeline", paragraph on pair formation.
 **Response.**
 The referee's reading is correct.
 The pedigree figure is now Extended Data Fig. 6, and its legend and colour key state that grey ribbons are same-chromosome chains, dark grey ribbons join acrocentric short arms, and the pink ribbon marks PAR1.
-The Results give the runs between acrocentric short arms for each transmission (18 runs and 346 kb from PAN011 (grandfather) to PAN027 (mother), 7 runs and 160 kb from PAN010 (grandmother) to PAN027, 27 runs and 454 kb from PAN027 to PAN028 (granddaughter)) and state that this sharing is expected from the rDNA exchange system.
+The Results give the runs between acrocentric short arms for each transmission (18 runs and 346 kb from PAN011 (grandfather) to PAN027 (mother), 8 runs and 170 kb from PAN010 (grandmother) to PAN027, seven between two short arms and one from a short arm to the chr3 centromere region, 27 runs and 454 kb from PAN027 to PAN028 (granddaughter)) and state that this sharing is expected from the rDNA exchange system.
 
 **Changes.**
 Extended Data Fig. 6 legend and colour key.

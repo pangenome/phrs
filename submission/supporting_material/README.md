@@ -48,3 +48,11 @@ Stable repository paths:
 - <https://github.com/pangenome/phrs/blob/main/submission/supporting_material/ED_Fig2_supported_ontology_terms.tsv>
 - <https://github.com/pangenome/phrs/blob/main/submission/supporting_material/ED_Fig2_arm_functional_components.tsv>
 - <https://github.com/pangenome/phrs/blob/main/submission/scripts/make_ed2_supporting_material.py>
+
+## Supplementary Tables
+
+The three Supplementary Tables are byte copies of repository data files (check with `cmp`).
+
+- `Supplementary_Table_1_detection_power.tsv` = `data/hprcv2.detection_power_grid.tsv`: per-arm detection power, 90 conditions (10 arms, insert 5, 20 or 50 kb, identity 0.95, 0.97 or 0.99), 40 spiked haplotypes per condition, with the number of haplotypes whose call found the insert fully and at all.
+- `Supplementary_Table_2_superpopulation_descriptives.tsv` = `data/hprcv2.phr_superpop_descriptives.tsv` (`scripts/popgen/phr_superpop_descriptives.py`): per superpopulation, individuals, haplotypes, flanks, PHRs, fraction of flanks with a PHR, arms with PHRs, median PHR length and PHRs that reach the 500 kb flank edge, on the final PHR set (18,794 flanks, 15,641 PHRs).
+- `Supplementary_Table_3_superpopulation_community_shares.tsv` = `data/hprcv2.phr_superpop_community_shares.tsv` (`scripts/community_rerun/partition_impact.py`, 754-seed partition): per arm-level community, the PHRs of each superpopulation and their fraction of that superpopulation's PHRs.
