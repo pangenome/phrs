@@ -2,7 +2,7 @@
 
 One spreadsheet per figure, one sheet per panel, as the journal asks. Each sheet holds the values drawn in the panel,
 after the same filters, ordering and transforms as the figure generator (`submission/scripts/figures/README.md`).
-Run every script from the repo root; each logs its inputs and rows kept and dropped, and checks the caption numbers.
+Run every script from the repo root. Each script logs its inputs and rows kept and dropped, and checks the caption numbers.
 
 | file | sheets | written by |
 |---|---|---|
@@ -15,14 +15,14 @@ Run every script from the repo root; each logs its inputs and rows kept and drop
 | `Source_Data_ED3.xlsx` | ED3 (one row per 25 kb tile of the 12 drawn ends, partner arm, community, aligned bp, drawn labels) | `submission/scripts/source_data/make_source_data_ed3.py` |
 | `Source_Data_ED4.xlsx` | ED4a-ED4d | `submission/scripts/source_data/make_source_data_ed4.py` |
 | `Source_Data_ED5.xlsx` | ED5a (per-arm curves and median), ED5b (the 350 drawn end curves and community medians), ED5c and ED5c_box | `submission/scripts/source_data/make_source_data_ed5.py` |
-| `Source_Data_ED6.xlsx` | ED6B: 2 kb windows of panel B (released and corrected assemblies); ED6C: the 23 drawn non-homologous runs | `submission/scripts/make_pedigree_source_data.py` (on 2026-12-11 we renamed the file and sheets from ED7 to ED6 with identical cells, and removed the ED7D sheets of the deleted candidate panel and the dot-plot file of the deleted pairwise-alignment figure) |
+| `Source_Data_ED6.xlsx` | ED6B, the 2 kb windows of panel B (released and corrected assemblies), and ED6C, the 23 drawn non-homologous runs | `submission/scripts/make_pedigree_source_data.py` (on 2026-12-11 we renamed the file and sheets from ED7 to ED6 with identical cells, and removed the ED7D sheets of the deleted candidate panel and the dot-plot file of the deleted pairwise-alignment figure) |
 | `Source_Data_ED7.xlsx` | ED7 (tip order and arm of every copy, 25 trees), ED7_trees (per-tree counts and Newick topology) | `submission/scripts/source_data/make_source_data_ed7.py` |
 | `Source_Data_ED8.xlsx` | ED8a-c (browser window, PHR interval, partner chromosomes and UCSC position of each screenshot) | `submission/scripts/source_data/make_source_data_ed8.py` |
 
 ED6A is the pedigree drawing and has no data. The grey same-chromosome chains of ED6C come from
 `data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz`.
 
-Inputs outside the repo (on `/moosefs`, read with `--json`; we built the sheets on 2026-12-11 from local copies with these sha256):
+Inputs outside the repo (on `/moosefs`, read with `--json`). We built the sheets on 2026-12-11 from local copies with these sha256):
 
 | figure | input | sha256 |
 |---|---|---|

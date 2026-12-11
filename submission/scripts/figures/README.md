@@ -14,7 +14,7 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 
 | Figure | Files | Generator |
 |---|---|---|
-| Fig. 1A | `Fig1a_genomewide.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1a_genomewide.R` (reads `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz`; legend bins [a, b) labelled 5-9, 10-14, 15+ since 2026-12-11) |
+| Fig. 1A | `Fig1a_genomewide.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1a_genomewide.R` (reads `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz`, legend bins [a, b) labelled 5-9, 10-14, 15+ since 2026-12-11) |
 | Fig. 1B | `Fig1b_lengths.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv` (final set; without the argument the script reads the submitted set) |
 | Fig. 2A | `Fig2a_pggb_layout.png` | `make_fig2a_pggb_layout.R` (here), final graph, 754-seed partition (command below) |
 | Fig. 2B | `Fig2bc_jaccard.{pdf,png}` | `make_fig2bc_jaccard_heatmaps.R` (here), final-graph matrix, 754-seed partition |
@@ -61,7 +61,7 @@ directly by `make_fig1b_lengths.R` and `make_fig2a_pggb_layout.R` above (the
 frozen slide assets are left untouched for provenance;
 `paper_prep/20260521_pptx-slide-image-provenance.md`).
 
-## Computed — Fig1a
+## Computed: Fig1a
 
 `Rscript submission/scripts/figures/make_fig1a_genomewide.R` writes `submission/fig/MainFigures/Fig1a_genomewide.{png,pdf}`
 from `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz` (2026-12-11: its PNG differs from the submitted one only in
