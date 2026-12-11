@@ -22,7 +22,7 @@ Run every script from the repo root. Each script logs its inputs and rows kept a
 ED6A is the pedigree drawing and has no data. The grey same-chromosome chains of ED6C come from
 `data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz`.
 
-Inputs outside the repo (on `/moosefs`, read with `--json`). We built the sheets on 2026-12-11 from local copies with these sha256):
+Inputs outside the repo are on `/moosefs` and are read with `--json`. We built the sheets on 2026-12-11 from local copies with these sha256 checksums:
 
 | figure | input | sha256 |
 |---|---|---|
