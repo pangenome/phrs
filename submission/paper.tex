@@ -134,7 +134,7 @@ through shared pseudo-homolog regions (PHRs)
 \cite{Guarracino2023,acrocentric_rdna_robertsonian_deLima2025}. We extended this reference-free, all-to-all pangenome graph approach to the full cohort and all chromosome ends to map inter-chromosomal subtelomeric sharing without chromosomal partitioning, measure how that sharing is organized into sequence communities, and then ask whether ends that share sequence have exchanged it repeatedly rather than duplicated it independently, and whether they also lie close together in the nucleus.
 PHR calling, the sequence communities, population structure and the tests of homogenization compare
 the 465 assemblies with one another, without a reference. CHM13 serves as the coordinate system of the
-genome-wide survey (Fig.~\ref{fig:fig1}A) and the browser views (Extended Data Fig.~\ref{fig:ed9}), and its gene
+genome-wide survey (Fig.~\ref{fig:fig1}A) and the browser views (Extended Data Fig.~\ref{fig:ed8}), and its gene
 annotation is the substrate of the gene-copy enrichment (Extended Data Fig.~\ref{fig:ed2}). The contact
 analyses use the assembly of the genome whose contacts were measured.
 
@@ -214,9 +214,9 @@ One community, C6, groups six q-arms (22q, 21q, 19q, 1q, 13q, 17q) into a broad 
 At the sequence level, the representative communities shown here are
 characterized by duplicons, blocks of sequence that recur at multiple
 chromosome ends and may contain genes, pseudogenes or non-coding sequence
-(Extended Data Fig.~\ref{fig:ed9}).
+(Extended Data Fig.~\ref{fig:ed8}).
 Community C1 (4q/10q) carries the D4Z4 macrosatellite and its DUX4 retrogene, with
-homologous DUX4L arrays and FRG1/FRG2 paralogs on both ends (Extended Data Fig.~\ref{fig:ed9}A)
+homologous DUX4L arrays and FRG1/FRG2 paralogs on both ends (Extended Data Fig.~\ref{fig:ed8}A)
 \cite{dux4_d4z4_fshd_lemmers2010worldwide,Cabianca2012}.
 The arrays vary widely between haplotypes: gene annotation transferred to each assembly
 places a median of 25 DUX4/DUX4L copies, about one per D4Z4 unit, on 4q (range 2 to 82,
@@ -228,9 +228,9 @@ resolves the 4qA, 4qB, 10qA and 10qB haplotypes and in-cis duplications of the d
 both arms \cite{Xiao2026}.
 Community C2 (10p/18p) is anchored by a TUBB8-family duplicon, with TUBB8 on
 10p and its TUBB8B paralog on 18p amid tandem tubulin-related copies
-(Extended Data Fig.~\ref{fig:ed9}B) \cite{Linardopoulou2005}.
+(Extended Data Fig.~\ref{fig:ed8}B) \cite{Linardopoulou2005}.
 Community C11 (5q/6q) is built on the OR4F olfactory-receptor family and its
-pseudogenes (Extended Data Fig.~\ref{fig:ed9}C).
+pseudogenes (Extended Data Fig.~\ref{fig:ed8}C).
 More broadly, characteristic subtelomeric duplicons, rather than community-specific protein-coding genes, define the communities
 \cite{Ambrosini2007}, and subtelomeric gene content is correspondingly dominated by pseudogenes and
 non-coding RNAs. Two communities consist of a single arm type: the five acrocentric short arms of
@@ -448,7 +448,7 @@ expected if exchange is most frequent at the chromosome tip.
 
 The topology of duplicon copies gives a second test. We built trees of the copies of
 24 gene families that have copies at two or more ends across the 465 haplotypes, together with the
-acrocentric short-arm repeat (20 haplotypes per family, Methods, Fig.~\ref{fig:fig4}d, Extended Data Fig.~\ref{fig:ed8}).
+acrocentric short-arm repeat (20 haplotypes per family, Methods, Fig.~\ref{fig:fig4}d, Extended Data Fig.~\ref{fig:ed7}).
 Where exchange is known to occur, in the acrocentric short arms and in all seven pseudoautosomal families
 (obligate crossover in PAR1), copies from different ends interleave, so the test detects exchange there.
 Outside these compartments the families split. Copies of each end form their own clade in FAM87,
@@ -516,14 +516,14 @@ median block 2,728--3,007\,bp in the 2--4\,kb bin, against 4,933--5,283 records 
 50,000\,bp in the 28--30\,kb bin. A tandem array whose copy number and phase differ between
 haplotypes produces exactly that---short, phase-shifted, partly paralogous matches instead of one
 homologous stretch. The paralogous/allelic ratio in that zone is therefore undefined rather than
-noisy, and we exclude it rather than report it (Extended Data Fig.~\ref{fig:ed6}). Outside the
+noisy, and we exclude it rather than report it (Extended Data Fig.~\ref{fig:ed5}). Outside the
 excluded zone the ratio behaves regularly: about 1.3 within the first 8\,kb, rising through 2--3 at
 20--60\,kb to 6--7 beyond 300\,kb.
 
 \subsection*{Direct test for exchange between non-homologous ends}
 
 We traced transmission through the WashU pedigree \cite{Cechova2025}, the only one with complete
-telomere-to-telomere assemblies in all three generations (Extended Data Fig.~\ref{fig:ed7}A), to ask whether a
+telomere-to-telomere assemblies in all three generations (Extended Data Fig.~\ref{fig:ed6}A), to ask whether a
 recent exchange between non-homologous ends can be detected within a single family. Father-to-daughter
 transmission is a favourable setting, because recombination is biased toward chromosome ends in the male
 germline \cite{Bherer2017}, and the same procedure recovers PAR1 sharing between Xp and Yp, the
@@ -531,7 +531,7 @@ obligate site of male sex-chromosome recombination.
 
 An initial pass flagged one candidate: the terminus of the daughter's paternal chr9q, whose best
 whole-genome match appeared to be her father's chr3q while the match to his own chr9q fell away
-(Extended Data Fig.~\ref{fig:ed7}B,C). Complete evaluation shows that this call is an artefact of the father's
+(Extended Data Fig.~\ref{fig:ed6}B,C). Complete evaluation shows that this call is an artefact of the father's
 assembly at that locus. In both assembly releases the terminal ~150\,kb of his chr9q haplotype 2
 disagrees with his own long reads, and the release quality control marks a misjoin at the start of the copied block.
 Against the daughter's sequence in the called tract the released haplotype reaches IMPG dice similarity 0.9918,
@@ -551,7 +551,7 @@ paternal chr9q matches her father's chr9q at IMPG dice similarity 1.0000 across 
 second at 0.9985. The chr3-like character of the terminus is therefore real, but it
 is similarity between shared subtelomeric blocks rather than a donor relationship: a 0.15\%
 difference in dice, well inside the range we measure at chromosome ends generally, where the
-median end's closest non-homologous partner is 0.52\% divergent (Extended Data Fig.~\ref{fig:ed5}e).
+median end's closest non-homologous partner is 0.52\% divergent (Extended Data Fig.~\ref{fig:ed4}e).
 His other chr9q haplotype does not carry this sequence at all: the 20\,kb tract has no alignment within
 the last 3\,Mb of that haplotype. That the father's chr3q terminus matches his daughter's chr9q at 0.9985
 while one of his own chr9q copies lacks the sequence is the concerted-evolution signal itself: a
@@ -567,7 +567,7 @@ Neither run remains when we repeat the whole-genome comparison on the assemblies
 individuals corrected with their own reads (Methods). From father to daughter the only runs between
 non-homologous chromosomes are PAR1 (138\,kb) and acrocentric short arms (18 runs, 346\,kb), and
 three thin runs between acrocentric short arms and the interior of chr1 or chr3 (Extended Data
-Fig.~\ref{fig:ed7}C). From mother to daughter (8 runs, 170\,kb) every such run touches an acrocentric
+Fig.~\ref{fig:ed6}C). From mother to daughter (8 runs, 170\,kb) every such run touches an acrocentric
 short arm, seven of them join two short arms and one joins a short arm to the chr3 centromere region.
 From daughter to granddaughter (27 runs, 454\,kb) every run joins two acrocentric short arms.
 
@@ -832,7 +832,7 @@ The authors declare no competing interests.
     the telomere, one curve per arm (grey) and the median over 48 arms (black); the dotted line marks a ratio of 1; the hatched zone is the
     TERRA promoter array, a copy-variable repeat family in which the ratio is undefined. \textbf{(d)} Copy trees of
     four duplicon families (neighbour-joining topology, arbitrary root, as Extended Data
-    Fig.~\ref{fig:ed8}), with the chromosome arm of each copy in the strip below. In the acrocentric
+    Fig.~\ref{fig:ed7}), with the chromosome arm of each copy in the strip below. In the acrocentric
     short-arm repeat, DDX11L and OR4G, copies from different ends interleave (0 of 5, 3 of 15 and 0 of
     6 ends form their own clade); in TUBB8 the copies of each end form their own clade (6 of 6), the
     pattern of an old duplication without later exchange.}
@@ -1001,7 +1001,7 @@ measured on same-arm alignment records per 2\,kb bin, assigning a record to a bi
 midpoint of both the query and the target span fell in that bin, exactly as in the distance profile;
 we report the number of records and the median block length. Bins whose allelic divergence exceeds
 0.4\%, four times the interior baseline, are discarded from the distance profile because the allelic
-denominator has failed there; the hatched zone of Extended Data Fig.~\ref{fig:ed6} is generated from
+denominator has failed there; the hatched zone of Extended Data Fig.~\ref{fig:ed5} is generated from
 that rule and not placed by hand.
 
 \subsection*{Tests of homogenization}
@@ -1387,7 +1387,7 @@ The Merqury quality value rose in all eight haplotypes (range 56.82--60.82 befor
 after) and the assembly 21-mers absent from the Illumina reads fell from 752,530 to 689,068. One
 script rebuilds each corrected assembly from the released one.
 
-For each transmission (Extended Data Fig.~\ref{fig:ed7}C) we aligned one child haplotype
+For each transmission (Extended Data Fig.~\ref{fig:ed6}C) we aligned one child haplotype
 (the query) against the combined two-haplotype assembly of the transmitting
 parent (the target) \cite{Cechova2025}, both corrected. We cut each query chromosome into equal
 pieces of at most 2\,Mb, because FastGA stopped the alignment chain short of some chromosome ends
@@ -1449,7 +1449,7 @@ directly adjacent, touching end to end with no gap, on the same donor
 chromosome, haplotype and sequence; we did not bridge gaps or chain non-adjacent
 windows. We drew runs of at least 10 kb with mean identity at least 0.95, shown
 as the non-homologous (colored) and same-chromosome (gray) runs in
-Extended Data Fig.~\ref{fig:ed7}C.
+Extended Data Fig.~\ref{fig:ed6}C.
 
 \emph{Chromosome-copy assignment.} Haplotype-resolved assemblies separate the two
 copies of every chromosome but do not record which parent contributed each copy. For this
@@ -1499,7 +1499,7 @@ PAR1 runs carry 26 and 91 (2.4 and 4.5 expected).
 \emph{How each retained call is supported.} PAR1 is an obligate exchange and serves as the positive
 control. Across 138\,kb in two runs the daughter's paternal Xp matches her father's Yp at mean identity
 0.99960 and 0.99992, and his Xp at 0.900 and 0.877. We do not retain the chr9q/chr3q terminus, because
-it disappears once we correct the father's chr9q haplotype 2 (Extended Data Fig.~\ref{fig:ed7}C). The
+it disappears once we correct the father's chr9q haplotype 2 (Extended Data Fig.~\ref{fig:ed6}C). The
 acrocentric runs recur across the short arms: the 11 transmitted acrocentric short arms with runs carry
 1 to 14 runs each, from 1 to 4 donor short arms. Every run, with its arms, communities, identities and
 Merqury counts, is listed in \texttt{supporting\_material/Fig5\_pedigree\_runs.tsv}.
@@ -1606,7 +1606,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[htb!]
   \centering
-  \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig5_paralog_allelic_scope.pdf}
+  \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig4_paralog_allelic_scope.pdf}
   \caption{\textbf{Allelic, paralogous and community-level divergence in human subtelomeres.}
     \textbf{a}, Cumulative distribution of substitution divergence between subtelomeric sequences,
     weighted by aligned base pairs, for homologous copies of the same arm (\emph{allelic}, median
@@ -1618,13 +1618,13 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     against the fraction of aligned bases at $\geq 99.5\%$ identity, coloured by whether both arms
     share a community. \textbf{e}, For each of 45 chromosome ends, sorted, the divergence of its closest
     partner on a different chromosome, with the partner in brackets; dotted line, allelic median (0.15\%); solid line, per-end median (0.52\%).}
-  \label{fig:ed5}
+  \label{fig:ed4}
 \end{figure}
 
 \clearpage
 \begin{figure}[htb!]
   \centering
-  \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig6_telomere_profile.pdf}
+  \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig5_telomere_profile.pdf}
   \caption{\textbf{Divergence ratio against distance from the telomere, one vote per chromosome end.}
     Each light-grey curve is one individual chromosome end (individual $\times$ arm), plotted from the
     telomere--subtelomere junction outward; heavy curves are per-arm medians and the cohort median.
@@ -1639,7 +1639,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     undefined rather than imprecise; it is shown for orientation only and is not a measurement. The
     hatched width is set by the discard rule in Methods (bins whose allelic divergence exceeds 0.4\%,
     four times the interior baseline, are discarded), not by hand.}
-  \label{fig:ed6}
+  \label{fig:ed5}
 \end{figure}
 
 \clearpage
@@ -1651,7 +1651,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
       \put(1,50){\textbf{\large\sffamily A}}\end{overpic}\hfill
     \begin{overpic}[width=0.575\linewidth]{fig/MainFigures/Fig5B_zoom9q3q.pdf}%
       \put(-3.5,42){\textbf{\large\sffamily B}}\end{overpic}}\\[3pt]
-  \begin{overpic}[width=\linewidth]{fig/MainFigures/ED7C_paternal_corrected.png}%
+  \begin{overpic}[width=\linewidth]{fig/MainFigures/ED6C_paternal_corrected.png}%
     \put(0.4,13.5){\textbf{\large\sffamily C}}\end{overpic}\\[3pt]
   {\footnotesize\sffamily\textbf{Match type}\quad
     \fivesw{b8bdc3}~same chromosome\quad
@@ -1679,13 +1679,13 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     sequence to acrocentric short arms: the daughter's chr3 (96.79--96.80\,Mb, 18\,kb) and chr1
     (131.02--131.03\,Mb, 10\,kb) to her father's chr21p and chr22p, and her chr15p to his chr3
     centromere region (99.41--99.42\,Mb, 10\,kb). None lies at a chromosome end.}
-  \label{fig:ed7}
+  \label{fig:ed6}
 \end{figure}
 
 \clearpage
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig8_duplicon_trees.pdf}
+  \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig7_duplicon_trees.pdf}
   \caption{\textbf{Copy trees of duplicon families shared between chromosome ends.} For each family,
     the neighbour-joining tree of its copies in 20 haplotypes (topology only, arbitrary root) with,
     below it, the chromosome arm of each copy in tree order. One block of colour per arm means that
@@ -1693,7 +1693,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     ends share a clade. Families are sorted by the share of arms whose copies form one clade. The
     acrocentric short-arm repeat and the seven pseudoautosomal families (controls) are drawn last:
     these copies exchange between non-homologous ends, obligately in PAR1, and interleave in every case.}
-  \label{fig:ed8}
+  \label{fig:ed7}
 \end{figure}
 
 \clearpage
@@ -1720,7 +1720,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     (bottom).
     \textbf{(C)} Community C11 (5q/6q; 5q top, 6q bottom), built on the OR4F
     olfactory-receptor family and its pseudogenes.}
-  \label{fig:ed9}
+  \label{fig:ed8}
 \end{figure}
 
 \clearpage

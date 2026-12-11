@@ -7,9 +7,9 @@ base R, no moosefs). Run from the repo root unless noted, then rebuild:
 ## What is computed vs copied
 
 Numbering below is the current paper (4 main figures, ED1-ED8, since 2026-12-10 when the pairwise-alignment figure and the
-candidate panel of the pedigree figure were removed). File names under `submission/fig/` keep the old numbers:
-`MainFigures/Fig4*` is Fig. 3, `MainFigures/Fig5_concerted_evolution.pdf` is Fig. 4, `ED_Fig5*` is ED4, `ED_Fig6*` is ED5,
-`MainFigures/Fig5A/5B*`, `ED7C*` and `tif/ED_Fig7_pedigree.tif` are ED6, `ED_Fig8*` is ED7, `MainFigures/Fig3*_C*.png` is ED8.
+candidate panel of the pedigree figure were removed). Extended Data file names and labels (`ED_FigN*`, `fig:edN`) follow these
+numbers. Main-figure files keep the old numbers: `MainFigures/Fig4*` is Fig. 3, `MainFigures/Fig5_concerted_evolution.pdf` is
+Fig. 4, `MainFigures/Fig5A/5B*` and `MainFigures/ED6C*` are ED6, `MainFigures/Fig3*_C*.png` is ED8.
 Every figure is computed by a script except ED8 (UCSC browser screenshots).
 
 | Figure | Files | Generator |
@@ -25,10 +25,10 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 | ED1 | `ED_Fig1_human_contacts.pdf` | `make_ed1_human_contacts.R` (here) |
 | ED2 | `ED_Fig2_copy_number_ontology_heatmap.pdf` | `scripts/community_rerun/ed2_partition.sh` (runs `make_functional_component_heatmap.R` with a partition) |
 | ED3 | `ED_Fig3_module_maps.pdf` | `paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R` (tables from `scripts/cladistics/arm_module_*.py`) |
-| ED4 | `ED_Fig5_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
-| ED5 | `ED_Fig6_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
-| ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here) |
-| ED7 | `ED_Fig8_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py` |
+| ED4 | `ED_Fig4_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
+| ED5 | `ED_Fig5_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
+| ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED6C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here) |
+| ED7 | `ED_Fig7_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py` |
 | ED8 | `Fig3{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
 
 `paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED6C

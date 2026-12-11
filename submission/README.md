@@ -159,9 +159,9 @@ Five main figures + one Extended Data figure, each built from specific deck slid
 The earlier reviewer-driven analyses (within-community heterogeneity,
 population/$F_{\mathrm{ST}}$ structure, the full 3D forest plot and controls,
 CEPH1463 cross-assembler validation, RPE-1, gene enrichment) are **retained as
-text** in the body and Methods but no longer have figures. Only `fig:fig1`–
-`fig:fig5` and `fig:ed1` (CHM13 Hi-C) exist; the mouse meiotic-bouquet result is
-Fig4c. Do **not** reference `fig:ed2`+.
+text** in the body and Methods but no longer have figures. The valid figure
+labels are `fig:fig1`–`fig:fig4` and `fig:ed1`–`fig:ed8`; the mouse meiosis result is
+Fig. 3C (`scripts/figures/README.md` lists every figure and its generator).
 
 ## Bibliography
 
@@ -216,8 +216,7 @@ A bibkey is referenced in `paper.tex` but missing from `bibliography.bib`. Add t
 
 ### `Reference 'fig:edN' undefined`
 
-Only `fig:ed1` (CHM13 Hi-C) exists among Extended Data; `fig:ed2`+ were removed.
-`fig:fig1`–`fig:fig5` plus `fig:ed1` are the valid figure refs.
+The valid figure refs are `fig:fig1`–`fig:fig4` and `fig:ed1`–`fig:ed8`.
 
 ### Build hangs at `pdflatex`
 
