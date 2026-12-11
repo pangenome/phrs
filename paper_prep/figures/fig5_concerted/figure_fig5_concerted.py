@@ -119,7 +119,7 @@ for rr in arms.values():
     ys = [x["ratio"] for x in rr if x.get("ratio") and x["from_kb"] >= MASK]
     if len(xs) >= 5: ax.plot(xs, ys, color="#b0b0b0", lw=0.4, alpha=0.25)
 ax.plot([], [], color="#b0b0b0", lw=1, label="one arm")
-ax.plot(mx, my, color="k", lw=2.4, label="median, 48 arms")
+ax.plot(mx, my, color="k", lw=2.4, label="median over arms")
 SD["c"] = [("arm", "from_kb", "to_kb", "paralogous_over_allelic_ratio")] + [(a, x["from_kb"], x["to_kb"], x["ratio"]) for a, rr in sorted(arms.items()) if sum(1 for x in rr if x.get("ratio") and x["from_kb"] >= MASK) >= 5 for x in rr if x.get("ratio") and x["from_kb"] >= MASK]  # the drawn arms
 SD["c_median"] = [("bin_mid_kb", "median_ratio_over_arms")] + list(zip(mx, my))
 ax.axvspan(1, MASK, facecolor="#eeeeee", hatch="///", edgecolor="#888888", lw=0)

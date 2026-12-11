@@ -48,7 +48,7 @@ for lo, hi in bins:
             if x.get("ratio") and x["from_kb"] == lo]
     if len(vals) >= 10:
         mx.append((lo + hi) / 2); my.append(st.median(vals))
-axA.plot(mx, my, color="black", lw=2.4, zorder=6, label="cohort median (48 arms)")
+axA.plot(mx, my, color="black", lw=2.4, zorder=6, label="cohort median over arms")
 axA.axvspan(0, MASK, color="#d9d9d9", hatch="///", edgecolor="#999999", alpha=0.55, zorder=0)
 axA.set_xscale("log"); axA.set_yscale("log"); axA.set_ylim(0.5, 60)
 axA.set_xlabel("distance from telomere (kb)"); axA.set_ylabel("paralog / allelic ratio")

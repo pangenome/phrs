@@ -85,7 +85,7 @@ A single duplication followed by independent divergence would leave the same div
 We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
 
 *Duplicon copy trees.*
-We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, in 20 haplotypes per family.
+We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, from 20 sampled haplotypes (9 to 20 carry copies of a family, 24 for the repeat).
 As a control, the same procedure on the adjacent 100 kb of unique sequence recovers each individual's two haplotypes as sister copies for all 124 arms we tested.
 Where exchange is known to occur, in the acrocentric short arms and in all seven pseudoautosomal families, copies from different arms interleave, so the test detects exchange where it is known.
 For the families the referee named, the D4Z4 copies interleave across ends, the TUBB8 copies form one clade per end, and in SEPTIN14 and OR4F only some ends form their own clade.
@@ -1081,7 +1081,7 @@ Methods "Alignment, implicit pangenome graph and PHR detection".
 **Response.**
 The referee is right that the result depends on the assembly.
 Across the HPRC haplotypes, gene annotation transferred to each assembly places a median of 25 DUX4/DUX4L copies on 4q (range 2 to 82, 354 haplotypes) and 20 on 10q (range 1 to 77, 351 haplotypes).
-CHM13 carries 34 copies on each of 4q and 10q, above both medians.
+CHM13 carries 34 copies on each of 4q and 10q (33 and 32 inside the PHRs), above both medians.
 The zygotic genome activation terms rest on DUX4 copies alone, so their strength follows the array length of the reference, and an assembly with short arrays would carry the same terms on fewer copies.
 In CHM13, 65 of the 189 annotated PHR copies carry zygotic genome activation.
 We now state this dependence in the Results.
@@ -1202,7 +1202,7 @@ Line numbers refer to the files as of 2026-12-11.
 | 0.89% vs 0.15% | R1-M1 | submission/paper.tex | 443-444 "median 0.89\%" |
 | ratio 1.0, 3.3-3.7, 7-27 | R1-M1 | response/notes/community_freq754_impact.md (freq754 partition) | 2026-12-09 |
 | 1.2-2.1 within 16 kb, 6.9 at 200-500 kb | R1-M1 | submission/paper.tex; final33_reruns/report/numbers.final.tsv (moosefs, 2985195, 2026-12-11) | 448 |
-| 24 families, 20 haplotypes, seven PAR families | R1-M1 | submission/paper.tex | 454-455 |
+| 24 families, 20 sampled haplotypes (9-20 carry copies, 24 for the repeat; Source_Data_ED7.xlsx), seven PAR families | R1-M1 | submission/paper.tex | 454-455 |
 | 124 arms control | R1-M1 | submission/paper.tex | 1033 "for all 124 arms tested" |
 | GENECONV 2 TUBB8, 1 SEPTIN14, 0 OR4F | R1-M1 | submission/paper.tex | 466-468 |
 | 38 kb, 180 bp | R1-M1 | submission/paper.tex | 470-471 |

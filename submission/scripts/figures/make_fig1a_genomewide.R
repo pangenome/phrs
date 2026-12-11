@@ -656,14 +656,14 @@ ggsave(
 
 # Bin num_other_chroms into discrete categories for rainbow coloring
 count_breaks <- c(0, 1, 2, 3, 4, 5, 10, 15, Inf)
-count_labels <- c("0", "1", "2", "3", "4", "5", "6-10", "11+")
+count_labels <- c("0", "1", "2", "3", "4", "5-9", "10-14", "15+")  # bins are [a, b): right = FALSE below
 # Adjust breaks/labels to match actual max, collapsing bins above max_other
 if (max_other <= 5) {
   count_breaks <- c(0:max_other, max_other + 1)
   count_labels <- as.character(0:max_other)
 } else if (max_other < 11) {
   count_breaks <- c(0, 1, 2, 3, 4, 5, 10, max_other + 1)
-  count_labels <- c("0", "1", "2", "3", "4", "5", paste0("6-", max_other))
+  count_labels <- c("0", "1", "2", "3", "4", "5-9", paste0("10-", max_other))
 }
 
 karyogram_data$count_bin <- cut(
