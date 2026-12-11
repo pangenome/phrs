@@ -195,7 +195,7 @@ fig.savefig("figure_fig5_concerted.png", dpi=200, bbox_inches="tight")
 import openpyxl
 wb = openpyxl.Workbook(); wb.remove(wb.active)
 for k, v in SD.items():
-    ws = wb.create_sheet(f"Fig5{k}")
+    ws = wb.create_sheet(f"Fig4{k}")
     for r in v: ws.append(list(r))
-SDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../submission/source_data/Source_Data_Fig5.xlsx"); wb.save(SDF)
-print("wrote figure_fig5_concerted.pdf/.png and " + SDF + " (sheets " + ", ".join(f"Fig5{k} {len(v) - 1} rows" for k, v in SD.items()) + ")")
+SDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../submission/source_data/Source_Data_Fig4.xlsx"); wb.save(SDF)
+print("wrote figure_fig5_concerted.pdf/.png and " + SDF + " (sheets " + ", ".join(f"Fig4{k} {len(v) - 1} rows" for k, v in SD.items()) + ")")
