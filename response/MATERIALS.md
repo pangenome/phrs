@@ -13,7 +13,7 @@ reproducible from the scripts; none are committed.
 |---|---|---|---|---|
 | cohort allelic vs paralogous vs community divergence (1e-4 bins, self-pairs excluded, both d_sub and gap-compressed) | `scripts/ci/hprc_heterolog_divergence.py` | `/moosefs/.../PHR_III/all-vs-all.1Mb.p95/*.paf.gz` (18,827 PAFs) | `hprc_het_final.json/.tsv`; committed pair table `scripts/ci/hprc_heterolog_divergence_pairs.tsv` | `hprc_heterolog_divergence.md` |
 | community tiers | (derived from the above + k=15 assignments) | as above | `submission/supporting_material/ED_community_tier_table.tsv` | `community_tier_table.md`; figure patch `patches/ED_table_community_tiers.tex` |
-| ED Fig 5 (scope figure, 5 panels) | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` | `hprc_het_final.json` | `figure_ed5_paralog_allelic.pdf/.png` -> `submission/fig/ExtendedDataFigures/ED_Fig5_*` | caption in the figure dir; patch `patches/paper_tex_insert_ed5.tex` |
+| ED Fig 4 (scope figure, 5 panels) | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` | `hprc_het_final.json` | `figure_ed5_paralog_allelic.pdf/.png` -> `submission/fig/ExtendedDataFigures/ED_Fig4_*` | caption in the figure dir; patch `patches/paper_tex_insert_ed5.tex` |
 | exchange rate / transfer size / R-to-rate mapping | (arithmetic in the note; no separate script) | derived | - | `exchange_rate_estimates.md` |
 | coalescence times per community | `scripts/cladistics/community_coalescence.py` | 500 kb windows of one genome, wfmash all-vs-all | `community_coalescence_communities.tsv` (committed), `_pairs.tsv` | `community_coalescence_times.md` |
 
@@ -24,7 +24,7 @@ reproducible from the scripts; none are committed.
 | ratio vs distance from the telomere (pooled) | `scripts/ci/telomere_distance_profile.py` | same PAF set | `/moosefs/erikg/phrs_tmp/telomere_profile.json` | `telomere_distance_profile.md` |
 | gene vs intergenic split of the same profile | `scripts/ci/telomere_gene_profile.py` | PAF set + `data/chm13v2.0_RefSeq_Liftoff_v5.2.gff3.gz` | `telomere_gene_profile.json` | `telomere_gene_vs_intergenic.md` |
 | per-arm and per-end ratio curves | `scripts/ci/telomere_end_ratio_curves.py` | PAF set | `telomere_end_curves.json` (48 arms, 14,814 ends) | `telomere_distance_profile.md` |
-| ED Fig 6 (profile: per-arm, per-end, tiers) | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` | `telomere_end_curves.json` + k=15 assignments | `figure_ed6_telomere_profile.pdf/.png` -> `submission/fig/ExtendedDataFigures/ED_Fig6_*` | caption in the figure dir; patch `patches/paper_tex_insert_ed6.tex` |
+| ED Fig 5 (profile: per-arm, per-end, tiers) | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` | `telomere_end_curves.json` + k=15 assignments | `figure_ed6_telomere_profile.pdf/.png` -> `submission/fig/ExtendedDataFigures/ED_Fig5_*` | caption in the figure dir; patch `patches/paper_tex_insert_ed6.tex` |
 | terminal-zone diagnostic (telomeric repeat content, composition, CpG O/E, allelic alignability) | inline in this cycle (documented in the note with exact parameters) | window FASTA + PAFs | tables in the note | `telomere_distance_profile.md`, `telomere_gene_vs_intergenic.md` |
 | gene content at the tip | inline (GFF3 + window coordinates) | `data/chm13v2.0_RefSeq_Liftoff_v5.2.gff3.gz` | tables in the note | `telomere_gene_vs_intergenic.md` |
 

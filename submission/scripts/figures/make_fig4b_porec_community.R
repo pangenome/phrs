@@ -16,7 +16,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 mat_path      <- Sys.getenv("FIG4B_MATRIX", file.path(repo_root, "data/hg002_porec_contact_matrix_20000bp.tsv"))
 v2_comm_path  <- file.path(repo_root, "data/hg002_porec_hic.arm-leiden.communities.tsv")
-seq_comm_path <- file.path(repo_root, "data/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv")
+seq_comm_path <- Sys.getenv("FIG4B_COMMS", file.path(repo_root, "data/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv"))
 global_path   <- Sys.getenv("FIG4B_GLOBAL", file.path(repo_root, "data/hg002_porec_global_test_20000bp.tsv"))
 v3_asset      <- file.path(repo_root, "slides/v2-review-zoom/_revision_assets/v3/10a_axis_box_fix/candidate_10a_axis_box_fix.png")
 v3_generator  <- file.path(repo_root, "slides/v2-review-zoom/_revision_assets/v3/10a_axis_box_fix/make_10a_axis_box_fix.R")
@@ -470,8 +470,8 @@ render_plot <- function(path, device = c("png", "pdf")) {
   text(0.50, 0.94, "Pore-C contact (log scale)", adj = c(0.5, 1), cex = 1.4)
 }
 
-png_path <- file.path(fig_out_dir, "Fig4b_porec_community.png")
-pdf_path <- file.path(fig_out_dir, "Fig4b_porec_community.pdf")
+png_path <- file.path(fig_out_dir, "Fig3b_porec_community.png")
+pdf_path <- file.path(fig_out_dir, "Fig3b_porec_community.pdf")
 render_plot(png_path, "png")
 render_plot(pdf_path, "pdf")
 

@@ -56,9 +56,17 @@ awk -v k=$K -v w=$W '{print > (w "/q" (NR - 1) % k ".txt")}' $QS
 log "target $SEQ ($LEN bp), queries ${Q:-all of $FA.fai}: $(cat $W/q*.txt | wc -l) flanks in $K lists ($(wc -l $W/q*.txt | head -$K | awk '{printf "%s ", $1}')), $P at a time with $T threads, host $(hostname), $($WF --version 2>&1 | head -1), node free memory $(free -g | awk '/Mem/ {print $7}') GB"
 X=${X:-}; log "extra wfmash arguments: '${X}'"
 export WF TM FA SEQ W T X
-seq 0 $((K - 1)) | xargs -P $P -I{} bash -c 'set -euo pipefail; $TM -v -o $W/q{}.time $WF -p 95 $X --target-prefix "$SEQ" -A $W/q{}.txt -t $T $FA --quiet > $W/q{}.paf'
+log "node /scratch before wfmash: $(df -h $W | tail -1)"
+seq 0 $((K - 1)) | xargs -P $P -I{} bash -c 'set -euo pipefail; $TM -v -o $W/q{}.time $WF -p 95 $X --target-prefix "$SEQ" -A $W/q{}.txt -t $T $FA --quiet > $W/q{}.paf 2> $W/q{}.err'
+# wfmash exits 0 even when its writes fail (node /scratch full on 2026-12-07 truncated parts mid-record), so each
+# part must hold as many 17-column lines as the mappings wfmash reported, and end with a newline.
 for i in $(seq 0 $((K - 1))); do
-  log "part $i: $(wc -l < $W/q$i.paf) records; $(awk -F': ' '/Elapsed|User time|System time|Maximum resident/ {printf "%s %s; ", $1, $2}' $W/q$i.time | sed 's/\t//g')"
+  cat $W/q$i.err
+  found=$(awk '/^\[wfmash::align\] Found [0-9]+ mapping records/ {f += $3} END {print f + 0}' $W/q$i.err)
+  bad=$(awk -F'\t' 'NF != 17' $W/q$i.paf | wc -l); n=$(wc -l < $W/q$i.paf)
+  last=$(tail -c 1 $W/q$i.paf | od -An -tx1 | tr -d ' '); [ -s $W/q$i.paf ] || last=0a
+  log "part $i: $n records, wfmash mappings $found, lines without 17 columns $bad, last byte $last; $(awk -F': ' '/Elapsed|User time|System time|Maximum resident/ {printf "%s %s; ", $1, $2}' $W/q$i.time | sed 's/\t//g')"
+  [ "$n" -eq "$found" ] && [ "$bad" -eq 0 ] && [ "$last" = 0a ] || { echo "ERROR part $i truncated or malformed ($n records vs $found mappings, $bad bad lines, last byte $last); $(df -h $W | tail -1)"; exit 1; }
 done
 cat $(for i in $(seq 0 $((K - 1))); do echo $W/q$i.paf; done) | $BGZ -l 9 -@ 4 > $W/out.paf.gz
 cat $(for i in $(seq 0 $((K - 1))); do echo $W/q$i.time; done) > $W/all.time

@@ -20,13 +20,14 @@ Writes scripts/cladistics/arm_module_order.tsv and prints the same-community vs
 different-community comparison.
 """
 from __future__ import annotations
-import argparse, collections, glob, gzip, itertools, json, re, statistics as st
+import argparse, collections, glob, gzip, itertools, json, os, re, statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAF_DIR = Path("/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95")
-ASSIGN = ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"
-OUT = ROOT / "scripts/cladistics/arm_module_order.tsv"
+PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95"))
+ASSIGN = Path(os.environ.get("MODULE_ASSIGN", ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))
+SUF = os.environ.get("MODULE_SUFFIX", "")  # output name suffix, e.g. ".freq754"
+OUT = ROOT / f"scripts/cladistics/arm_module_order{SUF}.tsv"
 NAMERE = re.compile(r"_(chr[0-9XY]+_[pq])arm")
 
 
@@ -116,7 +117,8 @@ def main():
     print(f"order concordance (Spearman rho): same-community median {st.median(same):+.3f} "
           f"(n={len(same)}), different median {st.median(diff):+.3f} (n={len(diff)})")
     print(f"repertoire Jaccard:               same-community median {st.median(sj):.3f}, "
-          f"different median {st.median(dj):.3f}")
+          f"different median {st.median(dj):.3f}, one-sided Mann-Whitney p "
+          f"{__import__('scipy.stats', fromlist=['mannwhitneyu']).mannwhitneyu(sj, dj, alternative='greater').pvalue:.2e}")
     print(f"fraction of same-community pairs with rho>0.5: "
           f"{sum(1 for x in same if x>0.5)/len(same):.2f}; different: "
           f"{sum(1 for x in diff if x>0.5)/len(diff):.2f}")

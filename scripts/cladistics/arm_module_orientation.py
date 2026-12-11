@@ -24,12 +24,12 @@ Usage: python3 scripts/cladistics/arm_module_orientation.py [--min-block 5000]
 Writes scripts/cladistics/arm_module_orientation.tsv
 """
 from __future__ import annotations
-import argparse, collections, glob, gzip, re, statistics as st
+import argparse, collections, glob, gzip, os, re, statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAF_DIR = Path("/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95")
-OUT = ROOT / "scripts/cladistics/arm_module_orientation.tsv"
+PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95"))
+OUT = ROOT / f"scripts/cladistics/arm_module_orientation{os.environ.get('MODULE_SUFFIX', '')}.tsv"  # suffix e.g. '.final33'
 NAMERE = re.compile(r"_(chr[0-9XY]+_[pq])arm")
 
 

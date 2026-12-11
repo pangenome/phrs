@@ -363,3 +363,23 @@ The figure `heterolog_scope.pdf/.png` was regenerated from the final run: panel 
 (a smooth allelic ECDF with a real shoulder), panel E plots only inter-chromosomal partners with the
 allelic baseline and the per-end median marked, and panel C shows only communities with >= 3 internal
 pairs (C11 0.49x, C3 0.59x, C6 0.80x, C5 0.93x, C7 0.97x).
+
+## Regression of the published run (2026-12-10)
+
+We reran hprc_heterolog_divergence.py (same code apart from a --pafdir option) on local copies of the same 18,827 March PAFs (job 2985168, octopus02).
+The rerun counts 189,950,613 records against 189,770,640 in the published /moosefs/erikg/phrs_tmp/hprc_het_final.json (2026-11-02), 179,973 more (0.09%).
+All 721 arm pairs are present in both, 222 differ in record count and none has fewer records in the rerun (44,328 more records in 12 allelic self-pairs, 135,645 in 210 heterologous pairs).
+The per-pair medians and quartiles differ by at most 0.0001 (one bin) and d_sub by at most 2.4e-5, and the allelic and paralogous medians are unchanged.
+The 500 kb PAF set passed a full integrity scan on 2026-12-08 (0 problems in 372.9 million records), and all files date from 2026-03-20/21, so the files did not change.
+The published run used a reader that silently stopped a file at a read error, so we cannot recover which reads it lost or why.
+We replaced that reader in both divergence scripts with one that fails on any unreadable file (commit 0316783), and the final-set rerun uses it.
+
+## Final-set divergence (2026-12-10, job 2985171, 18,794 windows, -F 0.01 PAFs)
+
+The March rerun (2985168) reproduces every published divergence number of the letter and paper exactly (final33_numbers.py on both JSONs), so the 0.09% record difference above does not move any reported value.
+On the final set, published value first and final value second, by community (754-seed partition): allelic median 0.15% and 0.15%, paralogous median 0.89% and 0.89%, average-block ratio 5.93 and 5.93.
+Community internal/allelic ratios: C7 acrocentric p 1.00 and 1.00, C15 PAR1 0.99 and 1.00, C14 PAR2 1.43 and 1.25, C1 3.26 and 2.86, C11 3.44 and 3.47, C3 3.63 and 3.46, C8 3.71 and 3.71, C12 7.24 and 6.87, C5 9.75 and 9.75, C2 12.19 and 12.19, C6 12.45 and 12.33, C4 27.13 and 27.20.
+So the cohesive range 3.3-3.7 becomes 2.9-3.7, the other communities 7.2-27.1 become 6.9-27.2, and the largest community ratio, which replaces the untraceable 44.0, is 27.2 (C4).
+Telomere-end curve, median over arms per 2 kb bin from 6 to 16 kb: 1.23-2.29 and 1.19-2.11, and at 200-500 kb 6.63 (32 arms) and 6.91 (30 arms).
+Per-arm median R: 6-10 kb 1.82 and 1.68, 20-100 kb 3.44 and 3.09, 200-500 kb 6.63 and 6.91.
+Outputs: octopus01:/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/.

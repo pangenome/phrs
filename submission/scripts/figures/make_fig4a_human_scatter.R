@@ -11,7 +11,7 @@
 #   data/human_HG002_porec_20000bp_seqlevel.tsv
 #   columns: ... chr_a arm_a chr_b arm_b ... jaccard hic_contact_raw hic_contact_norm hic_bins
 # Outputs (override dir with OUT_DIR=...):
-#   submission/fig/MainFigures/Fig4a_human_scatter.{png,pdf}
+#   submission/fig/MainFigures/Fig3a_human_scatter.{png,pdf}
 
 # Resolve the repo root from this script's own location
 # (submission/scripts/figures/), so it runs from any working directory.
@@ -88,12 +88,12 @@ draw <- function() {
   mtext("3D contact frequency", side = 2, outer = TRUE, line = 0.6, cex = 1.7)
 }
 
-png(file.path(out_dir, "Fig4a_human_scatter.png"),
+png(file.path(out_dir, "Fig3a_human_scatter.png"),
     width = 1120, height = 1040, res = 200, type = "cairo"); draw(); dev.off()
-pdf(file.path(out_dir, "Fig4a_human_scatter.pdf"),
+pdf(file.path(out_dir, "Fig3a_human_scatter.pdf"),
     width = 5.6, height = 5.2); draw(); dev.off()
 
 for (it in items)
   cat(sprintf("%-20s n=%d  descriptive pointwise rho=%s\n",
               it$src$dataset, it$n, fmt_rho(it$rho)))
-cat("wrote ", file.path(out_dir, "Fig4a_human_scatter.{png,pdf}"), "\n", sep = "")
+cat("wrote ", file.path(out_dir, "Fig3a_human_scatter.{png,pdf}"), "\n", sep = "")

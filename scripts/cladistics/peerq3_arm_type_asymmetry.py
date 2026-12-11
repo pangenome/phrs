@@ -58,11 +58,15 @@ def counts(comm, arms, typ, type_of=None):
 
 
 def main():
+    global ASSIGN
     ap = argparse.ArgumentParser()
     ap.add_argument("--nperm", type=int, default=20000)
     ap.add_argument("--exclude", default="", help="comma-separated communities to drop")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--assign", type=Path, default=ASSIGN, help="arm -> community TSV with columns ChromArm, Community")
     args = ap.parse_args()
+    ASSIGN = args.assign
+    print(f"assignments {ASSIGN}")
     comm, arms, typ = load([c for c in args.exclude.split(",") if c])
     obs = counts(comm, arms, typ)
     nP = sum(1 for a in arms if typ[a] == "P")

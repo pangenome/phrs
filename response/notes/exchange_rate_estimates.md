@@ -70,3 +70,10 @@ The gradient must be quoted from one statistic throughout. The per-arm median ra
 chromosome arm) is **1.82 at 6-10 kb, 3.44 at 20-100 kb, 6.63 at 200-500 kb**; the length-weighted
 cohort figure of 5.93 is a different quantity and must not be placed on the same axis. Mixing the two
 (an earlier error) produced an apparent contradiction between the tip ratio and the average rate.
+
+## Provenance check of R = 44.0 (2026-12-10)
+
+No published output gives 44.0.
+On hprc_het_final.json (the input of Fig. 4 and Extended Data Table 1), the per-community ratio of median inter-chromosomal internal divergence to median member allelic divergence is at most 27.13 (C4), and C2 and C6, the "weak" communities of the 2026-11-03 version of this note, give 12.19 and 12.45, under both the 213-seed and the 754-seed partitions.
+The earlier coarse-binned files of 2026-11-02 (/moosefs/erikg/phrs_tmp/hprc_heterolog_classes.json and hprc_het_hist.json) give 40.0 for C4 with d_median_record and 43.0 with d_gapcomp_median_record, and the 2026-11-03 note wrote the weak range as "20-44" from that generation of files.
+The 44.0 row of Extended Data Table 2 therefore comes from the superseded coarse-binned divergence, and we replace it with the largest community ratio of the final-set rerun (PHR_III/final33_reruns/, user decision 2026-12-10).
