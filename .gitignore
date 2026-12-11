@@ -8,3 +8,19 @@ paper_prep/synthesis/**/*.pdf
 
 # Rust build output from local helper crates.
 target/
+submission/paper.pdf
+submission/paper.aux
+submission/paper.log
+submission/paper.bbl
+submission/paper.blg
+submission/paper.out
+submission/paper.toc
+submission/main.aux
+submission/main.bbl
+submission/main.blg
+submission/Meth.aux
+submission/Meth.bbl
+submission/Meth.blg
+submission/Supp.aux
+submission/Supp.bbl
+submission/Supp.blg
