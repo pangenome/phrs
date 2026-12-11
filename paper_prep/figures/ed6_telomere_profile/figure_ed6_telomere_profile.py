@@ -19,9 +19,10 @@ import json, random, statistics as st
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-J = "/moosefs/erikg/phrs_tmp/telomere_end_curves.json"
-K15 = ("/moosefs/guarracino/HPRCv2/PHR_III/similarity/"
-       "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
+import os
+J = os.environ.get("ED6_JSON", "/moosefs/erikg/phrs_tmp/telomere_end_curves.json")  # final set: final33_reruns/final/divergence/telomere_end_curves.json
+K15 = os.environ.get("ED6_K15", "/moosefs/guarracino/HPRCv2/PHR_III/similarity/"
+                     "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
 MASK = 6.0
 TIERS = {"C7": "#c0392b", "C15": "#8e44ad", "C14": "#9b59b6",
          "C3": "#D95F02", "C11": "#1b6ca8", "C1": "#2a9d8f"}

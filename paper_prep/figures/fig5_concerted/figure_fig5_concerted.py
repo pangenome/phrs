@@ -9,8 +9,6 @@ c  Paralogous/allelic ratio against distance from the telomere, one vote per chr
 d  Copy trees of four duplicon families (point neighbour-joining topology, arbitrary root, as Extended Data
    Fig. 8): the acrocentric short-arm repeat, DDX11L and OR4G (copies of different ends interleave) and
    TUBB8 (each end forms its own clade). The strip under each tree gives the arm of each copy.
-The former panel d (candidate competition at the daughter's paternal chr9q) is drawn by this script as
-Extended Data Fig. 7D (ED7D_candidates.pdf/.png), with its Source Data sheets in Source_Data_ED7.xlsx.
 
 Inputs are listed in sources.tsv. Run from this directory: python3 figure_fig5_concerted.py
 """
@@ -190,34 +188,6 @@ for k, (path, fam) in enumerate(TREES):
         axs.text((i % 6) / 6, -0.5 - 1.6 * (i // 6), short(x), color=cm[x], transform=axs.transAxes,
                  ha="left", va="top", fontweight="bold", fontsize=FS_VAL)
 
-# ---- Extended Data Fig. 7D (former Fig. 5d): candidate competition at 9q, inside vs outside the tract
-fig7 = plt.figure(figsize=(6.5, 4.5)); ax = fig7.add_subplot(111)
-_cf = os.environ.get("FIG5D_CANDIDATES", "candidate_block_identity_9q.tsv")
-cand = list(csv.DictReader(open(_cf), delimiter="\t"))
-SD7 = {"ED7D": [tuple(cand[0].keys())] + [tuple(c.values()) for c in cand]}
-_pw = os.environ.get("FIG5D_PER_WINDOW", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../scripts/pedigree/fig5_v131_check/results/fig5d_competition/per_window.tsv"))
-print(f"Fig. 5d inputs: {_cf}, {_pw}")
-SD7["ED7D_windows"] = [tuple(l.rstrip("\n").split("\t")) for l in open(_pw)]  # per 2 kb window, best pair per candidate (fig5d_competition.sbatch)
-cand = cand[::-1]
-names = [c["candidate"].replace("DAD ", "PAN011 ") for c in cand]  # PEDIGREE_NAMING.md: PAN IDs in collaborator-facing figures
-num = lambda x: None if x == "NA" else float(x)  # NA: no alignment in that region
-tin = [num(c["tract_dice"]) for c in cand]
-tout = [num(c["outside_dice"]) for c in cand]
-y = range(len(cand)); h = 0.38; X0 = 0.975
-for vals, off, col, lab in ((tin, h/2, "#1b6ca8", "inside the tract"), (tout, -h/2, "#9ecae1", "outside the tract")):
-    ax.barh([i + off for i, v in zip(y, vals) if v is not None], [v for v in vals if v is not None], height=h, color=col,
-            label=lab, edgecolor="white")
-    for i, v in zip(y, vals):  # value at the bar end; below the axis start or missing: text at the axis start
-        txt = "no alignment" if v is None else f"{v:.4f}" + (" (off scale)" if v < X0 else "")
-        ax.text(X0 + 0.0002 if v is None or v < X0 else v + 0.00015, i + off, txt, va="center", fontsize=FS_VAL)
-ax.set_yticks(list(y)); ax.set_yticklabels(names, fontsize=FS_TICK)
-ax.set_xlim(X0, 1.0025); ax.set_xticks([0.976, 0.982, 0.988, 0.994, 1.0])
-ax.set_xlabel("IMPG dice similarity to the daughter's paternal chr9q")
-ax.set_title("his chr3q, not his other chr9q, is the next match", fontsize=FS_TITLE, loc="left")
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, frameon=False)
-fig7.savefig(os.path.join(HERE, "ED7D_candidates.pdf"), bbox_inches="tight")
-fig7.savefig(os.path.join(HERE, "ED7D_candidates.png"), dpi=200, bbox_inches="tight")
-
 fig.suptitle("Concerted evolution of human subtelomeres: identical sequence at non-homologous ends,\n"
              "maintained without detectable exchange within a family", fontsize=15)
 fig.savefig("figure_fig5_concerted.pdf", dpi=200, bbox_inches="tight")
@@ -228,12 +198,4 @@ for k, v in SD.items():
     ws = wb.create_sheet(f"Fig5{k}")
     for r in v: ws.append(list(r))
 SDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../submission/source_data/Source_Data_Fig5.xlsx"); wb.save(SDF)
-S7 = os.path.join(HERE, "../../../submission/source_data/Source_Data_ED7.xlsx")
-wb7 = openpyxl.load_workbook(S7)  # ED7B/ED7C sheets come from submission/scripts/make_pedigree_source_data.py
-for k, v in SD7.items():
-    if k in wb7.sheetnames: del wb7[k]
-    ws = wb7.create_sheet(k)
-    for r in v: ws.append(list(r))
-wb7.save(S7)
-print(f"wrote ED7D_candidates.pdf/.png, sheets {', '.join(SD7)} in {S7}")
 print("wrote figure_fig5_concerted.pdf/.png and " + SDF + " (sheets " + ", ".join(f"Fig5{k} {len(v) - 1} rows" for k, v in SD.items()) + ")")
