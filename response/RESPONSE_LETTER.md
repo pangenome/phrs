@@ -869,7 +869,7 @@ Pore-C and CiFi keep only uniquely mapped monomers in our main matrices.
 We now interpret contact at a PHR window as an aggregate over its near-identical copies rather than as reads uniquely assigned to a single PHR.
 
 *Covariates.*
-In one partial Mantel test, over 803 arm pairs in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity, each entered as the pair sum and the absolute difference [FINAL SET].
+In one partial Mantel test, over 803 arm pairs in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity, each entered as the pair sum and the absolute difference.
 The correlation falls from 0.748 to 0.685 in CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to 0.262 in HG002 CiFi, and it stays significant throughout (p < 10^-4).
 Contact propensity is the strongest of these covariates (rank correlation with contact +0.27 to +0.52) and the largest single reason the controlled value is lower.
 Every PHR starts at the telomere, so telomere position is fixed by design, and median PHR length enters as a covariate.
