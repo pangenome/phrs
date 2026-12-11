@@ -211,7 +211,7 @@ All three of the referee's concerns were correct.
 
   The homologue wins.
   The difference between chr3q and the homologue is 0.15% in graph dice.
-  That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.54% divergent (Extended Data Fig. 4e).
+  That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.54% divergent (Extended Data Fig. 4d).
 
   The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence at all.
   A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.

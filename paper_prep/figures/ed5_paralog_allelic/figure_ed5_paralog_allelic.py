@@ -6,7 +6,7 @@ Run from this directory (paper version, 754-seed partition):
 
 
 Reads the cohort run of scripts/ci/hprc_heterolog_divergence.py (JSON with per-class
-histograms) plus the k=15 community assignments, and draws four panels:
+histograms) plus the k=15 community assignments, and draws the panels:
 
   A  ECDF of substitution divergence by class, log x: allelic / paralog in-community /
      paralog out-of-community. Medians marked; fold-change vs allelic annotated.
@@ -14,9 +14,7 @@ histograms) plus the k=15 community assignments, and draws four panels:
      allelic" statement), with the ancient-duplication reference band (100-1000x).
   C  Per-community cohesion: median intra-community divergence divided by the same arms'
      out-of-community divergence, ordered, with pair counts.
-  D  The two axes are separable: per arm pair, median divergence (magnitude) against the
-     fraction of aligned bases at >= 99.5% identity (the near-identical tail), coloured by
-     whether the pair is in-community. The tail separates the classes; the magnitude does not.
+  D  For each chromosome end, sorted, the divergence of its closest partner on a different chromosome.
 
 Usage:
   python3 scripts/ci/make_heterolog_figure.py --json /moosefs/erikg/phrs_tmp/hprc_het_hist.json \
@@ -152,7 +150,7 @@ def main():
     ax.set_ylim(0.3, 2500)
 
     # ---- C: per-community cohesion
-    ax = fig.add_subplot(gs[1, 0])
+    ax = fig.add_subplot(gs[1, :])  # panel D (divergence against the >= 99.5% fraction of the same records) removed 2026-12-11: its two axes are not independent
     rows = []
     for c in sorted(set(comm.values()), key=lambda z: int(z[1:])):
         memb = {x for x, v in comm.items() if v == c}
@@ -171,21 +169,6 @@ def main():
     ax.set_title("C  community cohesion is community-specific", fontsize=9, loc="left")
     ax.set_xlim(0.3, 1.15)
     ax.text(1.01, len(rows) - 0.6, "no\ncohesion", fontsize=6, ha="left", color="#666666")
-
-    # ---- D: two axes separate
-    ax = fig.add_subplot(gs[1, 1])
-    for rs, lab, col in ((inter_rows, "out-of-community", C_OUT),
-                         (intra_rows, "in-community", C_IN)):
-        xs = [r["d_median_record"] for r in rs if r["d_median_record"] == r["d_median_record"]]
-        ys2 = [r["frac_at_99.5pct"] for r in rs if r["frac_at_99.5pct"] == r["frac_at_99.5pct"]]
-        ax.scatter(xs, ys2, s=9, color=col, alpha=0.55, label=lab, edgecolor="none")
-    ax.set_xscale("log")
-    ax.set_xlabel("per-record median divergence (magnitude)")
-    ax.set_ylabel("fraction of bases at >= 99.5% identity (tail)")
-    ax.set_title("D  the near-identical tail separates them, not the magnitude", fontsize=9, loc="left")
-    ax.legend(fontsize=6.5, loc="upper right")
-    ax.axvline(base, color=C_ALLELE, ls=":", lw=1)
-    ax.text(base * 1.05, 0.95, "allelic", color=C_ALLELE, fontsize=6)
 
     # ---- E: best non-homolog partner per end
     bestp = {}
@@ -214,7 +197,7 @@ def main():
     axv.tick_params(axis="y", labelsize=7)
     axv.text(0.2, base * 1.08, "allelic %.2f%%" % (base * 100), color=C_ALLELE, fontsize=6)
     axv.text(0.2, st.median(vals) * 1.08, "median end %.2f%%" % (st.median(vals) * 100), color=C_IN, fontsize=6)
-    axv.set_title("E  every end's closest partner on ANOTHER chromosome", fontsize=9, loc="left")
+    axv.set_title("D  every end's closest partner on ANOTHER chromosome", fontsize=9, loc="left")
 
     fig.suptitle("Subtelomeric divergence: allelic baseline, paralogous copies, and communities "
                  "(HPRCv2, 465 assemblies, %s window PAFs)" % d["summary"].get("n_files", "?"),
