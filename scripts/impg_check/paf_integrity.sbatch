@@ -27,5 +27,5 @@ END { printf "%s\t%d\t%d\t%d\t%d\t%d\t%s\n", f, n, nf, nc, sp, (n > 0 && RT == "
 AWK
 export GAWK; xargs -P 16 -I{} bash -c "set -eo pipefail; zcat {} | $GAWK -F'\t' -v f={} -v SPAN=$SPAN -f $O/integrity.awk" < $O/integrity.files.txt > $O/integrity.tsv
 echo "$(date) done: files $(wc -l < $O/integrity.tsv)"
-awk -F'\t' '{split($1, a, "/"); d = a[length(a) - 1]; r[d] += $2; nf[d] += $3; nc[d] += $4; sp[d] += $5; nn[d] += $6; if ($3 + $4 + $5 + $6 > 0) fb[d]++; nfile[d]++}
+$GAWK -F'\t' '{split($1, a, "/"); d = a[length(a) - 1]; r[d] += $2; nf[d] += $3; nc[d] += $4; sp[d] += $5; nn[d] += $6; if ($3 + $4 + $5 + $6 > 0) fb[d]++; nfile[d]++}
   END {for (d in r) print d, "files", nfile[d], "records", r[d], "lines_not_17_fields", nf[d], "lines_not_one_cg", nc[d], "span_mismatch", sp[d], "no_final_newline", nn[d], "files_with_problems", fb[d] + 0}' $O/integrity.tsv
