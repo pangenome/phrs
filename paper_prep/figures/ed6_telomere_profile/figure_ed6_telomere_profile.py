@@ -21,13 +21,13 @@ import matplotlib.pyplot as plt
 
 import os
 J = os.environ.get("ED6_JSON", "/moosefs/erikg/phrs_tmp/telomere_end_curves.json")  # final set: final33_reruns/final/divergence/telomere_end_curves.json
-K15 = os.environ.get("ED6_K15", "/moosefs/guarracino/HPRCv2/PHR_III/similarity/"
-                     "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
+K15 = os.environ.get("ED6_K15", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv"))  # 754-seed partition
 MASK = 6.0
 TIERS = {"C7": "#c0392b", "C15": "#8e44ad", "C14": "#9b59b6",
-         "C3": "#D95F02", "C11": "#1b6ca8", "C1": "#2a9d8f"}
+         "C3": "#D95F02", "C8": "#E6AB02", "C11": "#1b6ca8", "C1": "#2a9d8f"}
 LAB = {"C7": "C7 acrocentric", "C15": "C15 PAR1", "C14": "C14 PAR2",
-       "C3": "C3 (3q/9q/11p...)", "C11": "C11 (1p/5q/6q/8p)", "C1": "C1 (4q/10q)"}
+       "C3": "C3 (3q/11p/15q/19p)", "C8": "C8 (7p/9q/16q)", "C11": "C11 (1p/5q/6q/8p)", "C1": "C1 (4q/10q)"}
 d = json.load(open(J)); comm = {l.split("\t")[0]: l.split("\t")[1] for l in open(K15).read().splitlines()[1:]}
 arms, ends = d["arms"], d["ends"]
 
@@ -78,7 +78,7 @@ axB.legend(fontsize=6, loc="lower right", ncol=1)
 
 # ---- C: per-arm median ratio by tier
 data, labs, cols = [], [], []
-for c in ["C7", "C15", "C14", "C1", "C11", "C3"]:
+for c in ["C7", "C15", "C14", "C1", "C11", "C3", "C8"]:
     vals = []
     for arm, rows in arms.items():
         if comm.get(arm) != c: continue

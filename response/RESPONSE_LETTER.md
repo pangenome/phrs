@@ -262,8 +262,8 @@ Three transmissions cannot constrain the rate more tightly than that.
 The population data constrain exchange better, as a ratio of genealogical depths R (Discussion and Extended Data Table 2).
 - In PAR1 a crossover is obligate in every male meiosis, yet two copies there still coalesce ~62,500 generations ago, because exchange makes the two loci a single pool.
 - R is 1.00 where mixing is complete (acrocentric short arms, PAR1, PAR2).
-  It is 1.68 at the telomeric end of the compartment, 5.93 for the average block and 27.2 in the weakest blocks (C4).
-- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.47 down to 0.038.
+  It is 1.68 at the telomeric end of the compartment, 5.93 for the average block and 12.3 in the least cohesive community (C6; C4 at 27.2 is a residual pairing of two arms, not a cohesive group).
+- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.47 down to 0.088.
 
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", last paragraph (no conflict with Lemmers et al. 2010).
@@ -1228,7 +1228,7 @@ Line numbers refer to the files as of 2026-12-03.
 | four 4q/10q transfers | R1-M3 | submission/paper.tex | 564-565 |
 | Poisson bound 1.0 per transmission | R1-M3 | response/02_letter_draft_v1.md | 173 "-ln 0.05 / 3" |
 | 62,500 generations | R1-M3 | submission/paper.tex | 622, 1688 |
-| R 1.00, 1.68, 5.93, 27.2, 1/(R-1) 1.47 to 0.038 | R1-M3 | submission/paper.tex (Extended Data Table 2); final33_reruns/report/numbers.final.tsv, tiers.final.tsv (moosefs, 2985195, 2026-12-11) | 1792-1800 |
+| R 1.00, 1.68, 5.93, 12.3 (C6), 1/(R-1) 1.47 to 0.088 | R1-M3 | submission/paper.tex (Extended Data Table 2); final33_reruns/report/numbers.final.tsv, tiers.final.tsv (moosefs, 2985195, 2026-12-11) | 1792-1800 |
 | 100 kb flank | R1-M4 | submission/paper.tex | 337-338 |
 | B/W 0.0263/0.0020 (50 kb), 0.0284/0.0012 (20 kb) | R1-M4, R1-m7, R3-M4 | paper_prep/_brainstorming/community_freq754/bw_freq754.tsv | 2026-12-09 |
 | Mantel 0.655/0.522, 0.655/0.525 | R1-M4, R3-M4 | submission/paper.tex | 343-344 |
