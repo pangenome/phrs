@@ -34,7 +34,7 @@ Three things in this revision are substantive rather than stylistic, and three m
    sequence at all. Across the three transmissions the only runs between non-homologous chromosome ends are PAR1 and
    acrocentric short arms, and 80 of the 82 runs join arms of the same Leiden community (null 0.929, p = 0.0003).
 3. **We added an architectural result** that the first submission only implied: shared
-   subtelomeric modules are orientation-consistent relative to the telomere (98.6% of 9.6 Gbp)
+   subtelomeric modules are orientation-consistent relative to the telomere (98.6% of 9.5 Gbp)
    while their order along the arm is not conserved, and community membership tracks repertoire
    rather than arrangement.
 4. **We replaced an argument with a measurement for the multi-mapping objection.** Reads simulated
@@ -42,7 +42,7 @@ Three things in this revision are substantive rather than stylistic, and three m
    claim a rank statistic separates contact from placement. We instead bound the placement
    contribution, subtract it, and show the association survives in every assay, including Hi-C
    restricted to uniquely mapped reads (Point 1).
-5. **We tested whether the association is specific to chromosome ends**, against 137 segmental
+5. **We tested whether the association is specific to chromosome ends**, against 155 segmental
    duplications matched on identity, length and copy number. It is, for multi-way ligation assays;
    for Hi-C it is not resolvable. The manuscript states a gradient rather than an exclusive
    property (Point 10).
@@ -180,7 +180,7 @@ On the four requests:
 
 - **Comparison against both parental haplotypes.** Every scan now aligns the transmitted haplotype to both haplotypes of the transmitting parent. At the former candidate we went further, because a call can be created or lost by which candidates reach the aligner.
   - We offered every competing paternal end at once, in one all-against-all alignment, with a seed-frequency threshold high enough to filter nothing.
-  - We scored each candidate with IMPG graph dice over the 20 kb tract (Fig. 5d).
+  - We scored each candidate with IMPG graph dice over the 20 kb tract (Extended Data Fig. 6c).
 
 | candidate (corrected assemblies, plus the released chr9q) | graph dice to the daughter's paternal chr9q, across the tract |
 |---|---|
@@ -189,11 +189,11 @@ On the four requests:
 | released (misassembled) chr9q haplotype 2 | 0.9918 |
 | father's chr9q haplotype 1 | no alignment (the 20 kb tract has no hit in the last 3 Mb of this haplotype) |
 
-  The homologue wins. The difference between chr3q and the homologue is 0.15% in graph dice. That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.52% divergent (Extended Data Fig. 5e).
+  The homologue wins. The difference between chr3q and the homologue is 0.15% in graph dice. That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.52% divergent (Extended Data Fig. 4).
 
-  The father's chr3q matches his daughter's chr9q at 0.9985, while his other chr9q haplotype does not carry the sequence at all. A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself, and we now present it as Fig. 5d. The pedigree figure moved to Extended Data Fig. 7, as a worked example of an assembly error that mimics an exchange.
+  The father's chr3q matches his daughter's chr9q at 0.9985, while his other chr9q haplotype does not carry the sequence at all. A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself, and we now present it as Extended Data Fig. 6c. The pedigree figure is Extended Data Fig. 6, a worked example of an assembly error that mimics an exchange.
 - **A genome-wide distribution of identity margins.** We no longer call a donor from a margin, and no candidate remains to locate on such a distribution.
-  - We show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 7B).
+  - We show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6b).
   - We list every run of the final scan with its mean same-chromosome and non-homologous identity (supporting_material/Fig5_pedigree_runs.tsv).
 - **A false-positive estimate from permuted parent-child pairs.** We ran the same scan, with the same parameters, on the two permuted pairs that this family allows: the daughter's paternal haplotype against her mother, and her maternal haplotype against her father. Neither parent transmitted these copies, so the target holds no identical-by-descent homolog.
   - **Runs between non-acrocentric chromosome ends:** 13 (226 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions.
@@ -215,12 +215,12 @@ On the request for a per-meiosis rate with its uncertainty: zero events in three
 
 The population data constrain exchange better, as a ratio of genealogical depths, R (Discussion and the Extended Data table on exchange regimes).
 - In PAR1 a crossover is obligate in every male meiosis, yet two copies there still coalesce ~62,500 generations ago, because exchange makes the two loci a single pool.
-- R is 1.00 where mixing is complete (acrocentric short arms, PAR1, PAR2). It is 1.82 at the telomeric end of the compartment, 5.93 for the average block and 44.0 in the weakest blocks.
-- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.22 down to 0.023.
+- R is 1.00 where mixing is complete (acrocentric short arms, PAR1, PAR2). It is 1.68 at the telomeric end of the compartment (6-10 kb), 3.09 at mid compartment (20-100 kb), 5.93 for the average block (length-weighted), 6.91 in the far interior (200-500 kb) and 12.33 in the least cohesive community (C6).
+- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.47 down to 0.088.
 
 ### Referee #1, minor point 8: the pedigree numbers
 
-- **PAR1, 138 kb in the text against 92 kb in the figure.** PAR1 gives two runs: 92 kb (chrX 10,000-102,000) and 46 kb (chrX 106,000-152,000). The 138 kb is their sum, and the text, the Extended Data Fig. 7 legend and the run table now agree.
+- **PAR1, 138 kb in the text against 92 kb in the figure.** PAR1 gives two runs: 92 kb (chrX 10,000-102,000) and 46 kb (chrX 106,000-152,000). The 138 kb is their sum, and the text, the Extended Data Fig. 6 legend and the run table now agree.
 - **PAR1 against its ~2.7 Mb (major point 8).** We call a run only where the transmitted haplotype is closer to a non-homologous parental sequence than to the homologous one. In PAR1 the runs therefore mark where the daughter's paternal X matches her father's Yp better than his Xp, not the extent of PAR1.
 - **The chr5q/chr1p lengths.** We withdrew the candidate and removed the panels that showed it.
 - **The crossover-map argument and "the strongest non-acrocentric signal occurred in the paternal comparison".** We removed both.
@@ -236,7 +236,20 @@ We agree, and the revision goes further. After the corrections no candidate rema
 
 ## Point 5 — mouse ρ = 0.715 is a non-independent-pair Spearman
 
-The pairs share chromosome ends, so they are not independent. We keep pair resolution and handle the dependence in the inference. Inference is at pair resolution (1,135 inter-chromosomal PHR pairs, 1 Mb flanks, 20 kb windows): Spearman ρ = 0.42, 0.61, 0.58 and 0.25 at leptotene, zygotene, pachytene and diplotene, with two-way clustered standard errors over the two arms of each pair (95% CI 0.37-0.47, 0.57-0.66, 0.53-0.62, 0.19-0.30) and a permutation null that shuffles similarity only among PHR pairs of the same arm pair (10,000 permutations; p = 1e-4 at leptotene, zygotene and pachytene, 1.5e-3 at diplotene). The association is elevated at zygotene and pachytene and lowest at diplotene. Zygotene minus pachytene is +0.038 at pair resolution (95% CI 0.009 to 0.067, p = 0.017), but a bootstrap over the 27 chromosome ends does not separate the two stages (95% CI -0.043 to +0.131), so the manuscript does not say "strongest at zygotene". The arm-level Mantel test (344 arm pairs, 10,000 row-and-column permutations; ρ = 0.40, 0.58, 0.63, 0.33, all p <= 1e-4) is kept in Methods as a display only: it discards the variance within arm pairs and puts the peak at pachytene. At 50 kb windows the four stages do not separate.
+**Added 2026-12-08:** the satellite-excluded rerun that Referee #1 (major point 6) asked for now
+exists in the manuscript, so the mouse objection is answered rather than deferred. Mouse p-arm
+flanks are 95.9% satellite (36.95 of 38.54 Mb, mostly major and minor satellite, against 0.14% on
+q-arms), because the centromere of a telocentric chromosome sits next to its p-arm telomere. When
+we mask satellite before calling, **12 PHRs on 9 arms remain instead of 49 on 27**, and only three
+arm pairs still share sequence; those three rank first, second and tenth in contact among 35 arm
+pairs at leptotene and pachytene, and the arm-level association persists (ρ = 0.31 to 0.47,
+p = 0.0003 to 0.037 over the four stages, 20 and 50 kb and three satellite thresholds). Removing
+only the satellite-rich contact bins while keeping the original PHRs also leaves the association
+positive (ρ = 0.40 to 0.81 at 20 kb, p ≤ 1e-4). We read the result as proximity between similar
+non-satellite subtelomeres, which the bouquet or chromocenter clustering of these regions could
+each produce; on three arm pairs it cannot resolve stages.
+
+The pairs share chromosome ends, so they are not independent. We keep pair resolution and handle the dependence in the inference. Inference is at pair resolution (1,135 inter-chromosomal PHR pairs, 1 Mb flanks, 20 kb windows): Spearman ρ = 0.42, 0.61, 0.58 and 0.25 at leptotene, zygotene, pachytene and diplotene, with two-way clustered standard errors over the two arms of each pair (95% CI 0.37-0.47, 0.57-0.66, 0.53-0.62, 0.19-0.30) and a permutation null that shuffles similarity only among PHR pairs of the same arm pair (10,000 permutations; p = 1e-4 at leptotene, zygotene and pachytene, 1.5e-3 at diplotene). The association is elevated at zygotene and pachytene and lowest at diplotene. The paired zygotene-minus-pachytene contrast is -0.038 at pair resolution (95% CI -0.067 to -0.009, p = 0.017), but a bootstrap over the 27 chromosome ends does not separate the two stages (95% CI -0.131 to +0.043), so the manuscript does not say "strongest at zygotene". The arm-level Mantel test (344 arm pairs, 10,000 row-and-column permutations; ρ = 0.40, 0.58, 0.63, 0.33, all p <= 1e-4) is kept in Methods as a display only: it discards the variance within arm pairs and puts the peak at pachytene. At 50 kb windows the four stages do not separate.
 
 ## Point 6 — the "100% bootstrap" on the NJ tree
 
@@ -274,7 +287,7 @@ with cross-type mixing confined to C3 and C11; the two-arm communities fall wher
 anticipated (C1 4q/10q is Q–Q, C2 10p/18p is P–P).
 
 Orientation, which the concern also raised: measured per alignment block on the HPRCv2
-all-vs-all flank maps with homolog pairs excluded, **98.6% of 9.6 Gbp of inter-arm alignment is
+all-vs-all flank maps with homolog pairs excluded, **98.6% of 9.5 Gbp of inter-arm alignment is
 in the same orientation relative to the telomere** (P–P 97.8%, Q–Q 100.0%, P–Q 98.4%; per-pair
 median 100%, only 7 of 764 pairs below 90%). Most P–Q pairs therefore align in the same
 telomere-relative direction, so "P–Q occurs at opposite orientation" is not a general property;
@@ -313,10 +326,12 @@ Standardized mean differences against those PHR pairs were 0.06 or less in HG002
 in CHM13, so the comparison is not confounded by the matching.
 
 PHR sequence keeps a positive contrast after matching, and the size of the contrast is
-dataset-dependent: in Pore-C +0.227 and +0.235 (bootstrap intervals excluding zero), in CiFi
-+0.154 and +0.131 (also positive), and in Hi-C +0.022 and +0.049, with intervals spanning zero.
-Matched non-telomeric duplications therefore do not reproduce the association that multi-way
-ligation assays see at chromosome ends.
+dataset-dependent: in Pore-C +0.227 and +0.235 at 20 and 50 kb (bootstrap intervals excluding
+zero), in CiFi +0.154 and +0.131 (also positive), and in Hi-C +0.022 and +0.049 and CHM13 Hi-C
++0.048 and -0.044, with intervals spanning zero. Matched non-telomeric duplications therefore do
+not reproduce the association that multi-way ligation assays see at chromosome ends. The partial
+Mantel values on the same final set are 0.748 to 0.685 (CHM13 Hi-C), 0.655 to 0.617 (HG002 Hi-C),
+0.483 to 0.369 (HG002 Pore-C) and 0.302 to 0.262 (HG002 CiFi), all p < 1e-4.
 
 **But we do not claim the property is exclusive to subtelomeres**, and the referee's objection is
 the reason: the correct statement is a gradient — strongest for PHR sequence, weaker for matched
@@ -367,9 +382,16 @@ bibliography and has been added; it was already present in the submission biblio
 
 # Remaining referee points
 
-Added 2026-12-08 against `submission/paper.tex` at `4dd7f1b`. These are the points that were not
-yet answered when Points 1-12 were drafted. Section headings follow the referee's own numbering so
-that the referee's report and this letter can be read side by side.
+Added 2026-12-08 and refreshed 2026-12-11 against `submission/paper.tex` at the merge of
+`de0d005` (main figures renumbered to Fig. 1-4, Extended Data renumbered to ED 1-8). These are the
+points that were not yet answered when Points 1-12 were drafted. Section headings follow the
+referee's own numbering so that the referee's report and this letter can be read side by side.
+
+*Figure numbering in this document is the post-renumbering one: the concerted-evolution figure is
+Fig. 4, the pedigree is Extended Data Fig. 6 (with the competitive similarity test at 6c), the
+paralog/allelic scope figure is Extended Data Fig. 4, and the duplicon copy trees are Extended Data
+Fig. 7. Points 1-12 above were written against the earlier numbering (Fig. 5, ED 4-8) and have been
+updated where they name a figure.*
 
 ## Referee #3, major point 2 — the positional profile, now tested
 
@@ -379,11 +401,11 @@ profile of the acrocentric and pseudoautosomal positive controls using cross-cor
 circular shifts, which is a null preserving each end's own profile while destroying its alignment
 with the control.
 
-**Result.** Of the 29 ends that share sequence with another chromosome within 5 Mb of the
+**Result.** Of the **30** ends that share sequence with another chromosome within 5 Mb of the
 telomere, **28 match the control profile (p < 0.05)**, sharing most in the windows next to the
-telomere and falling inward. The exception is **6p**, which reaches a single partner chromosome.
-The other 10 ends share no sequence above threshold, and the seven arms without PHRs share none in
-their terminal 500 kb even at a single haplotype.
+telomere and falling inward. The two exceptions reach one (**6p**) and four (**3p**) partner
+chromosomes. The other **9** ends share no sequence above this threshold, and the seven arms
+without PHRs share none in their terminal 500 kb even at a single haplotype.
 
 We also defined "pattern" where the referee asked. The manuscript now separates three claims:
 where sharing is concentrated (partner count per 100 kb window, Fig. 1A), that the gradient inward
@@ -457,13 +479,15 @@ We agree with the referee's reading of the original analysis, and we repeated it
 **Collapsed to families.** Copies are now collapsed to gene families, so one amplified family
 carries one count.
 
-**Against matched non-subtelomeric duplications.** We repeated the test with **137 segmental
+**Against matched non-subtelomeric duplications.** We repeated the test with **155 segmental
 duplications away from chromosome ends**, matched to the PHR duplications on identity, length and
-copy number, as the target. Those control duplications carry 357 annotated copies and support 272
-terms, and **only 17 of the 209 PHR terms are among them — 15 of the 17 through SEPTIN14 copies.**
+copy number, as the target. Those control duplications carry 404 annotated copies and support 288
+terms, and **only 21 of the 211 PHR terms are among them — 19 of the 21 through SEPTIN14 copies.**
 The referee's specific concern was therefore correct in magnitude and we state it in the
-manuscript: the amplification is concentrated in a few gene families, and the overlap with generic
-duplicated sequence runs mostly through one of them.
+manuscript, in both directions: the SEPTIN14 signal reflects the family more than its position at
+chromosome ends (the control duplications carry spermatid development at fold 4.5, within-family
+q = 0.023, not significant after the global Holm correction), whereas the DUX4 terms are absent
+from the controls, which hold a single DUX4 copy.
 
 **Copy number.** Because the referee and Referee #5 both asked whether the call depends on CHM13's
 particular array content, we repeated the test with fewer DUX4 copies in PHRs: **zygotic genome
@@ -524,7 +548,7 @@ data: **2,830 = C(77,2) − 96**, over 77 PHR-bearing arms with usable contacts.
 the contact panels, not a filter on the PHRs, and the manuscript now states it in those terms.
 
 **L229-230, the dark grey exchanges in the pedigree figure.** The reviewer's reading was right —
-those were acrocentric-acrocentric transfers. The panel has since become Extended Data Fig. 7 and
+those were acrocentric-acrocentric transfers. The panel has since become Extended Data Fig. 6 and
 the swatch is labelled **"9q/3q artefact"**, because the only non-acrocentric exchange in that
 figure turned out to be an assembly error. The acrocentric and PAR1 runs are now named in the
 legend.
@@ -551,7 +575,7 @@ in the resubmission.
   per-run tables and the figure manifests are indexed.
 - **Extended Data figures** are supplied as `.tif` alongside the PDFs, with a build script
   (`submission/scripts/figures/make_ed_tif.sh`).
-- **Source Data** is being assembled as one workbook per figure (Fig. 5, ED 4, ED 7 in progress).
+- **Source Data** is being assembled as one workbook per figure (Fig. 4, ED 4, ED 6 in progress).
 - **Still outstanding at the time of writing:** the ethics statement, the Zenodo DOI for the code
   and processed tables, the final word count, and the tracked-changes copy of the manuscript.
 
@@ -565,12 +589,12 @@ in the resubmission.
   Methods (assembly correction, transmission scan, competitive similarity test, runs and Leiden communities, Merqury
   counts in the runs, chromosome-copy assignment, statistical controls); Discussion (module architecture, exchange
   regimes as ratios of genealogical depths); mouse analysis with pair-level clustered inference.
-- `submission/fig/MainFigures/`: Fig. 5 is now the concerted-evolution figure, with the competitive similarity test as
-  Fig. 5d. The pedigree moved to Extended Data Fig. 7 (A pedigree, B released and corrected windows across the former
+- `submission/fig/MainFigures/`: Fig. 4 is now the concerted-evolution figure. The competitive similarity test is
+  reported in the pedigree figure, Extended Data Fig. 6c. The pedigree is Extended Data Fig. 6 (A pedigree, B released and corrected windows across the former
   tract, C paternal scan on the corrected assemblies). Extended Data Fig. 4 shows the pairwise alignments at the former
   candidate locus, with the released and the corrected chr9q.
 - `submission/supporting_material/Fig5_pedigree_runs.tsv` — the 82 runs of the final pedigree scan (arms, communities, identities, Merqury error k-mers).
-- `scripts/pedigree/fig5_v131_check/` — assembly correction and its rebuild (`g1_rebuild.sh`), the corrected-release tables and README (`results/corrected_release/`), the pedigree scan (`fig5_align_chunk.sbatch`, `fig5_similarity_s.sbatch`), the Fig. 5d competition (`fig5d_competition.sbatch`) and the run statistics (`pedigree_run_stats.py`).
+- `scripts/pedigree/fig5_v131_check/` — assembly correction and its rebuild (`g1_rebuild.sh`), the corrected-release tables and README (`results/corrected_release/`), the pedigree scan (`fig5_align_chunk.sbatch`, `fig5_similarity_s.sbatch`), the former Fig. 5d competition, now Extended Data Fig. 6c (`fig5d_competition.sbatch`) and the run statistics (`pedigree_run_stats.py`).
 - `scripts/pedigree/untangle_multimap_tracts.py` — `--kid-correct-copies` (per-chromosome maternal
   copy); `scripts/pedigree/recount/` — the 567 → 155 recount.
 - `scripts/hic/mantel_mouse_d_m5.py`; `scripts/cladistics/{char_bootstrap_d_m9.R,d_m9/,peerq3_*,
