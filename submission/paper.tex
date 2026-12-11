@@ -917,7 +917,7 @@ scaffolds and none as gapless telomere-to-telomere contigs. This left 18,794 fla
 all-against-all alignment and PHR calling.
 
 \subsection*{Alignment, implicit pangenome graph and PHR detection}
-% FINAL SET: updated from the final call w500final33.f773342 (scripts/phr-detection/phr_call_summary.py); stop-rule, scan-length and chromosome-count sensitivity from scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv. Still from the submitted set: mash call.
+% FINAL SET: updated from the final call w500final33.f773342 (scripts/phr-detection/phr_call_summary.py); stop-rule, scan-length and chromosome-count sensitivity from scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv. Mash call: flank5mb/kmer/kfinal33/run (2978589, 2026-12-11). Still from the submitted set: the mash screen against CHM13 (first paragraph of Alignment-free check).
 
 We aligned all 18,794 flank sequences all-against-all with wfmash
 v0.23.0~\cite{wfmash} at 95\% minimum identity, filtering only minimizers that make up more than 1\%
@@ -1202,13 +1202,13 @@ distances are 0.69 of between-community distances. None of the five alignment pa
 
 We also repeated the PHR call itself without alignments. We cut every flank into the same 5\,kb windows from the
 telomere, sketched each window with \texttt{mash} ($k=21$, 1,000 hashes) and compared it with every window of all
-18,827 flanks, counting another flank as sharing the window when one of its windows lay within a \texttt{mash}
+18,794 flanks, counting another flank as sharing the window when one of its windows lay within a \texttt{mash}
 distance of 0.05 (about 95\% identity). A window passed when at least two chromosomes, its own counting as one,
 each had at least five such flanks, and the scan from the telomere stopped after four consecutive failed windows,
-as in the alignment call. Of the 18,826 flanks, both calls found a PHR in 15,668, the k-mer call alone in 413
-and the alignment call alone in none. The PHR ends agreed exactly in 12,634 of the 15,668 shared PHRs and within
-5\,kb in 14,752, and the partner chromosomes were identical in 10,809 and overlapped by at least 80\% (Jaccard
-index) in 14,108. The k-mer PHRs lay on the same 41 arms, plus 5--10\,kb next to the telomere on 371 chr8q
+as in the alignment call. Of the 18,794 flanks, both calls found a PHR in 15,641, the k-mer call alone in 413
+and the alignment call alone in none. The PHR ends agreed exactly in 12,511 of the 15,641 shared PHRs and within
+5\,kb in 14,736, and the partner chromosomes were identical in 10,963 and overlapped by at least 80\% (Jaccard
+index) in 14,511. The k-mer PHRs lay on the same 41 arms, plus 5--10\,kb next to the telomere on 371 chr8q
 flanks, whose telomeric windows matched flanks of chr9 (all 371), chr16 (370) and chr3 (289), and 10\,kb on one chr5p flank; the other
 k-mer-only PHRs were 5--15\,kb long.
 

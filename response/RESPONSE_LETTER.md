@@ -469,8 +469,8 @@ Stopping after one, two or three failed windows instead of four gives 15,600, 15
 The 95% identity, the five-alignment minimum and the 5 kb window are fixed in the stored alignment index, and we did not vary them.
 We therefore also repeated the PHR call without alignments, which uses none of these parameters.
 We sketched every 5 kb window of every flank with mash and counted another flank as sharing the window when one of its windows lay within a mash distance of 0.05, with the same window and stopping rules.
-Of the 18,826 flanks, both calls find a PHR in 15,668, the k-mer call alone in 413 and the alignment call alone in none [FINAL SET].
-The k-mer PHRs lie on the same 41 arms, plus 5 to 10 kb next to the telomere on 371 chr8q flanks, whose telomeric windows match flanks of chr9, chr16 and chr3, and 10 kb on one chr5p flank [FINAL SET].
+Of the 18,794 flanks, both calls find a PHR in 15,641, the k-mer call alone in 413 and the alignment call alone in none.
+The k-mer PHRs lie on the same 41 arms, plus 5 to 10 kb next to the telomere on 371 chr8q flanks, whose telomeric windows match flanks of chr9, chr16 and chr3, and 10 kb on one chr5p flank.
 In a mash screen of all 19,195 flanks against each CHM13 chromosome, chr3p ranks last of 48 arms in sharing with another chromosome, chr14q, chr11q, chr2p, chr18q and chr5p rank 41 to 47, and chr8q ranks 31 [FINAL SET].
 We compared the PHRs with the Ambrosini duplicon annotation (Additional data file 3 of Ambrosini et al. 2007, 1,151 modules and 2,045 aligned duplicons, BLAST at 90% identity or more on repeat-masked 500 kb subtelomere assemblies).
 For each of the 40 ends that the annotation covers outside the pseudoautosomal regions, we measured the sequence that has a duplicon on another subtelomere and the extent of that sequence from the telomere.
@@ -598,7 +598,7 @@ The signal at chr3p and chr8q in the submitted Fig. 1A came from short sequences
 We redrew Fig. 1A keeping only sequences reached over at least 3 kb.
 In the new panel none of the seven arms without PHRs (chr2p, chr3p, chr5p, chr8q, chr11q, chr14q, chr18q) shows a partner chromosome in its terminal 500 kb, even at a single haplotype, so the two panels agree.
 The legend states the rule of each panel, and the region track of Fig. 1A marks the called PHRs.
-The referee's reading of chr8q agrees with our alignment-free call, which finds sharing only in the first 5 to 10 kb of 371 chr8q flanks, in telomeric windows that match chr9, chr16 and chr3 [FINAL SET].
+The referee's reading of chr8q agrees with our alignment-free call, which finds sharing only in the first 5 to 10 kb of 371 chr8q flanks, in telomeric windows that match chr9, chr16 and chr3.
 
 **Changes.**
 Fig. 1A legend.
@@ -949,7 +949,7 @@ We tested each threshold that the stored alignments let us vary, and we repeated
 - Five alignments per chromosome.
   Requiring 10 alignments instead of 5 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10 kb on 5p, shared with 11p.
 - The 5 kb window is fixed in the stored alignment index, and we did not vary it.
-  We repeated the call with mash distances on 5 kb windows, without alignments, and both calls find a PHR in 15,668 flanks, the k-mer call alone in 413 and the alignment call alone in none, on the same 41 arms plus 5 to 10 kb next to the telomere on 371 chr8q flanks [FINAL SET].
+  We repeated the call with mash distances on 5 kb windows, without alignments, and both calls find a PHR in 15,641 flanks, the k-mer call alone in 413 and the alignment call alone in none, on the same 41 arms plus 5 to 10 kb next to the telomere on 371 chr8q flanks.
 
 The arm count therefore stays at 41 under every threshold we varied except two, the number of chromosomes required per window (37 to 40 arms) and a 99% identity (40 arms, 7q lost).
 
@@ -1053,7 +1053,7 @@ We use the 100 kb windows only for the genome-wide survey of Fig. 1A.
 We call PHRs in a separate, complete all-against-all alignment of the 500 kb telomere-anchored flanks, in 5 kb windows walked inward from each telomere, so the PHR call is already ten times finer than the 50 kb windows the referee suggests.
 The stopping rule, the scan length and the number of chromosomes per window change the number of PHRs as follows [FINAL SET].
 Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, limiting the scan to 25 to 400 kb gives 15,641, and requiring 3, 6 or 15 chromosomes per window gives 14,343, 13,372 and 10,010 PHRs.
-An alignment-free call with the same 5 kb windows finds a PHR in all 15,668 flanks of the alignment call and in 413 more (Referee #3, major point 6) [FINAL SET].
+An alignment-free call with the same 5 kb windows finds a PHR in all 15,641 flanks of the alignment call and in 413 more (Referee #3, major point 6).
 
 **Changes.**
 Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (5 kb windows, separate all-against-all of the flanks).
@@ -1266,7 +1266,7 @@ Line numbers refer to the files as of 2026-12-03.
 | 31 CHM13 PHRs, 295 kb | R1-M8 | response/notes/M8_flank_censoring.md | 38-41 "none of those 31 reaches even 295 kb" |
 | 15,600, 15,638, 15,641, 25-400 kb | R1-M8, R3-M6, R5-L86 | scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv | 2026-12-09 |
 | 3, 6, 15 chromosomes, 40, 38, 37 arms, 14,343, 13,372, 10,010 | R1-M8, R3-M6, R5-L86 | scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv | 2026-12-09 |
-| mash distance 0.05, 18,826 flanks, 15,668, 413, none | R1-M8, R3-M6, R5-L86 | submission/paper.tex | 1143-1147 |
+| mash distance 0.05, 18,794 flanks, 15,641, 413, none | R1-M8, R3-M6, R5-L86 | submission/paper.tex; flank5mb/kmer/kfinal33/run/call.tsv (moosefs, 2978589, 2026-12-11) | 1204-1214 |
 | 371 chr8q flanks, chr9, chr16, chr3, one chr5p flank | R1-M8, R1-m4, R3-M6 | submission/paper.tex | 1149-1151 |
 | 19,195 flanks, chr3p last of 48 | R1-M8 | submission/paper.tex | 1129, 1136-1137 |
 | 404, 215, 189 | R1-M9 | submission/paper.tex | 252-254 |
