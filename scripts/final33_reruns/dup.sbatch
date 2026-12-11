@@ -23,7 +23,9 @@ export PATH=$R/bin/fastga_erikg:/gnu/store/02z0lccy5klz70a7z2d5fdaaljp3w3jz-samt
 free=$(df --output=avail -BG /scratch | tail -1 | tr -dc 0-9)
 log "host $(hostname), mode $MODE, exclude '${EX}', FastGA md5 $(md5sum < $FASTGA | cut -c1-32), $(samtools --version | head -1), python $($PY --version), numpy $($PY -c 'import numpy; print(numpy.__version__)'), /scratch free ${free} GB"
 [ $free -ge 50 ] || { log "ERROR less than 50 GB free on /scratch"; exit 1; }
-W=/scratch/guarracino/tmp/final33_reruns/dup.$MODE.$SLURM_JOB_ID; mkdir -p $W/tmp $W/out
+# Short work path: FastGA (md5 ed1f056c...) segfaults (-11) when TMPDIR is /scratch/guarracino/tmp/final33_reruns/dup.march.<id>/tmp
+# and runs with /scratch/guarracino/tmp/fg3.<id>/tmp on the same inputs, node and threads (test/fgtest3.tux08.2991365.log).
+W=/scratch/guarracino/tmp/dup$SLURM_JOB_ID; mkdir -p $W/tmp $W/out
 trap 'rc=$?; rm -rf $W; echo "exit status $rc"' EXIT
 cd $R/repo
 t0=$(date +%s)
