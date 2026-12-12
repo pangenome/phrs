@@ -28,10 +28,11 @@ dd[, run := cumsum(c(1, diff(bin) != 1 | partner_arm[-1] != partner_arm[-.N])), 
 blk <- dd[, .(xmin = min(start) / 1e3, xmax = max(end) / 1e3, n = .N, partner = short(partner_arm[1]),
               comm = partner_community[1], y = y[1]), by = .(arm, run)]
 cat("blocks:", nrow(blk), "from", nrow(dd), "bins, all labelled\n")
-# community palette, fonts, legend position and page size as ED2 (make_functional_component_heatmap.R)
-pal <- c(C1 = "#1b9e77", C2 = "#d95f02", C3 = "#7570b3", C4 = "#e7298a", C5 = "#66a61e", C6 = "#e6ab02",
-         C7 = "#a6761d", C8 = "#1f78b4", C9 = "#b2df8a", C10 = "#fb9a99", C11 = "#6a3d9a", C12 = "#ff7f00",
-         C13 = "#b15928", C14 = "#17becf", C15 = "#7f7f7f")
+# fonts, legend position and page size as ED2 (make_functional_component_heatmap.R), canonical paper community palette
+# (submission/scripts/figures/make_fig2a_pggb_layout.R)
+pal <- c(C1 = "#2E6FBB", C2 = "#D95F02", C3 = "#1B9E77", C4 = "#7570B3", C5 = "#E7298A", C6 = "#66A61E",
+         C7 = "#E6AB02", C8 = "#A6761D", C9 = "#1F78B4", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
+         C13 = "#CAB2D6", C14 = "#6A3D9A", C15 = "#B15928")
 lum <- function(h) { v <- col2rgb(h) / 255; drop(c(0.299, 0.587, 0.114) %*% v) }
 blk[, txt := ifelse(lum(pal[comm]) < 0.6, "white", "#1f1f1f")]
 ylab_col <- ifelse(grepl("_p$", rev(ex$arm)), "#CC3B38", "#1F5EA8")   # p/q colours of ED2 and Fig. 2

@@ -24,8 +24,9 @@ J = os.environ.get("ED6_JSON", "/moosefs/erikg/phrs_tmp/telomere_end_curves.json
 K15 = os.environ.get("ED6_K15", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                      "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))  # 754-seed partition
 MASK = 6.0
-TIERS = {"C7": "#c0392b", "C15": "#8e44ad", "C14": "#9b59b6",
-         "C3": "#D95F02", "C8": "#E6AB02", "C11": "#1b6ca8", "C1": "#2a9d8f"}
+# canonical paper community palette (submission/scripts/figures/make_fig2a_pggb_layout.R)
+TIERS = {"C7": "#E6AB02", "C15": "#B15928", "C14": "#6A3D9A",
+         "C3": "#1B9E77", "C8": "#A6761D", "C11": "#FB9A99", "C1": "#2E6FBB"}
 LAB = {"C7": "C7 acrocentric", "C15": "C15 PAR1", "C14": "C14 PAR2",
        "C3": "C3 (3q/11p/15q/19p)", "C8": "C8 (7p/9q/16q)", "C11": "C11 (1p/5q/6q/8p)", "C1": "C1 (4q/10q)"}
 d = json.load(open(J)); comm = {l.split("\t")[0]: l.split("\t")[1] for l in open(K15).read().splitlines()[1:]}

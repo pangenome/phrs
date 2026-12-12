@@ -233,11 +233,12 @@ fill_values <- c(
   ">10" = "#7f1d1d"
 )
 
+# canonical paper community palette (submission/scripts/figures/make_fig2a_pggb_layout.R), since 2026-12-12
 community_palette <- c(
-  C1 = "#1b9e77", C2 = "#d95f02", C3 = "#7570b3", C4 = "#e7298a",
-  C5 = "#66a61e", C6 = "#e6ab02", C7 = "#a6761d", C8 = "#1f78b4",
-  C9 = "#b2df8a", C10 = "#fb9a99", C11 = "#6a3d9a", C12 = "#ff7f00",
-  C13 = "#b15928", C14 = "#17becf", C15 = "#7f7f7f",
+  C1 = "#2E6FBB", C2 = "#D95F02", C3 = "#1B9E77", C4 = "#7570B3",
+  C5 = "#E7298A", C6 = "#66A61E", C7 = "#E6AB02", C8 = "#A6761D",
+  C9 = "#1F78B4", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
+  C13 = "#CAB2D6", C14 = "#6A3D9A", C15 = "#B15928",
   NO_SIGNAL_ARM = "#bdbdbd"
 )
 

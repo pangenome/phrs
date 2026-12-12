@@ -34,8 +34,9 @@ TREES = [(os.path.join(HERE, "../../../scripts/cladistics/duplicon_monophyly.jso
      "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json", f)
     for f in ("DDX11L", "OR4G", "TUBB8")]
 print(f"inputs: {HET} {CUR} {K15} {sorted({t[0] for t in TREES})}")
-TIER = {"C7": "#c0392b", "C15": "#8e44ad", "C14": "#9b59b6", "C1": "#2a9d8f",
-        "C11": "#1b6ca8", "C3": "#D95F02", "C8": "#E6AB02", "C2": "#7f7f7f", "C5": "#7f7f7f",
+# coloured communities in the canonical paper palette (submission/scripts/figures/make_fig2a_pggb_layout.R), greys unchanged
+TIER = {"C7": "#E6AB02", "C15": "#B15928", "C14": "#6A3D9A", "C1": "#2E6FBB",
+        "C11": "#FB9A99", "C3": "#1B9E77", "C8": "#A6761D", "C2": "#7f7f7f", "C5": "#7f7f7f",
         "C6": "#7f7f7f", "C12": "#7f7f7f", "C4": "#4d4d4d"}
 
 d = json.load(open(HET)); cur = json.load(open(CUR))
@@ -75,9 +76,9 @@ ax.set_xscale("log"); ax.set_xlim(0.85, 120); ax.set_ylim(-0.6, len(rows) - 0.2)
 ax.xaxis.set_major_formatter(PLAIN)
 ax.set_xlabel("divergence among member arms / allelic divergence")
 ax.set_title("a  three exchange regimes", fontsize=FS_TITLE, loc="left")
-ax.text(1.12, 0.5, "complete mixing: acrocentric short arms, PAR1", fontsize=FS_NOTE, color="#c0392b", va="center")
+ax.text(1.12, 0.5, "complete mixing: acrocentric short arms, PAR1", fontsize=FS_NOTE, color="#555555", va="center")
 _row = {r[0]: i for i, r in enumerate(rows)}  # tier labels sit on the C11 and C5 rows
-ax.text(5.0, _row["C11"], "cohesive", fontsize=FS_NOTE, color="#1b6ca8", va="center")
+ax.text(5.0, _row["C11"], "cohesive", fontsize=FS_NOTE, color="#555555", va="center")
 ax.text(16.0, _row["C5"], "facultative", fontsize=FS_NOTE, color="#555555", va="center")
 _c4 = [i for i, r in enumerate(rows) if r[0] == "C4"]
 if _c4:
