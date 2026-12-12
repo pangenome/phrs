@@ -44,7 +44,7 @@ Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1M
 DATA_DIR=data/final33 Rscript submission/scripts/figures/make_fig4a_human_scatter.R      # Fig. 3A  HG002 Pore-C all-points rho=0.376 n=2830 (single panel), tables from the final graph (33 ends excluded, pggb_final33/cascade/seqlevel); without DATA_DIR it uses the March tables in data/
 DATA_DIR=data/final33 Rscript submission/scripts/figures/make_ed1_human_contacts.R     # ED1    3-panel replicate on the final graph: CHM13 Hi-C 0.738/688, HG002 Hi-C 0.618/2830, HG002 CiFi 0.198/2757 (20 kbp); without DATA_DIR it uses the March tables in data/
 FIG4B_MATRIX=data/final33/hg002_porec_contact_matrix_20000bp.tsv FIG4B_COMMS=paper_prep/_brainstorming/community_freq754/arm.communities.freq754.paper_names.tsv FIG4B_GLOBAL=paper_prep/_brainstorming/community_freq754/hg002_porec_global_test_20000bp.freq754.tsv Rscript submission/scripts/figures/make_fig4b_porec_community.R    # Fig. 3B  Pore-C contact matrix ordered by community, final PHR set, 754-seed partition (B/W 0.052; rerun 2026-12-11 gives a PNG identical to the submitted one)
-Rscript submission/scripts/figures/make_fig4c_mouse_zygotene.R     # Fig. 3C  mouse 20kb per-pair zygotene scatter: rho=0.614 n=1135 (stage panel removed 2026-12-11; logs the 4 stage rho)
+Rscript submission/scripts/figures/make_fig4c_mouse_zygotene.R     # Fig. 3C  mouse 20kb per-pair: zygo rho=0.614 n=1135; trajectory lepto/zygo/pachy/diplo 0.419/0.614/0.576/0.245 (needs the 4 mouse_*_phr_20000bp_seqlevel.tsv)
 ```
 
 These resolve `data/` and `submission/fig/` from their own path (override with

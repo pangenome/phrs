@@ -372,7 +372,7 @@ The split by arm type shows the same, because the q-arm flanks are nearly satell
 Over pairs of two p-arm PHRs the correlation is 0.285, 0.508, 0.323 and 0.023 from leptotene to diplotene (n = 722), with its maximum at zygotene.
 Over pairs of two q-arm PHRs it is 0.352, 0.338, 0.406 and 0.420 (n = 42), with its maximum at diplotene.
 The zygotene maximum is therefore a feature of the satellite-rich p-arm ends, as the referee says, and we cannot exclude chromocenter clustering as its cause.
-We therefore removed the stage comparison from the abstract, the Results, the Discussion and Fig. 3C, which now shows only the zygotene scatter, and we state that the human contact maps are somatic (Discussion).
+We therefore removed the stage comparison from the abstract, the Results and the Discussion, Fig. 3C keeps the per-stage values with a legend that says we do not compare them, and we state that the human contact maps are somatic (Discussion).
 Of the 27 mouse arms with PHRs, 20 are p-arm ends and 7 are q-arm ends.
 As the referee notes, mouse chromosomes are telocentric, so the 20 p-arm flanks are the centromere-side ends.
 They are the ends of all 19 autosomes and chrX, and the 7 q-arm ends are those of chr8, chr9, chr10, chr11, chr17, chr19 and chrX (Methods, mouse pipeline).
@@ -382,7 +382,7 @@ We now state that the shared mouse sequence is mostly satellite next to the cent
 Results "Subtelomere similarity mirrors physical proximity", mouse paragraph (satellite fraction from Dfam 4.0, satellite-masked call and contact tests, stage comparison removed, Pore-C sentence).
 Methods "Mouse pipeline", satellite annotation, masking and regression check (scripts/mouse/satmask/), stage contrasts removed.
 Abstract (mouse sentence).
-Fig. 3C (stage panel removed, zygotene scatter only) and its legend.
+Fig. 3C legend (the per-stage values are not compared).
 Discussion, model paragraph (mouse shared sequence is satellite, somatic human maps).
 Methods "Mouse pipeline", list of centromere-side ends.
 
@@ -411,7 +411,7 @@ The within-arm-pair permutation does not apply to a single human genome, because
 The variation in similarity is between arm pairs, and the arm-level Mantel test, which permutes whole arms, is the test of that association.
 
 *An explicit test for Fig. 3C.*
-A paired test of the stage contrasts with clustered variance and a bootstrap over the 27 chromosome ends does not separate zygotene from pachytene, and because the shared mouse sequence is mostly satellite (major point 6) we no longer compare stages in the paper, so Fig. 3C shows only the zygotene scatter.
+A paired test of the stage contrasts with clustered variance and a bootstrap over the 27 chromosome ends does not separate zygotene from pachytene, and because the shared mouse sequence is mostly satellite (major point 6) we no longer compare stages in the paper, and the Fig. 3C legend says so.
 
 *Arm-type assortativity.*
 We now test it with arm type permuted across arms and community sizes fixed (20,000 permutations).

@@ -4,7 +4,7 @@
 usage (repo root): python3 submission/scripts/source_data/make_source_data_fig3.py
 Fig3a: make_fig4a_human_scatter.R with DATA_DIR=data/final33 (HG002 Pore-C, 20 kb, inter-chromosomal PHR sequence pairs).
 Fig3b: make_fig4b_porec_community.R with the final-set matrix, 754-seed partition and global test of submission/scripts/figures/README.md.
-Fig3c: make_fig4c_mouse_zygotene.R (data/mouse_*_phr_20000bp_seqlevel.tsv); Fig3c holds the zygotene scatter (the per-stage panel was removed on 2026-12-11).
+Fig3c: make_fig4c_mouse_zygotene.R (data/mouse_*_phr_20000bp_seqlevel.tsv); Fig3c holds the zygotene scatter, Fig3c_trajectory the per-stage rho.
 out: submission/source_data/Source_Data_Fig3.xlsx
 """
 import datetime, os, re, sys
@@ -21,6 +21,7 @@ PORE = "data/final33/human_HG002_porec_20000bp_seqlevel.tsv"
 MAT = "data/final33/hg002_porec_contact_matrix_20000bp.tsv"
 COMMS = "paper_prep/_brainstorming/community_freq754/arm.communities.freq754.paper_names.tsv"
 GLOBAL = "paper_prep/_brainstorming/community_freq754/hg002_porec_global_test_20000bp.freq754.tsv"
+STAGES = ["leptotene", "zygotene", "pachytene", "diplotene"]
 CONTACT = "contact (mean ICE-balanced contact per 20 kb bin pair)"
 PLOTTED = "plotted y (contact, zero raised to floor; log10 axis)"
 
@@ -52,7 +53,7 @@ def verify(sheet, n, rho_ref, n_ref, label):
     check(len(s) == n_ref and round(rho, 3) == rho_ref, f"{label} n and rho match")
     return rho
 
-log(f"inputs: {PORE}; {MAT}; {COMMS}; {GLOBAL}; data/mouse_zygotene_phr_20000bp_seqlevel.tsv; out {OUT}")
+log(f"inputs: {PORE}; {MAT}; {COMMS}; {GLOBAL}; data/mouse_<stage>_phr_20000bp_seqlevel.tsv for {STAGES}; out {OUT}")
 a, a_tr = scatter(PORE)
 
 # Fig3b: arm-haplotype matrix ordered as make_fig4b_porec_community.R draws it (rows top-to-bottom = columns left-to-right)
@@ -95,8 +96,12 @@ b_rows += [[], ["cell values: inter-chromosomal Pore-C contact at 20 kb, ICE-bal
            ["between-community pairs (count)", len(bt)], ["between-community mean", bt.mean()], ["B/W (between mean / within mean)", bw],
            ["Mann-Whitney U (within > between, one-sided)", U], ["Mann-Whitney p", p]]
 
-# Fig3c: zygotene scatter
-c, c_tr = scatter("data/mouse_zygotene_phr_20000bp_seqlevel.tsv")
+# Fig3c: zygotene scatter + per-stage trajectory
+st = {s: scatter(f"data/mouse_{s}_phr_20000bp_seqlevel.tsv") for s in STAGES}
+c, c_tr = st["zygotene"]
+traj = pd.DataFrame({"meiotic prophase stage": STAGES, "PHR pairs (count)": [len(st[s][0]) for s in STAGES],
+                     "Spearman rho (Jaccard vs contact, per PHR pair)": [st[s][1][1][1] for s in STAGES]})
+log("trajectory: " + ", ".join(f"{r[0]} n {r[1]} rho {r[2]:.3f}" for r in traj.itertuples(index=False)))
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with pd.ExcelWriter(OUT, engine="openpyxl") as xw:
@@ -104,10 +109,13 @@ with pd.ExcelWriter(OUT, engine="openpyxl") as xw:
         t.to_excel(xw, sheet_name=name, index=False)
         pd.DataFrame(tr).to_excel(xw, sheet_name=name, index=False, header=False, startrow=len(t) + 2)
     pd.DataFrame(b_rows).to_excel(xw, sheet_name="Fig3b", index=False, header=False)
-log(f"wrote {OUT}: Fig3a {len(a)} rows, Fig3b {len(arms)} x {len(arms)} matrix + {len(blocks)} community blocks, Fig3c {len(c)} rows")
+    traj.to_excel(xw, sheet_name="Fig3c_trajectory", index=False)
+log(f"wrote {OUT}: Fig3a {len(a)} rows, Fig3b {len(arms)} x {len(arms)} matrix + {len(blocks)} community blocks, Fig3c {len(c)} rows, Fig3c_trajectory {len(traj)} rows")
 
 verify("Fig3a", len(a), 0.376, 2830, "Fig. 3A HG002 Pore-C")
 verify("Fig3c", len(c), 0.614, 1135, "Fig. 3C zygotene")
+t2 = pd.read_excel(OUT, sheet_name="Fig3c_trajectory")
+check([round(x, 3) for x in t2.iloc[:, 2]] == [0.419, 0.614, 0.576, 0.245], "trajectory rho 0.419/0.614/0.576/0.245")
 b2 = pd.read_excel(OUT, sheet_name="Fig3b", header=None, nrows=len(arms) + 1)
 mm = b2.iloc[1:, 2:].astype(float).values; cc = b2.iloc[1:, 1].tolist(); sm = np.equal.outer(cc, cc)[iu]
 bw2 = mm[iu][~sm].mean() / mm[iu][sm].mean()

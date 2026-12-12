@@ -399,7 +399,7 @@ We compared stage-resolved Hi-C from inbred C57BL/6 (B6) spermatocytes mapped to
 and CAST T2T reference \cite{Francis2025,Zuo2021}. Subtelomeric sequence similarity predicts
 contact between non-homologous mouse chromosome ends in each of the four stages of prophase I
 (Spearman $\rho = 0.25$ to 0.61 over 1{,}135 inter-chromosomal PHR pairs, $p \leq 1.5 \times
-10^{-3}$ against a permutation null that keeps the between-arm-pair structure; zygotene in
+10^{-3}$ against a permutation null that keeps the between-arm-pair structure;
 Fig.~\ref{fig:fig3}C).
 In mouse, however, this shared sequence is satellite: the p-arm flanks are 95.9\% satellite (36.95 of
 38.54\,Mb, mostly major and minor satellite, against 0.14\% on q-arms), because the
@@ -775,13 +775,13 @@ The authors declare no competing interests.
 \begin{figure}[h!]
   \centering
   % overpic 'percent' uses image WIDTH as 100 units for both axes, so the y of
-  % the top edge = 100*(height/width): Fig3a~92.8, Fig3b~103.9, Fig3c~100.
+  % the top edge = 100*(height/width): Fig3a~92.8, Fig3b~103.9, Fig3c(wide)~53.8.
   \begin{overpic}[width=0.50\linewidth]{fig/MainFigures/Fig3a_human_scatter.pdf}%
     \put(1,90){\textbf{\large\sffamily A}}\end{overpic}\hfill
   \begin{overpic}[width=0.447\linewidth]{fig/MainFigures/Fig3b_porec_community.pdf}%
     \put(1,100){\textbf{\large\sffamily B}}\end{overpic}\\[6pt]
-  \begin{overpic}[width=0.46\linewidth]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
-    \put(1,96){\textbf{\large\sffamily C}}\end{overpic}
+  \begin{overpic}[width=\linewidth]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
+    \put(1,50){\textbf{\large\sffamily C}}\end{overpic}
   \caption{\textbf{Sequence similarity tracks three-dimensional proximity.}
     \textbf{(A)} Each dot is one inter-chromosomal pair of HG002
     pseudo-homolog regions (PHRs); \emph{x}, their Jaccard sequence similarity in
@@ -796,10 +796,12 @@ The authors declare no competing interests.
     to the largest value, Methods); within-community contacts
     are enriched (HG002 Pore-C at 20 kb, $B/W = 0.052$, between/within).
     \textbf{(C)} Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST
-    T2T assemblies; 20 kb contacts over 1 Mb flanks). One dot per
+    T2T assemblies; 20 kb contacts over 1 Mb flanks). Left, one dot per
     inter-chromosomal mouse PHR sequence pair, with zygotene contact
     (per-bin-pair length-normalized as in (A), log) versus PHR Jaccard similarity
-    (line, linear fit). Most of the shared mouse sequence is satellite DNA next to the centromere (Results).}
+    (line, linear fit). Right, the per-PHR-pair Spearman statistic at leptotene, zygotene,
+    pachytene and diplotene, above a scheme of the four stages. Most of the shared mouse
+    sequence is satellite DNA next to the centromere, so we do not compare the stages (Results).}
   \label{fig:fig3}
 \end{figure}
 
