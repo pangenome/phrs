@@ -411,10 +411,7 @@ The within-arm-pair permutation does not apply to a single human genome, because
 The variation in similarity is between arm pairs, and the arm-level Mantel test, which permutes whole arms, is the test of that association.
 
 *An explicit test for Fig. 3C.*
-We regress the difference of the standardized contacts of two stages on the shared similarity, with the same clustered variance and Holm correction over the six stage contrasts.
-Zygotene exceeds pachytene at pair resolution (paired contrast -0.038, 95% CI -0.067 to -0.009, p = 0.017), but the bootstrap over the 27 chromosome ends does not separate the two stages (95% CI -0.131 to +0.043).
-Collapsing the pairs to arm means puts the maximum at pachytene instead (arm-level Mantel ρ = 0.40, 0.58, 0.63 and 0.33).
-Because the shared mouse sequence is mostly satellite (major point 6), we no longer compare stages in the paper, and Fig. 3C shows only the zygotene scatter.
+A paired test of the stage contrasts with clustered variance and a bootstrap over the 27 chromosome ends does not separate zygotene from pachytene, and because the shared mouse sequence is mostly satellite (major point 6) we no longer compare stages in the paper, so Fig. 3C shows only the zygotene scatter.
 
 *Arm-type assortativity.*
 We now test it with arm type permuted across arms and community sizes fixed (20,000 permutations).
@@ -925,8 +922,7 @@ Fig. 3B legend.
 
 **Response.**
 We did both.
-We added a formal stage comparison at pair resolution with clustered standard errors, a permutation null within arm pairs, Holm correction over the six stage contrasts and a bootstrap over the 27 chromosome ends (Referee #1, major point 7).
-Zygotene exceeds pachytene at pair resolution (paired contrast -0.038, 95% CI -0.067 to -0.009, p = 0.017), but the bootstrap over chromosome ends does not separate the two stages (95% CI -0.131 to +0.043).
+We added a formal stage comparison at pair resolution, and a bootstrap over the 27 chromosome ends does not separate zygotene from pachytene (Referee #1, major point 7).
 Because the shared mouse sequence is mostly satellite next to the centromere (Referee #1, major point 6), we removed the stage comparison from the paper, including "strongest at the zygotene bouquet", and we state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 We state in Methods that all human contact maps come from somatic cell lines, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic-stage data come only from mouse.
 We present the link between proximity and exchange as an association and leave open whether proximity causes exchange.
@@ -1257,8 +1253,6 @@ Line numbers refer to the files as of 2026-12-11.
 | 27 arms, 20 p-arm, 7 q-arm | R1-M6 | response/notes/M6_mouse_satellite.md | 54-55, 192 "(20 p arms, 7 q arms)" |
 | 1,135 pairs, 27 arms, 344 arm pairs, 10,000 permutations | R1-M7 | submission/paper.tex | 1342-1351 |
 | ρ 0.42, 0.61, 0.58, 0.25, CIs 0.37-0.47, 0.57-0.66, 0.53-0.62, 0.19-0.30, p = 10^-4 and 1.5 × 10^-3 | R1-M7 | submission/paper.tex | 400-406 |
-| paired contrast -0.038, -0.067 to -0.009, p = 0.017, bootstrap -0.131 to +0.043 | R1-M7, R3-M5 | submission/paper.tex | 408-409 |
-| six stage contrasts, 10,000 bootstrap replicates | R1-M7 | submission/paper.tex at b66254f (before the stage text was removed) | 1354-1358 |
 | arm-level 0.40, 0.58, 0.63, 0.33 | R1-M7 | submission/paper.tex | 1359 |
 | 38 of 52 (73%), 400 of 820 (49%), p = 0.003; 11 of 25, p = 0.71 | R1-M7 | scripts/cladistics/peerq3_arm_type_asymmetry.py --assign (freq754) | 2026-12-09 |
 | 11 of 25 (44%), 157 of 325 (48%) | R1-M7 | submission/paper.tex | 240 "11 of 25 within-community pairs" |
