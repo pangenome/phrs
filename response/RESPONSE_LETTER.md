@@ -464,6 +464,7 @@ We repeated the alignment and the PHR call on 5 Mb flanks with the same caller a
 Of the 1,110 PHRs that reached 500 kb (of 15,641), 718 are on the acrocentric short arms (median 3.56 to 5.0 Mb per arm, 480 reach the end of the flank) and 388 on Xp and Yp (median 2.44 Mb, the PAR1 boundary).
 The other four end between 500 and 615 kb.
 Within 500 kb the PHR length is identical in 96.6% of flanks (18,161 of 18,794), the 41 arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at 100 kb.
+The 101 Yq PHRs grow from 330-335 kb (PAR2) to 425-440 kb, because the satellite next to PAR2 (beta satellite, HSat3 and a composite satellite in the CHM13 annotation) matches sequence that the acrocentric short arms carry 2-5 Mb from their telomere, outside their 500 kb flanks, so all 2,012 added 5 kb windows are shared with acrocentric short arms and none with chrX.
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
 The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and the longest of the 31 CHM13 PHRs that make it up is 295 kb, so the flank does not censor it.
 We relabelled the last length column of Fig. 1B as 500+, and its legend now states that PHRs in that column reach the edge of the 500 kb flank, so their length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
@@ -1263,6 +1264,7 @@ Line numbers refer to the files as of 2026-12-11.
 | 718, 3.56-5.0 Mb, 480, 388, 2.44 Mb | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/F001fixed.f773342.sat1110.calls.tsv (identical to F001fixed.2c123bf), counted with scripts/phr_flank5mb/sat5mb/m8_numbers.py: per-arm medians, region end within 5 kb of the flank end | 2026-12-09 |
 | 500-615 kb | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/full5mb48/m8_numbers.txt (scripts/phr_flank5mb/sat5mb/m8_numbers.py on F001full.f773342.all18794.calls.tsv) | 2026-12-11 |
 | 96.6% (18,161 of 18,794), 41 arms, 100 kb median | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/full5mb48/full5mb.vs_w500final33.tsv (scripts/phr_flank5mb/flank5mb_compare.py derive vs w500final33.f773342) | 2026-12-11 |
+| Yq 330-335 -> 425-440 kb, 2,012 of 2,012 added windows shared with acrocentric short arms, partners 2-5 Mb from their telomere | R1-M8 | full5mb48/full5mb.vs_w500final33.tsv, F001full.f773342.all18794.per_window.tsv, paf_rev_F001_fixed/HG002_1_chrY_57430687_62430686_chrY_qarm.paf.gz, chm13v2.0_censat_v2.1.bed | 2026-12-12 |
 | 18,794 flanks at 5 Mb | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/full5mb48/F001full.f773342.all18794.calls.tsv (scripts/final33_reruns/full5mb/merge.sh: one call per flank, the 1,110 saturated calls and 765,776 windows identical to F001fixed.f773342.sat1110) | 2026-12-11 |
 | 3.51 Mb | R1-M8 | submission/paper.tex | 181 |
 | 31 CHM13 PHRs, 295 kb | R1-M8 | response/notes/M8_flank_censoring.md | 38-41 "none of those 31 reaches even 295 kb" |
