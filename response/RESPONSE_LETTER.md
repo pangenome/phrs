@@ -1283,7 +1283,7 @@ Line numbers refer to the files as of 2026-12-11.
 | one DUX4 copy in control | R1-M9 | submission/paper.tex | 293 |
 | 53 loci, 210 of 211, 212 | R1-M9 | submission/paper.tex | 1153-1154 |
 | 42 and 80 of 96 tips, 32%, 0.165 My, 117 genomes | R1-M10 | submission/paper.tex | 696-707 |
-| nine references | R1-M10 | response/POINT_BY_POINT.md | 40 "9 references added" |
+| nine references | R1-M10 | response/POINT_BY_POINT.md at 4c9d5af (file removed 2026-12-12) | 40 "9 references added" |
 | 465 assemblies | R1-m2, R3-M1 | submission/paper.tex | 136 |
 | 232 individuals | R1-M2 | submission/paper.tex | 129 |
 | version 1.3.1 assemblies | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
@@ -1292,7 +1292,7 @@ Line numbers refer to the files as of 2026-12-11.
 | five alignments, two chromosomes | R1-m4, R1-M8 | submission/paper.tex | 169-170, 909-913 |
 | 47 haplotypes (10%), 502 of 31,183, 120 of 808 | R1-m6, R3-M2 | submission/paper.tex | Methods "Genome-wide survey"; scripts/ci/end_concentration_sd_null.txt |
 | centromeres of all 24 chromosomes, green insets | R1-m5 | git commit b667b00 | "centromeres of all 24 chromosomes from cytoband acen on their own row (chrY added, none drawn over a PHR)" and "insets in green" |
-| Fig. 3 label 'SEDEF Segmental Dups' cut to 'EDEF' | R3-minor 1 | response/POINT_BY_POINT.md | 52 |
+| Fig. 3 label 'SEDEF Segmental Dups' cut to 'EDEF' | R3-minor 1 | response/POINT_BY_POINT.md at 4c9d5af (file removed 2026-12-12) | 52 |
 | NOR spelled out at single use | R3-minor 2 | git commit bb79ed7 | "spell out nucleolus organizer regions (NOR was undefined, single use)" |
 | repository README | R1 code, R5 code | git commit 39fcc58 | "R5 code remark: root README with repository layout and run steps" |
 | 1.6%, 14.9%, 502 of 31,183, 120 of 808, 2.0 times, p = 0.0001 | R1-m6 | submission/paper.tex | 155 "2.0 times the" |
@@ -1385,7 +1385,7 @@ Line numbers refer to the files as of 2026-12-11.
     `submission/paper.tex` (1146) gives 413 k-mer-only PHRs on 18,826 flanks, and `response/notes/mash_vs_alignment_phrs_communities.md` (49) gives 414 on 18,827 flanks, the extra one being the NA18982 18q flank.
     Consistent once the flank set is stated, and we used paper.tex.
     Updated 2026-12-11: on the final set `submission/paper.tex` gives 413 k-mer-only PHRs on 18,794 flanks.
-13. Editor status in `response/POINT_BY_POINT.md` (60).
+13. Editor status in `response/POINT_BY_POINT.md` (60, at 4c9d5af, file removed 2026-12-12 because the letter replaces it).
     It says "one combined Data and code availability" and ED files as pdf/png, whereas `submission/paper.tex` (1415, 1438) has two separate sections and the .tif files exist.
     The table rows R1-M4, R1-M5 and R1-M8 are also stale against paper.tex (simulation, matched control and alignment-free call now in the paper).
 14. Mouse bouquet wording.
