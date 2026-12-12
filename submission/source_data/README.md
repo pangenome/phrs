@@ -12,7 +12,7 @@ Run every script from the repo root. Each script logs its inputs and rows kept a
 | `Source_Data_Fig4.xlsx` | Fig4a (community ratios), Fig4b (cumulative divergence), Fig4c (per-arm ratio curves) and Fig4c_median, Fig4d (tip order and arm of every copy in the four trees) | `paper_prep/figures/fig5_concerted/figure_fig5_concerted.py` |
 | `Source_Data_ED1.xlsx` | ED1a (CHM13 Hi-C, 688 pairs), ED1b (HG002 Hi-C, 2,830), ED1c (HG002 CiFi, 2,757) | `submission/scripts/source_data/make_source_data_ed1.py` |
 | `Source_Data_ED2.xlsx` | ED2 (6 functional classes x 48 chromosome ends in drawn order, community row) | `submission/scripts/source_data/make_source_data_ed2.py` |
-| `Source_Data_ED3.xlsx` | ED3 (one row per 25 kb tile of the 12 drawn ends, partner arm, community, aligned bp, drawn labels) | `submission/scripts/source_data/make_source_data_ed3.py` |
+| `Source_Data_ED3.xlsx` | ED3 (one row per 25 kb tile of the 12 drawn ends, own community, partner arm, partner community, aligned bp, block and its label) | `submission/scripts/source_data/make_source_data_ed3.py` |
 | `Source_Data_ED4.xlsx` | ED4a-ED4d | `submission/scripts/source_data/make_source_data_ed4.py` |
 | `Source_Data_ED5.xlsx` | ED5a (per-arm curves and median), ED5b (the 350 drawn end curves and community medians), ED5c and ED5c_box | `submission/scripts/source_data/make_source_data_ed5.py` |
 | `Source_Data_ED6.xlsx` | ED6B, the 2 kb windows of panel B (released and corrected assemblies), and ED6C, the 23 drawn non-homologous runs | `submission/scripts/make_pedigree_source_data.py` (on 2026-12-11 we renamed the file and sheets from ED7 to ED6 with identical cells, and removed the ED7D sheets of the deleted candidate panel and the dot-plot file of the deleted pairwise-alignment figure) |
