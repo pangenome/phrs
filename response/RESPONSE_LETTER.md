@@ -33,8 +33,8 @@ Figure numbers in our responses refer to the revised manuscript, and the quoted 
   We corrected the assemblies of all four pedigree members with each person's own reads (311 changes) and repeated the scan, which finds no exchange between non-homologous ends outside PAR1 and the acrocentric short arms.
 - We simulated read placement errors from the matched assemblies, rebuilt Hi-C with uniquely mapped reads, controlled the contact association for six covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
   We now describe sequence-contact concordance as a gradient and not as a property exclusive to PHR sequence.
-- We replaced the mouse stage ordering by pair-level inference with clustered standard errors and a permutation null that keeps the arm-pair structure.
-  We removed "strongest at the zygotene bouquet" from the abstract and state the mouse satellite confound.
+- We tested the mouse stages with pair-level inference, clustered standard errors and a permutation null that keeps the arm-pair structure.
+  The shared mouse sequence is mostly satellite, so we removed the stage comparison from the paper and state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 - We showed that the gene-copy enrichment rests on a few amplified families, ran it against matched non-telomeric segmental duplications, and rewrote the abstract and Results to describe copy abundance of these families and not a functional repertoire.
 - We redid the PHR call on a final flank set, repeated it on 5 Mb flanks, varied the stopping rule, the scan length and the number of chromosomes per window, and repeated it without alignments using k-mers.
 - We quantified the two claims that rested on Fig. 1A by eye, the concentration of sharing at chromosome ends against a segmental-duplication density null and the shared positional profile against circular shifts.
@@ -372,17 +372,18 @@ The split by arm type shows the same, because the q-arm flanks are nearly satell
 Over pairs of two p-arm PHRs the correlation is 0.285, 0.508, 0.323 and 0.023 from leptotene to diplotene (n = 722), with its maximum at zygotene.
 Over pairs of two q-arm PHRs it is 0.352, 0.338, 0.406 and 0.420 (n = 42), with its maximum at diplotene.
 The zygotene maximum is therefore a feature of the satellite-rich p-arm ends, as the referee says, and we cannot exclude chromocenter clustering as its cause.
-We removed "strongest at the zygotene bouquet" from the abstract and from the Results (major point 7), and we now state that the human contact maps are somatic and that the meiotic-stage data come only from mouse (Discussion).
+We therefore removed the stage comparison from the abstract, the Results, the Discussion and Fig. 3C, which now shows only the zygotene scatter, and we state that the human contact maps are somatic (Discussion).
 Of the 27 mouse arms with PHRs, 20 are p-arm ends and 7 are q-arm ends.
 As the referee notes, mouse chromosomes are telocentric, so the 20 p-arm flanks are the centromere-side ends.
 They are the ends of all 19 autosomes and chrX, and the 7 q-arm ends are those of chr8, chr9, chr10, chr11, chr17, chr19 and chrX (Methods, mouse pipeline).
-We now read the mouse result as proximity between similar subtelomeres at zygotene, which the bouquet or chromocenter clustering of these satellite-rich ends can produce (Results, mouse paragraph).
+We now state that the shared mouse sequence is mostly satellite next to the centromere and that completing this analysis will require Pore-C contact maps of mouse meiosis (Results, mouse paragraph).
 
 **Changes.**
-Results "Subtelomere similarity mirrors physical proximity", mouse paragraphs (satellite fraction from Dfam 4.0, satellite-masked call and contact tests, arm-type split).
-Methods "Mouse pipeline", satellite annotation, masking and regression check (scripts/mouse/satmask/).
-Abstract (stage wording).
-Discussion, last paragraph (somatic human maps, meiotic data only from mouse).
+Results "Subtelomere similarity mirrors physical proximity", mouse paragraph (satellite fraction from Dfam 4.0, satellite-masked call and contact tests, stage comparison removed, Pore-C sentence).
+Methods "Mouse pipeline", satellite annotation, masking and regression check (scripts/mouse/satmask/), stage contrasts removed.
+Abstract (mouse sentence).
+Fig. 3C (stage panel removed, zygotene scatter only) and its legend.
+Discussion, model paragraph (mouse shared sequence is satellite, somatic human maps).
 Methods "Mouse pipeline", list of centromere-side ends.
 
 ### Major point 7
@@ -412,8 +413,8 @@ The variation in similarity is between arm pairs, and the arm-level Mantel test,
 *An explicit test for Fig. 3C.*
 We regress the difference of the standardized contacts of two stages on the shared similarity, with the same clustered variance and Holm correction over the six stage contrasts.
 Zygotene exceeds pachytene at pair resolution (paired contrast -0.038, 95% CI -0.067 to -0.009, p = 0.017), but the bootstrap over the 27 chromosome ends does not separate the two stages (95% CI -0.131 to +0.043).
-We therefore write that the association is elevated at zygotene and pachytene and lowest at diplotene, and we no longer write that it is strongest at the zygotene bouquet.
-Collapsing the pairs to arm means puts the maximum at pachytene (arm-level Mantel ρ = 0.40, 0.58, 0.63 and 0.33), so we report that summary in Methods as a display only.
+Collapsing the pairs to arm means puts the maximum at pachytene instead (arm-level Mantel ρ = 0.40, 0.58, 0.63 and 0.33).
+Because the shared mouse sequence is mostly satellite (major point 6), we no longer compare stages in the paper, and Fig. 3C shows only the zygotene scatter.
 
 *Arm-type assortativity.*
 We now test it with arm type permuted across arms and community sizes fixed (20,000 permutations).
@@ -431,7 +432,7 @@ We removed "PHR sharing is therefore constrained by chromosome-arm context".
 The Results now report the counts and the permutation p-values above without a causal statement.
 
 **Changes.**
-Abstract (stage wording).
+Abstract (mouse sentence).
 Results "Community structure of subtelomeric sharing", last paragraph (arm-type test).
 Results "Subtelomere similarity mirrors physical proximity", first paragraph (human intervals) and mouse paragraph.
 Fig. 3C legend.
@@ -926,8 +927,7 @@ Fig. 3B legend.
 We did both.
 We added a formal stage comparison at pair resolution with clustered standard errors, a permutation null within arm pairs, Holm correction over the six stage contrasts and a bootstrap over the 27 chromosome ends (Referee #1, major point 7).
 Zygotene exceeds pachytene at pair resolution (paired contrast -0.038, 95% CI -0.067 to -0.009, p = 0.017), but the bootstrap over chromosome ends does not separate the two stages (95% CI -0.131 to +0.043).
-We therefore write that the association is elevated at zygotene and pachytene and lowest at diplotene, and we removed "strongest at the zygotene bouquet".
-In mouse the p-arm flanks are mostly satellite, which limits what the stage profile can say (Referee #1, major point 6).
+Because the shared mouse sequence is mostly satellite next to the centromere (Referee #1, major point 6), we removed the stage comparison from the paper, including "strongest at the zygotene bouquet", and we state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 We state in Methods that all human contact maps come from somatic cell lines, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic-stage data come only from mouse.
 We present the link between proximity and exchange as an association and leave open whether proximity causes exchange.
 In the Discussion we removed "most strongly in meiotic prophase" and the "self-reinforcing" loop, and we now present telomere clustering, ectopic recombination and co-localization as one model consistent with the pattern that our data do not test, adding that our human contact maps are somatic so we cannot place the association in human meiosis.
@@ -1252,13 +1252,13 @@ Line numbers refer to the files as of 2026-12-11.
 | 155 loci, 84, 71 | R1-M5, R1-M9 | submission/paper.tex | 1149 "155 CHM13 segmental-duplication loci away from chromosome ends (84" |
 | +0.227, +0.235, +0.154, +0.131, +0.022, +0.049, +0.048, -0.044 | R1-M5 | submission/paper.tex | 386-388 |
 | 95.9%, 0.14%, 12 PHRs on 9 arms, 3 arm pairs, ranks 1/2/10 of 35, rho 0.31-0.47, p 0.0003-0.037, rho 0.40-0.81 | R1-M6 | /moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/satmask/{mask/sat.flank.bed,masked_v3,contact_sat0*_maskedphr_v3,mantel} (Mantel rerun by me) | 2026-12-09 |
-| p-p 0.285, 0.508, 0.323, 0.023, n = 722 | R1-M6 | submission/paper.tex | 430 |
-| q-q 0.352, 0.338, 0.406, 0.420, n = 42 | R1-M6 | submission/paper.tex | 431-432 |
+| p-p 0.285, 0.508, 0.323, 0.023, n = 722 | R1-M6 | submission/paper.tex at b66254f (before the stage text was removed) | 431 |
+| q-q 0.352, 0.338, 0.406, 0.420, n = 42 | R1-M6 | submission/paper.tex at b66254f (before the stage text was removed) | 432-433 |
 | 27 arms, 20 p-arm, 7 q-arm | R1-M6 | response/notes/M6_mouse_satellite.md | 54-55, 192 "(20 p arms, 7 q arms)" |
 | 1,135 pairs, 27 arms, 344 arm pairs, 10,000 permutations | R1-M7 | submission/paper.tex | 1342-1351 |
 | ρ 0.42, 0.61, 0.58, 0.25, CIs 0.37-0.47, 0.57-0.66, 0.53-0.62, 0.19-0.30, p = 10^-4 and 1.5 × 10^-3 | R1-M7 | submission/paper.tex | 400-406 |
 | paired contrast -0.038, -0.067 to -0.009, p = 0.017, bootstrap -0.131 to +0.043 | R1-M7, R3-M5 | submission/paper.tex | 408-409 |
-| six stage contrasts, 10,000 bootstrap replicates | R1-M7 | submission/paper.tex | 1244 |
+| six stage contrasts, 10,000 bootstrap replicates | R1-M7 | submission/paper.tex at b66254f (before the stage text was removed) | 1354-1358 |
 | arm-level 0.40, 0.58, 0.63, 0.33 | R1-M7 | submission/paper.tex | 1359 |
 | 38 of 52 (73%), 400 of 820 (49%), p = 0.003; 11 of 25, p = 0.71 | R1-M7 | scripts/cladistics/peerq3_arm_type_asymmetry.py --assign (freq754) | 2026-12-09 |
 | 11 of 25 (44%), 157 of 325 (48%) | R1-M7 | submission/paper.tex | 240 "11 of 25 within-community pairs" |

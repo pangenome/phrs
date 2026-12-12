@@ -78,3 +78,7 @@ The stage pattern in the paper (higher at zygotene and pachytene, lowest at dipl
 2. Fig. 3C still shows the zygotene scatter and the per-stage statistic without the satellite caveat in its caption. Add the caveat, or replace the panel with the masked result?
 3. Is a per-bin check of why satellite contacts weaken the association worth a few hours before resubmission, or only if a referee asks?
 4. The rebuilt control graph is not byte-identical to the published one (distance matrix differs by at most 0.0074, Mantel by at most 0.0002). We have not tested why.
+
+## Decision (2026-12-11)
+
+Erik: say that the mouse signal is satellite and that completing this analysis will require Pore-C for mice. We removed the stage comparison from the abstract, Results, Discussion, Methods and Fig. 3C (now the zygotene scatter only), and wrote both points in the paper and the letter (major points 6 and 7, Referee #3 point 5). This answers questions 1 and 2 above.
