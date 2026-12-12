@@ -34,6 +34,8 @@ print(f"significant events {len(rows)}, as tracts {len(kept)}, open dropped {len
 PYEOF
 $PY $R/scripts/conversion_flagger_overlap.py --flagger-dir $FL --chunks $OUT/scan --tracts sites.sig.as_tracts.tsv --communities $K15 --out sites.sig.flagger.tsv 2> sites.sig.flagger.log; cat sites.sig.flagger.log; grep ALL sites.sig.flagger.tsv
 $PY $R/scripts/sites_flagger_events.py $FL null.events_significant.tsv sites.sig.flagger_events.tsv 2> sites.sig.flagger_events.log; cat sites.sig.flagger_events.log
-$PY $R/scripts/partition_impact.py conv $R/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv $R/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv all.arm.tsv > partition_conv.tsv 2> partition_conv.log; cat partition_conv.tsv
+# the submission partition (213 of 1,000 seeds) left data/ on 2026-12-12, replaced by the 754-seed one: read it from git
+git -C $R show cdd53c0:data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv > k15_seed213.tsv
+$PY $R/scripts/partition_impact.py conv k15_seed213.tsv $R/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv all.arm.tsv > partition_conv.tsv 2> partition_conv.log; cat partition_conv.tsv
 cp -r $W/agg $OUT/.agg.part && mv $OUT/.agg.part $OUT/agg
 log "done: $(ls $OUT/agg | tr '\n' ' ')"

@@ -1,7 +1,7 @@
 item	path_or_value	audit_value	caveat
 matrix_source	data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv	41 rows x 41 columns	The source diagonal is retained for display; as.dist ignores it for clustering.
 tree_order_source	computed in this script from the matrix using hclust(as.dist(D), method = 'average')	UPGMA leaf order defines rows and columns in 07a_tree_ordered_heatmap	This is UPGMA average linkage, not an NJ tree.
-community_mapping_source	data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv	41 assigned arms across 15 observed communities	Community labels are arm-level Leiden C1-C15 labels; no sequence-level community IDs are used.
+community_mapping_source	data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv	41 assigned arms across 15 observed communities	Community labels are arm-level Leiden C1-C15 labels; no sequence-level community IDs are used.
 architecture_table_source	paper_prep/figures/fig1/architecture_per_arm.tsv	41 rows; architecture categories joined only for audit	Architecture categories do not determine heatmap order.
 chm13_phr_bed_source	data/chm13.phrs.bed	38 inferred arm intervals across 38 distinct arms	BED rows do not include arm labels; p/q is inferred from CHM13 chromosome midpoint using chrom.sizes when available.
 projected_chm13_interval_source	data/all-vs-all.1Mb.p95.id95.len.final33.tsv	46 CHM13#0 arm rows with 38 non-empty projected interval arms	Projected rows are included only to avoid implying that every community-assigned arm has a repo-root CHM13 BED call.

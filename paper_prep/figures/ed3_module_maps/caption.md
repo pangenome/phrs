@@ -17,4 +17,4 @@ module repertoire (Jaccard 0.81 within versus 0.58 between communities, one-side
 p = 3e-8) and the length of shared blocks (median 13.9 versus 9.9 kb).
 
 Sources: HPRCv2 all-vs-all telomeric flank alignments; `scripts/cladistics/arm_module_{tiling,
-order,blocks}.final33.freq754.tsv`, `arm_module_orientation.final33.tsv` (alignments without the 33 excluded flanks); `data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv`.
+order,blocks}.final33.freq754.tsv`, `arm_module_orientation.final33.tsv` (alignments without the 33 excluded flanks); `data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv`.

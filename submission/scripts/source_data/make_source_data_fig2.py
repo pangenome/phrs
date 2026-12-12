@@ -5,7 +5,7 @@ usage (repo root): python3 submission/scripts/source_data/make_source_data_fig2.
 Fig2a: make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.final33.og.lay.tsv.gz
        --node-comm data/fig2a_node_community.final33.freq754.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.final33.tsv --rotate 332
 Fig2b: make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv
-       data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv (UPGMA = R hclust average, reimplemented below)
+       data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv (UPGMA = R hclust average, reimplemented below)
 out: submission/source_data/Source_Data_Fig2.xlsx
 """
 import datetime, math, sys
@@ -20,7 +20,7 @@ OUT = "submission/source_data/Source_Data_Fig2.xlsx"
 LAY, NC, ANC = ("data/fig2a_pggb_layout.final33.og.lay.tsv.gz", "data/fig2a_node_community.final33.freq754.tsv.gz",
                 "data/fig2a_anchor_nodes.final33.tsv")
 ROT = 332
-DIST, LEID = "data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv", "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv"
+DIST, LEID = "data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv", "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"
 PAL = dict(zip([f"C{i}" for i in range(1, 16)] + ["NA"],
                ["#2E6FBB", "#D95F02", "#1B9E77", "#7570B3", "#E7298A", "#66A61E", "#E6AB02", "#A6761D", "#1F78B4",
                 "#B2DF8A", "#FB9A99", "#FDBF6F", "#CAB2D6", "#6A3D9A", "#B15928", "#D9D9D9"]))

@@ -2,7 +2,7 @@
 """ED Fig 5 - scope of subtelomeric divergence: allelic vs paralogous vs community.
 
 Run from this directory (paper version, 754-seed partition):
-    ED5_K15=../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv python3 figure_ed5_paralog_allelic.py
+    ED5_K15=../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv python3 figure_ed5_paralog_allelic.py
 
 
 Reads the cohort run of scripts/ci/hprc_heterolog_divergence.py (JSON with per-class

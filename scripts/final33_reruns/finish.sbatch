@@ -11,7 +11,7 @@
 set -euxo pipefail
 R=/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns; P=/moosefs/guarracino/HPRCv2/PHR_III; S=$R/scripts
 PY=/gnu/store/0lgafk053frwnlxa6fqdd0xk357mh6gd-python-3.11.14/bin/python3
-K754=$R/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv; ED=$R/data/ED_community_tier_table.tsv
+K754=$R/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv; ED=$R/data/ED_community_tier_table.tsv
 log () { echo "[$(date '+%F %T %Z')] $*"; }
 mkdir -p $R/report; cd $R/report; bad=0
 miss () { for f in "$@"; do [ -s $f ] || { log "MISSING $f"; bad=1; }; done; }

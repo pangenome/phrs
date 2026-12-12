@@ -27,7 +27,7 @@ IN = os.environ.get("FIG5_INPUT_DIR")
 HET = os.path.join(IN, "hprc_het_final.json") if IN else "/moosefs/erikg/phrs_tmp/hprc_het_final.json"
 CUR = os.path.join(IN, "telomere_end_curves.json") if IN else "/moosefs/erikg/phrs_tmp/telomere_end_curves.json"
 K15 = (os.path.join(IN, "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv") if IN else
-       os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv"))  # 754-seed partition
+       os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))  # 754-seed partition
 HERE = os.path.dirname(os.path.abspath(__file__))
 TREES = [(os.path.join(HERE, "../../../scripts/cladistics/duplicon_monophyly.json"), "ACRO_P_REPEAT")] + [
     (os.path.join(IN, "duplicon_monophyly_pangenome.json") if IN else

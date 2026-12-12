@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import os
 J = os.environ.get("ED6_JSON", "/moosefs/erikg/phrs_tmp/telomere_end_curves.json")  # final set: final33_reruns/final/divergence/telomere_end_curves.json
 K15 = os.environ.get("ED6_K15", os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                     "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv"))  # 754-seed partition
+                     "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))  # 754-seed partition
 MASK = 6.0
 TIERS = {"C7": "#c0392b", "C15": "#8e44ad", "C14": "#9b59b6",
          "C3": "#D95F02", "C8": "#E6AB02", "C11": "#1b6ca8", "C1": "#2a9d8f"}

@@ -13,7 +13,7 @@ import argparse, csv, json, math, os, datetime, statistics as st, openpyxl
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 ap = argparse.ArgumentParser()
 ap.add_argument("--json", default="/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/hprc_het.json")
-ap.add_argument("--k15", default=f"{R}/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv")
+ap.add_argument("--k15", default=f"{R}/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
 ap.add_argument("--out", default=f"{R}/submission/source_data/Source_Data_ED4.xlsx")
 a = ap.parse_args()
 log = lambda m: print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] {m}", flush=True)
