@@ -3,7 +3,7 @@
 **Module maps.** Each chromosome end is cut into 25 kb bins; each bin is labelled with the
 partner arm that contributes the most aligned base pairs to it, aggregated across 232
 individuals and CHM13 in the HPRCv2 all-vs-all flank alignments. Fill colour is that partner's arm-level
-Leiden community (C1-C15). Tiles at least three bins wide carry the partner arm label. 26 of the
+Leiden community (C1-C15). Tiles at least three bins wide carry the partner arm label. Rows are the 12 ends with the most labelled bins, with their own community in brackets, and grey marks bins without a partner. 26 of the
 46 arm ends receive enough inter-arm alignment to be tiled; the most frequent top partners are
 the acrocentric p-arms (chr14p, chr22p).
 
