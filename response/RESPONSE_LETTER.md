@@ -462,13 +462,13 @@ Response Figure 1 shows one Xp flank, HG03139#2, where the array spans 18 to 80 
 We excluded the 33 ends and reran wfmash with `-F 0.01` on all targets, and we redid the PHR call and the analyses downstream of it on this final set of 18,794 flanks and 15,641 PHRs.
 
 *Right-censoring and 5 Mb flanks.*
-We repeated the alignment and the PHR call on 5 Mb flanks with the same caller and parameters, on the set without 28 wrong ends [FINAL SET].
-Of the 1,110 PHRs that reached 500 kb (of 15,641), 718 are on the acrocentric short arms (median 3.56 to 5.0 Mb per arm, 480 reach the end of the flank) and 388 on Xp and Yp (median 2.44 Mb, the PAR1 boundary) [FINAL SET].
-The other four end between 500 and 615 kb [FINAL SET].
-Within 500 kb the PHR length is identical in 96.1% of flanks, the 41 arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at 100 kb [FINAL SET].
+We repeated the alignment and the PHR call on 5 Mb flanks with the same caller and parameters, on the final set of 18,794 flanks.
+Of the 1,110 PHRs that reached 500 kb (of 15,641), 718 are on the acrocentric short arms (median 3.56 to 5.0 Mb per arm, 480 reach the end of the flank) and 388 on Xp and Yp (median 2.44 Mb, the PAR1 boundary).
+The other four end between 500 and 615 kb.
+Within 500 kb the PHR length is identical in 96.6% of flanks (18,161 of 18,794), the 41 arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at 100 kb.
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
 The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and the longest of the 31 CHM13 PHRs that make it up is 295 kb, so the flank does not censor it.
-We relabelled the last length column of Fig. 1B as 500+, and its legend now states that PHRs in that column reach the edge of the 500 kb flank, so their length is a lower bound. We will add the 5 Mb result as a sentence after the PHR length distribution [TODO].
+We relabelled the last length column of Fig. 1B as 500+, and its legend now states that PHRs in that column reach the edge of the 500 kb flank, so their length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
 We restricted "walking inward from each telomere until inter-chromosomal similarity disappears" to the 14,531 of 15,641 PHRs that end inside the flank, and we give the 1,110 that reach its edge, 718 on the acrocentric short arms, 388 on Xp and Yp and 4 on other ends, as lower bounds.
 
 *Parameters and their sensitivity.*
@@ -495,7 +495,7 @@ The spiked calls use the alignments of the 40 spiked flanks only, without the re
 The seven arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of 20 kb or more at 97% identity, and of 5 kb or more at 99%.
 
 *Recovered fractions of the known systems.*
-At 5 Mb the Xp and Yp PHRs end at a median of 2.44 Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough [FINAL SET].
+At 5 Mb the Xp and Yp PHRs end at a median of 2.44 Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough.
 We measured the recovered fractions in CHM13, where the truth is annotated, as the share of the truth inside the 500 kb flank that the CHM13 PHR covers on the final set.
 For PAR2 we used the T2T PAR annotation (chm13v2.0_PAR.bed), and for 4q/10q and 10p/18p the T2T segmental-duplication calls (SEDEF, chm13v2.0_SD.full.bed) on one end whose partner lies in the flank of the other end.
 The CHM13 PHR recovers 99.7% of PAR2 (330 of 331 kb inside the flank), 98.2% of the 4q segmental duplications shared with 10q (180 of 183 kb), 99.4% of the 10q duplications shared with 4q (180 of 181 kb), 100% of the 18p duplications shared with 10p (241 of 241 kb) and 88.6% of the 10p duplications shared with 18p (70 of 79 kb).
@@ -519,7 +519,7 @@ With mash distances, the arm-level communities of the masked PHRs agree with the
 We rebuilt the pggb graph and the communities on both masked PHR sets. With satellites and interstitial telomeric repeats masked, UPGMA gives the same 14 clusters, and arm-level Leiden gives our 15 communities exactly (adjusted Rand index 1.00). With transposable elements also masked, Leiden gives 17 communities on 40 arms (adjusted Rand index 0.84): C1, C3, C7, C8, C11, C12, C14, C15 and the single-arm communities of 16p, 17p and 4p are unchanged, 13q joins 10p and 18p, 17q separates from the other C6 arms, 9p separates from C5, and 7q stands alone because 12q has no PHR left.
 
 **Changes.**
-Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (PHR rule as coded, 5 Mb sentence [TODO]).
+Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (PHR rule as coded, 5 Mb sentence).
 Methods "Alignment, implicit pangenome graph and PHR detection" (identity 97% and 99%, 3 and 10 alignments, repeat-masked calls and their graph communities, recovered fractions of PAR2, 4q/10q and 10p/18p, comparison with the Ambrosini duplicon annotation, per-arm detection power).
 Fig. 1B legend (saturation at 500 kb).
 Methods "Exclusions and flank extraction" (final flank set, 18,794 flanks).
@@ -948,7 +948,7 @@ We tested each threshold that the stored alignments let us vary, and we repeated
 - Four consecutive failed windows.
   Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, all on the same 41 arms.
 - The 500 kb flank.
-  Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb lengthens only the PHRs on the acrocentric short arms and on Xp and Yp, with the same 41 arms (Referee #1, major point 8).
+  Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on four other ends that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
 - At least two chromosomes.
   Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs).
 - The 95% identity.
@@ -1267,9 +1267,9 @@ Line numbers refer to the files as of 2026-12-11.
 | 212 of 1,000 seeds, 783 | R1-M7 | response/notes/mash_vs_alignment_phrs_communities.md | 16 |
 | 1,110 of 15,641 | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/sat5mb.targets.txt (1,110 flanks at the 500 kb edge, final set) | 2026-12-09 |
 | 718, 3.56-5.0 Mb, 480, 388, 2.44 Mb | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/F001fixed.f773342.sat1110.calls.tsv (identical to F001fixed.2c123bf), counted with scripts/phr_flank5mb/sat5mb/m8_numbers.py: per-arm medians, region end within 5 kb of the flank end | 2026-12-09 |
-| 500-615 kb | R1-M8 | response/notes/M8_5mb_recall.md | 15 |
-| 96.1%, 41 arms, 100 kb median | R1-M8 | response/notes/M8_5mb_recall.md | 16 |
-| 28 wrong ends | R1-M8 | response/notes/M8_5mb_recall.md | 3 "28 ends removed, 18,799 flanks" |
+| 500-615 kb | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/full5mb48/m8_numbers.txt (scripts/phr_flank5mb/sat5mb/m8_numbers.py on F001full.f773342.all18794.calls.tsv) | 2026-12-11 |
+| 96.6% (18,161 of 18,794), 41 arms, 100 kb median | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/full5mb48/full5mb.vs_w500final33.tsv (scripts/phr_flank5mb/flank5mb_compare.py derive vs w500final33.f773342) | 2026-12-11 |
+| 18,794 flanks at 5 Mb | R1-M8 | /moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/full5mb48/F001full.f773342.all18794.calls.tsv (scripts/final33_reruns/full5mb/merge.sh: one call per flank, the 1,110 saturated calls and 765,776 windows identical to F001fixed.f773342.sat1110) | 2026-12-11 |
 | 3.51 Mb | R1-M8 | submission/paper.tex | 181 |
 | 31 CHM13 PHRs, 295 kb | R1-M8 | response/notes/M8_flank_censoring.md | 38-41 "none of those 31 reaches even 295 kb" |
 | 15,600, 15,638, 15,641, 25-400 kb | R1-M8, R3-M6, R5-L86 | scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv | 2026-12-09 |
