@@ -108,3 +108,5 @@ The flanking control reads **0.655 / 0.525** in the manuscript (line 1289) but *
 - **Build: exit 0, 0 undefined**, `paper.pdf` 3.18 MB.
 - 15,668 → **15,641** applied to the headline; residue remains (see Outstanding).
 - Since our last push, Andrea has landed **~135 commits** across four workstreams: the final-PHR-set reruns (3D, ontology, Fig 4A/B, ED1), R1-M8 detection power, the pedigree v1.3.1-patch1 package, and ED `.tif` exports.
+
+2026-12-12: the live tracker `response/POINT_BY_POINT.md` was removed (user); `response/RESPONSE_LETTER.md` holds every answer. Last version of the tracker at 4c9d5af.
