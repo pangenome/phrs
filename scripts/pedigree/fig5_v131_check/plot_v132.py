@@ -59,7 +59,7 @@ for r in tsv(f"{R}/changes/changes.tsv"):
 CHR = [f"chr{i}" for i in range(1, 23)] + ["chrX", "chrY"]
 cm = LinearSegmentedColormap.from_list("b", ["#e3eefb", BLUE, "#0d3b73"]); nm = LogNorm(1, max(dens.values()))
 fig = plt.figure(figsize=(W, H))
-title(fig, "Where we changed the sequence (v1.3.2)", f"{n_all:,} changes on the v1.3.1 coordinates: {n_small:,} small (shade = changes per 1 Mb), {n_struct} > 50 bp, {len(reasm)} reassembled regions")
+title(fig, "Changes from v1.3.1 to v1.3.2", f"{n_all:,} changes: {n_small:,} small, {n_struct} > 50 bp, {len(reasm)} reassembled regions")
 for k, (sm, nmn) in enumerate(PEOPLE):
     ax = fig.add_axes([0.04 + k * 0.24, 0.13, 0.21, 0.64]); ax.set_title(f"{sm} ({nmn})", fontsize=14, weight="bold", loc="left")
     chrs = [c for c in CHR if c in lens[(sm, "1")] or c in lens[(sm, "2")]]
@@ -82,10 +82,10 @@ for k, (sm, nmn) in enumerate(PEOPLE):
     ax.tick_params(axis="x", labelsize=10)
     for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
     ax.tick_params(axis="y", length=0)
-hs = [Rectangle((0, 0), 1, 1, color=BLUE, label="small changes (darker = more per Mb)"), Rectangle((0, 0), 1, 1, color=ORANGE, label="change > 50 bp"),
-      Rectangle((0, 0), 1, 1, color=AQUA, label="reassembled region"), Rectangle((0, 0), 1, 1, color="#eceae6", label="chromosome (upper bar h1, lower h2)")]
+hs = [Rectangle((0, 0), 1, 1, color=BLUE, label="small changes"), Rectangle((0, 0), 1, 1, color=ORANGE, label="> 50 bp"),
+      Rectangle((0, 0), 1, 1, color=AQUA, label="reassembled"), Rectangle((0, 0), 1, 1, color="#eceae6", label="top bar h1, bottom bar h2")]
 fig.legend(handles=hs, loc="upper left", ncol=4, frameon=False, fontsize=11, bbox_to_anchor=(0.035, 0.87))
-fig.text(0.04, 0.015, f"x axis: position on v1.3.1 (Mb). {n_nopos} changes made inside a reassembled region or inside bases inserted by an earlier change have no v1.3.1 position and are not drawn.", fontsize=10.5, color=INK2)
+fig.text(0.04, 0.015, f"Position on v1.3.1 (Mb). {n_nopos} changes have no v1.3.1 position and are not drawn.", fontsize=10.5, color=INK2)
 cax = fig.add_axes([0.80, 0.062, 0.15, 0.012]); tk = [t for t in (1, 10, 100, 1000) if t <= nm.vmax]
 cb = fig.colorbar(plt.cm.ScalarMappable(norm=nm, cmap=cm), cax=cax, orientation="horizontal", ticks=tk); cb.ax.set_xticklabels([str(t) for t in tk])
 cb.ax.minorticks_off(); cb.ax.tick_params(labelsize=9); fig.text(0.79, 0.068, "small changes per Mb", ha="right", va="center", fontsize=10, color=INK2)
