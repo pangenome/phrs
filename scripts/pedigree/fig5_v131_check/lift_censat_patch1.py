@@ -6,12 +6,14 @@ Each BED start and end is projected through the ungapped blocks of the contig's 
 OUT_DIR/SAMPLE.polished.diploid.cenSat.bed (same columns and contig names, thickStart/thickEnd set to the new start/end) and
 OUT_DIR/SAMPLE.polished.cenSat.active_hor.bed (rows whose name starts with active_hor), and logs per contig the shift of the
 first start and the last end of the active-HOR rows.
-usage: lift_censat_patch1.py SAMPLE BED_V131B CHAIN_DIR OUT_DIR"""
+usage: lift_censat_patch1.py SAMPLE BED_V131B CHAIN_DIR OUT_DIR [CHAIN_TAG]
+  CHAIN_TAG: chain file middle part, v1.3.1_to_patch1 (patch1) or v1.3.1_to_v1.3.2 (release v1.3.2)"""
 import bisect, collections, os, sys
-sm, bed, cd, out = sys.argv[1:5]
+sm, bed, cd, out = sys.argv[1:5]; tag = sys.argv[5] if len(sys.argv) > 5 else "v1.3.1_to_patch1"
+print(f"{sm}: bed {bed}, chains {cd}/{sm}.hapH.{tag}.chain, out {out}", file=sys.stderr)
 blocks = {}
 for h in (1, 2):
-    f = f"{cd}/{sm}.hap{h}.v1.3.1_to_patch1.chain"; cur = None
+    f = f"{cd}/{sm}.hap{h}.{tag}.chain"; cur = None
     for l in open(f):
         x = l.split()
         if not x: continue

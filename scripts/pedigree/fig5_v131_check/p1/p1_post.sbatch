@@ -14,12 +14,15 @@
 # out (new dirs only): P1_ROOT/runs/{pat,mat,kid}, runs_rel131/pat, rates/, stats/ (main); P1_ROOT/perm/CID/runs (permuted)
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-MODE=$1; P1=$2; D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; R=$D/release_v1.3.1-patch1; SC=$P1/scripts
-K15=/moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv
+# main mode, optional args 4-7 (v1.3.2 rerun 2026-12-13): release dir, version tag (merqury/TAG, rates TAG.*), annotation dir, K15 table;
+# without them the patch1 values below (the run behind the paper until 2026-12-13)
+MODE=$1; P1=$2; D=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131; SC=$P1/scripts
+R=${4:-$D/release_v1.3.1-patch1}; VT=${5:-p1}; ANNOT=${6:-$D/annot_p1}
+K15=${7:-/moosefs/guarracino/HPRCv2/PHR_III/similarity/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv}
 log () { echo "[$(date -Is)] $*"; }
 mkdir -p /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/p1post.XXXX)
 trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
-log "host $(hostname) mode $MODE root $P1 python $(python3 --version 2>&1)"
+log "host $(hostname) mode $MODE root $P1 python $(python3 --version 2>&1) release $R tag $VT annot $ANNOT k15 $K15 (md5 $(md5sum < $K15 | cut -c1-32))"
 sed 's/parents\[4\]/parents[1]/' $SC/fig5_ribbon_plotter.py > $W/fig5_ribbon_plotter.py
 [ $(grep -c 'parents\[1\]' $W/fig5_ribbon_plotter.py) -eq 1 ] || { echo "ERROR plotter ROOT line not found once"; exit 1; }
 export FIG5_PLOTTER=$W/fig5_ribbon_plotter.py
@@ -37,19 +40,19 @@ if [ $MODE = main ] || [ $MODE = stats ]; then
   runs PAN027pat_vs_PAN011_joint $D/inputs_v131 $P1/n18_rel131/pat $P1/runs_rel131/pat
   fi
   # genome-wide Merqury rates, as g1_changes_report.py: error k-mers (lines of the _only.bed) / haplotype length (fai, with N)
-  for SM in PAN010 PAN011 PAN027 PAN028; do for h in 1 2; do [ -s $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz ] || { echo "ERROR missing $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz"; exit 1; }; done; done
+  for SM in PAN010 PAN011 PAN027 PAN028; do for h in 1 2; do [ -s $P1/merqury/$VT/$SM/${SM}_hap${h}_only.bed.gz ] || { echo "ERROR missing $P1/merqury/$VT/$SM/${SM}_hap${h}_only.bed.gz"; exit 1; }; done; done
   [ ! -e $P1/rates ] || { echo "ERROR $P1/rates exists"; exit 1; }; mkdir -p $P1/rates
   for SM in PAN010 PAN011 PAN027 PAN028; do
     { printf "version\tsample\thaplotype\tfinal_bp\tmerqury_kmers_final\n"
       for h in 1 2; do
-        n=$(zcat $P1/merqury/p1/$SM/${SM}_hap${h}_only.bed.gz | wc -l); bp=$(awk -F'\t' '{s += $2} END {printf "%.0f", s}' "$R/assemblies/$SM#$h.fa.gz.fai")
+        n=$(zcat $P1/merqury/$VT/$SM/${SM}_hap${h}_only.bed.gz | wc -l); bp=$(awk -F'\t' '{s += $2} END {printf "%.0f", s}' "$R/assemblies/$SM#$h.fa.gz.fai")
         m=$(awk -F'\t' -v s=$SM -v h=$h '$2 == s && $3 == h {print $7}' $R/manifest.tsv)
         [ "$bp" = "$m" ] || { echo "ERROR $SM#$h fai length $bp, manifest $m"; exit 1; }
-        printf "p1\t$SM\t$h\t$bp\t$n\n"; done; } > $P1/rates/p1.$SM.summary.tsv
-    log "rates $SM: $(tail -n +2 $P1/rates/p1.$SM.summary.tsv | tr '\n' ';')"
+        printf "$VT\t$SM\t$h\t$bp\t$n\n"; done; } > $P1/rates/$VT.$SM.summary.tsv
+    log "rates $SM: $(tail -n +2 $P1/rates/$VT.$SM.summary.tsv | tr '\n' ';')"
   done
   [ ! -e $P1/stats ] || { echo "ERROR $P1/stats exists"; exit 1; }; mkdir -p $P1/stats
-  PRS_ANNOT=$D/annot_p1 PRS_MERQURY=$P1/merqury PRS_TAGS=PAN010=p1,PAN028=p1,PAN011=p1,PAN027=p1 PRS_SUMMARY_GLOB='p1.*.summary.tsv' PRS_KID2=$KID2 \
+  PRS_ANNOT=$ANNOT PRS_MERQURY=$P1/merqury PRS_TAGS=PAN010=$VT,PAN028=$VT,PAN011=$VT,PAN027=$VT PRS_SUMMARY_GLOB="$VT.*.summary.tsv" PRS_KID2=$KID2 \
     python3 $SC/pedigree_run_stats.py $D $K15 $P1/rates $P1/stats/pedigree_runs \
     $P1/runs/pat/PAN027pat_vs_PAN011_joint.whole_genome_ribbon_runs.tsv:pat:PAN027:2:PAN011 \
     $P1/runs/mat/PAN027mat_vs_PAN010_joint.whole_genome_ribbon_runs.tsv:mat:PAN027:1:PAN010 \
