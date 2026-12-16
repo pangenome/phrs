@@ -1187,7 +1187,7 @@ Line numbers refer to the files as of 2026-12-11.
 
 | number | point | file | quote or line range |
 |---|---|---|---|
-| 63,394 (v1.3.2), 7,328 from relatives, 133 left unchanged | Summary, R1-M2 | submission/paper.tex | Methods "Assembly correction"; release_v1.3.2/README.md "Numbers" and changes/changes.tsv (washu_v131 on moosefs) |
+| 63,394 (v1.3.2), 7,328 from relatives, 133 left unchanged | Summary, R1-M2 | submission/paper.tex | Methods "Assembly correction"; release_v1.3.2/README.md "What we changed" and changes/changes.tsv (washu_v131 on moosefs) |
 | 33 ends, groups 23/4/3/3, 8 controls | Tags, R1-M8 | user facts 2026-12-03, paper_prep/_brainstorming/wrong_ends/groups.tsv | 33 rows in four error groups, 8 rows "Controls: correct joins, N run crossed by reads" |
 | 419 targets, 22 to 1 | R1-M8 | response/notes/mash_vs_alignment_phrs_communities.md | 27 "reran wfmash with `-F 0.01` for the 419 X and Y p-arm targets ... Xp PHRs within 50 kb go from 22 to 1" |
 | 18,794 windows | R1-M1, R1-m12 | submission/paper.tex | 441 "the 18,794 telomere-anchored windows" |
