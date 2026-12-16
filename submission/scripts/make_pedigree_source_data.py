@@ -9,7 +9,7 @@ ED6 C: the drawn non-homologous runs (scripts/pedigree/fig5_v131_check/results/f
   the grey same-chromosome chains come from the corrected class-winner table, which is in data/.
 out: submission/source_data/Source_Data_ED6.xlsx
 Environment (defaults = the v1.1 files above): PSD_OUT, PSD_REL, PSD_CORR (class winners), PSD_RUNS (ED6 C runs),
-  PSD_SHIFT (bp added to the ED6 B window 136,130,000-136,190,000, e.g. 7731 for v1.3.1 and patch1 coordinates),
+  PSD_SHIFT (bp added to the ED6 B window 136,130,000-136,190,000, e.g. 7731 for v1.3.1 coordinates),
   PSD_REL_SHIFT / PSD_CORR_SHIFT (bp added to a table's positions before the window test; rows keep their own coordinates).
 """
 import csv, gzip, os

@@ -12,7 +12,7 @@
 # PAN010 = MOM, PAN028 = KID, KID's father = PARTNER (unsampled). The retired
 # KID-side panel (21p/4p) is not built: it was called on KID's paternal copy.
 # Environment (defaults = the v1.1 panel): FIG5_ZOOM_REL / FIG5_ZOOM_CORR (released / corrected class winners),
-# FIG5_ZOOM_SHIFT (bp added to the 9q3q window and tract, v1.1 -> the drawn coordinates, e.g. 7731 for v1.3.1 and patch1),
+# FIG5_ZOOM_SHIFT (bp added to the 9q3q window and tract, v1.1 -> the drawn coordinates, e.g. 7731 for v1.3.1),
 # FIG5_ZOOM_REL_SHIFT / FIG5_ZOOM_CORR_SHIFT (bp added to each table's positions to reach the drawn coordinates),
 # FIG5_ZOOM_OUTDIR (where the canonical panel is written, default submission/fig/MainFigures).
 

@@ -1348,7 +1348,9 @@ and the published arm-level Mantel values to the fourth decimal
 \subsection*{Pedigree direct-alignment windows}
 
 \emph{Assembly correction.} Before the comparisons we corrected the version 1.3.1 assemblies of all
-four individuals, in a first round with each individual's own reads only. We flagged 10\,kb bins where the
+four individuals with each individual's own short and long reads (Illumina and Element from the cell
+line, Illumina from blood, HiFi from blood and ONT duplex), which gave version 1.3.2. First, we
+reassembled regions that the long reads flagged. We flagged 10\,kb bins where the
 individual's HiFi depth fell to at most a quarter of the contig median, or where the HiFi reads
 carried at least three single-nucleotide differences at depth at least 3 (1,571 regions in the four
 individuals). For each region we reassembled the region $\pm$400\,kb with hifiasm 0.25.0 from
@@ -1364,10 +1366,9 @@ polished it with his HiFi reads, and we removed a 10,434\,bp tail without telome
 the telomere of the daughter's maternal chr22q. We then searched every difference, with 100\,bp on
 each side, in the released assemblies of the relatives, and put the released sequence back at 110
 differences that only the released version of the relatives carried and that raised the individual's
-Merqury error k-mers. This first round made 311 changes (309 reassembled pieces and the two end fixes).
-We then corrected the assemblies a second time with all the short and long reads of each individual
-(Illumina and Element from the cell line, Illumina from blood, HiFi from blood and ONT duplex). We aligned
-every read set to each haplotype and called variants with Parabricks 4.7.1 DeepVariant. We changed the
+Merqury error k-mers. This step made 311 changes (309 reassembled pieces and the two end fixes).
+Second, we aligned every read set to each haplotype of version 1.3.1 and called variants with
+Parabricks 4.7.1 DeepVariant. We changed the
 assembly where Illumina and Element both called the same homozygous allele (PASS, genotype quality at
 least 20, depth at least 20 and below twice the median, outside the immunoglobulin, T-cell receptor and
 HLA loci) and the blood Illumina reads, or the blood Illumina and the long reads, confirmed it, and kept
@@ -1380,9 +1381,8 @@ the Merqury error k-mers, applied a short-read change in sequence with fewer tha
 at mapping quality 20 only when a long-read call supported it, and replaced four regions dense in error
 k-mers (20 to 235\,kb) with local reassemblies (hifiasm 0.25.0 \texttt{-{}-ul}, Flye) that the
 individual's HiFi and ONT reads fit better. We repeated the calls on the corrected sequence until no
-correctable candidate was left. With the first round included we made 63,393 changes (release v1.3.2).
-Only the 7,328 repeat-length changes used data of relatives, and none of the 63,082 changes of the
-second round lies within 2\,kb of a run of the scans on the first-round or the second-round assemblies (below).
+correctable candidate was left. In total we made 63,393 changes (release v1.3.2). Only the 7,328
+repeat-length changes used data of relatives.
 The Merqury quality value rose in all eight haplotypes (range 56.82--60.82 in v1.3.1, 57.22--60.93 in
 v1.3.2) and the assembly 21-mers absent from the Illumina reads fell from 752,530 to 640,519. One
 script rebuilds each corrected assembly from the released one.
@@ -1468,11 +1468,7 @@ each arm to its Leiden community. Of the 51 runs of the three transmissions (1,0
 the same community (0.980, Wilson 95\% CI 0.897--0.997): the 48 runs between acrocentric short arms and
 the two PAR1 runs. The one exception joins the chr1q pericentromeric region of the daughter's paternal
 chr1 at 131.0\,Mb (10\,kb) to her father's chr22p. The number of runs between acrocentric short arms
-depends on which alignments FastGA returns among these near-identical arms. The scan on the first-round
-assemblies called 58 runs (1,146\,kb, 54 within one community). Of its runs, 12 are absent from the
-scan on the second-round assemblies (9 between two acrocentric short arms and 3 from a short arm to a
-chr3 centromere region), and 3 runs between short arms are new, with no second-round change within
-2\,kb of any of the 15. In the 1,529 windows of
+depends on which alignments FastGA returns among these near-identical arms. In the 1,529 windows of
 the daughter's paternal chr21p between 4.59 and 7.68\,Mb the corrected scan finds her father's chr21
 in every window (dice at least 0.9999 in 1,514), and no non-homologous match is closer. The same scan
 on the released assemblies, which are identical to the corrected ones in these windows of her chr21 and
