@@ -20,7 +20,7 @@ Andrea Guarracino and Erik Garrison, on behalf of the authors
 ## Notes on the tags in this letter
 
 We are redoing the PHR call on a final flank set (see Referee #1, major point 8).
-We excluded 33 chromosome ends with assembly errors at the telomere join, where no ONT read crosses the join.
+We excluded 33 chromosome ends with assembly errors at the telomere join (in 30 of them no ONT read crosses the join).
 We also reran wfmash with `-F 0.01` on all targets, because the default minimizer frequency filter dropped the DXYS20 array on Xp.
 Every number that depends on the PHR set carries the tag [FINAL SET], and we will update it before submission.
 Items we have not yet written into the manuscript carry [TODO].
@@ -79,7 +79,7 @@ We ran all three tests the referee proposed.
 *Allelic against paralogous divergence along the chromosome end.*
 Over every aligned base pair of the all-against-all alignment of the 18,794 telomere-anchored windows, we compared the divergence between copies of the same arm in different haplotypes (allelic) with the divergence between copies on different chromosomes (paralogous).
 Paralogous copies are 0.89% divergent against 0.15% for allelic copies (medians).
-The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C11, C3 and C8, and 7 to 27 in the other communities.
+The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C11, C3 and C8, 1.25 in PAR2, and 6.9 to 27 in the other communities.
 Along the chromosome end the median ratio is 1.2 to 2.1 within the first 16 kb and 6.9 at 200 to 500 kb.
 A single duplication followed by independent divergence would leave the same divergence along the whole duplicated block.
 We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
@@ -222,7 +222,7 @@ All three of the referee's concerns were correct.
 - A false-positive estimate from permuted parent-child pairs.
   We ran the same scan, with the same parameters, on the two permuted pairs that this family allows, the paternal haplotype of PAN027 (mother) against PAN010 (grandmother), and her maternal haplotype against PAN011 (grandfather).
   Neither parent transmitted these copies, so the target holds no identical-by-descent homolog.
-  - Runs between non-acrocentric chromosome ends number 13 (226 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions.
+  - Runs between non-acrocentric chromosome ends number 13 (226 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions outside PAR1.
   - Runs between acrocentric short arms number 189 and 198, against 20 and 8 in the true paternal and maternal transmissions.
   - The withdrawn candidates come back.
     The first pair calls the same pairs of ends, chr1p/chr5q (5 runs) and chr9q/chr3q (one run at 136.198-136.214 Mb of the v1.3.2 assembly, next to the former tract).
@@ -261,7 +261,7 @@ On the request for a per-meiosis rate with its uncertainty, zero events in three
 Three transmissions cannot constrain the rate more tightly than that.
 The population data constrain exchange better, as a ratio of genealogical depths R (Discussion and Extended Data Table 2).
 - In PAR1 a crossover is obligate in every male meiosis, yet two copies there still coalesce ~62,500 generations ago, because exchange makes the two loci a single pool.
-- R is 1.00 where mixing is complete (acrocentric short arms, PAR1, PAR2).
+- R is 1.00 where mixing is complete (acrocentric short arms, PAR1).
   It is 1.68 at the telomeric end of the compartment, 5.93 for the average block and 12.3 in the least cohesive community (C6; C4 at 27.2 is a residual pairing of two arms, not a cohesive group).
 - Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.47 down to 0.088.
 
@@ -471,7 +471,7 @@ We restricted "walking inward from each telomere until inter-chromosomal similar
 
 *Parameters and their sensitivity.*
 Stopping after one, two or three failed windows instead of four gives 15,600, 15,638 and 15,641 PHRs, and limiting the inward scan to 25 to 400 kb gives 15,641, all on the same 41 arms.
-The 95% identity, the five-alignment minimum and the 5 kb window are fixed in the stored alignment index, and we did not vary them.
+Raising the identity from 95% to 97% or 99% gives 15,613 and 13,824 PHRs, and requiring 10 or 3 alignments per chromosome instead of 5 gives 15,638 and 15,654 PHRs (Methods). The alignments hold no record below 95% identity, and the 5 kb window is fixed in the stored alignment index.
 We therefore also repeated the PHR call without alignments, which uses none of these parameters.
 We sketched every 5 kb window of every flank with mash and counted another flank as sharing the window when one of its windows lay within a mash distance of 0.05, with the same window and stopping rules.
 Of the 18,794 flanks, both calls find a PHR in 15,641, the k-mer call alone in 413 and the alignment call alone in none.
@@ -607,7 +607,7 @@ The referee's reading of chr8q agrees with our alignment-free call, which finds 
 
 **Changes.**
 Fig. 1A legend.
-Fig. 1A redrawn with a 3 kb minimum length and a 10 kb minimum transitive length, legend, and Methods "Genome-wide survey".
+Fig. 1A redrawn with a 3 kb minimum length and a 10 kb minimum transitive length, legend, and Methods "Whole-genome implicit pangenome survey".
 
 ### Minor point 5
 
@@ -655,7 +655,7 @@ These are PHR pairs with Jaccard similarity 0, which share no graph node, 630 of
 We do not filter pairs on similarity, so these pairs stay in the panel, and the legend now says so.
 
 *B/W labelled per assay.*
-In the legend and text we will give each B/W value with its assay, genome, resolution and normalization.
+In the legend and text we give each B/W value with its assay, genome, resolution and normalization.
 The B/W of Fig. 3B is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.052 on the final PHR set.
 The 0.0284 and 0.0012 of the Results are HG002 Hi-C at 20 kb for PHR windows and flanks, and at 50 kb the values are 0.0263 and 0.0020.
 In CHM13 Hi-C at 50 kb they are 0.0671 and 0.0529.
@@ -677,7 +677,7 @@ At 20 kb, the resolution of Extended Data Fig. 1, 264 of the 2,757 pairs have no
 We think that read placement explains most of the difference.
 Our Hi-C matrices keep multi-mapping reads and place them at random among equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers.
 In the simulation the misplaced Hi-C reads follow sequence similarity (ρ = 0.775), and placement errors alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C against 0.660 in Pore-C.
-In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.485), a difference of 0.170.
+In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.483), a difference of 0.170.
 After we subtract the expected errors, the arm-level Mantel ρ at 50 kb is 0.490 in HG002 Hi-C and 0.477 in Pore-C, a difference of 0.013, so the correction removes 92% of the gap.
 We added this comment to the Results.
 
@@ -918,7 +918,7 @@ Fig. 3B legend.
 
 **Response.**
 We did both.
-We added a formal stage comparison at pair resolution, and a bootstrap over the 27 chromosome ends does not separate zygotene from pachytene (Referee #1, major point 7).
+We no longer compare meiotic stages in the paper, because a bootstrap over the 27 chromosome ends does not separate zygotene from pachytene (Referee #1, major point 7).
 Because the shared mouse sequence is mostly satellite next to the centromere (Referee #1, major point 6), we removed the stage comparison from the paper, including "strongest at the zygotene bouquet", and we state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 We state in Methods that all human contact maps come from somatic cell lines, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic-stage data come only from mouse.
 We present the link between proximity and exchange as an association and leave open whether proximity causes exchange.
@@ -1178,7 +1178,7 @@ Repository README.
 | Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`); `Source_Data_Fig2.xlsx` (27.6 MB) goes to the journal and Zenodo but not into git (user 2026-12-11), and `make_source_data_fig2.py` rebuilds it in 75 s |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |
-| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (65 pages, 0 undefined references, rebuilt 2026-12-16); rebuild with `submission/make_tracked_changes.sh` after the last text change |
+| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (64 pages, 0 undefined references, rebuilt 2026-12-16); rebuild with `submission/make_tracked_changes.sh` after the last text change |
 
 ## Sources of numbers (for checking)
 

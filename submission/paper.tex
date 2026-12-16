@@ -188,8 +188,9 @@ pangenome graph from all 15,641 PHR sequences
 the implicit alignment graph used for the survey, which follows sampled
 alignments on demand, this graph materializes the aligned sequence structure:
 shared sequence is represented by graph nodes and each PHR by a path through
-those nodes. Its main connected component contains 15,654 of the sequences
-(99.9\%) and is too tangled to interpret node by node.
+those nodes. Its main connected component contains 15,191 of the sequences
+(97.1\%) and is too tangled to interpret node by node. Of the other 450, 416 Xp and Yp PHRs form a second
+component, 27 acrocentric short-arm PHRs a third and seven 7q PHRs one component each.
 We therefore measured pangenome similarity between chromosome ends as the Jaccard overlap of the graph nodes each traverses, and reduced the result to an arm-level similarity matrix (Methods).
 The matrix is structured: locally dense blocks of high similarity are
 embedded in a broader continuum of lower inter-community similarity
@@ -232,7 +233,7 @@ Community C11 (5q/6q) is built on the OR4F olfactory-receptor family and its
 pseudogenes (Extended Data Fig.~\ref{fig:ed8}C).
 More broadly, characteristic subtelomeric duplicons, rather than community-specific protein-coding genes, define the communities
 \cite{Ambrosini2007}, and subtelomeric gene content is correspondingly dominated by pseudogenes and
-non-coding RNAs. Two communities consist of a single arm type: the five acrocentric short arms of
+non-coding RNAs. Of the communities with three or more arms, two consist of a single arm type: the five acrocentric short arms of
 C7 (10 p--p pairs) and the six q-arms of C6 (15 q--q pairs). Across all communities, 38 of 52
 within-community pairs (73\%) join two arms of the same type, against 400 of 820 (49\%) among all
 pairs of the 41 PHR-bearing arms (arm type permuted with community sizes fixed, $p = 0.003$).
@@ -370,7 +371,7 @@ The simulated matrices alone gave an arm-level Mantel $\rho$ of 0.746 to 0.811 i
 Scaled to the depth of each dataset, placement errors explain up to 55.8\% of the contacts between PHRs in HG002 Hi-C, up to 86.1\% in CHM13 Hi-C, 8.6\% to 78.8\% in Pore-C and 3.0\% to 7.5\% in CiFi.
 After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel $\rho$ stayed significant in every assay ($p<10^{-4}$, 10,000 permutations): 0.490 at 50\,kb and 0.569 at 20\,kb in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi-C, 0.477 and 0.471 in Pore-C, 0.542 and 0.658 in Pore-C with multi-mapping reads kept, and 0.423 and 0.500 in CiFi with multi-mapping reads kept.
 Hi-C restricted to uniquely mapped reads (MAPQ $\geq2$ on both reads) gave $\rho=0.492$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
-We attribute to placement errors most of the difference between HG002 Hi-C and HG002 Pore-C before the correction (arm-level Mantel $\rho$ 0.655 against 0.485 at 50\,kb), because our Hi-C matrices keep multi-mapping reads and place each at random among its equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers (Methods).
+We attribute to placement errors most of the difference between HG002 Hi-C and HG002 Pore-C before the correction (arm-level Mantel $\rho$ 0.655 against 0.483 at 50\,kb), because our Hi-C matrices keep multi-mapping reads and place each at random among its equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers (Methods).
 After the correction the two assays give 0.490 and 0.477, so the correction removes 92\% of the difference.
 
 The association also survives controls for the properties that could produce it without any exchange.
@@ -425,8 +426,8 @@ copies of the same arm in different haplotypes (allelic) with that between copie
 chromosomes (paralogous). Paralogous copies are six times more divergent overall (median 0.89\%
 against 0.15\%, Fig.~\ref{fig:fig4}b), and the ratio separates three regimes
 (Fig.~\ref{fig:fig4}a, Extended Data Table~\ref{tab:community_tiers}). Non-homologous copies are as
-similar as alleles in the acrocentric short arms and PAR1 (ratio 1.0), three to four times more
-divergent in C1, C11, C3 and C8 (2.9--3.7), and 7 to 27 times in the other communities. Along the
+similar as alleles in the acrocentric short arms and PAR1 (ratio 1.0), 1.25 times more divergent in PAR2,
+three to four times in C1, C11, C3 and C8 (2.9--3.7), and 6.9 to 27 times in the other communities. Along the
 chromosome end the median ratio is 1.2--2.1 within the first 16\,kb and 6.9 at 200--500\,kb
 (Fig.~\ref{fig:fig4}c). A single duplication followed by independent divergence would leave the same
 divergence along the whole duplicated block. A ratio that falls toward the telomere is instead
@@ -519,7 +520,7 @@ obligate site of male sex-chromosome recombination.
 An initial pass flagged one candidate: the terminus of the daughter's paternal chr9q, whose best
 whole-genome match appeared to be her father's chr3q while the match to his own chr9q fell away
 (Extended Data Fig.~\ref{fig:ed6}B,C). Complete evaluation shows that this call is an artefact of the father's
-assembly at that locus. In both assembly releases the terminal ~150\,kb of his chr9q haplotype 2
+assembly at that locus. In both assembly releases the terminal $\sim$150\,kb of his chr9q haplotype 2
 disagrees with his own long reads, and the release quality control marks a misjoin at the start of the copied block.
 Against the daughter's sequence in the called tract the released haplotype reaches IMPG dice similarity 0.9918,
 the corrected haplotype 1.0000.
@@ -591,7 +592,7 @@ orientation and reassorted freely in between. The 3.51 Mb of subtelomeric sequen
 traces the routes along which chromosome-end sequence has repeatedly been copied,
 exchanged and homogenized \cite{Dover1982,concerted_evolution_nahr_Hastings2009}.
 
-This compartment is also internally organized. Only two communities are built from a single arm
+This compartment is also internally organized. Of the communities with three or more arms, only two are built from a single arm
 type: the acrocentric short arms of C7, which carry the ribosomal DNA arrays, and the six q-arms of
 C6, a softly bounded neighborhood whose basis is not yet clear. Their shared modules are
 orientation-consistent relative to the telomere while freely reassorted in order
@@ -628,7 +629,7 @@ that measurement stops.
 
 It is worth being precise about what such a ratio is, because it is easy to read it as a rate of
 events and it is not one. In PAR1 a crossover is obligate in every male meiosis, and yet two copies there
-still coalesce ~62,500 generations ago, as do copies on different acrocentric short arms, because
+still coalesce $\sim$62,500 generations ago, as do copies on different acrocentric short arms, because
 exchange does not make a genealogy shallow, it makes both loci a single pool whose genealogy is as deep
 as the population's. What the data constrain is therefore a ratio of genealogical
 depths, $R$, and not an interval between exchanges: the average block's common ancestor is 5.9 times
@@ -1774,7 +1775,7 @@ the same axis.}
 \hline
 Regime & $R$ & $T$ (generations) & $1/(R-1)$ \\
 \hline
-Complete mixing (acrocentric short arms, PAR1, PAR2) & 1.00 & 62,500 & $\infty$ \\
+Complete mixing (acrocentric short arms, PAR1) & 1.00 & 62,500 & $\infty$ \\
 Telomeric end (6--10\,kb)           & 1.68 & 105,000 & 1.47 \\
 Mid compartment (20--100\,kb)        & 3.09 & 193,125 & 0.48 \\
 Average block (length-weighted)     & 5.93 & 370,625 & 0.20 \\
