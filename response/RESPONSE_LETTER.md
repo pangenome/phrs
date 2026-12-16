@@ -30,7 +30,7 @@ Figure numbers in our responses refer to the revised manuscript, and the quoted 
 
 - We tested concerted evolution directly, with the three tests Referee #1 proposed (allelic against paralogous divergence along the chromosome end, duplicon copy trees, and gene conversion), in a new Results section and in Fig. 4a-d.
 - We retracted both pedigree exchange candidates.
-  We corrected the assemblies of all four pedigree members with each person's own reads (311 changes) and repeated the scan, which finds no exchange between non-homologous ends outside PAR1 and the acrocentric short arms.
+  We corrected the assemblies of all four pedigree members with each person's own long and short reads (63,393 changes, release v1.3.2) and repeated the scan, which finds no exchange between non-homologous ends outside PAR1 and the acrocentric short arms.
 - We simulated read placement errors from the matched assemblies, rebuilt Hi-C with uniquely mapped reads, controlled the contact association for six covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
   We now describe sequence-contact concordance as a gradient and not as a property exclusive to PHR sequence.
 - We tested the mouse stages with pair-level inference, clustered standard errors and a permutation null that keeps the arm-pair structure.
@@ -160,8 +160,13 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
 
    - We searched every difference in the released assemblies of the relatives and put the released sequence back at 110 differences that only the released version of the relatives carried and that raised the person's Merqury error k-mers.
 
-   We made 311 changes.
-   The Merqury quality value rose in all eight haplotypes (56.82-60.82 before, 57.17-60.89 after), and the error k-mers fell from 752,530 to 689,068.
+   This first round made 311 changes.
+   - We then corrected the assemblies a second time with all the short and long reads of each person (Illumina and Element from the cell line, Illumina from blood, HiFi and ONT duplex), with DeepVariant calls, local reassembly of four regions and rounds of new calls until no correctable candidate was left.
+   - Only 7,328 repeat-length changes (1-2 bp) used data of relatives: in the two children the length of the copy inherited from a parent, and lengths that the low-depth blood reads did not confirm, taken from relatives whose own assembly and Element reads carry them.
+     None of the 63,082 changes of this second round lies within 2 kb of a run of either scan.
+
+   With both rounds we made 63,393 changes (release v1.3.2, shared with the authors of the pedigree assemblies).
+   The Merqury quality value rose in all eight haplotypes (56.82-60.82 in v1.3.1, 57.22-60.93 in v1.3.2), and the error k-mers fell from 752,530 to 640,519.
    One script rebuilds the corrected assemblies from the released ones, base for base.
    The list of changes, with coordinates and read support, is in the code repository (Data availability).
 2. Transmission scan.
@@ -170,12 +175,14 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
    - We filtered the alignments to 18:18 mappings and classified 2 kb windows.
    - We drew runs of at least 10 kb at identity at least 0.95.
 3. Result.
-   - From PAN011 (grandfather) to PAN027 (mother), the only runs between non-homologous chromosomes are PAR1 (two runs, 138 kb) and 18 runs between acrocentric short arms (346 kb).
-     There are also three thin runs between acrocentric short arms and the interior of chr1 or chr3.
-   - From PAN010 (grandmother) to PAN027 (mother), 8 runs (170 kb), seven between acrocentric short arms and one from chr14p to the chr3 centromere region.
-   - From PAN027 (mother) to PAN028 (granddaughter), 27 runs, all between acrocentric short arms (454 kb).
-   - 54 of the 58 runs join arms of the same Leiden community (0.931, Wilson 95% CI 0.836-0.973).
-     A null that permutes the donor arms and keeps the per-arm run counts expects 0.868 (95% interval 0.862-0.897, p = 0.0011) [FINAL SET].
+   - From PAN011 (grandfather) to PAN027 (mother), the only runs between non-homologous chromosomes are PAR1 (two runs, 138 kb) and 20 runs between acrocentric short arms (348 kb).
+     There is also one thin run of 10 kb between chr22p and the interior of chr1.
+   - From PAN010 (grandmother) to PAN027 (mother), 8 runs (190 kb), all between acrocentric short arms.
+   - From PAN027 (mother) to PAN028 (granddaughter), 20 runs, all between acrocentric short arms (358 kb).
+   - 50 of the 51 runs join arms of the same Leiden community (0.980, Wilson 95% CI 0.897-0.997).
+     A null that permutes the donor arms and keeps the per-arm run counts expects 0.906 (95% interval 0.902-0.941, p = 0.0011).
+   - On the first-round assemblies the same scan called 58 runs, 54 of them within one community (0.931, null 0.868).
+     Its 12 runs absent from the second-round scan join two acrocentric short arms (9) or a short arm and a chr3 centromere region (3), and 3 runs between short arms are new.
    - The number of runs between acrocentric short arms depends on which alignments FastGA returns among these near-identical arms, and the Methods give one example on chr21p.
 
 *The three concerns.*
@@ -223,11 +230,11 @@ All three of the referee's concerns were correct.
 - A false-positive estimate from permuted parent-child pairs.
   We ran the same scan, with the same parameters, on the two permuted pairs that this family allows, the paternal haplotype of PAN027 (mother) against PAN010 (grandmother), and her maternal haplotype against PAN011 (grandfather).
   Neither parent transmitted these copies, so the target holds no identical-by-descent homolog.
-  - Runs between non-acrocentric chromosome ends number 13 (218 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions.
-  - Runs between acrocentric short arms number 198 and 204, against 18 and 7 in the true paternal and maternal transmissions.
+  - Runs between non-acrocentric chromosome ends number 13 (226 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions.
+  - Runs between acrocentric short arms number 189 and 198, against 20 and 8 in the true paternal and maternal transmissions.
   - The withdrawn candidates come back.
-    The first pair calls the same pairs of ends, chr1p/chr5q (5 runs) and chr9q/chr3q (one run at 136.198-136.214 Mb of the version 1.3.1 assembly, next to the former tract).
-    In these runs the own chr1p and chr9q of PAN010 (grandmother) did align, at identity 0.928-0.996 and 0.9906, but her chr5q and chr3q matched better (0.999 and 0.9926).
+    The first pair calls the same pairs of ends, chr1p/chr5q (5 runs) and chr9q/chr3q (one run at 136.198-136.214 Mb of the v1.3.2 assembly, next to the former tract).
+    In these runs the own chr1p and chr9q of PAN010 (grandmother) did align, at identity 0.928-0.996 and 0.9894, but her chr5q and chr3q matched better (0.999 and 0.9922).
 
   The scan therefore calls such runs when the transmitted homolog is absent, and not when it is present.
   The misassembled chr9q and the seed-frequency loss of the chr5q of PAN011 removed the homolog in the same way from the original calls.
@@ -235,9 +242,9 @@ All three of the referee's concerns were correct.
   No candidate tract remains.
   The corrected chr9q end is one contig assembled from the HiFi reads of PAN011 (grandfather), joined to the assembly 1,000 bp before its first difference from the released sequence, over a 20 kb anchor identical to the assembly.
 
-  For the 58 runs of the final scan we also counted Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads) on both sides of each run.
-  - The 56 runs outside PAR1 carry 0 such k-mers on either side, against 27.1 and 25.8 expected from each haplotype's genome-wide rate.
-  - The two PAR1 runs carry 26 on the transmitted side and 91 on the donor side, against 2.4 and 4.5 expected.
+  For the 51 runs of the final scan we also counted Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads) on both sides of each run.
+  - The 49 runs outside PAR1 carry 0 such k-mers on either side, against 19.0 and 23.4 expected from each haplotype's genome-wide rate.
+  - The two PAR1 runs carry 26 on the transmitted side and 91 on the donor side, against 2.3 and 4.3 expected.
 
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", rewritten as a direct test with a negative result.
@@ -708,13 +715,10 @@ Results "Subtelomere similarity mirrors physical proximity", paragraph on placem
   We removed both.
 - The chr21p/chr4p run with a pericentromeric partner.
   It disappeared with the old scan.
-  The corrected scan has four runs of the same kind.
-  - 18 kb from the chr3 centromere region to chr21p.
-  - 10 kb from the chr1q pericentromeric region at 131 Mb to chr22p.
-  - 10 kb from chr15p to the chr3 centromere region of PAN011 (grandfather), and 10 kb from chr14p to the chr3 centromere region of PAN010 (grandmother).
-
-  We report them as interior runs, not as exchanges between chromosome ends.
-  They are the satellite-type calls the referee anticipated, 4 of the 58 runs and 48 kb of 1,146 kb.
+  The corrected scan has one run of the same kind, 10 kb from the chr1q pericentromeric region at 131 Mb to chr22p.
+  We report it as an interior run, not as an exchange between chromosome ends.
+  It is the satellite-type call the referee anticipated, 1 of the 51 runs and 10 kb of 1,044 kb.
+  The scan on the first-round assemblies had three more such runs (18 kb from the chr3 centromere region to chr21p, 10 kb from chr15p and 10 kb from chr14p to a chr3 centromere region), and they are absent on the assemblies corrected with all reads.
   The permuted parent-child pairs (major point 2) give the false-positive estimate of the scan.
 
 **Changes.**
@@ -1138,7 +1142,7 @@ Methods "Hi-C, Pore-C and CiFi pipeline", paragraph on pair formation.
 **Response.**
 The referee's reading is correct.
 The pedigree figure is now Extended Data Fig. 6, and its legend and colour key state that grey ribbons are same-chromosome chains, dark grey ribbons join acrocentric short arms, and the pink ribbon marks PAR1.
-The Results give the runs between acrocentric short arms for each transmission (18 runs and 346 kb from PAN011 (grandfather) to PAN027 (mother), 8 runs and 170 kb from PAN010 (grandmother) to PAN027, seven between two short arms and one from a short arm to the chr3 centromere region, 27 runs and 454 kb from PAN027 to PAN028 (granddaughter)) and state that this sharing is expected from the rDNA exchange system.
+The Results give the runs between acrocentric short arms for each transmission (20 runs and 348 kb from PAN011 (grandfather) to PAN027 (mother), 8 runs and 190 kb from PAN010 (grandmother) to PAN027, 20 runs and 358 kb from PAN027 to PAN028 (granddaughter)) and state that this sharing is expected from the rDNA exchange system.
 
 **Changes.**
 Extended Data Fig. 6 legend and colour key.
@@ -1183,7 +1187,7 @@ Repository README.
 | Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`); `Source_Data_Fig2.xlsx` (27.6 MB) goes to the journal and Zenodo but not into git (user 2026-12-11), and `make_source_data_fig2.py` rebuilds it in 75 s |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |
-| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (64 pages, 0 undefined references); rebuild with `submission/make_tracked_changes.sh` after the last text change |
+| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (65 pages, 0 undefined references, rebuilt 2026-12-16); rebuild with `submission/make_tracked_changes.sh` after the last text change |
 
 ## Sources of numbers (for checking)
 
@@ -1192,7 +1196,7 @@ Line numbers refer to the files as of 2026-12-11.
 
 | number | point | file | quote or line range |
 |---|---|---|---|
-| 311 changes | Summary, R1-M2 | submission/paper.tex | 1394 "In total we made 311 changes" |
+| 311 changes (first round), 63,393 (v1.3.2), 7,328 from relatives, 63,082 second round | Summary, R1-M2 | submission/paper.tex | Methods "Assembly correction"; release_v1.3.2/README.md "Numbers" and changes/changes.tsv (washu_v131 on moosefs) |
 | 33 ends, groups 23/4/3/3, 8 controls | Tags, R1-M8 | user facts 2026-12-03, paper_prep/_brainstorming/wrong_ends/groups.tsv | 33 rows in four error groups, 8 rows "Controls: correct joins, N run crossed by reads" |
 | 419 targets, 22 to 1 | R1-M8 | response/notes/mash_vs_alignment_phrs_communities.md | 27 "reran wfmash with `-F 0.01` for the 419 X and Y p-arm targets ... Xp PHRs within 50 kb go from 22 to 1" |
 | 18,794 windows | R1-M1, R1-m12 | submission/paper.tex | 441 "the 18,794 telomere-anchored windows" |
@@ -1215,18 +1219,18 @@ Line numbers refer to the files as of 2026-12-11.
 | 30 events | R1-M1 base-level | response/02_letter_draft_v1.md | 89 |
 | 7 of 18 | R1-M1 base-level | response/02_letter_draft_v1.md | 92 |
 | 63,011 bp, 60,307 bp, 10,434 bp | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
-| QV 56.82-60.82, 57.17-60.89, 752,530 to 689,068 | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
+| QV 56.82-60.82, 57.22-60.93, 752,530 to 640,519 | R1-M2 | submission/paper.tex | Methods "Assembly correction"; release_v1.3.2/tables/qv.tsv |
 | 2 Mb pieces, 18:18, 2 kb windows | R1-M2 | submission/paper.tex | 1402-1409, 1438 |
 | 10 kb, 0.95 runs | R1-M2 | submission/paper.tex | 1459 "runs of at least 10 kb with mean identity at least 0.95" |
-| PAR1 138 kb, 18 runs 346 kb | R1-M2, R5-L229 | submission/paper.tex | 572 |
-| 8 runs 170 kb, 27 runs 454 kb | R1-M2, R5-L229 | submission/paper.tex | 574-576 |
-| 54 of 58, 0.931, 0.836-0.973, 0.868, 0.862-0.897, p = 0.0011 | R1-M2 | submission/paper.tex | 1477-1490 |
+| PAR1 138 kb, 20 runs 348 kb | R1-M2, R5-L229 | submission/paper.tex | Results "Direct test"; washu_v131/v132/stats/paper_numbers.tsv |
+| 8 runs 190 kb, 20 runs 358 kb | R1-M2, R5-L229 | submission/paper.tex | Results "Direct test"; washu_v131/v132/stats/paper_numbers.tsv |
+| 50 of 51, 0.980, 0.897-0.997, 0.906, 0.902-0.941, p = 0.0011; first round 58, 54, 0.931, 0.868 | R1-M2 | submission/paper.tex | Methods "Pedigree runs and Leiden communities"; washu_v131/{v132,p1}/stats/pedigree_runs.summary.tsv |
 | ~150 kb, 100% 21-mers, 60 kb | R1-M2 | submission/paper.tex | 539-545 |
 | threshold 48, 1.0000, 48 vs 1 sites | R1-M2 | submission/paper.tex | 567 |
 | dice 1.0000, 0.9985, 0.9918, no alignment, last 3 Mb | R1-M2 | submission/paper.tex | 1678-1688 |
 | 0.15% (graph dice) | R1-M2 | submission/paper.tex | 556 |
 | 20 kb tract | R1-M2 | submission/paper.tex | 525 |
-| permuted pairs 13 (218 kb), 9 (134 kb), 0; 198 and 204 acrocentric | R1-M2 | washu_v131/p1/perm/<pair>/runs/*.whole_genome_ribbon_runs.tsv | other_nonacro + chr9_chr3_candidate (perm_post 2972734) |
+| permuted pairs 13 (226 kb), 9 (134 kb), 0; 189 and 198 acrocentric; chr9q 0.9894, chr3q 0.9922 | R1-M2 | washu_v131/v132/perm/<pair>/runs/*.whole_genome_ribbon_runs.tsv | other_nonacro + chr9_chr3_candidate (v132_perm_post) |
 | 197, 206, 47, 9 acrocentric runs | R1-M2 | response/02_letter_draft_v1.md | 159 |
 | 5 runs, 136.19-136.20 Mb, 0.928-0.996, 0.9975, 0.999, 0.9995 | R1-M2 | response/02_letter_draft_v1.md | 160 |
 | 1,000 bp, 20 kb anchor | R1-M2 | release_v1.3.1-patch1/corrections/corrections.tsv | row fix:end_replace |
@@ -1286,7 +1290,7 @@ Line numbers refer to the files as of 2026-12-11.
 | nine references | R1-M10 | response/POINT_BY_POINT.md at 4c9d5af (file removed 2026-12-12) | 40 "9 references added" |
 | 465 assemblies | R1-m2, R3-M1 | submission/paper.tex | 136 |
 | 232 individuals | R1-M2 | submission/paper.tex | 129 |
-| version 1.3.1 assemblies | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
+| version 1.3.1 assemblies, v1.3.2 | R1-M2 | submission/paper.tex | Methods "Assembly correction" |
 | `-F 0.01` rerun on all targets | Tags, R1-M8 | user facts 2026-12-03 | wfmash rerun with `-F 0.01` on all targets |
 | ~2.7 Mb PAR1 | R1-m8 | PEER_REVIEW.md | 87 (referee's number) |
 | five alignments, two chromosomes | R1-m4, R1-M8 | submission/paper.tex | 169-170, 909-913 |
@@ -1307,7 +1311,7 @@ Line numbers refer to the files as of 2026-12-11.
 | simple Mantel 0.655 HG002 Hi-C, 0.483 Pore-C | R1-m7 | submission/paper.tex | 381 (partial Mantel, values before control) |
 | 92 kb (chrX 10,000-102,000), 46 kb (106,000-152,000) | R1-m8 | response/02_letter_draft_v1.md | 182 |
 | 18 kb, 10 kb interior runs, 131.0 Mb | R1-m8 | submission/paper.tex | 1479-1482 |
-| 4 of 58, 1,146 kb | R1-m8 | submission/paper.tex | 1477-1479 ("four exceptions"); the 48 kb is the sum 18 + 10 + 10 + 10 kb of the four runs at 1479-1482 |
+| 1 of 51, 10 kb of 1,044 kb | R1-m8 | submission/paper.tex | Methods "Pedigree runs and Leiden communities" ("The one exception"); washu_v131/v132/stats/pedigree_runs.log |
 | F_ST 0.10-0.13, -0.03 to +0.28, 0.11-0.15, 0.90-1.15, -0.004 to +0.04, 0.03-0.10, five blocks, 231 individuals, 35.4 M SNVs | R1-m11 | popgen_final33/fst/freq754_231x.matched_hprcv2.tsv + genomewide_hprcv2.tsv (moosefs) | 2026-12-09 |
 | +0.03 to +0.23, r = +0.86, P = 0.06, PAR1 0.90-1.12 | R1-m11 | popgen_final33/fst/freq754_231x.blocks.tsv + freq754_231x.log (moosefs), response/notes/popgen_final_set_chrXp.md | 2026-12-09 |
 | 41 arms, 105 kb median per superpopulation | R1-m11 | response/notes/D1_superpopulation_descriptives.md | 77-78 |

@@ -1,11 +1,11 @@
 # Supporting material
 
-`Fig5_pedigree_runs.tsv` lists the 82 drawn non-homologous runs of the three WashU transmissions
-(father to daughter, mother to daughter, daughter to granddaughter), scanned on the assemblies we
-corrected with each person's own reads. It is written by
+`Fig5_pedigree_runs.tsv` lists the 51 drawn non-homologous runs of the three WashU transmissions
+(father to daughter, mother to daughter, daughter to granddaughter), scanned on the WashU assemblies v1.3.2
+that we corrected with each person's own long and short reads (Extended Data Fig. 6). It is written by
 `scripts/pedigree/fig5_v131_check/pedigree_run_stats.py` from the runs of `fig5_runs.sh`.
 Columns: transmission, run, category, query and donor intervals (0-based, end excluded, in the
-corrected assemblies), length, query and donor arm and Leiden community, whether both arms share a
+corrected assemblies), length, query and donor arm and Leiden community (754-seed partition), whether both arms share a
 community, mean same-chromosome and non-homologous identity, and Merqury error k-mers observed and
 expected in the query and donor intervals.
 

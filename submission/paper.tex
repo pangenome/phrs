@@ -552,11 +552,10 @@ diagnostic sites against 1 for chr1p (Methods).
 
 Neither run remains when we repeat the whole-genome comparison on the assemblies of all four
 individuals corrected with their own reads (Methods). From father to daughter the only runs between
-non-homologous chromosomes are PAR1 (138\,kb) and acrocentric short arms (18 runs, 346\,kb), and
-three thin runs between acrocentric short arms and the interior of chr1 or chr3 (Extended Data
-Fig.~\ref{fig:ed6}C). From mother to daughter (8 runs, 170\,kb) every such run touches an acrocentric
-short arm, seven of them join two short arms and one joins a short arm to the chr3 centromere region.
-From daughter to granddaughter (27 runs, 454\,kb) every run joins two acrocentric short arms.
+non-homologous chromosomes are PAR1 (138\,kb) and acrocentric short arms (20 runs, 348\,kb), and
+one thin run of 10\,kb between an acrocentric short arm and the interior of chr1 (Extended Data
+Fig.~\ref{fig:ed6}C). From mother to daughter (8 runs, 190\,kb) and from daughter to granddaughter
+(20 runs, 358\,kb) every run joins two acrocentric short arms.
 
 We conclude that this pedigree contains \textbf{no evidence of exchange between non-homologous ends
 outside the acrocentric short arms and the pseudoautosomal regions}. Within those two compartments such sharing
@@ -1349,7 +1348,7 @@ and the published arm-level Mantel values to the fourth decimal
 \subsection*{Pedigree direct-alignment windows}
 
 \emph{Assembly correction.} Before the comparisons we corrected the version 1.3.1 assemblies of all
-four individuals, each with that individual's own reads only. We flagged 10\,kb bins where the
+four individuals, in a first round with each individual's own reads only. We flagged 10\,kb bins where the
 individual's HiFi depth fell to at most a quarter of the contig median, or where the HiFi reads
 carried at least three single-nucleotide differences at depth at least 3 (1,571 regions in the four
 individuals). For each region we reassembled the region $\pm$400\,kb with hifiasm 0.25.0 from
@@ -1365,9 +1364,27 @@ polished it with his HiFi reads, and we removed a 10,434\,bp tail without telome
 the telomere of the daughter's maternal chr22q. We then searched every difference, with 100\,bp on
 each side, in the released assemblies of the relatives, and put the released sequence back at 110
 differences that only the released version of the relatives carried and that raised the individual's
-Merqury error k-mers. In total we made 311 changes (309 reassembled pieces and the two end fixes).
-The Merqury quality value rose in all eight haplotypes (range 56.82--60.82 before, 57.17--60.89
-after) and the assembly 21-mers absent from the Illumina reads fell from 752,530 to 689,068. One
+Merqury error k-mers. This first round made 311 changes (309 reassembled pieces and the two end fixes).
+We then corrected the assemblies a second time with all the short and long reads of each individual
+(Illumina and Element from the cell line, Illumina from blood, HiFi from blood and ONT duplex). We aligned
+every read set to each haplotype and called variants with Parabricks 4.7.1 DeepVariant. We changed the
+assembly where Illumina and Element both called the same homozygous allele (PASS, genotype quality at
+least 20, depth at least 20 and below twice the median, outside the immunoglobulin, T-cell receptor and
+HLA loci) and the blood Illumina reads, or the blood Illumina and the long reads, confirmed it, and kept
+the assembly where at least 90\% of the long reads carried the assembly base. We gave repeat lengths at
+sites with two short-read alleles, and at heterozygous sites of the two children, from the Element read
+lengths and, in the two children, from the copy inherited from a parent (7,004 changes), set 1--2\,bp
+repeat lengths that the short reads called but the low-depth blood reads did not confirm from relatives
+whose own assembly and Element reads carry the new length (324 changes), added changes that HiFi and ONT both called and that did not raise
+the Merqury error k-mers, applied a short-read change in sequence with fewer than 90\% of Element bases
+at mapping quality 20 only when a long-read call supported it, and replaced four regions dense in error
+k-mers (20 to 235\,kb) with local reassemblies (hifiasm 0.25.0 \texttt{-{}-ul}, Flye) that the
+individual's HiFi and ONT reads fit better. We repeated the calls on the corrected sequence until no
+correctable candidate was left. With the first round included we made 63,393 changes (release v1.3.2).
+Only the 7,328 repeat-length changes used data of relatives, and none of the 63,082 changes of the
+second round lies within 2\,kb of a run of the scans on the first-round or the second-round assemblies (below).
+The Merqury quality value rose in all eight haplotypes (range 56.82--60.82 in v1.3.1, 57.22--60.93 in
+v1.3.2) and the assembly 21-mers absent from the Illumina reads fell from 752,530 to 640,519. One
 script rebuilds each corrected assembly from the released one.
 
 For each transmission (Extended Data Fig.~\ref{fig:ed6}C) we aligned one child haplotype
@@ -1379,8 +1396,8 @@ grandmother) with
 sweepga 0.1.1~\cite{sweepga} (commit 02e7ed0d, with its bundled FastGA, frequency threshold 32,
 many-to-many mappings, no scaffold jumps) and returned every alignment to chromosome coordinates.
 When sweepga's conversion to PAF failed on a group, we reran the same FastGA call and converted its
-output with ALNtoPAF on one thread, which gave output identical to sweepga's on a group where both ran (180,083
-of 180,083 lines). We filtered to 18:18 mapping classes and summarized the
+output with ALNtoPAF on one thread, which gave output identical to sweepga's on a group where both ran (180,184
+of 180,184 lines). We filtered to 18:18 mapping classes and summarized the
 query in non-overlapping 2 kb windows, excluding centromeric windows, windows
 without alignment support, and windows with inter-chromosomal alignment depth
 above 100. For each retained window we computed impg 0.4.1 (commit 3485adf) similarity and kept
@@ -1399,8 +1416,7 @@ the released assemblies we scanned thresholds 32, 48, 64, 96, 128, 192 and 255. 
 identity 1.0000; the chr9q/chr3q candidate survives 32 and 48 but disappears by 96. Neither call is
 invariant to the parameter that was chosen for tractability, which is why the alignment identity alone is
 not used as evidence in this paper. Second, the assembly check: we corrected all four assemblies with each
-individual's own reads, without any data from the other pedigree members (above), and rescanned every
-transmission on the corrected assemblies.
+individual's own reads (above), and rescanned every transmission on the corrected assemblies.
 
 \emph{Competitive similarity test.} Because a call can be lost or created simply by which candidates reach
 the aligner, the definitive test offers all candidate ends simultaneously. We took the terminal 200\,kb of
@@ -1448,20 +1464,23 @@ whereas PAN028's father is not, so her paternal copy is excluded from the analys
 
 \emph{Pedigree runs and Leiden communities.} We assigned each end of a drawn run to a chromosome arm by
 its position relative to the active centromeric HOR arrays of its own contig (release annotation), and
-each arm to its Leiden community. Of the 58 runs of the three transmissions (1,146\,kb), 54 join arms of
-the same community (0.931, Wilson 95\% CI 0.836--0.973): the 52 runs between acrocentric short arms and
-the two PAR1 runs. The four exceptions join interior sequence to acrocentric short arms, three in the
-chr3 centromere region (18\,kb between two active HOR arrays of the daughter's paternal chr3, and two
-runs of 10\,kb to the chr3 centromere region of her father and of her mother) and one in the chr1q
-pericentromeric region at 131.0\,Mb (10\,kb). The number of runs between acrocentric short arms
-depends on which alignments FastGA returns among these near-identical arms. In the 1,529 windows of
+each arm to its Leiden community. Of the 51 runs of the three transmissions (1,044\,kb), 50 join arms of
+the same community (0.980, Wilson 95\% CI 0.897--0.997): the 48 runs between acrocentric short arms and
+the two PAR1 runs. The one exception joins the chr1q pericentromeric region of the daughter's paternal
+chr1 at 131.0\,Mb (10\,kb) to her father's chr22p. The number of runs between acrocentric short arms
+depends on which alignments FastGA returns among these near-identical arms. The scan on the first-round
+assemblies called 58 runs (1,146\,kb, 54 within one community). Of its runs, 12 are absent from the
+scan on the second-round assemblies (9 between two acrocentric short arms and 3 from a short arm to a
+chr3 centromere region), and 3 runs between short arms are new, with no second-round change within
+2\,kb of any of the 15. In the 1,529 windows of
 the daughter's paternal chr21p between 4.59 and 7.68\,Mb the corrected scan finds her father's chr21
-in every window (dice at least 0.9999 in 1,515), and no non-homologous match is closer. The same scan
-on the released assemblies, in which both chr21 sequences are identical to the corrected ones, finds
+in every window (dice at least 0.9999 in 1,514), and no non-homologous match is closer. The same scan
+on the released assemblies, which are identical to the corrected ones in these windows of her chr21 and
+in the matching regions of her father's two chr21 copies, finds
 his chr21 in 1,340 of these windows and calls 6 runs (102\,kb) from this arm to his chr13p. Because the expected within-community fraction depends on how runs fall on arms,
 we compared it with a null that permutes the donor arms over all runs and so keeps the per-arm run
-counts on both sides (10,000 permutations). The null fraction has mean 0.868 (95\% interval
-0.862--0.897), and 10 of the 10,000 permutations reach the observed fraction ($p = 0.0011$).
+counts on both sides (10,000 permutations). The null fraction has mean 0.906 (95\% interval
+0.902--0.941), and 10 of the 10,000 permutations reach the observed fraction ($p = 0.0011$).
 
 \emph{Statistical controls for the clustering statistics.} The arm-level
 tree was assessed with a character-level bootstrap: 1,000 replicates resampling the 15,089
@@ -1475,16 +1494,16 @@ intervals.
 
 \emph{Assembly quality of the runs.} Besides the read-based correction of all four assemblies, we
 counted Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads) inside each
-run, on the transmitted haplotype and on the donor haplotype. Outside PAR1 the 56 runs carry no such
-k-mer on either side, against 27.1 and 25.8 expected from each haplotype's genome-wide rate. The two
-PAR1 runs carry 26 and 91 (2.4 and 4.5 expected).
+run, on the transmitted haplotype and on the donor haplotype. Outside PAR1 the 49 runs carry no such
+k-mer on either side, against 19.0 and 23.4 expected from each haplotype's genome-wide rate. The two
+PAR1 runs carry 26 and 91 (2.3 and 4.3 expected).
 
 \emph{How each retained call is supported.} PAR1 is an obligate exchange and serves as the positive
 control. Across 138\,kb in two runs the daughter's paternal Xp matches her father's Yp at mean identity
-0.99960 and 0.99992, and his Xp at 0.900 and 0.877. We do not retain the chr9q/chr3q terminus, because
+0.99960 and 0.99992, and his Xp at 0.901 and 0.877. We do not retain the chr9q/chr3q terminus, because
 it disappears once we correct the father's chr9q haplotype 2 (Extended Data Fig.~\ref{fig:ed6}C). The
 acrocentric runs recur across the short arms: the 11 transmitted acrocentric short arms with runs carry
-1 to 14 runs each, from 1 to 4 donor short arms. Every run, with its arms, communities, identities and
+1 to 11 runs each, from 1 to 4 donor short arms. Every run, with its arms, communities, identities and
 Merqury counts, is listed in \texttt{supporting\_material/Fig5\_pedigree\_runs.tsv}.
 
 \subsection*{Data availability}
@@ -1508,9 +1527,11 @@ The B6 and CAST T2T assemblies are in ENA BioProject PRJEB47108 (GCA\_964188535
 and GCA\_964188545) \cite{Francis2025}, and the WashU three-generation T2T
 pedigree assemblies are at \url{https://github.com/biomonika/washu-pedigree}
 \cite{Cechova2025}. Every change we made to
-them, with its coordinates in the released and the corrected assemblies and the read support, is listed in
-\texttt{scripts/pedigree/fig5\_v131\_check/results/corrected\_release} of the code repository, together with
-the script that rebuilds the corrected assemblies from the released ones.
+them is a record of a VCF file per haplotype on the released coordinates (release v1.3.2, 63,393
+changes, shared with the authors of the pedigree assemblies), and the scripts that make the corrected
+assemblies from the released ones and the reads (\texttt{run\_v132.sh}) and write the VCF, chain and
+change tables (\texttt{make\_v132\_package.sh}) are in \texttt{scripts/pedigree/fig5\_v131\_check} of the
+code repository.
 
 \subsection*{Code availability}
 
@@ -1660,10 +1681,9 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     the pink ribbon marks PAR1, which is obligate. On the corrected assemblies the
     daughter's paternal chr9q matches her father's chr9q at dice 1.0000 across the tract
     and his chr3q comes second (0.9985). No chr9q/chr3q or chr1p/chr5q run remains, so PAR1
-    is the only exchange outside the acrocentric short arms. Three thin runs join interior
-    sequence to acrocentric short arms: the daughter's chr3 (96.79--96.80\,Mb, 18\,kb) and chr1
-    (131.02--131.03\,Mb, 10\,kb) to her father's chr21p and chr22p, and her chr15p to his chr3
-    centromere region (99.41--99.42\,Mb, 10\,kb). None lies at a chromosome end.}
+    is the only exchange outside the acrocentric short arms. One thin run joins interior
+    sequence to an acrocentric short arm: the daughter's chr1 (131.02--131.03\,Mb, 10\,kb) to her
+    father's chr22p. It does not lie at a chromosome end.}
   \label{fig:ed6}
 \end{figure}
 

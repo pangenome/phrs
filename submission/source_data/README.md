@@ -20,7 +20,7 @@ Run every script from the repo root. Each script logs its inputs and rows kept a
 | `Source_Data_ED8.xlsx` | ED8a-c (browser window, PHR interval, partner chromosomes and UCSC position of each screenshot) | `submission/scripts/source_data/make_source_data_ed8.py` |
 
 ED6A is the pedigree drawing and has no data. The grey same-chromosome chains of ED6C come from
-`data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz`.
+`data/fig5_v132_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz` (WashU v1.3.2, job 2994224).
 
 Inputs outside the repo are on `/moosefs` and are read with `--json`. We built the sheets on 2026-12-11 from local copies with these sha256 checksums:
 
