@@ -2,8 +2,8 @@
 """16:9 images of the v1.3.2 corrections of the WashU pedigree assemblies (same style as plot_patch1.py).
 
 usage: plot_v132.py PACKAGE_DIR OUT_DIR
-PACKAGE_DIR = release_v1.3.2: tables/qv.tsv (Merqury v1.3.1, v1.3.1-patch1, v1.3.2), changes/changes.tsv, original_contig_lengths.tsv.
-out: OUT_DIR/2_quality.png (QV per haplotype, three versions), OUT_DIR/where_we_corrected_v1.3.2.png (changes per 1 Mb on the v1.3.1
+PACKAGE_DIR = release_v1.3.2: tables/qv.tsv (Merqury v1.3.1, v1.3.2), changes/changes.tsv, original_contig_lengths.tsv.
+out: OUT_DIR/2_quality.png (QV per haplotype, v1.3.1 and v1.3.2), OUT_DIR/where_we_corrected_v1.3.2.png (changes per 1 Mb on the v1.3.1
 coordinates, structural changes > 50 bp and reassembled regions marked); 13.33 x 7.5 in, 200 dpi. Changes inside a reassembled region
 (no v1.3.1 position) are drawn as that region.
 """
@@ -30,17 +30,17 @@ haps = [(sm, h) for sm, _ in PEOPLE for h in ("1", "2")]
 fig = plt.figure(figsize=(W, H)); title(fig, "Base accuracy goes up in all 8 haplotypes (v1.3.2)", "merqury QV from Illumina 21-mers (k-mers in the assembly but not in the reads), +1 QV = 21% fewer errors")
 ax = fig.add_axes([0.22, 0.14, 0.36, 0.66]); tr = mtr.blended_transform_factory(ax.transAxes, ax.transData)
 for i, (sm, h) in enumerate(haps):
-    y = len(haps) - 1 - i; (a_, ka), (p_, kp), (b_, kb) = (q[(sm, h, v)] for v in ("v1.3.1", "v1.3.1-patch1", "v1.3.2"))
-    ax.plot([min(a_, p_, b_), max(a_, p_, b_)], [y, y], color=GRID, lw=3, solid_capstyle="round", zorder=1)
-    ax.scatter([a_], [y], s=70, fc="white", ec=GRAY, lw=2, zorder=2); ax.scatter([p_], [y], s=70, color=LBLUE, ec="white", lw=1.5, zorder=3)
+    y = len(haps) - 1 - i; (a_, ka), (b_, kb) = (q[(sm, h, v)] for v in ("v1.3.1", "v1.3.2"))
+    ax.plot([min(a_, b_), max(a_, b_)], [y, y], color=GRID, lw=3, solid_capstyle="round", zorder=1)
+    ax.scatter([a_], [y], s=70, fc="white", ec=GRAY, lw=2, zorder=2);
     ax.scatter([b_], [y], s=80, color=BLUE, ec="white", lw=1.5, zorder=4)
-    ax.text(1.03, y, f"{a_:.2f} → {p_:.2f} → {b_:.2f}   {ka:,} → {kb:,} ({100 * (kb - ka) / ka:+.1f}%)", transform=tr, va="center", ha="left", fontsize=11, color=INK2)
-ax.text(1.03, len(haps) - 0.4, "QV v1.3.1 → patch1 → v1.3.2   error k-mers v1.3.1 → v1.3.2", transform=tr, ha="left", fontsize=10.5, color=INK2)
+    ax.text(1.03, y, f"{a_:.2f} → {b_:.2f}   {ka:,} → {kb:,} ({100 * (kb - ka) / ka:+.1f}%)", transform=tr, va="center", ha="left", fontsize=11, color=INK2)
+ax.text(1.03, len(haps) - 0.4, "QV v1.3.1 → v1.3.2   error k-mers v1.3.1 → v1.3.2", transform=tr, ha="left", fontsize=10.5, color=INK2)
 ax.set_yticks(range(len(haps))); ax.set_yticklabels([f"{sm} ({dict(PEOPLE)[sm]}) h{h}" for sm, h in haps][::-1], fontsize=11)
 ax.tick_params(axis="y", length=0); ax.set_xlim(56.5, 61.2); ax.set_xlabel("QV"); ax.grid(axis="x", color=GRID, lw=0.8); ax.set_axisbelow(True)
 for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
-fig.legend(handles=[plt.scatter([], [], s=70, fc="white", ec=GRAY, lw=2, label="v1.3.1 release"), plt.scatter([], [], s=70, color=LBLUE, label="v1.3.1-patch1"),
-                    plt.scatter([], [], s=80, color=BLUE, label="v1.3.2")], loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.0), frameon=False, fontsize=12)
+fig.legend(handles=[plt.scatter([], [], s=70, fc="white", ec=GRAY, lw=2, label="v1.3.1 release"),
+                    plt.scatter([], [], s=80, color=BLUE, label="v1.3.2")], loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0), frameon=False, fontsize=12)
 save(fig, "2_quality.png")
 # where
 lens = collections.defaultdict(dict)

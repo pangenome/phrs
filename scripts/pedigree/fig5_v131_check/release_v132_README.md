@@ -1,7 +1,7 @@
 # WashU pedigree assemblies v1.3.2
 
-We corrected the released v1.3.1 assemblies of the four sequenced members of the WashU pedigree a second time, now with all the reads of every person: short reads (Illumina and Element from the cell line, Illumina from blood) and long reads (PacBio HiFi from blood, ONT duplex).
-v1.3.2 contains all the changes of v1.3.1-patch1.
+We corrected the released v1.3.1 assemblies of the four sequenced members of the WashU pedigree with all the reads of every person: short reads (Illumina and Element from the cell line, Illumina from blood) and long reads (PacBio HiFi from blood, ONT duplex).
+We aligned all reads to v1.3.1, reassembled some regions from the long reads and corrected others with DeepVariant calls.
 
 | sample | relationship |
 |---|---|
@@ -14,6 +14,8 @@ Haplotype 1 and 2 keep the names and contig order of the release (`SAMPLE#1`, `S
 VCF positions are 1-based on the released v1.3.1 assemblies.
 
 ## What we changed
+
+**Local reassemblies from long reads (`local_reassembly`).** We flagged 10 kb bins where the person's HiFi depth fell to at most a quarter of the contig median, or where the HiFi reads carried at least three single-nucleotide differences at depth at least 3 (1,571 regions in the four people). We reassembled each region +-400 kb with hifiasm 0.25.0 from the person's HiFi reads, ONT reads or both, and applied a replacement only when more of the person's HiFi reads and more of their ONT reads aligned better to it, and only when it did not raise the Merqury error k-mers (Illumina) within 1 kb. We polished the replaced pieces with the person's HiFi reads. We fixed two chromosome ends: the last 63,011 bp of PAN011 haplotype 2 chr9q, replaced with 60,307 bp assembled from his HiFi reads, and a 10,434 bp tail without telomeric repeats beyond the telomere of PAN027 haplotype 1 chr22q, removed. We put the released sequence back at 110 differences that only the released assemblies of the relatives carried and that raised the person's Merqury error k-mers. These make 311 changes.
 
 We aligned each read set of a person to each of the person's haplotypes and called variants with Parabricks 4.7.1 DeepVariant.
 A candidate is a position where the assembly carries a base that the person's reads do not carry.
@@ -32,7 +34,7 @@ A candidate is a position where the assembly carries a base that the person's re
 
 **5. Guards.**
 - Paralog guard: in sequence where fewer than 90% of the Element bases within 50 bp have MAPQ >= 20, we applied a short-read change only when HiFi or ONT DeepVariant supports it and neither calls the opposite.
-- patch1 wins: we dropped any other change within 50 bp of a patch1 change.
+- We dropped any other change within 50 bp of a `local_reassembly` change.
 - Two changes whose REF spans overlap were both dropped.
 
 **6. Four local reassemblies.** We reassembled regions dense in Merqury error k-mers from the person's HiFi and ONT reads (hifiasm 0.25.0 `--ul`, Flye) and replaced a region only when the person's HiFi and ONT reads aligned better to the new sequence and the Illumina error k-mers fell.
@@ -53,7 +55,7 @@ A candidate is a position where the assembly carries a base that the person's re
 
 ## Numbers
 
-| sample | short rule | multi | het_phased | long_both | patch1 | reassembly | round 2 | round 3 | round 4 | all |
+| sample | short rule | multi | het_phased | long_both | local_reassembly | reassembly | round 2 | round 3 | round 4 | all |
 |---|---|---|---|---|---|---|---|---|---|---|
 | PAN010 | 1,009 | 9,377 | 0 | 156 | 90 | 1 | 2 | 22 | 43 | 10,700 |
 | PAN011 | 2,963 | 21,940 | 0 | 150 | 88 | 1 | 10 | 34 | 205 | 25,391 |
@@ -61,21 +63,21 @@ A candidate is a position where the assembly carries a base that the person's re
 | PAN028 | 2,166 | 14,574 | 6,472 | 433 | 88 | 2 | 10 | 49 | 66 | 23,860 |
 | all | 6,446 | 48,088 | 7,004 | 1,081 | 311 | 4 | 23 | 112 | 324 | 63,393 |
 
-Changes as listed in `changes/changes.tsv` (status `applied`, a patch1 change groups its records). 155 more changes of the full build lie inside reassembled regions (152 in the two PAN028#2 regions, 3 in PAN010#2 chr19) and are replaced by them.
-Merqury QV (k = 21, the person's own Illumina reads) rose in all 8 haplotypes over v1.3.1-patch1.
+Changes as listed in `changes/changes.tsv` (status `applied`, a `local_reassembly` change groups its records). 155 more changes of the full build lie inside reassembled regions (152 in the two PAN028#2 regions, 3 in PAN010#2 chr19) and are replaced by them.
+Merqury QV (k = 21, the person's own Illumina reads) rose in all 8 haplotypes over v1.3.1.
 
-| sample | hap | QV v1.3.1 | QV v1.3.1-patch1 | QV v1.3.2 | error k-mers v1.3.1 | v1.3.1-patch1 | v1.3.2 |
-|---|---|---|---|---|---|---|---|
-| PAN010 | 1 | 56.8222 | 57.1689 | 57.2218 | 131,818 | 121,702 | 120,229 |
-| PAN010 | 2 | 57.5283 | 57.5644 | 57.6214 | 112,530 | 111,598 | 110,142 |
-| PAN011 | 1 | 59.4083 | 59.6962 | 59.8057 | 72,810 | 68,140 | 66,443 |
-| PAN011 | 2 | 57.6663 | 58.1285 | 58.2522 | 104,882 | 94,293 | 91,645 |
-| PAN027 | 1 | 59.6687 | 60.1302 | 60.1601 | 68,406 | 61,510 | 61,088 |
-| PAN027 | 2 | 60.8181 | 60.8944 | 60.9347 | 52,626 | 51,710 | 51,232 |
-| PAN028 | 1 | 58.5194 | 59.9596 | 60.1320 | 89,281 | 64,082 | 61,589 |
-| PAN028 | 2 | 57.2298 | 57.3822 | 59.0986 | 120,177 | 116,033 | 78,151 |
+| sample | hap | QV v1.3.1 | QV v1.3.2 | error k-mers v1.3.1 | v1.3.2 |
+|---|---|---|---|---|---|
+| PAN010 | 1 | 56.8222 | 57.2218 | 131,818 | 120,229 |
+| PAN010 | 2 | 57.5283 | 57.6214 | 112,530 | 110,142 |
+| PAN011 | 1 | 59.4083 | 59.8057 | 72,810 | 66,443 |
+| PAN011 | 2 | 57.6663 | 58.2522 | 104,882 | 91,645 |
+| PAN027 | 1 | 59.6687 | 60.1601 | 68,406 | 61,088 |
+| PAN027 | 2 | 60.8181 | 60.9347 | 52,626 | 51,232 |
+| PAN028 | 1 | 58.5194 | 60.1320 | 89,281 | 61,589 |
+| PAN028 | 2 | 57.2298 | 59.0986 | 120,177 | 78,151 |
 
-The QV above uses the Illumina reads of the cell line, as in v1.3.1-patch1. `tables/qv_by_read_source.tsv` gives the QV from each other short-read set of the same person: Element reads of the cell line, Illumina reads of blood, and all short reads together. With every one of the four read sets, v1.3.2 has fewer error k-mers than v1.3.1-patch1 and v1.3.1-patch1 fewer than v1.3.1, in all 8 haplotypes. The four QVs measure different things and are not comparable with each other. The blood reads have a median depth of 7-10, so many correct k-mers are missing from them and their QV is 33.7-45.2. Element reads give a lower QV than Illumina (51.7-53.8 against 56.8-60.9) because their depth falls with GC content: in PAN010 h1 (1 kb windows of v1.3.1), Element depth is 0.55 of its median at GC >= 70% while Illumina stays between 0.95 and 1.06 at every GC level, and 66% of the error k-mers found only with Element lie in windows where Element depth is low and Illumina depth is not. All short reads together give the highest QV (59.4-68.5) because a k-mer missing from one read set is often present in another, but read errors in the larger set can also match assembly errors and hide them, so we do not use it as the main value.
+The QV above uses the Illumina reads of the cell line. `tables/qv_by_read_source.tsv` gives the QV from each other short-read set of the same person: Element reads of the cell line, Illumina reads of blood, and all short reads together. With every one of the four read sets, v1.3.2 has fewer error k-mers than v1.3.1 in all 8 haplotypes. The four QVs measure different things and are not comparable with each other. The blood reads have a median depth of 7-10, so many correct k-mers are missing from them and their QV is 33.7-45.2. Element reads give a lower QV than Illumina (51.7-53.8 against 56.8-60.9) because their depth falls with GC content: in PAN010 h1 (1 kb windows of v1.3.1), Element depth is 0.55 of its median at GC >= 70% while Illumina stays between 0.95 and 1.06 at every GC level, and 66% of the error k-mers found only with Element lie in windows where Element depth is low and Illumina depth is not. All short reads together give the highest QV (59.4-68.5) because a k-mer missing from one read set is often present in another, but read errors in the larger set can also match assembly errors and hide them, so we do not use it as the main value.
 
 The number of N bases is unchanged in all 8 haplotypes (`tables/assembly_summary.tsv`).
 
@@ -87,10 +89,10 @@ The number of N bases is unchanged in all 8 haplotypes (`tables/assembly_summary
 - `vcf/SAMPLE.hapH.v1.3.1_to_v1.3.2.vcf.gz` (with .csi): every difference between v1.3.1 and v1.3.2 on the released coordinates, one haploid VCF per haplotype (71,392 records in all). REF is the released sequence, ALT the v1.3.2 sequence, INFO `SRC` the rule. A reassembled region is one record. Where a later change touches an earlier one, the two are one record with `SRC` joined by `+`. We checked that `bcftools consensus` of the released haplotype with this VCF gives the v1.3.2 FASTA, identical in all 23 contigs of all 8 haplotypes.
 - `chain/SAMPLE.hapH.v1.3.1_to_v1.3.2.chain`: UCSC chain from the released to the v1.3.2 coordinates (written by the same `bcftools consensus`), to lift annotations with liftOver or CrossMap.
 - `changes/changes.tsv`: one row per change (v1.3.1 and v1.3.2 coordinates, bp removed and inserted, source, class `small` or `structural` (> 50 bp), status). `changes.summary.tsv` counts them, `changes.structural.tsv` lists the 283 structural ones.
-- `tables/qv.tsv`: Merqury error k-mers and QV per haplotype for v1.3.1, v1.3.1-patch1 and v1.3.2.
+- `tables/qv.tsv`: Merqury error k-mers and QV per haplotype for v1.3.1 and v1.3.2.
 - `tables/qv_by_read_source.tsv`: error k-mers and QV per haplotype and version from each short-read set (Illumina cell line, Element cell line, Illumina blood, all short reads together).
-- `tables/assembly_summary.tsv`: contigs, bp and N bases per haplotype for the three versions.
-- `figures/2_quality.png`: QV per haplotype for v1.3.1, v1.3.1-patch1 and v1.3.2. `figures/where_we_corrected_v1.3.2.png`: where the changes are on the v1.3.1 coordinates. Both drawn by `plot_v132.py` from `tables/qv.tsv`, `changes/changes.tsv` and `original_contig_lengths.tsv`.
+- `tables/assembly_summary.tsv`: contigs, bp and N bases per haplotype for v1.3.1 and v1.3.2.
+- `figures/2_quality.png`: QV per haplotype for v1.3.1 and v1.3.2. `figures/where_we_corrected_v1.3.2.png`: where the changes are on the v1.3.1 coordinates. Both drawn by `plot_v132.py` from `tables/qv.tsv`, `changes/changes.tsv` and `original_contig_lengths.tsv`.
 - `for_collaborators/`: the VCF and chain files on the contig names of the downloaded v1.3.1 files (`SAMPLE_hapH.polished.v1.3.1.fasta`), the md5 of those files (`input_md5.tsv`) and the M5 of every contig of the consensus (`v132_M5.tsv`), checked equal to the assemblies of this folder.
 
 ## Reproducibility
