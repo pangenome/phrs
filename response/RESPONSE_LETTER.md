@@ -30,7 +30,7 @@ Figure numbers in our responses refer to the revised manuscript, and the quoted 
 
 - We tested concerted evolution directly, with the three tests Referee #1 proposed (allelic against paralogous divergence along the chromosome end, duplicon copy trees, and gene conversion), in a new Results section and in Fig. 4a-d.
 - We retracted both pedigree exchange candidates.
-  We corrected the assemblies of all four pedigree members with each person's own long and short reads (63,393 changes, release v1.3.2) and repeated the scan, which finds no exchange between non-homologous ends outside PAR1 and the acrocentric short arms.
+  We corrected the assemblies of all four pedigree members with each person's own long and short reads (63,394 changes, release v1.3.2) and repeated the scan, which finds no exchange between non-homologous ends outside PAR1 and the acrocentric short arms.
 - We simulated read placement errors from the matched assemblies, rebuilt Hi-C with uniquely mapped reads, controlled the contact association for six covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
   We now describe sequence-contact concordance as a gradient and not as a property exclusive to PHR sequence.
 - We tested the mouse stages with pair-level inference, clustered standard errors and a permutation null that keeps the arm-pair structure.
@@ -150,21 +150,15 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
 
 *What we did.*
 1. Assembly correction.
-   We corrected the version 1.3.1 assemblies of all four family members with each person's own short and long reads (Illumina and Element from the cell line, Illumina from blood, HiFi and ONT duplex), which gave version 1.3.2.
-   We aligned all reads to version 1.3.1, reassembled some regions from the long reads and corrected others with DeepVariant calls.
-   - We reassembled each region flagged by the HiFi reads with hifiasm from the person's reads.
-   - We applied a replacement only when more of the person's HiFi reads and more of their ONT reads supported it, and only when it did not raise the number of assembly 21-mers absent from the person's Illumina reads (Merqury).
-   - We polished the replaced pieces with the person's HiFi reads.
-   - We fixed two chromosome ends.
-     We replaced the last 63,011 bp of the chr9q haplotype 2 of PAN011 (grandfather) with 60,307 bp of a contig that we assembled from his HiFi reads alone.
-     We removed a 10,434 bp tail without telomeric repeats from the maternal chr22q of PAN027 (mother).
-
-   - We searched every difference in the released assemblies of the relatives and put the released sequence back at 110 differences that only the released version of the relatives carried and that raised the person's Merqury error k-mers.
-
-   - We called variants with DeepVariant on all read sets, did not apply a call within 50 bp of a reassembled change, reassembled four more regions dense in error k-mers, and repeated the calls on the corrected sequence until no correctable candidate was left.
-   - Only 7,328 repeat-length changes (1-2 bp) used data of relatives: in the two children the length of the copy inherited from a parent, and lengths that the low-depth blood reads did not confirm, taken from relatives whose own assembly and Element reads carry them.
-
-   We made 63,393 changes (release v1.3.2, shared with the authors of the pedigree assemblies).
+   We corrected the version 1.3.1 assemblies of all four family members with each person's own reads, which gave version 1.3.2.
+   We aligned all reads of each person (Illumina and Element short reads from the cell line, Illumina short reads from blood, PacBio HiFi and ONT duplex long reads from blood) to that person's version 1.3.1 assembly.
+   Where the long reads showed a local assembly problem, we reassembled the region from the person's HiFi and ONT reads and kept the new sequence only when more HiFi and more ONT reads aligned better to it and the Illumina error k-mers (Merqury) did not rise.
+   These reassemblies fixed two chromosome ends, the last 63 kb of the chr9q haplotype 2 of PAN011 (grandfather), which repeated his chr1p end, and a 10 kb tail without telomeric repeats on the maternal chr22q of PAN027 (mother).
+   Elsewhere we called variants with DeepVariant and changed the assembly where both cell-line short-read sets called the same homozygous allele and the blood reads or the long reads confirmed it, or where HiFi and ONT both called it.
+   In the two children we took repeat lengths at heterozygous sites from the copy inherited from a parent.
+   We repeated the calls on the corrected sequence until no correctable site was left.
+   We made 63,394 changes (release v1.3.2, shared with the authors of the pedigree assemblies).
+   We used data of relatives to decide 7,328 of them, all 1-2 bp repeat lengths, and to leave 133 further sites unchanged.
    The Merqury quality value rose in all eight haplotypes (56.82-60.82 in v1.3.1, 57.22-60.93 in v1.3.2), and the error k-mers fell from 752,530 to 640,519.
    One script rebuilds the corrected assemblies from the released ones, base for base.
    The list of changes, with coordinates and read support, is in the code repository (Data availability).
@@ -1192,7 +1186,7 @@ Line numbers refer to the files as of 2026-12-11.
 
 | number | point | file | quote or line range |
 |---|---|---|---|
-| 311 reassembled pieces and end fixes, 63,393 (v1.3.2), 7,328 from relatives | Summary, R1-M2 | submission/paper.tex | Methods "Assembly correction"; release_v1.3.2/README.md "Numbers" and changes/changes.tsv (washu_v131 on moosefs) |
+| 63,394 (v1.3.2), 7,328 from relatives, 133 left unchanged | Summary, R1-M2 | submission/paper.tex | Methods "Assembly correction"; release_v1.3.2/README.md "Numbers" and changes/changes.tsv (washu_v131 on moosefs) |
 | 33 ends, groups 23/4/3/3, 8 controls | Tags, R1-M8 | user facts 2026-12-03, paper_prep/_brainstorming/wrong_ends/groups.tsv | 33 rows in four error groups, 8 rows "Controls: correct joins, N run crossed by reads" |
 | 419 targets, 22 to 1 | R1-M8 | response/notes/mash_vs_alignment_phrs_communities.md | 27 "reran wfmash with `-F 0.01` for the 419 X and Y p-arm targets ... Xp PHRs within 50 kb go from 22 to 1" |
 | 18,794 windows | R1-M1, R1-m12 | submission/paper.tex | 441 "the 18,794 telomere-anchored windows" |
