@@ -151,6 +151,7 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
 *What we did.*
 1. Assembly correction.
    We corrected the version 1.3.1 assemblies of all four family members with each person's own short and long reads (Illumina and Element from the cell line, Illumina from blood, HiFi and ONT duplex), which gave version 1.3.2.
+   We aligned all reads to version 1.3.1, reassembled some regions from the long reads and corrected others with DeepVariant calls.
    - We reassembled each region flagged by the HiFi reads with hifiasm from the person's reads.
    - We applied a replacement only when more of the person's HiFi reads and more of their ONT reads supported it, and only when it did not raise the number of assembly 21-mers absent from the person's Illumina reads (Merqury).
    - We polished the replaced pieces with the person's HiFi reads.
@@ -160,7 +161,7 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
 
    - We searched every difference in the released assemblies of the relatives and put the released sequence back at 110 differences that only the released version of the relatives carried and that raised the person's Merqury error k-mers.
 
-   - We called variants with DeepVariant on all read sets aligned to version 1.3.1, reassembled four more regions dense in error k-mers, and repeated the calls on the corrected sequence until no correctable candidate was left.
+   - We called variants with DeepVariant on all read sets, did not apply a call within 50 bp of a reassembled change, reassembled four more regions dense in error k-mers, and repeated the calls on the corrected sequence until no correctable candidate was left.
    - Only 7,328 repeat-length changes (1-2 bp) used data of relatives: in the two children the length of the copy inherited from a parent, and lengths that the low-depth blood reads did not confirm, taken from relatives whose own assembly and Element reads carry them.
 
    We made 63,393 changes (release v1.3.2, shared with the authors of the pedigree assemblies).

@@ -1349,8 +1349,9 @@ and the published arm-level Mantel values to the fourth decimal
 
 \emph{Assembly correction.} Before the comparisons we corrected the version 1.3.1 assemblies of all
 four individuals with each individual's own short and long reads (Illumina and Element from the cell
-line, Illumina from blood, HiFi from blood and ONT duplex), which gave version 1.3.2. First, we
-reassembled regions that the long reads flagged. We flagged 10\,kb bins where the
+line, Illumina from blood, HiFi from blood and ONT duplex), which gave version 1.3.2. We aligned all
+reads to version 1.3.1, reassembled some regions from the long reads and corrected others with
+DeepVariant calls. To find regions to reassemble we flagged 10\,kb bins where the
 individual's HiFi depth fell to at most a quarter of the contig median, or where the HiFi reads
 carried at least three single-nucleotide differences at depth at least 3 (1,571 regions in the four
 individuals). For each region we reassembled the region $\pm$400\,kb with hifiasm 0.25.0 from
@@ -1366,9 +1367,9 @@ polished it with his HiFi reads, and we removed a 10,434\,bp tail without telome
 the telomere of the daughter's maternal chr22q. We then searched every difference, with 100\,bp on
 each side, in the released assemblies of the relatives, and put the released sequence back at 110
 differences that only the released version of the relatives carried and that raised the individual's
-Merqury error k-mers. This step made 311 changes (309 reassembled pieces and the two end fixes).
-Second, we aligned every read set to each haplotype of version 1.3.1 and called variants with
-Parabricks 4.7.1 DeepVariant. We changed the
+Merqury error k-mers. The reassembled regions and the two end fixes account for 311 changes. We
+called variants with Parabricks 4.7.1 DeepVariant on every read set and did not apply a call within
+50\,bp of these 311 changes. We changed the
 assembly where Illumina and Element both called the same homozygous allele (PASS, genotype quality at
 least 20, depth at least 20 and below twice the median, outside the immunoglobulin, T-cell receptor and
 HLA loci) and the blood Illumina reads, or the blood Illumina and the long reads, confirmed it, and kept

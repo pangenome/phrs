@@ -27,12 +27,12 @@ v1.3.2 corrects base errors and small insertions and deletions in the v1.3.1 ass
 We ran this for all 8 haplotypes with bcftools 1.21 and checked every contig against the length and M5 (md5 of the upper-case sequence, as `samtools dict` writes it) in `v132_M5.tsv`.
 
 Files, one per haplotype:
-- `SAMPLE_hapH.v1.3.1_to_v1.3.2.vcf.gz` (with `.csi`): REF is the v1.3.1 sequence, ALT the v1.3.2 sequence, INFO `SRC` the step that made the change (`local_reassembly` is step 1 in section 3). 71,392 records in all.
+- `SAMPLE_hapH.v1.3.1_to_v1.3.2.vcf.gz` (with `.csi`): REF is the v1.3.1 sequence, ALT the v1.3.2 sequence, INFO `SRC` the kind of change (`local_reassembly` marks the regions reassembled from long reads, section 3). 71,392 records in all.
 - `SAMPLE_hapH.v1.3.1_to_v1.3.2.chain`: UCSC chain from v1.3.1 to v1.3.2 coordinates, to lift annotations with liftOver or CrossMap.
 
 ## 3. What we changed
 
-We used each person's own reads (Illumina and Element from the cell line, Illumina, PacBio HiFi and ONT duplex from blood), starting from v1.3.1.
+We used each person's own reads (Illumina and Element from the cell line, Illumina, PacBio HiFi and ONT duplex from blood). We aligned all reads to v1.3.1, reassembled some regions from the long reads and corrected others with DeepVariant calls:
 
 1. Local reassemblies of regions flagged by the HiFi reads, applied when more HiFi and more ONT reads aligned better to the new sequence and the Illumina error k-mers did not rise, including two chromosome ends (311 changes).
 2. Changes that Illumina and Element both call homozygous (GQ >= 20, normal depth, outside the IG, TR and HLA loci) and the blood Illumina reads confirm, outside repeats also the long reads (6,446 changes).
@@ -64,7 +64,7 @@ With the Element reads and with the blood Illumina reads, v1.3.2 also has fewer 
 
 ## 4. Chromosome ends
 
-The two largest changes are at chromosome ends (both from step 1 in section 3):
+The two largest changes are at chromosome ends (both reassembled from long reads, section 3):
 
 - **PAN011 (grandfather) haplotype 2, chr9q.** In v1.3.1 the last ~62 kb of this end are a copy of the chr1p end of his haplotype 1 (identical in every 1 kb bin from 3 to 61 kb from the tip). We replaced the last 63,011 bp with 60,307 bp that hifiasm assembled from his HiFi reads. On v1.3.1, 19 of the 23 HiFi reads aligned past the junction have MAPQ 0, on the corrected end 0 of 61. The corrected end matches the chr9q he passed to PAN027 (mother), her haplotype 2, with 14 differences in 300 kb. This error misled us: with the released end, a 20 kb tract near the end of PAN027's paternal chr9q matched PAN011's chr3q (identity 0.9985 in 2 kb windows) better than his chr9q (0.9918), which looked like an exchange between chr9q and chr3q in one generation. With the corrected end, the tract matches PAN011's chr9q in all 10 windows (identity 1.0000) and base for base (20,000 of 20,000 bp), so this chromosome end was inherited unchanged.
 - **PAN027 (mother) haplotype 1, chr22q.** We removed a 10,434 bp tail without telomeric repeats beyond the q-arm telomere. It held 5,661 Merqury error k-mers, no HiFi read aligns past the cut, and the ONT reads that align to it match it at 75.5% median identity.
