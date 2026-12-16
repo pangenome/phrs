@@ -13,7 +13,7 @@ One row per change: patch1 records grouped by CHANGE, every other edit alone. Co
 (shifted by the length change of all earlier applied edits on the contig). class: small (span and |length change| <= 50 bp) or
 structural (> 50 bp). out: PREFIX.tsv (all changes), PREFIX.summary.tsv (per haplotype, source and class), PREFIX.structural.tsv."""
 import sys, gzip, collections, os, bisect
-O = sys.argv[1]; HAPS = [f"{s}#{h}" for s in ("PAN010", "PAN011", "PAN027", "PAN028") for h in (1, 2)]
+O = sys.argv[1]; FD = os.environ.get("FINAL_DIR", "v132_work/round4"); HAPS = [f"{s}#{h}" for s in ("PAN010", "PAN011", "PAN027", "PAN028") for h in (1, 2)]
 rows, summ, R2_ALL = [], collections.Counter(), {}
 for H in HAPS:
     sm, hn = H.split("#"); grp = {}
@@ -42,7 +42,7 @@ for H in HAPS:
             if p < a + sh + L: return None
             sh += L - (b - a + 1)
         return p - sh
-    R2 = collections.defaultdict(list); r2 = f"v132_work/round4/{H}.final.vcf.gz"
+    R2 = collections.defaultdict(list); r2 = f"{FD}/{H}.final.vcf.gz"
     if os.path.exists(r2):
         for l in gzip.open(r2, "rt"):
             if l[0] != "#": x = l.split("\t"); R2[x[0]].append((int(x[1]), x[3], x[4], x[7].strip().split("SRC=")[1]))
@@ -80,7 +80,7 @@ for H in HAPS:
     for c, v in R2.items():
         for i, (p, r, a, sr) in enumerate(v):
             v2 = b2v(c, p); v1 = to131(c, v2) if v2 is not None else None; ns = p + cum[c][i]; d = len(a) - len(r); cl = "structural" if len(r) > 50 or abs(d) > 50 else "small"
-            rnd = {"r2": "round2", "r3": "round3", "r4": "round4"}[sr.split("_")[0]]
+            rnd = {"r2": "round2", "r3": "round3", "r4": "round4", "r5": "site_check"}[sr.split("_")[0]]
             where = "" if v1 else (":inside_reassembly_piece" if v2 is None else ":inside_earlier_insertion")  # the release VCF folds these into that record
             rows.append((H, c, v1 if v1 else ".", v1 + len(r) - 1 if v1 else ".", ns, ns + len(r) - 1 + d, len(r), len(a), d, 1, rnd, sr + where, cl, "applied")); summ[(H, rnd, cl, "applied")] += 1
 if os.path.exists("v132_work/reasm/accepted.tsv"):
@@ -96,13 +96,15 @@ if os.path.exists("v132_work/reasm/accepted.tsv"):
             ins = sum(len(x[2]) - len(x[1]) for x in v if b <= x[0] < b + nl)  # round-2/3 edits inside the piece (own ledger rows)
         rows.append((H, c, s, e, ns if ap else ".", ns + nl - 1 + ins if ap else ".", e - s + 1, nl, nl - (e - s + 1), 1, "reassembly", ev, "structural", st)); summ[(H, "reassembly", "structural", st)] += 1
 for H in HAPS:  # check: release length = v1.3.1 length + length changes of the applied rows, per contig
-    rel = next(p for p in (f"v132_work/round4/{H}.fa", f"v132_work/round3/{H}.fa", f"v132_work/round2/{H}.fa", f"v132_work/reasm_applied/{H}.fa", f"v132_work/full/{H}.fa") if os.path.exists(p))
+    rel = next(p for p in (f"{FD}/{H}.fa", f"v132_work/round3/{H}.fa", f"v132_work/round2/{H}.fa", f"v132_work/reasm_applied/{H}.fa", f"v132_work/full/{H}.fa") if os.path.exists(p))
     L1 = {l.split("\t")[0]: int(l.split("\t")[1]) for l in open(f"illumina/ref/{H}.decoy.fa.fai")}; d = collections.Counter()
     for r in rows:
         if r[0] == H and r[13] == "applied": d[r[1]] += r[8]
     bad = [(c, n, L1[c] + d[c]) for c, n in ((l.split("\t")[0], int(l.split("\t")[1])) for l in open(rel + ".fai")) if L1[c] + d[c] != n]
     if bad: sys.exit(f"ERROR {H} release {rel}: length differs from v1.3.1 + ledger on {bad[:3]}")
     print(f"{H}: release {rel} contig lengths = v1.3.1 + ledger length changes", file=sys.stderr)
+LB = lambda s: "local_reassembly" + s[6:] if s.startswith("patch1") else s  # release label of the local reassemblies
+rows = [r[:10] + (LB(r[10]), LB(r[11])) + r[12:] for r in rows]; summ = collections.Counter({(h, LB(s), c, t): n for (h, s, c, t), n in summ.items()})
 hdr = "haplotype\tcontig\tv131_start\tv131_end\tv132_start\tv132_end\tbp_removed\tbp_inserted\tlength_change\trecords\tsource\tsource_detail\tclass\tstatus\n"
 with open(O + ".tsv", "w") as f: f.write(hdr); [f.write("\t".join(map(str, r)) + "\n") for r in rows]
 with open(O + ".structural.tsv", "w") as f: f.write(hdr); [f.write("\t".join(map(str, r)) + "\n") for r in rows if r[12] == "structural"]

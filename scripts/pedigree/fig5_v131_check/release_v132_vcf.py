@@ -23,7 +23,8 @@ def fasta(p):
         if l[0] == ">": c = l[1:].split()[0]; s[c] = []
         else: s[c].append(l.strip())
     return {k: "".join(v).upper() for k, v in s.items()}
-FIN = f"v132_work/round4/{H}.fa"; V1 = f"v132_work/short/{H}.v131.own.fa"; S1 = fasta(V1); log(f"{H}: v1.3.1 own contigs {len(S1)} from {V1}, final {FIN}")
+FD = os.environ.get("FINAL_DIR", "v132_work/round4"); FIN = f"{FD}/{H}.fa";  # FINAL_DIR=v132_work/round5: with the 2026-12-16 site fix
+V1 = f"v132_work/short/{H}.v131.own.fa"; S1 = fasta(V1); log(f"{H}: v1.3.1 own contigs {len(S1)} from {V1}, final {FIN}")
 PC = collections.defaultdict(list); rp = f"v132_work/reasm_applied/{H}.fa.report.tsv"; acc = {}
 if os.path.exists(rp):
     for l in list(open(rp))[1:]: x = l.rstrip("\n").split("\t"); PC[x[0]].append((int(x[3]), int(x[4]), int(x[6]), int(x[1]), int(x[2])))
@@ -55,7 +56,7 @@ for l in gzip.open(f"v132_work/full/{H}.edits.vcf.gz", "rt"):  # sorted by conti
     e = [c, p, r, a, src]; R.append(e); FR[c].append((v0, v0 + len(a) - 1, e)); cnt[src] += 1
 PB = {c: [(a2 + sum(LL - (bb - aa + 1) for aa, bb, LL, *_ in v if bb < a2), L) for a2, b2, L, *_ in v] for c, v in PC.items()}  # piece start on the base, length
 IN = collections.defaultdict(list); E3 = collections.defaultdict(list); S2 = None
-for l in gzip.open(f"v132_work/round4/{H}.final.vcf.gz", "rt"):
+for l in gzip.open(f"{FD}/{H}.final.vcf.gz", "rt"):
     if l[0] == "#": continue
     x = l.rstrip("\n").split("\t"); c, p, r, a, src = x[0], int(x[1]), x[3], x[4], x[7].split("SRC=")[1]; v2 = b2v(c, p)
     if v2 is None or any(p == b0 - 1 and len(r) > 1 for b0, L in PB.get(c, [])):  # inside a piece, or anchored on the base before it and reaching into it (2026-12-13)
@@ -108,10 +109,11 @@ if ov: log(f"ERROR {len(ov)} overlapping records, first at {ov[0][0][0]}:{ov[0][
 T = f"{O}/{H}.v1.3.1_to_v1.3.2"; L1 = {k: len(v) for k, v in S1.items()}
 with open(T + ".vcf", "w") as f:
     f.write("##fileformat=VCFv4.2\n##FILTER=<ID=PASS,Description=\"All filters passed\">\n##source=release_v132_vcf.py (v1.3.1 -> v1.3.2)\n"
-            "##INFO=<ID=SRC,Number=1,Type=String,Description=\"v1.3.2 correction rule or patch1\">\n##FORMAT=<ID=GT,Number=1,Type=String,Description=\"Genotype\">\n")
+            "##INFO=<ID=SRC,Number=1,Type=String,Description=\"kind of change (local_reassembly = region reassembled from long reads, README)\">\n##FORMAT=<ID=GT,Number=1,Type=String,Description=\"Genotype\">\n")
     for c in S1: f.write(f"##contig=<ID={c},length={L1[c]}>\n")
     f.write(f"#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\t{H.split('#')[0]}\n")
-    for c, p, r, a, s in R: f.write(f"{c}\t{p}\t.\t{r}\t{a}\t.\tPASS\tSRC={s}\tGT\t1\n")
+    lab = lambda s: "+".join({"patch1": "local_reassembly", "r5_site": "site_check"}.get(t, t) for t in s.split("+"))
+    for c, p, r, a, s in R: f.write(f"{c}\t{p}\t.\t{r}\t{a}\t.\tPASS\tSRC={lab(s)}\tGT\t1\n")
 subprocess.run([BG, "-f", T + ".vcf"], check=True); subprocess.run([BC, "index", "-c", T + ".vcf.gz"], check=True)
 subprocess.run([BC, "consensus", "-f", V1, "-c", T + ".chain", "-o", T + ".check.fa", T + ".vcf.gz"], check=True)
 A, B = fasta(T + ".check.fa"), fasta(FIN); diff = [c for c in B if A.get(c) != B[c]] + [c for c in A if c not in B]
