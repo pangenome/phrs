@@ -34,15 +34,17 @@ Files, one per haplotype:
 
 We aligned all reads of each person (Illumina and Element short reads from the cell line, Illumina short reads from blood, PacBio HiFi and ONT duplex long reads from blood) to that person's v1.3.1 assembly.
 Where the long reads showed a local assembly problem (HiFi depth at most a quarter of the contig median, or clustered HiFi differences), we reassembled the region from the person's HiFi and ONT reads (hifiasm 0.25.0, Flye) and kept the new sequence only when more HiFi and more ONT reads aligned better to it and the Illumina error k-mers (Merqury) did not rise.
-Elsewhere we called variants with Parabricks 4.7.1 DeepVariant and changed the assembly where both cell-line short-read sets called the same homozygous allele and the blood reads or the long reads confirmed it, or where HiFi and ONT both called it.
+We also fixed two chromosome ends (section 4).
+Elsewhere we called variants with Parabricks 4.7.1 DeepVariant and changed the assembly where both cell-line short-read sets called the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called it.
+At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each haplotype the length that its other haplotype lacked.
 In the two children we took repeat lengths at heterozygous sites from the copy inherited from a parent.
 We repeated the calls on the corrected sequence until no correctable site was left.
 We used data of relatives to decide 7,328 changes, all 1-2 bp repeat lengths, and to leave 133 further sites unchanged.
 
 | kind of change | `SRC` in the VCF | PAN010 | PAN011 | PAN027 | PAN028 | all |
 |---|---|---|---|---|---|---|
-| regions reassembled from long reads | `local_reassembly`, `reassembly` | 91 | 89 | 45 | 90 | 315 |
-| short-read calls confirmed by the blood or long reads | `rule_repeat`, `rule_long`, `r2_*`, `r3_*` | 1,033 | 3,007 | 316 | 2,225 | 6,581 |
+| changes in regions reassembled from long reads | `local_reassembly`, `reassembly` | 91 | 89 | 45 | 90 | 315 |
+| short-read calls confirmed by the blood reads | `rule_repeat`, `rule_long`, `r2_*`, `r3_*` | 1,033 | 3,007 | 316 | 2,225 | 6,581 |
 | repeat lengths at sites with two alleles | `multi` | 9,377 | 21,940 | 2,197 | 14,574 | 48,088 |
 | children's repeat lengths from the inherited parental copy | `het_phased` | 0 | 0 | 532 | 6,472 | 7,004 |
 | repeat lengths confirmed in relatives | `r4_rel` | 43 | 205 | 10 | 66 | 324 |
@@ -54,7 +56,7 @@ The `site_check` change is PAN028 haplotype 2 chr18 at 64,200,262 (5 T to 4 T, c
 
 ![Where we changed the sequence](where_we_corrected_v1.3.2.png)
 
-Each change on the v1.3.1 coordinates. Blue: small changes per Mb. Orange: changes > 50 bp. Green: reassembled regions. Merqury QV (k = 21, cell-line Illumina reads) rose in all 8 haplotypes:
+Each change on the v1.3.1 coordinates. Blue: small changes per Mb. Orange: changes > 50 bp. Green: the four regions of 20-235 kb that we replaced with a reassembly. Merqury QV (k = 21, cell-line Illumina reads) rose in all 8 haplotypes:
 
 | sample | haplotype | QV v1.3.1 | QV v1.3.2 | error k-mers v1.3.1 | error k-mers v1.3.2 |
 |---|---|---|---|---|---|

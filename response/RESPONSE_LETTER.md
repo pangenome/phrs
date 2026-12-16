@@ -153,8 +153,9 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
    We corrected the version 1.3.1 assemblies of all four family members with each person's own reads, which gave version 1.3.2.
    We aligned all reads of each person (Illumina and Element short reads from the cell line, Illumina short reads from blood, PacBio HiFi and ONT duplex long reads from blood) to that person's version 1.3.1 assembly.
    Where the long reads showed a local assembly problem, we reassembled the region from the person's HiFi and ONT reads and kept the new sequence only when more HiFi and more ONT reads aligned better to it and the Illumina error k-mers (Merqury) did not rise.
-   These reassemblies fixed two chromosome ends, the last 63 kb of the chr9q haplotype 2 of PAN011 (grandfather), which repeated his chr1p end, and a 10 kb tail without telomeric repeats on the maternal chr22q of PAN027 (mother).
-   Elsewhere we called variants with DeepVariant and changed the assembly where both cell-line short-read sets called the same homozygous allele and the blood reads or the long reads confirmed it, or where HiFi and ONT both called it.
+   We also fixed two chromosome ends. We replaced the last 63 kb of the chr9q haplotype 2 of PAN011 (grandfather), which repeated his chr1p end, with a contig assembled from his HiFi reads, and we removed a 10 kb tail without telomeric repeats from the maternal chr22q of PAN027 (mother).
+   Elsewhere we called variants with DeepVariant and changed the assembly where both cell-line short-read sets called the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called it.
+   At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each haplotype the length that its other haplotype lacked.
    In the two children we took repeat lengths at heterozygous sites from the copy inherited from a parent.
    We repeated the calls on the corrected sequence until no correctable site was left.
    We made 63,394 changes (release v1.3.2, shared with the authors of the pedigree assemblies).

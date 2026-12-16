@@ -1355,12 +1355,14 @@ reads showed a local assembly problem (HiFi depth at most a quarter of the conti
 HiFi differences), we reassembled the region from the individual's HiFi and ONT reads (hifiasm 0.25.0,
 Flye) and kept the new sequence only when more HiFi reads and more ONT reads aligned better to it and it
 did not raise the number of assembly 21-mers absent from the individual's Illumina reads (Merqury error
-k-mers). These reassemblies fixed two chromosome ends, the last 63\,kb of the father's chr9q haplotype 2,
-which repeated the chr1p end of his haplotype 1, and a 10\,kb tail without telomeric repeats beyond the
-telomere of the daughter's maternal chr22q. Elsewhere we called variants with Parabricks 4.7.1
+k-mers). We also fixed two chromosome ends. We replaced the last 63\,kb of the father's chr9q
+haplotype 2, which repeated the chr1p end of his haplotype 1, with a contig assembled from his HiFi
+reads, and we removed a 10\,kb tail without telomeric repeats beyond the telomere of the daughter's
+maternal chr22q. Elsewhere we called variants with Parabricks 4.7.1
 DeepVariant and changed the assembly where the Illumina and Element reads of the cell line both called
-the same homozygous allele and the blood reads or the long reads confirmed it, or where HiFi and ONT
-both called it. In the two children we took repeat lengths at heterozygous sites from the copy inherited
+the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called
+it. At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each
+haplotype the length that its other haplotype lacked. In the two children we took repeat lengths at heterozygous sites from the copy inherited
 from a parent. We repeated the calls on the corrected sequence until no correctable site was left. In
 total we made 63,394 changes. We used data of relatives to decide 7,328 of them, all 1--2\,bp repeat
 lengths, and to leave 133 further sites unchanged.
