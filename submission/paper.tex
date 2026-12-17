@@ -139,7 +139,7 @@ analyses use the assembly of the genome whose contacts were measured.
 \subsection*{A whole-genome survey reveals subtelomeric sharing}
 
 We began with an unbiased, genome-wide survey of inter-chromosomal sequence sharing. We aligned 25,272 sampled
-ordered pairs (11.7\% of all possible) from a 466-sequence whole-genome set
+ordered pairs (11.6\% of all possible) from a 466-sequence whole-genome set
 comprising 464 HPRCv2 haplotypes plus CHM13v2.0 and GRCh38.
 The sample lies well above the modeled connectivity threshold for the
 assembly-pair network (Methods), allowing sequence sharing to be recovered
@@ -254,7 +254,7 @@ duplicated copy counted separately rather than collapsed by gene name or family
 404 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term
 and cannot enter the test at all, over half of them uncharacterized \texttt{LOC}
 loci. The result therefore rests on the 189 annotated copies. Those 189 copies
-derive from only 40 gene families, and eight of them (DUX4, SEPTIN14, WBP1L, RPL23A, DDX11, WASHC1, CIC and IL9R) contribute 143.
+derive from only 40 gene families, and the eight that are the largest contributor to at least one enriched term (DUX4, SEPTIN14, WBP1L, RPL23A, DDX11, WASHC1, CIC and IL9R) contribute 143.
 The consequence is direct: 124 of the 211 significantly enriched terms draw every
 one of their copies from a single family, and removing each term's largest contributing family
 leaves none of the 211 significant. Counting each family once (40 families with a PHR copy among the
@@ -292,7 +292,7 @@ Broader enriched terms include spermatogenesis, germ-cell development, gamete
 generation and sexual reproduction. SEPTIN14 copies in the control duplications carry
 spermatid development too (fold 4.5, within-family $q=0.023$, not significant after the global
 Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome
-ends, whereas the DUX4 terms are absent from the control duplications, which hold one DUX4 copy.
+ends, whereas the DUX4 terms are not enriched in the control duplications, which hold one DUX4 and three DUXA copies.
 These SEPTIN14-associated copies also contribute septin and
 cytokinesis functions and are concentrated in communities C3 and C8 (six copies each), with additional copies in
 communities C5, C11 and C12. Signaling functions associated with WBP1L/CXCL12 (C3 and C11) and ribosomal
@@ -430,7 +430,7 @@ against 0.15\%, Fig.~\ref{fig:fig4}b), and the ratio separates three regimes
 (Fig.~\ref{fig:fig4}a, Extended Data Table~\ref{tab:community_tiers}). Non-homologous copies are as
 similar as alleles in the acrocentric short arms and PAR1 (ratio 1.0), 1.25 times more divergent in PAR2,
 three to four times in C1, C11, C3 and C8 (2.9--3.7), 6.9 to 12.3 times in C12, C5, C2 and C6, and 27 times in C4, a residual pairing of two arms. Along the
-chromosome end the median ratio is 1.2--2.1 within the first 16\,kb and 6.9 at 200--500\,kb
+chromosome end the median ratio is 1.2--2.1 between 6 and 16\,kb and 6.9 at 200--500\,kb
 (Fig.~\ref{fig:fig4}c). A single duplication followed by independent divergence would leave the same
 divergence along the whole duplicated block. A ratio that falls toward the telomere is instead
 expected if exchange is most frequent at the chromosome tip.
@@ -849,7 +849,7 @@ pairs, representing 11.6\% of the $466^{2}$ possible ordered pairs.
 We set this sample size using the Erd\H{o}s--R\'{e}nyi random-graph model.
 Under that model the network of 466 sequences is connected with near-certainty
 (probability above 99.99\%) once about 3.5\% of the possible pairs are drawn. We sampled more than
-this so that queries need few transitive hops, not only a connected network. Because alignment is symmetric, sampling 11.7\% of the ordered pairs connects about 22\% of the unordered sequence pairs, which exceeds the model's diameter-two threshold for this graph ($\sqrt{2\ln(466)/466}\approx 16\%$). Any two sequences are therefore expected to be linked through at most one intermediate. We indexed the resulting pairwise alignments with IMPG v0.3.4 (commit 8514a0f). For Fig.~\ref{fig:fig1}a, we queried the implicit pangenome graph in
+this so that queries need few transitive hops, not only a connected network. Because alignment is symmetric, sampling 11.6\% of the ordered pairs connects about 22\% of the unordered sequence pairs, which exceeds the model's diameter-two threshold for this graph ($\sqrt{2\ln(466)/466}\approx 16\%$). Any two sequences are therefore expected to be linked through at most one intermediate. We indexed the resulting pairwise alignments with IMPG v0.3.4 (commit 8514a0f). For Fig.~\ref{fig:fig1}a, we queried the implicit pangenome graph in
 non-overlapping 100 kb windows spanning CHM13, following at most five transitive
 alignment hops at a minimum estimated identity of 98\%, continuing a transitive hop only from an
 alignment of at least 10\,kb and keeping sequences reached over at least 3\,kb, and summarized for each
@@ -1274,7 +1274,7 @@ this comparison, rank the two window types oppositely: $B/W$ is a ratio of two
 class means and is dominated by contact crossing the community boundary,
 whereas $\rho$ is a rank correlation over all arm pairs and is invariant to a
 background shared by both classes. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0563 for
-PHR windows and 0.0173 for the flanks while $\rho$ is 0.655 and 0.524 (803 arm pairs). In CHM13
+PHR windows and 0.0173 for the flanks (2,830 haplotype-copy pairs) while $\rho$ is 0.655 and 0.524 (803 arm pairs). In CHM13
 Hi-C the same comparison gives 0.0687 against 0.0542 and 0.673 against 0.533 (688 arm pairs).
 
 \subsection*{Read-level simulation of placement errors}

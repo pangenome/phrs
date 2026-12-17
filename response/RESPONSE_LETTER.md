@@ -84,7 +84,7 @@ We ran all three tests the referee proposed.
 Over every aligned base pair of the all-against-all alignment of the 18,794 telomere-anchored windows, we compared the divergence between copies of the same arm in different haplotypes (allelic) with the divergence between copies on different chromosomes (paralogous).
 Paralogous copies are 0.89% divergent against 0.15% for allelic copies (medians).
 The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C11, C3 and C8, 1.25 in PAR2, 6.9 to 12.3 in C12, C5, C2 and C6, and 27 in C4, a residual pairing of two arms.
-Along the chromosome end the median ratio is 1.2 to 2.1 within the first 16 kb and 6.9 at 200 to 500 kb.
+Along the chromosome end the median ratio is 1.2 to 2.1 between 6 and 16 kb and 6.9 at 200 to 500 kb.
 A single duplication followed by independent divergence would leave the same divergence along the whole duplicated block.
 We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
 
@@ -574,7 +574,7 @@ When we instead remove only each term's largest contributing family, none of the
 We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5.
 These control duplications carry 404 annotated copies from 146 families and support 288 terms, and only 21 of the 211 PHR terms are among them, 19 of the 21 through SEPTIN14 copies.
 SEPTIN14 copies in the control duplications carry spermatid development too (fold 4.5, within-family q = 0.023, not significant after the global Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome ends.
-The DUX4 terms are absent from the control duplications, which hold one DUX4 copy.
+The DUX4 terms are not enriched in the control duplications, which hold one DUX4 and three DUXA copies.
 As a check, the 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recover 210 of the 211 PHR terms among their 212.
 
 *The abstract.*
@@ -1173,7 +1173,7 @@ Results "Direct test for exchange between non-homologous ends".
 
 **Response.**
 We sampled more than the connectivity threshold so that queries need few transitive hops, not only a connected network.
-Because alignment is symmetric, sampling 11.7% of the ordered pairs connects about 22% of the unordered sequence pairs, which exceeds the diameter-two threshold of the random-graph model for 466 sequences (about 16%), so any two sequences are expected to be linked through at most one intermediate.
+Because alignment is symmetric, sampling 11.6% of the ordered pairs connects about 22% of the unordered sequence pairs, which exceeds the diameter-two threshold of the random-graph model for 466 sequences (about 16%), so any two sequences are expected to be linked through at most one intermediate.
 We added this reasoning to Methods.
 The sampled survey serves only Fig. 1a.
 The PHR call does not use it, because we call PHRs on a complete all-against-all alignment of the flanks in 5 kb windows (L86-90).
