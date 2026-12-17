@@ -18,6 +18,12 @@ Run from this directory: python3 figure_ed6_telomere_profile.py
 import json, random, statistics as st
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter, NullFormatter
+PLAIN = FuncFormatter(lambda v, _: f"{v:g}")  # log axes labelled 1, 10, 100, not 10^0, 10^1, 10^2 (as Fig. 4)
+
+
+def plain(*axes):
+    for z in axes: z.set_major_formatter(PLAIN); z.set_minor_formatter(NullFormatter())
 
 import os
 J = os.environ.get("ED6_JSON", "/moosefs/erikg/phrs_tmp/telomere_end_curves.json")  # final set: final33_reruns/final/divergence/telomere_end_curves.json
@@ -50,8 +56,10 @@ for lo, hi in bins:
     if len(vals) >= 10:
         mx.append((lo + hi) / 2); my.append(st.median(vals))
 axA.plot(mx, my, color="black", lw=2.4, zorder=6, label="cohort median over arms")
-axA.axvspan(0, MASK, color="#d9d9d9", hatch="///", edgecolor="#999999", alpha=0.55, zorder=0)
+axA.axvspan(0, MASK, facecolor="#d9d9d9", hatch="///", edgecolor="#999999", lw=0, alpha=0.55, zorder=0)  # facecolor, not color: color= overrode edgecolor and hid the hatch
 axA.set_xscale("log"); axA.set_yscale("log"); axA.set_ylim(0.5, 60)
+axA.set_xlim(left=1)  # x axis from 1 kb so the masked 0-6 kb zone (hatched) is visible on the log axis
+plain(axA.xaxis, axA.yaxis)
 axA.set_xlabel("distance from telomere (kb)"); axA.set_ylabel("paralog / allelic ratio")
 axA.set_title("a  per chromosome arm (medians)", fontsize=9, loc="left"); axA.legend(fontsize=6.5, loc="lower right")
 
@@ -71,10 +79,12 @@ for c, col in TIERS.items():
         if len(vals) >= 20:
             bx.append((lo + hi) / 2); by.append(st.median(vals))
     axB.plot(bx, by, color=col, lw=1.7, zorder=5, label=LAB[c])
-axB.axvspan(0, MASK, color="#d9d9d9", hatch="///", edgecolor="#999999", alpha=0.55, zorder=0)
+axB.axvspan(0, MASK, facecolor="#d9d9d9", hatch="///", edgecolor="#999999", lw=0, alpha=0.55, zorder=0)  # facecolor, not color: color= overrode edgecolor and hid the hatch
 axB.set_xscale("log"); axB.set_yscale("log"); axB.set_ylim(0.5, 60)
+axB.set_xlim(left=1)
+plain(axB.xaxis, axB.yaxis)
 axB.set_xlabel("distance from telomere (kb)"); axB.set_ylabel("paralog / allelic ratio")
-axB.set_title("b  per chromosome end (%d shown)" % len(usable), fontsize=9, loc="left")
+axB.set_title("b  per chromosome end (%d of {:,} drawn)".format(len(usable)) % min(350, len(usable)), fontsize=9, loc="left")
 axB.legend(fontsize=6, loc="lower right", ncol=1)
 
 # ---- C: per-arm median ratio by tier
@@ -96,7 +106,7 @@ bp = axC.boxplot(data, patch_artist=True, widths=0.62, showfliers=False)
 for p, c in zip(bp["boxes"], cols): p.set_facecolor(c); p.set_alpha(0.55)
 for m in bp["medians"]: m.set_color("black"); m.set_linewidth(1.3)
 axC.set_xticklabels(labs, fontsize=7); axC.axhline(1, color="k", ls=":", lw=1)
-axC.set_yscale("log"); axC.set_ylabel("per-arm median ratio (>=10 kb)")
+axC.set_yscale("log"); plain(axC.yaxis); axC.set_ylabel("per-arm median ratio (>=10 kb)")
 axC.set_title("c  tiers, arm by arm", fontsize=9, loc="left")
 plt.tight_layout()
 fig.savefig("figure_ed6_telomere_profile.pdf", dpi=190, bbox_inches="tight")

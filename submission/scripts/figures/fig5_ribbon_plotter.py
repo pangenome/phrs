@@ -881,8 +881,8 @@ def ribbon_path(xa0: float, xa1: float, ya: float, xb0: float, xb1: float, yb: f
 
 def draw_genome_track(svg: SVG, layout: GenomeLayout, y: float) -> None:
     # two-line row label (sample id over haplotype), right-aligned: narrower than a
-    # single line, so a larger font still clears the panel letter added in paper.tex
-    _lab = layout.label.rsplit(" ", 1)
+    # single line, so a larger font still clears the panel letter added in paper.tex; a "|" in the label sets the break
+    _lab = layout.label.split("|", 1) if "|" in layout.label else layout.label.rsplit(" ", 1)
     if len(_lab) == 2:
         svg.text(TRACK_LABEL_X, y + 0, _lab[0], 31, "700", TEXT, "end")
         svg.text(TRACK_LABEL_X, y + 43, _lab[1], 31, "700", TEXT, "end")
@@ -1003,11 +1003,15 @@ def draw_callouts(svg: SVG, runs: list[Run], query_layout: GenomeLayout) -> None
         color = COLORS[drawn_category]
         svg.line(center, Y_QUERY - 9, center, y + 8, color, 1.4, 0.9)
         if drawn_category == run.category:
+            # the callout gives the total of all runs of the category (PAR1 is 92 + 46 kb in two runs), not only the longest
+            cat_runs = [r for r in runs if r.category == run.category]
+            haps = sorted({r.donor_haplotype for r in cat_runs})
+            span = f"{sum(r.bp for r in cat_runs) / 1000:.0f} kb" + (f" in {len(cat_runs)} runs" if len(cat_runs) > 1 else "")
             svg.text(center, y, label_text(run), 27, "700", color, "middle")
             svg.text(
                 center,
                 y + int(29 * FONT_SCALE),
-                f"{run.bp / 1000:.0f} kb, {run.donor_haplotype}",
+                f"{span}, " + ", ".join(h.replace("h", "hap ") for h in haps),
                 24,
                 "600",
                 TEXT,

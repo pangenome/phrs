@@ -71,6 +71,7 @@ gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.
 # chr9q end from his own HiFi reads, SELF.m chr22q tip trim), query in 2 Mb pieces, N=18 mapping filter
 # (scripts/pedigree/fig5_v131_check: fig5_align_chunk.sbatch, fig5_similarity_s.sbatch; washu_v131/fig5_final/n18/pat).
 # Only PAR1 is coloured: no chr9q/chr3q or chr1p/chr5q run remains.
-# CROP_X0 100 (not 165): at 165 the middle row label is cut to "ELF.p"
-CROP_X0=100 CROP_W=3500 ONLY_CATEGORIES="PAR_XY" gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.h2 (PAN011)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_corrected_v11_}"
+# CROP_X0 0 (was 100; at 165 the middle row label was cut to "ELF.p"): the two-line labels PAN011 / hap N (father) then clear
+# the panel letter C that paper.tex puts at the top left
+CROP_X0=0 CROP_W=3600 ONLY_CATEGORIES="PAR_XY" gen PAN027pat_vs_PAN011_joint "PAN027 paternal (daughter)" "PAN011|hap 1 (father)" "PAN011|hap 2 (father)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_corrected_v11_}"
 echo "done: $OUT/Fig5C_paternal.{pdf,png} $OUT/ED7C_paternal_corrected.{pdf,png}"

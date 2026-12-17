@@ -84,9 +84,9 @@ there the shared sequence is mostly satellite DNA next to the centromere. In a t
 pedigree, whole-genome comparison recovers the obligate X-Y crossover in PAR1, the
 pseudoautosomal region shared by the X and Y chromosomes, during male meiosis, but
 finds no exchange between non-homologous ends outside the acrocentric short arms and
-the pseudoautosomal regions: the one apparent candidate, at the chr9q terminus, is
-produced by an assembly error in a paternal haplotype, and on a corrected assembly the
-transmitted haplotype matches its own homologue best. These results generalize known
+the pseudoautosomal regions: the two apparent candidates, at the chr9q and chr1p termini, come from an assembly error in a paternal
+haplotype and from an alignment artefact, and on corrected assemblies the transmitted haplotypes match
+their own homologues best. These results generalize known
 subtelomeric exchange systems into a near-ubiquitous architecture whose maintenance is
 ancient and recurrent, rather than detectable as individual events within a family.
 }
@@ -517,7 +517,7 @@ transmission is a favourable setting, because recombination is biased toward chr
 germline \cite{Bherer2017}, and the same procedure recovers PAR1 sharing between Xp and Yp, the
 obligate site of male sex-chromosome recombination.
 
-An initial pass flagged one candidate: the terminus of the daughter's paternal chr9q, whose best
+An initial pass flagged two candidates, at chr9q and chr1p. The first is the terminus of the daughter's paternal chr9q, whose best
 whole-genome match appeared to be her father's chr3q while the match to his own chr9q fell away
 (Extended Data Fig.~\ref{fig:ed6}B,C). Complete evaluation shows that this call is an artefact of the father's
 assembly at that locus. In both assembly releases the terminal $\sim$150\,kb of his chr9q haplotype 2
@@ -545,7 +545,7 @@ the last 3\,Mb of that haplotype. That the father's chr3q terminus matches his d
 while one of his own chr9q copies lacks the sequence is the concerted-evolution signal itself: a
 non-homologous end carries a block that a homologous end does not.
 
-The chr1p/chr5q similarity visible in the same scans is likewise an artefact, of the alignment rather
+The second candidate, the chr1p/chr5q similarity visible in the same scans, is likewise an artefact, of the alignment rather
 than of the assembly. At the seed-frequency cutoff used for the whole-genome scan the father's chr5q
 candidate never enters the alignment, so chr1p wins by default; at higher sensitivity the chr5q
 homologue reaches the last base of its contig at identity 1.0000 and matches the daughter's tract at 48
@@ -988,8 +988,8 @@ measured on same-arm alignment records per 2\,kb bin, assigning a record to a bi
 midpoint of both the query and the target span fell in that bin, exactly as in the distance profile;
 we report the number of records and the median block length. Bins whose allelic divergence exceeds
 0.4\%, four times the interior baseline, are discarded from the distance profile because the allelic
-denominator has failed there; the hatched zone of Extended Data Fig.~\ref{fig:ed5} is generated from
-that rule and not placed by hand.
+denominator has failed there. The hatched zone of Extended Data Fig.~\ref{fig:ed5} marks the first
+6\,kb, which hold the TERRA promoter array.
 
 \subsection*{Tests of homogenization}
 
@@ -1601,14 +1601,20 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
   \centering
   \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig4_paralog_allelic_scope.pdf}
   \caption{\textbf{Allelic, paralogous and community-level divergence in human subtelomeres.}
-    \textbf{a}, Cumulative distribution of substitution divergence between subtelomeric sequences,
-    weighted by aligned base pairs, for homologous copies of the same arm (\emph{allelic}, median
-    0.15\%), copies on the same chromosome (0.83\%) and copies on different chromosomes (0.89\%).
-    \textbf{b}, Each class median as fold-change over the allelic median, with the range occupied by
-    ancient duplicated gene families (100--1,000-fold) shown for scale. \textbf{c}, For each
-    community, median divergence among member arms divided by median divergence to non-member ends;
-    1.0 indicates no internal cohesion. \textbf{d}, For each of 44 chromosome ends, sorted, the divergence of its closest
-    partner on a different chromosome, with the partner in brackets; dotted line, allelic median (0.15\%); solid line, per-end median (0.54\%).}
+    \textbf{a}, Cumulative distribution of substitution divergence (substitutions per aligned position,
+    alignment records of at least 2\,kb), weighted by aligned base pairs, for homologous copies of the
+    same arm (allelic, median 0.15\%), copies on the other arm of the same chromosome (0.83\%) and copies
+    on different chromosomes (0.89\%). \textbf{b}, Each class median as fold-change over the allelic
+    median, with the range occupied by ancient duplicated gene families (100--1,000-fold) shown for
+    scale. \textbf{c}, For each of the six communities with at least three arms (C3, C5, C6, C7, C8,
+    C11), the median divergence of pairs of member arms divided by the median divergence of pairs that
+    join a member arm to an arm outside the community. Here the divergence of an arm pair is pooled over
+    all its alignment records (substitutions over aligned positions) and the denominator is
+    out-of-community divergence, not allelic divergence, so these values differ from the ratios of
+    Extended Data Table~\ref{tab:community_tiers}. A value of 1.0 indicates no internal cohesion.
+    Communities with two arms have a single member pair and are not shown. \textbf{d}, For each of 44
+    chromosome ends, sorted, the divergence of its closest partner on a different chromosome, with the
+    partner in brackets. Dotted line, allelic median (0.15\%). Solid line, per-end median (0.54\%).}
   \label{fig:ed4}
 \end{figure}
 
@@ -1616,20 +1622,25 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \begin{figure}[htb!]
   \centering
   \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig5_telomere_profile.pdf}
-  \caption{\textbf{Divergence ratio against distance from the telomere, one vote per chromosome end.}
-    Each light-grey curve is one individual chromosome end (individual $\times$ arm), plotted from the
-    telomere--subtelomere junction outward; heavy curves are per-arm medians and the cohort median.
+  \caption{\textbf{Divergence ratio against distance from the telomere.}
     The ordinate is the paralogous/allelic divergence ratio: the median inter-chromosomal paralogous
-    divergence of a 2\,kb distance bin divided by the same-arm (allelic) divergence of the same bin,
-    with a record assigned only when the midpoint of both the query and the target span fall in that
-    bin. The median ratio over arms rises with distance, from 1.86 and 1.19 in the two bins between 6
-    and 10\,kb to 6.91 in the last bin (200--500\,kb). \emph{Shaded zone, 0--6\,kb}: the TERRA promoter array (61-29-37 repeats and its
-    CpG island) \cite{Nergadze2009,Santagostino2025}. This region is a copy-variable tandem repeat
-    family shared between non-homologous chromosome ends, and its copy number and phase differ
-    between haplotypes, so same-arm alignments there are short and partly paralogous and the ratio is
-    undefined rather than imprecise; it is shown for orientation only and is not a measurement. The
-    hatched width is set by the discard rule in Methods (bins whose allelic divergence exceeds 0.4\%,
-    four times the interior baseline, are discarded), not by hand.}
+    divergence of a distance bin (2\,kb bins to 50\,kb, then 50--75, 75--100, 100--150, 150--200 and
+    200--500\,kb) divided by the same-arm (allelic) divergence of the same bin, with a record assigned
+    only when the midpoints of both the query and the target span fall in that bin. \textbf{a}, One
+    light-grey curve per chromosome arm and the median over arms (black). The median ratio over arms
+    rises with distance, from 1.86 and 1.19 in the two bins between 6 and 10\,kb to 6.91 in the last bin
+    (200--500\,kb). \textbf{b}, One light-grey curve per individual chromosome end (individual $\times$
+    arm), for 350 of the 12,307 usable ends drawn at random, and the median of each community over all
+    its usable ends (coloured). \textbf{c}, For each arm, the median ratio over its bins at 10\,kb or
+    more, grouped by community (boxes show quartiles, whiskers extend to 1.5 times the interquartile
+    range). Arms of the other communities are pooled as other. In this panel the paralogous copies of an
+    arm are its copies on every other chromosome at the same distance from the telomere, not only those
+    of its community, so these values differ from the community ratios of Extended Data
+    Table~\ref{tab:community_tiers}. \emph{Hatched zone, 1--6\,kb} (the axis starts at 1\,kb): the TERRA
+    promoter array (61-29-37 repeats and its CpG island) \cite{Nergadze2009,Santagostino2025}. This region
+    is a copy-variable tandem repeat family shared between non-homologous chromosome ends, and its copy
+    number and phase differ between haplotypes, so same-arm alignments there are short and partly
+    paralogous and the ratio is undefined rather than imprecise. No values are plotted in it.}
   \label{fig:ed5}
 \end{figure}
 
@@ -1651,8 +1662,8 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
   \caption{\textbf{An assembly error in one paternal haplotype mimics an ectopic exchange.}
     \textbf{(A)} The WashU three-generation pedigree: grandparents PAN011 and
     PAN010, their daughter PAN027 and her daughter PAN028, whose father is
-    unsampled (open square). \textbf{(B)} Best-match identity in 2\,kb windows along the PAN027
-    paternal chr9q subtelomere. Against the released assembly the match to the father's chr9q
+    unsampled (grey square). \textbf{(B)} Best-match identity in 2\,kb windows along the PAN027
+    paternal chr9q subtelomere. Against the released assembly the match to the father's (PAN011) chr9q
     haplotype 2 (grey) falls across the shaded 20\,kb tract while his chr3q (orange) stays
     near-identical, the signature an exchange would leave. At this locus it comes from an assembly
     error: the released terminus is a copy of his own chr1p (dice 0.9918 to the daughter's sequence in
@@ -1663,7 +1674,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     all four individuals (Methods). The father's corrected chr9q terminus comes from his own
     high-fidelity reads alone. Chromosomes are concatenated and scaled by length. Grey
     ribbons are same-chromosome chains, dark grey ribbons join acrocentric short arms and
-    the pink ribbon marks PAR1, which is obligate. On the corrected assemblies the
+    the pink ribbon marks PAR1 (138\,kb in two runs), which is obligate. On the corrected assemblies the
     daughter's paternal chr9q matches her father's chr9q at dice 1.0000 across the tract
     and his chr3q comes second (0.9985). No chr9q/chr3q or chr1p/chr5q run remains, so PAR1
     is the only exchange outside the acrocentric short arms. One thin run joins interior

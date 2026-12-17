@@ -32,7 +32,7 @@ def win(path, release, classes, fs=0):
         if r["query_chrom"] == "chr9" and int(r["start"]) + fs >= 136130000 + SH and int(r["end"]) + fs <= 136190000 + SH and r["winner_class"] in classes:
             rows.append((release, int(r["start"]), int(r["end"]), r["winner_class"], r["other_seq"], float(r["estimated.identity"])))
     return rows
-b = [("assemblies", "SELF.p_chr9_start", "SELF.p_chr9_end", "winner_class", "father_sequence", "best_match_identity")]
+b = [("assemblies", "PAN027_paternal_chr9_start", "PAN027_paternal_chr9_end", "winner_class", "father_sequence", "best_match_identity")]
 b += win(REL, "released", {"same_chrom"}, int(E("PSD_REL_SHIFT", "0")))
 b += win(CORR, "corrected", {"same_chrom", "interchrom"}, int(E("PSD_CORR_SHIFT", "0")))
 c = [tuple(l.rstrip("\n").split("\t")) for l in open(RUNS)]
