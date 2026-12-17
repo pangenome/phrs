@@ -5,7 +5,8 @@ a  Three-tier structure: for each Leiden community, divergence among its member 
    allelic divergence. 1.0 = non-homologous copies as similar as alleles.
 b  Allelic versus paralogous divergence, cumulative over aligned base pairs.
 c  Paralogous/allelic ratio against distance from the telomere, one vote per chromosome arm; the first
-   ~6 kb is excluded (TERRA promoter array, ratio undefined).
+   ~6 kb is excluded (TERRA promoter array, ratio undefined). Coloured: the median of each community over its
+   chromosome ends, computed as in Extended Data Fig. 5b.
 d  Copy trees of four duplicon families (point neighbour-joining topology, arbitrary root, as Extended Data
    Fig. 8): the acrocentric short-arm repeat, DDX11L and OR4G (copies of different ends interleave) and
    TUBB8 (each end forms its own clade). The strip under each tree gives the arm of each copy.
@@ -49,7 +50,7 @@ ALE = {r["arm_a"]: r["d_median_record"] for r in allp if r["arm_a"] == r["arm_b"
 ch = lambda a: a.rsplit("_", 1)[0]
 
 fig = plt.figure(figsize=(13.0, 13.5))
-gs = fig.add_gridspec(3, 2, hspace=0.62, wspace=0.42, height_ratios=[1, 1, 0.9])
+gs = fig.add_gridspec(3, 2, hspace=0.74, wspace=0.42, height_ratios=[1, 1, 0.9])
 gs.update(bottom=0.04)
 
 # ---- a: tiers
@@ -118,22 +119,39 @@ for lo, hi in bins:
 for rr in arms.values():
     xs = [(x["from_kb"] + x["to_kb"]) / 2 for x in rr if x.get("ratio") and x["from_kb"] >= MASK]
     ys = [x["ratio"] for x in rr if x.get("ratio") and x["from_kb"] >= MASK]
-    if len(xs) >= 5: ax.plot(xs, ys, color="#b0b0b0", lw=0.4, alpha=0.25)
+    if len(xs) >= 5: ax.plot(xs, ys, color="#b0b0b0", lw=0.4, alpha=0.15, zorder=1)  # lighter than before (meeting 2026-12-08: less overplotting)
 ax.plot([], [], color="#b0b0b0", lw=1, label="one arm")
-ax.plot(mx, my, color="k", lw=2.4, label="median over arms")
+ax.plot(mx, my, color="k", lw=2.4, zorder=6, label="median over arms")
+# community medians over chromosome ends, as Extended Data Fig. 5b (figure_ed6_telomere_profile.py): same JSON, ends with
+# >= 6 usable bins, communities with >= 3 ends, bins with >= 20 values
+CLAB = {"C7": "C7 acrocentric", "C15": "C15 PAR1", "C14": "C14 PAR2", "C3": "C3 (3q/11p/15q/19p)",
+        "C8": "C8 (7p/9q/16q)", "C11": "C11 (1p/5q/6q/8p)", "C1": "C1 (4q/10q)"}
+usable = {k: [r for r in v if r.get("ratio") and r["from_kb"] >= MASK] for k, v in cur["ends"].items()}
+usable = {k: v for k, v in usable.items() if len(v) >= 6}
+SD["c_community"] = [("community", "bin_mid_kb", "median_ratio_over_ends", "ends_in_bin")]
+for c in CLAB:
+    sub = [v for k, v in usable.items() if comm.get(k.split("|")[1]) == c]
+    if len(sub) < 3: continue
+    bx, by = [], []
+    for lo, hi in bins:
+        vals = [r["ratio"] for v in sub for r in v if r["from_kb"] == lo]
+        if len(vals) >= 20:
+            bx.append((lo + hi) / 2); by.append(st.median(vals)); SD["c_community"].append((c, bx[-1], by[-1], len(vals)))
+    ax.plot(bx, by, color=TIER[c], lw=1.5, zorder=5, label=CLAB[c])
+    print(f"Fig. 4c {c}: {len(sub)} ends, {len(bx)} bins")
 SD["c"] = [("arm", "from_kb", "to_kb", "paralogous_over_allelic_ratio")] + [(a, x["from_kb"], x["to_kb"], x["ratio"]) for a, rr in sorted(arms.items()) if sum(1 for x in rr if x.get("ratio") and x["from_kb"] >= MASK) >= 5 for x in rr if x.get("ratio") and x["from_kb"] >= MASK]  # the drawn arms
 SD["c_median"] = [("bin_mid_kb", "median_ratio_over_arms")] + list(zip(mx, my))
 ax.axvspan(1, MASK, facecolor="#eeeeee", hatch="///", edgecolor="#888888", lw=0)
 ax.text(1.15, 0.68, "TERRA\npromoter array,\nexcluded", fontsize=FS_NOTE - 1, va="bottom",
         bbox=dict(facecolor="white", edgecolor="none", alpha=0.9, pad=1.5))
-ax.set_xscale("log"); ax.set_yscale("log"); ax.set_ylim(0.6, 60); ax.set_xlim(1, 600)
+ax.set_xscale("log"); ax.set_yscale("log"); ax.set_ylim(0.35, 60); ax.set_xlim(1, 600)  # 0.35, not 0.6: the C14 median dips to 0.39
 for z in (ax.xaxis, ax.yaxis): z.set_major_formatter(PLAIN); z.set_minor_formatter(NullFormatter())
 ax.hlines(1.0, MASK, 600, color="k", lw=0.8, ls=":")
 ax.text(40, 0.96, "paralogous = allelic", fontsize=FS_NOTE - 1, va="top")
 ax.set_xlabel("distance from the telomere (kb)")
 ax.set_ylabel("paralogous / allelic ratio")
 ax.set_title("c  homogenization strongest nearest the telomere", fontsize=FS_TITLE, loc="left")
-ax.legend(loc="lower right")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=5, fontsize=FS_VAL, frameon=False)
 
 # ---- d: copy trees of four duplicon families (code as scripts/cladistics/plot_duplicon_trees.py)
 TOK = re.compile(r"\(|\)|,|:[-0-9.eE]+|;|[^(),:;]+")
@@ -189,14 +207,12 @@ for k, (path, fam) in enumerate(TREES):
         axs.text((i % 6) / 6, -0.5 - 1.6 * (i // 6), short(x), color=cm[x], transform=axs.transAxes,
                  ha="left", va="top", fontweight="bold", fontsize=FS_VAL)
 
-fig.suptitle("Concerted evolution of human subtelomeres: identical sequence at non-homologous ends,\n"
-             "maintained without detectable exchange within a family", fontsize=15)
-fig.savefig("figure_fig5_concerted.pdf", dpi=200, bbox_inches="tight")
-fig.savefig("figure_fig5_concerted.png", dpi=200, bbox_inches="tight")
+fig.savefig("figure_fig5_concerted.pdf", dpi=200, bbox_inches="tight", pad_inches=0.2)
+fig.savefig("figure_fig5_concerted.png", dpi=200, bbox_inches="tight", pad_inches=0.2)
 import openpyxl
 wb = openpyxl.Workbook(); wb.remove(wb.active)
-for k, v in SD.items():
-    ws = wb.create_sheet(f"Fig4{k}")
+for k in ("a", "b", "c", "c_median", "c_community", "d"):
+    v = SD[k]; ws = wb.create_sheet(f"Fig4{k}")
     for r in v: ws.append(list(r))
 SDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../submission/source_data/Source_Data_Fig4.xlsx"); wb.save(SDF)
 print("wrote figure_fig5_concerted.pdf/.png and " + SDF + " (sheets " + ", ".join(f"Fig4{k} {len(v) - 1} rows" for k, v in SD.items()) + ")")
