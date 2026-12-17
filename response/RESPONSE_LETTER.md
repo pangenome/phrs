@@ -100,7 +100,7 @@ A tree cannot date an exchange, but interleaved copies show that some copies at 
 *Gene conversion.*
 On the copy alignments of the duplicon families, GENECONV detects two events among TUBB8 copies, one in SEPTIN14 (inside an Alu element shared with 1p and 7p) and none in OR4F.
 HiFi and ONT reads support both TUBB8 events, and the children inherited them.
-The maternal 18p of HG01884 ends in 38 kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a 180 bp tract of 18p-type sequence.
+The maternal 18p of HG01884 ends in 38 kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a 184 bp tract of 18p-type sequence.
 In both families the 1000 Genomes reads place the segment in the mother.
 A scan of all windows in 2 kb bins finds 36,637 tracts at 1,681 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
 They cover 6.9% of the scored sequence in C3, 5.2% in C8, 3.4% in C11, 0.07% in C2 and 12.2% in the acrocentric short arms.
@@ -382,8 +382,8 @@ New Methods section "Contact controls: partial Mantel and matched duplications".
 The referee is right on the composition, and we now state it and re-ran the analysis with satellite excluded.
 We annotated the 78 mouse flanks with RepeatMasker 4.2.4 and the Dfam 4.0 library: satellite covers 95.9% of the p-arm flank sequence (36.95 of 38.54 Mb, mostly major satellite GSAT_MM and minor satellite SYNREP_MM) and 0.14% of the q-arm flank sequence.
 Before any masked run we reproduced the published distance matrix and all eight contact tables exactly, and the published arm-level Mantel values to the fourth decimal.
-Satellite carries most of the shared sequence: with satellite masked before calling, 12 PHRs on 9 arms remain instead of 49 on 27, and only three arm pairs still share sequence (chr7p-chrXq with Jaccard 0.63, chr11q-chrXq with 0.08 and chr11q-chr7p with 0.06).
-These three pairs rank first, second and tenth in contact among 35 arm pairs at 20 kb at leptotene and pachytene, and the arm-level Mantel association persists (rho 0.31 to 0.47, p 0.0003 to 0.037 over the four stages, 20 and 50 kb, and contact bins dropped at 25%, 50% or 90% satellite).
+Satellite carries most of the shared sequence: with satellite masked before calling, 12 PHRs on 9 arms remain instead of 49 on 27, and only three arm pairs still share sequence (chr7p-chrXq with Jaccard 0.63, chr11q-chr7p with 0.06 and chr11q-chrXq with 0.08).
+With contact bins at least 25% or 50% satellite removed, these three pairs rank first, second and tenth in contact among 35 arm pairs at 20 kb at leptotene and pachytene (first, second and seventh at 90%), and the arm-level Mantel association persists (rho 0.31 to 0.47, p 0.0003 to 0.037 over the four stages, 20 and 50 kb, and contact bins dropped at 25%, 50% or 90% satellite).
 Dropping only the satellite-rich contact bins and keeping the original PHRs also leaves the association positive (rho 0.40 to 0.81 at 20 kb, all p <= 1e-4).
 On the same 318 arm pairs, the association is 0.39, 0.57, 0.62 and 0.34 (leptotene to diplotene) with all contact bins and 0.80, 0.81, 0.79 and 0.80 without the bins that are at least half satellite, so contacts measured on satellite weaken the association rather than create it.
 Similar non-satellite subtelomeres are therefore among the most contacting mouse ends, but three arm pairs cannot resolve stages, so the stage comparison rests on the satellite-rich p-arm ends.
@@ -899,7 +899,7 @@ We now interpret contact at a PHR window as an aggregate over its near-identical
 *Covariates.*
 In one partial Mantel test, over the 803 pairs of arms on different chromosomes in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity, each entered as the pair sum and the absolute difference.
 The correlation falls from 0.748 to 0.685 in CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to 0.262 in HG002 CiFi, and it stays significant throughout (p < 10^-4).
-Contact propensity is the strongest of these covariates (rank correlation with contact +0.27 to +0.52) and the largest single reason the controlled value is lower.
+Contact propensity is the strongest of these covariates (rank correlation with contact +0.26 to +0.52) and the largest single reason the controlled value is lower.
 Every PHR starts at the telomere, so telomere position is fixed by design, and median PHR length enters as a covariate.
 We also compared PHR pairs with matched non-telomeric segmental duplications, and PHR pairs exceed the controls in Pore-C and CiFi but not in Hi-C (Referee #1, major point 5).
 

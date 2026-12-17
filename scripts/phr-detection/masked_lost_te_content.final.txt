@@ -1,0 +1,9 @@
+lost chr12q	n 449	TE median 0.6607
+lost chr13q	n 446	TE median 0.7100
+lost chr7q	n 423	TE median 0.6133
+lost chr1q	n 310	TE median 0.7363
+lost chr22q	n 27	TE median 0.5912
+lost on ['chr12q', 'chr13q', 'chr1q', 'chr7q']	n 1628
+lost, other arms	n 68	TE median 0.6290
+lost, all	n 1696	TE median 0.6610
+kept	n 13945	TE median 0.4917

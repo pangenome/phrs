@@ -382,7 +382,7 @@ content of each end (as pair sums and as absolute differences), arm type, median
 chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.685 in
 CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to
 0.262 in HG002 CiFi, remaining significant throughout ($p<10^{-4}$, Methods). Contact propensity is the
-strongest of these covariates (rank correlation with contact $+0.27$ to $+0.52$) and the largest single
+strongest of these covariates (rank correlation with contact $+0.26$ to $+0.52$) and the largest single
 reason the controlled value is lower. Against non-telomeric segmental duplications matched to the PHR
 pairs on identity, length and copy number, with standardized mean differences of 0.11 or less, PHRs exceed the
 controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
@@ -408,9 +408,9 @@ In mouse, however, this shared sequence is satellite: the p-arm flanks are 95.9\
 38.54\,Mb, mostly major and minor satellite, against 0.14\% on q-arms), because the
 centromere of a telocentric chromosome sits next to its p-arm telomere. Satellite carries most
 of the shared sequence: when we mask it before calling, 12 PHRs on 9 arms remain instead of 49 on
-27, and only three arm pairs still share sequence (chr7p--chrXq, Jaccard 0.63; chr11q--chrXq,
-0.08; chr11q--chr7p, 0.06). These three pairs rank first, second and tenth in contact among
-35 arm pairs at 20\,kb at leptotene and pachytene, and the arm-level association persists
+27, and only three arm pairs still share sequence (chr7p--chrXq, Jaccard 0.63; chr11q--chr7p,
+0.06; chr11q--chrXq, 0.08). With contact bins at least 25\% or 50\% satellite removed, these three pairs rank first, second and tenth in contact among
+35 arm pairs at 20\,kb at leptotene and pachytene (first, second and seventh at 90\%), and the arm-level association persists
 ($\rho = 0.31$--0.47, $p = 0.0003$--0.037 over the four stages, 20 and 50\,kb and three
 satellite thresholds). Removing only the satellite-rich contact bins while keeping the original
 PHRs also leaves the association positive ($\rho = 0.40$--0.81 at 20\,kb, all
@@ -453,7 +453,7 @@ events among TUBB8 copies, one in SEPTIN14, inside an Alu element shared with 1p
 in OR4F. Both TUBB8
 events are supported by HiFi and Oxford Nanopore Technologies (ONT) reads and are inherited. The maternal 18p of HG01884 ends in
 38\,kb of 10p-type sequence, with the junction inside TUBB8B, and the maternal 10p of HG03239 carries
-a 180\,bp tract of 18p-type sequence, and in both families the 1000 Genomes reads place the segment
+a 184\,bp tract of 18p-type sequence, and in both families the 1000 Genomes reads place the segment
 in the mother (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 36,637
 tracts, at 1,681 distinct positions, in which a haplotype is closer to another end than to its own
 arm, and 97\% of them are shared between individuals. They cover 12.2\% of the scored sequence in the acrocentric short arms, 6.9\% in C3, 5.2\% in C8
@@ -1322,11 +1322,11 @@ comparison with the genome-wide values computed by the subtelomeric formula, $(H
 the same result: every AFR pair and all non-African pairs except AMR--EAS include the genome-wide
 value. We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
 r2 provides local-ancestry calls (point cloud local ancestry inference, PCLAI) that are released in assembly, CHM13 and GRCh38
-coordinates. In assembly coordinates they cover 83--100\% of the terminal 500 kb of each contig
-we analyzed, with window confidence of 885--1000 (lowest at the chr9q end), whereas the same
-annotation projected onto CHM13 retains only about 55\% of a subtelomeric flank because the
-pangenome-specific duplicated portion cannot be hosted there. Ancestry is therefore resolvable
-over most of a flank but not entirely, and the pedigree individuals are not all covered (only
+coordinates. They contain no call on the X, Y and acrocentric short-arm flanks (1,600 of the 18,794
+flanks). On the other 39 arms they cover a median of 89\% of the 500\,kb flank (per-arm medians from 41\% on 17p
+to 99.9\%) and nothing on 214 of 17,067 flanks, and the lowest window confidence in a flank is 885 or more
+(of 1,000) in 83\% of the flanks with a call. Projected onto CHM13, the calls of each haplotype cover a median of 89\% of the CHM13
+flank on the same arms. Ancestry is therefore resolvable over most of a flank but not on every end, and the pedigree individuals are not all covered (only
 PAN027 is present in the r2 release), so the comparison is reported at arm resolution with
 continental superpopulation labels and the standard Hudson estimator.
 

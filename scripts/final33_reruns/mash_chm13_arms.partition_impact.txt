@@ -1,0 +1,2 @@
+k15_seed213.tsv	within_pairs 56	within_median 0.1074	between_pairs 685	between_median 0.1836	ratio 0.585	top10_within 10
+data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv	within_pairs 50	within_median 0.1267	between_pairs 691	between_median 0.1834	ratio 0.691	top10_within 10
