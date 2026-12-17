@@ -1,0 +1,75 @@
+[2026-12-17T22:45:07+01:00] start; IN /tmp/claude-1000/s/774553570830/scratchpad/fix_margin/in DATA /home/guarracino/git/phrs/data OUT . plotter /home/guarracino/git/phrs/submission/scripts/figures/fig5_ribbon_plotter.py md5 496453cc55ab4a1b39c28e9b4f6d1eff
+[2026-12-17T22:45:07+01:00] parameters: margin = same_chrom estimated.identity - interchrom estimated.identity; subtelomeric = window inside 500000 bp of a contig end; acrocentric short arm = chr13/14/15/21/22 window ending before the first active-HOR base; PAR1 = chrX window ending at or before the mapped CHM13 PAR1 end; quantiles (0.001, 0.01, 0.05, 0.5) (linear interpolation) over windows with both class winners; histogram 64 bins equally spaced in asinh(margin / 0.001) over [-1, 1]
+[2026-12-17T22:45:07+01:00] == v132 pat: /tmp/claude-1000/s/774553570830/scratchpad/fix_margin/in/v132_PAN027pat_vs_PAN011_joint.cw.tsv.gz
+[2026-12-17T22:45:07+01:00] query contigs 23, total bp 3027521041; acrocentric first active HOR: chr13 9539355, chr14 11282332, chr15 15404728, chr21 7926533, chr22 9398019; PAR1 end PAN027#2#chrX 2424524
+[2026-12-17T22:45:09+01:00] class-winner rows 375437, windows 188177
+[2026-12-17T22:45:16+01:00] runs recomputed = published table: 23
+[2026-12-17T22:45:16+01:00] all: tiles 1513773, scored 188177, both classes 187260, margin<0 963 (0.5143%), in called runs 248
+[2026-12-17T22:45:16+01:00] subtel500: tiles 11523, scored 4774, both classes 4478, margin<0 355 (7.9276%), in called runs 134
+[2026-12-17T22:45:16+01:00] acro_p: tiles 26774, scored 17510, both classes 17085, margin<0 672 (3.9333%), in called runs 174
+[2026-12-17T22:45:16+01:00] PAR1: tiles 1212, scored 1212, both classes 1207, margin<0 77 (6.3795%), in called runs 69
+[2026-12-17T22:45:17+01:00] == v132 mat: /tmp/claude-1000/s/774553570830/scratchpad/fix_margin/in/v132_PAN027mat_vs_PAN010_joint.cw.tsv.gz
+[2026-12-17T22:45:17+01:00] query contigs 23, total bp 3018725456; acrocentric first active HOR: chr13 11920767, chr14 9639300, chr15 14610178, chr21 9021240, chr22 10352011; PAR1 end PAN027#1#chrX 2444155
+[2026-12-17T22:45:19+01:00] class-winner rows 366684, windows 183508
+[2026-12-17T22:45:26+01:00] runs recomputed = published table: 8
+[2026-12-17T22:45:27+01:00] all: tiles 1509373, scored 183508, both classes 183176, margin<0 592 (0.3232%), in called runs 95
+[2026-12-17T22:45:27+01:00] subtel500: tiles 11523, scored 4693, both classes 4647, margin<0 109 (2.3456%), in called runs 16
+[2026-12-17T22:45:27+01:00] acro_p: tiles 27770, scored 20218, both classes 19904, margin<0 488 (2.4518%), in called runs 95
+[2026-12-17T22:45:27+01:00] PAR1: tiles 1222, scored 127, both classes 127, margin<0 1 (0.7874%), in called runs 0
+[2026-12-17T22:45:27+01:00] == v132 kid: /tmp/claude-1000/s/774553570830/scratchpad/fix_margin/in/v132_PAN028mat_vs_PAN027_joint.cw.tsv.gz
+[2026-12-17T22:45:27+01:00] query contigs 23, total bp 3027567983; acrocentric first active HOR: chr13 12458735, chr14 11353774, chr15 14211451, chr21 8566279, chr22 9936997; PAR1 end PAN028#1#chrX 2445046
+[2026-12-17T22:45:29+01:00] class-winner rows 359507, windows 179908
+[2026-12-17T22:45:36+01:00] runs recomputed = published table: 20
+[2026-12-17T22:45:36+01:00] all: tiles 1513796, scored 179908, both classes 179599, margin<0 729 (0.4059%), in called runs 179
+[2026-12-17T22:45:36+01:00] subtel500: tiles 11523, scored 4564, both classes 4403, margin<0 131 (2.9752%), in called runs 17
+[2026-12-17T22:45:36+01:00] acro_p: tiles 28261, scored 18090, both classes 17789, margin<0 698 (3.9238%), in called runs 179
+[2026-12-17T22:45:36+01:00] PAR1: tiles 1222, scored 121, both classes 121, margin<0 1 (0.8264%), in called runs 0
+[2026-12-17T22:45:37+01:00] == rel131 pat: /tmp/claude-1000/s/774553570830/scratchpad/fix_margin/in/rel131_PAN027pat_vs_PAN011_joint.cw.tsv.gz
+[2026-12-17T22:45:37+01:00] query contigs 23, total bp 3027517884; acrocentric first active HOR: chr13 9539354, chr14 11282332, chr15 15404728, chr21 7926532, chr22 9398018; PAR1 end PAN027#2#chrX 2424375
+[2026-12-17T22:45:39+01:00] class-winner rows 375834, windows 188467
+[2026-12-17T22:45:47+01:00] runs recomputed = published table: 28
+[2026-12-17T22:45:47+01:00] all: tiles 1513772, scored 188467, both classes 187367, margin<0 1267 (0.6762%), in called runs 307
+[2026-12-17T22:45:47+01:00] subtel500: tiles 11523, scored 4760, both classes 4473, margin<0 382 (8.5401%), in called runs 139
+[2026-12-17T22:45:47+01:00] acro_p: tiles 26774, scored 17676, both classes 17056, margin<0 976 (5.7223%), in called runs 219
+[2026-12-17T22:45:47+01:00] PAR1: tiles 1212, scored 1212, both classes 1205, margin<0 83 (6.8880%), in called runs 69
+[2026-12-17T22:45:48+01:00] == v11 pat: /home/guarracino/git/phrs/data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz
+[2026-12-17T22:45:48+01:00] query contigs 23, total bp 3025368043; acrocentric first active HOR: chr13 9539354, chr14 11282326, chr15 15404729, chr21 7926702, chr22 9398022; PAR1 end PAN027#2#chrX 2424375
+[2026-12-17T22:45:50+01:00] class-winner rows 352940, windows 177998
+[2026-12-17T22:45:54+01:00] runs recomputed (no published table for this state): 52
+[2026-12-17T22:45:55+01:00] all: tiles 1512697, scored 177998, both classes 174942, margin<0 1778 (1.0163%), in called runs 470
+[2026-12-17T22:45:55+01:00] subtel500: tiles 11523, scored 4465, both classes 3997, margin<0 316 (7.9059%), in called runs 138
+[2026-12-17T22:45:55+01:00] acro_p: tiles 26774, scored 16209, both classes 14064, margin<0 1355 (9.6345%), in called runs 364
+[2026-12-17T22:45:55+01:00] PAR1: tiles 1212, scored 1211, both classes 1204, margin<0 82 (6.8106%), in called runs 69
+[2026-12-17T22:45:57+01:00] == v11 mat: /home/guarracino/git/phrs/data/fig5_PAN027mat_vs_PAN010_joint.class_winners.impg_similarity.tsv.gz
+[2026-12-17T22:45:57+01:00] query contigs 23, total bp 3018887698; acrocentric first active HOR: chr13 11920777, chr14 9639300, chr15 14610177, chr21 9021240, chr22 10352032; PAR1 end PAN027#1#chrX 2443870
+[2026-12-17T22:45:58+01:00] class-winner rows 342315, windows 171936
+[2026-12-17T22:46:03+01:00] runs recomputed (no published table for this state): 25
+[2026-12-17T22:46:03+01:00] all: tiles 1509456, scored 171936, both classes 170379, margin<0 1036 (0.6081%), in called runs 183
+[2026-12-17T22:46:03+01:00] subtel500: tiles 11523, scored 4444, both classes 4223, margin<0 134 (3.1731%), in called runs 15
+[2026-12-17T22:46:03+01:00] acro_p: tiles 27770, scored 16703, both classes 15453, margin<0 916 (5.9277%), in called runs 183
+[2026-12-17T22:46:03+01:00] PAR1: tiles 1221, scored 104, both classes 104, margin<0 1 (0.9615%), in called runs 0
+[2026-12-17T22:46:04+01:00] == v11 kid: /home/guarracino/git/phrs/data/fig5_PAN028mat_vs_PAN027_joint.class_winners.impg_similarity.tsv.gz
+[2026-12-17T22:46:04+01:00] query contigs 23, total bp 3036581268; acrocentric first active HOR: chr13 12458733, chr14 18295096, chr15 10089796, chr21 9457125, chr22 10762999; PAR1 end PAN028#1#chrX 2412012
+[2026-12-17T22:46:06+01:00] class-winner rows 340453, windows 173098
+[2026-12-17T22:46:10+01:00] runs recomputed (no published table for this state): 104
+[2026-12-17T22:46:10+01:00] all: tiles 1518303, scored 173098, both classes 167355, margin<0 4290 (2.5634%), in called runs 1035
+[2026-12-17T22:46:10+01:00] subtel500: tiles 11523, scored 4294, both classes 3837, margin<0 546 (14.2299%), in called runs 140
+[2026-12-17T22:46:10+01:00] acro_p: tiles 30529, scored 17271, both classes 12303, margin<0 3686 (29.9602%), in called runs 986
+[2026-12-17T22:46:10+01:00] PAR1: tiles 1206, scored 100, both classes 95, margin<0 0 (0.0000%), in called runs 0
+[2026-12-17T22:46:14+01:00] wrote 28 summary rows, 272 item rows, 448 histogram rows; DONE
+[2026-12-17T22:46:15+0100] start, dir . 
+histogram bins 192 windows 550035 ; runs 51 ; candidate points 10 
+     state transmission                 item    margin rank_percentile
+    <char>       <char>               <char>     <num>           <num>
+ 1:   v132          pat          chr9q_tract  0.000925          1.7494
+ 2:   v132          pat     chr5q_tract_12kb  0.001292          2.3604
+ 3:   v132          pat     chr5q_tract_28kb  0.001804          2.9723
+ 4: rel131          pat          chr9q_tract -0.007243          0.3944
+ 5: rel131          pat     chr5q_tract_12kb  0.001292          2.5020
+ 6: rel131          pat     chr5q_tract_28kb  0.001822          3.0902
+ 7:    v11          pat          chr9q_tract -0.006840          0.4636
+ 8:    v11          pat     chr5q_tract_12kb -0.006287          0.4767
+ 9:    v11          pat     chr5q_tract_28kb -0.003196          0.5888
+10:    v11          kid chr5q_tract_kid_30kb -0.107254          0.4027
+[2026-12-17T22:46:16+0100] wrote ./margins.pdf 16203 bytes
+[2026-12-17T22:46:16+0100] wrote ./margins.png 125802 bytes

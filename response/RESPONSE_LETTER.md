@@ -184,7 +184,8 @@ All three of the referee's concerns were correct.
   - The released terminus carries a reverse-complement copy of a segment of his own chr1p, with 100% of its canonical 21-mers within chr1p, collinear over 60 kb.
   - His own chr9q sequence was therefore missing at that terminus, and his chr3q won by default.
 - chr5q/chr1p was called in two transmissions.
-  This was an alignment artefact.
+  In the transmission to PAN028 (granddaughter) the original scan compared the wrong copy: it took haplotype 1 of every chromosome as her maternal copy, and on chr5 haplotype 1 is the copy from her father, so the chr5q of PAN027 (mother) could not match it (same-chromosome identity 0.891).
+  In the transmission to PAN027 (mother) it was an alignment artefact.
   - At the seed-frequency cutoff of the original scan, the chr5q homologue of PAN011 (grandfather) never entered the alignment, so chr1p won by default.
   - At threshold 48 the chr5q homologue reaches the last base of its contig at identity 1.0000.
     It matches the tract of PAN027 (mother) at 48 diagnostic sites against 1 for chr1p.
@@ -215,9 +216,21 @@ All three of the referee's concerns were correct.
   A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
   The pedigree figure moved to Extended Data Fig. 6, as a worked example of an assembly error that mimics an exchange.
 - A genome-wide distribution of identity margins.
-  We no longer call a donor from a margin, and no candidate remains to locate on such a distribution.
-  - We show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6b).
-  - We list every run of the final scan with its mean same-chromosome and non-homologous identity (`submission/supporting_material/Fig5_pedigree_runs.tsv`).
+  We computed it for every 2 kb window of the three transmitted haplotypes that aligned to any non-homologous chromosome of the transmitting parent (188,177, 183,508 and 179,908 windows from PAN011 (grandfather) to PAN027 (mother), from PAN010 (grandmother) to PAN027, and from PAN027 to PAN028 (granddaughter)).
+  The margin is the identity to the best window of the same chromosome in the parent minus the identity to the best window on any other parental chromosome.
+
+| transmission (corrected assemblies) | windows with both matches | 0.1% quantile | 1% quantile | 5% quantile | median | windows with a negative margin | of these in the 500 kb chromosome ends |
+|---|---|---|---|---|---|---|---|
+| PAN011 to PAN027 | 187,260 | -0.112 | 0.000 | 0.004 | 0.300 | 963 (0.51%) | 355 (7.9% of 4,478 end windows) |
+| PAN010 to PAN027 | 183,176 | -0.044 | 0.001 | 0.004 | 0.302 | 592 (0.32%) | 109 (2.3% of 4,647) |
+| PAN027 to PAN028 | 179,599 | -0.031 | 0.000 | 0.004 | 0.313 | 729 (0.41%) | 131 (3.0% of 4,403) |
+
+  - Negative margins are 7 to 15 times more frequent in the 500 kb chromosome ends than genome-wide, and a further 838 to 1,048 windows per transmission tie at a margin of exactly 0.
+  - The initial candidates sat in this tail, not beyond it. In the original scan the chr9q tract of PAN027 had a margin of -0.0068 (811 windows of 174,942 as low or lower, 0.46th percentile) and the two chr5q tracts -0.0063 and -0.0032 (0.48th and 0.59th percentiles). On the released v1.3.1 assemblies the chr9q tract had -0.0072 (0.39th percentile).
+  - On the corrected assemblies the same tracts have positive margins, because the homologue now matches at identity 1.0000. The chr9q tract has +0.0009 (1.7th percentile) and the chr5q tracts +0.0013 and +0.0018 (2.4th and 3.0th percentiles).
+  - The 51 runs of the final scan have run margins from -0.273 to -0.0004 and lie at or below the 0.49th percentile of their transmission. 48 join acrocentric short arms, two are PAR1 and one joins chr22p to the interior of chr1.
+  - A margin of this size does not separate an exchange from the hundreds of windows where a paralogous end matches as well as or better than the homologue. We therefore no longer call a donor from a margin.
+  - Response Figure 2 (`response/figures/Response_Fig2_identity_margins.pdf`) shows the three distributions with the candidates and the runs marked. We also show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6b), and we list every run of the final scan with its mean same-chromosome and non-homologous identity (`submission/supporting_material/Fig5_pedigree_runs.tsv`).
 - A false-positive estimate from permuted parent-child pairs.
   We ran the same scan, with the same parameters, on the two permuted pairs that this family allows, the paternal haplotype of PAN027 (mother) against PAN010 (grandmother), and her maternal haplotype against PAN011 (grandfather).
   Methods now describe this control and its counts (pedigree section, "Permuted parent-child pairs").
