@@ -1,4 +1,4 @@
-clade	arms	n_arms	observed_nj	observed_upgma	nj	upgma
+clade	arms	n_arms	observed_nj	observed_upgma	support_nj_pct	support_upgma_pct
 C1	10_q 4_q	2	TRUE	TRUE	100	100
 C11	1_p 5_q 6_q 8_p	4	TRUE	TRUE	100	100
 C12	2_q 20_p	2	TRUE	FALSE	99.9	2.3

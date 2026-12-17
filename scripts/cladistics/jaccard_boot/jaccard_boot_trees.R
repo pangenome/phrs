@@ -27,4 +27,5 @@ o <- data.frame(clade = names(cl), arms = sapply(cl, function(x) paste(sub("chr"
   n_arms = lengths(cl), observed_nj = hit[1, , "nj"], observed_upgma = hit[1, , "upgma"],
   support_nj_pct = round(100 * colMeans(hit[-1, , "nj", drop = FALSE]), 1),
   support_upgma_pct = round(100 * colMeans(hit[-1, , "upgma", drop = FALSE]), 1))
+names(o) <- c("clade", "arms", "n_arms", "observed_nj", "observed_upgma", "support_nj_pct", "support_upgma_pct")
 write.table(o, a[3], sep = "\t", quote = FALSE, row.names = FALSE); print(o, row.names = FALSE); log("wrote ", a[3])

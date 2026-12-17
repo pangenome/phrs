@@ -78,8 +78,8 @@ share duplicated sequence. Across these communities, copy-number enrichment is
 concentrated in a few amplified gene families associated with chromosome dynamics, intracellular
 organization and germ-cell development.
 Human chromosome-contact maps show preferential proximity between subtelomeres
-with similar sequences, persisting even in adjacent flanks that lack the shared
-sequence used to define each pair. Mouse meiotic contact maps show the same preference, but
+with similar sequences, which remains after we subtract the contacts expected
+from misplaced reads. Mouse meiotic contact maps show the same preference, but
 there the shared sequence is mostly satellite DNA next to the centromere. In a three-generation telomere-to-telomere
 pedigree, whole-genome comparison recovers the obligate X-Y crossover in PAR1, the
 pseudoautosomal region shared by the X and Y chromosomes, during male meiosis, but
@@ -512,17 +512,17 @@ between 6 and 10\,kb through about 2.5 at 20--60\,kb (bins from 1.4 to 5.3) to 6
 
 We traced transmission through the WashU pedigree \cite{Cechova2025}, the only one with complete
 telomere-to-telomere assemblies in all three generations (Extended Data Fig.~\ref{fig:ed6}A), to ask whether a
-recent exchange between non-homologous ends can be detected within a single family. Father-to-daughter
-transmission is a favourable setting, because recombination is biased toward chromosome ends in the male
+recent exchange between non-homologous ends can be detected within a single family. The transmission from PAN011 (grandfather) to PAN027
+(mother) is a favourable setting, because recombination is biased toward chromosome ends in the male
 germline \cite{Bherer2017}, and the same procedure recovers PAR1 sharing between Xp and Yp, the
 obligate site of male sex-chromosome recombination.
 
-An initial pass flagged two candidates, at chr9q and chr1p. The first is the terminus of the daughter's paternal chr9q, whose best
-whole-genome match appeared to be her father's chr3q while the match to his own chr9q fell away
-(Extended Data Fig.~\ref{fig:ed6}B,C). Complete evaluation shows that this call is an artefact of the father's
+An initial pass flagged two candidates, at chr9q and chr1p. The first is the terminus of the paternal chr9q of PAN027 (mother), whose best
+whole-genome match appeared to be the chr3q of PAN011 (grandfather) while the match to his own chr9q fell away
+(Extended Data Fig.~\ref{fig:ed6}B,C). Complete evaluation shows that this call is an artefact of the PAN011
 assembly at that locus. In both assembly releases the terminal $\sim$150\,kb of his chr9q haplotype 2
 disagrees with his own long reads, and the release quality control marks a misjoin at the start of the copied block.
-Against the daughter's sequence in the called tract the released haplotype reaches IMPG dice similarity 0.9918,
+Against the PAN027 sequence in the called tract the released haplotype reaches IMPG dice similarity 0.9918,
 the corrected haplotype 1.0000.
 The error is what created the interchromosomal winner: the released assembly carries, at that terminus,
 a reverse-complement copy of a segment of his own chr1p (100\% of the segment's canonical 21-mers fall
@@ -533,29 +533,29 @@ chr3-like.
 
 We therefore repeated the comparison with all candidate ends offered to the similarity computation
 simultaneously rather than one alignment setting at a time, on the assemblies we corrected with each
-individual's own reads (Methods), in which the father's chr9q terminus comes from his own high-fidelity
-reads alone, without any data from the daughter. On those assemblies the daughter's
-paternal chr9q matches her father's chr9q at IMPG dice similarity 1.0000 across the called tract, and his chr3q is
+individual's own reads (Methods), in which the PAN011 chr9q terminus comes from his own high-fidelity
+reads alone, without any data from PAN027. On those assemblies the PAN027
+paternal chr9q matches the PAN011 chr9q at IMPG dice similarity 1.0000 across the called tract, and his chr3q is
 second at 0.9985. The chr3-like character of the terminus is therefore real, but it
 is similarity between shared subtelomeric blocks rather than a donor relationship: a 0.15\%
 difference in dice, well inside the range we measure at chromosome ends generally, where the
 median end's closest non-homologous partner is 0.54\% divergent (Extended Data Fig.~\ref{fig:ed4}d).
 His other chr9q haplotype does not carry this sequence at all: the 20\,kb tract has no alignment within
-the last 3\,Mb of that haplotype. That the father's chr3q terminus matches his daughter's chr9q at 0.9985
+the last 3\,Mb of that haplotype. That the PAN011 chr3q terminus matches the PAN027 chr9q at 0.9985
 while one of his own chr9q copies lacks the sequence is the concerted-evolution signal itself: a
 non-homologous end carries a block that a homologous end does not.
 
 The second candidate, the chr1p/chr5q similarity visible in the same scans, is likewise an artefact, of the alignment rather
-than of the assembly. At the seed-frequency cutoff used for the whole-genome scan the father's chr5q
+than of the assembly. At the seed-frequency cutoff used for the whole-genome scan the PAN011 chr5q
 candidate never enters the alignment, so chr1p wins by default; at higher sensitivity the chr5q
-homologue reaches the last base of its contig at identity 1.0000 and matches the daughter's tract at 48
+homologue reaches the last base of its contig at identity 1.0000 and matches the PAN027 tract at 48
 diagnostic sites against 1 for chr1p (Methods).
 
 Neither run remains when we repeat the whole-genome comparison on the assemblies of all four
-individuals corrected with their own reads (Methods). From father to daughter the only runs between
+individuals corrected with their own reads (Methods). From PAN011 (grandfather) to PAN027 (mother) the only runs between
 non-homologous chromosomes are PAR1 (138\,kb) and acrocentric short arms (20 runs, 348\,kb), and
 one thin run of 10\,kb between an acrocentric short arm and the interior of chr1 (Extended Data
-Fig.~\ref{fig:ed6}C). From mother to daughter (8 runs, 190\,kb) and from daughter to granddaughter
+Fig.~\ref{fig:ed6}C). From PAN010 (grandmother) to PAN027 (8 runs, 190\,kb) and from PAN027 to PAN028 (granddaughter)
 (20 runs, 358\,kb) every run joins two acrocentric short arms.
 
 We conclude that this pedigree contains \textbf{no evidence of exchange between non-homologous ends
@@ -650,10 +650,10 @@ summarize which annotated gene modules are disproportionately represented in
 the PHR compartment. Because duplicated copies are counted separately, these
 results describe annotation burden across physical gene copies rather than
 independent functional systems. The copy-number-aware enrichment pattern
-reflects this block-scale organization, and the systems that resolve all map
-onto chromosome inheritance across generations: sister-chromatid cohesion and
-chromosome organization, germ-cell development, and genome reactivation after
-fertilization. The dispersal of multiple related copies across chromosome ends
+reflects this block-scale organization. Four of the six functional classes of Extended Data
+Fig.~\ref{fig:ed2} relate to chromosome inheritance across generations: sister-chromatid cohesion and
+chromosome organization (DDX11 and WASH), germ-cell development (SEPTIN14) and genome reactivation after
+fertilization (DUX4). The other two, WBP1L/CXCL12 signaling and RPL23A ribosomal and nucleolar functions, do not. The dispersal of multiple related copies across chromosome ends
 could buffer against loss of any one copy, while recurrent exchange could both
 maintain similarity and generate new variants
 \cite{Linardopoulou2005,Ambrosini2007}. PHRs may therefore provide both
@@ -1357,10 +1357,10 @@ reads showed a local assembly problem (HiFi depth at most a quarter of the conti
 HiFi differences), we reassembled the region from the individual's HiFi and ONT reads (hifiasm 0.25.0,
 Flye) and kept the new sequence only when more HiFi reads and more ONT reads aligned better to it and it
 did not raise the number of assembly 21-mers absent from the individual's Illumina reads (Merqury error
-k-mers). We also fixed two chromosome ends. We replaced the last 63\,kb of the father's chr9q
-haplotype 2, which repeated the chr1p end of his haplotype 1, with a contig assembled from his HiFi
-reads, and we removed a 10\,kb tail without telomeric repeats beyond the telomere of the daughter's
-maternal chr22q. Elsewhere we called variants with Parabricks 4.7.1
+k-mers). We also fixed two chromosome ends. We replaced the last 63\,kb of the chr9q
+haplotype 2 of PAN011 (grandfather), which repeated the chr1p end of his haplotype 1, with a contig assembled from his HiFi
+reads, and we removed a 10\,kb tail without telomeric repeats beyond the telomere of the maternal chr22q
+of PAN027 (mother). Elsewhere we called variants with Parabricks 4.7.1
 DeepVariant and changed the assembly where the Illumina and Element reads of the cell line both called
 the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called
 it. At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each
@@ -1376,8 +1376,7 @@ For each transmission (Extended Data Fig.~\ref{fig:ed6}C) we aligned one child h
 (the query) against the combined two-haplotype assembly of the transmitting
 parent (the target) \cite{Cechova2025}, both corrected. We cut each query chromosome into equal
 pieces of at most 2\,Mb, because FastGA stopped the alignment chain short of some chromosome ends
-when the query was a whole chromosome, aligned the pieces in eight groups of whole chromosomes (four for the transmission from the
-grandmother) with
+when the query was a whole chromosome, aligned the pieces in eight groups of whole chromosomes (four for the transmission from PAN010 (grandmother)) with
 sweepga 0.1.1~\cite{sweepga} (commit 02e7ed0d, with its bundled FastGA, frequency threshold 32,
 many-to-many mappings, no scaffold jumps) and returned every alignment to chromosome coordinates.
 When sweepga's conversion to PAF failed on a group, we reran the same FastGA call and converted its
@@ -1397,7 +1396,7 @@ near-identical paralogues, so an exchange and a shared family member can both pr
 winner. Two independent checks are therefore required, and both are reported. First, the seed-frequency
 sensitivity: the candidate set entering the alignment depends on the FastGA frequency threshold, and on
 the released assemblies we scanned thresholds 32, 48, 64, 96, 128, 192 and 255. The chr1p/chr5q candidate exists only at threshold
-32 and disappears at 48, where the father's chr5q homologue reaches the last base of its contig at
+32 and disappears at 48, where the PAN011 chr5q homologue reaches the last base of its contig at
 identity 1.0000; the chr9q/chr3q candidate survives 32 and 48 but disappears by 96. Neither call is
 invariant to the parameter that was chosen for tractability, which is why the alignment identity alone is
 not used as evidence in this paper. Second, the assembly check: we corrected all four assemblies with each
@@ -1405,12 +1404,12 @@ individual's own reads (above), and rescanned every transmission on the correcte
 
 \emph{Competitive similarity test.} Because a call can be lost or created simply by which candidates reach
 the aligner, the definitive test offers all candidate ends simultaneously. We took the terminal 200\,kb of
-the daughter's paternal chr9q and of every competing paternal end from the corrected assemblies (the
-father's chr9q haplotypes 1 and 2, his chr3q, chr19q and chr1p, and his chr2p as a no-signal control,
+the paternal chr9q of PAN027 (mother) and of every competing end of PAN011 (grandfather) from the corrected assemblies (his
+chr9q haplotypes 1 and 2, his chr3q, chr19q and chr1p, and his chr2p as a no-signal control,
 with p ends reverse-complemented so that the telomere comes last), added the released chr9q haplotype 2,
 placed all in one FASTA, aligned them all-against-all with sweepga (many-to-many mappings, no scaffold
 jumps, FastGA frequency 5000 so that no candidate is filtered out), and scored them with impg 0.4.1 (commit 3485adf)
-similarity in 2\,kb windows of the daughter's chr9q in graph mode (\texttt{-{}-gfa-engine poa}). For each
+similarity in 2\,kb windows of the PAN027 chr9q in graph mode (\texttt{-{}-gfa-engine poa}). For each
 window and candidate we kept the best-scoring pair and averaged over the ten windows of the called tract
 (\texttt{PAN027\#2\#chr9:136,168,000--136,188,000}) and over the other windows.
 
@@ -1451,13 +1450,13 @@ whereas PAN028's father is not, so her paternal copy is excluded from the analys
 its position relative to the active centromeric HOR arrays of its own contig (release annotation), and
 each arm to its Leiden community. Of the 51 runs of the three transmissions (1,044\,kb), 50 join arms of
 the same community (0.980, Wilson 95\% CI 0.897--0.997): the 48 runs between acrocentric short arms and
-the two PAR1 runs. The one exception joins the chr1q pericentromeric region of the daughter's paternal
-chr1 at 131.0\,Mb (10\,kb) to her father's chr22p. The number of runs between acrocentric short arms
+the two PAR1 runs. The one exception joins the chr1q pericentromeric region of the paternal
+chr1 of PAN027 at 131.0\,Mb (10\,kb) to the chr22p of PAN011. The number of runs between acrocentric short arms
 depends on which alignments FastGA returns among these near-identical arms. In the 1,529 windows of
-the daughter's paternal chr21p between 4.59 and 7.68\,Mb the corrected scan finds her father's chr21
+the paternal chr21p of PAN027 between 4.59 and 7.68\,Mb the corrected scan finds the PAN011 chr21
 in every window (dice at least 0.9999 in 1,514), and no non-homologous match is closer. The same scan
 on the released assemblies, which are identical to the corrected ones in these windows of her chr21 and
-in the matching regions of her father's two chr21 copies, finds
+in the matching regions of the two PAN011 chr21 copies, finds
 his chr21 in 1,340 of these windows and calls 6 runs (102\,kb) from this arm to his chr13p. Because the expected within-community fraction depends on how runs fall on arms,
 we compared it with a null that permutes the donor arms over all runs and so keeps the per-arm run
 counts on both sides (10,000 permutations). The null fraction has mean 0.906 (95\% interval
@@ -1483,9 +1482,9 @@ k-mer on either side, against 19.0 and 23.4 expected from each haplotype's genom
 PAR1 runs carry 26 and 91 (2.3 and 4.3 expected).
 
 \emph{How each retained call is supported.} PAR1 is an obligate exchange and serves as the positive
-control. Across 138\,kb in two runs the daughter's paternal Xp matches her father's Yp at mean identity
+control. Across 138\,kb in two runs the paternal Xp of PAN027 (mother) matches the Yp of PAN011 (grandfather) at mean identity
 0.99960 and 0.99992, and his Xp at 0.901 and 0.877. We do not retain the chr9q/chr3q terminus, because
-it disappears once we correct the father's chr9q haplotype 2 (Extended Data Fig.~\ref{fig:ed6}C). The
+it disappears once we correct the PAN011 chr9q haplotype 2 (Extended Data Fig.~\ref{fig:ed6}C). The
 acrocentric runs recur across the short arms: the 11 transmitted acrocentric short arms with runs carry
 1 to 11 runs each, from 1 to 4 donor short arms. Every run, with its arms, communities, identities and
 Merqury counts, is listed in \texttt{submission/supporting\_material/Fig5\_pedigree\_runs.tsv}.
@@ -1659,26 +1658,26 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     \fivesw{6f6f6f}~acrocentric\quad
     \fivesw{E7298A}~PAR1 (obligate)}
   \caption{\textbf{An assembly error in one paternal haplotype mimics an ectopic exchange.}
-    \textbf{(A)} The WashU three-generation pedigree: grandparents PAN011 and
-    PAN010, their daughter PAN027 and her daughter PAN028, whose father is
+    \textbf{(A)} The WashU three-generation pedigree: PAN011 (grandfather),
+    PAN010 (grandmother), PAN027 (mother) and PAN028 (granddaughter), whose father is
     unsampled (grey square). \textbf{(B)} Best-match identity in 2\,kb windows along the PAN027
-    paternal chr9q subtelomere. Against the released assembly the match to the father's (PAN011) chr9q
+    paternal chr9q subtelomere. Against the released assembly the match to the chr9q of PAN011 (grandfather)
     haplotype 2 (grey) falls across the shaded 20\,kb tract while his chr3q (orange) stays
     near-identical, the signature an exchange would leave. At this locus it comes from an assembly
-    error: the released terminus is a copy of his own chr1p (dice 0.9918 to the daughter's sequence in
+    error: the released terminus is a copy of his own chr1p (dice 0.9918 to the PAN027 sequence in
     the tract), so the closest remaining sequence wins by default. Against the corrected assembly his
     chr9q (blue) matches at 1.000 across the tract (dice 1.0000).
     \textbf{(C)} Whole-genome comparison of that transmitted haplotype (middle track)
-    with the father's two haplotypes (upper, lower), after we corrected the assemblies of
-    all four individuals (Methods). The father's corrected chr9q terminus comes from his own
+    with the two haplotypes of PAN011 (upper, lower), after we corrected the assemblies of
+    all four individuals (Methods). The corrected PAN011 chr9q terminus comes from his own
     high-fidelity reads alone. Chromosomes are concatenated and scaled by length. Grey
     ribbons are same-chromosome chains, dark grey ribbons join acrocentric short arms and
     the pink ribbon marks PAR1 (138\,kb in two runs), which is obligate. On the corrected assemblies the
-    daughter's paternal chr9q matches her father's chr9q at dice 1.0000 across the tract
+    paternal chr9q of PAN027 matches the PAN011 chr9q at dice 1.0000 across the tract
     and his chr3q comes second (0.9985). No chr9q/chr3q or chr1p/chr5q run remains, so PAR1
     is the only exchange outside the acrocentric short arms. One thin run joins interior
-    sequence to an acrocentric short arm: the daughter's chr1 (131.02--131.03\,Mb, 10\,kb) to her
-    father's chr22p. It does not lie at a chromosome end.}
+    sequence to an acrocentric short arm: the PAN027 chr1 (131.02--131.03\,Mb, 10\,kb) to the
+    PAN011 chr22p. It does not lie at a chromosome end.}
   \label{fig:ed6}
 \end{figure}
 

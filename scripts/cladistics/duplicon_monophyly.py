@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Duplicon monophyly test -- Referee #1, major point 1 (Nature review, PEER_REVIEW.md).
+"""Duplicon monophyly test -- Referee #1, major point 1 (Nature review, response/PEER_REVIEW.md).
 
 Referee #1: "Concerted evolution is never tested. It requires that paralogous copies at
 different ends be more similar than their divergence times predict, i.e. actively

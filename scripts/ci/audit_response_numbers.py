@@ -43,14 +43,10 @@ def collect():
         v = m.get(f"{stage}_20kb", {}).get("rho")
         if v is not None:
             out[f"dm5_{stage}_20kb"] = (f"{abs(v):.2f}", "", "mantel_mouse_d_m5.json")
-    # D-M9 character bootstrap
-    d9 = {}
-    for line in (ROOT / "scripts/cladistics/d_m9/d_m9_support_summary.tsv").read_text().splitlines()[1:]:
-        f = line.split("\t")
-        d9[f[0]] = (f[4], f[5])
-    for clade in ("PAR1", "PAR2", "P10_18", "ACRO_p", "TIGHT_q", "DUX4"):
-        if clade in d9:
-            out[f"dm9_{clade}_upgma"] = (f"{float(d9[clade][1]):.1f}", "", "d_m9_support_summary.tsv")
+    # D-M9 bootstrap of the arm-level Jaccard matrix (scripts/cladistics/jaccard_boot)
+    for r in csv.DictReader(open(ROOT / "scripts/cladistics/jaccard_boot/clade_support.tsv"), delimiter="\t"):
+        out[f"dm9_{r['clade']}_nj"] = (r["support_nj_pct"], "", "clade_support.tsv")
+        out[f"dm9_{r['clade']}_upgma"] = (r["support_upgma_pct"], "", "clade_support.tsv")
     # Q3 arm-type asymmetry
     pq = list(csv.DictReader(open(ROOT / "scripts/cladistics/peerq3_arm_type_asymmetry.tsv"), delimiter="\t"))
     c6 = next(r for r in pq if r["community"] == "C6")
