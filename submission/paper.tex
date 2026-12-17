@@ -169,7 +169,7 @@ criteria. We extracted the 500 kb flank inward from each telomere and aligned th
 flank set in a separate, complete all-against-all comparison (not the sampled
 whole-genome survey set), without restricting comparisons to homologous
 chromosomes, and called a PHR from the telomere inward to the last 5\,kb window that contained at least
-five alignments from each of at least two chromosomes at $\geq 95\%$ identity, bridging up to three windows that did not (Methods).
+five alignments from each of at least two chromosomes, which may include its own, at $\geq 95\%$ identity, bridging up to three windows that did not (Methods).
 Walking inward from each telomere until inter-chromosomal similarity disappears, which happens
 within the 500 kb flank for 14,531 of the 15,641 PHRs,
 we found that PHRs span tens to hundreds of kilobases (median 105 kb, mean 145 kb;
@@ -229,7 +229,7 @@ both arms \cite{Xiao2026}.
 Community C2 (10p/18p) is anchored by a TUBB8-family duplicon, with TUBB8 on
 10p and its TUBB8B paralog on 18p amid tandem tubulin-related copies
 (Extended Data Fig.~\ref{fig:ed8}B) \cite{Linardopoulou2005}.
-Community C11 (5q/6q) is built on the OR4F olfactory-receptor family and its
+Community C11 (1p, 5q, 6q and 8p) is built on the OR4F olfactory-receptor family and its
 pseudogenes (Extended Data Fig.~\ref{fig:ed8}C).
 More broadly, characteristic subtelomeric duplicons, rather than community-specific protein-coding genes, define the communities
 \cite{Ambrosini2007}, and subtelomeric gene content is correspondingly dominated by pseudogenes and
@@ -384,7 +384,7 @@ strongest of these covariates (rank correlation with contact $+0.27$ to $+0.52$)
 reason the controlled value is lower. Against non-telomeric segmental duplications matched to the PHR
 pairs on identity, length and copy number, with standardized mean differences of 0.11 or less, PHRs exceed the
 controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
-intervals excluding zero, but not in Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($+0.048$ and
+intervals excluding zero, but not in HG002 Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($+0.048$ and
 $-0.044$), where the intervals span zero. The advantage over matched unique flanking sequence is of
 similar size (0.655 against 0.522 in HG002 and 0.655 against 0.525 in CHM13). We therefore describe
 sequence-contact concordance as a gradient: strongest for PHR sequence, weaker but present for matched
@@ -905,7 +905,7 @@ scaffolds and none as gapless telomere-to-telomere contigs. This left 18,794 fla
 all-against-all alignment and PHR calling.
 
 \subsection*{Alignment, implicit pangenome graph and PHR detection}
-% FINAL SET: updated from the final call w500final33.f773342 (scripts/phr-detection/phr_call_summary.py); stop-rule, scan-length and chromosome-count sensitivity from scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv. Mash call: flank5mb/kmer/kfinal33/run (2978589, 2026-12-11). Still from the submitted set: the mash screen against CHM13 (first paragraph of Alignment-free check).
+% FINAL SET: updated from the final call w500final33.f773342 (scripts/phr-detection/phr_call_summary.py); stop-rule, scan-length and chromosome-count sensitivity from scripts/cladistics/phr_call_threshold_sensitivity.final33.tsv. Mash call: flank5mb/kmer/kfinal33/run (2978589, 2026-12-11).
 
 We aligned all 18,794 flank sequences all-against-all with wfmash
 v0.23.0~\cite{wfmash} at 95\% minimum identity, filtering only minimizers that make up more than 1\%
@@ -1143,13 +1143,9 @@ For display and method comparison we also ordered the arm-level matrix by
 average-linkage hierarchical clustering (UPGMA) with \texttt{hclust} (R \texttt{stats}); cutting the dendrogram into 14 clusters gave
 a mean silhouette of 0.342 (\texttt{silhouette}, R \texttt{cluster} package) and exact agreement with 12 of the 15 Leiden
 communities, and we use this dendrogram as a heatmap ordering, not as a
-phylogenetic model. To assess the sharpness of the C6 boundary, we
-bootstrap-resampled the PHRs and rebuilt the arm-level trees (R package ape).
-The exact six-arm grouping was unstable under this coarse resampling,
-consistent with C6 representing a broad, softly bounded neighborhood in the
-similarity matrix. Because this resampling does not reconstruct the full
-15,641-sequence Jaccard matrix, it is not a test of the Leiden partition
-itself.
+phylogenetic model. To test how firmly the PHRs support the arm groupings, we
+bootstrap-resampled the PHRs, recomputed the arm-level matrix and rebuilt the arm-level trees (R package ape,
+see Statistical controls).
 
 \subsection*{Contact controls: partial Mantel and matched duplications}
 
@@ -1468,12 +1464,15 @@ counts on both sides (10,000 permutations). The null fraction has mean 0.906 (95
 0.902--0.941), and 10 of the 10,000 permutations reach the observed fraction ($p = 0.0011$).
 
 \emph{Statistical controls for the clustering statistics.} The arm-level
-tree was assessed with a character-level bootstrap: 1,000 replicates resampling the 15,089
-signal-bearing PHRs with replacement, recomputing the arm-level Jaccard matrix and rebuilding
-neighbour-joining and UPGMA trees per replicate. Recovery is 100\% for the Xp/Yp and Xq/Yq
-pairs and for 10p/18p, 54\% (neighbour-joining) to 88\% (UPGMA) for the acrocentric p-arm
-group; the TIGHT\_q and 4q/10q groups are community assignments from the Leiden partition and
-are not monophyletic clades in the arm-level tree, so clade support is not claimed for them.
+trees were assessed with a bootstrap of the arm-level matrix. In each of 1,000 replicates we
+resampled the PHRs of every arm with replacement (15,641 PHRs, arm sizes kept), recomputed the
+arm-level matrix as the mean pairwise Jaccard distance from the full $15{,}641 \times 15{,}641$ matrix,
+and rebuilt neighbour-joining and UPGMA trees. Eleven of the twelve communities with two or more arms
+are recovered in at least 94\% of replicates by both methods, C6 in all of them. C12 (2q, 20p) is
+recovered in 99.9\% of neighbour-joining trees and in 2.3\% of UPGMA trees, and it is not a clade of
+the UPGMA tree of the full data. The five acrocentric short arms are recovered in every replicate, and
+so is their grouping with 4p. The six arms that the 213-seed partition joins (3q, 7p, 9q, 11p, 16q,
+19p) are recovered in 0.1\% and 5.6\% of replicates.
 $F_{ST}$ carries a block-jackknife 95\% interval and Mantel $\rho$ values carry bootstrap
 intervals.
 
@@ -1489,7 +1488,7 @@ control. Across 138\,kb in two runs the daughter's paternal Xp matches her fathe
 it disappears once we correct the father's chr9q haplotype 2 (Extended Data Fig.~\ref{fig:ed6}C). The
 acrocentric runs recur across the short arms: the 11 transmitted acrocentric short arms with runs carry
 1 to 11 runs each, from 1 to 4 donor short arms. Every run, with its arms, communities, identities and
-Merqury counts, is listed in \texttt{supporting\_material/Fig5\_pedigree\_runs.tsv}.
+Merqury counts, is listed in \texttt{submission/supporting\_material/Fig5\_pedigree\_runs.tsv}.
 
 \subsection*{Data availability}
 
@@ -1719,7 +1718,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     \textbf{(B)} Community C2 (10p/18p), a TUBB8-family block: TUBB8 on 10p
     (top) and its TUBB8B paralog amid tandem tubulin-related duplicons on 18p
     (bottom).
-    \textbf{(C)} Community C11 (5q/6q; 5q top, 6q bottom), built on the OR4F
+    \textbf{(C)} Community C11 (1p, 5q, 6q and 8p; 5q top, 6q bottom), built on the OR4F
     olfactory-receptor family and its pseudogenes.}
   \label{fig:ed8}
 \end{figure}

@@ -1,0 +1,52 @@
+slurmstepd: error: couldn't chdir to `/export2/local/home/guarracino': No such file or directory: going to /tmp instead
+slurmstepd: error: couldn't chdir to `/export2/local/home/guarracino': No such file or directory: going to /tmp instead
++ G=/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33
++ O=/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/jaccard_boot
++ W=/scratch/guarracino/tmp/phrs/jacboot.2994585
++ PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
++ export OMP_NUM_THREADS=16 OPENBLAS_NUM_THREADS=16 MKL_NUM_THREADS=16
++ OMP_NUM_THREADS=16
++ OPENBLAS_NUM_THREADS=16
++ MKL_NUM_THREADS=16
++ mkdir -p /scratch/guarracino/tmp/phrs/jacboot.2994585
+++ hostname
+++ date -Is
+++ md5sum
++ echo 'host octopus08 start 2026-12-17T08:34:48+00:00 script md5 a33f7841ec3df44fa888d975c54863de  -'
+host octopus08 start 2026-12-17T08:34:48+00:00 script md5 a33f7841ec3df44fa888d975c54863de  -
++ /moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3 /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/jaccard_boot/scripts/jaccard_boot_matrices.py /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.fai /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/communities/arm.dist_matrix.tsv 1000 /scratch/guarracino/tmp/phrs/jacboot.2994585/arm_boot.tsv.gz
+2026-12-17 08:34:51 sim /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz, fai /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.fai, reference /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/communities/arm.dist_matrix.tsv, replicates 1000, out /scratch/guarracino/tmp/phrs/jacboot.2994585/arm_boot.tsv.gz, seed 20260518
+2026-12-17 08:34:51 15641 sequences in the FASTA index
+2026-12-17 08:35:46   read 20,000,000 rows
+2026-12-17 08:36:33   read 40,000,000 rows
+2026-12-17 08:37:18   read 60,000,000 rows
+2026-12-17 08:38:01   read 80,000,000 rows
+2026-12-17 08:38:45   read 100,000,000 rows
+2026-12-17 08:39:28   read 120,000,000 rows
+2026-12-17 08:40:10   read 140,000,000 rows
+2026-12-17 08:40:54   read 160,000,000 rows
+2026-12-17 08:41:37   read 180,000,000 rows
+2026-12-17 08:42:21   read 200,000,000 rows
+2026-12-17 08:43:03   read 220,000,000 rows
+2026-12-17 08:43:47   read 240,000,000 rows
+2026-12-17 08:43:57   read 244,640,881 rows
+2026-12-17 08:44:09 all 244,640,881 ordered pairs filled; max |d_ij - d_ji| 0; diagonal max 0
+2026-12-17 08:44:09 PHRs per arm: chr10_q 353, chr10_p 442, chr11_p 447, chr12_q 449, chr12_p 454, chr13_q 449, chr13_p 76, chr14_p 228, chr15_p 119, chr15_q 449, chr16_p 439, chr16_q 449, chr17_p 448, chr17_q 450, chr18_p 446, chr19_p 433, chr19_q 457, chr1_q 444, chr1_p 436, chr20_p 453, chr20_q 409, chr21_p 116, chr21_q 448, chr22_p 223, chr22_q 450, chr2_q 450, chr3_q 435, chr4_q 354, chr4_p 448, chr5_q 443, chr6_q 439, chr7_q 445, chr7_p 438, chr8_p 458, chr9_q 450, chr9_p 448, chrX_q 329, chrX_p 327, chr6_p 417, chrY_q 101, chrY_p 92
+2026-12-17 08:44:09 replicate 0 (observed) vs the paper's arm matrix: max |difference| 1.33e-15
+2026-12-17 08:44:16   replicate 100
+2026-12-17 08:44:23   replicate 200
+2026-12-17 08:44:30   replicate 300
+2026-12-17 08:44:36   replicate 400
+2026-12-17 08:44:42   replicate 500
+2026-12-17 08:44:48   replicate 600
+2026-12-17 08:44:54   replicate 700
+2026-12-17 08:45:00   replicate 800
+2026-12-17 08:45:06   replicate 900
+2026-12-17 08:45:11   replicate 1000
+2026-12-17 08:45:12 wrote /scratch/guarracino/tmp/phrs/jacboot.2994585/arm_boot.tsv.gz
++ cp /scratch/guarracino/tmp/phrs/jacboot.2994585/arm_boot.tsv.gz /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/jaccard_boot/
++ md5sum /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/jaccard_boot/arm_boot.tsv.gz
+d8d3d13fb140f59bea656102f094bd79  /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/jaccard_boot/arm_boot.tsv.gz
+++ date -Is
++ echo 'end 2026-12-17T08:45:12+00:00'
+end 2026-12-17T08:45:12+00:00

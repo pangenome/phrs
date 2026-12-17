@@ -217,7 +217,7 @@ All three of the referee's concerns were correct.
 - A genome-wide distribution of identity margins.
   We no longer call a donor from a margin, and no candidate remains to locate on such a distribution.
   - We show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6B).
-  - We list every run of the final scan with its mean same-chromosome and non-homologous identity (`supporting_material/Fig5_pedigree_runs.tsv`).
+  - We list every run of the final scan with its mean same-chromosome and non-homologous identity (`submission/supporting_material/Fig5_pedigree_runs.tsv`).
 - A false-positive estimate from permuted parent-child pairs.
   We ran the same scan, with the same parameters, on the two permuted pairs that this family allows, the paternal haplotype of PAN027 (mother) against PAN010 (grandmother), and her maternal haplotype against PAN011 (grandfather).
   Neither parent transmitted these copies, so the target holds no identical-by-descent homolog.
@@ -303,7 +303,8 @@ At 50 and 20 kb it is 0.490 and 0.569 in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi
 *Uniquely mapped reads and monomers.*
 We rebuilt the Hi-C matrices with pairs that have MAPQ ≥ 2 on both reads, which in this Bowtie2 setup keeps uniquely mapped reads, and the arm-level Mantel ρ is 0.492 in HG002 and 0.503 in CHM13 at 50 kb (p < 10^-4).
 For Pore-C and CiFi our main matrices already keep only uniquely mapped monomers (`pairtools parse2` default `--min-mapq 1`), and we rebuilt both with multi-mapping monomers kept as a comparison.
-We restricted reads and monomers by mapping quality, and we did not build a bin-level mappability mask.
+We restricted reads and monomers by mapping quality.
+
 *Uniquely mappable bins.*
 We also ran the restricted analysis the referee asks for.
 From the realistic read simulation we know, for every simulated read, where it comes from and where the pipeline placed it.
@@ -346,7 +347,7 @@ We therefore describe sequence-contact concordance as a gradient, strongest for 
 We no longer describe it as a property exclusive to PHR sequence.
 
 **Changes.**
-Results "Subtelomere similarity mirrors physical proximity", third paragraph.
+Results "Subtelomere similarity mirrors physical proximity", second paragraph.
 New Methods section "Contact controls: partial Mantel and matched duplications".
 
 ### Major point 6
@@ -418,7 +419,7 @@ Without C7, C6 and the two pseudoautosomal communities, 11 of 25 within-communit
 The referee is right that the excess comes from these communities, and the other communities show no arm-type excess.
 
 *Stability of C6.*
-We agree that C6 is softly bounded, and we write so in Results and Methods, where we report that the exact six-arm grouping is unstable under bootstrap resampling of the PHRs.
+We tested C6 with a bootstrap that resamples the PHRs of every arm 1,000 times and rebuilds the arm-level matrix and trees: C6 is recovered in every replicate by neighbour-joining and by UPGMA, and 11 of the 12 communities with two or more arms are recovered in at least 94% of replicates (Methods, "Statistical controls for the clustering statistics"). C6 is softer under other distances.
 In an alignment-free check that replaces the graph distance by a k-mer (mash) distance, Leiden gives 16 arm-level communities against our 15 (adjusted Rand index 0.81), and the differences fall in C6, the 2q/20p pair and the placement of 4p.
 In Methods we now report community stability across 1,000 Leiden seeds on the final set. We now report the partition that comes out most often, in 754 seeds, in which 3q, 11p, 15q and 19p form C3 and 7p, 9q and 16q form C8. The second partition, in 213 seeds (mean silhouette 0.336 against 0.351), joins these seven arms except 15q in one community, and all other communities are identical. We state in Methods that community assignment summarises the strongest relationships between arms and that the boundary between C3 and C8 is not fixed by the data.
 
@@ -676,7 +677,7 @@ At 20 kb, the resolution of Extended Data Fig. 1, 264 of the 2,757 pairs have no
 We think that read placement explains most of the difference.
 Our Hi-C matrices keep multi-mapping reads and place them at random among equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers.
 In the simulation the misplaced Hi-C reads follow sequence similarity (ρ = 0.775), and placement errors alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C against 0.660 in Pore-C.
-In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.483), a difference of 0.170.
+In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.483), a difference of 0.172.
 After we subtract the expected errors, the arm-level Mantel ρ at 50 kb is 0.490 in HG002 Hi-C and 0.477 in Pore-C, a difference of 0.013, so the correction removes 92% of the gap.
 We added this comment to the Results.
 
@@ -921,7 +922,7 @@ We no longer compare meiotic stages in the paper, because a bootstrap over the 2
 Because the shared mouse sequence is mostly satellite next to the centromere (Referee #1, major point 6), we removed the stage comparison from the paper, including "strongest at the zygotene bouquet", and we state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 We state in Methods that all human contact maps come from somatic cell lines, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic-stage data come only from mouse.
 We present the link between proximity and exchange as an association and leave open whether proximity causes exchange.
-In the Discussion we removed "most strongly in meiotic prophase" and the "self-reinforcing" loop, and we now present telomere clustering, ectopic recombination and co-localization as one model consistent with the pattern that our data do not test, adding that our human contact maps are somatic so we cannot place the association in human meiosis.
+In the Discussion we removed "most strongly in meiotic prophase" and "self-reinforcing", and we now present telomere clustering, ectopic recombination and co-localization as one model consistent with the pattern that our data do not test, adding that our human contact maps are somatic so we cannot place the association in human meiosis.
 
 **Changes.**
 Abstract.
@@ -1174,7 +1175,7 @@ Repository README.
 | Ethics statement in Methods | open, to be supplied by the authors [TODO] |
 | Extended Data as .jpg, .tif or .eps | done, 8 figures as .tif in `submission/fig/ExtendedDataFigures/tif/` |
 | At most 10 Extended Data items | 8 figures and 2 tables, 10 items; the 33 excluded ends are described in Methods only, with no figure |
-| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`); `Source_Data_Fig2.xlsx` (27.6 MB) goes to the journal and Zenodo but not into git (user 2026-12-11), and `make_source_data_fig2.py` rebuilds it in 75 s |
+| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`); `Source_Data_Fig2.xlsx` (27.6 MB) goes to the journal and Zenodo but not into git, and `make_source_data_fig2.py` rebuilds it in 75 s |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |
-| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (65 pages, 0 undefined references, rebuilt 2026-12-16); rebuild with `submission/make_tracked_changes.sh` after the last text change |
+| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (65 pages, 0 undefined references, rebuilt 2026-12-17); rebuild with `submission/make_tracked_changes.sh` after the last text change |

@@ -1,6 +1,6 @@
 # WashU pedigree assemblies v1.3.2
 
-v1.3.2 corrects base errors and small insertions and deletions in the v1.3.1 assemblies of PAN010 (grandmother), PAN011 (grandfather), PAN027 (mother) and PAN028 (granddaughter), using each person's own reads. This folder holds the differences from v1.3.1, not the assemblies. Contig names, contig order and the number of N bases are unchanged.
+v1.3.2 corrects base errors, small insertions and deletions, four misassembled regions of 20-235 kb and two chromosome ends in the v1.3.1 assemblies of PAN010 (grandmother), PAN011 (grandfather), PAN027 (mother) and PAN028 (granddaughter), using each person's own reads. This folder holds the differences from v1.3.1, not the assemblies. Contig names, contig order and the number of N bases are unchanged.
 
 ## 1. Download v1.3.1
 
@@ -73,7 +73,7 @@ With the Element reads and with the blood Illumina reads, v1.3.2 also has fewer 
 
 ## 4. Chromosome ends
 
-The two largest changes are at chromosome ends (both reassembled from long reads):
+The two largest changes are at chromosome ends (one replaced with a reassembly from long reads, one trimmed):
 
 - **PAN011 (grandfather) haplotype 2, chr9q.** In v1.3.1 the last ~62 kb of this end are a copy of the chr1p end of his haplotype 1 (identical in every 1 kb bin from 3 to 61 kb from the tip). We replaced the last 63,011 bp with 60,307 bp that hifiasm assembled from his HiFi reads. On v1.3.1, 19 of the 23 HiFi reads aligned past the junction have MAPQ 0, on the corrected end 0 of 61. The corrected end matches the chr9q he passed to PAN027 (mother), her haplotype 2, with 14 differences in 300 kb. This error misled us: with the released end, a 20 kb tract near the end of PAN027's paternal chr9q matched PAN011's chr3q (identity 0.9985 in 2 kb windows) better than his chr9q (0.9918), which looked like an exchange between chr9q and chr3q in one generation. With the corrected end, the tract matches PAN011's chr9q in all 10 windows (identity 1.0000) and base for base (20,000 of 20,000 bp), so this chromosome end was inherited unchanged.
 - **PAN027 (mother) haplotype 1, chr22q.** We removed a 10,434 bp tail without telomeric repeats beyond the q-arm telomere. It held 5,661 Merqury error k-mers, no HiFi read aligns past the cut, and the ONT reads that align to it match it at 75.5% median identity.

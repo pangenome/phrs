@@ -1,0 +1,16 @@
+clade	arms	n_arms	observed_nj	observed_upgma	nj	upgma
+C1	10_q 4_q	2	TRUE	TRUE	100	100
+C11	1_p 5_q 6_q 8_p	4	TRUE	TRUE	100	100
+C12	2_q 20_p	2	TRUE	FALSE	99.9	2.3
+C14	X_q Y_q	2	TRUE	TRUE	100	100
+C15	X_p Y_p	2	TRUE	TRUE	100	100
+C2	10_p 18_p	2	TRUE	TRUE	100	100
+C3	11_p 15_q 19_p 3_q	4	TRUE	TRUE	99.8	94.4
+C4	12_q 7_q	2	TRUE	TRUE	100	100
+C5	12_p 20_q 6_p 9_p	4	TRUE	TRUE	100	100
+C6	1_q 13_q 17_q 19_q 21_q 22_q	6	TRUE	TRUE	100	100
+C7	13_p 14_p 15_p 21_p 22_p	5	TRUE	TRUE	100	100
+C8	16_q 7_p 9_q	3	TRUE	TRUE	99.8	100
+acro_p	13_p 14_p 15_p 21_p 22_p	5	TRUE	TRUE	100	100
+acro_p+4p	13_p 14_p 15_p 21_p 22_p 4_p	6	TRUE	TRUE	100	100
+C3+C8 (213-seed)	11_p 16_q 19_p 3_q 7_p 9_q	6	FALSE	FALSE	0.1	5.6
