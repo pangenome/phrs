@@ -74,9 +74,9 @@ Here we apply a reference-free pangenome approach to 465 near-complete human
 assemblies, comparing every chromosome end against every other, and find that
 high-identity pseudo-homolog regions~\cite{Guarracino2023} occur on 41 of 48 chromosome arms.
 These regions group into sequence communities, sets of chromosome ends that
-share duplicated sequence. Across these communities, copy-number enrichment is
-concentrated in a few amplified gene families associated with chromosome dynamics, intracellular
-organization and germ-cell development.
+share duplicated sequence. Their gene copies come mostly from a few gene families amplified
+in many copies, such as DUX4, DDX11L and WASH, and counting each family once leaves no
+gene-ontology term significantly enriched.
 Human chromosome-contact maps show preferential proximity between subtelomeres
 with similar sequences, which remains after we subtract the contacts expected
 from misplaced reads. Mouse meiotic contact maps show the same preference, but
@@ -1385,7 +1385,7 @@ reads, and we removed a 10\,kb tail without telomeric repeats beyond the telomer
 of PAN027 (mother). Elsewhere we called variants with Parabricks 4.7.1
 DeepVariant and changed the assembly where the Illumina and Element reads of the cell line both called
 the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called
-it. At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each
+it. Where fewer than 90\% of the short-read bases at a site had mapping quality 20 or more, as in duplicated sequence, we accepted a short-read change only when the HiFi or ONT reads supported it, because short reads misplaced between copies can make the copies falsely identical. At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each
 haplotype the length that its other haplotype lacked. In the two children we took repeat lengths at heterozygous sites from the copy inherited
 from a parent. We repeated the calls on the corrected sequence until no correctable site was left. In
 total we made 63,394 changes. We used data of relatives to decide 7,328 of them, all 1--2\,bp repeat
