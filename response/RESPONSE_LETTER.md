@@ -539,7 +539,7 @@ We report the counts on the final PHR set, whose CHM13 PHR on 8p grows from 10 t
 Of the 404 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term and cannot enter the test, and over half of these are uncharacterised `LOC` loci.
 The 189 annotated copies derive from only 40 gene families, and eight families contribute 143 of them.
 124 of the 211 enriched terms draw every one of their copies from a single family.
-The 19 SEPTIN14-associated copies behind the 25-fold spermatid development term lie at 9 loci on 10 chromosomes, so they are one family, as the referee says.
+The 19 SEPTIN14-associated copies behind the 25-fold spermatid development term lie at 10 loci, one subtelomere on each of 10 chromosomes, so they are one family, as the referee says.
 
 *Copies collapsed to families.*
 When we remove each term's largest contributing family, none of the 211 terms stays significant.
