@@ -391,7 +391,7 @@ $-0.044$), where the intervals span zero. The advantage over matched unique flan
 similar size (0.655 against 0.524 in HG002 over 803 pairs and 0.673 against 0.533 in CHM13 over 688 pairs of arms on different chromosomes). We therefore describe
 sequence-contact concordance as a gradient: strongest for PHR sequence, weaker but present for matched
 unique flanking sequence, and weaker again, or not resolvable by proximity ligation, for matched
-non-telomeric duplications - rather than as a property exclusive to PHR sequence.
+non-telomeric duplications, rather than as a property exclusive to PHR sequence.
 A Pore-C contact matrix \cite{Ulahannan2019} ordered by sequence community shows
 the same community block structure (Fig.~\ref{fig:fig3}b), with inter-chromosomal contacts
 of the ICE-balanced matrix \cite{hic3d_imakaev2012} normalized by the length of the PHR
@@ -1154,8 +1154,20 @@ average-linkage hierarchical clustering (UPGMA) with \texttt{hclust} (R \texttt{
 a mean silhouette of 0.342 (\texttt{silhouette}, R \texttt{cluster} package) and exact agreement with 12 of the 15 Leiden
 communities, and we use this dendrogram as a heatmap ordering, not as a
 phylogenetic model. To test how firmly the PHRs support the arm groupings, we
-bootstrap-resampled the PHRs, recomputed the arm-level matrix and rebuilt the arm-level trees (R package ape,
-see Statistical controls).
+bootstrap-resampled the PHRs, recomputed the arm-level matrix and rebuilt the arm-level trees (R package ape).
+
+\emph{Statistical controls for the clustering statistics.} The arm-level
+trees were assessed with a bootstrap of the arm-level matrix. In each of 1,000 replicates we
+resampled the PHRs of every arm with replacement (15,641 PHRs, arm sizes kept), recomputed the
+arm-level matrix as the mean pairwise Jaccard distance from the full $15{,}641 \times 15{,}641$ matrix,
+and rebuilt neighbour-joining and UPGMA trees. Eleven of the twelve communities with two or more arms
+are recovered in at least 94\% of replicates by both methods, C6 in all of them. C12 (2q, 20p) is
+recovered in 99.9\% of neighbour-joining trees and in 2.3\% of UPGMA trees, and it is not a clade of
+the UPGMA tree of the full data. The five acrocentric short arms are recovered in every replicate, and
+so is their grouping with 4p. The six arms that the 213-seed partition joins (3q, 7p, 9q, 11p, 16q,
+19p) are recovered in 0.1\% and 5.6\% of replicates.
+$F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
+bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
 \subsection*{Contact controls: partial Mantel and matched duplications}
 
@@ -1208,8 +1220,7 @@ k-mer-only PHRs were 5--15\,kb long.
 \subsection*{Hi-C, Pore-C and CiFi pipeline}
 
 All human contact maps come from somatic cell lines, none from germ cells. The HG002 Hi-C, Pore-C
-and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the other HPRC samples from
-lymphoblastoid cell lines, and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete
+and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete
 hydatidiform mole \cite{Nurk2022}. The mouse contact maps come from spermatocytes at successive
 meiotic stages \cite{Zuo2021}.
 We reprocessed Hi-C, Pore-C and CiFi from raw reads against the corresponding T2T reference (CHM13v2.0 or the matched HPRC v2 haplotype).
@@ -1474,19 +1485,6 @@ counts on both sides (10,000 permutations). The null fraction has mean 0.906 (95
 0.902--0.941), and 10 of the 10,000 permutations reach the observed fraction ($p = 0.0011$).
 
 \emph{Permuted parent-child pairs.} To estimate how often the scan calls a run between non-homologous chromosomes when the transmitted homologue is absent, we repeated it with the same alignment, similarity and run parameters on the two parent-child pairs of this family that did not transmit the query copy: the paternal copy of PAN027 (mother) against PAN010 (grandmother), and her maternal copy against PAN011 (grandfather). Neither target holds a copy identical by descent with the query. The first pair gives 13 runs between non-acrocentric chromosomes (226\,kb) and the second 9 (134\,kb), against none in the three true transmissions. Runs between acrocentric short arms number 189 (3,892\,kb) and 198 (3,544\,kb), against 20 and 8 in the true paternal and maternal transmissions, and runs from an acrocentric short arm to another chromosome number 6 (100\,kb) and 7 (90\,kb), against 1 (10\,kb) in the true paternal transmission. The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 (25 runs, 432\,kb). The first pair returns both candidates of the initial pass: five runs from the chr1p of PAN027 to the chr5q of PAN010 (identity 0.928--0.996 to her chr1p and 0.999 to her chr5q), and one run of 16\,kb from chr9q to chr3q next to the former tract (0.9894 to her chr9q and 0.9922 to her chr3q). The scan therefore calls runs between non-homologous ends when the transmitted homologue is missing from the target, which is what the misassembled chr9q of PAN011 and the loss of his chr5q at the seed-frequency threshold did in the original calls.
-
-\emph{Statistical controls for the clustering statistics.} The arm-level
-trees were assessed with a bootstrap of the arm-level matrix. In each of 1,000 replicates we
-resampled the PHRs of every arm with replacement (15,641 PHRs, arm sizes kept), recomputed the
-arm-level matrix as the mean pairwise Jaccard distance from the full $15{,}641 \times 15{,}641$ matrix,
-and rebuilt neighbour-joining and UPGMA trees. Eleven of the twelve communities with two or more arms
-are recovered in at least 94\% of replicates by both methods, C6 in all of them. C12 (2q, 20p) is
-recovered in 99.9\% of neighbour-joining trees and in 2.3\% of UPGMA trees, and it is not a clade of
-the UPGMA tree of the full data. The five acrocentric short arms are recovered in every replicate, and
-so is their grouping with 4p. The six arms that the 213-seed partition joins (3q, 7p, 9q, 11p, 16q,
-19p) are recovered in 0.1\% and 5.6\% of replicates.
-$F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
-bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
 \emph{Assembly quality of the runs.} Besides the read-based correction of all four assemblies, we
 counted Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads) inside each

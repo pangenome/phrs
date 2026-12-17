@@ -84,7 +84,7 @@ A single duplication followed by independent divergence would leave the same div
 We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
 
 *Duplicon copy trees.*
-We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, from 20 sampled haplotypes (9 to 20 carry copies of a family, 24 for the repeat).
+We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, from 16 to 20 sampled haplotypes per family (9 to 20 of them carry copies) and 27 for the repeat (24 carry copies).
 As a control, the same procedure on the adjacent 100 kb of unique sequence finds one copy per haplotype in each of the 124 family and arm combinations we could test (27 arms), and no copy on another arm except between the X and Y short arms of four pseudoautosomal families, whose flank is itself pseudoautosomal.
 Where exchange is known to occur, in the acrocentric short arms and in all seven pseudoautosomal families, copies from different arms interleave, so the test detects exchange where it is known.
 For the families the referee named, the D4Z4 copies interleave across ends, the TUBB8 copies form one clade per end, and in SEPTIN14 and OR4F only some ends form their own clade.
@@ -1105,7 +1105,7 @@ Results "Functional enrichment within subtelomeric PHRs", DUX4 paragraph.
 **Response.**
 We now state the source and cell type of every dataset in the first lines of the Methods section on the contact pipeline.
 All human contact maps come from somatic cell lines, none from germ cells.
-The HG002 Hi-C, Pore-C and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the other HPRC samples from lymphoblastoid cell lines, and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete hydatidiform mole.
+The HG002 Hi-C, Pore-C and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete hydatidiform mole.
 The mouse contact maps come from spermatocytes at successive meiotic stages.
 The Data availability section gives the accession of each dataset.
 We also state the somatic origin of the human maps as a limitation in the Discussion.
