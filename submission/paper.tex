@@ -254,7 +254,7 @@ duplicated copy counted separately rather than collapsed by gene name or family
 404 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term
 and cannot enter the test at all, over half of them uncharacterised \texttt{LOC}
 loci; the result therefore rests on the 189 annotated copies. Those 189 copies
-derive from only 40 gene families, and eight families contribute 143 of them.
+derive from only 40 gene families, and eight of them (DUX4, SEPTIN14, WBP1L, RPL23A, DDX11, WASHC1, CIC and IL9R) contribute 143.
 The consequence is direct: 124 of the 211 significantly enriched terms draw every
 one of their copies from a single family, and removing each term's largest contributing family
 leaves none of the 211 significant. Counting each family once (40 families with a PHR copy among the
@@ -353,7 +353,7 @@ read mapping, we interpret contact at a PHR window as an aggregate over its
 near-identical copies rather than reads uniquely assigned to a single PHR.
 The 100\,kb immediately centromere-ward of each PHR carries no shared paralogous
 sequence and is uniquely mappable, and so provides the control for this
-multi-mapping concern. Two statistics on the identical arm-pair set order the two
+multi-mapping concern. Two statistics on the same arms order the two
 window types oppositely. In HG002 Hi-C, over the 2,830 pairs of arm copies on different chromosomes, the binary contrast $B/W$ is 0.0563 in PHR windows and
 0.0173 in the flanks at 50\,kb, and 0.0575 against 0.0142 at 20\,kb, which places
 the unique-sequence flanks above the PHR windows; the arm-level Mantel $\rho$
@@ -505,7 +505,7 @@ haplotypes produces exactly that: short, phase-shifted, partly paralogous matche
 homologous stretch. The paralogous/allelic ratio in that zone is therefore undefined rather than
 noisy, and we exclude it rather than report it (Extended Data Fig.~\ref{fig:ed5}). Outside the
 excluded zone the median ratio over arms rises with distance, from 1.86 and 1.19 in the two bins
-between 6 and 10\,kb through about 2.5 at 20--60\,kb (bins from 1.4 to 5.3) to 6.9 in the last bin,
+between 6 and 10\,kb through about 2.5 at 20--50\,kb (bins from 1.4 to 5.3) to 6.9 in the last bin,
 200--500\,kb.
 
 \subsection*{Direct test for exchange between non-homologous ends}
@@ -978,7 +978,7 @@ GC content and for CpG observed/expected (the count of CpG dinucleotides divided
 expected from the bin's own G and C frequencies), and a CpG island was called where observed/expected
 exceeded 0.6 and GC exceeded 55\% simultaneously; both thresholds were fixed before the distance
 profile was inspected, and CpG observed/expected between 2 and 50\,kb from the telomere in these
-windows is 0.20--0.25, so the threshold lies more than twice above ordinary sequence. To establish that
+windows is 0.18--0.27 in the 2\,kb and wider bins, so the threshold lies more than twice above ordinary sequence. To establish that
 the tip windows are subtelomeric rather than telomeric we counted (TTAGGG)+(CCCTAA) units per kb in
 the same bins. Statistics were taken over
 30 or 40 telomere-anchored windows drawn at random from the 18,794 windows (30 for CpG observed/expected
@@ -1151,7 +1151,7 @@ the 211 PHR terms among their 212.
 
 For display and method comparison we also ordered the arm-level matrix by
 average-linkage hierarchical clustering (UPGMA) with \texttt{hclust} (R \texttt{stats}); cutting the dendrogram into 14 clusters gave
-a mean silhouette of 0.342 (\texttt{silhouette}, R \texttt{cluster} package) and exact agreement with 12 of the 15 Leiden
+a mean silhouette of 0.345 (\texttt{silhouette}, R \texttt{cluster} package) and exact agreement with 12 of the 15 Leiden
 communities, and we use this dendrogram as a heatmap ordering, not as a
 phylogenetic model. To test how firmly the PHRs support the arm groupings, we
 bootstrap-resampled the PHRs, recomputed the arm-level matrix and rebuilt the arm-level trees (R package ape).
