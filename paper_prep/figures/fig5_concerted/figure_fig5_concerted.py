@@ -76,7 +76,7 @@ ax.set_yticklabels([f"{r[0]}  ({r[2]} pair{'s' if r[2]>1 else ''})" for r in row
 ax.set_xscale("log"); ax.set_xlim(0.85, 120); ax.set_ylim(-0.6, len(rows) - 0.2)
 ax.xaxis.set_major_formatter(PLAIN)
 ax.set_xlabel("divergence among member arms / allelic divergence")
-ax.set_title("a  three exchange regimes", fontsize=FS_TITLE, loc="left")
+ax.set_title("three exchange regimes", fontsize=FS_TITLE, loc="left")
 ax.text(1.12, 0.5, "complete mixing: acrocentric short arms, PAR1", fontsize=FS_NOTE, color="#555555", va="center")
 _row = {r[0]: i for i, r in enumerate(rows)}  # tier labels sit on the C11 and C5 rows
 ax.text(5.0, _row["C11"], "cohesive", fontsize=FS_NOTE, color="#555555", va="center")
@@ -103,7 +103,7 @@ for key, lab, col in (("allelic_between_indiv", "allelic", "#4c72b0"),
             label=f"{lab}, median {cls[key]['d_sub_median_record']*100:.2f}%")
 ax.set_xscale("log"); ax.set_xlim(1e-4, 0.2)
 ax.set_xlabel("substitution divergence"); ax.set_ylabel("cumulative fraction of aligned bp")
-ax.set_title("b  homologues versus non-homologues", fontsize=FS_TITLE, loc="left")
+ax.set_title("homologues versus non-homologues", fontsize=FS_TITLE, loc="left")
 ax.legend(loc="lower right")
 
 # ---- c: ratio vs distance
@@ -150,7 +150,7 @@ ax.hlines(1.0, MASK, 600, color="k", lw=0.8, ls=":")
 ax.text(40, 0.96, "paralogous = allelic", fontsize=FS_NOTE - 1, va="top")
 ax.set_xlabel("distance from the telomere (kb)")
 ax.set_ylabel("paralogous / allelic ratio")
-ax.set_title("c  homogenization strongest nearest the telomere", fontsize=FS_TITLE, loc="left")
+ax.set_title("homogenization strongest nearest the telomere", fontsize=FS_TITLE, loc="left")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=5, fontsize=FS_VAL, frameon=False)
 
 # ---- d: copy trees of four duplicon families (code as scripts/cladistics/plot_duplicon_trees.py)
@@ -201,7 +201,7 @@ for k, (path, fam) in enumerate(TREES):
     name = {"ACRO_P_REPEAT": "acrocentric short-arm repeat"}.get(fam, fam)
     ax.set_title(f"{name}\n{n} copies\n{mono} of {len(arms)} ends own a clade", fontsize=FS_NOTE, loc="left")
     if k == 0:
-        ax.text(0, 1.62, "d  copies of different ends share clades, unlike TUBB8", transform=ax.transAxes,
+        ax.text(0, 1.62, "copies of different ends share clades, unlike TUBB8", transform=ax.transAxes,
                 fontsize=FS_TITLE, ha="left", va="bottom")
     for i, x in enumerate(arms):
         axs.text((i % 6) / 6, -0.5 - 1.6 * (i // 6), short(x), color=cm[x], transform=axs.transAxes,

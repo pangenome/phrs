@@ -61,7 +61,7 @@ axA.set_xscale("log"); axA.set_yscale("log"); axA.set_ylim(0.5, 60)
 axA.set_xlim(left=1)  # x axis from 1 kb so the masked 0-6 kb zone (hatched) is visible on the log axis
 plain(axA.xaxis, axA.yaxis)
 axA.set_xlabel("distance from telomere (kb)"); axA.set_ylabel("paralog / allelic ratio")
-axA.set_title("a  per chromosome arm (medians)", fontsize=9, loc="left"); axA.legend(fontsize=6.5, loc="lower right")
+axA.set_title("per chromosome arm (medians)", fontsize=9, loc="left"); axA.legend(fontsize=6.5, loc="lower right")
 
 # ---- B: per-end spaghetti + community medians
 usable = {k: [r for r in v if r.get("ratio") and r["from_kb"] >= MASK] for k, v in ends.items()}
@@ -84,7 +84,7 @@ axB.set_xscale("log"); axB.set_yscale("log"); axB.set_ylim(0.5, 60)
 axB.set_xlim(left=1)
 plain(axB.xaxis, axB.yaxis)
 axB.set_xlabel("distance from telomere (kb)"); axB.set_ylabel("paralog / allelic ratio")
-axB.set_title("b  per chromosome end (%d of {:,} drawn)".format(len(usable)) % min(350, len(usable)), fontsize=9, loc="left")
+axB.set_title("per chromosome end (%d of {:,} drawn)".format(len(usable)) % min(350, len(usable)), fontsize=9, loc="left")
 axB.legend(fontsize=6, loc="lower right", ncol=1)
 
 # ---- C: per-arm median ratio by tier
@@ -107,7 +107,7 @@ for p, c in zip(bp["boxes"], cols): p.set_facecolor(c); p.set_alpha(0.55)
 for m in bp["medians"]: m.set_color("black"); m.set_linewidth(1.3)
 axC.set_xticklabels(labs, fontsize=7); axC.axhline(1, color="k", ls=":", lw=1)
 axC.set_yscale("log"); plain(axC.yaxis); axC.set_ylabel("per-arm median ratio (>=10 kb)")
-axC.set_title("c  tiers, arm by arm", fontsize=9, loc="left")
+axC.set_title("tiers, arm by arm", fontsize=9, loc="left")
 plt.tight_layout()
 fig.savefig("figure_ed6_telomere_profile.pdf", dpi=190, bbox_inches="tight")
 fig.savefig("figure_ed6_telomere_profile.png", dpi=190, bbox_inches="tight")

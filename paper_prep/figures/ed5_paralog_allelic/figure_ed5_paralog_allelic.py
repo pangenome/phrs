@@ -126,7 +126,7 @@ def main():
     plain(ax.xaxis)
     ax.set_xlabel("substitution divergence (d_sub)")
     ax.set_ylabel("cumulative fraction of aligned bp")
-    ax.set_title("a  allelic vs paralogous divergence", fontsize=9, loc="left")
+    ax.set_title("allelic vs paralogous divergence", fontsize=9, loc="left")
     ax.legend(fontsize=6.5, loc="lower right")
     ax.axvline(base, color=C_ALLELE, ls=":", lw=1)
     ax.text(base * 0.92, 0.9, "allelic median\n%.2f%%" % (base * 100), color=C_ALLELE, fontsize=6, ha="right")
@@ -151,7 +151,7 @@ def main():
     ax.set_xticks(range(len(vals)))
     ax.set_xticklabels(labs, fontsize=6.2)
     ax.set_ylabel("fold over allelic median")
-    ax.set_title("b  how many X over allelic", fontsize=9, loc="left")
+    ax.set_title("how many X over allelic", fontsize=9, loc="left")
     for i, v in enumerate(vals):
         ax.text(i, v * 1.12, f"{v:.1f}x" if v < 100 else "100-1000x", ha="center", fontsize=6.2)
     ax.axhspan(100, 1000, color="#cccccc", alpha=0.35, zorder=0)
@@ -174,7 +174,7 @@ def main():
     ax.set_yticks(list(ys))
     ax.set_yticklabels([f"{r[0]} ({r[3]} arms, {r[2]} pairs)" for r in rows], fontsize=7)
     ax.set_xlabel("within-community divergence / out-of-community divergence")
-    ax.set_title("c  community cohesion is community-specific", fontsize=9, loc="left")
+    ax.set_title("community cohesion is community-specific", fontsize=9, loc="left")
     ax.set_xlim(0.3, 1.15)
     ax.text(1.01, len(rows) - 0.6, "no\ncohesion", fontsize=6, ha="left", color="#666666")
 
@@ -206,7 +206,7 @@ def main():
     axv.tick_params(axis="y", labelsize=7)
     axv.text(0.2, base * 1.08, "allelic %.2f%%" % (base * 100), color=C_ALLELE, fontsize=6)
     axv.text(0.2, st.median(vals) * 1.08, "median end %.2f%%" % (st.median(vals) * 100), color=C_IN, fontsize=6)
-    axv.set_title("d  every end's closest partner on ANOTHER chromosome", fontsize=9, loc="left")
+    axv.set_title("every end's closest partner on ANOTHER chromosome", fontsize=9, loc="left")
 
     # no figure title (removed 2026-12-17, the caption names the figure); inputs logged instead
     print("input: %s window PAFs, %d arm pairs, %d communities" % (d["summary"]["n_files"], len(d["pairs"]), len(set(comm.values()))))
