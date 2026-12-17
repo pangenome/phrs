@@ -1273,7 +1273,7 @@ We sampled the real reads at regular intervals along every input file (every 3,0
 Mapped with the same options, the second model matched the real reads in mismatches per aligned base (HG002 Hi-C read 1: 1.17\% simulated, 1.15\% real) and in the fraction of pairs passing MAPQ $\geq1$ and $\geq2$ (58.5\% and 7.2\% simulated, 54.7\% and 7.48\% real).
 We processed the simulated reads with the pipelines above and counted the contacts placed in the PHR of another end.
 The corrected values in the Results use the second model, except CiFi, for which only the first model was run.
-From the same simulation we also marked, at 50\,kb, the bins whose simulated reads return to their own chromosome in at least 95\% of cases and receive at most 5\% of reads from another chromosome. These bins cover 4.5\% of the PHR sequence in HG002 and 13.9\% in CHM13, on 16 and 14 arms, and the arm-level Mantel $\rho$ restricted to them is reported in the response to the referees.
+From the same simulation we also marked, at 50\,kb, the bins that received at least 20 simulated reads, whose simulated reads return to their own chromosome in at least 95\% of cases and that receive at most 5\% of their reads from another chromosome. These bins cover 4.5\% of the PHR sequence in HG002 (0.62 of 13.90\,Mb, 16 arms) and 13.9\% in CHM13 (0.95 of 6.84\,Mb, 14 arms), and no acrocentric short arm keeps one. We rebuilt the arm-level contact matrices from these bins only, with code that reproduces the matrices of all bins exactly when given all bins. Over pairs of arms on different chromosomes, the arm-level Mantel $\rho$ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, $p = 3\times10^{-4}$) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, $p = 0.16$) against 0.810, and 0.073 in HG002 Pore-C (10 arms with contacts, 43 pairs, $p = 0.33$) against 0.458 with all bins of the 16 HG002 arms. CiFi keeps contacts on 4 arms, too few for a test.
 The simulation code is in the repository: \texttt{scripts/hic/sim\_hic\_null.py} (Hi-C), \texttt{scripts/hic/sim\_porec\_null.py} (Pore-C and CiFi), \texttt{scripts/hic/sim\_hic\_rates.py} (placement rates by mapping quality) and \texttt{scripts/hic/simrerun/run\_simchain.sh}, which runs the whole chain.
 
 \subsection*{Depth calibration and subtraction of expected errors}
@@ -1333,7 +1333,11 @@ two-way cluster-robust estimate \cite{Cameron2011multiway} over the two arms of 
 with the arm pair as the intersection term (27 arms, 344 arm pairs). The null is a
 permutation that shuffles the similarity of each PHR pair only among PHR pairs of the same
 arm pair (10,000 permutations), so arm identity, distance to the telomere, the number of
-pairs per arm pair and every contact value stay fixed. We also averaged contact over the PHR
+pairs per arm pair and every contact value stay fixed. We also resampled the 27 chromosome ends
+(10,000 bootstrap replicates), which gives 95\% intervals of 0.25--0.58, 0.44--0.75, 0.41--0.70 and
+0.09--0.37 for $\rho = 0.42$, 0.61, 0.58 and 0.25 from leptotene to diplotene (two-way cluster-robust
+intervals 0.37--0.47, 0.57--0.66, 0.53--0.62 and 0.19--0.30), with permutation $p \leq 10^{-4}$ at the
+first three stages and $p = 1.5\times10^{-3}$ at diplotene. We also averaged contact over the PHR
 pairs of each arm pair and computed an arm-level Mantel test (344 arm pairs, 10,000
 row-and-column permutations; $\rho = 0.40$, 0.58, 0.63 and 0.33 from leptotene to diplotene,
 all $p \leq 10^{-4}$), which the satellite tests below repeat. Because the shared mouse sequence

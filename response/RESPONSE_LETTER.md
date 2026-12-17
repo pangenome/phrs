@@ -311,7 +311,7 @@ We called a 50 kb bin uniquely mappable when at least 95% of the reads simulated
 These bins cover 4.5% of the PHR sequence in HG002 (0.62 of 13.90 Mb, 16 arms) and 13.9% in CHM13 (0.95 of 6.84 Mb, 14 arms), and no acrocentric short arm keeps any.
 With a 1% limit instead of 5%, 3 arms keep a bin in CHM13 and none in HG002, too few for a test.
 We rebuilt the arm-level contact matrices from these bins only, with the published procedure, after checking that the same code on all bins reproduces the arm-level matrices of the final PHR set exactly (maximum difference 0) and their Mantel values over pairs of arms on different chromosomes (0.748, 0.655, 0.483 and 0.302).
-On the arms that keep unique bins, the arm-level Mantel ρ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, p = 0.0003) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, p = 0.16) against 0.810, and 0.073 in Pore-C (10 arms with contacts, 43 pairs, p = 0.33) against 0.458, and CiFi keeps contacts on only 4 arms.
+On the arms that keep unique bins, the arm-level Mantel ρ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, p = 0.0003) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, p = 0.16) against 0.810, and 0.073 in Pore-C (10 arms with contacts, 43 pairs, p = 0.33) against 0.458 with all bins of the 16 HG002 arms, and CiFi keeps contacts on only 4 arms.
 So restricting to uniquely mappable bins removes 86 to 96% of the PHR sequence, which by construction is the sequence shared between chromosomes, and on the small remainder the association persists only in HG002 Hi-C.
 We read this as the limit of what proximity ligation can resolve inside shared sequence, and we rely on the simulation-based subtraction of expected placement errors (above) as the test of whether misplacement explains the association.
 We state the restricted analysis in Methods ("Read-level simulation of placement errors").
@@ -399,8 +399,8 @@ We made all four changes.
 We keep pair resolution (1,135 inter-chromosomal PHR pairs) and handle the dependence in the inference.
 We estimate the correlation as the slope of a regression of rank-standardized contact on rank-standardized similarity, with two-way cluster-robust variance over the two arms of each pair (27 arms, 344 arm pairs).
 The permutation null shuffles the similarity of each PHR pair only among PHR pairs of the same arm pair (10,000 permutations), so arm identity, distance to the telomere, the number of pairs per arm pair and every contact value stay fixed.
-We also bootstrap over the 27 chromosome ends (10,000 replicates).
-The Spearman ρ is 0.42, 0.61, 0.58 and 0.25 at leptotene, zygotene, pachytene and diplotene, with 95% intervals of 0.37-0.47, 0.57-0.66, 0.53-0.62 and 0.19-0.30, and p = 10^-4 at the first three stages and 1.5 × 10^-3 at diplotene.
+We also bootstrap over the 27 chromosome ends (10,000 replicates), as for the human data.
+The Spearman ρ is 0.42, 0.61, 0.58 and 0.25 at leptotene, zygotene, pachytene and diplotene, with bootstrap 95% intervals of 0.25-0.58, 0.44-0.75, 0.41-0.70 and 0.09-0.37 (two-way cluster-robust intervals 0.37-0.47, 0.57-0.66, 0.53-0.62 and 0.19-0.30), and p ≤ 10^-4 at the first three stages and 1.5 × 10^-3 at diplotene.
 
 *The same treatment of the human per-pair correlations.*
 We now give each human per-pair Spearman ρ an interval from a bootstrap over chromosome ends, with the same arm resampling and 10,000 replicates: HG002 Pore-C 0.376 (95% interval 0.25-0.50, 2,830 pairs), HG002 Hi-C 0.618 (0.46-0.76), CHM13 Hi-C 0.738 (0.59-0.85, 688 pairs) and HG002 CiFi 0.198 (0.10-0.30), all above zero.
