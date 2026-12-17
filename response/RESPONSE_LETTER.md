@@ -284,9 +284,9 @@ We agree with the referee's reading of the flank control and we added the simula
 *The flank control.*
 The 100 kb immediately centromere-ward of each PHR carries no shared paralogous sequence and is uniquely mappable, so it is the first of the two options the referee lists.
 We now report two statistics on the identical arm-pair set.
-The binary contrast B/W is 0.0263 in PHR windows and 0.0020 in the flanks at 50 kb, and 0.0284 against 0.0012 at 20 kb (HG002 Hi-C).
+Over the 2,830 pairs of HG002 arm copies on different chromosomes, the binary contrast B/W is 0.0563 in PHR windows and 0.0173 in the flanks at 50 kb, and 0.0575 against 0.0142 at 20 kb (HG002 Hi-C).
 B/W therefore places the flanks above the PHR windows, as the referee read.
-The arm-level Mantel ρ between sequence similarity and contact orders the two window types the other way, 0.655 against 0.522 in HG002 and 0.655 against 0.525 in CHM13.
+The arm-level Mantel ρ between sequence similarity and contact orders the two window types the other way, 0.655 against 0.524 in HG002 (803 pairs of arms on different chromosomes) and 0.673 against 0.533 in CHM13 (688 pairs).
 B/W is a ratio of two class means, so it follows contact that crosses a community boundary, whereas the Mantel ρ is a rank correlation over the whole arm matrix.
 We agree that the flank comparison by itself does not exclude placement errors, and we no longer use it as that test.
 
@@ -311,7 +311,7 @@ From the realistic read simulation we know, for every simulated read, where it c
 We called a 50 kb bin uniquely mappable when at least 95% of the reads simulated from it return to its own chromosome (maternal or paternal) and at most 5% of the reads placed in it come from another chromosome.
 These bins cover 4.5% of the PHR sequence in HG002 (0.62 of 13.90 Mb, 16 arms) and 13.9% in CHM13 (0.95 of 6.84 Mb, 14 arms), and no acrocentric short arm keeps any.
 With a 1% limit instead of 5%, 3 arms keep a bin in CHM13 and none in HG002, too few for a test.
-We rebuilt the arm-level contact matrices from these bins only, with the published procedure, after checking that the same code on all bins reproduces the arm-level matrices of the final PHR set exactly (maximum difference 0) and their Mantel values over pairs of arms on different chromosomes (0.748, 0.655, 0.483 and 0.302).
+We rebuilt the arm-level contact matrices from these bins only, with the published procedure, after checking that the same code on all bins reproduces the arm-level matrices of the final PHR set exactly (maximum difference 0) and their Mantel values over pairs of arms on different chromosomes (0.748 in CHM13 Hi-C over 652 pairs of the 37 arms with contacts, 0.655, 0.483 and 0.302 in HG002 Hi-C, Pore-C and CiFi over 803 pairs).
 On the arms that keep unique bins, the arm-level Mantel ρ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, p = 0.0003) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, p = 0.16) against 0.810, and 0.073 in Pore-C (10 arms with contacts, 43 pairs, p = 0.33) against 0.458 with all bins of the 16 HG002 arms, and CiFi keeps contacts on only 4 arms.
 So restricting to uniquely mappable bins removes 86 to 96% of the PHR sequence, which by construction is the sequence shared between chromosomes, and on the small remainder the association persists only in HG002 Hi-C.
 We read this as the limit of what proximity ligation can resolve inside shared sequence, and we rely on the simulation-based subtraction of expected placement errors (above) as the test of whether misplacement explains the association.
@@ -660,10 +660,11 @@ We do not filter pairs on similarity, so these pairs stay in the panel, and the 
 
 *B/W labelled per assay.*
 In the legend and text we give each B/W value with its assay, genome, resolution and normalization.
-The B/W of Fig. 3b is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.052 on the final PHR set.
-The 0.0284 and 0.0012 of the Results are HG002 Hi-C at 20 kb for PHR windows and flanks, and at 50 kb the values are 0.0263 and 0.0020.
-In CHM13 Hi-C at 50 kb they are 0.0671 and 0.0529.
-All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced contacts between the PHR regions of two arms on different chromosomes, divided by the summed length of the regions and scaled to the largest value.
+The B/W of Fig. 3b is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.093 on the final PHR set.
+The submitted value also counted the 96 pairs of arm copies on the same chromosome, among them the maternal and paternal copies of each arm, which share a community and have the highest contacts of the matrix, and on the final set that count gives 0.052; we now leave these pairs out, as the definition says.
+The Results give HG002 Hi-C at 20 kb, 0.0575 for PHR windows and 0.0142 for flanks, and at 50 kb 0.0563 and 0.0173.
+In CHM13 Hi-C at 50 kb they are 0.0687 and 0.0542.
+All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced contacts between the PHR regions of two arms on different chromosomes (2,830 pairs in HG002, 688 in CHM13), divided by the summed length of the regions and scaled to the largest value.
 The submitted text called this an observed/expected normalization, which was wrong, and we corrected the Results, the Fig. 3b legend and the Methods.
 
 *Pair inclusion.*
@@ -681,7 +682,7 @@ At 20 kb, the resolution of Extended Data Fig. 1, 264 of the 2,757 pairs have no
 We think that read placement explains most of the difference.
 Our Hi-C matrices keep multi-mapping reads and place them at random among equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers.
 In the simulation the misplaced Hi-C reads follow sequence similarity (ρ = 0.775), and placement errors alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C against 0.660 in Pore-C.
-In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.483), a difference of 0.172.
+In the simple Mantel test over the 803 pairs of arms on different chromosomes, HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.483), a difference of 0.172.
 After we subtract the expected errors, the arm-level Mantel ρ at 50 kb is 0.490 in HG002 Hi-C and 0.477 in Pore-C, a difference of 0.013, so the correction removes 92% of the gap.
 We added this comment to the Results.
 
@@ -901,10 +902,10 @@ New Methods sections "Contact controls: partial Mantel and matched duplications"
 
 **Response.**
 The referee is right, and the submitted interpretation was wrong.
-Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0012) show stronger enrichment than the PHR windows (0.0284) at 20 kb in HG002 Hi-C.
-We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (0.655 for PHR windows against 0.522 for flanks in HG002, 0.655 against 0.525 in CHM13).
+Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0142) show stronger enrichment than the PHR windows (0.0575) at 20 kb in HG002 Hi-C, over the 2,830 pairs of arm copies on different chromosomes.
+We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (0.655 for PHR windows against 0.524 for flanks over 803 arm pairs in HG002, 0.673 against 0.533 over 688 in CHM13).
 We explain the difference between the two statistics in the Results and Methods, and we no longer use the flank comparison to exclude placement errors (Referee #1, major point 4).
-The B/W of Fig. 3b (0.054 submitted, 0.052 on the final PHR set) comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
+The B/W of Fig. 3b (0.054 submitted, 0.093 on the final PHR set without the pairs on the same chromosome) comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
 We labelled each B/W value with its assay, genome and resolution in the text and legends.
 
 **Changes.**

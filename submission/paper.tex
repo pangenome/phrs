@@ -354,18 +354,18 @@ near-identical copies rather than reads uniquely assigned to a single PHR.
 The 100\,kb immediately centromere-ward of each PHR carries no shared paralogous
 sequence and is uniquely mappable, and so provides the control for this
 multi-mapping concern. Two statistics on the identical arm-pair set order the two
-window types oppositely. In HG002 Hi-C the binary contrast $B/W$ is 0.0263 in PHR windows and
-0.0020 in the flanks at 50\,kb, and 0.0284 against 0.0012 at 20\,kb, which places
+window types oppositely. In HG002 Hi-C, over the 2,830 pairs of arm copies on different chromosomes, the binary contrast $B/W$ is 0.0563 in PHR windows and
+0.0173 in the flanks at 50\,kb, and 0.0575 against 0.0142 at 20\,kb, which places
 the unique-sequence flanks above the PHR windows; the arm-level Mantel $\rho$
-between sequence similarity and contact does the opposite at 50\,kb, 0.655 against 0.522 in
-HG002 Hi-C and 0.655 against 0.525 in CHM13 Hi-C ($p<10^{-4}$). The disagreement is a
+between sequence similarity and contact does the opposite at 50\,kb, 0.655 against 0.524 in
+HG002 Hi-C (803 pairs of arms on different chromosomes) and 0.673 against 0.533 in CHM13 Hi-C (688 pairs) ($p<10^{-4}$). The disagreement is a
 property of the two statistics rather than of the data: $B/W$ is a ratio of class
 means and is carried by whichever term moves, so it tracks contact that crosses a
 community boundary rather than the contact the partition adds (Methods). A rank correlation over
 the whole arm matrix is not a two-class statistic and is insensitive to a
 background common to both classes; on it the PHR windows exceed the flanks in
 both haplotypes at each of the three resolutions tested, and the gap widens as bins get
-finer (10\,kb: 0.706 against 0.381 in HG002, 0.716 against 0.317 in CHM13).
+finer (10\,kb: 0.709 against 0.383 in HG002, 0.737 against 0.319 in CHM13).
 Misplaced reads could create this pattern on their own, because a read from one PHR is most likely to be placed on the PHRs most similar to it.
 To measure this, we simulated reads whose two ends come from the same chromosome end, so that every contact between two ends is a mapping error, and we processed them with the same pipelines and with error profiles sampled from the real reads (Methods).
 In HG002 Hi-C, the rate at which reads from one PHR were placed on another followed the sequence similarity of the two PHRs (Spearman $\rho=0.775$ over 2,830 pairs).
@@ -377,7 +377,7 @@ We attribute to placement errors most of the difference between HG002 Hi-C and H
 After the correction the two assays give 0.490 and 0.477, so the correction removes 92\% of the difference.
 
 The association also survives controls for the properties that could produce it without any exchange.
-In one partial Mantel test over the 803 pairs of arms on different chromosomes in HG002 and 652 in CHM13, controlling simultaneously for A/B compartment, Alu and L1
+In one partial Mantel test over the 803 pairs of arms on different chromosomes in HG002 and 652 in CHM13 (37 arms: 13q has no contact with any other arm in CHM13 Hi-C at 50\,kb and cannot enter the contact-propensity covariate; with 13q, 688 pairs, the simple Mantel $\rho$ is 0.673), controlling simultaneously for A/B compartment, Alu and L1
 content of each end (as pair sums and as absolute differences), arm type, median PHR length,
 chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.685 in
 CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to
@@ -388,7 +388,7 @@ pairs on identity, length and copy number, with standardized mean differences of
 controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
 intervals excluding zero, but not in HG002 Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($+0.048$ and
 $-0.044$), where the intervals span zero. The advantage over matched unique flanking sequence is of
-similar size (0.655 against 0.522 in HG002 and 0.655 against 0.525 in CHM13). We therefore describe
+similar size (0.655 against 0.524 in HG002 over 803 pairs and 0.673 against 0.533 in CHM13 over 688 pairs of arms on different chromosomes). We therefore describe
 sequence-contact concordance as a gradient: strongest for PHR sequence, weaker but present for matched
 unique flanking sequence, and weaker again, or not resolvable by proximity ligation, for matched
 non-telomeric duplications - rather than as a property exclusive to PHR sequence.
@@ -736,7 +736,7 @@ The authors declare no competing interests.
   \begin{overpic}[width=\linewidth]{fig/MainFigures/Fig1b_lengths.pdf}%
     \put(0.5,39){\textbf{\large\sffamily b}}\end{overpic}
   \caption{\textbf{Genome-wide subtelomeric sharing and PHR extent.}
-    \textbf{(a)} Inter-chromosomal sequence sharing in a whole-genome alignment
+    \textbf{a}, Inter-chromosomal sequence sharing in a whole-genome alignment
     set comprising 464 HPRC v2 haplotypes, CHM13 and GRCh38. Each CHM13
     chromosome is drawn as a track of 100 kb windows colored by the number of
     distinct partner chromosomes reached elsewhere in the pangenome (0 to 15 or more),
@@ -747,7 +747,7 @@ The authors declare no competing interests.
     pair). A partner counts in a when a single haplotype reaches it over at least 3\,kb, whereas a PHR (b)
     needs at least five alignments from each of at least two chromosomes; the seven arms without
     PHRs in b show no partner in their terminal 500\,kb in a.
-    \textbf{(b)} Distribution of PHR lengths, shown separately for p-arms and
+    \textbf{b}, Distribution of PHR lengths, shown separately for p-arms and
     q-arms and colored by the number of PHRs per 10 kb length bin (pseudo-log
     scale); each PHR is a telomere-anchored interval, so its length is how far
     the shared sequence extends inward. The last column (500+) holds PHRs that
@@ -762,11 +762,11 @@ The authors declare no competing interests.
   \begin{overpic}[width=\linewidth]{fig/MainFigures/Fig2bc_jaccard.pdf}%
     \put(0.5,40){\textbf{\large\sffamily b}}\end{overpic}
   \caption{\textbf{Pangenome similarity structure and communities.}
-    \textbf{(a)} 2D layout of the all-subtelomere PHR (pseudo-homolog region) graph (main connected
+    \textbf{a}, 2D layout of the all-subtelomere PHR (pseudo-homolog region) graph (main connected
     component), each node colored by the arm-level community of the PHR paths
     crossing it (same community palette as panel b); the communities occupy
     distinct regions of the layout.
-    \textbf{(b)} Arm-level Jaccard similarity heatmap ($41 \times 41$) from the graph of the final PHR set, shown
+    \textbf{b}, Arm-level Jaccard similarity heatmap ($41 \times 41$) from the graph of the final PHR set, shown
     twice. \emph{Left}, ordered by an average-linkage dendrogram that
     places arms with similar PHR sequence content adjacent (p-arms red,
     q-arms blue), showing locally dense blocks on a broader similarity continuum.
@@ -786,7 +786,7 @@ The authors declare no competing interests.
   \begin{overpic}[width=\linewidth]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
     \put(1,50){\textbf{\large\sffamily c}}\end{overpic}
   \caption{\textbf{Sequence similarity tracks three-dimensional proximity.}
-    \textbf{(a)} Each dot is one inter-chromosomal pair of HG002
+    \textbf{a}, Each dot is one inter-chromosomal pair of HG002
     pseudo-homolog regions (PHRs); \emph{x}, their Jaccard sequence similarity in
     the pangenome graph; \emph{y}, their length-normalized 3D contact at the
     PHRs' exact coordinates in the same HG002 Pore-C map at 20 kb (log scale, zero-contact
@@ -794,11 +794,12 @@ The authors declare no competing interests.
     sequences on 41 arms (2,926 pairs) minus the 96 pairs on the same chromosome, with no filter
     on similarity, so the 630 pairs that share no graph node sit on the vertical axis at
     Jaccard 0.
-    \textbf{(b)} HG002 Pore-C contact matrix at 20 kb, ordered by sequence community
-    (inter-chromosomal contacts of the ICE-balanced matrix, normalized by PHR region length and scaled
-    to the largest value, Methods); within-community contacts
-    are enriched (HG002 Pore-C at 20 kb, $B/W = 0.052$, between/within).
-    \textbf{(c)} Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST
+    \textbf{b}, HG002 Pore-C contact matrix at 20 kb, ordered by sequence community
+    (contacts between different sequences of the ICE-balanced matrix, normalized by PHR region length and scaled
+    to the largest value, Methods; the cells joining the maternal and paternal copies of one chromosome are shown,
+    and the two copies of one arm give the largest value and 14 of the 20 largest cells); within-community contacts
+    between arms on different chromosomes are enriched (HG002 Pore-C at 20 kb, $B/W = 0.093$, between/within, 2,830 pairs).
+    \textbf{c}, Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST
     T2T assemblies; 20 kb contacts over 1 Mb flanks). Left, one dot per
     inter-chromosomal mouse PHR sequence pair, with zygotene contact
     (per-bin-pair length-normalized as in (a), log) versus PHR Jaccard similarity
@@ -812,15 +813,15 @@ The authors declare no competing interests.
   \centering
   \includegraphics[width=0.86\linewidth]{fig/MainFigures/Fig4_concerted_evolution.pdf}
   \caption{\textbf{Concerted evolution of human subtelomeres.}
-    \textbf{(a)} For each Leiden community, median divergence among member arms divided by the median
+    \textbf{a}, For each Leiden community, median divergence among member arms divided by the median
     allelic divergence of those arms; 1.0 (dotted) means non-homologous copies are as similar as alleles.
     Acrocentric short arms (C7) and PAR1 (C15) sit at 1.0, complete mixing, and PAR2 (C14) at 1.25;
     C1, C11, C3 and C8 are cohesive at 2.9--3.7; the remainder are facultative, 6.9--27. C4 is a residual pairing,
-    not a cohesive group. \textbf{(b)} Cumulative distribution of substitution divergence, weighted by
+    not a cohesive group. \textbf{b}, Cumulative distribution of substitution divergence, weighted by
     aligned base pairs, for homologous copies of an arm (allelic, median 0.15\%) and copies on different
-    chromosomes (paralogous, median 0.89\%). \textbf{(c)} Paralogous-to-allelic ratio against distance from
+    chromosomes (paralogous, median 0.89\%). \textbf{c}, Paralogous-to-allelic ratio against distance from
     the telomere, one curve for each of the 41 arms with a ratio in at least five bins (grey) and the median over the arms with a ratio in each bin, drawn for bins with at least 10 arms (black), and for seven communities the median over the chromosome ends (individual $\times$ arm) of the community with a ratio in at least six bins, drawn for bins with at least 20 ends (coloured, as in Extended Data Fig.~\ref{fig:ed5}b); the dotted line marks a ratio of 1; the hatched zone is the
-    TERRA promoter array, a copy-variable repeat family in which the ratio is undefined. \textbf{(d)} Copy trees of
+    TERRA promoter array, a copy-variable repeat family in which the ratio is undefined. \textbf{d}, Copy trees of
     four duplicon families (neighbour-joining topology, arbitrary root, as Extended Data
     Fig.~\ref{fig:ed7}), with the chromosome arm of each copy in the strip below. In the acrocentric
     short-arm repeat, DDX11L and OR4G, copies from different ends interleave (0 of 5, 3 of 15 and 0 of
@@ -1246,11 +1247,12 @@ the two arms, set the diagonal to zero and divided every value by the largest on
 observed/expected normalization. The $B/W$ values, the within/between tests, the Mantel tests and the
 community-ordered matrices all use these arm-level matrices.
 
-For the community-level contact analysis we classified each inter-chromosomal
-arm pair as within-community or between-community using the arm-level Leiden
+For the community-level contact analysis we classified each pair of arms on different chromosomes
+(in HG002 each haplotype copy of an arm counts separately: 2,830 pairs after removing the 96 pairs of the same
+chromosome, that is the two copies of one arm and p with q; 688 pairs in CHM13) as within-community or between-community using the arm-level Leiden
 ($k=15$) partition, and summarized the contrast as $B/W$, the mean contact of
 between-community pairs divided by the mean contact of within-community pairs
-(so $B/W<1$ indicates stronger within-community contact). %%% ("As a unique-sequence control for multi-mapping we repeated the calculation
+(so $B/W<1$ indicates stronger within-community contact), with a one-sided Mann-Whitney test. %%% ("As a unique-sequence control for multi-mapping we repeated the calculation
 %%% on the 100 kb immediately centromere-ward of each PHR, outside the called
 %%% PHR; these non-PHR flanks show the same within-community enrichment.")
 As a unique-sequence control for multi-mapping we repeated the calculation on
@@ -1260,9 +1262,9 @@ Mantel $\rho$ for the control, because they answer different questions and, for
 this comparison, rank the two window types oppositely: $B/W$ is a ratio of two
 class means and is dominated by contact crossing the community boundary,
 whereas $\rho$ is a rank correlation over all arm pairs and is invariant to a
-background shared by both classes. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0263 for
-PHR windows and 0.0020 for the flanks while $\rho$ is 0.655 and 0.522; in CHM13
-Hi-C the same comparison gives 0.0671 against 0.0529 and 0.655 against 0.525.
+background shared by both classes. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0563 for
+PHR windows and 0.0173 for the flanks while $\rho$ is 0.655 and 0.524 (803 arm pairs); in CHM13
+Hi-C the same comparison gives 0.0687 against 0.0542 and 0.673 against 0.533 (688 arm pairs).
 
 \subsection*{Read-level simulation of placement errors}
 
@@ -1665,16 +1667,16 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     \fivesw{6f6f6f}~acrocentric\quad
     \fivesw{E7298A}~PAR1 (obligate)}
   \caption{\textbf{An assembly error in one paternal haplotype mimics an ectopic exchange.}
-    \textbf{(a)} The WashU three-generation pedigree: PAN011 (grandfather),
+    \textbf{a}, The WashU three-generation pedigree: PAN011 (grandfather),
     PAN010 (grandmother), PAN027 (mother) and PAN028 (granddaughter), whose father is
-    unsampled (grey square). \textbf{(b)} Best-match identity in 2\,kb windows along the PAN027
+    unsampled (grey square). \textbf{b}, Best-match identity in 2\,kb windows along the PAN027
     paternal chr9q subtelomere. Against the released assembly the match to the chr9q of PAN011 (grandfather)
     haplotype 2 (grey) falls across the shaded 20\,kb tract while his chr3q (orange) stays
     near-identical, the signature an exchange would leave. At this locus it comes from an assembly
     error: the released terminus is a copy of his own chr1p (dice 0.9918 to the PAN027 sequence in
     the tract), so the closest remaining sequence wins by default. Against the corrected assembly his
     chr9q (blue) matches at 1.000 across the tract (dice 1.0000).
-    \textbf{(c)} Whole-genome comparison of that transmitted haplotype (middle track)
+    \textbf{c}, Whole-genome comparison of that transmitted haplotype (middle track)
     with the two haplotypes of PAN011 (upper, lower), after we corrected the assemblies of
     all four individuals (Methods). The corrected PAN011 chr9q terminus comes from his own
     high-fidelity reads alone. Chromosomes are concatenated and scaled by length. Grey
@@ -1718,13 +1720,13 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     Sequence-level views (CHM13 coordinates, with PHR intervals, GC\%, segmental
     duplications and gene models) of three communities, so the duplicon content
     is legible without a genome browser.
-    \textbf{(a)} Community C1 (4q/10q), the D4Z4 macrosatellite and DUX4 retrogene: homologous DUX4L
+    \textbf{a}, Community C1 (4q/10q), the D4Z4 macrosatellite and DUX4 retrogene: homologous DUX4L
     arrays, FRG1 and FRG2 on the 4q35 end (top) and FRG2B on the
     10q26 end (bottom), with 2--82 (4q) and 1--77 (10q) DUX4/DUX4L copies per haplotype.
-    \textbf{(b)} Community C2 (10p/18p), a TUBB8-family block: TUBB8 on 10p
+    \textbf{b}, Community C2 (10p/18p), a TUBB8-family block: TUBB8 on 10p
     (top) and its TUBB8B paralog amid tandem tubulin-related duplicons on 18p
     (bottom).
-    \textbf{(c)} Community C11 (1p, 5q, 6q and 8p; 5q top, 6q bottom), built on the OR4F
+    \textbf{c}, Community C11 (1p, 5q, 6q and 8p; 5q top, 6q bottom), built on the OR4F
     olfactory-receptor family and its pseudogenes.}
   \label{fig:ed8}
 \end{figure}
