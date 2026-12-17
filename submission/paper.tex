@@ -1203,7 +1203,7 @@ chr13p 0.916, chr22p 0.912, chr15p 0.904, chr14p 0.892, chr21p 0.881) followed b
 seven arms on which the alignment caller found no sharing rank low on the same list: chr3p last of 48,
 then chr14q, chr11q, chr2p, chr18q and chr5p at ranks 41 to 47, and chr8q at rank 31. Grouping the arms by \texttt{mash} distance alone
 recovers the sequence communities: all ten closest arm pairs are within-community, and within-community
-distances are 0.69 of between-community distances. None of the five alignment parameters enters this test.
+distances are 0.69 of between-community distances. Leiden clustering of the arms by \texttt{mash} distance gives 16 communities against our 15 (adjusted Rand index 0.81). It keeps 1q, 19q, 21q and 22q of C6 together but places 13q and 17q elsewhere, splits 2q from 20p (C12) and joins 4p to the acrocentric short arms (C7). None of the five alignment parameters enters this test.
 
 We also repeated the PHR call itself without alignments. We cut every flank into the same 5\,kb windows from the
 telomere, sketched each window with \texttt{mash} ($k=21$, 1,000 hashes) and compared it with every window of all
