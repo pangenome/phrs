@@ -543,7 +543,11 @@ The 189 annotated copies derive from only 40 gene families, and eight families c
 The 19 SEPTIN14-associated copies behind the 25-fold spermatid development term lie at 10 loci, one subtelomere on each of 10 chromosomes, so they are one family, as the referee says.
 
 *Copies collapsed to families.*
-When we remove each term's largest contributing family, none of the 211 terms stays significant.
+We repeated the test with one unit per gene family, the gene that supplies each copy's annotation, with the same hypergeometric test, Benjamini-Hochberg correction within each collection, Holm correction across the 31,235 tests and thresholds.
+The 189 annotated PHR copies collapse to 40 of 20,225 families, and a family counts for a term if one of its PHR copies carries it (in the background, one of its copies).
+None of the 211 terms survives (smallest within-collection q = 0.25, regulation of binding, 4 of the 40 PHR families), 79 keep a nominal p ≤ 0.05, and spermatid development drops to one family (p = 0.15).
+The result is the same when a PHR family counts a term carried by any of its copies in the genome, and with copies assigned by any overlap 1 of 210 terms survives (regulation of binding, 5 of 44 families, q = 0.020).
+When we instead remove only each term's largest contributing family, none of the 211 terms stays significant either.
 
 *Matched non-subtelomeric duplications as target.*
 We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5.
@@ -558,7 +562,7 @@ The abstract now says that copy-number enrichment is concentrated in a few ampli
 **Changes.**
 Abstract.
 Results "Functional enrichment within subtelomeric PHRs", rewritten.
-Methods "Copy-number-aware gene ontology enrichment", new paragraph on the duplication control.
+Methods "Copy-number-aware gene ontology enrichment", new paragraph on the duplication control and new sentences on the family-level test.
 Extended Data Fig. 2.
 
 ### Major point 10

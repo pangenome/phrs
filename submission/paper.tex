@@ -257,7 +257,9 @@ loci; the result therefore rests on the 189 annotated copies. Those 189 copies
 derive from only 40 gene families, and eight families contribute 143 of them.
 The consequence is direct: 124 of the 211 significantly enriched terms draw every
 one of their copies from a single family, and removing each term's largest contributing family
-leaves none of the 211 significant. The analysis therefore describes the
+leaves none of the 211 significant. Counting each family once (40 families with a PHR copy among the
+20,225 annotated families, a family counted for a term if one of its PHR copies carries it) also leaves none
+of the 211 significant (smallest within-collection $q=0.25$). The analysis therefore describes the
 abundance of a small number of amplified duplicon families, not a functional
 repertoire of the compartment.
 To ask whether these terms belong to chromosome ends or to duplicated sequence in general, we
@@ -1089,7 +1091,12 @@ uncharacterised \texttt{LOC} loci). K = 189 was tested across 31{,}235
 term-by-set combinations, with the copy-number-aware background described above,
 and 211 terms passed; 124 of those 211 draw every copy from a single gene family,
 which is reported alongside each term so that family-driven results are not read
-as compartment-wide functional statements.
+as compartment-wide functional statements. To count families instead of copies, we repeated the test
+with the gene family (the gene that supplies each copy's annotation) as the unit: $N=20{,}225$ families
+with an annotated copy, $K=40$ families with a copy whose midpoint lies in a PHR, the complement as
+background, a family counted for a term if one of its PHR copies (in the background, one of its copies)
+carries the term, with the same hypergeometric tail, Benjamini--Hochberg and Holm corrections and
+thresholds.
 
 Direct Gene Ontology assignments came from the NCBI human gene2go snapshot of 13
 July 2026, propagated through the go-basic release of 15 June 2026; Reactome

@@ -1,0 +1,25 @@
+2026-12-17 20:21:06 UTC input /scratch/guarracino/tmp/phrs/m9fam.2994596/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v7/v7_copy_enrichment.py bytes 45197 sha256 cdd4ef4128293a00d8afa9f6bb6fb249d3c2d13736488298e2acb8e37b038bd9
+2026-12-17 20:21:06 UTC input /mnt/sdb1/scratch/guarracino/tmp/phrs/m9fam.2994596/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/GENOMEWIDE_SOURCE_MAP.tsv.gz bytes 9360422 sha256 b4e5eac770afce707774c7f324cfb9cbd6eb4d59200ef82898e853fc454afffb
+2026-12-17 20:21:06 UTC input /mnt/sdb1/scratch/guarracino/tmp/phrs/m9fam.2994596/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/PHYSICAL_COPY_TERM_EDGES.tsv.gz bytes 46221785 sha256 b6c03aed0066f40575da96dc1aa047088a637a8efd26d2dd84e1460cc2d1b0c0
+2026-12-17 20:21:06 UTC input /mnt/sdb1/scratch/guarracino/tmp/phrs/m9fam.2994596/repo/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/FROZEN_HYPOTHESES.tsv.gz bytes 610333 sha256 9125a02140d9d2226c804095af89708556521b495f3fc9d4d2fd9a76c6725e47
+2026-12-17 20:21:06 UTC input /scratch/guarracino/tmp/phrs/m9fam.2994596/chm13.phrs.final.bed bytes 1089 sha256 95c221415532a87a7ff43377c7985cd7ff581c47c73d9d265219cc6290bdee1b
+2026-12-17 20:21:06 UTC input /scratch/guarracino/tmp/phrs/m9fam.2994596/TERM_RESULTS.tsv.gz bytes 2948625 sha256 509c032bdd74b5bdac7d2aae1467edf852b2cb5ae648ed81ea47edcc615ccb1d
+2026-12-17 20:21:07 UTC V7 frozen-input validation PASS
+2026-12-17 20:21:08 UTC copy map rows 61312; ontology-eligible 31966 (dropped 29346: no GO/Reactome term); hypotheses 31235
+2026-12-17 20:21:08 UTC /scratch/guarracino/tmp/phrs/m9fam.2994596/chm13.phrs.final.bed: 38 intervals, 6840000 bp
+2026-12-17 20:21:08 UTC midpoint: PHR copies all 404, eligible 189
+2026-12-17 20:21:08 UTC overlap: PHR copies all 414, eligible 195
+2026-12-17 20:21:08 UTC regression: copy-level V7 inference start
+2026-12-17 20:21:32 UTC regression: audit {"midpoint": {"N": 31966, "K": 189, "nonphr": 31777, "partition_sum_cn": 31966, "intersection_cn": 0, "eligible_rows": 31966}, "overlap": {"N": 31966, "K": 195, "nonphr": 31771, "partition_sum_cn": 31966, "intersection_cn": 0, "eligible_rows": 31966}}; rows with integer/decision differences 0; max relative p/q difference 0.000e+00; supported midpoint terms 211
+2026-12-17 20:21:32 UTC regression PASS: copy-level results equal the published final-set V7 TERM_RESULTS, 211 supported terms
+2026-12-17 20:21:32 UTC families (functional_source_id) with an eligible copy: 20225
+2026-12-17 20:21:32 UTC edge pass start
+2026-12-17 20:21:54 UTC edge pass end: 2929709 edges; 20225 families with terms
+2026-12-17 20:21:54 UTC midpoint target_copies: N 20225 families, K 40 target families; supported 0; of the 211 copy-level supported terms: 0 supported, 0 BH<=0.05, 79 nominal p<=0.05
+2026-12-17 20:21:55 UTC midpoint any_copy: N 20225 families, K 40 target families; supported 0; of the 211 copy-level supported terms: 0 supported, 0 BH<=0.05, 79 nominal p<=0.05
+2026-12-17 20:21:55 UTC overlap target_copies: N 20225 families, K 44 target families; supported 1; of the 210 copy-level supported terms: 1 supported, 1 BH<=0.05, 85 nominal p<=0.05
+2026-12-17 20:21:55 UTC    supported GO_BP|ancestor|GO:0051098|regulation of binding|a=5/44|M=84/20225|p=1.05e-06|q=0.0201|holm=0.0327
+2026-12-17 20:21:55 UTC overlap any_copy: N 20225 families, K 44 target families; supported 1; of the 210 copy-level supported terms: 1 supported, 1 BH<=0.05, 85 nominal p<=0.05
+2026-12-17 20:21:55 UTC    supported GO_BP|ancestor|GO:0051098|regulation of binding|a=5/44|M=84/20225|p=1.05e-06|q=0.0201|holm=0.0327
+2026-12-17 20:21:55 UTC wrote /scratch/guarracino/tmp/phrs/m9fam.2994596/out/M9_FAMILY_COLLAPSED.midpoint.tsv (211 rows)
+2026-12-17 20:21:55 UTC wrote /scratch/guarracino/tmp/phrs/m9fam.2994596/out/M9_FAMILY_COLLAPSED.summary.json; done
