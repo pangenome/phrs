@@ -314,7 +314,7 @@ p_karyogram_count <- p_karyogram_count +
   labs(
     title = NULL,
     subtitle = NULL,
-    x = "Position (Mbp)",
+    x = "Position (Mb)",
     y = NULL,
     caption = NULL
   ) +
@@ -411,9 +411,9 @@ p_inset <- ggplot(inset_heatmap_filtered,
   ) +
   scale_x_continuous(breaks = scales::pretty_breaks(n = 4), expand = c(0.01, 0)) +
   coord_cartesian(xlim = c(i1_lo, i1_hi)) +
-  labs(x = "Mbp", y = NULL,
+  labs(x = "Mb", y = NULL,
        title = paste0("chr10 end  ", round(i1_lo, 1),
-                      "\u2013", round(i1_hi, 1), " Mbp")) +
+                      "\u2013", round(i1_hi, 1), " Mb")) +
   theme_minimal() +
   theme(
     axis.text.x = element_text(size = 11),
@@ -502,8 +502,8 @@ p_inset2 <- ggplot(inset2_filtered,
   ) +
   scale_x_continuous(breaks = scales::pretty_breaks(n = 4), expand = c(0.01, 0)) +
   coord_cartesian(xlim = c(i2_lo, i2_hi)) +
-  labs(x = "Mbp", y = NULL,
-       title = paste0("chr5 end  ", round(i2_lo, 1), "\u2013", round(i2_hi, 1), " Mbp")) +
+  labs(x = "Mb", y = NULL,
+       title = paste0("chr5 end  ", round(i2_lo, 1), "\u2013", round(i2_hi, 1), " Mb")) +
   theme_minimal() +
   theme(
     axis.text.x = element_text(size = 11),
@@ -583,8 +583,8 @@ p_inset3 <- ggplot(inset3_filtered,
   ) +
   scale_x_continuous(breaks = scales::pretty_breaks(n = 4), expand = c(0.01, 0)) +
   coord_cartesian(xlim = c(i3_lo, i3_hi)) +
-  labs(x = "Mbp", y = NULL,
-       title = paste0(acro_chr, " p arm  ", round(i3_lo, 1), "\u2013", round(i3_hi, 1), " Mbp")) +
+  labs(x = "Mb", y = NULL,
+       title = paste0(acro_chr, " p arm  ", round(i3_lo, 1), "\u2013", round(i3_hi, 1), " Mb")) +
   theme_minimal() +
   theme(
     axis.text.x = element_text(size = 11),
@@ -720,7 +720,7 @@ p_karyogram_count_rainbow <- p_karyogram_count_rainbow +
   ) +
   labs(
     title = NULL, subtitle = NULL,
-    x = "Position (Mbp)",
+    x = "Position (Mb)",
     y = NULL,
     caption = NULL
   ) +

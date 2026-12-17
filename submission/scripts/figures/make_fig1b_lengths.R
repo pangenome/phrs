@@ -148,7 +148,7 @@ p_heatstrip <- ggplot(arm_bins_10kbp, aes(x = display_x_kbp, y = chrom_index, fi
     colours = c("#FFFFFF", "#DBEAF6", "#9ECAE1", "#4292C6", "#08519C"), na.value = "#F3F3F3",
     trans = scales::pseudo_log_trans(base = 10),
     breaks = c(0, 1, 5, 20, 100, 400)) +
-  scale_x_continuous("PHR length (kbp)",
+  scale_x_continuous("PHR length (kb)",
     limits = c(0, axis_end_kbp), breaks = x_breaks, labels = x_labels,
     minor_breaks = NULL, oob = scales::oob_keep, expand = expansion(mult = c(0.005, 0.005))) +
   scale_y_reverse("Chromosome", breaks = seq_along(chroms), labels = chroms,

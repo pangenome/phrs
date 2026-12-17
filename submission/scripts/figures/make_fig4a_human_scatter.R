@@ -83,7 +83,7 @@ draw <- function() {
   par(mfrow = c(1, 1), oma = c(2.6, 2.0, 0.2, 0.2),
       mar = c(2.7, 4.0, 0.8, 0.7), mgp = c(2.4, 0.7, 0), family = "sans")
   invisible(lapply(items, plot_one))
-  mtext("PHR sequence-pair Jaccard similarity", side = 1, outer = TRUE,
+  mtext("PHR-pair Jaccard similarity", side = 1, outer = TRUE,
         line = 0.8, cex = 1.7)
   mtext("3D contact frequency", side = 2, outer = TRUE, line = 0.6, cex = 1.7)
 }

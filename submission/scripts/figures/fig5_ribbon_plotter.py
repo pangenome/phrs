@@ -1001,13 +1001,24 @@ def draw_callouts(svg: SVG, runs: list[Run], query_layout: GenomeLayout) -> None
         if ONLY_CATEGORIES is not None and run.category not in ONLY_CATEGORIES:
             drawn_category = "other_nonacro"
         color = COLORS[drawn_category]
-        svg.line(center, Y_QUERY - 9, center, y + 8, color, 1.4, 0.9)
+        # FIG5_CALLOUT_AT="x,y,anchor" (SVG units) puts the label of a coloured run in a free area instead of above it,
+        # where it overlapped the ribbons (ED6c 2026-12-17); the leader then runs up from the run and across to the label
+        at = os.environ.get("FIG5_CALLOUT_AT") if drawn_category == run.category else None
+        if at:
+            lx, ly, anchor = at.split(",")
+            lx, ly = float(lx), float(ly)
+            svg.line(center, Y_QUERY - 9, center, ly - 9, color, 1.4, 0.9)
+            svg.line(center, ly - 9, lx + (6 if anchor == "start" else -6), ly - 9, color, 1.4, 0.9)
+            center, y, text_anchor = lx, ly, anchor
+        else:
+            svg.line(center, Y_QUERY - 9, center, y + 8, color, 1.4, 0.9)
+            text_anchor = "middle"
         if drawn_category == run.category:
             # the callout gives the total of all runs of the category (PAR1 is 92 + 46 kb in two runs), not only the longest
             cat_runs = [r for r in runs if r.category == run.category]
             haps = sorted({r.donor_haplotype for r in cat_runs})
             span = f"{sum(r.bp for r in cat_runs) / 1000:.0f} kb" + (f" in {len(cat_runs)} runs" if len(cat_runs) > 1 else "")
-            svg.text(center, y, label_text(run), 27, "700", color, "middle")
+            svg.text(center, y, label_text(run), 27, "700", color, text_anchor)
             svg.text(
                 center,
                 y + int(29 * FONT_SCALE),
@@ -1015,7 +1026,7 @@ def draw_callouts(svg: SVG, runs: list[Run], query_layout: GenomeLayout) -> None
                 24,
                 "600",
                 TEXT,
-                "middle",
+                text_anchor,
             )
 
 

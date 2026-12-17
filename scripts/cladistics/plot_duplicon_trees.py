@@ -27,6 +27,8 @@ ap.add_argument("--stratum", default="all_blocks")
 ap.add_argument("--labels", default="arm")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
+# family keys cut short in the duplicon run, shown with the full gene symbol of the seed copy (duplicon_families_pangenome.tsv)
+SYMBOL = {"GTPB": "GTPBP6", "VAM": "VAMP7", "PPP2R3": "PPP2R3B"}
 TOK = re.compile(r"\(|\)|,|:[-0-9.eE]+|;|[^(),:;]+")
 COLS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22",
         "#17becf", "#aec7e8", "#ffbb78", "#98df8a", "#ff9896", "#c5b0d5", "#c49c94", "#f7b6d2", "#c7c7c7",
@@ -97,7 +99,7 @@ for arg in a.json:
         fams.append((mono / len(lab), fam, tree, rec["n_taxa"], mono, len(lab)))
         sys.stderr.write(f"{path}: {fam} {rec['n_taxa']} copies, {mono}/{len(lab)} arms in one clade\n")
 fams.sort(key=lambda f: (f[1] in ctrl, -f[0], f[1]))
-plt.rcParams.update({"font.size": 6})
+plt.rcParams.update({"font.size": 6, "font.family": "Nimbus Sans"})  # sans font of the other paper figures (Nimbus Sans = Helvetica metrics)
 nrow = -(-len(fams) // a.cols)
 fig = plt.figure(figsize=(7.2, 0.72 * nrow + 0.1))
 outer = fig.add_gridspec(1, a.cols, left=0.01, right=0.99, top=0.985, bottom=0.0, wspace=0.06)
@@ -123,8 +125,8 @@ for k, (_, fam, tree, n, mono, narm) in enumerate(fams):
         z.set_xticks([]); z.set_yticks([])
         for sp in z.spines.values():
             sp.set_visible(False)
-    ax.set_title(f"{fam.replace('_', ' ')}{' (control)' if fam in ctrl else ''}: {n} copies, "
-                 f"{mono} of {narm} arms in one clade", loc="left", fontsize=6.5, pad=1.5)
+    ax.set_title(f"{SYMBOL.get(fam, fam).replace('_', ' ')}{' (control)' if fam in ctrl else ''}: {n} copies, "
+                 f"{mono} of {narm} ends own a clade", loc="left", fontsize=6.5, pad=1.5)  # wording of Fig. 4d
     short = lambda x: x.replace("chr", "").replace("_parm", "p").replace("_qarm", "q")
     for i, x in enumerate(arms):
         axs.text(0.066 * i, -0.6, short(x), color=cm[x], transform=axs.transAxes,

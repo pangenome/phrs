@@ -73,5 +73,7 @@ gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.
 # Only PAR1 is coloured: no chr9q/chr3q or chr1p/chr5q run remains.
 # CROP_X0 0 (was 100; at 165 the middle row label was cut to "ELF.p"): the two-line labels PAN011 / hap N (grandfather) then clear
 # the panel letter C that paper.tex puts at the top left
-CROP_X0=0 CROP_W=3600 ONLY_CATEGORIES="PAR_XY" gen PAN027pat_vs_PAN011_joint "PAN027 paternal|(mother)" "PAN011|hap 1 (grandfather)" "PAN011|hap 2 (grandfather)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_corrected_v11_}"
+# FIG5_CALLOUT_AT: the PAR1 label sits in the free area above chr10-12 with a leader to the run (above PAR1 it overlapped the
+# grey chrX ribbons, 2026-12-17)
+CROP_X0=0 CROP_W=3600 ONLY_CATEGORIES="PAR_XY" FIG5_CALLOUT_AT="2650,185,end" gen PAN027pat_vs_PAN011_joint "PAN027 paternal|(mother)" "PAN011|hap 1 (grandfather)" "PAN011|hap 2 (grandfather)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_corrected_v11_}"
 echo "done: $OUT/Fig5C_paternal.{pdf,png} $OUT/ED7C_paternal_corrected.{pdf,png}"

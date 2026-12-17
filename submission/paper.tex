@@ -777,12 +777,12 @@ The authors declare no competing interests.
   \centering
   % overpic 'percent' uses image WIDTH as 100 units for both axes, so the y of
   % the top edge = 100*(height/width): Fig3a~92.8, Fig3b~103.9, Fig3c(wide)~53.8.
-  \begin{overpic}[width=0.50\linewidth]{fig/MainFigures/Fig3a_human_scatter.pdf}%
+  \begin{overpic}[width=0.470\linewidth]{fig/MainFigures/Fig3a_human_scatter.pdf}%
     \put(1,90){\textbf{\large\sffamily a}}\end{overpic}\hfill
-  \begin{overpic}[width=0.447\linewidth]{fig/MainFigures/Fig3b_porec_community.pdf}%
+  \begin{overpic}[width=0.420\linewidth]{fig/MainFigures/Fig3b_porec_community.pdf}%
     \put(1,100){\textbf{\large\sffamily b}}\end{overpic}\\[6pt]
-  \begin{overpic}[width=\linewidth]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
-    \put(1,50){\textbf{\large\sffamily c}}\end{overpic}
+  \begin{overpic}[width=0.940\linewidth]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
+    \put(-2.7,44.7){\textbf{\large\sffamily c}}\end{overpic}
   \caption{\textbf{Sequence similarity tracks three-dimensional proximity.}
     \textbf{a}, Each dot is one inter-chromosomal pair of HG002
     pseudo-homolog regions (PHRs). \emph{x}, their Jaccard sequence similarity in
@@ -809,13 +809,12 @@ The authors declare no competing interests.
 
 \begin{figure}[h!]
   \centering
-  \begin{overpic}[width=0.86\linewidth]{fig/MainFigures/Fig4_concerted_evolution.pdf}%
+  \begin{overpic}[width=0.85\linewidth]{fig/MainFigures/Fig4_concerted_evolution.pdf}%
     \put(0.5,97.1){\textbf{\large\sffamily a}}\put(49.5,97.1){\textbf{\large\sffamily b}}\put(0.5,61.6){\textbf{\large\sffamily c}}\put(0.5,27.9){\textbf{\large\sffamily d}}\end{overpic}
   \caption{\textbf{Concerted evolution of human subtelomeres.}
     \textbf{a}, For each of the 12 Leiden communities with two or more arms, median divergence among member arms divided by the median
     allelic divergence of those arms. 1.0 (vertical line) means non-homologous copies are as similar as alleles.
-    Acrocentric short arms (C7) and PAR1 (C15) sit at 1.0, complete mixing, and PAR2 (C14) at 1.25.
-    C1, C11, C3 and C8 are cohesive at 2.9--3.7, and C12, C5, C2 and C6 are facultative at 6.9--12.3. C4 (27.2) is a residual pairing,
+    Ratios and regimes per community are in Extended Data Table~\ref{tab:community_tiers}. C4 (27.2) is a residual pairing,
     not a cohesive group. \textbf{b}, Cumulative distribution of substitution divergence, weighted by
     aligned base pairs, for homologous copies of an arm (allelic, median 0.15\%) and copies on different
     chromosomes (paralogous, median 0.89\%). \textbf{c}, Paralogous-to-allelic ratio against distance from
@@ -1608,7 +1607,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[htb!]
   \centering
-  \begin{overpic}[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig4_paralog_allelic_scope.pdf}%
+  \begin{overpic}[width=0.92\linewidth]{fig/ExtendedDataFigures/ED_Fig4_paralog_allelic_scope.pdf}%
     \put(0.9,84.9){\textbf{\large\sffamily a}}\put(50.7,84.9){\textbf{\large\sffamily b}}\put(0.9,53.9){\textbf{\large\sffamily c}}\put(0.8,18.5){\textbf{\large\sffamily d}}\end{overpic}
   \caption{\textbf{Allelic, paralogous and community-level divergence in human subtelomeres.}
     \textbf{a}, Cumulative distribution of substitution divergence (substitutions per aligned position,
@@ -1702,7 +1701,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     the neighbor-joining tree of its copies in 16 to 20 sampled haplotypes, of which 9 to 20 carry copies of the family (24 of 27 for the acrocentric short-arm repeat; Methods) (topology only, arbitrary root) with,
     below it, the chromosome arm of each copy in tree order. One block of color per arm means that
     the copies of each end form their own clade, and interleaved colors mean that copies from different
-    ends share a clade. Families are sorted by the share of arms whose copies form one clade. The
+    ends share a clade. Families are sorted by the share of ends that own a clade. The
     acrocentric short-arm repeat and the seven pseudoautosomal families (controls) are drawn last:
     these copies exchange between non-homologous ends, obligately in PAR1, and interleave in every case.}
   \label{fig:ed7}

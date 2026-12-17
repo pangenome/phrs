@@ -20,7 +20,10 @@ from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
 PLAIN = FuncFormatter(lambda v, _: f"{v:g}")  # log axes labelled 1, 10, 100, not 10^0, 10^1, 10^2
 # Sizes for a 13 in wide figure printed at about 7 in: 13 pt here prints at about 7 pt
 plt.rcParams.update({"font.size": 14, "axes.labelsize": 15, "xtick.labelsize": 13, "ytick.labelsize": 13,
-                     "legend.fontsize": 12})
+                     "legend.fontsize": 12,
+                     # sans font of the other paper figures (Nimbus Sans = Helvetica metrics), also for the 10^-4 tick labels
+                     "font.family": "Nimbus Sans", "mathtext.fontset": "custom", "mathtext.rm": "Nimbus Sans",
+                     "mathtext.it": "Nimbus Sans:italic", "mathtext.bf": "Nimbus Sans:bold"})
 FS_TICK, FS_TITLE, FS_NOTE, FS_VAL = 13, 16, 12, 11
 
 # FIG5_INPUT_DIR: a local copy of the three inputs below (same file names), when /moosefs is not mounted
@@ -76,7 +79,7 @@ ax.set_yticklabels([f"{r[0]}  ({r[2]} pair{'s' if r[2]>1 else ''})" for r in row
 ax.set_xscale("log"); ax.set_xlim(0.85, 120); ax.set_ylim(-0.6, len(rows) - 0.2)
 ax.xaxis.set_major_formatter(PLAIN)
 ax.set_xlabel("divergence among member arms / allelic divergence")
-ax.set_title("three exchange regimes", fontsize=FS_TITLE, loc="left")
+ax.set_title("Three exchange regimes", fontsize=FS_TITLE, loc="left")
 ax.text(1.12, 0.5, "complete mixing: acrocentric short arms, PAR1", fontsize=FS_NOTE, color="#555555", va="center")
 _row = {r[0]: i for i, r in enumerate(rows)}  # tier labels sit on the C11 and C5 rows
 ax.text(5.0, _row["C11"], "cohesive", fontsize=FS_NOTE, color="#555555", va="center")
@@ -103,7 +106,7 @@ for key, lab, col in (("allelic_between_indiv", "allelic", "#4c72b0"),
             label=f"{lab}, median {cls[key]['d_sub_median_record']*100:.2f}%")
 ax.set_xscale("log"); ax.set_xlim(1e-4, 0.2)
 ax.set_xlabel("substitution divergence"); ax.set_ylabel("cumulative fraction of aligned bp")
-ax.set_title("homologues versus non-homologues", fontsize=FS_TITLE, loc="left")
+ax.set_title("Homologs versus non-homologs", fontsize=FS_TITLE, loc="left")
 ax.legend(loc="lower right")
 
 # ---- c: ratio vs distance
@@ -147,10 +150,10 @@ ax.text(1.15, 0.68, "TERRA\npromoter array,\nexcluded", fontsize=FS_NOTE - 1, va
 ax.set_xscale("log"); ax.set_yscale("log"); ax.set_ylim(0.35, 60); ax.set_xlim(1, 600)  # 0.35, not 0.6: the C14 median dips to 0.39
 for z in (ax.xaxis, ax.yaxis): z.set_major_formatter(PLAIN); z.set_minor_formatter(NullFormatter())
 ax.hlines(1.0, MASK, 600, color="k", lw=0.8, ls=":")
-ax.text(40, 0.96, "paralogous = allelic", fontsize=FS_NOTE - 1, va="top")
+ax.text(60, 0.85, "paralogous = allelic", fontsize=FS_NOTE - 1, va="top")  # below the curves, which run near 1 from 6 to 50 kb
 ax.set_xlabel("distance from the telomere (kb)")
 ax.set_ylabel("paralogous / allelic ratio")
-ax.set_title("homogenization strongest nearest the telomere", fontsize=FS_TITLE, loc="left")
+ax.set_title("Homogenization strongest nearest the telomere", fontsize=FS_TITLE, loc="left")
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=5, fontsize=FS_VAL, frameon=False)
 
 # ---- d: copy trees of four duplicon families (code as scripts/cladistics/plot_duplicon_trees.py)
@@ -198,10 +201,10 @@ for k, (path, fam) in enumerate(TREES):
     for z in (ax, axs):
         z.set_xlim(-0.5, n - 0.5); z.set_xticks([]); z.set_yticks([])
         for sp in z.spines.values(): sp.set_visible(False)
-    name = {"ACRO_P_REPEAT": "acrocentric short-arm repeat"}.get(fam, fam)
+    name = {"ACRO_P_REPEAT": "Acrocentric short-arm repeat"}.get(fam, fam)
     ax.set_title(f"{name}\n{n} copies\n{mono} of {len(arms)} ends own a clade", fontsize=FS_NOTE, loc="left")
     if k == 0:
-        ax.text(0, 1.62, "copies of different ends share clades, unlike TUBB8", transform=ax.transAxes,
+        ax.text(0, 1.62, "Copies of different ends share clades, unlike TUBB8", transform=ax.transAxes,
                 fontsize=FS_TITLE, ha="left", va="bottom")
     for i, x in enumerate(arms):
         axs.text((i % 6) / 6, -0.5 - 1.6 * (i // 6), short(x), color=cm[x], transform=axs.transAxes,
