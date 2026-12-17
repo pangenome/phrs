@@ -51,3 +51,262 @@ The known-answer tests of the conversion scans need no cluster data:
 python3 scripts/conversion/test_conversion_scan.py
 python3 scripts/conversion/test_conversion_sites.py
 ```
+
+## Order of the analyses
+
+This section lists the steps of the paper in the order we ran them for the final set (18,794 flanks, 15,641 PHRs, call `w500final33.f773342`, 754-seed arm partition).
+Each step gives the script in this repository, the command as we ran it (copied from the job script, the Slurm submit line or the job log), its main input and its main output.
+Most steps ran on the octopus cluster and read or write under `/moosefs/guarracino/HPRCv2/PHR_III`, written `$P` in the commands below (the scripts set `P=/moosefs/guarracino/HPRCv2/PHR_III` themselves).
+The scripts keep the absolute cluster paths and the guix store paths of the tools they ran with, so a reader outside the cluster has to change those paths before running them.
+
+The directory `scripts/community/` holds byte-identical copies (same md5) of cluster scripts that produced final results and had no copy in this repository, or whose repository copy was edited after the run. The job scripts `comm_final33.sbatch`, `submit_allF001.sh` and `submit_final33.sh` that ran are the copies in `scripts/phr_flank5mb/final33/` (same md5 as on the cluster):
+
+| file in `scripts/community/` | cluster path | md5 | how we know this version ran |
+| --- | --- | --- | --- |
+| `detect_communities.R` | `/moosefs/guarracino/HPRCv2/scripts/community/detect_communities.R` | `bb9320ecbc5bc2ad126ef64d15784778` | md5 printed in the community job log `$P/pggb_final33/logs/comm.2927019.log` |
+| `find-multichr-regions-incremental.py` | `$P/flank5mb/check/find-multichr-regions-incremental.py` | `3593465d73de71abd2e8ac12e84e3c2d` | md5 printed in the caller log `$P/flank5mb/check/logs/phr500final33.2927016.log` (the copy in `scripts/phr-detection/` is a later version with repeat masking) |
+| `flank5mb_phr_call.sbatch` | `$P/flank5mb/check/flank5mb_phr_call.sbatch` | `497ab78d317fbacbb7d0eb70db691141` | file dated 2026-12-01, before job 2927016 was submitted on 2026-12-03 (the copy in `scripts/phr_flank5mb/` was edited later) |
+| `flank5mb_wfmash_split.sbatch` | `$P/flank5mb/flank5mb_wfmash_split.sbatch` | `507cb2ea9d9d46168471e446da78ed35` | file dated 2026-12-01 22:17 UTC, before arrays 2925217 (2026-12-01 22:19 UTC) and 2926910 (2026-12-03 02:32 UTC) were submitted (the copy in `scripts/phr_flank5mb/` was edited later) |
+| `analyze_hic_communities.py`, `sequence_hic_correlation.py` | `/moosefs/guarracino/HPRCv2/scripts/community/` | `a65ca4ef05e85e6c14e7cd860c2d40e2`, `88bada2a798298e43d996ece5cd3a1ea` | md5 printed in the contact job logs `$P/pggb_final33/logs/graphstats.2953894.log` and `flankstats.2953895.log` |
+| `pggb_similarity.anynode.sbatch` | `$P/matched_sd/pggb_similarity.anynode.sbatch` | `49f53c679160a718a46c227dcca46674` | file dated 2026-11-26, before job 2973463 was submitted on 2026-12-08 |
+| `all-vs-all.map.sh`, `all-vs-all.aln.sh` | `/moosefs/guarracino/HPRCv2/scripts/` | `26d2ac22729ad938ff42a34cb1faceec`, `251b025c7dbb742f76513c021830ac11` | files dated 2025-04-13 and 2025-04-16, and no job log records their md5 |
+
+The other cluster scripts of the community pipeline (`graph_communities.sbatch`, `arm_leiden_seeds.R`, `upgma_arms.R`, `compare_partitions.py`, `extract_phr_fasta.sbatch`, `pggb_similarity.sbatch`) are already in `scripts/community_rerun/` with the same md5 as the versions that ran.
+
+### 1. Whole-genome implicit pangenome survey (Fig. 1A)
+
+- What it does: aligns 25,272 sampled ordered pairs of the 466 assemblies with wfmash, queries the indexed alignments in 100 kb CHM13 windows, and tests whether sharing concentrates at chromosome ends.
+- Scripts: `scripts/community/all-vs-all.map.sh`, `scripts/community/all-vs-all.aln.sh`, `scripts/phr_flank5mb/fig1a/fig1a_table_tl.sbatch`, `scripts/phr_flank5mb/fig1a/process_paf.sh`, `submission/scripts/figures/make_fig1a_genomewide.R`, `scripts/ci/end_concentration_sd_null.py`, `scripts/ci/end_profile_crosscorr.py`.
+- Commands (the mapping array ran in batches, the last batch was `--array=23001-25272`, and `95 inf` are the wfmash `-p` and `-P` values):
+
+```
+sbatch -p allnodes -x octopus03,octopus05,octopus11 --array=23001-25272 $dir_base/scripts/all-vs-all.map.sh $dir_base/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77/random_pairs.chm13-grch38-first.txt $dir_base/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77 $dir_base/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77/sequences.txt $dir_base/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77/sequences.txt $WFMASH 95 inf
+sbatch -p allnodes -x octopus03,octopus05,octopus11 --array=1-25272 $dir_base/scripts/all-vs-all.aln.sh $dir_base/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77/random_pairs.chm13-grch38-first.txt $dir_base/aln-ba8599f934840b4b1a836e83fee938d9c0bc5e77 $dir_base/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77/sequences.txt $dir_base/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77/sequences.txt $dir_base/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77 $WFMASH 95 inf
+sbatch --parsable -J fig1atl10c -o logs/%x.%j.log fig1a/fig1a_table_tl.sbatch 10000
+Rscript submission/scripts/figures/make_fig1a_genomewide.R
+python3 scripts/ci/end_concentration_sd_null.py --sd /moosefs/guarracino/HPRCv2/PHR_III/annotations/chm13_sd/chm13v2.0_SD.bed --perm 10000 > scripts/ci/end_concentration_sd_null.txt
+python3 scripts/ci/end_profile_crosscorr.py > scripts/ci/end_profile_crosscorr.txt
+```
+
+- Input: the 466 assemblies and `random_pairs.chm13-grch38-first.txt` (the sampled pairs).
+- Output: `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz` and its `-qend` table, `submission/fig/MainFigures/Fig1*`.
+- Note: the log of the window query (`$P/flank5mb/check/logs/fig1atl10c.2972807.log`) shows impg 0.3.4 (commit 8514a0f), not 0.4.1.
+
+### 2. Flank extraction and the 33 excluded ends
+
+- What it does: classifies contigs of at least 1 Mb by the arm they span, extracts the 500 kb next to each trimmed telomere (18,827 flanks) and checks every assembly join next to the telomere with the reads.
+- Scripts: `scripts/phr-detection/classify_contigs.py` (commands in `scripts/phr-detection/PIPELINE.md`, stages 1 and 2), `scripts/phr-detection/scan_flank_joins.py`, `scripts/phr-detection/classify_flank_joins.py`, `scripts/phr-detection/flank_joins_coords.py`, `scripts/phr-detection/extend_n_runs.py`, `scripts/phr-detection/join_read_check.py`, `scripts/phr-detection/join_verdicts.py`, `scripts/phr-detection/kmer_arm/kmer_tel_dup.py`, `scripts/phr-detection/teldup_confirm.py`.
+- Commands: as listed in `scripts/phr-detection/PIPELINE.md` for classification and extraction. The verdict table is `scripts/phr-detection/flank_joins_read_check.tsv`. `scripts/phr_flank5mb/final33/submit_final33.sh` writes the final lists:
+
+```
+grep -vxFf $W/remove5.txt $C/keep18799.txt > $W/keep18794.txt; cat $C/remove28.txt $W/remove5.txt > $W/remove33.txt
+```
+
+- Input: `$P/hprcv2.1Mb.telo_500kb_trimmed.fa.gz` (18,827 flanks).
+- Output: `$P/pggb_final33/keep18794.txt` and `$P/pggb_final33/remove33.txt`.
+
+### 3. All-against-all alignment of the 500 kb flanks
+
+- What it does: aligns every flank against every other flank with wfmash `-p 95 -F 0.01`, one array task per target flank.
+- Scripts: `scripts/community/flank5mb_wfmash_split.sbatch`, `scripts/phr_flank5mb/final33/submit_allF001.sh`, `scripts/phr_flank5mb/final33/submit_pilot40.sh`, `scripts/phr_flank5mb/final33/submit_cand15.sh`.
+- Commands (419 X and Y p-arm targets first, then 40 pilot and 15 candidate targets, then the remaining 18,353 by `scripts/phr_flank5mb/final33/submit_allF001.sh`, which links all 18,827 PAFs into `$P/flank5mb/xpF/pafset_allF001`):
+
+```
+sbatch -J xpF -c 16 -p allnodes -t 01:00:00 --array=1-419%20 ../flank5mb_wfmash_split.sbatch --flanks <500 kb FA> --targets xpF/targets_xyp.txt --parts 4 --parallel 4 --out-dir xpF/paf_F001 --extra "-F 0.01"
+sbatch -J cand15F -c 16 -p allnodes -t 01:00:00 --exclude=octopus05,octopus06,octopus07 --array=1-$(wc -l < targets_cand15.txt) ../flank5mb_wfmash_split.sbatch --flanks $F --targets targets_cand15.txt --parts 4 --parallel 4 --out-dir cand15_F001 --extra "-F 0.01"
+sbatch --parsable -J allF -c 16 -p allnodes -t 02:00:00 --exclude=octopus05,octopus06,octopus07 --array=1-$(wc -l < targets_rest.txt)%20 ../flank5mb_wfmash_split.sbatch --flanks $F --targets targets_rest.txt --parts 4 --parallel 4 --out-dir paf_F001 --extra "-F 0.01"
+```
+
+- Input: `$P/hprcv2.1Mb.telo_500kb_trimmed.fa.gz`.
+- Output: `$P/flank5mb/xpF/pafset_allF001/` (18,827 PAFs, job 2926910 for the last array).
+
+### 4. PHR calling
+
+- What it does: indexes the PAFs of the 18,794 kept flanks with IMPG 0.4.1 and scans each flank from the telomere in 5 kb windows, keeping windows with at least five alignments from each of at least two chromosomes at 95% identity.
+- Scripts: `scripts/community/flank5mb_phr_call.sbatch`, `scripts/community/find-multichr-regions-incremental.py`, submitted by `scripts/phr_flank5mb/final33/submit_final33.sh` (job 2927016).
+- Command:
+
+```
+sbatch --parsable --dependency=afterok:2926910 -p tux --mem=600G -J phr500final33 -o $C/logs/phr500final33.%j.log $C/flank5mb_phr_call.sbatch \
+  --paf-dir $P/flank5mb/xpF/pafset_allF001 --prefix hprcv2.1Mb.telo_500kb_trimmed.all-vs- --keep $W/keep18794.txt --sequences $W/keep18794.txt \
+  --fai $P/hprcv2.1Mb.telo_500kb_trimmed.fa.gz.fai --max 500000 --impg /gnu/store/p8prk9q2g3cp4331xh0gkylyk2zv0lvn-impg-0.4.1-1.f773342/bin/impg \
+  --caller $C/find-multichr-regions-incremental.py --out $C/out/w500final33.f773342
+```
+
+- Inside it, the caller runs with `--window 5000 --step 5000 --max 500000 --min-identity 0.95 --min-output-length 3000 --min-diff-chrs 2 --min-count 5 --min-consecutive-stop 4`.
+- Input: `$P/flank5mb/xpF/pafset_allF001/`, `$P/pggb_final33/keep18794.txt`.
+- Output: `$P/flank5mb/check/out/w500final33.f773342.calls.tsv` (15,641 PHRs) and `.per_window.tsv`.
+- Sensitivity calls (identity, alignment count, repeat masks): `scripts/phr_flank5mb/final33/submit_variants.sh`, `scripts/phr_flank5mb/final33/submit_mask_skip.sh`. Summary numbers: `scripts/phr-detection/phr_call_summary.py`. Alignment-free check: `scripts/phr_flank5mb/kmer_final33/submit.sh` and `scripts/final33_reruns/mash_screen_chm13.sbatch` with `scripts/final33_reruns/mash_screen_summary.py`.
+
+### 5. PHR FASTA, pggb graph and odgi similarity
+
+- What it does: extracts the 15,641 PHR sequences, builds the pggb graph at 95% identity and computes the all-pairs Jaccard similarity with odgi.
+- Scripts: `scripts/community_rerun/extract_phr_fasta.sbatch` (job 2927017), `scripts/community_rerun/pggb_similarity.sbatch` (job 2927018, which runs `pggb -i $FA -o $O -p 95 -D $T -t 48` and `odgi similarity -i $G -t 48 -P --all`), both submitted by `scripts/phr_flank5mb/final33/submit_final33.sh`.
+- Commands:
+
+```
+sbatch --parsable --dependency=afterok:$A -J phrfa33 -o $W/logs/phrfa.%j.log $P/pggb_clean28/extract_phr_fasta.sbatch \
+  --calls $C/out/w500final33.f773342.calls.tsv --flanks $P/hprcv2.1Mb.telo_500kb_trimmed.fa.gz --out $W/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa
+sbatch --parsable --dependency=afterok:$B -w tux05 -p tux -c 96 --mem=700G -J pggbfinal33 -D /scratch/guarracino -o $W/logs/pggb.%j.log $P/pggb_clean28/pggb_similarity.sbatch \
+  --fasta $W/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz --out /scratch/guarracino/pggb_final33/pggb --stage /scratch/guarracino/pggb_final33
+```
+
+- We moved job 2927018 to octopus02 with 48 CPUs before it started (`scontrol update`), so it ran there.
+- Input: `$P/flank5mb/check/out/w500final33.f773342.calls.tsv`.
+- Output: `$P/pggb_final33/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz`, `$P/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz`.
+
+### 6. Arm-level and sequence-level communities and the 1,000-seed scan
+
+- What it does: builds the arm distance matrix (mean Jaccard distance), runs arm-level Leiden and UPGMA, sequence-level Leiden, then repeats arm-level Leiden with 1,000 seeds.
+- Scripts: `scripts/phr_flank5mb/final33/comm_final33.sbatch`, which runs `scripts/community_rerun/graph_communities.sbatch`, which runs `scripts/community/detect_communities.R`, `scripts/community_rerun/upgma_arms.R`, `scripts/community_rerun/arm_leiden_seeds.R` and `scripts/community_rerun/compare_partitions.py` (job 2927019).
+- Command:
+
+```
+sbatch --parsable --dependency=afterok:$D -w tux05 -p tux -c 48 --mem=700G -t 2-00:00:00 -J commfinal33 -o $W/logs/comm.%j.log $W/comm_final33.sbatch \
+  /scratch/guarracino/pggb_final33/pggb $W/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.fai $W/comm_scripts /scratch/guarracino/pggb_final33/communities
+```
+
+- Inside it, arm-level Leiden is `Rscript detect_communities.R --similarity $T --organism human --level arm --output-prefix $O/arm` and the seed scan is `Rscript arm_leiden_seeds.R $O/arm.dist_matrix.tsv $O/arm-leiden.reference.tsv 1000 $O/arm-leiden`.
+- Input: the odgi similarity table of step 5.
+- Output: `$P/pggb_final33/communities/` (`arm.dist_matrix.tsv`, `arm-leiden.seeds.tsv`, `arm-upgma.communities.tsv`, `seq-k75-r0.8.seq-leiden.communities.tsv`). The 754-seed partition is `data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv` (cluster file `$P/pggb_final33/communities/arm.arm-leiden.communities.freq754.tsv`).
+
+### 7. Arm bootstrap
+
+- What it does: resamples PHRs within each arm 1,000 times, recomputes the arm matrix and counts how often neighbour-joining and UPGMA trees recover each community.
+- Scripts: `scripts/cladistics/jaccard_boot/jaccard_boot_matrices.sbatch`, `scripts/cladistics/jaccard_boot/jaccard_boot_matrices.py`, `scripts/cladistics/jaccard_boot/jaccard_boot_trees.R` (checksums in `scripts/cladistics/jaccard_boot/MANIFEST.tsv`).
+- Commands (job 2994585, then the trees locally with ape 5.8.1):
+
+```
+sbatch /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/jaccard_boot/scripts/jaccard_boot_matrices.sbatch /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/jaccard_boot/scripts
+cd scripts/cladistics/jaccard_boot; Rscript jaccard_boot_trees.R arm_boot.tsv.gz /home/guarracino/git/phrs/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv clade_support.tsv
+```
+
+- Input: the odgi similarity table, `$P/pggb_final33/communities/arm.dist_matrix.tsv`.
+- Output: `arm_boot.tsv.gz` (1,001 matrices), `scripts/cladistics/jaccard_boot/clade_support.tsv`.
+
+### 8. Allelic and paralogous divergence, exchange regimes, telomere length
+
+- What it does: computes allelic and paralogous divergence per arm pair and per distance bin from the 18,794 PAFs, classifies communities into exchange regimes (Extended Data Table 2) and correlates telomere length with the divergence ratio.
+- Scripts: `scripts/final33_reruns/div.sbatch` (runs `scripts/ci/hprc_heterolog_divergence.py` and `scripts/ci/telomere_end_ratio_curves.py`), `scripts/community_rerun/community_tiers.py`, `scripts/ci/telomere_length_by_end.py`, `scripts/final33_reruns/final33_numbers.py`. The repository copies of `scripts/final33_reruns/finish.sbatch` and `scripts/final33_reruns/agg.sbatch` were edited after the final runs (partition file name).
+- Commands (from `$R = /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns`, job 2985171, then the tier and telomere steps inside `finish.sbatch`, job 2985195):
+
+```
+sbatch --parsable -D /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/div.final.%j.log scripts/div.sbatch final /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence
+python3 $R/scripts/community_tiers.py $R/final/divergence/hprc_het.json $R/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv $R/data/ED_community_tier_table.tsv tiers.final.tsv
+python3 $R/scripts/telomere_length_by_end.py --telo-dir /moosefs/pangenomes/HPRCv2/telomeres --fai $R/lists/final.fai --het $R/final/divergence/hprc_het.json --communities $R/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv --out $R/final/telo.part/telomere_length_by_end.tsv
+```
+
+- Input: the 18,794 PAFs of step 3.
+- Output: `$R/final/divergence/hprc_het.json`, `$R/final/divergence/telomere_end_curves.json`, `$R/report/tiers.final.tsv`, `$R/final/telo/telomere_length_by_end.tsv`.
+
+### 9. Duplicon copy trees and gene conversion
+
+- What it does: finds copies of 30 duplicon families with FastGA, builds neighbour-joining trees and tests whether each arm forms its own clade, runs GENECONV on four families, and scans all windows in 2 kb bins and at site level for converted tracts.
+- Scripts: `scripts/final33_reruns/dup.sbatch` (runs `scripts/cladistics/duplicon_monophyly.py`), `scripts/final33_reruns/gcall_lambda.sh` (runs `scripts/conversion/geneconv_families.py` and `scripts/conversion/geneconv_summary.py`), `scripts/final33_reruns/conv.sbatch` (runs `scripts/conversion/conversion_scan.py` and `scripts/conversion/conversion_sites.py`), `scripts/final33_reruns/agg.sbatch` (runs `scripts/conversion/conversion_aggregate.py`, `scripts/conversion/conversion_flagger_overlap.py`, `scripts/conversion/conversion_sites_aggregate.py`, `scripts/conversion/sites_cluster_null.py`, `scripts/conversion/sites_flagger_events.py`), `scripts/final33_reruns/realign_final.sh`, `scripts/conversion/tract_read_support.sh`.
+- Commands (from `$R`, jobs 2991935, 2985172 and 2985176, GENECONV on lambda01):
+
+```
+sbatch --parsable --exclude=octopus07 -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/dup.final.%j.log scripts/dup.sbatch final /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final
+nice -n 10 bash gcall_lambda.sh final $R/gcall/final
+sbatch --parsable -D /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs --array=1-200%25 -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/conv.final.%A_%a.log scripts/conv.sbatch final /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/conversion
+sbatch --parsable -D /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs --dependency=afterok:2985172 -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/agg.final.%j.log scripts/agg.sbatch /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/conversion /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv
+```
+
+- Input: the window FASTA and PAFs of steps 2 and 3, `$P/pggb_final33/remove33.txt`.
+- Output: `$R/dup_scipy/final/duplicon_monophyly_pangenome.json`, `$R/gcall/final/summary.txt`, `$R/final/conversion/agg/`.
+
+### 10. Gene-ontology enrichment and the matched-duplication control
+
+- What it does: tests every GO and Reactome term for an excess of physical gene copies inside CHM13 PHRs, and repeats the test on 155 matched segmental-duplication loci.
+- Scripts: `scripts/ci/ontology_final_phr.sbatch`, `scripts/ci/ontology_final_phr.py`, `scripts/ci/m9_matched_sd_enrichment.py`.
+- Command (job 2973591):
+
+```
+sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_final/logs/ontofin.%j.log $P/matched_sd/ontology_final/in/ontology_final_phr.sbatch $P/matched_sd/ontology_final/in $P/matched_sd/ontology_final chm13_msd_cen_c0.25.pairs.tsv
+```
+
+- Input: `data/chm13.phrs.final.bed`, `paper_prep/_brainstorming/matched_sd_control/final33/chm13_msd_cen_c0.25.pairs.tsv`.
+- Output: `$P/matched_sd/ontology_final/out.2973591/`, compact copies in `paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/`.
+
+### 11. Hi-C, Pore-C and CiFi contact tests and the read-placement simulation
+
+- What it does: correlates sequence similarity with contact frequency at the arm and sequence level, compares contacts within and between communities, repeats the test on the 100 kb flanks and on matched duplications, and simulates read placement to subtract expected mapping errors.
+- Scripts: `scripts/community_rerun/graph_contact_stats.sbatch` and `scripts/community_rerun/graph_flank_stats.sbatch` (they run `scripts/hic/contact_stats.sbatch`, `scripts/community/analyze_hic_communities.py` and `scripts/community/sequence_hic_correlation.py`), `scripts/community_rerun/freq754/bw_run.sh` with `scripts/community_rerun/freq754/bw_from_matrices.py`, `scripts/hic/armcov_partial.sbatch`, `scripts/hic/unique_bins.sbatch`, `scripts/hic/matched_sd_select.py`, `scripts/hic/extract_loci_fasta.sbatch`, `scripts/hic/pansn_rename.sbatch`, `scripts/community/pggb_similarity.anynode.sbatch`, `scripts/hic/sd_contact_matched_only.sbatch`, `scripts/hic/simrerun/run_simchain.sh` (runs `scripts/hic/sim_hic_null.py`, `scripts/hic/sim_porec_null.py`, `scripts/hic/sim_hic_rates.py`), `scripts/hic/human_pair_dependency_test.py`.
+- Commands (jobs 2953894, 2953895, 2955262, 2973461 to 2973464, the simulation chain on octopus01):
+
+```
+sbatch --parsable -x octopus07 -J graphstats33 -o $P/pggb_final33/logs/graphstats.%j.log $P/pggb_final33/cascade_in/graph_contact_stats.sbatch $P/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz $P/pggb_final33/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.fai $P/pggb_final33/communities/arm.dist_matrix.tsv $P/flank5mb/check/out/w500final33.f773342.calls.tsv $P/pggb_final33/cascade_in $P/pggb_final33/cascade_in/human_HG002_porec_20000bp_seqlevel.tsv $P/pggb_final33/cascade
+sbatch --parsable -x octopus07 --dependency=afterok:2953894 -J flankstats33 -o $P/pggb_final33/logs/flankstats.%j.log $P/pggb_final33/cascade_in/graph_flank_stats.sbatch $P/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz $P/pggb_final33/cascade/arm_dist_matrix.tsv $P/flank5mb/check/out/w500final33.f773342.calls.tsv $P/pggb_final33/cascade_in $P/pggb_final33/cascade_flank
+sbatch --parsable -D $P/simhic_final33 --export=ALL,SIMQ=$P/simhic_final33,SIMA=$P/simhic_final33/analysis/community_based,PHR_TSV=$P/flank5mb/check/out/w500final33.f773342.calls.tsv,SIM_TSV=$P/simhic_final33/inputs/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz,SEQ_COMMS=$P/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv,ARM_DIST=$P/pggb_final33/cascade/arm_dist_matrix.tsv -J armcov5 -o $P/simhic_final33/logs/armcov5.%j.log --dependency=afterok:2955207 $P/simhic_final33/armcov_scripts/armcov_partial.sbatch $P/simhic_final33/armcov_scripts $P/simhic_final33/armcov5
+sbatch --parsable -J fchm13fa -o $P/matched_sd/final33/logs/fa.%j.log extract_loci_fasta.sbatch --fasta $P/HiC/CHM13/CHM13.fa.gz --regions $P/matched_sd/final33/chm13_msd_cen_c0.5.loci.txt --out $P/matched_sd/final33/chm13_msd_cen_c0.5.loci.fa.gz
+sbatch --parsable --dependency=afterok:2973463 --export=ALL,MSD=$P/matched_sd/final33,GENOMES=chm13 -J fsdmatched -o $P/matched_sd/final33/logs/sdmatched.%j.log $P/matched_sd/final33/in/sd_contact_matched_only.sbatch $P/matched_sd/final33/in $P/matched_sd/final33/out
+bash run_simchain.sh fin /home/guarracino/simrerun_src_20261206
+```
+
+- Input: the odgi similarity table, `$P/pggb_final33/communities/arm.dist_matrix.tsv`, the HG002 and CHM13 contact maps under `$P/HiC/` (HiC-Pro 3.0.0, pairtools and cooler, built before the revision).
+- Output: `$P/pggb_final33/cascade/`, `$P/pggb_final33/cascade_flank/`, `$P/pggb_final33/freq754/bw_freq754.tsv`, `$P/simhic_final33/`, `$P/matched_sd/final33/out`, compact copies in `data/final33/`.
+
+### 12. Mouse meiotic Hi-C
+
+- What it does: repeats the sequence-versus-contact test on mouse spermatocyte Hi-C by stage, with and without satellite masking.
+- Scripts: `scripts/mouse/satmask/gate.sbatch`, `scripts/mouse/satmask/mask.sbatch`, `scripts/mouse/satmask/call.sbatch`, `scripts/mouse/satmask/contact.sbatch`, `scripts/mouse/satmask/mantel_satmask.py`, `scripts/hic/mouse_stage_profile_disambiguation.py`, and the plotting scripts in `scripts/mouse/`.
+- Commands (jobs 2981709, 2981711, 2982180, 2982181 and 2982183 shown, the others differ only in `MINSAT`):
+
+```
+sbatch --parsable --export=ALL,REPO=$P/mouse_T2T/satmask/published $P/mouse_T2T/satmask/bin/gate.sbatch
+sbatch --parsable $P/mouse_T2T/satmask/bin/mask.sbatch
+sbatch --parsable $P/mouse_T2T/satmask/bin/call.sbatch $P/mouse_T2T/subtelo_1Mb/mouse_subtelo_1Mb_trimmed.fa.gz $P/mouse_T2T/satmask/control_v4 $P/mouse_T2T/satmask/bin/find-multichr-regions-incremental.py
+sbatch --parsable --dependency=afterok:2982180 $P/mouse_T2T/satmask/bin/call.sbatch $P/mouse_T2T/satmask/mask/mouse_subtelo_1Mb_trimmed.satmasked.fa.gz $P/mouse_T2T/satmask/masked_v3 $P/mouse_T2T/satmask/bin/find-multichr-regions-incremental.py
+sbatch --parsable --export=ALL,MINSAT=0.5 --dependency=afterok:2982181 $P/mouse_T2T/satmask/bin/contact.sbatch $P/mouse_T2T/satmask/mask/sat.chrom.bed $P/mouse_T2T/satmask/masked_v3/mouse.telo_trimmed.p95.id95.fa.gz.fai $P/mouse_T2T/satmask/masked_v3/similarity.tsv.gz $P/mouse_T2T/satmask/contact_sat050_maskedphr_v3
+```
+
+- Input: `$P/mouse_T2T/subtelo_1Mb/`, the mouse pggb similarity table, the stage-resolved Hi-C maps.
+- Output: `$P/mouse_T2T/satmask/`, `scripts/mouse/satmask/mantel_all_summary.tsv`.
+
+### 13. Population differentiation
+
+- What it does: scores each PHR's similarity to its own arm against the other arms of its community, tests superpopulation enrichment per block, computes Hudson F<sub>ST</sub> with a block jackknife, and compares it with the genome-wide F<sub>ST</sub> of the HPRC v2 variant calls.
+- Scripts: `scripts/popgen/xarm231.sh` (runs `scripts/popgen/cross_arm_affinity.py`), `scripts/popgen/fst_from_affinity.py`, `scripts/popgen/genomewide_fst_hprcv2.sbatch`, `scripts/popgen/genomewide_fst_hprcv2.py`.
+- Commands (on lambda01, the core line of `scripts/popgen/xarm231.sh`, then the genome-wide baseline):
+
+```
+$PY $S $D/sim.tsv.gz $D/arm.arm-leiden.communities.freq754.tsv $D/x231.tsv HG00272,CHM13
+FST_DIR=/mnt/nvme3n1/guarracino/phrs_fst SLURM_JOB_ID=lambda01b SLURM_CPUS_PER_TASK=10 SCRIPT_DIR=/moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/bin bash genomewide_fst_hprcv2.sbatch /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/bin/hprcv2.sample_superpopulation.tsv /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/freq754.matched.tsv /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/genomewide_hprcv2.tsv /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/freq754.matched_hprcv2.tsv
+```
+
+- Input: the odgi similarity table, the 754-seed partition, `data/hprcv2.sample_superpopulation.tsv`, `hprc-v2.0-mc-chm13.wave.vcf.gz`.
+- Output: `$P/popgen_final33/affinity.final.freq754_231x.lambda01.tsv`, `$P/popgen_final33/fst/freq754_231x.*`, `$P/popgen_final33/fst/genomewide_hprcv2.tsv`.
+- The tables `scripts/ci/fst_per_arm_per_pair.tsv` and `scripts/ci/fst_block_jackknife.tsv` come from an earlier PHR set and are not the final result.
+
+### 14. Pedigree
+
+- What it does: corrects the WashU pedigree assemblies (release v1.3.2), aligns parent and child chromosome ends directly in 2 kb windows, finds runs that match a non-homologous end and tests them against permuted parent-child pairs.
+- Scripts: `scripts/pedigree/fig5_v131_check/run_v132.sh`, `scripts/pedigree/fig5_v131_check/make_v132_package.sh`, `scripts/pedigree/fig5_v131_check/p1/run_p1.sh` (step map in `scripts/pedigree/fig5_v131_check/p1/steps.tsv`, every submit line in `scripts/pedigree/fig5_v131_check/p1/submitted.tsv`).
+- Commands (the assemblies with `run_v132.sh ROOT CORES_1 CORES_2 CORES_3 CORES_4`, then):
+
+```
+bash make_v132_package.sh 80-111
+bash run_p1.sh --submit v132
+```
+
+- Input: the released WashU assemblies and the HiFi, ONT and Illumina reads of the four individuals.
+- Output: `release_v1.3.2/` under the pedigree working directory, the run tables and the Extended Data Fig. 6 panels (job 2994224, `figs_cluster.sbatch`).
+
+### 15. Figures, Source Data and the manuscript
+
+- What it does: draws every figure from the final tables, writes one Source Data workbook per figure and builds the PDF.
+- Scripts: the generator of each figure is listed in `submission/scripts/figures/README.md`, the Source Data scripts are `submission/scripts/source_data/make_source_data_*.py` and `submission/scripts/make_pedigree_source_data.py`.
+- Commands (examples, the full list with arguments is in `submission/scripts/figures/README.md`):
+
+```
+Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv
+Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.final33.og.lay.tsv.gz --node-comm data/fig2a_node_community.final33.freq754.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.final33.tsv --rotate 332
+Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.bed data/all-vs-all.1Mb.p95.id95.len.final33.tsv data/chm13.chrom.sizes
+DATA_DIR=data/final33 Rscript submission/scripts/figures/make_fig4a_human_scatter.R
+cd paper_prep/figures/fig5_concerted && python3 figure_fig5_concerted.py
+python3 submission/scripts/source_data/make_source_data_fig1.py
+cd submission && make
+```
+
+- Input: `data/`, `data/final33/` and the cluster outputs of steps 4 to 14.
+- Output: `submission/fig/`, `submission/source_data/`, `submission/paper.pdf`.
