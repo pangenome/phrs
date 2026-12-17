@@ -1080,7 +1080,7 @@ We now state this dependence in the Results.
 We did not run the enrichment per HPRC assembly, for the reason the referee gives.
 We recomputed the exact test of zygotic genome activation with fewer DUX4 copies in the PHR target and changed nothing else.
 The term stays significant after the global Holm correction down to 6 copies (fold 29.3, Holm 0.003) and fails at 5 (Holm 0.092).
-All 279 haplotypes with both 4q and 10q assembled carry at least 15 DUX4 copies at the two ends together (median 46, maximum 122), so in every one of them the term would remain significant, with a fold enrichment that follows the array length (68.6 at 15 copies, 169.2 at 45, 218.6 for CHM13's 65 PHR copies).
+All 274 haplotypes with both 4q and 10q assembled carry at least 15 DUX4 copies at the two ends together (median 46, maximum 122), so in every one of them the term would remain significant, with a fold enrichment that follows the array length (68.6 at 15 copies, 169.2 at 45, 218.6 for CHM13's 65 PHR copies).
 The other families also vary, and the matched-duplication control shows that the enrichment as a whole describes which families are amplified at chromosome ends (Referee #1, major point 9).
 
 **Changes.**
