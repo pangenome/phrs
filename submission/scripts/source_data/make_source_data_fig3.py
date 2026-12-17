@@ -20,7 +20,7 @@ OUT = "submission/source_data/Source_Data_Fig3.xlsx"
 PORE = "data/final33/human_HG002_porec_20000bp_seqlevel.tsv"
 MAT = "data/final33/hg002_porec_contact_matrix_20000bp.tsv"
 COMMS = "paper_prep/_brainstorming/community_freq754/arm.communities.freq754.paper_names.tsv"
-GLOBAL = "paper_prep/_brainstorming/community_freq754/hg002_porec_global_test_20000bp.freq754.tsv"
+GLOBAL = "scripts/hic/bw_mantel_pairsets.tsv"
 STAGES = ["leptotene", "zygotene", "pachytene", "diplotene"]
 CONTACT = "contact (mean ICE-balanced contact per 20 kb bin pair)"
 PLOTTED = "plotted y (contact, zero raised to floor; log10 axis)"
@@ -81,19 +81,21 @@ check(len(blocks) == len(set(ocomm)), f"{len(blocks)} contiguous community block
 pos = mo.values[mo.values > 0]; floor_b = np.quantile(pos, 0.05)
 log(f"drawn order {arms[0]} ... {arms[-1]}; display floor for zero cells (5th percentile of positive values) {floor_b:.6g}, {int((mo.values == 0).sum())} zero cells")
 iu = np.triu_indices(len(arms), 1); same = np.equal.outer(ocomm, ocomm)[iu]; v = mo.values[iu]
-w, bt = v[same], v[~same]; bw = bt.mean() / w.mean(); U, p = mannwhitneyu(w, bt, alternative="greater")
-g = pd.read_csv(GLOBAL, sep="\t").set_index("test").loc["within_vs_between"]
+ochr = [base[i].split("_")[0] for i in o]; inter = ~np.equal.outer(ochr, ochr)[iu]
+log(f"B/W uses pairs on different chromosomes: {int(inter.sum())} of {len(v)} pairs, {int((~inter).sum())} same-chromosome pairs dropped")
+w, bt = v[same & inter], v[~same & inter]; bw = bt.mean() / w.mean(); U, p = mannwhitneyu(w, bt, alternative="greater")
+g = pd.read_csv(GLOBAL, sep="\t").query("run == 'HG002_porec_20000' and statistic == 'BW' and partition == 'freq754' and pairs == 'inter'").iloc[0]
 log(f"B/W: within {len(w)} pairs mean {w.mean():.10g} (file {int(g.n_within)}, {g.within_mean:.10g}); between {len(bt)} pairs mean {bt.mean():.10g} (file {int(g.n_between)}, {g.between_mean:.10g})")
-log(f"B/W recomputed {bw:.6f} -> {bw:.3f}; file {g.between_mean / g.within_mean:.6f}; caption 0.052. Mann-Whitney U {U} p {p:.4g} (file U {g.U_statistic} p {g.p_value:.4g})")
-check(len(w) == g.n_within and len(bt) == g.n_between and np.isclose(bw, g.between_mean / g.within_mean, rtol=1e-12) and round(bw, 3) == 0.052, "Fig3b B/W matches global test file and caption")
+log(f"B/W recomputed {bw:.6f} -> {bw:.3f}; file {g.BW:.6f}; caption 0.093. Mann-Whitney U {U} p {p:.4g} (file U {g.U} p {g.p:.4g})")
+check(len(w) == g.n_within and len(bt) == g.n_between and np.isclose(bw, g.BW, rtol=1e-9) and round(bw, 3) == 0.093, "Fig3b B/W matches scripts/hic/bw_mantel_pairsets.tsv and caption")
 b_rows = [["arm-haplotype (rows top to bottom; columns left to right)", "sequence community"] + arms]
 b_rows += [[h, c] + list(mo.loc[h]) for h, c in zip(arms, ocomm)]
 b_rows += [[], ["community", "first index (1-based, rows and columns)", "last index", "arm-haplotypes (count)", "members"]]
 b_rows += [[c, s, e, e - s + 1, ";".join(arms[s - 1:e])] for c, s, e in blocks]
-b_rows += [[], ["cell values: inter-chromosomal Pore-C contact at 20 kb, ICE-balanced, per region pair divided by summed region length, scaled to the largest value (fraction of maximum); colour = log10(value), zero cells drawn at the floor below"],
+b_rows += [[], ["cell values: inter-chromosomal Pore-C contact at 20 kb, ICE-balanced, per region pair divided by summed region length, scaled to the largest value (fraction of maximum); color = log10(value), zero cells drawn at the floor below"],
            ["display floor for zero cells (5th percentile of positive values)", floor_b],
-           ["within-community pairs (count, upper triangle)", len(w)], ["within-community mean", w.mean()],
-           ["between-community pairs (count)", len(bt)], ["between-community mean", bt.mean()], ["B/W (between mean / within mean)", bw],
+           ["within-community pairs on different chromosomes (count, upper triangle)", len(w)], ["within-community mean", w.mean()],
+           ["between-community pairs on different chromosomes (count)", len(bt)], ["between-community mean", bt.mean()], ["B/W (between mean / within mean)", bw],
            ["Mann-Whitney U (within > between, one-sided)", U], ["Mann-Whitney p", p]]
 
 # Fig3c: zygotene scatter + per-stage trajectory
@@ -105,10 +107,11 @@ log("trajectory: " + ", ".join(f"{r[0]} n {r[1]} rho {r[2]:.3f}" for r in traj.i
 
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with pd.ExcelWriter(OUT, engine="openpyxl") as xw:
-    for name, (t, tr) in {"Fig3a": (a, a_tr), "Fig3c": (c, c_tr)}.items():
+    for name, tt in [("Fig3a", (a, a_tr)), ("Fig3b", None), ("Fig3c", (c, c_tr))]:
+        if tt is None: pd.DataFrame(b_rows).to_excel(xw, sheet_name=name, index=False, header=False); continue
+        t, tr = tt
         t.to_excel(xw, sheet_name=name, index=False)
         pd.DataFrame(tr).to_excel(xw, sheet_name=name, index=False, header=False, startrow=len(t) + 2)
-    pd.DataFrame(b_rows).to_excel(xw, sheet_name="Fig3b", index=False, header=False)
     traj.to_excel(xw, sheet_name="Fig3c_trajectory", index=False)
 log(f"wrote {OUT}: Fig3a {len(a)} rows, Fig3b {len(arms)} x {len(arms)} matrix + {len(blocks)} community blocks, Fig3c {len(c)} rows, Fig3c_trajectory {len(traj)} rows")
 
@@ -118,7 +121,8 @@ t2 = pd.read_excel(OUT, sheet_name="Fig3c_trajectory")
 check([round(x, 3) for x in t2.iloc[:, 2]] == [0.419, 0.614, 0.576, 0.245], "trajectory rho 0.419/0.614/0.576/0.245")
 b2 = pd.read_excel(OUT, sheet_name="Fig3b", header=None, nrows=len(arms) + 1)
 mm = b2.iloc[1:, 2:].astype(float).values; cc = b2.iloc[1:, 1].tolist(); sm = np.equal.outer(cc, cc)[iu]
-bw2 = mm[iu][~sm].mean() / mm[iu][sm].mean()
-log(f"verify Fig3b from sheet: B/W {bw2:.6f} -> {bw2:.3f} (caption 0.052), within {int(sm.sum())} between {int((~sm).sum())} pairs")
-check(round(bw2, 3) == 0.052 and np.array_equal(mm, mo.values), "Fig3b sheet B/W and matrix values")
+hb = [re.sub(r"_(MATERNAL|PATERNAL|HAP1|HAP2)_", "_", x).split("_")[0] for x in b2.iloc[1:, 0]]; ib = ~np.equal.outer(hb, hb)[iu]
+bw2 = mm[iu][~sm & ib].mean() / mm[iu][sm & ib].mean()
+log(f"verify Fig3b from sheet: B/W {bw2:.6f} -> {bw2:.3f} (caption 0.093), within {int((sm & ib).sum())} between {int((~sm & ib).sum())} pairs")
+check(round(bw2, 3) == 0.093 and np.array_equal(mm, mo.values), "Fig3b sheet B/W and matrix values")
 log("done")
