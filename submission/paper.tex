@@ -986,10 +986,10 @@ CHM13v2.0 RefSeq/Liftoff v5.2 annotation and reduced to one distance per chromos
 between the telomere-proximal end of the flank and the nearest annotated start site. Alignability was
 measured on same-arm alignment records per 2\,kb bin, assigning a record to a bin only when the
 midpoint of both the query and the target span fell in that bin, exactly as in the distance profile;
-we report the number of records and the median block length. Bins whose allelic divergence exceeds
-0.4\%, four times the interior baseline, are discarded from the distance profile because the allelic
-denominator has failed there. The hatched zone of Extended Data Fig.~\ref{fig:ed5} marks the first
-6\,kb, which hold the TERRA promoter array.
+we report the number of records and the median block length. We exclude the first 6\,kb of every end from the distance profile, because they hold
+the TERRA promoter array, where same-arm alignments are short and partly paralogous and the allelic
+denominator fails. The hatched zone of Extended Data Fig.~\ref{fig:ed5} and Fig.~\ref{fig:fig4} marks
+these 6\,kb.
 
 \subsection*{Tests of homogenization}
 
