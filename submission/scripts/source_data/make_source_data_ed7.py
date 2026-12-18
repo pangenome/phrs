@@ -18,7 +18,7 @@ a = ap.parse_args()
 log = lambda m: print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] {m}", flush=True)
 SRC = [(a.json, None), (f"{R}/scripts/cladistics/duplicon_monophyly.json", {"ACRO_P_REPEAT"})]
 CTRL = set("ACRO_P_REPEAT,AMD1,GTPB,PLCXD1,PPP2R3,SHOX,SPRY3,VAM,WASIR1".split(","))
-SYMBOL = {"GTPB": "GTPBP6", "VAM": "VAMP7", "PPP2R3": "PPP2R3B"}  # full gene symbols of keys cut short in the duplicon run, as in the figure
+SYMBOL = {"GTPB": "GTPBP6", "VAM": "VAMP7", "PPP2R3": "PPP2R3B", "ACRO_P_REPEAT": "Acrocentric short-arm repeat"}  # full gene symbols of keys cut short in the duplicon run, as in the figure
 TOK = re.compile(r"\(|\)|,|:[-0-9.eE]+|;|[^(),:;]+")
 log(f"inputs: {[s[0] for s in SRC]}; output {a.out}")
 

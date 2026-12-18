@@ -77,3 +77,5 @@ insets from an older table and is not the source of the paper panel.
 python3 submission/scripts/figures/fix_fig3_sedef_label.py
 
 ```
+
+Fonts: the R figures (Fig. 1b, Fig. 2b,c, Fig. 3a-c, ED1, ED6a,b) are written with the unembedded base-14 Helvetica. After regenerating one, embed its fonts with `gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -dSubsetFonts=true -dCompatibilityLevel=1.6 -dAutoRotatePages=/None -dDownsampleColorImages=false -dDownsampleGrayImages=false -dDownsampleMonoImages=false -dAutoFilterColorImages=false -dAutoFilterGrayImages=false -dColorImageFilter=/FlateEncode -dGrayImageFilter=/FlateEncode -sOutputFile=OUT.pdf IN.pdf` (Nimbus Sans, metric-identical to Helvetica), then check `pdffonts submission/paper.pdf` lists no font with emb "no".
