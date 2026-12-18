@@ -172,7 +172,7 @@ chromosomes, and called a PHR from the telomere inward to the last 5\,kb window 
 five alignments from each of at least two chromosomes, which may include its own, at $\geq 95\%$ identity, bridging up to three windows that did not (Methods).
 Walking inward from each telomere until inter-chromosomal similarity disappears, which happens
 within the 500 kb flank for 14,531 of the 15,641 PHRs,
-we found that PHRs span tens to hundreds of kilobases (median 105 kb, mean 145 kb;
+we found that PHRs span tens to hundreds of kilobases (all 15,641 PHRs, median 105 kb, mean 145 kb;
 Fig.~\ref{fig:fig1}b). The other 1,110 PHRs reach the end of the flank, 718 on the acrocentric
 short arms, 388 on Xp and Yp and 4 on other ends, so their length is a lower bound.
 On 5\,Mb flanks the acrocentric short-arm PHRs reach a median of 4.2\,Mb, 480 of 718 up to the end of the flank, and the Xp and Yp PHRs end at a median of 2.44\,Mb, the PAR1 boundary (Methods).
@@ -329,12 +329,12 @@ community holds the same share of the PHRs of every superpopulation within 1.2 p
 (Supplementary Table~3).
 
 The aggregate conceals how uneven that is. Across the five arm/community blocks the AFR-versus-
-non-African values span $+0.03$ to $+0.23$ (s.d.\ 0.09 over 50 arm $\times$ pair estimates):
+non-African values span $+0.03$ to $+0.23$ (s.d.\ 0.09 over 20 arm $\times$ pair estimates):
 some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C6/chr19q $+0.07$), and others are
 as differentiated as any autosomal region (C8/chr16q $+0.23$, C5/chr6p $+0.18$). The AFR--EUR and
 AFR--SAS values lie above the genome-wide value and AFR--AMR and AFR--EAS below it, but every AFR jackknife interval
 includes the genome-wide value, so we do not read these as differences. Within non-Africa, AMR--EAS and EAS--SAS
-lie below their genome-wide values, and no pair is more differentiated than the genome. The two PAR1 blocks
+lie below their genome-wide values, and no pair has an interval above its genome-wide value (AMR--EUR $+0.04$, interval $-0.04$ to $+0.13$, against $+0.03$). The two PAR1 blocks
 (C15/chrXp and C15/chrYp) do not enter the test: Xp and Yp carry the same sequence, so the
 cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
 does not separate them. Blocks whose arm is more distant from the rest of its community tend to be
@@ -1377,7 +1377,7 @@ HiFi differences), we reassembled the region from the individual's HiFi and ONT 
 Flye) and kept the new sequence only when more HiFi reads and more ONT reads aligned better to it and it
 did not raise the number of assembly 21-mers absent from the individual's Illumina reads (Merqury error
 k-mers). We also fixed two chromosome ends. We replaced the last 63\,kb of the chr9q
-haplotype 2 of PAN011 (grandfather), which repeated the chr1p end of his haplotype 1, with a contig assembled from his HiFi
+haplotype 2 of PAN011 (grandfather), which contained a 62\,kb copy of the chr1p end of his haplotype 1, with a contig assembled from his HiFi
 reads, and we removed a 10\,kb tail without telomeric repeats beyond the telomere of the maternal chr22q
 of PAN027 (mother). Elsewhere we called variants with Parabricks 4.7.1
 DeepVariant and changed the assembly where the Illumina and Element reads of the cell line both called
@@ -1694,14 +1694,14 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=0.96\linewidth]{fig/ExtendedDataFigures/ED_Fig7_duplicon_trees.pdf}
+  \includegraphics[width=0.95\linewidth]{fig/ExtendedDataFigures/ED_Fig7_duplicon_trees.pdf}
   \caption{\textbf{Copy trees of duplicon families shared between chromosome ends.} For each family,
     the neighbor-joining tree of its copies in 16 to 20 sampled haplotypes, of which 9 to 20 carry copies (24 of 27 sampled for the acrocentric short-arm repeat, Methods), topology only with an arbitrary root, with,
     below it, the chromosome arm of each copy in tree order. One block of color per arm means that
     the copies of each end form their own clade, and interleaved colors mean that copies from different
     ends share a clade. Families are sorted by the share of ends that own a clade. The
     acrocentric short-arm repeat and the seven pseudoautosomal families (controls) are drawn last:
-    these copies exchange between non-homologous ends (X and Y, in PAR1 for GTPBP6, PLCXD1, PPP2R3B and SHOX, in PAR2 for AMD1, VAMP7 and WASIR1), and interleave in every case.}
+    these copies exchange between non-homologous ends (PAR1: GTPBP6, PLCXD1, PPP2R3B, SHOX, PAR2: AMD1, VAMP7, WASIR1) and interleave in every case.}
   \label{fig:ed7}
 \end{figure}
 
