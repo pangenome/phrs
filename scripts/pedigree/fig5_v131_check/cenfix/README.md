@@ -13,4 +13,4 @@ Results:
 
 Second round (`cenfix_submit2.sh`, `cenfix_runs.sbatch`, jobs in `jobs2.tsv`): released v1.3.1 paternal scan (own mask `masks/rel131pat.own_cen.bed` from `annot_v131b`) and the two permuted parent-child pairs (same PAN027 queries, so `masks/pat.own_cen.bed` and `masks/mat.own_cen.bed`), roots `rel131_{repro,own}` and `perm_{repro,own}`.
 - Old mask: BED, depth report, depth summary, skip table and runs byte-identical; class winners identical after sorting (`repro2_class_winners_sorted_md5.txt`).
-- Own mask: 13 runs lost, all inside the own mask and the active HOR, none gained, no identity change (`runs_compare2.*`); `margins2/` = margins with both own-mask scans (released chr9q tract 0.3944 -> 0.3520 percentile); `ed6/` = ED6c panel with the own-mask v1.3.2 class winners.
+- Own mask: 13 runs lost, all inside the own mask and the active HOR, none gained, no identity change (`runs_compare2.*`, written by `compare_runs_cenfix.py`, which also writes `runs_compare.*` of the first round); `margins2/` = margins with both own-mask scans (released chr9q tract 0.3944 -> 0.3520 percentile); `ed6/` = ED6c panel with the own-mask v1.3.2 class winners.

@@ -12,6 +12,7 @@ The sections after this one record the checks on release v1.1 that found the two
 | `run_v132.sh`, `make_v132_package.sh` | corrected assemblies of the four individuals and the v1.3.2 release package |
 | `p1/run_p1.sh` (step map `p1/steps.tsv`) | direct-alignment scan of the three transmissions on v1.3.2, runs and statistics |
 | `cenfix/` (README there) | the same scan with the centromere mask taken from each assembly's own cenSat annotation, the released v1.3.1 paternal scan and the permuted parent-child pairs; the runs of the three transmissions are byte-identical to `p1/`, and Extended Data Fig. 6c is `cenfix/ed6/ED7C_paternal_corrected.png` |
+| `check9q.sh` | chr9q end on v1.3.2: the PAN011 haplotype 2 end before and after correction, the PAN027 paternal tract on it, and the former copy of the PAN011 chr1p end |
 | `margins/margins.py`, `margins/plot_margins.R` | genome-wide identity-margin distribution (Methods, Response Figure 2); the paper numbers are in `cenfix/margins2/` |
 
 Coordinates are 1-based. "v1.1" and "v1.3.1" are the two WashU assembly releases; the Fig. 5 calls use v1.1.
@@ -100,7 +101,7 @@ In v1.1 the FastGA chain of `PAN027#2#chr5` (182,149,871 bp) on PAN011 h2_chr5 e
 
 The stop lies between `-f33` and `-f48` (36, 40 and 44 were not run). FastGA drops k-mers with 32 or more target positions at `-f32` (`FastGA.c`, `freq >= FREQ`). That the cause is seed loss in the duplicated subtelomere is inferred, the k-mer counts were not measured. That the missing h2_chr5 candidate produces the chr1p winner is also inferred.
 
-Fig. 5 steps 4-7 are rerun at `-f48` and `-f96` for v1.1, v1.3.1 and the patched PAN011 v1.1 with `fig5_f_submit.sh` (jobs 2871656-2871683, outputs `fig5_f48/` and `fig5_f96/` on the cluster). `fig5_align_f.sbatch` stops when a query contig of at least 10 Mb has an aligned union below 50%. Results are not in yet.
+Fig. 5 steps 4-7 are rerun at `-f48` and `-f96` for v1.1, v1.3.1 and the patched PAN011 v1.1 with `fig5_f_submit.sh` (jobs 2871656-2871683, outputs `fig5_f48/` and `fig5_f96/` on the cluster). `fig5_align_f.sbatch` stops when a query contig of at least 10 Mb has an aligned union below 50%. The jobs completed. The run comparison is in `fig5_f48/runs_check/` on the cluster, and `fig5_f96/` was not written. The v1.3.2 scan of the revision (section above) replaced this v1.1 analysis.
 
 ## Reproduce
 

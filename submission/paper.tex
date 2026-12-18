@@ -176,7 +176,7 @@ we found that PHRs span tens to hundreds of kilobases (median 105 kb, mean 145 k
 Fig.~\ref{fig:fig1}b). The other 1,110 PHRs reach the end of the flank, 718 on the acrocentric
 short arms, 388 on Xp and Yp and 4 on other ends, so their length is a lower bound.
 On 5\,Mb flanks the acrocentric short-arm PHRs reach a median of 4.2\,Mb, 480 of 718 up to the end of the flank, and the Xp and Yp PHRs end at a median of 2.44\,Mb, the PAR1 boundary (Methods).
-Excluding the acrocentric short arms and the pseudoautosomal regions, these PHRs
+In CHM13, excluding the acrocentric short arms and the pseudoautosomal regions, the 31 PHRs
 total 3.51 Mb of subtelomeric sequence, with the median PHR about a third the
 length of PAR2 \cite{sexchrompars_bellott2024}.
 
@@ -938,7 +938,7 @@ We also masked repeats after the alignment, with the RepeatMasker annotation of 
 alignment counts only if it keeps 3\,kb of unmasked sequence, and a window with less than 3\,kb of
 unmasked sequence is skipped. Masking satellites, including TAR1, and interstitial telomeric repeats
 gives 15,620 PHRs on the same 41 arms. Masking transposable elements as well gives 13,946 PHRs on 40
-arms. Of the 1,696 PHRs lost, 1,628 lie on 12q, 13q, 7q and 1q, where transposable elements cover a
+arms (1,696 PHRs lost and one gained, on a chr14p flank). Of the 1,696 PHRs lost, 1,628 lie on 12q, 13q, 7q and 1q, where transposable elements cover a
 median of 61--74\% of the PHR (49\% in the PHRs that remain), and 1,270 of the 1,696 keep no window
 with 3\,kb of unmasked sequence, so the masked call has almost nothing left to test on these ends.
 We rebuilt the pggb graph and the communities on both masked PHR sets. With satellites and
@@ -1172,11 +1172,10 @@ bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
 We asked whether the similarity-contact association survives the properties that could produce it without
 exchange. For each contact dataset we assembled the arm-pair matrix of sequence similarity, of contact, and
-of six covariates per pair, each entered twice, as the pair sum and as the absolute difference between the
-two arms: A/B compartment (mean first eigenvector per arm), Alu and L1 content of the terminal 500 kb
-(RepeatMasker, pooled across twelve individuals because the HG002 annotation could not be used for L1), arm
-type (p or q), median PHR length, chromosome size, and contact propensity (each arm's mean contact with all
-other arms, log-transformed). We report the simple Mantel and the partial Mantel obtained by regressing
+of covariates per pair. A/B compartment (mean first eigenvector per arm) and Alu and L1 content of the terminal 500 kb
+(RepeatMasker, pooled across twelve individuals because the HG002 annotation could not be used for L1) enter as the pair sum and as the absolute difference between the
+two arms, chromosome size (log) as the sum and the absolute difference, and median PHR length (log) and contact propensity (each arm's total contact with all
+other arms, log-transformed) as the sum. Arm type enters as whether both arms are p or both q, and as the number of acrocentric short arms and of X or Y arms in the pair. We report the simple Mantel and the partial Mantel obtained by regressing
 both axes on the covariates and correlating the residuals, with 10,000 label permutations, on 803 pairs
 of 41 arms in each HG002 dataset and 652 pairs of 37 arms in CHM13 Hi-C (arms with contacts).
 

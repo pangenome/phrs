@@ -36,8 +36,8 @@ cd submission
 bash compile.sh
 ```
 
-Redraw a figure from its directory, for example Fig. 4 (Python, matplotlib). It reads its three inputs from
-`/moosefs`, or from a local copy of them named by `FIG5_INPUT_DIR`:
+Redraw a figure from its directory, for example Fig. 4 (Python, matplotlib). It reads its inputs from
+`/moosefs` (`final33_reruns/final/divergence/hprc_het.json`, `final33_reruns/final/divergence/telomere_end_curves.json`, `final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json`), or from a local directory named by `FIG5_INPUT_DIR` that holds these three files and `data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv` under the same names. From these inputs it reproduces the figure and `Source_Data_Fig4.xlsx` of the paper:
 
 ```
 cd paper_prep/figures/fig5_concerted
@@ -136,6 +136,7 @@ sbatch --parsable --dependency=afterok:2926910 -p tux --mem=600G -J phr500final3
 - Inside it, the caller runs with `--window 5000 --step 5000 --max 500000 --min-identity 0.95 --min-output-length 3000 --min-diff-chrs 2 --min-count 5 --min-consecutive-stop 4`.
 - Input: `$P/flank5mb/xpF/pafset_allF001/`, `$P/pggb_final33/keep18794.txt`.
 - Output: `$P/flank5mb/check/out/w500final33.f773342.calls.tsv` (15,641 PHRs) and `.per_window.tsv`.
+- PHR call on 5 Mb flanks (lengths of the acrocentric and Xp/Yp PHRs): `scripts/final33_reruns/full5mb/submit.sh` (runs `shard.sbatch`, `chunk.sbatch`, `merge.sh`).
 - Sensitivity calls (identity, alignment count, repeat masks): `scripts/phr_flank5mb/final33/submit_variants.sh`, `scripts/phr_flank5mb/final33/submit_mask_skip.sh`. Summary numbers: `scripts/phr-detection/phr_call_summary.py`. Alignment-free check: `scripts/phr_flank5mb/kmer_final33/submit.sh` and `scripts/final33_reruns/mash_screen_chm13.sbatch` with `scripts/final33_reruns/mash_screen_summary.py`. TE content of the PHRs lost under repeat masking: `scripts/phr-detection/masked_lost_te_content.py` (output `scripts/phr-detection/masked_lost_te_content.final.txt`). Mash distances between the CHM13 arms and the ten closest arm pairs: `scripts/final33_reruns/mash_chm13_arms.sbatch` (job 2994603, output `scripts/final33_reruns/mash_chm13_arms.partition_impact.txt`).
 
 ### 5. PHR FASTA, pggb graph and odgi similarity
@@ -154,6 +155,7 @@ sbatch --parsable --dependency=afterok:$B -w tux05 -p tux -c 96 --mem=700G -J pg
 - We moved job 2927018 to octopus02 with 48 CPUs before it started (`scontrol update`), so it ran there.
 - Input: `$P/flank5mb/check/out/w500final33.f773342.calls.tsv`.
 - Output: `$P/pggb_final33/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz`, `$P/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz`.
+- PHRs in the main graph component (15,191 of 15,641): `scripts/final33_reruns/odgi_maincomp.sbatch`.
 
 ### 6. Arm-level and sequence-level communities and the 1,000-seed scan
 
@@ -188,7 +190,7 @@ cd scripts/cladistics/jaccard_boot; Rscript jaccard_boot_trees.R arm_boot.tsv.gz
 
 - What it does: computes allelic and paralogous divergence per arm pair and per distance bin from the 18,794 PAFs, classifies communities into exchange regimes (Extended Data Table 2) and correlates telomere length with the divergence ratio.
 - Scripts: `scripts/final33_reruns/div.sbatch` (runs `scripts/ci/hprc_heterolog_divergence.py` and `scripts/ci/telomere_end_ratio_curves.py`), `scripts/community_rerun/community_tiers.py`, `scripts/ci/telomere_length_by_end.py`, `scripts/final33_reruns/final33_numbers.py`. The repository copies of `scripts/final33_reruns/finish.sbatch` and `scripts/final33_reruns/agg.sbatch` were edited after the final runs (partition file name).
-- Commands (from `$R = /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns`, job 2985171, then the tier and telomere steps inside `finish.sbatch`, job 2985195):
+- Commands (from `$R = /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns`, job 2985171, then the tier and telomere steps inside `finish.sbatch`, job 2985195, which Slurm marks FAILED because its last step, a comparison with the regression run, found differences after the outputs below were written):
 
 ```
 sbatch --parsable -D /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/div.final.%j.log scripts/div.sbatch final /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence
@@ -198,6 +200,7 @@ python3 $R/scripts/telomere_length_by_end.py --telo-dir /moosefs/pangenomes/HPRC
 
 - Input: the 18,794 PAFs of step 3.
 - Output: `$R/final/divergence/hprc_het.json`, `$R/final/divergence/telomere_end_curves.json`, `$R/report/tiers.final.tsv`, `$R/final/telo/telomere_length_by_end.tsv`.
+- Promoter of telomeric repeat-containing RNA at chromosome tips: `scripts/ci/terra_tip.sbatch` (runs `scripts/ci/terra_tip_composition.py`, summary `scripts/ci/terra_tip_summary.py`, outputs `scripts/ci/terra_tip_summary.tsv` and `scripts/ci/terra_tip_tss.tsv`) and `scripts/ci/terra_alignability.py`.
 
 ### 9. Duplicon copy trees and gene conversion
 
@@ -214,6 +217,7 @@ sbatch --parsable -D /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs --de
 
 - Input: the window FASTA and PAFs of steps 2 and 3, `$P/pggb_final33/remove33.txt`.
 - Output: `$R/dup_scipy/final/duplicon_monophyly_pangenome.json`, `$R/gcall/final/summary.txt`, `$R/final/conversion/agg/`.
+- Sister-clade control on flank copies (124 family-arm combinations): `scripts/cladistics/flank_sister_control.sbatch` (runs `flank_sister_control.py`, output `scripts/cladistics/flank_sister_control.final.tsv`).
 
 ### 10. Gene-ontology enrichment and the matched-duplication control
 
@@ -227,6 +231,7 @@ sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_fina
 
 - Input: `data/chm13.phrs.final.bed`, `paper_prep/_brainstorming/matched_sd_control/final33/chm13_msd_cen_c0.25.pairs.tsv`.
 - Output: `$P/matched_sd/ontology_final/out.2973591/`, compact copies in `paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/`.
+- Enrichment with each gene family counted once (none of the 211 terms): `scripts/ci/m9_family_collapsed.sbatch` (runs `m9_family_collapsed.py`, log `scripts/ci/m9_family_collapsed.log`).
 
 ### 11. Hi-C, Pore-C and CiFi contact tests and the read-placement simulation
 
@@ -244,6 +249,7 @@ bash run_simchain.sh fin /home/guarracino/simrerun_src_20261206
 ```
 
 - Input: the odgi similarity table, `$P/pggb_final33/communities/arm.dist_matrix.tsv`, the HG002 and CHM13 contact maps under `$P/HiC/` (HiC-Pro 3.0.0, pairtools and cooler, built before the revision).
+- Jobs 2953894 and 2953895 ran with the March partition (`SEQ_COMMS=$P/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv`), which differs from the 754-seed partition in C3 and C8. The community statistics of the paper on the 754-seed partition come from `scripts/community_rerun/freq754/bw_run.sh` (output `$P/pggb_final33/freq754/bw_freq754.tsv`) and from `scripts/hic/bw_mantel_pairsets.py` (B/W and Mantel on pairs of different chromosomes, output `scripts/hic/bw_mantel_pairsets.tsv`).
 - Output: `$P/pggb_final33/cascade/`, `$P/pggb_final33/cascade_flank/`, `$P/pggb_final33/freq754/bw_freq754.tsv`, `$P/simhic_final33/`, `$P/matched_sd/final33/out`, compact copies in `data/final33/`.
 
 ### 12. Mouse meiotic Hi-C
@@ -263,7 +269,7 @@ sbatch --parsable --export=ALL,MINSAT=0.5 --dependency=afterok:2982181 $P/mouse_
 - Input: `$P/mouse_T2T/subtelo_1Mb/`, the mouse pggb similarity table, the stage-resolved Hi-C maps.
 - Output: `$P/mouse_T2T/satmask/`, `scripts/mouse/satmask/mantel_all_summary.tsv`.
 - Contact ranks of the three arm pairs that still share sequence after masking: `scripts/mouse/satmask/sharing_pair_ranks.py` (output `scripts/mouse/satmask/sharing_pair_ranks.tsv`).
-- Both mates of the Hi-C run SRR12376887 regenerated from the validated SRA file, because the `_2` file on moosefs is damaged: `scripts/mouse/redump_SRR12376887_pairs.sbatch` (job 2994613, new directory `/moosefs/guarracino/HPRCv2/data/mouse_T2T/hic/sra_redump_2026-12-18/`).
+- Both mates of the Hi-C run SRR12376887 are being regenerated (job running on 2026-12-18) from the validated SRA file, because the `_2` file on moosefs is damaged: `scripts/mouse/redump_SRR12376887_pairs.sbatch` (job 2994613, new directory `/moosefs/guarracino/HPRCv2/data/mouse_T2T/hic/sra_redump_2026-12-18/`).
 
 ### 13. Population differentiation
 

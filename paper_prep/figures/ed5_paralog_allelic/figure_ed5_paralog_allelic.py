@@ -39,8 +39,8 @@ PLAIN = FuncFormatter(lambda v, _: f"{v:g}")  # log axes labelled 0.001, 1, 10, 
 def plain(axis):
     axis.set_major_formatter(PLAIN); axis.set_minor_formatter(NullFormatter())
 
-K15 = os.environ.get("ED5_K15", "/moosefs/guarracino/HPRCv2/PHR_III/similarity/"
-                     "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
+K15 = os.environ.get("ED5_K15", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))  # 754-seed partition
 C_ALLELE = "#4c72b0"
 C_IN = "#D95F02"
 C_OUT = "#757575"
@@ -74,7 +74,7 @@ def median_of(points):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json",
-                    default="/moosefs/erikg/phrs_tmp/hprc_het_final.json",
+                    default="/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/hprc_het.json",  # final set (the submission used /moosefs/erikg/phrs_tmp/hprc_het_final.json)
                     help="cohort run of scripts/ci/hprc_heterolog_divergence.py (see sources.tsv)")
     ap.add_argument("--out", default="figure_ed5_paralog_allelic")
     a = ap.parse_args()

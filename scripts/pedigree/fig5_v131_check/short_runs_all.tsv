@@ -1,0 +1,16 @@
+run	person	source
+SRR38217240	PAN010	element_cell
+SRR37825918	PAN010	illumina_blood
+SRR37825924	PAN010	illumina_cell
+SRR37825925	PAN010	illumina_cell
+SRR38217239	PAN011	element_cell
+SRR37825917	PAN011	illumina_blood
+SRR37825921	PAN011	illumina_cell
+SRR37825922	PAN011	illumina_cell
+SRR38217238	PAN027	element_cell
+SRR37825915	PAN027	illumina_blood
+SRR37825916	PAN027	illumina_blood
+SRR37825920	PAN027	illumina_cell
+SRR38217237	PAN028	element_cell
+SRR37825923	PAN028	illumina_blood
+SRR37825919	PAN028	illumina_cell

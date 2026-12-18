@@ -28,8 +28,8 @@ FS_TICK, FS_TITLE, FS_NOTE, FS_VAL = 13, 16, 12, 11
 
 # FIG5_INPUT_DIR: a local copy of the three inputs below (same file names), when /moosefs is not mounted
 IN = os.environ.get("FIG5_INPUT_DIR")
-HET = os.path.join(IN, "hprc_het_final.json") if IN else "/moosefs/erikg/phrs_tmp/hprc_het_final.json"
-CUR = os.path.join(IN, "telomere_end_curves.json") if IN else "/moosefs/erikg/phrs_tmp/telomere_end_curves.json"
+HET = os.path.join(IN, "hprc_het.json") if IN else "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/hprc_het.json"  # final set (the submission used /moosefs/erikg/phrs_tmp/hprc_het_final.json)
+CUR = os.path.join(IN, "telomere_end_curves.json") if IN else "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/telomere_end_curves.json"  # final set
 K15 = (os.path.join(IN, "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv") if IN else
        os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))  # 754-seed partition
 HERE = os.path.dirname(os.path.abspath(__file__))

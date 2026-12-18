@@ -27,7 +27,7 @@ def plain(*axes):
     for z in axes: z.set_major_formatter(PLAIN); z.set_minor_formatter(NullFormatter())
 
 import os
-J = os.environ.get("ED6_JSON", "/moosefs/erikg/phrs_tmp/telomere_end_curves.json")  # final set: final33_reruns/final/divergence/telomere_end_curves.json
+J = os.environ.get("ED6_JSON", "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/telomere_end_curves.json")  # final set (the submission used /moosefs/erikg/phrs_tmp/telomere_end_curves.json)
 K15 = os.environ.get("ED6_K15", os.path.join(os.path.dirname(os.path.abspath(__file__)),
                      "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))  # 754-seed partition
 MASK = 6.0
