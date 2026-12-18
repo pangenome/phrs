@@ -1,0 +1,6 @@
+block	afr_vs_nonafr_fst	mean_arm_jaccard_distance_to_community
+C1/chr4_qarm	0.1813	0.4138
+C5/chr6_parm	0.3105	0.6209
+C6/chr19_qarm	0.0379	0.4020
+C6/chr22_qarm	0.0315	0.4005
+C8/chr16_qarm	0.1180	0.5594

@@ -79,5 +79,6 @@ Status key: `answered` / `partial` / `not addressed` / `disputed` / `n/a`.
 
 ## Cross-check before sending anything
 
-`python3 scripts/ci/audit_response_numbers.py` verifies every number quoted in the
-response documents against its source artifact. Run it after any edit here.
+`python3 scripts/ci/audit_response_numbers.py` computes the numbers of six groups (F_ST, module
+architecture, clade support, arm type, mouse Mantel, v1.3.2 record count) from their source tables
+and checks the phrases that quote them in the paper and the letter. Run it after any edit here.

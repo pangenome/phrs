@@ -1,0 +1,11 @@
+superpop_pair	subtelo_fst	jk95_lo	jk95_hi	genomewide_hprcv2_hudson_fst	ratio_hprcv2	baseline_in_subtelo_ci	subtelo_uncorrected_fst	uncorrected_jk95_lo	uncorrected_jk95_hi	genomewide_hprcv2_uncorrected_fst	ratio_hprcv2_uncorrected	uncorrected_baseline_in_ci	published_fst	ratio_published	n_blocks
+AFR-AMR	+0.1503	-0.0657	+0.3662	0.1075	1.398	yes	+0.1009	-0.0306	+0.2323	0.0830	1.215	yes	0.071	2.117	5
+AFR-EAS	+0.1724	-0.0456	+0.3904	0.1483	1.163	yes	+0.1199	-0.0067	+0.2465	0.1057	1.134	yes	0.144	1.197	5
+AFR-EUR	+0.1404	-0.1239	+0.4047	0.1236	1.136	yes	+0.1048	-0.0436	+0.2532	0.1117	0.939	yes	0.150	0.936	5
+AFR-SAS	+0.1727	-0.0093	+0.3548	0.1137	1.519	yes	+0.1230	+0.0329	+0.2130	0.0958	1.284	yes	0.110	1.570	5
+AMR-EAS	+0.0272	-0.0165	+0.0710	0.0650	0.419	yes	+0.0127	-0.0141	+0.0395	0.0362	0.351	yes	0.045	0.604	5
+AMR-EUR	+0.0186	-0.0345	+0.0717	0.0273	0.681	yes	+0.0132	-0.0186	+0.0450	0.0262	0.503	yes	0.041	0.454	5
+AMR-SAS	+0.0277	-0.0167	+0.0720	0.0323	0.857	yes	+0.0227	-0.0101	+0.0555	0.0244	0.930	yes	0.046	0.602	5
+EAS-EUR	+0.0062	-0.0316	+0.0440	0.0978	0.063	no	-0.0075	-0.0505	+0.0355	0.0499	-0.150	no	0.107	0.058	5
+EAS-SAS	+0.0104	-0.0367	+0.0574	0.0613	0.170	no	+0.0038	-0.0331	+0.0407	0.0311	0.122	yes	0.067	0.155	5
+EUR-SAS	+0.0216	-0.0805	+0.1237	0.0324	0.666	yes	+0.0183	-0.0282	+0.0647	0.0269	0.679	yes	0.044	0.491	5

@@ -286,7 +286,8 @@ python3 scripts/popgen/genomewide_fst_hprcv2.py combine $P/popgen_final33/fst_hu
 
 - Input: the odgi similarity table, the 754-seed partition, `data/hprcv2.sample_superpopulation.tsv`, `hprc-v2.0-mc-chm13.wave.vcf.gz`.
 - Output: `$P/popgen_final33/affinity.final.freq754_231x.lambda01.tsv`, `$P/popgen_final33/fst_hudson_ratio/freq754_231x.*`, `$P/popgen_final33/fst_hudson_ratio/genomewide_hprcv2.tsv` (subtelomeric F<sub>ST</sub> by the Hudson estimator of Bhatia et al. 2013 and the ratio of sums over the five blocks, as the genome-wide one. `$P/popgen_final33/fst/` holds the earlier run without the sample-size correction and with the mean of the block values, `$P/popgen_final33/fst_hudson/` the Hudson estimator with the mean of the block values).
-- The tables `scripts/ci/fst_per_arm_per_pair.tsv` and `scripts/ci/fst_block_jackknife.tsv` come from an earlier PHR set and are not the final result.
+- `scripts/popgen/fst_final/` holds copies (same md5) of the four final tables that the paper quotes (`freq754_231x.matched_hprcv2.tsv`, `freq754_231x.blocks.tsv`, `freq754_231x.fst_per_arm_per_pair.tsv`, `genomewide_hprcv2.tsv`). `python3 scripts/ci/audit_response_numbers.py` computes each quoted value from them and from the other tables listed in its header, and checks the phrase in `submission/paper.tex` and `response/RESPONSE_LETTER.md` (exit 1 on a mismatch).
+- The tables `scripts/ci/fst_per_arm_per_pair.tsv`, `scripts/ci/fst_block_jackknife.tsv` and `scripts/popgen/matched_fst_d_m6.tsv` come from an earlier PHR set and are not the final result.
 - PCLAI ancestry coverage of the flanks: `scripts/popgen/pclai_flank_coverage.py` (output `scripts/popgen/pclai_flank_coverage.final.txt`).
 
 ### 14. Pedigree

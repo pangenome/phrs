@@ -8,7 +8,7 @@ F_ST table (`scripts/ci/fst_per_arm_per_pair.tsv`) plus the published genome-wid
 baselines, reusing the constants and the block-jackknife from `matched_fst_d_m6.py` so there is
 only one implementation of either.
 
-Output: scripts/popgen/matched_fst_d_m6.tsv (consumed by scripts/ci/audit_response_numbers.py)
+Output: scripts/popgen/matched_fst_d_m6.tsv (earlier PHR set, 10 blocks. The final tables are in scripts/popgen/fst_final/)
 """
 from __future__ import annotations
 import collections, csv, sys
