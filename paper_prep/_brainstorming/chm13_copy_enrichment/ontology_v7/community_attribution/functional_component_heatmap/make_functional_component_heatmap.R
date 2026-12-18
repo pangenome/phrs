@@ -237,7 +237,7 @@ fill_values <- c(
 community_palette <- c(
   C1 = "#2E6FBB", C2 = "#D95F02", C3 = "#1B9E77", C4 = "#7570B3",
   C5 = "#E7298A", C6 = "#66A61E", C7 = "#E6AB02", C8 = "#A6761D",
-  C9 = "#1F78B4", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
+  C9 = "#17BECF", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
   C13 = "#CAB2D6", C14 = "#6A3D9A", C15 = "#B15928",
   NO_SIGNAL_ARM = "#bdbdbd"
 )

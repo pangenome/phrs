@@ -54,8 +54,8 @@ log(f"partner entries ignored as the generator does (not chr1-22/X/Y/M, e.g. chr
 d["n_other"] = [len(p) for p in parts]
 max_other = int(d.n_other.max())
 if max_other <= 5: br, lab = list(range(max_other + 2)), [str(i) for i in range(max_other + 1)]
-elif max_other < 11: br, lab = [0, 1, 2, 3, 4, 5, 10, max_other + 1], ["0", "1", "2", "3", "4", "5", f"6-{max_other}"]
-else: br, lab = [0, 1, 2, 3, 4, 5, 10, 15, np.inf], ["0", "1", "2", "3", "4", "5", "6-10", "11+"]
+elif max_other < 11: br, lab = [0, 1, 2, 3, 4, 5, 10, max_other + 1], ["0", "1", "2", "3", "4", "5-9", f"10-{max_other}"]
+else: br, lab = [0, 1, 2, 3, 4, 5, 10, 15, np.inf], ["0", "1", "2", "3", "4", "5-9", "10-14", "15+"]
 # R cut(right = FALSE, include.lowest = TRUE): [b_i, b_i+1), last interval closed
 bi = np.minimum(np.searchsorted(br, d.n_other, side="right") - 1, len(lab) - 1)
 d["bin"] = [lab[i] for i in bi]

@@ -18,7 +18,7 @@ E = os.environ.get; OUT = E("PSD_OUT", "submission/source_data"); os.makedirs(OU
 REL = E("PSD_REL", "data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
 CORR = E("PSD_CORR", "data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
 RUNS = E("PSD_RUNS", "scripts/pedigree/fig5_v131_check/results/fig5_final/PAN027pat_vs_PAN011_joint.whole_genome_ribbon_runs.tsv")
-print(f"inputs: ED6B released {REL}, corrected {CORR}, window shift {SH}; ED6C {RUNS}; out {OUT}")
+print(f"inputs: ED6b released {REL}, corrected {CORR}, window shift {SH}; ED6c {RUNS}; out {OUT}")
 def save(name, sheets):
     wb = openpyxl.Workbook(); wb.remove(wb.active)
     for k, rows in sheets.items():
@@ -36,4 +36,4 @@ b = [("assemblies", "PAN027_paternal_chr9_start", "PAN027_paternal_chr9_end", "w
 b += win(REL, "released", {"same_chrom"}, int(E("PSD_REL_SHIFT", "0")))
 b += win(CORR, "corrected", {"same_chrom", "interchrom"}, int(E("PSD_CORR_SHIFT", "0")))
 c = [tuple(l.rstrip("\n").split("\t")) for l in open(RUNS)]
-save("Source_Data_ED6", {"ED6B": b, "ED6C": c})
+save("Source_Data_ED6", {"ED6b": b, "ED6c": c})
