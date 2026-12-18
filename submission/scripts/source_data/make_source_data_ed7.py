@@ -66,7 +66,7 @@ fams.sort(key=lambda f: (f[1] in CTRL, -f[0], f[1]))
 nrow = -(-len(fams) // 2)
 log(f"kept {len(fams)} families, drawn in 2 columns of {nrow}")
 wb = openpyxl.Workbook(); ws = wb.active; ws.title = "ED7"; wt = wb.create_sheet("ED7_trees")
-ws.append(["family", "draw order", "tip order (left to right, 0-based)", "copy (haplotype|window|copy)", "chromosome arm (strip colour)"])
+ws.append(["family", "draw order", "tip order (left to right, 0-based)", "copy (haplotype|window|copy)", "chromosome arm (strip color)"])
 wt.append(["draw order", "panel column (1 left, 2 right)", "panel row (top to bottom)", "family", "control (acrocentric or pseudoautosomal)",
            "copies", "arms", "arms whose copies form one clade", "share of arms in one clade", "drawn topology (Newick, no branch lengths, arbitrary root)"])
 n = 0

@@ -88,7 +88,7 @@ g = pd.read_csv(GLOBAL, sep="\t").query("run == 'HG002_porec_20000' and statisti
 log(f"B/W: within {len(w)} pairs mean {w.mean():.10g} (file {int(g.n_within)}, {g.within_mean:.10g}); between {len(bt)} pairs mean {bt.mean():.10g} (file {int(g.n_between)}, {g.between_mean:.10g})")
 log(f"B/W recomputed {bw:.6f} -> {bw:.3f}; file {g.BW:.6f}; caption 0.093. Mann-Whitney U {U} p {p:.4g} (file U {g.U} p {g.p:.4g})")
 check(len(w) == g.n_within and len(bt) == g.n_between and np.isclose(bw, g.BW, rtol=1e-9) and round(bw, 3) == 0.093, "Fig3b B/W matches scripts/hic/bw_mantel_pairsets.tsv and caption")
-b_rows = [["arm-haplotype (rows top to bottom; columns left to right)", "sequence community"] + arms]
+b_rows = [["arm-haplotype (rows top to bottom; columns left to right)", "arm-level community"] + arms]
 b_rows += [[h, c] + list(mo.loc[h]) for h, c in zip(arms, ocomm)]
 b_rows += [[], ["community", "first index (1-based, rows and columns)", "last index", "arm-haplotypes (count)", "members"]]
 b_rows += [[c, s, e, e - s + 1, ";".join(arms[s - 1:e])] for c, s, e in blocks]

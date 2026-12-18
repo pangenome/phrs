@@ -194,7 +194,7 @@ for k, (path, fam) in enumerate(TREES):
     cm = {x: COLS[i] for i, x in enumerate(arms)}
     mono = sum(x["mono_point"] == 1 for x in rec["labels"].values())
     print(f"Fig. 5d {fam}: {n} copies, {len(arms)} arms, {mono} of {len(rec['labels'])} arms in one clade")
-    SD["d"].extend((fam, i, t, a_) for i, (t, a_) in enumerate(zip(tips, arm)))
+    SD["d"].extend(({"ACRO_P_REPEAT": "Acrocentric short-arm repeat"}.get(fam, fam), i, t, a_) for i, (t, a_) in enumerate(zip(tips, arm)))
     ax, axs = fig.add_subplot(td[1, k]), fig.add_subplot(td[2, k])
     for xs, ys in segs: ax.plot(xs, ys, color="#444", lw=0.3)
     axs.bar(range(n), [1] * n, width=1.0, color=[cm[x] for x in arm], linewidth=0)

@@ -6,7 +6,7 @@ ED6 B: the 2 kb windows of panel B (make_fig5_zoom.R, SELF.p chr9 136.13-136.19 
   released assemblies (data/fig5_PAN027pat_vs_PAN011_joint...) and same-chromosome and non-homologous best matches against the
   corrected assemblies (data/fig5_corrected_v11_PAN027pat_vs_PAN011_joint...).
 ED6 C: the drawn non-homologous runs (scripts/pedigree/fig5_v131_check/results/fig5_final/PAN027pat_vs_PAN011_joint.whole_genome_ribbon_runs.tsv);
-  the grey same-chromosome chains come from the corrected class-winner table, which is in data/.
+  the gray same-chromosome chains come from the corrected class-winner table, which is in data/.
 out: submission/source_data/Source_Data_ED6.xlsx
 Environment (defaults = the v1.1 files above): PSD_OUT, PSD_REL, PSD_CORR (class winners), PSD_RUNS (ED6 C runs),
   PSD_SHIFT (bp added to the ED6 B window 136,130,000-136,190,000, e.g. 7731 for v1.3.1 coordinates),

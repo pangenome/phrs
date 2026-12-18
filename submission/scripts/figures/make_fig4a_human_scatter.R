@@ -58,7 +58,7 @@ plot_one <- function(it) {
        main = "",
        cex.lab = 1.56, cex.axis = 1.45)
   grid(col = "#e6e6e6", lwd = 0.7)
-  axis(1, at = c(0, 0.2, 0.4, 0.6, 0.8, 0.9, 1.0), cex.axis = 1.45)
+  axis(1, at = c(0, 0.2, 0.4, 0.6, 0.8, 1.0), cex.axis = 1.45)
   yd <- seq(ceiling(par("usr")[3]), floor(par("usr")[4]))
   axis(2, at = 10^yd, las = 1, cex.axis = 1.45,
        labels = vapply(yd, function(d)

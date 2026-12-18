@@ -47,7 +47,7 @@ nc = pd.read_csv(NC, sep="\t", header=None, names=["node", "community"])
 log(f"read {NC}: {len(nc)} nodes with a community")
 check(nc.community.isin(PAL).all() and nc.node.is_unique, "node-community table: unique nodes, labels C1..C15")
 lay["community"] = lay.node.map(dict(zip(nc.node, nc.community))).fillna("NA")
-log(f"main-component rows without a community (drawn grey, 'no community'): {int((lay.community == 'NA').sum())}")
+log(f"main-component rows without a community (drawn gray, 'no community'): {int((lay.community == 'NA').sum())}")
 # draw order as the generator: NA first, then communities by ascending row count (stable)
 size = lay.community.value_counts()
 lay = lay.assign(_k1=lay.community != "NA", _k2=lay.community.map(size)).sort_values(["_k1", "_k2"], kind="mergesort").reset_index(drop=True)
@@ -76,7 +76,7 @@ nd["anchor"] = nd.anchor.fillna("")
 check(w.notna().all().all() and len(w) * 2 == len(lay), f"{len(w)} nodes, each with both ends in the layout")
 redraw = {"C11": "redrawn on top", "C2": "redrawn on top", "C15": "redrawn on top at 1.8x point size"}
 fig2a = pd.DataFrame({"graph node id": w.index, "community (legend label)": nd.community.replace("NA", "no community").to_numpy(),
-                      "colour (hex; alpha 0.65)": nd.community.map(PAL).to_numpy(),
+                      "color (hex; alpha 0.65)": nd.community.map(PAL).to_numpy(),
                       "x end 1 (odgi layout units, after X/Y swap and 332 deg rotation)": w[("x", 1)].to_numpy(),
                       "y end 1 (odgi layout units)": w[("y", 1)].to_numpy(),
                       "x end 2 (odgi layout units)": w[("x", 2)].to_numpy(), "y end 2 (odgi layout units)": w[("y", 2)].to_numpy(),
@@ -154,7 +154,7 @@ def mat(order):
     return m
 def annot(order):
     return pd.DataFrame({"position (top to bottom = left to right)": range(1, n + 1), "arm label": [lab(a) for a in order],
-                         "arm side (label colour: p red #CC3B38, q blue #1F5EA8)": [a[-1] for a in order],
+                         "arm side (label color: p red #CC3B38, q blue #1F5EA8)": [a[-1] for a in order],
                          "arm-level Leiden community": [comm[a] for a in order], "UPGMA leaf position": [tpos[a] + 1 for a in order]})
 dend = pd.DataFrame({"merge step": range(1, n), "left (R hclust merge: -leaf or step)": [a for a, b in merge],
                      "right": [b for a, b in merge], "left members": [", ".join(lab(x) for x in members(a)) for a, b in merge],
@@ -165,24 +165,24 @@ while i < n:
     j = i
     while j + 1 < n and comm[corder[j + 1]] == comm[corder[i]]: j += 1
     bands.append((comm[corder[i]], i + 1, j + 1, j - i + 1, ", ".join(lab(a) for a in corder[i:j + 1]), PAL[comm[corder[i]]])); i = j + 1
-bands = pd.DataFrame(bands, columns=["community", "first position", "last position", "arms (count)", "arms", "band colour (hex)"])
+bands = pd.DataFrame(bands, columns=["community", "first position", "last position", "arms (count)", "arms", "band color (hex)"])
 
 with pd.ExcelWriter(OUT, engine="openpyxl") as wr:
-    write_blocks(wr, "Fig2a", [(f"Fig. 2A: {len(fig2a)} graph nodes of the main component (component {main}); each node is drawn as two points, one per node end", fig2a, False)])
+    write_blocks(wr, "Fig2a", [(f"Fig. 2a: {len(fig2a)} graph nodes of the main component (component {main}); each node is drawn as two points, one per node end", fig2a, False)])
     H = write_blocks(wr, "Fig2b", [
-        ("Fig. 2B left: arm-level Jaccard similarity, rows and columns in UPGMA (average-linkage) leaf order", mat(tree), True),
-        ("Fig. 2B left: row/column annotation (tree order)", annot(tree), False),
-        ("Fig. 2B left: UPGMA dendrogram drawn beside the rows (R hclust merge table)", dend, False),
-        ("Fig. 2B right: the same matrix ordered by arm-level Leiden community, UPGMA position within community", mat(corder), True),
-        ("Fig. 2B right: row/column annotation (community order)", annot(corder), False),
-        ("Fig. 2B right: community colour bands and outlined diagonal blocks", bands, False)])
+        ("Fig. 2b left: arm-level Jaccard similarity, rows and columns in UPGMA (average-linkage) leaf order", mat(tree), True),
+        ("Fig. 2b left: row/column annotation (tree order)", annot(tree), False),
+        ("Fig. 2b left: UPGMA dendrogram drawn beside the rows (R hclust merge table)", dend, False),
+        ("Fig. 2b right: the same matrix ordered by arm-level Leiden community, UPGMA position within community", mat(corder), True),
+        ("Fig. 2b right: row/column annotation (community order)", annot(corder), False),
+        ("Fig. 2b right: community color bands and outlined diagonal blocks", bands, False)])
 log(f"wrote {OUT}")
 
 # ---------------- verification, read back from the sheets ----------------
 a = pd.read_excel(OUT, sheet_name="Fig2a", skiprows=1)
 cs = sorted(set(a.iloc[:, 1]) - {"no community"}, key=lambda c: int(c[1:]))
 log(f"verify Fig2a from sheet: {len(a)} nodes, {2 * len(a)} drawn points (generator log: 729412 rows, component 7); "
-    f"{len(cs)} communities coloured (caption/legend 15): {', '.join(cs)}; no-community nodes {int((a.iloc[:, 1] == 'no community').sum())}; "
+    f"{len(cs)} communities colored (caption/legend 15): {', '.join(cs)}; no-community nodes {int((a.iloc[:, 1] == 'no community').sum())}; "
     f"rows {len(a) + 2} < Excel limit 1,048,576")
 Rlog = {"C1": (119539, 173676), "C11": (105983, 209184), "C2": (161253, 158156), "C14": (41508, 124265), "C7": (162226, 205160), "C15": (72999, 116375)}
 for c, labl, node, at, _ in anchors:
