@@ -1,0 +1,2 @@
+n_pairs	n_within	n_between	median_within	median_between	difference	n_strata	n_mixed_strata	n_perm	p_one_sided_stratified
+632	50	582	0.2085	0.0180	0.1905	22	11	10000	0.0980

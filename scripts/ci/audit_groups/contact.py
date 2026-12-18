@@ -80,6 +80,11 @@ def run(A):
     # ---------------------------------------------------------------- B/W and Mantel on the pair sets (scripts/hic/bw_mantel_pairsets.tsv)
     BWT = "scripts/hic/bw_mantel_pairsets.tsv"; T = A.tsv(BWT)
     bw = {(r["run"], r["partition"], r["pairs"]): r for r in T if r["statistic"] == "BW"}; mt = {(r["run"], r["pairs"]): r for r in T if r["statistic"] == "mantel"}
+    b4 = lambda run, ps: float(bw[(run, "freq754", ps)]["BW"]); fA, pA, fI, pI = b4("flank_HG002_hic_20000", "all"), b4("HG002_hic_20000", "all"), b4("flank_HG002_hic_20000", "inter"), b4("HG002_hic_20000", "inter")
+    fact("the submitted Hi-C B/W values are reproduced by the run partition with all pairs (0.0013 and 0.028)", (f"{float(bw[('flank_HG002_hic_20000', 'run', 'all')]['BW']):.4f}", f"{float(bw[('HG002_hic_20000', 'run', 'all')]['BW']):.3f}") == ("0.0013", "0.028"), BWT)
+    need(L, f"On the final PHR set with the final partition, all pairs give {fA:.4f} and {pA:.4f}, and without the {int(float(bw[('HG002_hic_20000', 'freq754', 'inter')]['n_dropped_same_chrom']))} pairs {fI:.4f} and {pI:.4f}, so leaving out these pairs, as the definition says, raises the flank value {fI / fA:.0f}-fold and the PHR value {pI / pA:.0f}-fold", BWT)
+    ra = bw[("HG002_hic_20000", "run", "all")]; npair = int(float(ra["n_within"]) + float(ra["n_between"]))
+    need(L, f"The submitted values, {float(bw[('flank_HG002_hic_20000', 'run', 'all')]['BW']):.4f} for flanks and {float(ra['BW']):.3f} for PHR windows, are HG002 Hi-C at {kb(RES20)} kb over all {npair:,} pairs of the {A.grab(BWT.replace('.tsv', '.log'), r'flank_HG002_hic_20000: \S+ (\d+) haplotype arms', int)} PHR sequences, including the {int(float(bw[('HG002_hic_20000', 'freq754', 'inter')]['n_dropped_same_chrom']))} pairs on the same chromosome", BWT + " + " + BWT.replace(".tsv", ".log"))
     NPERM = A.grab("scripts/hic/bw_mantel_pairsets.log", r"(\d+) permutations", int); PB = f"10^{round(math.log10(1 / NPERM))}"
     for k, nm in (("HG002_hic_50000", "hg002_hic_50000"), ("HG002_hic_20000", "hg002_hic_20000"), ("HG002_porec_50000", "hg002_porec_50000"), ("HG002_porec_20000", "hg002_porec_20000"),
                   ("CHM13_hic_50000", "chm13_hic_50000"), ("HG002_cifi_50000", "hg002_cifi_50000"), ("flank_HG002_hic_50000", "flank_HG002_hic_50000"), ("flank_CHM13_hic_50000", "flank_CHM13_hic_50000"),
@@ -108,7 +113,7 @@ def run(A):
     fact("the gap between PHR windows and flanks widens as bins get finer in both genomes", all(g[0] > g[1] > g[2] for g in (gap(ph, fl), gap(pc_, fc))), BWT)
     need(P, f"On it the PHR windows exceed the flanks in both genomes at each of the {W[len(rs)]} resolutions tested, and the gap widens as bins get finer ({kb(rs[0])} kb: {mv(ph[rs[0]]):.3f} against {mv(fl[rs[0]]):.3f} in HG002, {mv(pc_[rs[0]]):.3f} against {mv(fc[rs[0]]):.3f} in CHM13).", BWT)
     FK = A.grab("scripts/community_rerun/graph_flank_stats.sbatch", r'EXTRA="--flanking-kb (\d+)"', int)
-    both(f"The {FK} kb immediately centromere-ward of each PHR carries no shared paralogous sequence and is uniquely mappable", "scripts/community_rerun/graph_flank_stats.sbatch")
+    both(f"The {FK} kb immediately centromere-ward of each PHR lies outside it", "scripts/community_rerun/graph_flank_stats.sbatch")
     # letter minor point 7 and referee 3 major point 4
     m3 = lambda run, pairs: bwv(run, pairs)
     sub = float(gt("data/hg002_porec_global_test_20000bp.tsv")["within_vs_between"]["between_mean"]) / float(gt("data/hg002_porec_global_test_20000bp.tsv")["within_vs_between"]["within_mean"])
@@ -211,6 +216,20 @@ def run(A):
     pu = lambda k: f"{mu[k]['n_arms']} arms, {mu[k]['n_pairs']} pairs, p = {mu[k]['p_perm']}"
     need(L, f"the arm-level Mantel ρ is {float(mu['HG002_HiC']['rho']):.3f} in HG002 Hi-C ({pu('HG002_HiC')}) against {float(ma['HG002_HiC']['rho']):.3f} with all bins of the same arms, {float(mu['CHM13_HiC']['rho']):.3f} in CHM13 Hi-C ({pu('CHM13_HiC')}) against {float(ma['CHM13_HiC']['rho']):.3f}, and {float(mu['HG002_PoreC']['rho']):.3f} in Pore-C ({mu['HG002_PoreC']['n_arms']} arms with contacts, {mu['HG002_PoreC']['n_pairs']} pairs, p = {mu['HG002_PoreC']['p_perm']}) against {float(ma['HG002_PoreC']['rho']):.3f} with all bins of the {ma['HG002_PoreC']['n_arms']} HG002 arms, and CiFi keeps contacts on only {mu['HG002_CiFi']['n_arms']} arms.", f"{U}mantel.t0.05.unique.tsv, {U}mantel.t0.05.allsame.tsv")
     need(L, f"removes {round(100 * (1 - uc / tc)):d} to {rd(100 * (1 - uh / th), 0)}% of the PHR sequence", f"{U}*.regions.tsv")
+    def ufrac(s, kind):  # uniquely mappable bp of the flank or PHR intervals of one genome, overall and by arm class (bins of the 5% rule)
+        ub = {(r["chrom"], int(r["bin_start"]) // UR) for r in A.tsv(U + f"{s}.t0.05.bins.tsv.xz") if r["unique"] == "1"}; t = {}
+        for l in A.raw(U + f"{s}_{kind}.bed").splitlines():
+            c, a, b, n = l.split()[:4]; a, b = int(a), int(b); r = re.sub(r"_(MATERNAL|PATERNAL)", "", n).replace("_", "")
+            g = "acro" if r in ACRO else "sex" if r[3] in "XY" else "other"; u = sum(max(0, min(b, (k + 1) * UR) - max(a, k * UR)) for k in range(a // UR, (b - 1) // UR + 1) if (c, k) in ub)
+            for key in ("all", g): x = t.setdefault(key, [0, 0]); x[0] += b - a; x[1] += u
+        return {k: v[1] / v[0] for k, v in t.items()}
+    fh, fc, ph_, pcm = ufrac("hg002", "flank"), ufrac("chm13", "flank"), ufrac("hg002", "phr"), ufrac("chm13", "phr"); fsrc = f"{U}*.t0.05.bins.tsv.xz, {U}*_flank.bed, {U}*_phr.bed"
+    fact("the PHR intervals and the unique-bin rule reproduce the PHR fractions of the regions tables", (pc(ph_["all"]), pc(pcm["all"])) == (pc(uh / th), pc(uc / tc)), fsrc)
+    fact("outside the acrocentric short arms and the sex chromosomes the two genomes give the same flank fraction at one decimal, and the acrocentric flanks have none", pc(fh["other"]) == pc(fc["other"]) and fh["acro"] == fc["acro"] == 0, fsrc)
+    for d in (P, L):
+        need(d, f"{pc(fh['all'])}% of this flank sequence in HG002 and {pc(fc['all'])}% in CHM13 is uniquely mappable ({pc(fh['other'])}% in both outside the acrocentric short arms and the sex chromosomes, none on the acrocentric short arms)", fsrc)
+    need(P, f"against {pc(ph_['all'])}% and {pc(pcm['all'])}% of the PHR sequence, so the flank provides the control", fsrc)
+    need(P, f"Restricted to the {kb(UR)} kb bins that the simulation marks as uniquely mappable, which keep {pc(uh / th)}% of the PHR sequence in HG002 and {pc(uc / tc)}% in CHM13, the association remains in HG002 Hi-C (ρ={float(mu['HG002_HiC']['rho']):.3f}, {mu['HG002_HiC']['n_pairs']} arm pairs, p={mu['HG002_HiC']['p_perm']}) but not in CHM13 Hi-C ({float(mu['CHM13_HiC']['rho']):.3f}, p={mu['CHM13_HiC']['p_perm']}) or HG002 Pore-C ({float(mu['HG002_PoreC']['rho']):.3f}, p={mu['HG002_PoreC']['p_perm']})", srcu)
 
     # ---------------------------------------------------------------- partial Mantel (Results and Methods)
     AT = A.raw(S + "armcov5/armcov_rep.inter.txt"); asrc = S + "armcov5/armcov_rep.inter.txt"

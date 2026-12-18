@@ -1,0 +1,5 @@
+[2026-10-17T01:48:35+00:00] V=v11 query PAN027#2#chr5:182052001-182080000 28000 bp; own PAN011#2#chr5:181500001-181932123; donor PAN011#2#chr1:1-400000
+[2026-10-17T01:48:35+00:00] own alignments 1: 0-28000(+) id=0.99996; 
+[2026-10-17T01:48:35+00:00] don alignments 1: 0-28000(-) id=0.99276; 
+v11	covered_by_both=28000	query_like_own=48	query_like_donor=1	neither=0
+[2026-10-17T01:48:35+00:00] done

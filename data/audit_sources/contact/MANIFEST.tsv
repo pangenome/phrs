@@ -61,3 +61,9 @@ paper_prep/_brainstorming/matched_sd_control/final33/chm13_msd_cen_c0.25.pairs.t
 data/all-vs-all.1Mb.p95.id95.len.final33.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500final33.f773342.calls.tsv	3d02045876edcb9d1115eda5a22af8f7	repository file read in place, md5 equal to the cluster file
 data/chm13v2.0_cytobands_allchrs.bed	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/armcov_scripts/chm13v2.0_cytobands_allchrs.bed	1db3de2e0d386c289e90b9cb1a36fbfd	repository file read in place, md5 equal to the cluster file
 scripts/hic/contact_controls_r3m3.py	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/armcov_scripts/contact_controls_r3m3.py	0564fa0363aedce4ed3cf83279b3180a	repository file read in place, md5 equal to the cluster file
+uniqbins5/hg002.t0.05.bins.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/uniqbins5/hg002.t0.05.bins.tsv	bf453c68201e8101b8d5e7856bec7eaa	cat, xz -9e
+uniqbins5/chm13.t0.05.bins.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/uniqbins5/chm13.t0.05.bins.tsv	0081d3a09531d28543af04192f45f01e	cat, xz -9e
+uniqbins5/hg002_flank.bed	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/hg002_flank.bed	63bd15586000c4a61e868e5b6c168264	cat
+uniqbins5/chm13_flank.bed	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/chm13_flank.bed	62d8f3985ac35e611ee07990777bc5a2	cat
+uniqbins5/hg002_phr.bed	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/hg002_phr.bed	fe2a9bda0a4723c85b3b4523c153a18e	cat
+uniqbins5/chm13_phr.bed	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/chm13_phr.bed	751de352b2b921dde5bc50d812e025fd	cat

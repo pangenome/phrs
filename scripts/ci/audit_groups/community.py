@@ -160,7 +160,7 @@ def run(A):
     f2 = lambda ks, c, fmt: (fmt.format(min(float(mt[k][c]) for k in ks)), fmt.format(max(float(mt[k][c]) for k in ks))); nn, gn = f2(non, "subtelo_fst", "{:+.2f}"), f2(non, "genomewide_hprcv2_hudson_fst", "{:.2f}")
     need(L, f"Within non-Africa the subtelomeric values are {nn[0]} to {nn[1]}, against {gn[0]} to {gn[1]} genome-wide", F + "freq754_231x.matched_hprcv2.tsv")
     nblk = {int(r["n_blocks"]) for r in mt.values()}; fact("one block count, as many as the rows of the block table", nblk == {nb}, F + "freq754_231x.matched_hprcv2.tsv")
-    need(N, f"restricted to the {W[nb]} arm/community blocks that carry the signal, and summarized per pair as the ratio of the sums of the numerators and denominators over the {W[nb]} blocks", F + "freq754_231x.blocks.tsv")
+    need(N, f"We summarized each pair as the ratio of the sums of the numerators and denominators over the {W[nb]} blocks", F + "freq754_231x.blocks.tsv")
     need(N, f"with a delete-one-block jackknife over arms giving a {A.lit(CI, E[4])}% interval (estimate \\pm the {100 - (100 - CI) / 2:g}% quantile of Student's t with {nb - 1} degrees of freedom times the jackknife standard error)", F + "freq754_231x.blocks.tsv")
     # ---- PCLAI coverage of the flanks
     PC = "scripts/popgen/pclai_flank_coverage.final.txt"; gp = lambda rx, cast=str: A.grab(PC, rx, cast); noarm = gp(r"arms without any call: (\d+) \[", int); nofl = gp(r"arms without any call: \d+ \[.*\] \((\d+) flanks\)", int)

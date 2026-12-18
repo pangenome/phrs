@@ -1,0 +1,43 @@
+2026-12-18 17:16:53 CET inputs: affinity /tmp/claude-1000/s/774553570830/scratchpad/fst8/affinity.final.freq754_231x.lambda01.tsv, labels data/hprcv2.sample_superpopulation.tsv, arm distances data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv, seed 20261208, out /tmp/claude-1000/s/774553570830/scratchpad/fst8/new2/freq754_231x
+2026-12-18 17:16:53 CET 14211 sequences, 2017 cross-arm, 38 community/arm blocks
+2026-12-18 17:16:53 CET   not tested C11 chr1_parm: n 433, cross 1, self 432
+2026-12-18 17:16:53 CET   not tested C11 chr5_qarm: n 440, cross 0, self 440
+2026-12-18 17:16:53 CET   not tested C11 chr8_parm: n 455, cross 0, self 455
+2026-12-18 17:16:53 CET   not tested C12 chr20_parm: n 450, cross 0, self 450
+2026-12-18 17:16:53 CET   not tested C12 chr2_qarm: n 448, cross 1, self 447
+2026-12-18 17:16:53 CET   not tested C14 chrX_qarm: n 327, cross 327, self 0
+2026-12-18 17:16:53 CET   not tested C14 chrY_qarm: n 101, cross 0, self 101
+2026-12-18 17:16:53 CET   not tested C2 chr10_parm: n 439, cross 0, self 439
+2026-12-18 17:16:53 CET   not tested C2 chr18_parm: n 443, cross 0, self 443
+2026-12-18 17:16:53 CET   not tested C3 chr15_qarm: n 446, cross 0, self 446
+2026-12-18 17:16:53 CET   not tested C3 chr19_parm: n 430, cross 1, self 429
+2026-12-18 17:16:53 CET   not tested C3 chr3_qarm: n 432, cross 0, self 432
+2026-12-18 17:16:53 CET   not tested C4 chr12_qarm: n 446, cross 1, self 445
+2026-12-18 17:16:53 CET   not tested C4 chr7_qarm: n 442, cross 0, self 442
+2026-12-18 17:16:53 CET   not tested C5 chr12_parm: n 451, cross 0, self 451
+2026-12-18 17:16:53 CET   not tested C5 chr20_qarm: n 407, cross 0, self 407
+2026-12-18 17:16:53 CET   not tested C5 chr9_parm: n 445, cross 1, self 444
+2026-12-18 17:16:53 CET   not tested C6 chr17_qarm: n 447, cross 0, self 447
+2026-12-18 17:16:53 CET   not tested C6 chr1_qarm: n 441, cross 0, self 441
+2026-12-18 17:16:53 CET   not tested C6 chr21_qarm: n 445, cross 0, self 445
+2026-12-18 17:16:53 CET   not tested C8 chr7_parm: n 435, cross 0, self 435
+2026-12-18 17:16:53 CET   not tested C8 chr9_qarm: n 447, cross 0, self 447
+2026-12-18 17:16:53 CET R version 4.4.3 (2025-02-28)
+2026-12-18 17:16:53 CET 16 blocks tested, 5 with BH < 0.05: C1/chr4_qarm, C5/chr6_parm, C6/chr19_qarm, C6/chr22_qarm, C8/chr16_qarm
+2026-12-18 17:16:53 CET AFR-AMR Hudson F_ST +0.1503 [-0.0657, +0.3662] published genome-wide 0.071 ratio 2.116; uncorrected +0.1009 [-0.0306, +0.2323] (5 blocks)
+2026-12-18 17:16:53 CET AFR-EAS Hudson F_ST +0.1724 [-0.0456, +0.3904] published genome-wide 0.144 ratio 1.197; uncorrected +0.1199 [-0.0067, +0.2465] (5 blocks)
+2026-12-18 17:16:53 CET AFR-EUR Hudson F_ST +0.1404 [-0.1239, +0.4047] published genome-wide 0.150 ratio 0.936; uncorrected +0.1048 [-0.0436, +0.2532] (5 blocks)
+2026-12-18 17:16:53 CET AFR-SAS Hudson F_ST +0.1727 [-0.0093, +0.3548] published genome-wide 0.110 ratio 1.570; uncorrected +0.1230 [+0.0329, +0.2130] (5 blocks)
+2026-12-18 17:16:53 CET AMR-EAS Hudson F_ST +0.0272 [-0.0165, +0.0710] published genome-wide 0.045 ratio 0.605; uncorrected +0.0127 [-0.0141, +0.0395] (5 blocks)
+2026-12-18 17:16:53 CET AMR-EUR Hudson F_ST +0.0186 [-0.0345, +0.0717] published genome-wide 0.041 ratio 0.454; uncorrected +0.0132 [-0.0186, +0.0450] (5 blocks)
+2026-12-18 17:16:53 CET AMR-SAS Hudson F_ST +0.0277 [-0.0167, +0.0720] published genome-wide 0.046 ratio 0.602; uncorrected +0.0227 [-0.0101, +0.0555] (5 blocks)
+2026-12-18 17:16:53 CET EAS-EUR Hudson F_ST +0.0062 [-0.0316, +0.0440] published genome-wide 0.107 ratio 0.058; uncorrected -0.0075 [-0.0505, +0.0355] (5 blocks)
+2026-12-18 17:16:53 CET EAS-SAS Hudson F_ST +0.0104 [-0.0367, +0.0574] published genome-wide 0.067 ratio 0.155; uncorrected +0.0038 [-0.0331, +0.0407] (5 blocks)
+2026-12-18 17:16:53 CET EUR-SAS Hudson F_ST +0.0216 [-0.0805, +0.1237] published genome-wide 0.044 ratio 0.491; uncorrected +0.0183 [-0.0282, +0.0647] (5 blocks)
+2026-12-18 17:16:53 CET block C1/chr4_qarm: AFR-vs-non-African F_ST +0.1813 (pairs +0.320, +0.147, +0.100, +0.158), mean arm distance to chr10_qarm 0.4138
+2026-12-18 17:16:53 CET block C5/chr6_parm: AFR-vs-non-African F_ST +0.3105 (pairs +0.206, +0.342, +0.359, +0.336), mean arm distance to chr12_parm,chr20_qarm,chr9_parm 0.6209
+2026-12-18 17:16:53 CET block C6/chr19_qarm: AFR-vs-non-African F_ST +0.0379 (pairs -0.004, +0.160, +0.001, -0.005), mean arm distance to chr13_qarm,chr17_qarm,chr1_qarm,chr21_qarm,chr22_qarm 0.4020
+2026-12-18 17:16:53 CET block C6/chr22_qarm: AFR-vs-non-African F_ST +0.0315 (pairs -0.002, +0.026, -0.012, +0.114), mean arm distance to chr13_qarm,chr17_qarm,chr19_qarm,chr1_qarm,chr21_qarm 0.4005
+2026-12-18 17:16:53 CET block C8/chr16_qarm: AFR-vs-non-African F_ST +0.1180 (pairs +0.099, +0.102, +0.153, +0.118), mean arm distance to chr7_parm,chr9_qarm 0.5594
+2026-12-18 17:16:53 CET Hudson AFR-vs-non-African block means span +0.031 to +0.310; s.d. over 50 block x pair estimates 0.101; Pearson r (block F_ST, block distance) +0.754 over 5 blocks
+2026-12-18 17:16:53 CET done

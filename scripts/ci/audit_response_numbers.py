@@ -153,6 +153,16 @@ def fst():
     fact("fst", "uncorrected: every AFR interval includes the genome-wide value", all(inside(k, "uncorrected_") for k in afr), src)
     fact("fst", "uncorrected: the only interval that excludes the genome-wide value is EAS-EUR", [k for k in m if not inside(k, "uncorrected_")] == ["EAS-EUR"], src)
     need("fst", PAPER, f"kept the {sites:,} biallelic SNVs on chr1-{lit('22', EXEMPT[3])}", D + "genomewide_hprcv2.tsv"); need("fst", PAPER, f"delete-one-block jackknife over {gblocks} blocks of {blk} Mb", D + "genomewide_hprcv2.tsv")
+    fi = tsv(D + "freq754_231x.fisher.tsv"); lg = (ROOT / (D + "freq754_231x.log")).read_text(); fsrc = D + "freq754_231x.fisher.tsv + " + D + "freq754_231x.log"
+    nblk = int(re.search(r"cross-arm, (\d+) community/arm blocks", lg)[1]); mins = [int(x) for x in re.findall(r"n (\d+), cross", lg)]
+    sel = [r["block"] for r in fi if float(r["p_adjusted"]) < 0.05]; bn = lambda k: k.split("|")[0] + "/" + k.split("|")[1].replace("chr", "").replace("_parm", "p").replace("_qarm", "q")
+    fact("fst", "the five blocks with BH < 0.05 are the blocks of the F_ST table, and the log lists the same tested count", sorted(bn(k) for k in sel) == sorted(short(r["block"]).replace("chr", "") for r in bl) and f"{len(fi)} blocks tested, {len(sel)} with BH < 0.05" in lg, fsrc)
+    sb = [bn(k) for k in sorted(sel, key=lambda k: (int(k.split("|")[0][1:]), k))]
+    seed = re.search(r"B = ([\d,]*\d)", (ROOT / "scripts/popgen/fst_from_affinity.py").read_text())[1]
+    need("fst", PAPER, f"Of the {nblk} community/arm blocks, {len(fi)} have at least {lit(5, EXEMPT[4])} sequences and at least {lit(2, EXEMPT[4])} of each label, and for each we tested the label against the five superpopulations with a {lit(2, EXEMPT[4])}×{lit(5, EXEMPT[4])} Fisher exact test ({seed} simulated tables) with Benjamini-Hochberg correction over the {len(fi)} blocks. The {len(sel)} blocks with adjusted P<{lit('0.05', EXEMPT[4])} ({', '.join(sb[:-1])} and {sb[-1]})", fsrc)
+    need("fst", PAPER, f"(one minus the graph similarity, {lit(1, EXEMPT[4])} for pairs without one)", "scripts/popgen/cross_arm_affinity.py"); need("fst", PAPER, f"we labelled the sequence cross-arm when the affinity exceeds {lit('1.0', EXEMPT[4])}", "scripts/popgen/cross_arm_affinity.py")
+    par = {r["block"]: float(r["p_adjusted"]) for r in fi if r["block"].startswith("C15|")}
+    need("fst", PAPER, f"do not pass the block test (adjusted P {par['C15|chrX_parm']:.2f} and {par['C15|chrY_parm']:.2f}, Methods)", fsrc)
     b = sorted((float(r["afr_vs_nonafr_fst"]), short(r["block"])) for r in bl); src = D + "freq754_231x.blocks.tsv"; sp = f"{b[0][0]:+.2f} to {b[-1][0]:+.2f}"
     sd = st.stdev(float(r["fst"]) for r in pa if r["pop1"] == "AFR"); n = sum(r["pop1"] == "AFR" for r in pa)
     need("fst", PAPER, f"values span {sp} (s.d. {sd:.2f} over {n} arm×pair estimates)", D + "freq754_231x.fst_per_arm_per_pair.tsv")
@@ -174,8 +184,13 @@ def module():
     need("module", PAPER, f"{gb} Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, {same}% of matched base pairs sit in the same orientation relative to the telomere ({pq}% for p-q pairs", src)
     need("module", PAPER, f"Across {n} arm pairs and {gb} Gb of inter-arm alignment {same}% of matched base pairs lie in the same orientation relative to the telomere (P-P {pct(ty('P-P')):.1f}%, Q-Q {pct(ty('Q-Q')):.1f}%, P-Q {pq}%, homolog-versus-homolog pairs excluded; per-pair median {100 * st.median(fr):.0f}%, {low} of {n} pairs below {100 * TH:.0f}%)", src)
     need("module", LETTER, f"Across {n} arm pairs and {gb} Gb of inter-arm alignment, {same}% of matched base pairs lie in the same orientation relative to the telomere", src)
-    need("module", PAPER, f"(median Spearman ρ {rd} between communities and {rs} within, one-sided Mann-Whitney p = {rp:.2f})", osrc)
-    for d in (PAPER, LETTER): need("module", d, f"(median Spearman ρ {rs} within and {rd} between communities, one-sided Mann-Whitney p = {rp:.2f})", osrc)
+    so = tsv("scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv")[0]; ssrc = "scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv"
+    fact("module", "the stratified permutation uses the medians of the order table", (f"{float(so['median_within']):.2f}", f"{float(so['median_between']):.2f}") == (rs, rd), ssrc)
+    mo = (ROOT / "scripts/cladistics/arm_module_order.py").read_text(); mins = int(re.search(r"if len\(shared\) < (\d+):", mo)[1]); minkb = float(re.search(r'"--min-kb", type=float, default=([\d.]+)', mo)[1])
+    need("module", PAPER, f"that share at least {WORD[mins]} partner arms with at least {minkb:g} kb each)", "scripts/cladistics/arm_module_order.py")
+    sp_ = f"and p = {float(so['p_one_sided_stratified']):.2f} when we permute the community label only among pairs that share as many partner arms)"
+    need("module", PAPER, f"(median Spearman ρ {rd} between communities and {rs} within, one-sided Mann-Whitney p = {rp:.2f}, {sp_}", osrc + " + " + ssrc)
+    for d in (PAPER, LETTER): need("module", d, f"(median Spearman ρ {rs} within and {rd} between communities, one-sided Mann-Whitney p = {rp:.2f}, {sp_}", osrc + " + " + ssrc)
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between communities, one-sided Mann-Whitney p = {sci(jp)}) and the length of the shared blocks (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between, one-sided Mann-Whitney p = {sci(jp)}) and shared block length (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", LETTER, f"(Jaccard {js} within against {jd} between communities, one-sided Mann-Whitney p = {sci(jp)}) and the length of the shared blocks (median {bs} against {bd} kb)", osrc + " + " + bsrc)

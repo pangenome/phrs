@@ -56,7 +56,10 @@ def run(A):
     need(G, L, f"over the two arms of each pair ({narm} arms, {nap} arm pairs)", jsrc); need(G, L, f"among PHR pairs of the same arm pair ({perms:,} permutations)", jsrc)
     need(G, L, f"We also bootstrap over the {narm} chromosome ends ({boots:,} replicates), as for the human data", jsrc)
     need(G, L, f"The Spearman ρ is {f2(rh)} at leptotene, zygotene, pachytene and diplotene, with bootstrap {CI}% intervals of {ci(boot)} (two-way cluster-robust intervals {ci(clu)}), and p ≤ {pb} at the first three stages and {pd} at diplotene", jsrc)
-    need(G, L, f"a bootstrap over the {narm} chromosome ends does not separate zygotene from pachytene", jsrc)  # Referee #1 major point 7 and Referee #3 major point 5
+    con = J["step_F_dyadic_inference"]["contrasts"]; pz = {w: c["pachytene_minus_zygotene"] for w, c in con.items()}; w0 = f"{flank}Mb_{RES // 1000}kb"; bz = J["summary"][f"adjacent_contrasts_{w0}"]["pachytene_minus_zygotene"]
+    sg = lambda v: f"{v:+.3f}"; oth = [pz[w]["b"] for w in pz if w != w0]
+    A.fact(G, "the clustered pachytene-zygotene interval excludes zero only in the headline window among those quoted, the chromosome-end bootstrap includes zero, the other windows change sign", pz[w0]["ci95_t_clusters"][1] < 0 and bz["boot_ci95"][0] < 0 < bz["boot_ci95"][1] and min(oth) < 0 < max(oth), jsrc)
+    need(G, L, f"separates zygotene from pachytene at {RES // 1000} kb in {flank} Mb flanks (pachytene minus zygotene, ρ {sg(pz[w0]['b']).lstrip('+')}, {CI}% interval {sg(pz[w0]['ci95_t_clusters'][0]).lstrip('+')} to {sg(pz[w0]['ci95_t_clusters'][1]).lstrip('+')}, P = {pz[w0]['p_t_clusters']:.3f}), but a bootstrap over the {narm} chromosome ends does not ({sg(bz['boot_ci95'][0]).lstrip('+')} to {sg(bz['boot_ci95'][1])}), and in the other {A.WORD[len(oth)]} combinations of flank and window the clustered difference ranges from {sg(min(oth)).lstrip('+')} to {sg(max(oth))} and changes sign", jsrc)  # Referee #1 major point 7 and Referee #3 major point 5
     A.exempt(P, "C57BL/6", SAMPLE)  # inbred strain name
 
     # ---- arms of the mouse analysis: 20 p arms (all 19 autosomes and chrX) and 7 q arms --------------------------------------------------
@@ -161,7 +164,7 @@ def run(A):
     r6 = {a: st.median(x[2] for x in b if x[0] >= 6 and x[2] is not None) for a, b in cv.items() if not a.startswith("chrY") and any(x[0] >= 6 and x[2] is not None for x in b)}
     pm = mannwhitneyu([v for a, v in r6.items() if a in tip], [v for a, v in r6.items() if a not in tip], alternative="two-sided").pvalue
     A.fact(G, "the tip-gene test recomputed from the curves equals the stored final result", f"{pm:.3f}" == A.grab("scripts/ci/terra_tip_summary.tsv", r"^tipgene_mwu\tfinal\t.*\tp\t([\d.]+)\t", str), "scripts/ci/terra_tip_summary.tsv")
-    need(G, P, f"within {tk} kb of its tract, most often a DDX11L pseudogene ({ddx} of {len(tg)} genes), is not associated with how homogenized that arm is (p = {pm:.2f})", "scripts/ci/terra_tip_tss.tsv + " + csrc)
+    need(G, P, f"starting within {tk} kb of its telomere-proximal end in CHM13, most often a DDX11L pseudogene ({ddx} of {len(tg)} genes), is not associated with how homogenized that arm is (p = {pm:.2f})", "scripts/ci/terra_tip_tss.tsv + " + csrc)
     tl = {r["arm"]: r for r in A.tsv(DS + "final33_telomere_length_by_end.tsv")}; tsrc3 = DS + "final33_telomere_length_by_end.tsv"
     kar = sorted((a for a in tl if a not in ACRO and not a.startswith(("chrX", "chrY"))), key=lambda a: int(tl[a]["median_telomere_bp"])); rank = {a: i + 1 for i, a in enumerate(kar)}
     txt = DS + "final33_telomere_length_by_end.txt"; A.fact(G, "the ranks recomputed from the table equal those printed by the telomere script", all(rank[a] == int(k) for a, k in re.findall(r"(chr\w+) (\d+)(?:,|$)", A.grab(txt, r"^(ranks among .*)$").split(": ")[1])), txt)
@@ -171,7 +174,7 @@ def run(A):
     c39, c48 = spearmanr(*zip(*sp39))[0], spearmanr(*zip(*sp48))[0]  # from the table, whose ratio column has two decimals
     A.fact(G, "the correlations recomputed from the two-decimal table agree with those printed by the telomere script to 0.005", abs(c39 - r39) < 0.005 and abs(c48 - r48) < 0.005 and len(sp39) == int(A.grab(txt, r"without acrocentric p, X and Y: (\d+) arms", str)), txt)
     lo4 = [rank["chr4_q"], rank["chr12_q"], rank["chr3_p"]]
-    need(G, P, f"The telomere tracts assembled next to our {nwin:,} windows reproduce the shortest ends of that study, 12p and 17p ranking {ordn(rank['chr12_p'])} and {ordn(rank['chr17_p'])} of {len(kar)} ends without the acrocentric short arms and the sex chromosomes, but not its longest, with 4q, 12q and 3p ranking {ordn(min(lo4))} to {ordn(max(lo4))}", tsrc3 + " + " + DS + "final33_telomere_length_by_end.log")
+    need(G, P, f"The telomere tracts assembled next to our {nwin:,} windows reproduce two of the three shortest ends of that study, 12p and 17p ranking {ordn(rank['chr12_p'])} and {ordn(rank['chr17_p'])} of {len(kar)} ends without the acrocentric short arms and the sex chromosomes and 20q {ordn(rank['chr20_q'])}, but not its longest, with 4q, 12q and 3p ranking {ordn(min(lo4))} to {ordn(max(lo4))}", tsrc3 + " + " + DS + "final33_telomere_length_by_end.log")
     need(G, P, f"(Spearman ρ = {r39:.2f} over {len(sp39)} such ends, permutation p = {pt:.2f}, longer telomeres at less homogenized ends, and ρ = {r48:.2f} when the acrocentric and sex-chromosome ends are included)", tsrc3 + " + " + txt)
     A.fact(G, "longer telomeres at less homogenized ends: the correlation without acrocentric and sex-chromosome ends is positive", r39 > 0, tsrc3)
     for ph in ("a 32-bp satellite interspersed with hyperexpanded segmental duplications sit at 42 and 80 of 96 chromosome tips", "remain associated after the bouquet stage in 32% of pachytene cells", "reached most terminal knobs within 0.165 million years", "Across 117 vertebrate genomes"): A.exempt(P, ph, CITED)

@@ -169,7 +169,7 @@ def run(A):
     # ---- editorial table
     ED = Path("submission/fig/ExtendedDataFigures/tif"); ntif = len(list((A.ROOT / ED).glob("*.tif"))); tex = (A.ROOT / P).read_text(); ed_part = tex[tex.index("\\section*{Extended Data Figure Legends}"):]
     ned = len(set(re.findall(r"\\label\{fig:(ed\d+)\}", ed_part))); ntb = len(re.findall(r"\\begin\{table\*?\}", tex[tex.index("\\section*{Extended Data Tables}"):])); xl = (A.ROOT / "submission/source_data/Source_Data_Fig2.xlsx").stat().st_size
-    fact("every Extended Data figure of the paper has a .tif and a label (the tables are counted in the section Extended Data Tables)", ntif == ned, ED.as_posix())
+    fact("every Extended Data figure and table of the paper has a .tif", ntif == ned + ntb and len(list((A.ROOT / ED).glob("ED_Table*.tif"))) == ntb, ED.as_posix())
     TC = "submission/paper_tracked_changes.pdf"; pdfi = subprocess.run(["pdfinfo", str(A.ROOT / TC)], capture_output=True, text=True, check=True).stdout; txt = subprocess.run(["pdftotext", str(A.ROOT / TC), "-"], capture_output=True, text=True, check=True).stdout
     npg = int(re.search(r"^Pages:\s+(\d+)", pdfi, re.M).group(1)); nund = txt.count("??"); built = datetime.datetime.strptime(re.search(r"^CreationDate:\s+\w+ (\w+ +\d+ [\d:]+ \d+)", pdfi, re.M).group(1), "%b %d %H:%M:%S %Y").date().isoformat()
     ldv = g("submission/make_tracked_changes.sh", r"latexdiff ([\d.]+) from conda-forge")
@@ -299,7 +299,7 @@ def run(A):
     need(G, [L], f"(about {rnd(100 * dia)}%)", "sqrt(2 ln n / n)"); need(G, [L], f"for {NS} sequences", D + "survey_sequences.txt.xz")
     need(G, [L], f"alignment of the flanks in {win // 1000} kb windows", XTR)
     # editorial requirements
-    need(G, [L], f"done, {ntif} figures as .tif in `submission/fig/ExtendedDataFigures/tif/`", ED.as_posix()); A.exempt(L, "At most 10 Extended Data items", X[4])
+    need(G, [L], f"done, {ned} figures and {ntb} tables as .tif in `submission/fig/ExtendedDataFigures/tif/`", ED.as_posix()); A.exempt(L, "At most 10 Extended Data items", X[4])
     need(G, [L], f"| {ned} figures and {ntb} tables, {ned + ntb} items", "submission/paper.tex"); need(G, [L], f"The {NX} excluded ends are described in Methods only", D + "remove33.txt")
     need(G, [L], f"`Source_Data_Fig2.xlsx` ({rnd(xl / 1e6, 1)} MB)", "submission/source_data/Source_Data_Fig2.xlsx")
     need(G, [L], f"latexdiff {ldv} against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` ({npg} pages, {nund} undefined references, rebuilt {built})", TC)

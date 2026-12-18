@@ -321,7 +321,7 @@ community-restricted arms gives 0.14--0.17 (block-jackknife 95\% confidence inte
 arm/community blocks), against genome-wide values of 0.11--0.15 that we computed with the same
 estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals (ratios
 1.14--1.52; AFR--EAS +0.172 versus +0.148; AFR--EUR +0.140 versus +0.124). Within non-Africa the
-values are $+0.01$ to $+0.03$, against 0.03--0.10 genome-wide. Subtelomeric sharing therefore carries the continental structure
+values are $+0.01$ to $+0.03$, against 0.03--0.10 genome-wide. We chose the five blocks by a test of the same label against superpopulation, so these values can overstate differentiation but not hide it. Subtelomeric sharing therefore carries the continental structure
 expected for these populations rather than a subtelomere-specific signature: the compartment is
 population-stratified like the rest of the genome, and exchange has not homogenized it across
 populations. All five superpopulations carry PHRs on the same 41 arms, with the same median PHR
@@ -336,7 +336,7 @@ as differentiated as any autosomal region (C5/chr6p $+0.31$, C1/chr4q $+0.18$). 
 values lie above the genome-wide value, but every AFR jackknife interval
 includes the genome-wide value, so we do not read these as differences. Within non-Africa, all six values
 lie below their genome-wide values, the EAS--EUR and EAS--SAS intervals exclude them ($+0.006$, interval $-0.032$ to $+0.044$, against $+0.098$, and $+0.010$, interval $-0.037$ to $+0.057$, against $+0.061$), and no pair has an interval above its genome-wide value. The two PAR1 blocks
-(C15/chrXp and C15/chrYp) do not enter the test: Xp and Yp carry the same sequence, so the
+(C15/chrXp and C15/chrYp) do not pass the block test (adjusted $P$ 0.64 and 0.26, Methods): Xp and Yp carry the same sequence, so the
 cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
 does not separate them. Blocks whose arm is more distant from the rest of its community tend to be
 more differentiated (block means of within-community Jaccard distance against AFR-vs-non-African
@@ -353,8 +353,7 @@ and 0.10--0.30, Extended Data Fig.~\ref{fig:ed1}).
 Because near-identical PHRs on non-homologous chromosomes cannot be told apart by
 read mapping, we interpret contact at a PHR window as an aggregate over its
 near-identical copies rather than reads uniquely assigned to a single PHR.
-The 100\,kb immediately centromere-ward of each PHR carries no shared paralogous
-sequence and is uniquely mappable, and so provides the control for this
+The 100\,kb immediately centromere-ward of each PHR lies outside it, and in our simulation of misplaced reads (Methods) 67.5\% of this flank sequence in HG002 and 70.7\% in CHM13 is uniquely mappable (81.1\% in both outside the acrocentric short arms and the sex chromosomes, none on the acrocentric short arms), against 4.5\% and 13.9\% of the PHR sequence, so the flank provides the control for this
 multi-mapping concern. Two statistics on the same arms order the two
 window types oppositely. In HG002 Hi-C, over the 2,830 pairs of arm copies on different chromosomes, the binary contrast $B/W$ (between/within, the mean contact of between-community arm pairs divided by that of within-community arm pairs) is 0.0563 in PHR windows and
 0.0173 in the flanks at 50\,kb, and 0.0575 against 0.0142 at 20\,kb, which places
@@ -375,6 +374,7 @@ The simulated matrices alone gave an arm-level Mantel $\rho$ of 0.746 to 0.811 i
 Scaled to the depth of each dataset, placement errors explain up to 55.8\% of the contacts between PHRs in HG002 Hi-C, up to 86.1\% in CHM13 Hi-C, 8.6\% to 78.8\% in Pore-C and 3.0\% to 7.5\% in CiFi.
 After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel $\rho$ stayed significant in every assay ($p<10^{-4}$, 10,000 permutations): 0.490 at 50\,kb and 0.569 at 20\,kb in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi-C, 0.477 and 0.471 in Pore-C, 0.542 and 0.658 in Pore-C with multi-mapping reads kept, and 0.423 and 0.500 in CiFi with multi-mapping reads kept.
 Hi-C restricted to uniquely mapped reads (mapping quality, MAPQ, $\geq2$ on both reads) gave $\rho=0.492$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
+Restricted to the 50\,kb bins that the simulation marks as uniquely mappable, which keep 4.5\% of the PHR sequence in HG002 and 13.9\% in CHM13, the association remains in HG002 Hi-C ($\rho=0.294$, 117 arm pairs, $p=0.0003$) but not in CHM13 Hi-C (0.082, $p=0.16$) or HG002 Pore-C (0.073, $p=0.33$), and CiFi keeps contacts on too few arms for a test (Methods).
 We attribute to placement errors most of the difference between HG002 Hi-C and HG002 Pore-C before the correction (arm-level Mantel $\rho$ 0.655 against 0.485 over all 820 arm pairs at 50\,kb, the pair set of the corrected values), because our Hi-C matrices keep multi-mapping reads and place each at random among its equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers (Methods).
 After the correction the two assays give 0.490 and 0.477, so the correction removes 92\% of the difference.
 
@@ -525,8 +525,8 @@ disagrees with his own long reads, and the release quality control marks a misjo
 Against the PAN027 sequence in the called tract the released haplotype reaches IMPG dice similarity (the fraction of the combined sequence of two paths that they share, Methods) 0.9918,
 the corrected haplotype 1.0000.
 The error is what created the interchromosomal winner: the released assembly carries, at that terminus,
-a reverse-complement copy of a segment of his own chr1p (100\% of the segment's canonical 21-mers fall
-within chr1p, collinear over 60\,kb at constant offset), so his own chr9q haplotype was absent from that
+a reverse-complement copy of a segment of his own chr1p (all 61,899 canonical 21-mers of the last 62\,kb fall
+within chr1p, and 61,874 of them lie on one anti-diagonal, as for a collinear reverse-complement copy), so his own chr9q haplotype was absent from that
 region and the closest remaining sequence, his chr3q, won by default. The inserted chr1p segment is
 itself a member of the family shared with chr3q, which is why the same block reads as both chr1-like and
 chr3-like.
@@ -580,7 +580,7 @@ The shared sequence itself has a consistent internal architecture
 9.5 Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, 98.6\% of matched base pairs
 sit in the same orientation relative to the telomere (98.4\% for p--q pairs, whose coordinate
 systems run in opposite directions), yet the order in which those modules lie along the arm is
-not conserved: order concordance across shared partners is low (median Spearman $\rho$ 0.02 between communities and 0.21 within, one-sided Mann--Whitney $p = 0.02$). What tracks community membership more strongly is the module repertoire
+not conserved: order concordance across shared partners is low (median Spearman $\rho$ 0.02 between communities and 0.21 within, one-sided Mann--Whitney $p = 0.02$, and $p = 0.10$ when we permute the community label only among pairs that share as many partner arms). What tracks community membership more strongly is the module repertoire
 (Jaccard 0.81 within versus 0.58 between communities, one-sided Mann--Whitney $p = 3\times10^{-8}$) and
 the length of the shared blocks (median 13.9 versus 9.9 kb). The inverted exceptions are few: the
 arm pairs that are net inverted are built from thousands of small blocks rather than one
@@ -661,12 +661,12 @@ germline systems to accommodate continuing change in chromosome-end sequence and
 organization.
 
 We find no evidence for a role of the genes at the tip. Whether an arm carries an annotated
-subtelomeric gene within 5\,kb of its tract, most often a DDX11L pseudogene (9 of 15 genes), is not associated with
+subtelomeric gene starting within 5\,kb of its telomere-proximal end in CHM13, most often a DDX11L pseudogene (9 of 15 genes), is not associated with
 how homogenized that arm is ($p = 0.63$), so we have no sign that the gene complement annotated alongside the shared repeat architecture shapes its homogenization.
 Telomere length is also specific to each chromosome end and conserved across individuals
-\cite{Karimian2024}. The telomere tracts assembled next to our 18,794 windows reproduce the shortest
+\cite{Karimian2024}. The telomere tracts assembled next to our 18,794 windows reproduce two of the three shortest
 ends of that study, 12p and 17p ranking first and fourth of 39 ends without the acrocentric short
-arms and the sex chromosomes, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd. Our
+arms and the sex chromosomes and 20q tenth, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd. Our
 telomeres come from lymphoblastoid cell lines, whose telomeres lengthen after immortalization
 \cite{Lucas2026}, rather than from blood, and we did not test whether this explains the difference. Median
 telomere length per end correlates only weakly with how homogenized the end is (Spearman
@@ -1313,8 +1313,7 @@ Because the default \texttt{cooler balance} filter masks low-coverage bins, whic
 \subsection*{Population differentiation}
 
 Hudson $F_{ST}$ \cite{subtel_popgen_bhatia2013} was computed per arm and per superpopulation pair from the same allele
-frequencies used for the community analyses, restricted to the five arm/community blocks that
-carry the signal, and summarized per pair as the ratio of the sums of the numerators and denominators over the five blocks (ratio of averages, as for the genome-wide baseline), with a delete-one-block jackknife over arms giving a
+frequencies used for the community analyses. For each PHR sequence on an arm of a community with two or more arms, the cross-arm affinity is its mean Jaccard distance (one minus the graph similarity, 1 for pairs without one) to the other sequences of its own arm divided by the smallest mean distance to the sequences of another arm of the community, and we labelled the sequence cross-arm when the affinity exceeds 1.0. Of the 38 community/arm blocks, 16 have at least 5 sequences and at least 2 of each label, and for each we tested the label against the five superpopulations with a $2\times5$ Fisher exact test (10,000 simulated tables) with Benjamini--Hochberg correction over the 16 blocks. The 5 blocks with adjusted $P<0.05$ (C1/4q, C5/6p, C6/19q, C6/22q and C8/16q) entered the $F_{ST}$, which we computed on the frequency of the cross-arm label in each superpopulation. Because the same labels select the blocks and give the $F_{ST}$, these values are biased upward. We summarized each pair as the ratio of the sums of the numerators and denominators over the five blocks (ratio of averages, as for the genome-wide baseline), with a delete-one-block jackknife over arms giving a
 95\% interval (estimate $\pm$ the 97.5\% quantile of Student's $t$ with 4 degrees of freedom times the jackknife standard error). We used the 231 individuals present in the HPRCv2 graph (HG00272 was held out of
 the graph by the HPRC) and excluded HG00272 and CHM13 from the subtelomeric analysis at input, so
 that both sides of the comparison use the same individuals. For the genome-wide baseline we took
@@ -1420,7 +1419,7 @@ near-identical paralogs, so an exchange and a shared family member can both prod
 winner. Two independent checks are therefore required, and both are reported. First, the seed-frequency
 sensitivity: the candidate set entering the alignment depends on the FastGA frequency threshold, and on
 release v1.1 we repeated the whole scan at thresholds 32, 48 and 96, and the alignment of the PAN027 paternal chr5 alone at 32, 48, 64, 96, 128, 192 and 255. The 28\,kb chr5q/chr1p run is called at 32, absent at 48, where the PAN011 chr5q homolog reaches the last base of its contig at
-identity 1.0000 from 48 to 255, and called again at 96, whereas the chr9q/chr3q run is called at 32 and 48 and absent at 96. Neither call is
+identity 1.0000 from 48 to 255, and called again at 96, whereas the chr9q/chr3q run is called at 32 and 48 and absent at 96. To ask which PAN011 copy the 28\,kb PAN027 tract resembles, we aligned it on release v1.1 with minimap2 2.24 and the asm20 preset to the last 432\,kb of PAN011 chr5 haplotype 2 and to the first 400\,kb of PAN011 chr1 haplotype 2, and called a site diagnostic when both alignments cover it and the tract differs from one of the two copies only. Both alignments cover the whole tract, which matches chr5q at 48 diagnostic sites and chr1p at 1 (identity 0.99996 and 0.99276). Neither call is
 invariant to the parameter that was chosen for tractability, which is why the alignment identity alone is
 not used as evidence in this paper. Second, the assembly check: we corrected all four assemblies with each
 individual's own reads (above), and rescanned every transmission on the corrected assemblies. Genome-wide, among the 2\,kb windows of each transmitted haplotype that align to any non-homologous chromosome of the transmitting parent and also match the homolog (186,264--192,217 per transmission), 0.30--0.48\% have a negative margin, as do 2.3--7.9\% of those within 500\,kb of a chromosome end. In the original scan, among its own 167,355--174,942 windows per transmission, the initial candidates sat at the 0.40th--0.59th percentile (the PAN028 chr5q tract, which was her paternal copy compared with PAN027, at the 0.40th), and on the corrected assemblies they sit at the 1.7th--2.9th percentile, with positive margins.
@@ -1601,8 +1600,8 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     order but consistent in orientation. Across 757 arm pairs and 9.5 Gb of inter-arm alignment
     98.6\% of matched base pairs lie in the same orientation relative to the telomere (P--P
     97.8\%, Q--Q 100.0\%, P--Q 98.4\%, homolog-versus-homolog pairs excluded; per-pair median
-    100\%, 7 of 757 pairs below 90\%), whereas order concordance across shared partners is
-    low (median Spearman $\rho$ 0.21 within and 0.02 between communities, one-sided Mann--Whitney $p = 0.02$). Community membership tracks the module
+    100\%, 7 of 757 pairs below 90\%), whereas order concordance across shared partners (the Spearman correlation between the positions of the partner modules along two arms that share at least four partner arms with at least 5\,kb each) is
+    low (median Spearman $\rho$ 0.21 within and 0.02 between communities, one-sided Mann--Whitney $p = 0.02$, and $p = 0.10$ when we permute the community label only among pairs that share as many partner arms). Community membership tracks the module
     repertoire more strongly (Jaccard 0.81 within versus 0.58 between, one-sided Mann--Whitney $p = 3\times10^{-8}$) and
     shared block length (median 13.9 versus 9.9 kb).}
   \label{fig:ed3}

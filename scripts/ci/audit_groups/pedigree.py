@@ -9,6 +9,8 @@ The 21-mer and collinearity check and the minimap2 alignment of the 20 kb tract 
 import collections, hashlib, io, math, random, re, statistics
 
 
+import re
+
 def run(A):
     P, L, G, E, W = A.PAPER, A.LETTER, "pedigree", A.EXEMPT, A.WORD
     D, F = "data/audit_sources/pedigree/", "scripts/pedigree/fig5_v131_check/"; M = F + "cenfix/margins2/"
@@ -80,8 +82,16 @@ def run(A):
     A.fact(G, "chr3q is second after the corrected chr9q homolog among the candidates with a dice value, and chr9q haplotype 1 has none", dch3 == max(float(r["tract_dice"]) for k, r in dc.items() if r["tract_dice"] != "NA" and k != "DAD_chr9h2_CORR") and dc["DAD_chr9h1"]["tract_dice"] == "NA", dsrc)
     A.need(G, P, f"Methods) {dor:.4f}, the corrected haplotype {dco:.4f}", dsrc)
     A.need(G, P, f"IMPG dice similarity {dco:.4f} across the called tract, and his chr3q is second at {dch3:.4f}", dsrc)
-    A.need(G, P, f"({pct(dk['kmer_in_chr1p'] / dk['kmer_total'], 0)}% of the segment's canonical {dk['kmer_k']}-mers fall within chr1p, collinear over {col // 1000} kb at constant offset)", DK)
-    A.need(G, L, f"with {pct(dk['kmer_in_chr1p'] / dk['kmer_total'], 0)}% of its canonical {dk['kmer_k']}-mers within chr1p, collinear over {col // 1000} kb", DK)
+    A.fact(G, "every canonical k-mer of the segment falls within chr1p", dk["kmer_in_chr1p"] == dk["kmer_total"], DK)
+    A.need(G, P, f"(all {dk['kmer_total']:,} canonical {dk['kmer_k']}-mers of the last {dk['kmer_block_bp'] / 1000:.0f} kb fall within chr1p, and {dk['kmer_anti_diagonal_kmers']:,} of them lie on one anti-diagonal", DK)
+    NS = "data/audit_sources/pedigree/pedigree_runs_N.tsv"; ns = A.tsv(NS); runs = A.tsv("data/audit_sources/pedigree/own_pedigree_runs.runs.tsv")
+    A.fact(G, "the N table holds the query and donor interval of every run", len(ns) == 2 * len(runs) and {(r["run_id"], r["region"]) for r in ns} == {(r["run_id"], r[k]) for r in runs for k in ("query", "donor")}, NS)
+    A.fact(G, "no interval holds an N or another non-ACGT base, and every interval was read in full", all(int(r["N_in"]) == 0 and int(r["nonACGTN_in"]) == 0 for r in ns) and all(int(r["len_read"]) == int(r["region"].rsplit("-", 1)[1]) - int(r["region"].rsplit(":", 1)[1].split("-")[0]) for r in ns), NS)
+    gap = [r for r in ns if int(r["N_in_pm50kb"]) > 0]; gc = {r["region"].split(":")[0] for r in gap}
+    A.fact(G, "the N within 50 kb belong to one gap shared by two donor intervals of PAN011 chr14 haplotype 2", gc == {"PAN011#2#chr14"} and {r["role"] for r in gap} == {"donor"} and len({r["N_in_pm50kb"] for r in gap}) == 1, NS)
+    A.need(G, L, f"All {len(runs)} runs of the final scan, on the transmitted and on the donor side, lie in sequence without any N ({len(ns)} intervals in the v1.3.2 assemblies)", NS)
+    A.need(G, L, f"Within {int(re.search(r'a-(\d+),b\+', (A.ROOT / 'scripts/ci/pedigree_runs_N.py').read_text())[1]) // 1000} kb of the runs, the only gap is one of {int(gap[0]['N_in_pm50kb']):,} N on chr14 haplotype {gap[0]['region'].split('#')[1]} of PAN011 (grandfather), next to the donor side of {A.WORD[len(gap)]} acrocentric runs ({' and '.join(r['run_id'] for r in gap)})", NS)
+    A.need(G, L, f"with all {dk['kmer_total']:,} canonical {dk['kmer_k']}-mers of the last {dk['kmer_block_bp'] / 1000:.0f} kb within chr1p and {dk['kmer_anti_diagonal_kmers']:,} of them on one anti-diagonal", DK)
     A.need(G, P, f"a {pct(dco - dch3)}% difference in dice", dsrc); A.need(G, L, f"The difference between chr3q and the homolog is {pct(dco - dch3)}% in graph dice", dsrc)
     ed4 = [float(r[3]) for r in xl("submission/source_data/Source_Data_ED4.xlsx", "ED4d")[1:]]; med = statistics.median(ed4)
     both(f"closest non-homologous partner is {pct(med)}% divergent", "submission/source_data/Source_Data_ED4.xlsx sheet ED4d (median over the chromosome ends)")
@@ -206,6 +216,11 @@ def run(A):
     dg = [r["query_matches"] for r in A.tsv(D + "diag.chr5a.v11.cols1-3.tsv")]; own, don = dg.count("own"), dg.count("donor"); A.fact(G, "every diagnostic site of the chr5q tract is like the own copy or like the donor copy", own + don == len(dg), D + "diag.chr5a.v11.cols1-3.tsv")
     dg2 = [r["query_matches"] for r in A.tsv(D + "diag.chr5a.v131.cols1-3.tsv")]; A.fact(G, "the v1.3.1 coordinates give the same counts of diagnostic sites", (dg2.count("own"), dg2.count("donor")) == (own, don), D + "diag.chr5a.v131.cols1-3.tsv")
     A.need(G, P, f"at identity {idn:.4f} and matches the PAN027 tract at {own} diagnostic sites against {don} for chr1p", D + "diag.chr5a.v11.cols1-3.tsv")
+    dl = (A.ROOT / D / "diag.chr5a.v11.log").read_text(); dq = re.search(r"query (\S+):(\d+)-(\d+) (\d+) bp; own (\S+):(\d+)-(\d+); donor (\S+):(\d+)-(\d+)", dl); ids = re.findall(r"alignments 1: 0-(\d+)\([+-]\) id=([\d.]+)", dl)
+    mm = re.search(r"minimap2-([\d.]+)/bin/minimap2", (A.ROOT / "scripts/pedigree/fig5_v131_check/diag_sites.sbatch").read_text())[1]; qbp = int(dq[4])
+    A.fact(G, "both diagnostic alignments cover the whole tract and the log counts the same sites as the table", all(int(e) == qbp for e, _ in ids) and len(ids) == 2 and f"covered_by_both={qbp}\tquery_like_own={own}\tquery_like_donor={don}\tneither=0" in dl, D + "diag.chr5a.v11.log")
+    A.need(G, P, f"To ask which PAN011 copy the {qbp // 1000} kb PAN027 tract resembles, we aligned it on release v1.1 with minimap2 {mm} and the asm20 preset to the last {(int(dq[7]) - int(dq[6]) + 1) // 1000} kb of PAN011 chr5 haplotype {dq[5].split('#')[1]} and to the first {int(dq[10]) // 1000} kb of PAN011 chr1 haplotype {dq[8].split('#')[1]}", D + "diag.chr5a.v11.log")
+    A.need(G, P, f"which matches chr5q at {own} diagnostic sites and chr1p at {don} (identity {ids[0][1]} and {ids[1][1]})", D + "diag.chr5a.v11.log")
     A.need(G, L, f"It matches the tract of PAN027 (mother) at {own} diagnostic sites against {don} for chr1p", D + "diag.chr5a.v11.cols1-3.tsv"); A.need(G, L, f"At threshold {min(full)} the chr5q homolog reaches the last base of its contig at identity {idn:.4f}", fsrc)
 
     # ---- chr21p example (corrected scan and released assemblies)
