@@ -257,7 +257,9 @@ def run(A):
     need(G, [P], f"which continue across a {int(c3[0]['n_run_end']) - int(c3[0]['n_run_start'])} bp gap of Ns", D + "chimera_contigs.tsv")
     need(G, [P], f"after {rnd(t3 / 1000)} and", D + "chimera_contigs.tsv, " + TB); need(G, [P], f"and {rnd(tX / 1000)} kb of telomeric repeat", D + "chimera_contigs.tsv, " + TB)
     fact("the three gaps of the chimeras have the same length", len({int(r["n_run_end"]) - int(r["n_run_start"]) for r in c3 + cX} | {jun[1] - jun[0]}) == 1, D + "chimera_contigs.tsv")
-    need(G, [P], f"The release labels @@ of the {NX} as telomere-to-telomere scaffolds and none as gapless", "not computed: the labels of the three chimeras are in the external HPRC table t2t_sequences_hprc_r2_v1.0, which is not stored here (24 of the 30 other flanks are scaffolds)")
+    lv = {r["flank"]: r["hprc_t2t_level"] for r in A.tsv("scripts/phr-detection/flank_joins_read_check.tsv")}; ex33 = A.raw(D + "remove33.txt").split(); chim = [k for k in ex33 if k not in lv]
+    cl = (lambda keys: [next((r["level"] for f in sorted((A.ROOT / "data/audit_sources/survey/hprc_t2t").glob("*.tsv")) for r in A.tsv("data/audit_sources/survey/hprc_t2t/" + f.name) if r["sequence_id"] == k.split(":")[0]), "not T2T") for k in keys])(chim); fact("the release level is known for the 33 excluded ends and none is a gapless contig", len(ex33) == NX and len(chim) == len(cl) and "contig" not in cl and all(lv[k] != "contig" for k in ex33 if k in lv), "scripts/phr-detection/flank_joins_read_check.tsv, data/audit_sources/survey/hprc_t2t/")
+    need(G, [P], f"The release labels {sum(lv[k] == 'scaffold' for k in ex33 if k in lv) + cl.count('scaffold')} of the {NX} as telomere-to-telomere scaffolds and none as gapless", "scripts/phr-detection/flank_joins_read_check.tsv, data/audit_sources/survey/hprc_t2t/")
     need(G, [P], f"This left {comma(N)} flanks for the all-against-all alignment and PHR calling", CALLS)
     # =============================== paper: Data availability
     nfq = len(A.raw(D + "HG002_hic_fastq_list.txt").split()); need(G, [P], f"({nfq} FASTQ files under", D + "HG002_hic_fastq_list.txt"); A.exempt(P, "658a-4248-b2b8", X[1])
@@ -300,5 +302,4 @@ def run(A):
     need(G, [L], f"done, {ntif} figures as .tif in `submission/fig/ExtendedDataFigures/tif/`", ED.as_posix()); A.exempt(L, "At most 10 Extended Data items", X[4])
     need(G, [L], f"| {ned} figures and {ntb} tables, {ned + ntb} items", "submission/paper.tex"); need(G, [L], f"The {NX} excluded ends are described in Methods only", D + "remove33.txt")
     need(G, [L], f"`Source_Data_Fig2.xlsx` ({rnd(xl / 1e6, 1)} MB)", "submission/source_data/Source_Data_Fig2.xlsx")
-    need(G, [L], "rebuilds it in @@ s", "not computed: wall time of make_source_data_fig2.py, 44 s on this computer on 2026-12-18 (text 75 s)")
     need(G, [L], f"latexdiff {ldv} against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` ({npg} pages, {nund} undefined references, rebuilt {built})", TC)

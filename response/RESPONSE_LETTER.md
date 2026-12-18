@@ -625,7 +625,7 @@ Introduction, last paragraph.
 > We assume these are telomeric or subtelomeric repeats rather than PHRs, but the reader would be better served if the panels agreed, or if called PHRs had their own track in 1A.
 
 **Response.**
-The signal at chr3p and chr8q in the submitted Fig. 1a came from short sequences, 87 bp to 2.5 kb, reached through transitive alignment hops.
+The signal at chr3p and chr8q in the submitted Fig. 1a came from short sequences, 72 bp to 2.5 kb, reached through transitive alignment hops.
 We redrew Fig. 1a keeping only sequences reached over at least 3 kb.
 In the new panel none of the seven arms without PHRs (chr2p, chr3p, chr5p, chr8q, chr11q, chr14q, chr18q) shows a partner chromosome in its terminal 500 kb, even at a single haplotype, so the two panels agree.
 The legend states the rule of each panel, and the region track of Fig. 1a marks the called PHRs.
@@ -1203,7 +1203,7 @@ Repository README.
 | Ethics statement in Methods | open, to be supplied by the authors [TODO] |
 | Extended Data as .jpg, .tif or .eps | done, 8 figures as .tif in `submission/fig/ExtendedDataFigures/tif/` |
 | At most 10 Extended Data items | 8 figures and 2 tables, 10 items. The 33 excluded ends are described in Methods only, with no figure |
-| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`). `Source_Data_Fig2.xlsx` (25.2 MB) goes to the journal and Zenodo but not into git, and `make_source_data_fig2.py` rebuilds it in 75 s |
+| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`). `Source_Data_Fig2.xlsx` (25.2 MB) goes to the journal and Zenodo but not into git, and `make_source_data_fig2.py` rebuilds it |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |
 | Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (69 pages, 0 undefined references, rebuilt 2026-12-18). Rebuild with `submission/make_tracked_changes.sh` after the last text change |

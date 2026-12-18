@@ -72,11 +72,6 @@ if ! awk -F'\t' '$1 == "ambrosini_s3.tsv.xz" {f = 1} END {exit !f}' $M; then
   printf 'ambrosini_s3.tsv.xz\tlocal:%s\t%s\t%s\n' $PDF $(md5sum $PDF | cut -d' ' -f1) "pdftotext -bbox, then scripts/ci/ambrosini_s3_parse.py (log in ambrosini_s3.parse.log)" >> $M
   printf 'ambrosini_s3.parse.log\tlocal:%s\t-\t%s\n' $O/ambrosini_s3.tsv.xz "output of scripts/ci/ambrosini_s3_parse.py (module and row counts)" >> $M
 fi
-# T2T labels of the three scaffolding chimeras (HPRC release table, read by the user on 2026-11-25 and recorded in notes/memory.md); the other 30 excluded ends are in scripts/phr-detection/flank_joins_read_check.tsv
-if ! awk -F'\t' '$1 == "chimera_t2t_labels.txt" {f = 1} END {exit !f}' $M; then
-  grep -o "HG03521#2 chr3 T2T scaffold ([^)]*), NA18982#1 chr18 T2T scaffold ([^)]*), HG02922#1 contig not T2T" $R/notes/memory.md | head -1 > $O/chimera_t2t_labels.txt
-  printf 'chimera_t2t_labels.txt\tlocal:%s/notes/memory.md\t%s\t%s\n' $R $(md5sum $R/notes/memory.md | cut -d' ' -f1) "grep -o of the sentence on the HPRC T2T labels of the chimeras" >> $M
-fi
 # partners of the added Yq windows: wfmash records of the 101 Yq flanks against 5 Mb p-arm flanks, grouped by partner chromosome and 5 kb bin (make_phr_checks_sources.yqpaf.sh runs on the host)
 if ! awk -F'\t' '$1 == "full5mb.yq_partners.tsv.xz" {f = 1} END {exit !f}' $M; then
   ssh $H bash -s < $R/scripts/ci/audit_groups/make_phr_checks_sources.yqpaf.sh > $O/full5mb.yq_partners.tsv

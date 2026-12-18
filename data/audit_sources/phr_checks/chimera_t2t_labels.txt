@@ -1,1 +1,0 @@
-HG03521#2 chr3 T2T scaffold (1 gap), NA18982#1 chr18 T2T scaffold (2 gaps), HG02922#1 contig not T2T
