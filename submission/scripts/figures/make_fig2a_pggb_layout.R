@@ -69,7 +69,7 @@ lay$node <- lay$idx %/% 2L + 1L
 # submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R and
 # make_fig4b_porec_community.R (Leiden C1..C15 in numeric order). NA = gray.
 pal <- c(C1="#2E6FBB", C2="#D95F02", C3="#1B9E77", C4="#7570B3", C5="#E7298A",
-         C6="#66A61E", C7="#E6AB02", C8="#A6761D", C9="#1F78B4", C10="#B2DF8A",
+         C6="#66A61E", C7="#E6AB02", C8="#A6761D", C9="#17BECF", C10="#B2DF8A",
          C11="#FB9A99", C12="#FDBF6F", C13="#CAB2D6", C14="#6A3D9A", C15="#B15928",
          `NA`="#D9D9D9")
 levs <- names(pal)

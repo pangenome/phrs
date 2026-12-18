@@ -268,7 +268,7 @@ blocks$members <- vapply(seq_len(nrow(blocks)), function(i) {
 
 community_cols <- setNames(
   c("#2E6FBB", "#D95F02", "#1B9E77", "#7570B3", "#E7298A", "#66A61E", "#E6AB02",
-    "#A6761D", "#1F78B4", "#B2DF8A", "#FB9A99", "#FDBF6F", "#CAB2D6", "#6A3D9A",
+    "#A6761D", "#17BECF", "#B2DF8A", "#FB9A99", "#FDBF6F", "#CAB2D6", "#6A3D9A",
     "#B15928"), paste0("C", 1:15))
 
 write.table(blocks,

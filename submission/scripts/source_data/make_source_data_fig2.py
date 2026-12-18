@@ -22,7 +22,7 @@ LAY, NC, ANC = ("data/fig2a_pggb_layout.final33.og.lay.tsv.gz", "data/fig2a_node
 ROT = 332
 DIST, LEID = "data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv", "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"
 PAL = dict(zip([f"C{i}" for i in range(1, 16)] + ["NA"],
-               ["#2E6FBB", "#D95F02", "#1B9E77", "#7570B3", "#E7298A", "#66A61E", "#E6AB02", "#A6761D", "#1F78B4",
+               ["#2E6FBB", "#D95F02", "#1B9E77", "#7570B3", "#E7298A", "#66A61E", "#E6AB02", "#A6761D", "#17BECF",
                 "#B2DF8A", "#FB9A99", "#FDBF6F", "#CAB2D6", "#6A3D9A", "#B15928", "#D9D9D9"]))
 log(f"inputs: {LAY}; {NC}; {ANC}; rotation {ROT} degrees; {DIST}; {LEID}; out {OUT}")
 

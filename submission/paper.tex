@@ -427,8 +427,8 @@ should approach allelic divergence where exchange is frequent. We compared, over
 pair of the all-against-all alignment of the 18,794 telomere-anchored windows, the divergence between
 copies of the same arm in different haplotypes (allelic) with that between copies on different
 chromosomes (paralogous). Paralogous copies are six times more divergent overall (median 0.89\%
-against 0.15\%, Fig.~\ref{fig:fig4}b), and the ratio separates three regimes
-(Fig.~\ref{fig:fig4}a, Extended Data Table~\ref{tab:community_tiers}). Non-homologous copies are as
+against 0.15\%, Fig.~\ref{fig:fig4}b, Extended Data Fig.~\ref{fig:ed4}a,b), and the ratio separates three regimes
+(Fig.~\ref{fig:fig4}a, Extended Data Table~\ref{tab:community_tiers}). In five of the six communities with three or more arms, member arms are also less divergent from each other than from arms outside the community (ratio 0.47 in C11 to 0.95 in C5), and in the acrocentric short arms of C7 they are not (1.13, Extended Data Fig.~\ref{fig:ed4}c). Non-homologous copies are as
 similar as alleles in the acrocentric short arms and PAR1 (ratio 1.0), 1.25 times more divergent in PAR2,
 2.9 to 3.7 times in C1, C3, C11 and C8, 6.9 to 12.3 times in C12, C5, C2 and C6, and 27 times in C4, a residual pairing of two arms. Along the
 chromosome end the median ratio is 1.2--2.1 between 6 and 16\,kb and 6.9 at 200--500\,kb
@@ -504,9 +504,9 @@ against 4,743--5,204 records of about 50,000\,bp beyond 28\,kb. A tandem array w
 haplotypes produces exactly that: short, phase-shifted, partly paralogous matches instead of one
 homologous stretch. The paralogous/allelic ratio in that zone is therefore undefined rather than
 noisy, and we exclude it rather than report it (Extended Data Fig.~\ref{fig:ed5}). Outside the
-excluded zone the median ratio over arms rises with distance, from 1.86 and 1.19 in the two bins
+excluded zone the median ratio over arms rises with distance (Extended Data Fig.~\ref{fig:ed5}a), from 1.86 and 1.19 in the two bins
 between 6 and 10\,kb through about 2.5 at 20--50\,kb (bins from 1.4 to 5.3) to 6.9 in the last bin,
-200--500\,kb.
+200--500\,kb. The median ratio of an arm is close to 1 in the acrocentric short arms (C7, 1.03) and in PAR1 and PAR2 (0.98 and 1.20), and higher in the other communities, from 1.5 in C3 to 9.5 in C8 (Extended Data Fig.~\ref{fig:ed5}c).
 
 \subsection*{Direct test for exchange between non-homologous ends}
 
@@ -650,10 +650,10 @@ summarize which annotated gene modules are disproportionately represented in
 the PHR compartment. Because duplicated copies are counted separately, these
 results describe annotation burden across physical gene copies rather than
 independent functional systems. The copy-number-aware enrichment pattern
-reflects this block-scale organization. Four of the six functional classes of Extended Data
+reflects this block-scale organization. Three of the six functional classes of Extended Data
 Fig.~\ref{fig:ed2} relate to chromosome inheritance across generations: sister-chromatid cohesion and
-chromosome organization (DDX11 and WASH), germ-cell development (SEPTIN14) and genome reactivation after
-fertilization (DUX4). The other two, WBP1L/CXCL12 signaling and RPL23A ribosomal and nucleolar functions, do not. The dispersal of multiple related copies across chromosome ends
+chromosome organization (DDX11), germ-cell development (SEPTIN14) and genome reactivation after
+fertilization (DUX4). The other three, WASH endosomal actin, WBP1L/CXCL12 signaling and RPL23A ribosomal and nucleolar functions, do not. The dispersal of multiple related copies across chromosome ends
 could buffer against loss of any one copy, while recurrent exchange could both
 maintain similarity and generate new variants
 \cite{Linardopoulou2005,Ambrosini2007}. PHRs may therefore provide both
@@ -1631,7 +1631,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \begin{figure}[htb!]
   \centering
   \begin{overpic}[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig5_telomere_profile.pdf}%
-    \put(0,28.2){\textbf{\large\sffamily a}}\put(36.75,28.2){\textbf{\large\sffamily b}}\put(73.5,28.2){\textbf{\large\sffamily c}}\end{overpic}
+    \put(0,27.9){\textbf{\large\sffamily a}}\put(36.75,27.9){\textbf{\large\sffamily b}}\put(73.5,27.9){\textbf{\large\sffamily c}}\end{overpic}
   \caption{\textbf{Divergence ratio against distance from the telomere.}
     The ordinate is the paralogous/allelic divergence ratio: the median inter-chromosomal paralogous
     divergence of a distance bin (2\,kb bins to 50\,kb, then 50--75, 75--100, 100--150, 150--200 and

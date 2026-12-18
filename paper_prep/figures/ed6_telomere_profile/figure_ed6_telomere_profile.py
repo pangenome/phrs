@@ -86,7 +86,7 @@ axB.set_xlim(left=1)
 plain(axB.xaxis, axB.yaxis)
 axB.set_xlabel("distance from telomere (kb)"); axB.set_ylabel("paralog / allelic ratio")
 print("panel B: %d of %d usable ends drawn" % (min(350, len(usable)), len(usable)))  # no panel titles (removed 2026-12-17): the caption describes each panel
-axB.legend(fontsize=6, loc="lower right", ncol=1)
+axB.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=4, frameon=False)  # below the axes: inside, it covered the C7, C15 and C14 curves at 100-300 kb
 
 # ---- C: per-arm median ratio by tier
 data, labs, cols = [], [], []

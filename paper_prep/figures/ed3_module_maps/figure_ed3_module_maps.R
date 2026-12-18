@@ -31,7 +31,7 @@ cat("blocks:", nrow(blk), "from", nrow(dd), "bins, all labelled\n")
 # fonts, legend position and page size as ED2 (make_functional_component_heatmap.R), canonical paper community palette
 # (submission/scripts/figures/make_fig2a_pggb_layout.R)
 pal <- c(C1 = "#2E6FBB", C2 = "#D95F02", C3 = "#1B9E77", C4 = "#7570B3", C5 = "#E7298A", C6 = "#66A61E",
-         C7 = "#E6AB02", C8 = "#A6761D", C9 = "#1F78B4", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
+         C7 = "#E6AB02", C8 = "#A6761D", C9 = "#17BECF", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
          C13 = "#CAB2D6", C14 = "#6A3D9A", C15 = "#B15928")
 lum <- function(h) { v <- col2rgb(h) / 255; drop(c(0.299, 0.587, 0.114) %*% v) }
 blk[, txt := ifelse(lum(pal[comm]) < 0.6, "white", "#1f1f1f")]
