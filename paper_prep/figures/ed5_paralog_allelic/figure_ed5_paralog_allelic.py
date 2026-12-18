@@ -129,8 +129,8 @@ def main():
     inter_pt_rec = hist_to_points(classes["paralog_inter_chrom"]["hist"], bpu)
     intra_pt_rec = hist_to_points(classes["paralog_intra_chrom"]["hist"], bpu)
     for pt, lab, col in ((alle_pt, "allelic (same arm)", C_ALLELE),
-                         (intra_pt_rec, "paralog, same chromosome", C_IN),
-                         (inter_pt_rec, "paralog, different chromosome", C_OUT)):
+                         (intra_pt_rec, "paralog, same chromosome", C_OUT),
+                         (inter_pt_rec, "paralog, different chromosome", C_IN)):  # orange = different chromosome, as Fig. 4b
         xs, ys = ecdf(pt)
         ax.plot(xs, ys, color=col, lw=1.2, label=f"{lab}, median {median_of(pt)*100:.2f}%")
     ax.set_xscale("log")

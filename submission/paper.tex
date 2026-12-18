@@ -854,11 +854,11 @@ or Genome in a Bottle (GIAB), assigning the Barbadian (ACB), St.\ Louis African 
 (70 AFR, 44 AMR, 51 EAS, 31 EUR and 36 SAS individuals). These continental labels are coarse groupings of continuous ancestry \cite{ancestry_lewis2022}, and we use them only to compare subtelomeric differentiation with the genome-wide differentiation between the same groups. For the whole-genome survey we
 added GRCh38, giving 466 input sequences, and used wfmash v0.23.0~\cite{wfmash}
 (\texttt{-p 95 -P inf}) to align 25,272 sampled ordered target--query
-pairs, representing 11.6\% of the $466^{2}$ possible ordered pairs.
+pairs, representing 11.6\% of the 217,156 (466 squared) possible ordered pairs.
 We set this sample size using the Erd\H{o}s--R\'{e}nyi random-graph model.
 Under that model the network of 466 sequences is connected with near-certainty
 (probability above 99.99\%) once about 3.5\% of the possible pairs are drawn. We sampled more than
-this so that queries need few transitive hops, not only a connected network. Because alignment is symmetric, sampling 11.6\% of the ordered pairs connects about 22\% of the unordered sequence pairs, which exceeds the model's diameter-two threshold for this graph ($\sqrt{2\ln(466)/466}\approx 16\%$). Any two sequences are therefore expected to be linked through at most one intermediate. We indexed the resulting pairwise alignments with IMPG v0.3.4 (commit 8514a0f). For Fig.~\ref{fig:fig1}a, we queried the implicit pangenome graph in
+this so that queries need few transitive hops, not only a connected network. Because alignment is symmetric, sampling 11.6\% of the ordered pairs connects about 22\% of the unordered sequence pairs, which exceeds the model's diameter-two threshold for this graph (the square root of twice the natural logarithm of 466 divided by 466, about 16\%). Any two sequences are therefore expected to be linked through at most one intermediate. We indexed the resulting pairwise alignments with IMPG v0.3.4 (commit 8514a0f). For Fig.~\ref{fig:fig1}a, we queried the implicit pangenome graph in
 non-overlapping 100 kb windows spanning CHM13, following at most five transitive
 alignment hops at a minimum estimated identity of 98\%, continuing a transitive hop only from an
 alignment of at least 10\,kb and keeping sequences reached over at least 3\,kb, and summarized for each
@@ -1067,7 +1067,7 @@ in R (Fig.~\ref{fig:fig2}a), each node colored by the dominant arm-level Leiden
 community of the PHR paths crossing it. The arm-level distance matrix is the mean
 pairwise Jaccard distance between PHR sequences within each arm pair. From it, arm-level
 communities were inferred with the Leiden algorithm (R, igraph) after converting distances to graph weights
-$w_{ij} = \exp(-d_{ij} / \mathrm{median}(d))$ and scanning Leiden resolution from
+(the exponential of minus the distance divided by the median distance) and scanning Leiden resolution from
 0.1 to 3.0, and we selected the maximum-silhouette partition (resolution 1.17 or 1.18 for the reported partition).
 Leiden starts from a random seed, so we repeated the resolution scan and the final partition with 1,000 seeds on the arm-level matrix of the final PHR set.
 They gave four distinct partitions: a 15-community partition in 754 seeds, which we report, a second 15-community partition in 213 seeds (mean silhouette 0.336 against 0.351), a 13-community partition in 32 seeds and a fourth 15-community partition in one seed.
@@ -1076,7 +1076,7 @@ The 754-seed and 213-seed partitions together account for 967 of the 1,000 seeds
 We classified every pair of arms assigned to the same community as either
 same-type (p--p or q--q) or mixed (p--q) and compared the
 within-community counts with the corresponding counts across all
-$\binom{41}{2}=820$ possible pairs of PHR-bearing arms.
+820 possible pairs of the 41 PHR-bearing arms.
 We tested the excess of same-type pairs by permuting arm type across arms with community sizes
 fixed (20,000 permutations, one-sided), once over all 41 arms and once without the acrocentric
 community C7, the pseudoautosomal communities C14 and C15, and C6 (26 arms, 325 pairs).
@@ -1166,7 +1166,7 @@ bootstrap-resampled the PHRs, recomputed the arm-level matrix and rebuilt the ar
 \emph{Statistical controls for the clustering statistics.} The arm-level
 trees were assessed with a bootstrap of the arm-level matrix. In each of 1,000 replicates we
 resampled the PHRs of every arm with replacement (15,641 PHRs, arm sizes kept), recomputed the
-arm-level matrix as the mean pairwise Jaccard distance from the full $15{,}641 \times 15{,}641$ matrix,
+arm-level matrix as the mean pairwise Jaccard distance from the full matrix of all 15,641 PHRs against each other,
 and rebuilt neighbor-joining and UPGMA trees. Eleven of the twelve communities with two or more arms
 are recovered in at least 94\% of replicates by both methods, C6 in all of them. C12 (2q, 20p) is
 recovered in 99.9\% of neighbor-joining trees and in 2.3\% of UPGMA trees, and it is not a clade of
@@ -1242,7 +1242,7 @@ differences in contact opportunity caused by different numbers of valid bins, so
 pairs spanning more bins do not automatically have larger total contact.
 
 We formed pairs within one genome, because a contact map holds only its own sample. In HG002 the
-77 PHR sequences on 41 arms give $\binom{77}{2} = 2{,}926$ pairs, and removing the 96 pairs on the
+77 PHR sequences on 41 arms give 2,926 pairs (77 times 76, halved), and removing the 96 pairs on the
 same chromosome leaves the 2,830 pairs of Fig.~\ref{fig:fig3}a.
 
 We report each Spearman correlation as a descriptive measure of how strongly
@@ -1288,8 +1288,8 @@ Hi-C the same comparison gives 0.0687 against 0.0542 and 0.673 against 0.533 (68
 \subsection*{Read-level simulation of placement errors}
 
 For each chromosome end we defined an end domain (the PHR window plus its 100\,kb centromere-ward flank) and simulated reads with no contact between ends.
-For Hi-C, the first read of each pair started uniformly in the end domain and the second lay at a distance $s$ with $P(s)\propto1/s$ on [1\,kb, 500\,kb], toward the telomere or the centromere at random, at 40 read pairs per kb of end domain (863,800 pairs over 77 HG002 ends, 425,600 over 38 CHM13 ends).
-For Pore-C and CiFi, each read held $K\geq2$ monomers ($K-2$ Poisson with mean 2, at most 20), each the NlaIII or DpnII restriction fragment at a position drawn in the same way, joined by the restriction site, at 20 reads per kb of end domain.
+For Hi-C, the first read of each pair started uniformly in the end domain and the second lay at a distance between 1 and 500\,kb drawn with probability inversely proportional to the distance, toward the telomere or the centromere at random, at 40 read pairs per kb of end domain (863,800 pairs over 77 HG002 ends, 425,600 over 38 CHM13 ends).
+For Pore-C and CiFi, each read held two monomers plus a Poisson number with mean 2 (at most 20 monomers), each the NlaIII or DpnII restriction fragment at a position drawn in the same way, joined by the restriction site, at 20 reads per kb of end domain.
 We ran two error models.
 In the first, Hi-C reads (250\,bp in HG002, 150\,bp in CHM13, as the real reads) carried 0.2\% substitutions, Pore-C reads 0.5\% substitutions, 0.25\% insertions and 0.25\% deletions, and CiFi reads one tenth of these rates.
 In the second, each simulated Hi-C read took the length, base qualities and mismatch positions of a random real read of the same mate, with random bases over its 5$'$ soft clip and the sequence of the partner locus over its 3$'$ soft clip, and each Pore-C read took the substitution, insertion and deletion rates of a random real read and each monomer the soft-clipped fractions of a random real monomer.
@@ -1326,7 +1326,7 @@ least two called haplotypes per superpopulation that are polymorphic in the 231 
 counted alleles per haplotype per superpopulation, and computed Hudson $F_{ST}$ as the ratio of
 averages \cite{subtel_popgen_bhatia2013}, with a delete-one-block jackknife over 582 blocks of
 5 Mb for the 95\% interval (\texttt{scripts/popgen/genomewide\_fst\_hprcv2.py}). The same
-comparison with the genome-wide values computed by the subtelomeric formula, $(H_T-H_S)/H_T$, gives
+comparison with the genome-wide values computed by the subtelomeric formula (total heterozygosity minus mean within-population heterozygosity, divided by total heterozygosity) gives
 the same result: every AFR pair and all non-African pairs except AMR--EAS include the genome-wide
 value. We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
 r2 provides local-ancestry calls (point cloud local ancestry inference, PCLAI) that are released in assembly, CHM13 and GRCh38
@@ -1447,8 +1447,7 @@ which we refer to throughout as \emph{graph dice}: the fraction of the combined 
 two paths that is shared. Two properties recommend it here. It is coverage-aware,
 so a candidate that matches only part of a window is penalized, which is the question we are asking of
 these ends. And it is the same overlap measure that defines the communities elsewhere in the paper, which
-is reported as a Jaccard index. For the same node multisets the two are related exactly by
-$D=2J/(1+J)$, a strictly monotone transform, so no ranking depends on which is quoted. The Mash-transformed \texttt{estimated.identity} emitted by the same command
+is reported as a Jaccard index. For the same node multisets dice is exactly twice the Jaccard index divided by one plus the Jaccard index, a strictly monotone transform, so no ranking depends on which is quoted. The Mash-transformed \texttt{estimated.identity} emitted by the same command
 in its faster sketch mode is not used in this test: it is a function of the k-mer Jaccard rather than of the graph,
 and it compresses differences between near-identical candidates. Candidate rankings are read directly from
 the graph dice values, with every candidate present at once and no dependence on a frequency threshold.
