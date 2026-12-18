@@ -20,7 +20,7 @@ grep -o 'fig/ExtendedDataFigures/ED_Fig[0-9]*_[A-Za-z0-9_]*\.pdf' paper.tex | gr
 done
 # ED1, ED4, ED5 (panel letters set by \put in paper.tex), ED6 and ED8 (figures assembled in paper.tex from several panels): lines from the \begin{figure} before \label{fig:edN}
 # up to the line before its \caption, typeset alone at the paper's text width with a 14 pt white border (4 pt cut the ED4 panel letters, which sit above the image), then rasterized.
-# ED1 at 955 dpi (its print-size body is 329.8 pt wide, so it keeps 4,363 px), ED4 at 680 and ED5 at 822 dpi (3,444 and 4,163 px, at least their former 3,195 and 4,160 px), ED6 at 770 dpi (keeps the 3,600 px of panel C), ED8 at 400 dpi (keeps the 1,793 px of its browser panels at 0.96 text width).
+# ED1 at 955 dpi (its print-size body is 329.8 pt wide, so it keeps 4,363 px), ED4 at 680 and ED5 at 822 dpi (3,444 and 4,163 px, at least their former 3,195 and 4,160 px), ED6 at 770 dpi (keeps the 3,600 px of panel C), ED8 at 444 dpi (keeps the 1,793 px of its browser panels at 0.86 text width, 291.2 pt).
 # The standalone preamble has no font package, as paper.tex, so \sffamily panel letters are Computer Modern Sans in both.
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 body () {  # LABEL DPI NAME
@@ -39,5 +39,5 @@ body ed1 955 ED_Fig1_human_contacts
 body ed4 680 ED_Fig4_paralog_allelic_scope
 body ed5 822 ED_Fig5_telomere_profile
 body ed6 770 ED_Fig6_pedigree
-body ed8 400 ED_Fig8_browser_views
+body ed8 444 ED_Fig8_browser_views
 echo "$(date '+%F %T') done, $(ls $OUT/*.tif | wc -l) TIFF files"

@@ -14,8 +14,11 @@ st_lines <- function(ylabels, xlabels = "0") {                 # label distances
   h <- .pl(1.37 * ST[["tick"]])                                 # label box height, 1.37 em
   t <- .pl(ST[["tick_len"]] + 1.5)                              # tick label distance from axis
   th <- .pl(1.37 * ST[["title"]])                               # title box, 1.37 em
-  # x: the boxes carry ~1 pt of white space more than the y-label widths, so 1 pt less gap
-  list(t = t, x = t + h + .pl(ST[["gap"]] - 1), y = t + w + .pl(ST[["gap"]]), th = th)
+  # x: R puts side-1 text with its baseline 0.8 lines below the given line, so the x labels go on line tx, which puts
+  # their digit tops (0.72 em) tick_len + 1.5 pt below the axis as on y; the x title keeps its gap to the labels
+  tx <- .pl(ST[["tick_len"]] + 1.5 + 0.72 * ST[["tick"]]) - 0.8
+  # the boxes carry ~1 pt of white space more than the y-label widths, so 1 pt less gap
+  list(t = t, tx = tx, x = tx + h + .pl(ST[["gap"]] - 1), y = t + w + .pl(ST[["gap"]]), th = th)
 }
 # margins (lines) that fit horizontal y labels, x labels and both titles, plus top/right in pt
 st_mar <- function(ylabels, xlabels = "0", top_pt = 6, right_pt = 6) {
@@ -26,10 +29,10 @@ st_axes <- function(xat, yat, xlab, ylab, xlabels = TRUE, ylabels = TRUE, ylabel
   L <- st_lines(if (is.null(ylabels_w)) (if (isTRUE(ylabels)) format(yat) else ylabels) else ylabels_w,
                 if (isTRUE(xlabels)) format(xat) else xlabels)
   tcl <- -.pl(ST[["tick_len"]]) * .lu() / (par("cin")[2] * par("cex"))   # tcl is in text-line heights
-  if (isTRUE(xlabels)) axis(1, at = xat, cex.axis = st_cex(ST[["tick"]]), mgp = c(0, L$t, 0), tcl = tcl)
+  if (isTRUE(xlabels)) axis(1, at = xat, cex.axis = st_cex(ST[["tick"]]), mgp = c(0, L$tx, 0), tcl = tcl)
   else {                                      # given labels: all drawn (axis() drops close ones)
-    axis(1, at = xat, labels = FALSE, tcl = tcl, mgp = c(0, L$t, 0))
-    mtext(xlabels, side = 1, at = xat, line = L$t, padj = 0, cex = st_cex(ST[["tick"]]) * par("cex"))
+    axis(1, at = xat, labels = FALSE, tcl = tcl, mgp = c(0, L$tx, 0))
+    mtext(xlabels, side = 1, at = xat, line = L$tx, padj = 0, cex = st_cex(ST[["tick"]]) * par("cex"))
   }
   axis(2, at = yat, labels = ylabels, cex.axis = st_cex(ST[["tick"]]), mgp = c(0, L$t, 0), tcl = tcl, las = 1)
   mtext(xlab, side = 1, line = L$x, padj = 0, cex = st_cex(ST[["title"]]) * par("cex"))
@@ -55,10 +58,11 @@ st_logscatter <- function(x, y, col, xlab, ylab, rho, legend_inset = c(0.02, 0.0
           ylabels = lab, ylabels_w = st_logscatter_labels)
   fit <- lm(log10(yp) ~ x); xs <- seq(min(x), max(x), length.out = 100)
   lines(xs, 10 ^ predict(fit, data.frame(x = xs)), col = "#111111", lwd = 1)
-  legend("bottomright", inset = legend_inset, bty = "n", cex = st_cex(ST[["text"]]), text.col = "#222222",
+  # legends on an 80% white background: the fit line passes under them (audit 2026-12-18)
+  legend("bottomright", inset = legend_inset, bty = "o", bg = adjustcolor("white", 0.8), box.col = NA, cex = st_cex(ST[["text"]]), text.col = "#222222",
          legend = c(sprintf("n = %s PHR pairs", format(length(x), big.mark = ",")),
                     sprintf("Spearman rho = %s", formatC(rho, format = "f", digits = 3))))
-  legend("topleft", legend = "y axis: log scale; 0 shown at floor", bty = "n",
+  legend("topleft", legend = "y axis: log scale; 0 shown at floor", bty = "o", bg = adjustcolor("white", 0.8), box.col = NA,
          cex = st_cex(ST[["text"]]), text.font = 3, inset = c(-0.03, -0.01))
 }
 # Geometry of that scatter, in inches at print size: square side Q, margins from st_mar.

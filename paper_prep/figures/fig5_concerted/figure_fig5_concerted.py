@@ -158,7 +158,7 @@ ax.hlines(1.0, MASK, 600, color="k", lw=0.8, ls=":")
 ax.text(60, 0.85, "paralogous = allelic", fontsize=FS_NOTE, va="top")  # below the curves, which run near 1 from 6 to 50 kb
 ax.set_xlabel("distance from the telomere (kb)")
 ax.set_ylabel("paralogous / allelic ratio")
-ax.legend(loc="upper center", bbox_to_anchor=((CW / 2 - XL) / (XR - XL), -27 / H2), ncol=4, frameon=False, columnspacing=1.0)  # 27 pt under the frame: below ticks and title
+ax.legend(loc="upper center", bbox_to_anchor=((CW / 2 - XL) / (XR - XL), -24 / H2), ncol=4, frameon=False, columnspacing=1.0)  # 24 pt under the frame: below ticks and title
 
 # ---- d: copy trees of four duplicon families (code as scripts/cladistics/plot_duplicon_trees.py)
 TOK = re.compile(r"\(|\)|,|:[-0-9.eE]+|;|[^(),:;]+")

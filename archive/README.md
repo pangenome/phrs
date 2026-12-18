@@ -1,3 +1,5 @@
 # Archive
 
 Files that used to sit at the repository root (working spreadsheets, an early analysis report, a draft framing note, a slide render log and a mouse figure draft). They are kept for the record and are not used by any analysis or by the manuscript. The referee reports moved to `response/PEER_REVIEW.md`.
+
+`submission_fig_unused/`: figure files that `submission/paper.tex` no longer includes (retired Fig. 5 panels C and D, the pedigree untangle and whole-genome recombination drafts, the maternal recombination ED drafts), moved here on 2026-12-18. Two of them (`Fig5C_paternal.pdf`, `Fig5D_pairwise_9q3q.pdf`) carry the old internal pedigree labels (DAD, SELF) rather than PAN ID and role.

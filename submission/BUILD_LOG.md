@@ -1114,3 +1114,5 @@ alignment-free check above covers referee #3 point 6 instead, using only mash.
 Build: exit 0, 0 undefined.
 
 ## 2026-12-08 17:55 MST Fig. 5 per Erik (meeting 2026-12-08): 5c full width, plain-number log axes, new 5d copy trees (ACRO_P_REPEAT, DDX11L, OR4G, TUBB8); former 5d moved to ED7D. compile.sh exit 0, 0 undefined in paper.log.
+
+## 2026-12-18 15:52 CET Print-size figure style (fig_style.R, fig_style.py) for Fig. 1-4 and ED1-ED7, scale-1 includes, ED6c text at 6/5 pt. compile.sh exit 0, 68 pages, 0 undefined in paper.log, no Float too large, all fonts embedded; tracked-changes PDF 68 pages.

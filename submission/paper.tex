@@ -312,6 +312,7 @@ or whether they were amplified in place cannot be decided from presence alone.
 
 \subsection*{Communities carry ordinary continental population structure}
 
+Duplications are more often stratified between human populations than deletions \cite{cnv_sudmant2015global}.
 If the exchange compartment were a distinct population-genetic entity, cross-arm sequence
 sharing should show population differentiation unlike the rest of the genome. It does not.
 % FINAL SET: F_ST from /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/freq754_231x.* (231 individuals, HG00272 and CHM13 excluded at input; baseline fst/genomewide_hprcv2.tsv, scripts/popgen/genomewide_fst_hprcv2.py) (scripts/popgen/cross_arm_affinity.py, fst_from_affinity.py, labels data/hprcv2.sample_superpopulation.tsv); PAR1 note response/notes/popgen_final_set_chrXp.md
@@ -540,7 +541,7 @@ second at 0.9985. The chr3-like character of the terminus is therefore real, but
 is similarity between shared subtelomeric blocks rather than a donor relationship: a 0.15\%
 difference in dice, well inside the range we measure at chromosome ends generally, where the
 median end's closest non-homologous partner is 0.54\% divergent (Extended Data Fig.~\ref{fig:ed4}d).
-His other chr9q haplotype does not carry this sequence at all: the 20\,kb tract aligns to
+His other chr9q haplotype does not carry this sequence: the 20\,kb tract aligns to
 the last 3\,Mb of that haplotype only over 265\,bp (minimap2 asm5). That the PAN011 chr3q terminus matches the PAN027 chr9q at 0.9985
 while one of his own chr9q copies lacks the sequence is the concerted-evolution signal itself: a
 non-homologous end carries a block that a homologous end does not.
@@ -779,16 +780,16 @@ The authors declare no competing interests.
   % Fig3c (294.4 pt wide) starts 22.1 pt from the left; Fig3a (151.4 pt) starts there too, so the two
   % scatter squares (34.4 pt into each PDF) are aligned; Fig3b starts 9.3 pt after Fig3a, so its
   % matrix square (17.5 pt into Fig3b) sits above the stage frame of Fig3c (177.4 pt into Fig3c),
-  % and is lowered 4.35 pt, so its square bottom (29.2 pt above the Fig3b bottom) is level with the
-  % Fig3a square bottom (24.8 pt). Panel letters in pt from the image bottom-left (overpic abs).
+  % and is lowered 9.59 pt, so its square bottom (29.2 pt above the Fig3b bottom) is level with the
+  % Fig3a square bottom (19.6 pt). Panel letters in pt from the image bottom-left (overpic abs).
   \makebox[\linewidth][l]{\hspace*{22.1pt}%
   \begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig3a_human_scatter.pdf}%
-    \put(-6,133){\textbf{\large\sffamily a}}\end{overpic}\hspace{9.3pt}%
-  \raisebox{-4.35pt}{\begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig3b_porec_community.pdf}%
+    \put(-6,127.8){\textbf{\large\sffamily a}}\end{overpic}\hspace{9.3pt}%
+  \raisebox{-9.59pt}{\begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig3b_porec_community.pdf}%
     \put(-6,149){\textbf{\large\sffamily b}}\end{overpic}}}\par
   \makebox[\linewidth][l]{\hspace*{22.1pt}%
   \begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
-    \put(-6,133){\textbf{\large\sffamily c}}\end{overpic}}
+    \put(-6,127.8){\textbf{\large\sffamily c}}\end{overpic}}
   \caption{\textbf{Sequence similarity tracks three-dimensional proximity.}
     \textbf{a}, Each dot is one inter-chromosomal pair of HG002
     pseudo-homolog regions (PHRs). \emph{x}, their Jaccard sequence similarity in
@@ -1488,7 +1489,7 @@ we compared it with a null that permutes the donor arms over all runs and so kee
 counts on both sides (10,000 permutations). The null fraction has mean 0.906 (95\% interval
 0.902--0.941), and 10 of the 10,000 permutations reach the observed fraction ($p = 0.0011$).
 
-\emph{Permuted parent-child pairs.} To estimate how often the scan calls a run between non-homologous chromosomes when the transmitted homolog is absent, we repeated it with the same alignment, similarity and run parameters on the two parent-child pairs of this family that did not transmit the query copy: the paternal copy of PAN027 (mother) against PAN010 (grandmother), and her maternal copy against PAN011 (grandfather). Neither target holds a copy identical by descent with the query. The first pair gives 13 runs between non-acrocentric chromosomes (226\,kb) and the second 9 (134\,kb), against none in the three true transmissions. Runs between acrocentric short arms number 187 (3,864\,kb) and 189 (3,344\,kb), against 20 and 8 in the true paternal and maternal transmissions, and runs from an acrocentric short arm to another chromosome number 5 (90\,kb) and 7 (90\,kb), against 1 (10\,kb) in the true paternal transmission. The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 (25 runs, 432\,kb). The first pair calls the same pairs of ends as the two candidates of the initial pass: five runs from the chr1p of PAN027 to the chr5q of PAN010 (identity 0.928--0.996 to her chr1p and 0.999 to her chr5q), and one run of 16\,kb from chr9q to chr3q next to the former tract (0.9894 to her chr9q and 0.9922 to her chr3q). The scan therefore calls runs between non-homologous ends when the transmitted homolog is missing from the target, which is what the misassembled chr9q of PAN011 and the loss of his chr5q at the seed-frequency threshold did in the original calls.
+\emph{Permuted parent-child pairs.} To estimate how often the scan calls a run between non-homologous chromosomes when the transmitted homolog is absent, we repeated it with the same alignment, similarity and run parameters on the two parent-child pairs of this family that did not transmit the query copy: the paternal copy of PAN027 (mother) against PAN010 (grandmother), and her maternal copy against PAN011 (grandfather). Neither target holds a copy identical by descent with the query. The first pair gives 13 runs between non-acrocentric chromosomes (226\,kb) and the second 9 (134\,kb), against none outside PAR1 in the three true transmissions. Runs between acrocentric short arms number 187 (3,864\,kb) and 189 (3,344\,kb), against 20 and 8 in the true paternal and maternal transmissions, and runs from an acrocentric short arm to another chromosome number 5 (90\,kb) and 7 (90\,kb), against 1 (10\,kb) in the true paternal transmission. The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 (25 runs, 432\,kb). The first pair calls the same pairs of ends as the two candidates of the initial pass: five runs from the chr1p of PAN027 to the chr5q of PAN010 (identity 0.928--0.996 to her chr1p and 0.999 to her chr5q), and one run of 16\,kb from chr9q to chr3q next to the former tract (0.9894 to her chr9q and 0.9922 to her chr3q). The scan therefore calls runs between non-homologous ends when the transmitted homolog is missing from the target, which is what the misassembled chr9q of PAN011 and the loss of his chr5q at the seed-frequency threshold did in the original calls.
 
 \emph{Assembly quality of the runs.} Besides the read-based correction of all four assemblies, we
 counted Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads) inside each
@@ -1526,7 +1527,7 @@ and GCA\_964188545) \cite{Francis2025}, and the WashU three-generation T2T
 pedigree assemblies are at \url{https://github.com/biomonika/washu-pedigree}
 \cite{Cechova2025}. Every change we made to
 them is a record of a VCF file per haplotype on the released coordinates (release v1.3.2, 63,394
-changes, shared with the authors of the pedigree assemblies), and the scripts that make the corrected
+changes, shared with the authors of the pedigree assemblies, in \texttt{data/pedigree\_v1.3.2} of the code repository), and the scripts that make the corrected
 assemblies from the released ones and the reads (\texttt{run\_v132.sh}) and write the VCF, chain and
 change tables (\texttt{make\_v132\_package.sh}) are in \texttt{scripts/pedigree/fig5\_v131\_check} of the
 code repository.
@@ -1548,9 +1549,9 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \begin{figure}[htb!]
   \centering
   % Drawn at print size (scale 1) with st_logscatter() of fig_style.R, as Fig. 3a: 111 pt squares,
-  % panels 151.4 x 141.8 pt, a and b on top, c below a. Letters in pt from the bottom-left.
+  % panels 151.4 x 136.6 pt, a and b on top, c below a. Letters in pt from the bottom-left.
   \begin{overpic}[scale=1,abs,unit=1pt]{fig/ExtendedDataFigures/ED_Fig1_human_contacts.pdf}%
-    \put(-6,275){\textbf{\large\sffamily a}}\put(145.4,275){\textbf{\large\sffamily b}}\put(-6,133){\textbf{\large\sffamily c}}\end{overpic}
+    \put(-6,264.5){\textbf{\large\sffamily a}}\put(149,264.5){\textbf{\large\sffamily b}}\put(-6,127.8){\textbf{\large\sffamily c}}\end{overpic}
   \caption{\textbf{The sequence-to-3D relationship replicates across genomes and
     contact assays.} Three companions to Fig.~\ref{fig:fig3}a, each panel a
     different genome and contact assay (two genomes across three assays), with
@@ -1668,7 +1669,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
   \newcommand{\fivesw}[1]{\textcolor[HTML]{#1}{\rule[-0.2ex]{2.2ex}{1.9ex}}}%
   \makebox[\linewidth][l]{%
     \begin{overpic}[width=135pt]{fig/MainFigures/Fig5A_pedigree.pdf}%
-      \put(1,50){\textbf{\large\sffamily a}}\end{overpic}\hfill
+      \put(1,60.7){\textbf{\large\sffamily a}}\end{overpic}\hfill
     \begin{overpic}[width=195pt]{fig/MainFigures/Fig5B_zoom9q3q.pdf}%
       \put(-3.5,42){\textbf{\large\sffamily b}}\end{overpic}}\\[9pt]
   \begin{overpic}[width=\linewidth]{fig/MainFigures/ED7C_paternal_corrected.png}%

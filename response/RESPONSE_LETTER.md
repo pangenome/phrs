@@ -211,17 +211,17 @@ All three of the referee's concerns were correct.
 | corrected chr9q haplotype 2 of PAN011 (grandfather), from his own HiFi reads only, no data from PAN027 | 1.0000 |
 | chr3q haplotype 2 of PAN011 | 0.9985 |
 | released (misassembled) chr9q haplotype 2 of PAN011 | 0.9918 |
-| chr9q haplotype 1 of PAN011 | no alignment (the 20 kb tract aligns to the last 3 Mb of this haplotype only over 265 bp, minimap2 asm5) |
+| chr9q haplotype 1 of PAN011 | no dice value (minimap2 asm5 aligns only 265 bp of the 20 kb tract to the last 3 Mb of this haplotype) |
 
   The homolog wins.
   The difference between chr3q and the homolog is 0.15% in graph dice.
   That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.54% divergent (Extended Data Fig. 4d).
 
-  The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence at all.
+  The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence.
   A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
   The pedigree figure moved to Extended Data Fig. 6, as a worked example of an assembly error that mimics an exchange.
 - A genome-wide distribution of identity margins.
-  We computed it for every 2 kb window of the three transmitted haplotypes that aligned to any non-homologous chromosome of the transmitting parent (193,134, 188,690 and 186,572 windows from PAN011 (grandfather) to PAN027 (mother), from PAN010 (grandmother) to PAN027, and from PAN027 to PAN028 (granddaughter)).
+  We computed it for every 2 kb window of the three transmitted haplotypes that aligned to any non-homologous chromosome of the transmitting parent (193,134, 188,690 and 186,572 windows from PAN011 (grandfather) to PAN027 (mother), from PAN010 (grandmother) to PAN027, and from PAN027 to PAN028 (granddaughter), of which 192,217, 188,340 and 186,264 have a match on both sides).
   The margin is the identity to the best window of the same chromosome in the parent minus the identity to the best window on any other parental chromosome.
 
 | transmission (corrected assemblies) | windows with both matches | 0.1% quantile | 1% quantile | 5% quantile | median | windows with a negative margin | of these in the 500 kb chromosome ends |
@@ -230,7 +230,7 @@ All three of the referee's concerns were correct.
 | PAN010 to PAN027 | 188,340 | -0.040 | 0.001 | 0.004 | 0.293 | 573 (0.30%) | 109 (2.3% of 4,647) |
 | PAN027 to PAN028 | 186,264 | -0.027 | 0.000 | 0.004 | 0.299 | 730 (0.39%) | 131 (3.0% of 4,403) |
 
-  - Negative margins are 8 to 16 times more frequent in the 500 kb chromosome ends than genome-wide, and a further 839 to 1,052 windows per transmission tie at a margin of exactly 0.
+  - Negative margins are 7.6 to 16.4 times more frequent in the 500 kb chromosome ends than genome-wide, and a further 839 to 1,052 windows per transmission tie at a margin of exactly 0.
   - The initial candidates sat in this tail, not beyond it. In the original scan the chr9q tract of PAN027 had a margin of -0.0068 (811 windows of 174,942 as low or lower, 0.46th percentile) and the two chr5q tracts -0.0063 and -0.0032 (0.48th and 0.59th percentiles). The chr5q tract of PAN028 (granddaughter), compared with her paternal copy, had -0.107 (674 windows of 167,355, 0.40th percentile). On the released v1.3.1 assemblies the chr9q tract had -0.0072 (0.35th percentile).
   - On the corrected assemblies the same tracts have positive margins, because the homolog now matches at identity 1.0000. The chr9q tract has +0.0009 (1.7th percentile) and the chr5q tracts of PAN027 +0.0013 and +0.0018 (2.3rd and 2.9th percentiles).
   - The 51 runs of the final scan have run margins from -0.273 to -0.0004 and lie at or below the 0.46th percentile of their transmission. 48 join acrocentric short arms, two are PAR1 and one joins chr22p to the interior of chr1.
@@ -386,7 +386,7 @@ Before any masked run we reproduced the published distance matrix and all eight 
 Satellite carries most of the shared sequence: with satellite masked before calling, 12 PHRs on 9 arms remain instead of 49 on 27, and only three arm pairs still share sequence (chr7p-chrXq with Jaccard 0.63, chr11q-chr7p with 0.06 and chr11q-chrXq with 0.08).
 With contact bins at least 25% or 50% satellite removed, these three pairs rank first, second and tenth in contact among 35 arm pairs at 20 kb at leptotene and pachytene (first, second and seventh at 90%), and the arm-level Mantel association persists (rho 0.31 to 0.47, p 0.0003 to 0.037 over the four stages, 20 and 50 kb, and contact bins dropped at 25%, 50% or 90% satellite).
 Dropping only the satellite-rich contact bins and keeping the original PHRs also leaves the association positive (rho 0.40 to 0.81 at 20 kb, all p ≤ 10^-4).
-On the same 318 arm pairs, the association is 0.39, 0.57, 0.62 and 0.34 (leptotene to diplotene) with all contact bins and 0.80, 0.81, 0.79 and 0.80 without the bins that are at least half satellite, so contacts measured on satellite weaken the association rather than create it.
+On the 318 arm pairs that keep contact after we drop the bins that are at least half satellite, the association is 0.39, 0.57, 0.62 and 0.34 (leptotene to diplotene) with all contact bins and 0.80, 0.81, 0.79 and 0.80 without the bins that are at least half satellite, so contacts measured on satellite weaken the association rather than create it.
 Similar non-satellite subtelomeres are therefore among the most contacting mouse ends, but three arm pairs cannot resolve stages, so the stage comparison rests on the satellite-rich p-arm ends.
 The split by arm type shows the same, because the q-arm flanks are nearly satellite-free.
 Over pairs of two p-arm PHRs the correlation is 0.285, 0.508, 0.323 and 0.023 from leptotene to diplotene (n = 722), with its maximum at zygotene.
@@ -487,7 +487,7 @@ Within 500 kb the PHR length is identical in 96.6% of flanks (18,161 of 18,794),
 The 101 Yq PHRs grow from 330-335 kb (PAR2) to 425-440 kb, because the satellite next to PAR2 (beta satellite, HSat3 and a composite satellite in the CHM13 annotation) matches sequence that the acrocentric short arms carry 2-5 Mb from their telomere, outside their 500 kb flanks, so all 2,012 added 5 kb windows are shared with acrocentric short arms and none with chrX.
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
 The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and the longest of the 31 CHM13 PHRs that make it up is 295 kb, so the flank does not censor it.
-We relabeled the last length column of Fig. 1b as 500+, and its legend now states that PHRs in that column reach the edge of the 500 kb flank, so their length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
+We relabeled the last length column of Fig. 1b as 500+, and its legend now states that this column holds the 1,145 PHRs of 490 kb or more, among them the 1,110 that reach the edge of the 500 kb flank, whose length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
 We restricted "walking inward from each telomere until inter-chromosomal similarity disappears" to the 14,531 of 15,641 PHRs that end inside the flank, and we give the 1,110 that reach its edge, 718 on the acrocentric short arms, 388 on Xp and Yp and 4 on other ends, as lower bounds.
 
 *Parameters and their sensitivity.*

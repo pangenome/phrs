@@ -138,7 +138,7 @@ def main():
     plain(ax.xaxis)
     ax.set_xlabel("substitution divergence")
     ax.set_ylabel("cumulative fraction\nof aligned bp")
-    ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -27 / H1), frameon=False)  # below the panel (paper style), 27 pt under the frame
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -24 / H1), frameon=False)  # below the panel (paper style), 24 pt under the frame (27 left the last row on the c labels)
     ax.axvline(base, color=C_ALLELE, ls=":", lw=0.8)
     ax.text(base * 0.92, 0.97, "allelic median\n%.2f%%" % (base * 100), color=C_ALLELE, ha="right", va="top", linespacing=1.0)
     ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])  # the 0.2 steps of the earlier version, not the 0.25 steps of a 62 pt frame
@@ -188,6 +188,7 @@ def main():
     ax.set_yticklabels([f"{r[0]} ({r[3]} arms, {r[2]} pairs)" for r in rows])
     ax.set_xlabel("within-community divergence / out-of-community divergence")
     ax.set_xlim(0.3, 1.15)
+    ax.set_ylim(-0.6, len(rows) - 0.4)          # the top dot (C7) clear of the frame
     ax.text(1.01, 1.5, "no\ncohesion", ha="left", va="center", color="#666666", linespacing=1.0)  # right of 1, between rows free of lines
 
     # ---- E: best non-homolog partner per end

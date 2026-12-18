@@ -54,15 +54,12 @@ items <- lapply(sources, function(src) {
 # The panel's dataset (caption a-c) is written above n and rho, bold, 6 pt.
 source(file.path(script_dir, "fig_style.R"))
 G <- st_logscatter_geom()
-# In these panels the fit line runs under the text: every legend gets a white, 80% opaque
-# background (st_logscatter() calls legend(); this wrapper only adds the background).
-legend <- function(..., bty) graphics::legend(..., bty = "o", bg = adjustcolor("white", 0.8), box.col = NA)
 plot_one <- function(it) {
   par(mar = G$mar, pty = "s")
   st_logscatter(it$d$jaccard, it$d$hic_contact_norm, it$src$color,
                 "PHR-pair Jaccard similarity", "3D contact frequency", it$rho,
                 legend_inset = c(0.02, 0.09))
-  legend("bottomright", inset = c(0.02, 0.25), bty = "n", cex = st_cex(ST[["text"]]),
+  legend("bottomright", inset = c(0.02, 0.25), bty = "o", bg = adjustcolor("white", 0.8), box.col = NA, cex = st_cex(ST[["text"]]),
          text.font = 2, text.col = "#222222", legend = it$src$dataset)
   box(lwd = 0.75)                               # the note background covers the top frame line
 }
