@@ -1403,7 +1403,7 @@ many-to-many mappings, no scaffold jumps) and returned every alignment to chromo
 When sweepga's conversion to PAF failed on a group, we reran the same FastGA call and converted its
 output with ALNtoPAF on one thread, which gave output identical to sweepga's on a group where both ran (180,184
 of 180,184 lines). We filtered to 18:18 mapping classes and summarized the
-query in non-overlapping 2 kb windows, excluding centromeric windows, windows
+query in non-overlapping 2 kb windows, excluding centromeric windows (the centromeric satellite block around the active higher-order repeat (HOR) array in the query's own cenSat annotation), windows
 without alignment support, and windows with inter-chromosomal alignment depth
 above 100. For each retained window we computed impg 0.4.1 (commit 3485adf) similarity and kept
 the best same-chromosome or homologous parental match and the best
@@ -1421,7 +1421,7 @@ the released assemblies we scanned thresholds 32, 48, 64, 96, 128, 192 and 255. 
 identity 1.0000, whereas the chr9q/chr3q candidate survives 32 and 48 but disappears by 96. Neither call is
 invariant to the parameter that was chosen for tractability, which is why the alignment identity alone is
 not used as evidence in this paper. Second, the assembly check: we corrected all four assemblies with each
-individual's own reads (above), and rescanned every transmission on the corrected assemblies. Genome-wide, among the 2\,kb windows of each transmitted haplotype that align to any non-homologous chromosome of the transmitting parent and also match the homolog (179,599--187,260 per transmission), 0.32--0.51\% have a negative margin, as do 2.3--7.9\% of those within 500\,kb of a chromosome end. The initial candidates sat at the 0.46th--0.59th percentile of this distribution in the original scan and at the 1.7th--3.0th percentile, with positive margins, on the corrected assemblies.
+individual's own reads (above), and rescanned every transmission on the corrected assemblies. Genome-wide, among the 2\,kb windows of each transmitted haplotype that align to any non-homologous chromosome of the transmitting parent and also match the homolog (186,264--192,217 per transmission), 0.30--0.48\% have a negative margin, as do 2.3--7.9\% of those within 500\,kb of a chromosome end. The initial candidates sat at the 0.46th--0.59th percentile of this distribution in the original scan and at the 1.7th--2.9th percentile, with positive margins, on the corrected assemblies.
 
 \emph{Competitive similarity test.} Because a call can be lost or created simply by which candidates reach
 the aligner, the definitive test offers all candidate ends simultaneously. We took the terminal 200\,kb of
@@ -1468,7 +1468,7 @@ presented only where the donor genome is complete: both of PAN027's parents are 
 whereas PAN028's father is not, so her paternal copy is excluded from the analysis.
 
 \emph{Pedigree runs and Leiden communities.} We assigned each end of a drawn run to a chromosome arm by
-its position relative to the active centromeric higher-order repeat (HOR) arrays of its own contig (release annotation), and
+its position relative to the active centromeric HOR arrays of its own contig (release annotation), and
 each arm to its Leiden community. Of the 51 runs of the three transmissions (1,044\,kb), 50 join arms of
 the same community (0.980, Wilson 95\% CI 0.897--0.997): the 48 runs between acrocentric short arms and
 the two PAR1 runs. The one exception joins the chr1q pericentromeric region of the paternal

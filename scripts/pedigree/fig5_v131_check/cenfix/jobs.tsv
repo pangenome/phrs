@@ -1,0 +1,9 @@
+JobID|JobName|State|Elapsed|NodeList|AllocCPUS
+2994604|cenfix_repro_pat|COMPLETED|00:12:04|tux05|48
+2994605|cenfix_own_pat|COMPLETED|00:12:05|tux05|48
+2994606|cenfix_repro_mat|COMPLETED|00:21:11|tux06|48
+2994607|cenfix_own_mat|COMPLETED|00:20:41|tux06|48
+2994608|cenfix_repro_kid|COMPLETED|00:21:24|tux07|48
+2994609|cenfix_own_kid|COMPLETED|00:20:23|tux07|48
+2994610|cenfix_post_repro|COMPLETED|00:05:31|octopus09|2
+2994611|cenfix_post_own|COMPLETED|00:05:42|octopus09|2

@@ -18,6 +18,7 @@ from importlib import util
 IN, DATA, OUT = sys.argv[1:4]
 PLOTTER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../../submission/scripts/figures/fig5_ribbon_plotter.py")
 MF = "/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131"
+V132_PREFIX = os.environ.get("MARGINS_V132_PREFIX", "")  # e.g. "cenfix/own/": the v1.3.2 class winners, depth reports and runs of that root
 ACRO = {"chr13", "chr14", "chr15", "chr21", "chr22"}
 SUBTEL = 500_000
 QS = (0.001, 0.01, 0.05, 0.5)
@@ -48,11 +49,11 @@ def origin(p):  # moosefs source of each local copy (copied with scp, depth repo
     b = os.path.basename(p); st, rest = b.split("_", 1) if b.startswith(("v132_", "rel131_")) else (b.split(".", 1)[0], b.split(".", 1)[1])
     run = "n18_rel131/pat" if st in ("rel131", "v131") else None
     for t, (c, _) in TR.items():
-        if c in b: run = run or f"n18/{t}"
+        if c in b: run = run or f"{V132_PREFIX}n18/{t}"
     if b.endswith(".cw.tsv.gz"): return f"{MF}/v132/{run}/outputs/{rest[:-10]}.class_winners.impg_similarity.tsv.gz"
     if b.endswith(".depth_report.tsv.gz"): return f"{MF}/v132/{run}/summaries/{rest[:-3]}"
     if b.endswith(".runs.tsv"):
-        t = rest.split(".")[0]; return f"{MF}/v132/{'runs_rel131' if st == 'rel131' else 'runs'}/{t}/{TR[t][0]}.whole_genome_ribbon_runs.tsv"
+        t = rest.split(".")[0]; return f"{MF}/v132/{'runs_rel131' if st == 'rel131' else V132_PREFIX + 'runs'}/{t}/{TR[t][0]}.whole_genome_ribbon_runs.tsv"
     if b.endswith(".query.fa.fai"):
         return p if p.startswith(DATA) else f"{MF}/{ {'v132': 'v132/inputs', 'v131': 'inputs_v131', 'v11': 'inputs_v11'}[st] }/{rest}"
     if b.endswith(".bed"):
