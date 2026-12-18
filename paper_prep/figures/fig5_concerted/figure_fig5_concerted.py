@@ -26,7 +26,7 @@ plt.rcParams.update({"font.size": 14, "axes.labelsize": 15, "xtick.labelsize": 1
                      "mathtext.it": "Nimbus Sans:italic", "mathtext.bf": "Nimbus Sans:bold"})
 FS_TICK, FS_TITLE, FS_NOTE, FS_VAL = 13, 16, 12, 11
 
-# FIG5_INPUT_DIR: a local copy of the three inputs below (same file names), when /moosefs is not mounted
+# FIG5_INPUT_DIR: a local copy of the four inputs below (same file names), when /moosefs is not mounted
 IN = os.environ.get("FIG5_INPUT_DIR")
 HET = os.path.join(IN, "hprc_het.json") if IN else "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/hprc_het.json"  # final set (the submission used /moosefs/erikg/phrs_tmp/hprc_het_final.json)
 CUR = os.path.join(IN, "telomere_end_curves.json") if IN else "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/telomere_end_curves.json"  # final set
@@ -86,7 +86,7 @@ ax.text(5.0, _row["C11"], "cohesive", fontsize=FS_NOTE, color="#555555", va="cen
 ax.text(16.0, _row["C5"], "facultative", fontsize=FS_NOTE, color="#555555", va="center")
 _c4 = [i for i, r in enumerate(rows) if r[0] == "C4"]
 if _c4:
-    ax.text(rows[_c4[0]][1] * 1.15, _c4[0], "residual\n(forced pairing)", fontsize=FS_NOTE, color="#4d4d4d", va="center")
+    ax.text(rows[_c4[0]][1] * 1.14, _c4[0] + 0.3, "residual\n(forced\npairing)", fontsize=FS_NOTE, color="#4d4d4d", va="top")  # top-aligned inside the frame
 
 # ---- b: ECDF allelic vs paralogous
 ax = fig.add_subplot(gs[0, 1])
@@ -103,11 +103,11 @@ for key, lab, col in (("allelic_between_indiv", "allelic", "#4c72b0"),
     xs, ys = ecdf(pts(cls[key]["hist"]))
     SD.setdefault("b", [("class", "substitution_divergence", "cumulative_fraction_of_aligned_bp")]).extend((lab, x, y) for x, y in zip(xs, ys))
     ax.plot(xs, ys, color=col, lw=1.8,
-            label=f"{lab}, median {cls[key]['d_sub_median_record']*100:.2f}%")
+            label=f"{lab}\nmedian {cls[key]['d_sub_median_record']*100:.2f}%")
 ax.set_xscale("log"); ax.set_xlim(1e-4, 0.2)
 ax.set_xlabel("substitution divergence"); ax.set_ylabel("cumulative fraction of aligned bp")
 ax.set_title(" ", fontsize=FS_TITLE, loc="left")  # no in-figure title (paper style); the blank keeps the layout and the panel-letter positions
-ax.legend(loc="lower right")
+ax.legend(loc="lower right", frameon=False)  # two-line labels keep it right of the paralogous curve
 
 # ---- c: ratio vs distance
 ax = fig.add_subplot(gs[1, :])

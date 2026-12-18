@@ -8,6 +8,9 @@ ED6 B: the 2 kb windows of panel B (make_fig5_zoom.R, SELF.p chr9 136.13-136.19 
 ED6 C: the drawn non-homologous runs (scripts/pedigree/fig5_v131_check/results/fig5_final/PAN027pat_vs_PAN011_joint.whole_genome_ribbon_runs.tsv);
   the gray same-chromosome chains come from the corrected class-winner table, which is in data/.
 out: submission/source_data/Source_Data_ED6.xlsx
+Submitted file (WashU v1.3.2): PSD_REL=data/fig5_rel131_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz
+  PSD_CORR=data/fig5_v132_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz PSD_RUNS=data/PAN027pat_vs_PAN011_joint.v132.whole_genome_ribbon_runs.tsv
+  PSD_SHIFT=7731 PSD_CORR_SHIFT=67 (runs table copied from octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/cenfix/own/runs/pat/).
 Environment (defaults = the v1.1 files above): PSD_OUT, PSD_REL, PSD_CORR (class winners), PSD_RUNS (ED6 C runs),
   PSD_SHIFT (bp added to the ED6 B window 136,130,000-136,190,000, e.g. 7731 for v1.3.1 coordinates),
   PSD_REL_SHIFT / PSD_CORR_SHIFT (bp added to a table's positions before the window test; rows keep their own coordinates).
@@ -35,5 +38,11 @@ def win(path, release, classes, fs=0):
 b = [("assemblies", "PAN027_paternal_chr9_start", "PAN027_paternal_chr9_end", "winner_class", "PAN011_sequence", "best_match_identity")]
 b += win(REL, "released", {"same_chrom"}, int(E("PSD_REL_SHIFT", "0")))
 b += win(CORR, "corrected", {"same_chrom", "interchrom"}, int(E("PSD_CORR_SHIFT", "0")))
+def num(x):  # numbers as numbers in the sheet, text stays text
+    for t in (int, float):
+        try: return t(x)
+        except ValueError: pass
+    return x
 c = [tuple(l.rstrip("\n").split("\t")) for l in open(RUNS)]
+c = c[:1] + [tuple(num(x) for x in r) for r in c[1:]]
 save("Source_Data_ED6", {"ED6b": b, "ED6c": c})

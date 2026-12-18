@@ -101,7 +101,7 @@ In v1.1 the FastGA chain of `PAN027#2#chr5` (182,149,871 bp) on PAN011 h2_chr5 e
 
 The stop lies between `-f33` and `-f48` (36, 40 and 44 were not run). FastGA drops k-mers with 32 or more target positions at `-f32` (`FastGA.c`, `freq >= FREQ`). That the cause is seed loss in the duplicated subtelomere is inferred, the k-mer counts were not measured. That the missing h2_chr5 candidate produces the chr1p winner is also inferred.
 
-Fig. 5 steps 4-7 are rerun at `-f48` and `-f96` for v1.1, v1.3.1 and the patched PAN011 v1.1 with `fig5_f_submit.sh` (jobs 2871656-2871683, outputs `fig5_f48/` and `fig5_f96/` on the cluster). `fig5_align_f.sbatch` stops when a query contig of at least 10 Mb has an aligned union below 50%. The jobs completed. The run comparison is in `fig5_f48/runs_check/` on the cluster, and `fig5_f96/` was not written. The v1.3.2 scan of the revision (section above) replaced this v1.1 analysis.
+Fig. 5 steps 4-7 are rerun at `-f48` and `-f96` for v1.1, v1.3.1 and the patched PAN011 v1.1 with `fig5_f_submit.sh` (jobs 2871656-2871683, outputs `fig5_f48/` and `fig5_f96/` on the cluster). `fig5_align_f.sbatch` stops when a query contig of at least 10 Mb has an aligned union below 50%. 26 of the 28 jobs completed. 2871680 (`f96-v131_PAN028mat-aln`) FAILED with exit code 1 and its dependent 2871681 (`f96-v131_PAN028mat-sim`) was cancelled, so the v1.3.1 PAN028 maternal scan at `-f96` has no output. The run comparison is in `fig5_f48/runs_check/` on the cluster, and `fig5_f96/` was not written. The v1.3.2 scan of the revision (section above) replaced this v1.1 analysis.
 
 ## Reproduce
 

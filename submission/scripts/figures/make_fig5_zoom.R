@@ -36,7 +36,7 @@ cat("zoom inputs: released", pat, "shift", RSH, "; corrected", patc, "shift", CS
 TEXT <- "#202124"; GREY <- "#6f6f6f"
 
 cfgs <- list(
-  list(id="9q3q", file=pat, corr=patc, qchr="chr9",  lo=136130000 + SH, hi=136190000 + SH, tlo=136164000 + SH, thi=136188000 + SH, fsh=RSH, csh=CSH,
+  list(id="9q3q", file=pat, corr=patc, qchr="chr9",  lo=136130000 + SH, hi=136190000 + SH, tlo=136168000 + SH, thi=136188000 + SH, fsh=RSH, csh=CSH,
        donor="other chr.", own="chr9q released", owncorr="chr9q corrected", legend="PAN011:",  col="#D95F02", ylo=0.97, xlab="PAN027 paternal chr9q position (Mb)",  tract="former tract, 20 kb"),
   list(id="5q1p", file=pat, qchr="chr5",  lo=182020000, hi=182100000, tlo=182052000, thi=182080000,
        donor="1p/5q ancestral homology", own="DAD.h1.chr5q (homolog)",  col="#1F77B4", ylo=0.95, xlab="SELF.p.chr5q position (Mb)",  tract="1p/5q ancestral homology, 28 kb"),

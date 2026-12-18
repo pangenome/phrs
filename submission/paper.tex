@@ -123,7 +123,7 @@ Yet this picture was built from heterogeneous, locus-focused evidence (fluoresce
 Two advances now make this view possible.
 The telomere-to-telomere CHM13 assembly resolved one human genome end to end
 \cite{Nurk2022}.
-The second release of the Human Pangenome Reference Consortium (HPRCv2)
+The second release (HPRCv2) of the Human Pangenome Reference Consortium (HPRC)
 provides near-complete, haplotype-resolved assemblies for 232 individuals from
 five superpopulations \cite{hprc_hprcv2_2025}.
 Our analyses of heterologous acrocentric chromosomes and complete assemblies
@@ -614,7 +614,7 @@ dispersed repeat family present, in different tandem copy numbers and arrangemen
 chromosome ends \cite{Brown1990,Nergadze2009,Santagostino2025}. The immediate substrate of inter-arm
 exchange is therefore itself a shared, copy-variable repeat, the same kind of duplicon that the rest
 of the compartment is built from, and one whose variation between haplotypes is already documented.
-That makes it a plausible participant in the exchange we quantify, although it does not demonstrate
+That makes it a candidate participant in the exchange we quantify, although it does not demonstrate
 that exchange occurs within it.
 
 The same element bounds what the divergence profile can say. Because copy number and phase of the
@@ -652,10 +652,10 @@ independent functional systems. The copy-number-aware enrichment pattern
 reflects this block-scale organization. Three of the six functional classes of Extended Data
 Fig.~\ref{fig:ed2} relate to chromosome inheritance across generations: sister-chromatid cohesion and
 chromosome organization (DDX11), germ-cell development (SEPTIN14) and genome reactivation after
-fertilization (DUX4). The other three, WASH endosomal actin, WBP1L/CXCL12 signaling and RPL23A ribosomal and nucleolar functions, do not. The dispersal of multiple related copies across chromosome ends
-could buffer against loss of any one copy, while recurrent exchange could both
-maintain similarity and generate new variants
-\cite{Linardopoulou2005,Ambrosini2007}. PHRs may therefore provide both
+fertilization (DUX4). The other three, WASH endosomal actin, WBP1L/CXCL12 signaling and RPL23A ribosomal and nucleolar functions, do not. Earlier work proposed that the dispersal of multiple related copies across chromosome ends
+buffers against loss of any one copy, and that recurrent exchange both
+maintains similarity and generates new variants
+\cite{Linardopoulou2005,Ambrosini2007}. Our data do not test these functions. If they hold, PHRs provide both
 a stable foundation for chromosome transmission and the flexibility needed for
 germline systems to accommodate continuing change in chromosome-end sequence and
 organization.
@@ -669,7 +669,7 @@ Telomere length is also specific to each chromosome end and conserved across ind
 ends of that study, 12p and 17p ranking first and fourth of 39 ends without the acrocentric short
 arms and the sex chromosomes, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd. Our
 telomeres come from lymphoblastoid cell lines, whose telomeres lengthen after immortalization
-\cite{Lucas2026}, rather than from blood, which may explain the difference. Median
+\cite{Lucas2026}, rather than from blood, and we did not test whether this explains the difference. Median
 telomere length per end correlates only weakly with how homogenized the end is (Spearman
 $\rho = 0.34$ over 35 such ends, permutation $p = 0.04$, longer telomeres at less homogenized ends,
 and $\rho = 0.01$ when the acrocentric and sex-chromosome ends are included). End-specific telomere
@@ -696,7 +696,7 @@ non-homologous ends in chimpanzee and common bean \cite{FreitasJunior2000,Hirai2
 compartment we describe is one instance of this widespread arrangement, resolved here across complete
 haplotypes from a population.
 
-Which factor initiates the loop (sequence similarity, shared function or physical proximity) remains unresolved, and the acrocentric example, where rDNA both drives and results from nucleolar clustering, suggests there may be no single starting point. The current evidence has gaps: human contact maps are somatic rather than meiotic, and the meiotic-stage data come only from mouse. Improved evidence may shed light on these questions: germline-stage contact maps and larger multigenerational pedigrees with complete, haplotype-resolved telomere-to-telomere assemblies \cite{Cechova2025}, together with orthogonal assays such as FISH \cite{Trask1991}. By applying reference-free pangenome methods to the 465-assembly HPRCv2 panel, we convert relationships inferred from cytogenetics decades ago into a population-scale view of concerted evolution in human subtelomeres.
+Which factor initiates the loop (sequence similarity, shared function or physical proximity) remains unresolved, and the acrocentric example, where rDNA both drives and results from nucleolar clustering, is consistent with a loop that has no single starting point. The current evidence has gaps: human contact maps are somatic rather than meiotic, and the meiotic-stage data come only from mouse. Three kinds of data would address these questions: germline-stage contact maps and larger multigenerational pedigrees with complete, haplotype-resolved telomere-to-telomere assemblies \cite{Cechova2025}, together with orthogonal assays such as FISH \cite{Trask1991}. By applying reference-free pangenome methods to the 465-assembly HPRCv2 panel, we convert relationships inferred from cytogenetics decades ago into a population-scale view of concerted evolution in human subtelomeres.
 
 \subsection*{Acknowledgments}
 
@@ -706,8 +706,8 @@ for support and discussion.
 We acknowledge the Human Pangenome Reference Consortium for producing the HPRCv2
 assemblies and associated data resources that made this analysis possible.
 Garrison and Guarracino are
-funded by NSF PPoSS Award \#2118709; NIH R01HG013618; NIH U01HG013760; NIH
-U01DA057530; NIH U41HG010972; and NIH R01HG013017. Computational resources for
+funded by NSF PPoSS Award \#2118709, NIH R01HG013618, NIH U01HG013760, NIH
+U01DA057530, NIH U41HG010972 and NIH R01HG013017. Computational resources for
 this work were supported by the UTHSC Center for Integrative and Translational
 Genomics.
 
@@ -762,7 +762,7 @@ The authors declare no competing interests.
     \textbf{a}, 2D layout of the all-subtelomere PHR (pseudo-homolog region) graph (main connected
     component), each node colored by the arm-level community of the PHR paths
     crossing it (same community palette as in b), and the communities occupy
-    distinct regions of the layout. C9, C10 and C13 (2,468, 2,911 and 4,691 of 729,412 nodes) lie under larger communities. The CHM13 SHOX node lies in a separate PAR1 component, so the PAR1 label marks a C15 node of the main component.
+    distinct regions of the layout. C9, C10 and C13 (2,468, 2,911 and 4,691 of 364,706 nodes) lie under larger communities. The CHM13 SHOX node lies in a separate PAR1 component, so the PAR1 label marks a C15 node of the main component.
     \textbf{b}, Arm-level Jaccard similarity heatmap ($41 \times 41$) from the graph of the final PHR set, shown
     twice. \emph{Left}, ordered by an average-linkage dendrogram that
     places arms with similar PHR sequence content adjacent (p-arms red,
@@ -1544,7 +1544,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
   \caption{\textbf{The sequence-to-3D relationship replicates across genomes and
     contact assays.} Three companions to Fig.~\ref{fig:fig3}a, each panel a
     different genome and contact assay (two genomes across three assays), with
-    axes and display as in Fig.~\ref{fig:fig3}a.
+    axes as in Fig.~\ref{fig:fig3}a.
     Contact rises with similarity in every panel, reported as pointwise
     Spearman effect sizes:
     \textbf{a}, CHM13 Hi-C (a second genome; $\rho = 0.738$, $n = 688$). \textbf{b}, HG002 Hi-C (same
@@ -1673,7 +1673,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     unsampled (gray square). \textbf{b}, Best-match identity in 2\,kb windows along the PAN027
     paternal chr9q subtelomere. Against the released assembly the match to the chr9q of PAN011 (grandfather)
     haplotype 2 (gray) falls across the shaded 20\,kb tract while his best match on another chromosome (orange, ``other chr.'', the same on both assemblies) stays
-    near-identical, his chr3q (haplotype 2 in 9 and haplotype 1 in 3 of the 12 tract windows, chr19 in 7 windows outside the tract), the signature an exchange would leave. At this locus it comes from an assembly
+    near-identical, his chr3q (haplotype 2 in 7 and haplotype 1 in 3 of the 10 tract windows, chr19 in 7 windows outside the tract), the signature an exchange would leave. At this locus it comes from an assembly
     error: the released terminus is a copy of his own chr1p (graph dice similarity, the shared fraction of the combined sequence content of two paths in the alignment graph, Methods, 0.9918 to the PAN027 sequence in
     the tract), so the closest remaining sequence wins by default. Against the corrected assembly his
     chr9q (blue) matches at 1.000 across the tract (dice 1.0000).
@@ -1701,7 +1701,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     the copies of each end form their own clade, and interleaved colors mean that copies from different
     ends share a clade. Families are sorted by the share of ends that own a clade. The
     acrocentric short-arm repeat and the seven pseudoautosomal families (controls) are drawn last:
-    these copies exchange between non-homologous ends, obligately in PAR1, and interleave in every case.}
+    these copies exchange between non-homologous ends (X and Y, in PAR1 for GTPBP6, PLCXD1, PPP2R3B and SHOX, in PAR2 for AMD1, VAMP7 and WASIR1), and interleave in every case.}
   \label{fig:ed7}
 \end{figure}
 
