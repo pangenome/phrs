@@ -762,7 +762,7 @@ The authors declare no competing interests.
     \textbf{a}, 2D layout of the all-subtelomere PHR (pseudo-homolog region) graph (main connected
     component), each node colored by the arm-level community of the PHR paths
     crossing it (same community palette as in b), and the communities occupy
-    distinct regions of the layout.
+    distinct regions of the layout. C9, C10 and C13 (2,468, 2,911 and 4,691 of 729,412 nodes) lie under larger communities. The CHM13 SHOX node lies in a separate PAR1 component, so the PAR1 label marks a C15 node of the main component.
     \textbf{b}, Arm-level Jaccard similarity heatmap ($41 \times 41$) from the graph of the final PHR set, shown
     twice. \emph{Left}, ordered by an average-linkage dendrogram that
     places arms with similar PHR sequence content adjacent (p-arms red,
@@ -1539,16 +1539,17 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 
 \begin{figure}[htb!]
   \centering
-  \includegraphics[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig1_human_contacts.pdf}
+  \begin{overpic}[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig1_human_contacts.pdf}%
+    \put(0.5,31.5){\textbf{\large\sffamily a}}\put(33.5,31.5){\textbf{\large\sffamily b}}\put(66.5,31.5){\textbf{\large\sffamily c}}\end{overpic}
   \caption{\textbf{The sequence-to-3D relationship replicates across genomes and
     contact assays.} Three companions to Fig.~\ref{fig:fig3}a, each panel a
     different genome and contact assay (two genomes across three assays), with
     axes and display as in Fig.~\ref{fig:fig3}a.
     Contact rises with similarity in every panel, reported as pointwise
     Spearman effect sizes:
-    CHM13 Hi-C (a second genome; $\rho = 0.738$, $n = 688$), HG002 Hi-C (same
+    \textbf{a}, CHM13 Hi-C (a second genome; $\rho = 0.738$, $n = 688$). \textbf{b}, HG002 Hi-C (same
     genome as Fig.~\ref{fig:fig3}a, different assay; $\rho = 0.618$,
-    $n = 2{,}830$), and HG002 CiFi (chromosome conformation capture sequenced with PacBio high-fidelity reads; $\rho = 0.198$, $n = 2{,}757$; CiFi is the
+    $n = 2{,}830$). \textbf{c}, HG002 CiFi (chromosome conformation capture sequenced with PacBio high-fidelity reads; $\rho = 0.198$, $n = 2{,}757$; CiFi is the
     sparsest assay, $\sim$90\% of pairs zero-contact, consistent with the weakest
     effect size, 264 of the 2,757 pairs have non-zero contact).
     Pairs are formed as in Fig.~\ref{fig:fig3}a within one genome, all pairs of its PHR
@@ -1671,7 +1672,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     PAN010 (grandmother), PAN027 (mother) and PAN028 (granddaughter), whose father is
     unsampled (gray square). \textbf{b}, Best-match identity in 2\,kb windows along the PAN027
     paternal chr9q subtelomere. Against the released assembly the match to the chr9q of PAN011 (grandfather)
-    haplotype 2 (gray) falls across the shaded 20\,kb tract while his best match on another chromosome (orange, the same on both assemblies) stays
+    haplotype 2 (gray) falls across the shaded 20\,kb tract while his best match on another chromosome (orange, ``other chr.'', the same on both assemblies) stays
     near-identical, his chr3q (haplotype 2 in 9 and haplotype 1 in 3 of the 12 tract windows, chr19 in 7 windows outside the tract), the signature an exchange would leave. At this locus it comes from an assembly
     error: the released terminus is a copy of his own chr1p (graph dice similarity, the shared fraction of the combined sequence content of two paths in the alignment graph, Methods, 0.9918 to the PAN027 sequence in
     the tract), so the closest remaining sequence wins by default. Against the corrected assembly his

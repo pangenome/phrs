@@ -121,13 +121,13 @@ def main():
                          (intra_pt_rec, "paralog, same chromosome", C_IN),
                          (inter_pt_rec, "paralog, different chromosome", C_OUT)):
         xs, ys = ecdf(pt)
-        ax.plot(xs, ys, color=col, lw=1.8, label=f"{lab} (med {median_of(pt)*100:.2f}%)")
+        ax.plot(xs, ys, color=col, lw=1.8, label=f"{lab}\nmedian {median_of(pt)*100:.2f}%")
     ax.set_xscale("log")
     ax.set_xlim(1e-4, 0.2)
     plain(ax.xaxis)
     ax.set_xlabel("substitution divergence")
     ax.set_ylabel("cumulative fraction of aligned bp")
-    ax.legend(fontsize=6.5, loc="lower right")
+    ax.legend(fontsize=6.5, loc="lower right", frameon=False)  # two-line labels keep it right of the curves
     ax.axvline(base, color=C_ALLELE, ls=":", lw=1)
     ax.text(base * 0.92, 0.9, "allelic median\n%.2f%%" % (base * 100), color=C_ALLELE, fontsize=6, ha="right")
 
