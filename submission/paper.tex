@@ -540,8 +540,8 @@ second at 0.9985. The chr3-like character of the terminus is therefore real, but
 is similarity between shared subtelomeric blocks rather than a donor relationship: a 0.15\%
 difference in dice, well inside the range we measure at chromosome ends generally, where the
 median end's closest non-homologous partner is 0.54\% divergent (Extended Data Fig.~\ref{fig:ed4}d).
-His other chr9q haplotype does not carry this sequence at all: the 20\,kb tract has no alignment within
-the last 3\,Mb of that haplotype. That the PAN011 chr3q terminus matches the PAN027 chr9q at 0.9985
+His other chr9q haplotype does not carry this sequence at all: the 20\,kb tract aligns to
+the last 3\,Mb of that haplotype only over 265\,bp (minimap2 asm5). That the PAN011 chr3q terminus matches the PAN027 chr9q at 0.9985
 while one of his own chr9q copies lacks the sequence is the concerted-evolution signal itself: a
 non-homologous end carries a block that a homologous end does not.
 
@@ -775,13 +775,22 @@ The authors declare no competing interests.
 \begin{figure}[h!]
   \centering
   % overpic 'percent' uses image WIDTH as 100 units for both axes, so the y of
-  % the top edge = 100*(height/width): Fig3a~92.8, Fig3b~103.9, Fig3c(wide)~53.8.
-  \begin{overpic}[width=0.470\linewidth]{fig/MainFigures/Fig3a_human_scatter.pdf}%
-    \put(1,90){\textbf{\large\sffamily a}}\end{overpic}\hfill
-  \begin{overpic}[width=0.420\linewidth]{fig/MainFigures/Fig3b_porec_community.pdf}%
-    \put(1,100){\textbf{\large\sffamily b}}\end{overpic}\\[6pt]
-  \begin{overpic}[width=0.940\linewidth]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
-    \put(-2.7,44.7){\textbf{\large\sffamily c}}\end{overpic}
+  % the top edge = 100*(height/width): Fig3a~97.5, Fig3b~103.9, Fig3c(wide)~46.2.
+  % Widths give the three plot squares the same side, 0.325\linewidth (square =
+  % 75.2% of the Fig3a width, 80.5% of Fig3b, 34.6% of Fig3c).
+  % Alignment: b is raised 0.0246\linewidth so its square sits level with the
+  % square of a (square bottom 19.1% of the Fig3a width above the image bottom,
+  % 14.4% of the Fig3b width); row a-b starts 0.0202\linewidth from the left so
+  % the left edge of the a square (21.4% into Fig3a) is above that of the c
+  % square (8.9% into Fig3c, which starts 0.0295\linewidth from the left).
+  \makebox[\linewidth][l]{\hspace*{0.0202\linewidth}%
+  \begin{overpic}[width=0.433\linewidth]{fig/MainFigures/Fig3a_human_scatter.pdf}%
+    \put(1,95){\textbf{\large\sffamily a}}\end{overpic}\hspace{0.04\linewidth}%
+  \raisebox{0.0246\linewidth}{\begin{overpic}[width=0.404\linewidth]{fig/MainFigures/Fig3b_porec_community.pdf}%
+    \put(1,100){\textbf{\large\sffamily b}}\end{overpic}}}\\[2pt]
+  \makebox[\linewidth][l]{\hspace*{0.0295\linewidth}%
+  \begin{overpic}[width=0.941\linewidth]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
+    \put(0,44.2){\textbf{\large\sffamily c}}\end{overpic}}
   \caption{\textbf{Sequence similarity tracks three-dimensional proximity.}
     \textbf{a}, Each dot is one inter-chromosomal pair of HG002
     pseudo-homolog regions (PHRs). \emph{x}, their Jaccard sequence similarity in

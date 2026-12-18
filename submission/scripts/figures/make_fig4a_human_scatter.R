@@ -89,9 +89,9 @@ draw <- function() {
 }
 
 png(file.path(out_dir, "Fig3a_human_scatter.png"),
-    width = 1120, height = 1040, res = 200, type = "cairo"); draw(); dev.off()
+    width = 1120, height = 1094, res = 200, type = "cairo"); draw(); dev.off()
 pdf(file.path(out_dir, "Fig3a_human_scatter.pdf"),
-    width = 5.6, height = 5.2); draw(); dev.off()
+    width = 5.6, height = 5.47); draw(); dev.off()
 
 for (it in items)
   cat(sprintf("%-20s n=%d  descriptive pointwise rho=%s\n",

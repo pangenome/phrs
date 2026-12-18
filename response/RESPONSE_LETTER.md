@@ -211,7 +211,7 @@ All three of the referee's concerns were correct.
 | corrected chr9q haplotype 2 of PAN011 (grandfather), from his own HiFi reads only, no data from PAN027 | 1.0000 |
 | chr3q haplotype 2 of PAN011 | 0.9985 |
 | released (misassembled) chr9q haplotype 2 of PAN011 | 0.9918 |
-| chr9q haplotype 1 of PAN011 | no alignment (the 20 kb tract has no hit in the last 3 Mb of this haplotype) |
+| chr9q haplotype 1 of PAN011 | no alignment (the 20 kb tract aligns to the last 3 Mb of this haplotype only over 265 bp, minimap2 asm5) |
 
   The homolog wins.
   The difference between chr3q and the homolog is 0.15% in graph dice.
