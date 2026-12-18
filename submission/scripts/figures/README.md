@@ -1,7 +1,7 @@
 # submission/scripts/figures — main-figure generators
 
-Reproduces every manuscript figure from inputs already in the repo (`data/`,
-base R, no moosefs). Run from the repo root unless noted, then rebuild:
+Reproduces every manuscript figure. Most generators read inputs already in the repo (`data/`,
+base R). The Fig. 4, ED4, ED5 and ED7 generators read JSON outputs on `/moosefs`, named in their rows below. Run from the repo root unless noted, then rebuild:
 `( cd submission && make )`.
 
 ## What is computed vs copied
@@ -27,7 +27,7 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 | ED3 | `ED_Fig3_module_maps.pdf` | `paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R` (tables from `scripts/cladistics/arm_module_*.py`) |
 | ED4 | `ED_Fig4_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
 | ED5 | `ED_Fig5_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
-| ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here); on WashU v1.3.2 B and C were made by `scripts/pedigree/fig5_v131_check/p1/figs_cluster.sbatch` (job 2994224, relabelled locally 2026-12-17 (PAN ID + role): `FIG5_ZOOM_CORR=data/fig5_v132_*`, `FIG5_ZOOM_CORR_SHIFT=67`, `ED7C_PREFIX=fig5_v132_`) |
+| ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here); on WashU v1.3.2 B and C were made by `scripts/pedigree/fig5_v131_check/p1/figs_cluster.sbatch` (job 2994224, relabelled locally 2026-12-17 (PAN ID + role): `FIG5_ZOOM_CORR=data/fig5_v132_*`, `FIG5_ZOOM_CORR_SHIFT=67`, `ED7C_PREFIX=fig5_v132_`). Since 2026-12-18 `data/fig5_v132_*` and `data/fig5_rel131_*` class winners come from the scan with each assembly's own centromere and C is `scripts/pedigree/fig5_v131_check/cenfix/ed6/ED7C_paternal_corrected.png` |
 | ED7 | `ED_Fig7_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py --json <final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json> scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT` |
 | ED8 | `ED8{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
 

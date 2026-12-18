@@ -2,7 +2,7 @@
 
 Manuscript "Concerted evolution and unorthodox recombination of human subtelomeres"
 
-Dear Dr Trenkmann,
+Dear Dr. Trenkmann,
 
 We thank you and the five referees for their review.
 The referees found real defects, and we corrected each of them.
@@ -231,8 +231,8 @@ All three of the referee's concerns were correct.
 | PAN027 to PAN028 | 186,264 | -0.027 | 0.000 | 0.004 | 0.299 | 730 (0.39%) | 131 (3.0% of 4,403) |
 
   - Negative margins are 8 to 16 times more frequent in the 500 kb chromosome ends than genome-wide, and a further 839 to 1,052 windows per transmission tie at a margin of exactly 0.
-  - The initial candidates sat in this tail, not beyond it. In the original scan the chr9q tract of PAN027 had a margin of -0.0068 (811 windows of 174,942 as low or lower, 0.46th percentile) and the two chr5q tracts -0.0063 and -0.0032 (0.48th and 0.59th percentiles). On the released v1.3.1 assemblies the chr9q tract had -0.0072 (0.35th percentile).
-  - On the corrected assemblies the same tracts have positive margins, because the homolog now matches at identity 1.0000. The chr9q tract has +0.0009 (1.7th percentile) and the chr5q tracts +0.0013 and +0.0018 (2.3rd and 2.9th percentiles).
+  - The initial candidates sat in this tail, not beyond it. In the original scan the chr9q tract of PAN027 had a margin of -0.0068 (811 windows of 174,942 as low or lower, 0.46th percentile) and the two chr5q tracts -0.0063 and -0.0032 (0.48th and 0.59th percentiles). The chr5q tract of PAN028 (granddaughter), compared with her paternal copy, had -0.107 (674 windows of 167,355, 0.40th percentile). On the released v1.3.1 assemblies the chr9q tract had -0.0072 (0.35th percentile).
+  - On the corrected assemblies the same tracts have positive margins, because the homolog now matches at identity 1.0000. The chr9q tract has +0.0009 (1.7th percentile) and the chr5q tracts of PAN027 +0.0013 and +0.0018 (2.3rd and 2.9th percentiles).
   - The 51 runs of the final scan have run margins from -0.273 to -0.0004 and lie at or below the 0.46th percentile of their transmission. 48 join acrocentric short arms, two are PAR1 and one joins chr22p to the interior of chr1.
   - A margin of this size does not separate an exchange from the hundreds of windows where a paralogous end matches as well as or better than the homolog. We therefore no longer call a donor from a margin.
   - Response Figure 2 (`response/figures/Response_Fig2_identity_margins.pdf`) shows the three distributions with the candidates and the runs marked. We also show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6b), and we list every run of the final scan with its mean same-chromosome and non-homologous identity (`submission/supporting_material/Fig5_pedigree_runs.tsv`).
@@ -261,7 +261,8 @@ All three of the referee's concerns were correct.
 Results "Direct test for exchange between non-homologous ends", rewritten as a direct test with a negative result.
 Abstract, last sentences.
 Extended Data Fig. 6 (pedigree, released and corrected windows across the former tract, paternal scan on the corrected assemblies).
-Methods "Pedigree direct-alignment windows" (assembly correction, transmission scan, "Why a margin alone cannot identify a donor here", competitive similarity test, chromosome-copy assignment, runs and Leiden communities, assembly quality of the runs).
+Results "Direct test for exchange between non-homologous ends", chr5q call in the transmission to PAN028.
+Methods "Pedigree direct-alignment windows" (assembly correction, transmission scan with each assembly's own centromere, "Why a margin alone cannot identify a donor here" with the genome-wide margin distribution, "Permuted parent-child pairs", competitive similarity test, chromosome-copy assignment, runs and Leiden communities, assembly quality of the runs).
 Data availability (list of corrections and the rebuild script).
 
 ### Major point 3
@@ -395,7 +396,7 @@ We therefore removed the stage comparison from the abstract, the Results and the
 Of the 27 mouse arms with PHRs, 20 are p-arm ends and 7 are q-arm ends.
 As the referee notes, mouse chromosomes are telocentric, so the 20 p-arm flanks are the centromere-side ends.
 They are the ends of all 19 autosomes and chrX, and the 7 q-arm ends are those of chr8, chr9, chr10, chr11, chr17, chr19 and chrX (Methods, mouse pipeline).
-We now state that the shared mouse sequence is mostly satellite next to the centromere and that completing this analysis will require Pore-C contact maps of mouse meiosis (Results, mouse paragraph).
+We now state that the shared mouse sequence is mostly satellite next to the centromere and that completing this analysis will require Pore-C contact maps of mouse meiosis (Results, mouse sentences at the end of the second paragraph of "Subtelomere similarity mirrors physical proximity").
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", mouse sentences at the end of the second paragraph (satellite fraction from Dfam 4.0, satellite-masked call and contact tests, stage comparison removed, Pore-C sentence).
@@ -441,7 +442,7 @@ The referee is right that the excess comes from these communities, and the other
 *Stability of C6.*
 We tested C6 with a bootstrap that resamples the PHRs of every arm 1,000 times and rebuilds the arm-level matrix and trees: C6 is recovered in every replicate by neighbor-joining and by UPGMA, and 11 of the 12 communities with two or more arms are recovered in at least 94% of replicates (Methods, "Statistical controls for the clustering statistics"). C6 is softer under other distances.
 In an alignment-free check that replaces the graph distance by a k-mer (mash) distance, Leiden gives 16 arm-level communities against our 15 (adjusted Rand index 0.81), and the differences fall in C6, the 2q/20p pair and the placement of 4p.
-In Methods we now report community stability across 1,000 Leiden seeds on the final set. We now report the partition that comes out most often, in 754 seeds, in which 3q, 11p, 15q and 19p form C3 and 7p, 9q and 16q form C8. The second partition, in 213 seeds (mean silhouette 0.336 against 0.351), joins these seven arms except 15q in one community, and all other communities are identical. We state in Methods that community assignment summarizes the strongest relationships between arms and that the boundary between C3 and C8 is not fixed by the data.
+In Methods we now report community stability across 1,000 Leiden seeds on the final set. We now report the partition that comes out most often, in 754 seeds, in which 3q, 11p, 15q and 19p form C3 and 7p, 9q and 16q form C8. The second partition, in 213 seeds (mean silhouette 0.336 against 0.351), joins these seven arms except 15q in one community, and all other communities are identical. We state in Results and Methods that community assignment summarizes the strongest relationships between arms and that the boundary between C3 and C8 is not fixed by the data.
 
 *The causal sentence.*
 We removed "PHR sharing is therefore constrained by chromosome-arm context".
@@ -679,7 +680,7 @@ We redrew Fig. 3a and Fig. 3b on the final PHR set and made the following change
 These are PHR pairs with Jaccard similarity 0, which share no graph node, 630 of 2,830 pairs in HG002 Pore-C.
 We do not filter pairs on similarity, so these pairs stay in the panel, and the legend now says so.
 
-*B/W labelled per assay.*
+*B/W labeled per assay.*
 In the legend and text we give each B/W value with its assay, genome, resolution and normalization.
 The B/W of Fig. 3b is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.093 on the final PHR set.
 The submitted value also counted the 96 pairs of arm copies on the same chromosome, among them the maternal and paternal copies of each arm, which share a community and have the highest contacts of the matrix, and on the final set that count gives 0.052. We now leave these pairs out, as the definition says.
@@ -732,7 +733,7 @@ Results "Subtelomere similarity mirrors physical proximity", paragraph on placem
 - The crossover-map argument and "the strongest non-acrocentric signal occurred in the paternal comparison".
   We removed both.
 - The chr21p/chr4p run with a pericentromeric partner.
-  It disappeared with the old scan.
+  It came from the original scan and is absent from the corrected scan.
   The corrected scan has one run of the same kind, 10 kb from the chr1q pericentromeric region at 131 Mb to chr22p.
   We report it as an interior run, not as an exchange between chromosome ends.
   It is the satellite-type call the referee anticipated, 1 of the 51 runs and 10 kb of 1,044 kb.
@@ -927,7 +928,7 @@ Under our definition the lower B/W value means stronger within-community enrichm
 We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (at 50 kb, 0.655 for PHR windows against 0.524 for flanks over 803 arm pairs in HG002, 0.673 against 0.533 over 688 in CHM13).
 We explain the difference between the two statistics in the Results and Methods, and we no longer use the flank comparison to exclude placement errors (Referee #1, major point 4).
 The B/W of Fig. 3b (0.054 submitted, 0.093 on the final PHR set without the pairs on the same chromosome) comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
-We labelled each B/W value with its assay, genome and resolution in the text and legends.
+We labeled each B/W value with its assay, genome and resolution in the text and legends.
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", first paragraph.

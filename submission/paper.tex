@@ -85,7 +85,7 @@ pedigree, whole-genome comparison recovers the obligate X-Y crossover in PAR1, t
 pseudoautosomal region shared by the X and Y chromosomes, during male meiosis, but
 finds no exchange between non-homologous ends outside the acrocentric short arms and
 the pseudoautosomal regions: the two apparent candidates, at the chr9q and chr5q termini, come from an assembly error in a paternal
-haplotype and from an alignment artifact, and on corrected assemblies the transmitted haplotypes match
+haplotype and from artifacts of the original scan, and on corrected assemblies the transmitted haplotypes match
 their own homologs best. These results generalize known
 subtelomeric exchange systems into a near-ubiquitous architecture whose maintenance is
 ancient and recurrent, rather than detectable as individual events within a family.
@@ -549,7 +549,7 @@ The second candidate, the chr1p/chr5q similarity visible in the same scans, is l
 than of the assembly. At the seed-frequency cutoff used for the whole-genome scan the PAN011 chr5q
 candidate never enters the alignment, so chr1p wins by default. At higher sensitivity the chr5q
 homolog reaches the last base of its contig at identity 1.0000 and matches the PAN027 tract at 48
-diagnostic sites against 1 for chr1p (Methods).
+diagnostic sites against 1 for chr1p (Methods). The same chr5q/chr1p call in the transmission to PAN028 (granddaughter) has another cause. The original scan took haplotype 1 of every chromosome as her maternal copy, and on chr5 haplotype 1 is the copy from her father, so the chr5q of PAN027 could not match it (same-chromosome identity 0.891).
 
 Neither run remains when we repeat the whole-genome comparison on the assemblies of all four
 individuals corrected with their own reads (Methods). From PAN011 (grandfather) to PAN027 (mother) the only runs between
@@ -1421,7 +1421,7 @@ the released assemblies we scanned thresholds 32, 48, 64, 96, 128, 192 and 255. 
 identity 1.0000, whereas the chr9q/chr3q candidate survives 32 and 48 but disappears by 96. Neither call is
 invariant to the parameter that was chosen for tractability, which is why the alignment identity alone is
 not used as evidence in this paper. Second, the assembly check: we corrected all four assemblies with each
-individual's own reads (above), and rescanned every transmission on the corrected assemblies. Genome-wide, among the 2\,kb windows of each transmitted haplotype that align to any non-homologous chromosome of the transmitting parent and also match the homolog (186,264--192,217 per transmission), 0.30--0.48\% have a negative margin, as do 2.3--7.9\% of those within 500\,kb of a chromosome end. The initial candidates sat at the 0.46th--0.59th percentile of this distribution in the original scan and at the 1.7th--2.9th percentile, with positive margins, on the corrected assemblies.
+individual's own reads (above), and rescanned every transmission on the corrected assemblies. Genome-wide, among the 2\,kb windows of each transmitted haplotype that align to any non-homologous chromosome of the transmitting parent and also match the homolog (186,264--192,217 per transmission), 0.30--0.48\% have a negative margin, as do 2.3--7.9\% of those within 500\,kb of a chromosome end. In the original scan, among its own 167,355--174,942 windows per transmission, the initial candidates sat at the 0.40th--0.59th percentile (the PAN028 chr5q tract, compared with her paternal copy, at the 0.40th), and on the corrected assemblies they sit at the 1.7th--2.9th percentile, with positive margins.
 
 \emph{Competitive similarity test.} Because a call can be lost or created simply by which candidates reach
 the aligner, the definitive test offers all candidate ends simultaneously. We took the terminal 200\,kb of

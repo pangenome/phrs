@@ -136,7 +136,7 @@ sbatch --parsable --dependency=afterok:2926910 -p tux --mem=600G -J phr500final3
 - Inside it, the caller runs with `--window 5000 --step 5000 --max 500000 --min-identity 0.95 --min-output-length 3000 --min-diff-chrs 2 --min-count 5 --min-consecutive-stop 4`.
 - Input: `$P/flank5mb/xpF/pafset_allF001/`, `$P/pggb_final33/keep18794.txt`.
 - Output: `$P/flank5mb/check/out/w500final33.f773342.calls.tsv` (15,641 PHRs) and `.per_window.tsv`.
-- Sensitivity calls (identity, alignment count, repeat masks): `scripts/phr_flank5mb/final33/submit_variants.sh`, `scripts/phr_flank5mb/final33/submit_mask_skip.sh`. Summary numbers: `scripts/phr-detection/phr_call_summary.py`. Alignment-free check: `scripts/phr_flank5mb/kmer_final33/submit.sh` and `scripts/final33_reruns/mash_screen_chm13.sbatch` with `scripts/final33_reruns/mash_screen_summary.py`.
+- Sensitivity calls (identity, alignment count, repeat masks): `scripts/phr_flank5mb/final33/submit_variants.sh`, `scripts/phr_flank5mb/final33/submit_mask_skip.sh`. Summary numbers: `scripts/phr-detection/phr_call_summary.py`. Alignment-free check: `scripts/phr_flank5mb/kmer_final33/submit.sh` and `scripts/final33_reruns/mash_screen_chm13.sbatch` with `scripts/final33_reruns/mash_screen_summary.py`. TE content of the PHRs lost under repeat masking: `scripts/phr-detection/masked_lost_te_content.py` (output `scripts/phr-detection/masked_lost_te_content.final.txt`). Mash distances between the CHM13 arms and the ten closest arm pairs: `scripts/final33_reruns/mash_chm13_arms.sbatch` (job 2994603, output `scripts/final33_reruns/mash_chm13_arms.partition_impact.txt`).
 
 ### 5. PHR FASTA, pggb graph and odgi similarity
 
@@ -262,6 +262,8 @@ sbatch --parsable --export=ALL,MINSAT=0.5 --dependency=afterok:2982181 $P/mouse_
 
 - Input: `$P/mouse_T2T/subtelo_1Mb/`, the mouse pggb similarity table, the stage-resolved Hi-C maps.
 - Output: `$P/mouse_T2T/satmask/`, `scripts/mouse/satmask/mantel_all_summary.tsv`.
+- Contact ranks of the three arm pairs that still share sequence after masking: `scripts/mouse/satmask/sharing_pair_ranks.py` (output `scripts/mouse/satmask/sharing_pair_ranks.tsv`).
+- Both mates of the Hi-C run SRR12376887 regenerated from the validated SRA file, because the `_2` file on moosefs is damaged: `scripts/mouse/redump_SRR12376887_pairs.sbatch` (job 2994613, new directory `/moosefs/guarracino/HPRCv2/data/mouse_T2T/hic/sra_redump_2026-12-18/`).
 
 ### 13. Population differentiation
 
@@ -277,6 +279,7 @@ FST_DIR=/mnt/nvme3n1/guarracino/phrs_fst SLURM_JOB_ID=lambda01b SLURM_CPUS_PER_T
 - Input: the odgi similarity table, the 754-seed partition, `data/hprcv2.sample_superpopulation.tsv`, `hprc-v2.0-mc-chm13.wave.vcf.gz`.
 - Output: `$P/popgen_final33/affinity.final.freq754_231x.lambda01.tsv`, `$P/popgen_final33/fst/freq754_231x.*`, `$P/popgen_final33/fst/genomewide_hprcv2.tsv`.
 - The tables `scripts/ci/fst_per_arm_per_pair.tsv` and `scripts/ci/fst_block_jackknife.tsv` come from an earlier PHR set and are not the final result.
+- PCLAI ancestry coverage of the flanks: `scripts/popgen/pclai_flank_coverage.py` (output `scripts/popgen/pclai_flank_coverage.final.txt`).
 
 ### 14. Pedigree
 
@@ -290,7 +293,9 @@ bash run_p1.sh --submit v132
 ```
 
 - Input: the released WashU assemblies and the HiFi, ONT and Illumina reads of the four individuals.
-- Output: `release_v1.3.2/` under the pedigree working directory, the run tables and the Extended Data Fig. 6 panels (job 2994224, `figs_cluster.sbatch`).
+- Output: `release_v1.3.2/` under the pedigree working directory and the run tables (job 2994224, `figs_cluster.sbatch`).
+- Centromere mask in each assembly's own coordinates: `scripts/pedigree/fig5_v131_check/cenfix/` (`cen_mask.py`, `cenfix_submit.sh`, `cenfix_submit2.sh`, README there). It reruns the window filter and the similarity steps of the three transmissions, the released v1.3.1 paternal scan and the permuted parent-child pairs. The runs of the three transmissions are byte-identical to job 2994224. The paper's window counts, the permuted-pair counts and Extended Data Fig. 6c come from these runs (`cenfix/ed6/`).
+- Genome-wide identity-margin distribution (Methods, Response Fig. 2): `scripts/pedigree/fig5_v131_check/margins/margins.py` and `plot_margins.R`, run on the own-mask tables (output `scripts/pedigree/fig5_v131_check/cenfix/margins2/`).
 
 ### 15. Figures, Source Data and the manuscript
 
