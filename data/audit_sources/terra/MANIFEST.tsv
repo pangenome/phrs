@@ -1,0 +1,8 @@
+file	origin	origin_md5	how
+tiers.final.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/report/tiers.final.tsv	1f4318810b3702ad1f1c9c3af6e550ba	copied
+numbers.final.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/report/numbers.final.tsv	0c2da1ef1e46d1eee940403cab1ebc9f	copied
+keep18794.txt.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/keep18794.txt	5ea23d77c16055d6ed94de2c0d633b1d	xz -9e of the file
+ed5_arm_curves.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/telomere_end_curves.json	7bb0c74a31333a5cdd3fd53c2b799f5f	columns arm, from_kb, to_kb, ratio of d["arms"][arm] bins with a ratio (python3 json, xz -9e), the input of paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py panels a and c
+terra_tip_summary.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/terra_final33/out/terra.summary.tsv	d4e9e656dbc1bb233dfe56c98aeddbe4	not copied: scripts/ci/terra_tip_summary.tsv is read in place and has the same md5 as the origin (job 2994597, terra_tip.sbatch, final set)
+terra_tip_tss.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/terra_final33/out/terra.tip_tss.tsv	43f8fef7c31a5716dad755907f7d788f	not copied: scripts/ci/terra_tip_tss.tsv is read in place and has the same md5 as the origin (job 2994597, terra_tip.sbatch, final set)
+terra_alignability.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/terra_final33/out/alignability.tsv	754556918ac6244181dda79c94098f05	not copied: scripts/ci/terra_alignability.tsv is read in place and has the same md5 as the origin (job 2994597, terra_tip.sbatch, final set)

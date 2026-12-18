@@ -1,0 +1,17 @@
++ trap 'echo "exit status $? at line ${LINENO}"' EXIT
++ O=/moosefs/guarracino/pggb_wfmash023/smoothxg/deps/odgi/bin/odgi
+++ date -Is
+++ hostname
+++ /moosefs/guarracino/pggb_wfmash023/smoothxg/deps/odgi/bin/odgi version
+++ head -1
+++ stat -c %s /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.og
++ echo '[2026-12-12T14:47:44+00:00] host octopus05; odgi v0.9.2-0-gbe6a0202; graph /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.og (10347898825 bytes)'
+[2026-12-12T14:47:44+00:00] host octopus05; odgi v0.9.2-0-gbe6a0202; graph /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.og (10347898825 bytes)
++ /moosefs/guarracino/pggb_wfmash023/smoothxg/deps/odgi/bin/odgi stats -i /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.og -S -t 4
+#length	nodes	edges	paths	steps
+5643689	475864	785162	15641	758804540
+++ date -Is
++ echo '[2026-12-12T14:48:04+00:00] done'
+[2026-12-12T14:48:04+00:00] done
++ echo 'exit status 0 at line 1'
+exit status 0 at line 1

@@ -1,0 +1,37 @@
+simhic.2955209	simulate: 77 ends, 77 sequences, 40.0 pairs per kb of end domain, read length 250, error 0.002, s in [1000, 500000] with P(s) ~ 1/s, seed 20261126
+simhic.2955209	simulate: wrote 863800 read pairs to /scratch/guarracino/tmp/phrs/simhic.JmMc/in/hicpro_input/001/001_R1/_R2.fastq.gz; dropped draws {'partner outside extended domain': 114764}
+simhic.2955209	[2026-12-07T12:24:04-06:00] HiC-Pro done: 863794 valid pairs
+simhic.2955209	evaluate: 863794 valid pairs, 1727588 reads, 826225 placed within tolerance (0.4783); PHR-window reads moved to another end's PHR window 470364 of 1032645
+simhic13b.2955221	simulate: 38 ends, 38 sequences, 40.0 pairs per kb of end domain, read length 150, error 0.002, s in [1000, 500000] with P(s) ~ 1/s, seed 20261126
+simhic13b.2955221	simulate: wrote 425600 read pairs to /scratch/guarracino/tmp/phrs/simhic.poQG/in/hicpro_input/001/001_R1/_R2.fastq.gz; dropped draws {'partner outside extended domain': 56269}
+simhic13b.2955221	[2026-12-07T12:15:09-06:00] HiC-Pro done: 425600 valid pairs
+simhic13b.2955221	evaluate: 425600 valid pairs, 851200 reads, 574999 placed within tolerance (0.6755); PHR-window reads moved to another end's PHR window 123479 of 509519
+simporec.2955215	simulate: 77 ends, 259944 CATG fragments inside the extended domains; 20.0 reads per kb, mean monomers 4.0, errors sub 0.005 ins 0.0025 del 0.0025, s in [1000, 500000], seed 20261126
+simporec.2955215	simulate: wrote 431144 reads with 1723732 monomers to /scratch/guarracino/tmp/phrs/simporec.hXEt/sim.fastq.gz; dropped draws {'no new fragment at the partner position': 37262, 'partner outside extended domain': 188638, 'no fragment at the first position': 756}
+simporec.2955215	[2026-12-07T12:40:56-06:00] min-mapq 1: 879643 pairs after dedup; total_mapped	1008920 pair_types/MM	1744809 pair_types/UU	1008920 
+simporec.2955215	evaluate: 1759286 pair sides; 1744450 within 1000 bp of a true monomer (0.9916); placed in the PHR window of the homologous end 1627; of another arm 4674 (0.0027)
+simporec.2955215	[2026-12-07T12:45:25-06:00] min-mapq 0: 3802330 pairs after dedup; total_mapped	4016165 pair_types/UU	4016165 
+simporec.2955215	evaluate: 7604660 pair sides; 4650587 within 1000 bp of a true monomer (0.6115); placed in the PHR window of the homologous end 510663; of another arm 1200905 (0.1579)
+simcifi.2955216	simulate: 77 ends, 189629 GATC fragments inside the extended domains; 20.0 reads per kb, mean monomers 4.0, errors sub 0.0005 ins 0.00025 del 0.00025, s in [1000, 500000], seed 20261126
+simcifi.2955216	simulate: wrote 429724 reads with 1719053 monomers to /scratch/guarracino/tmp/phrs/simporec.rxYh/sim.fastq.gz; dropped draws {'partner outside extended domain': 191789, 'no new fragment at the partner position': 114664, 'no fragment at the first position': 2176}
+simcifi.2955216	[2026-12-07T12:16:20-06:00] min-mapq 1: 550559 pairs after dedup; total_mapped	747098 pair_types/MM	899410 pair_types/UU	747098 
+simcifi.2955216	evaluate: 1101118 pair sides; 1096539 within 1000 bp of a true monomer (0.9958); placed in the PHR window of the homologous end 260; of another arm 1864 (0.0017)
+simcifi.2955216	[2026-12-07T12:18:40-06:00] min-mapq 0: 2211768 pairs after dedup; total_mapped	2493405 pair_types/UU	2493405 
+simcifi.2955216	evaluate: 4423536 pair sides; 2929980 within 1000 bp of a true monomer (0.6624); placed in the PHR window of the homologous end 351372; of another arm 503820 (0.1139)
+wsim_hg002.2955249	profiles /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/profiles/hg002_hic_whole.tsv.gz: mate 1 218648, mate 2 211937; longest read 251; mean mismatches per aligned base 0.01673
+wsim_hg002.2955249	simulate: 77 ends, 77 sequences, 40.0 pairs per kb of end domain, read length 251, error from profiles, s in [1000, 500000] with P(s) ~ 1/s, seed 20261126
+wsim_hg002.2955249	simulate: wrote 863800 read pairs to /scratch/guarracino/tmp/phrs/simhic.pfoG/in/hicpro_input/001/001_R1/_R2.fastq.gz; dropped draws {'partner outside extended domain': 114761}
+wsim_hg002.2955249	[2026-12-07T12:30:05-06:00] HiC-Pro done: 862380 valid pairs
+wsim_hg002.2955249	evaluate: 862380 valid pairs, 1724760 reads, 682752 placed within tolerance (0.3959); PHR-window reads moved to another end's PHR window 494351 of 1032695
+wsim_chm13.2955253	profiles /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/profiles/chm13_hic_whole.tsv.gz: mate 1 277432, mate 2 275050; longest read 150; mean mismatches per aligned base 0.01359
+wsim_chm13.2955253	simulate: 38 ends, 38 sequences, 40.0 pairs per kb of end domain, read length 150, error from profiles, s in [1000, 500000] with P(s) ~ 1/s, seed 20261126
+wsim_chm13.2955253	simulate: wrote 425600 read pairs to /scratch/guarracino/tmp/phrs/simhic.1X1E/in/hicpro_input/001/001_R1/_R2.fastq.gz; dropped draws {'partner outside extended domain': 56118}
+wsim_chm13.2955253	[2026-12-07T12:26:17-06:00] HiC-Pro done: 425385 valid pairs
+wsim_chm13.2955253	evaluate: 425385 valid pairs, 850770 reads, 542735 placed within tolerance (0.6379); PHR-window reads moved to another end's PHR window 130658 of 508746
+wsim_porec.2955256	simulate: 77 ends, 259944 CATG fragments inside the extended domains; 20.0 reads per kb, mean monomers 4.0, errors sub 0.005 ins 0.0025 del 0.0025, s in [1000, 500000], seed 20261126
+wsim_porec.2955256	profiles /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/profiles/hg002_porec_whole.tsv.gz: 55895 reads, 347206 monomers; mean rates sub 0.00915, ins 0.00594, del 0.00855; mean clipped fraction 5' 0.0315, 3' 0.0211
+wsim_porec.2955256	simulate: wrote 431133 reads with 1724923 monomers to /scratch/guarracino/tmp/phrs/simporec.RnuR/sim.fastq.gz; dropped draws {'partner outside extended domain': 189612, 'no new fragment at the partner position': 36839, 'no fragment at the first position': 767}
+wsim_porec.2955256	[2026-12-07T13:32:13-06:00] min-mapq 1: 1533436 pairs after dedup; total_mapped	1611017 pair_types/MM	1782504 pair_types/UU	1611017 
+wsim_porec.2955256	evaluate: 3066872 pair sides; 2897190 within 1000 bp of a true monomer (0.9447); placed in the PHR window of the homologous end 9921; of another arm 91707 (0.0299)
+wsim_porec.2955256	[2026-12-07T13:37:57-06:00] min-mapq 0: 4896493 pairs after dedup; total_mapped	5022589 pair_types/UU	5022589 
+wsim_porec.2955256	evaluate: 9792986 pair sides; 6487905 within 1000 bp of a true monomer (0.6625); placed in the PHR window of the homologous end 508028; of another arm 1386818 (0.1416)

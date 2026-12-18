@@ -1,0 +1,2 @@
+v0.23.0-41-gb5f0ff1c
+    -F[FLOAT], --filter-freq=[FLOAT] filter minimizers occurring > FLOAT of total [0.0002]

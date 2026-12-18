@@ -1,0 +1,4 @@
+[2026-12-11 05:12:41] inputs: 200 bins files, 200 tracts files in /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/conversion/scan; 41 arms with community
+[2026-12-11 05:12:58] 18794 windows, 43042 tracts, 36637 embedded
+[2026-12-11 05:13:07] 1681 loci, 533 in one individual
+[2026-12-11 05:13:07] wrote all.community.tsv, all.arm.tsv, all.tracts.tsv, all.loci.tsv

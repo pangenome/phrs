@@ -1,0 +1,167 @@
++ trap 'echo "exit status $? at line ${LINENO}"' EXIT
++ K=1
++ CG=
++ GS=
++ '[' 14 -gt 0 ']'
++ case $1 in
++ CID=PAN028mat_vs_PAN027_joint
++ shift 2
++ '[' 12 -gt 0 ']'
++ case $1 in
++ IN=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/inputs
++ shift 2
++ '[' 10 -gt 0 ']'
++ case $1 in
++ OUT=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid
++ shift 2
++ '[' 8 -gt 0 ']'
++ case $1 in
++ F=32
++ shift 2
++ '[' 6 -gt 0 ']'
++ case $1 in
++ P=2000000
++ shift 2
++ '[' 4 -gt 0 ']'
++ case $1 in
++ K=8
++ shift 2
++ '[' 2 -gt 0 ']'
++ case $1 in
++ CG=1
++ shift 2
++ '[' 0 -gt 0 ']'
++ for v in CID IN OUT F P
++ '[' -n PAN028mat_vs_PAN027_joint ']'
++ for v in CID IN OUT F P
++ '[' -n /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/inputs ']'
++ for v in CID IN OUT F P
++ '[' -n /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid ']'
++ for v in CID IN OUT F P
++ '[' -n 32 ']'
++ for v in CID IN OUT F P
++ '[' -n 2000000 ']'
+++ realpath -m /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid
++ OUT=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid
++ SFX=piece2000000
++ '[' 8 -gt 1 ']'
++ SFX=piece2000000.batches8
++ R=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.paf.gz
++ '[' -s /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.paf.gz ']'
++ SWEEPGA=/home/erikg/.cargo/bin/sweepga
++ FG=/home/erikg/.cargo/bin/FastGA
++ A2P=/home/erikg/.cargo/bin/ALNtoPAF
++ PIGZ=/usr/bin/pigz
++ S=/gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools
++ mkdir -p /scratch/guarracino/tmp/phrs /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf
+++ mktemp -d /scratch/guarracino/tmp/phrs/fig5chunk.XXXX
++ W=/scratch/guarracino/tmp/phrs/fig5chunk.u9wT
++ trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
++ trap 'exit 143' TERM
+++ hostname
++ log 'host=octopus08 cid=PAN028mat_vs_PAN027_joint f=32 piece=2000000 in=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/inputs out=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid work=/scratch/guarracino/tmp/phrs/fig5chunk.u9wT'
+++ date -Is
++ echo '[2026-12-13T18:59:49+00:00] host=octopus08 cid=PAN028mat_vs_PAN027_joint f=32 piece=2000000 in=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/inputs out=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid work=/scratch/guarracino/tmp/phrs/fig5chunk.u9wT'
+[2026-12-13T18:59:49+00:00] host=octopus08 cid=PAN028mat_vs_PAN027_joint f=32 piece=2000000 in=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/inputs out=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid work=/scratch/guarracino/tmp/phrs/fig5chunk.u9wT
++ /home/erikg/.cargo/bin/sweepga --version
+sweepga 0.1.1
++ export PATH=/home/erikg/.cargo/bin:/home/guarracino/.cargo/bin:/usr/local/bin:/usr/bin:/bin
++ PATH=/home/erikg/.cargo/bin:/home/guarracino/.cargo/bin:/usr/local/bin:/usr/bin:/bin
++ cp /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/inputs/PAN028mat_vs_PAN027_joint.query.fa /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/inputs/PAN028mat_vs_PAN027_joint.query.fa.fai /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/inputs/PAN028mat_vs_PAN027_joint.target.fa /scratch/guarracino/tmp/phrs/fig5chunk.u9wT/
++ cd /scratch/guarracino/tmp/phrs/fig5chunk.u9wT
++ awk '-F\t' -v p=2000000 '{n = int(($2 + p - 1) / p); s = int(($2 + n - 1) / n); for (a = 1; a <= $2; a += s) {b = a + s - 1; if (b > $2) b = $2; print $1 ":" a "-" b}}' PAN028mat_vs_PAN027_joint.query.fa.fai
+++ wc -l
+++ wc -l
+++ awk '-F[:-]' '{d = $NF - $(NF-1) + 1; if (d > m) m = d} END {print m}' pieces.txt
++ log 'query contigs 23, pieces 1527, longest piece 1998648 bp'
+++ date -Is
++ echo '[2026-12-13T18:59:52+00:00] query contigs 23, pieces 1527, longest piece 1998648 bp'
+[2026-12-13T18:59:52+00:00] query contigs 23, pieces 1527, longest piece 1998648 bp
++ /gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools faidx -r pieces.txt PAN028mat_vs_PAN027_joint.query.fa
+++ grep -c '>' q.fa
+++ wc -l
++ '[' 1527 -eq 1527 ']'
++ awk '-F\t' -v k=8 '{g = 0; for (i = 1; i < k; i++) if (b[i] < b[g]) g = i; b[g] += $2; print $1 "\t" g}'
++ sort -k2,2nr PAN028mat_vs_PAN027_joint.query.fa.fai
++ PD=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.parts
++ mkdir -p /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.parts
++ '[' -s /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.parts/groups.tsv ']'
++ cmp groups.tsv /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.parts/groups.tsv
++ :
++ '[' -n 1 ']'
++ '[' -s /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.parts/g1.paf.gz ']'
++ awk '-F\t' -v g=1 'NR == FNR {if ($2 == g) c[$1] = 1; next} {i = match($0, /:[0-9]+-[0-9]+$/); if (substr($0, 1, i - 1) in c) print}' groups.tsv pieces.txt
++ /gnu/store/wzsmrd0x9qb0bdydrg479fq7z5p2v3cc-samtools-1.19/bin/samtools faidx -r p.c.txt q.fa
+++ wc -l
++ log 'check group 1: 175 pieces'
+++ date -Is
++ echo '[2026-12-13T19:00:23+00:00] check group 1: 175 pieces'
+[2026-12-13T19:00:23+00:00] check group 1: 175 pieces
++ run1 c1 q.c.fa c.paf
++ local rc=0
++ /home/erikg/.cargo/bin/FastGA -1:c1.1aln -T8 -P/scratch/guarracino/tmp/phrs/fig5chunk.u9wT -f32 q.c.fa PAN028mat_vs_PAN027_joint.target.fa
++ log 'c1 FastGA exit 0'
+++ date -Is
++ echo '[2026-12-13T19:17:08+00:00] c1 FastGA exit 0'
+[2026-12-13T19:17:08+00:00] c1 FastGA exit 0
++ '[' 0 -eq 0 ']'
++ /home/erikg/.cargo/bin/ALNtoPAF -x -T1 c1.1aln
+++ wc -l
++ log 'c1 ALNtoPAF -x -T1 exit 0, lines 180184'
+++ date -Is
++ echo '[2026-12-13T19:19:22+00:00] c1 ALNtoPAF -x -T1 exit 0, lines 180184'
+[2026-12-13T19:19:22+00:00] c1 ALNtoPAF -x -T1 exit 0, lines 180184
++ rm -f c1.1aln
++ '[' 0 -eq 0 ']'
++ /home/erikg/.cargo/bin/sweepga --num-mappings many:many --scaffold-jump 0 --temp-dir /scratch/guarracino/tmp/phrs/fig5chunk.u9wT --output-file c.paf c1.raw.paf
+[INFO ] [sweepga::start 0.0s] 2026-12-13 19:19:22 | /home/erikg/.cargo/bin/sweepga --num-mappings many:many --scaffold-jump 0 --temp-dir /scratch/guarracino/tmp/phrs/fig5chunk.u9wT --output-file c.paf c1.raw.paf  (rss:3.94 MB disk:0 bytes peak_disk:0 bytes)
+[INFO ] [sweepga::tempdir 0.0s] Using temp directory: /scratch/guarracino/tmp/phrs/fig5chunk.u9wT  (rss:3.94 MB disk:0 bytes peak_disk:0 bytes)
+[INFO ] [sweepga::detect 0.0s] Input 1: c1.raw.paf (Paf)  (rss:3.94 MB disk:0 bytes peak_disk:0 bytes)
+[E::fai_build_core] Format error, unexpected "P" at line 1
+[INFO ] [sweepga::parse 0.0s] Parsing input PAF: c1.raw.paf  (rss:5.07 MB disk:0 bytes peak_disk:0 bytes)
+[INFO ] [sweepga] Plane sweep filtering (no scaffolding)
+[INFO ] [sweepga] Summary: 180184 → 180184 mappings (100.0% kept)
+[INFO ] [sweepga]   Output: 5263.1 Mb total, 88.6% avg identity
+[INFO ] [sweepga::done] total:10.7s cpu:1.0x rss:184.04 MB disk_peak:0 bytes disk_written:0 bytes
+++ wc -l
++ log 'c1 sweepga filter exit 0, lines 180184'
+++ date -Is
++ echo '[2026-12-13T19:19:33+00:00] c1 sweepga filter exit 0, lines 180184'
+[2026-12-13T19:19:33+00:00] c1 sweepga filter exit 0, lines 180184
++ rm -f c1.raw.paf
++ return 0
++ LC_ALL=C
++ zcat /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.parts/g1.paf.gz
++ sort -S 8G
++ LC_ALL=C
++ sort -S 8G c.paf
+++ wc -l
+++ md5sum
+++ cut -c1-12
+++ wc -l
+++ md5sum
+++ cut -c1-12
+++ LC_ALL=C
+++ wc -l
+++ comm -23 saved.sorted run1.sorted
+++ LC_ALL=C
+++ wc -l
+++ comm -13 saved.sorted run1.sorted
++ log 'check group 1: saved lines 180184 md5 ae3a5d5d6212, run1 lines 180184 md5 ae3a5d5d6212; only saved 0, only run1 0'
+++ date -Is
++ echo '[2026-12-13T19:20:13+00:00] check group 1: saved lines 180184 md5 ae3a5d5d6212, run1 lines 180184 md5 ae3a5d5d6212; only saved 0, only run1 0'
+[2026-12-13T19:20:13+00:00] check group 1: saved lines 180184 md5 ae3a5d5d6212, run1 lines 180184 md5 ae3a5d5d6212; only saved 0, only run1 0
++ LC_ALL=C
++ comm -3 saved.sorted run1.sorted
++ cut -c1-300
++ head -4 diff.txt
++ cmp -s saved.sorted run1.sorted
++ log 'CHECK OK: run1 = sweepga for group 1'
+++ date -Is
++ echo '[2026-12-13T19:20:26+00:00] CHECK OK: run1 = sweepga for group 1'
+[2026-12-13T19:20:26+00:00] CHECK OK: run1 = sweepga for group 1
++ exit 0
++ rc=0
++ rm -rf /scratch/guarracino/tmp/phrs/fig5chunk.u9wT
++ echo 'exit status 0 at line 1'
+exit status 0 at line 1

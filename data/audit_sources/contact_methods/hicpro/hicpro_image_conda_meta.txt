@@ -1,0 +1,9 @@
+bowtie2-2.3.5.1-py37he513fc3_0.json
+  "name": "bowtie2",
+  "version": "2.3.5.1"
+samtools-1.9-h10a08f8_12.json
+  "name": "samtools",
+  "version": "1.9"
+python-3.7.6-h8356626_5_cpython.json
+  "name": "python",
+  "version": "3.7.6"

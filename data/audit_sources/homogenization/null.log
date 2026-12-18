@@ -1,0 +1,48 @@
+[2026-12-11 05:13:28] power rows 245245 from 200 chunks; tract rows 69974 in 26523 pairs
+[2026-12-11 05:13:30] all: pairs 245245, Y-sites 714708; runs>=2 observed 69974 expected 82080.0; embedded 64256 vs 80524.9; runs>=3 39775 vs 29330.7; runs>=5 21333 vs 8408.3; Y-Y adjacencies 482353 vs 188088.6
+[2026-12-11 05:13:30] nY 0-1: pairs 205804, Y-sites 27525; runs>=2 observed 0 expected 0.0; embedded 0 vs 0.0; runs>=3 0 vs 0.0; runs>=5 0 vs 0.0; Y-Y adjacencies 0 vs 0.0
+[2026-12-11 05:13:30] nY 10-49: pairs 9566, Y-sites 202317; runs>=2 observed 27499 expected 15214.6; embedded 25550 vs 14826.5; runs>=3 15613 vs 2519.0; runs>=5 8302 vs 324.6; Y-Y adjacencies 120315 vs 19561.6
+[2026-12-11 05:13:30] nY 2-4: pairs 19056, Y-sites 49827; runs>=2 observed 7728 expected 476.8; embedded 6578 vs 445.9; runs>=3 1944 vs 15.0; runs>=5 0 vs 0.0; Y-Y adjacencies 10166 vs 492.6
+[2026-12-11 05:13:30] nY 5-9: pairs 7607, Y-sites 49705; runs>=2 observed 8365 expected 1401.6; embedded 7297 vs 1304.5; runs>=3 4008 vs 171.9; runs>=5 1592 vs 18.7; Y-Y adjacencies 17954 vs 1656.1
+[2026-12-11 05:13:30] nY >= 50: pairs 3212, Y-sites 385334; runs>=2 observed 26382 expected 64986.9; embedded 24831 vs 63948.0; runs>=3 18210 vs 26624.8; runs>=5 11439 vs 8065.0; Y-Y adjacencies 333918 vs 166378.4
+[2026-12-11 05:13:30] community C1: pairs 11548, Y-sites 45731; runs>=2 observed 2433 expected 3477.9; embedded 2009 vs 3294.2; runs>=3 1216 vs 1295.8; runs>=5 710 vs 414.0; Y-Y adjacencies 38366 vs 27715.7
+[2026-12-11 05:13:30] community C2: pairs 5195, Y-sites 2617; runs>=2 observed 202 expected 13.1; embedded 184 vs 13.0; runs>=3 79 vs 0.3; runs>=5 35 vs 0.0; Y-Y adjacencies 542 vs 13.3
+[2026-12-11 05:13:30] community C3: pairs 35489, Y-sites 143159; runs>=2 observed 15578 expected 15476.6; embedded 14746 vs 15211.2; runs>=3 9206 vs 5471.6; runs>=5 5054 vs 1703.0; Y-Y adjacencies 95508 vs 34563.5
+[2026-12-11 05:13:30] community C4: pairs 1249, Y-sites 7102; runs>=2 observed 753 expected 965.4; embedded 741 vs 943.1; runs>=3 723 vs 181.3; runs>=5 358 vs 8.7; Y-Y adjacencies 5943 vs 1196.3
+[2026-12-11 05:13:30] community C5: pairs 29584, Y-sites 82299; runs>=2 observed 5794 expected 11754.4; embedded 5167 vs 11508.5; runs>=3 3434 vs 5463.9; runs>=5 2065 vs 1876.3; Y-Y adjacencies 62459 vs 30660.0
+[2026-12-11 05:13:30] community C6: pairs 50858, Y-sites 73073; runs>=2 observed 8393 expected 6136.5; embedded 7741 vs 6047.1; runs>=3 4170 vs 1347.1; runs>=5 2148 vs 188.4; Y-Y adjacencies 42479 vs 8459.0
+[2026-12-11 05:13:30] community C7: pairs 4552, Y-sites 1261; runs>=2 observed 228 expected 107.6; embedded 148 vs 101.6; runs>=3 132 vs 21.3; runs>=5 59 vs 4.5; Y-Y adjacencies 571 vs 146.0
+[2026-12-11 05:13:30] community C8: pairs 30846, Y-sites 79634; runs>=2 observed 7521 expected 9558.0; embedded 6905 vs 9407.7; runs>=3 4119 vs 3502.8; runs>=5 2104 vs 1098.4; Y-Y adjacencies 53099 vs 20191.1
+[2026-12-11 05:13:30] community C9: pairs 7366, Y-sites 20966; runs>=2 observed 2549 expected 1981.8; embedded 2301 vs 1908.8; runs>=3 1483 vs 444.5; runs>=5 798 vs 67.9; Y-Y adjacencies 13839 vs 2773.1
+[2026-12-11 05:13:30] community C10: pairs 2555, Y-sites 2797; runs>=2 observed 435 expected 304.0; embedded 388 vs 296.1; runs>=3 259 vs 71.9; runs>=5 128 vs 8.9; Y-Y adjacencies 1367 vs 432.4
+[2026-12-11 05:13:30] community C11: pairs 33537, Y-sites 164772; runs>=2 observed 17332 expected 19130.4; embedded 15957 vs 18853.5; runs>=3 10443 vs 6867.2; runs>=5 5365 vs 1961.4; Y-Y adjacencies 105217 vs 37437.8
+[2026-12-11 05:13:30] community C12: pairs 22434, Y-sites 84793; runs>=2 observed 7735 expected 12441.0; embedded 7149 vs 12261.6; runs>=3 4194 vs 4470.3; runs>=5 2324 vs 1053.6; Y-Y adjacencies 60118 vs 23473.9
+[2026-12-11 05:13:30] community C13: pairs 3469, Y-sites 3130; runs>=2 observed 528 expected 410.5; embedded 443 vs 394.1; runs>=3 78 vs 83.3; runs>=5 28 vs 3.4; Y-Y adjacencies 1265 vs 514.9
+[2026-12-11 05:13:30] community C14: pairs 5860, Y-sites 3275; runs>=2 observed 493 expected 322.6; embedded 377 vs 284.2; runs>=3 239 vs 109.5; runs>=5 157 vs 19.8; Y-Y adjacencies 1580 vs 511.5
+[2026-12-11 05:13:30] community C15: pairs 450, Y-sites 0; runs>=2 observed 0 expected 0.0; embedded 0 vs 0.0; runs>=3 0 vs 0.0; runs>=5 0 vs 0.0; Y-Y adjacencies 0 vs 0.0
+[2026-12-11 05:13:30] community none: pairs 253, Y-sites 99; runs>=2 observed 0 expected 0.1; embedded 0 vs 0.1; runs>=3 0 vs 0.0; runs>=5 0 vs 0.0; Y-Y adjacencies 0 vs 0.1
+[2026-12-11 05:13:30] wrote null.summary.tsv
+[2026-12-11 05:13:31] runs 69974, significant (E_ge <= 0.05 in their pair) 31998; expected false significant runs <= 560.7 (FDR <= 0.018)
+[2026-12-11 05:13:32] events all: 11541, with a significant run 7420
+[2026-12-11 05:13:32] events one individual: 2505, with a significant run 1549
+[2026-12-11 05:13:32] events shared: 9036, with a significant run 5871
+[2026-12-11 05:13:32] events bin overlap yes: 3395, with a significant run 2500
+[2026-12-11 05:13:32] events bin overlap no: 8146, with a significant run 4920
+[2026-12-11 05:13:32] events cls embedded: 10053, with a significant run 6094
+[2026-12-11 05:13:32] events cls terminal: 1425, with a significant run 1267
+[2026-12-11 05:13:32] events cls open: 63, with a significant run 59
+[2026-12-11 05:13:32] events C1: 746, with a significant run 370
+[2026-12-11 05:13:32] events C2: 106, with a significant run 101
+[2026-12-11 05:13:32] events C3: 3009, with a significant run 1808
+[2026-12-11 05:13:32] events C4: 69, with a significant run 62
+[2026-12-11 05:13:32] events C5: 1123, with a significant run 684
+[2026-12-11 05:13:32] events C6: 745, with a significant run 579
+[2026-12-11 05:13:32] events C7: 148, with a significant run 109
+[2026-12-11 05:13:32] events C8: 1476, with a significant run 1120
+[2026-12-11 05:13:32] events C9: 369, with a significant run 256
+[2026-12-11 05:13:32] events C10: 85, with a significant run 68
+[2026-12-11 05:13:32] events C11: 2982, with a significant run 1842
+[2026-12-11 05:13:32] events C12: 482, with a significant run 314
+[2026-12-11 05:13:32] events C13: 125, with a significant run 41
+[2026-12-11 05:13:32] events C14: 76, with a significant run 66
+[2026-12-11 05:13:32] wrote null.events_significant.tsv (7420 events)

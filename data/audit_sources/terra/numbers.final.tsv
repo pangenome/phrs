@@ -1,0 +1,43 @@
+div.n_files	18794
+div.allelic_median_pct	0.15
+div.paralog_median_pct	0.89
+div.paralog_over_allelic (R average block)	5.93
+div.R_avg.T_generations	370833
+div.R_avg.1/(R-1)	0.203
+tier.C7	arms chr13_p,chr14_p,chr15_p,chr21_p,chr22_p | allelic 1.21 | internal 1.21 | ratio 1.0 | outside 1.06 | out_ratio 0.88
+tier.C15	arms chrX_p,chrY_p | allelic 0.48 | internal 0.48 | ratio 1.0 | outside 1.61 | out_ratio 3.35
+tier.C14	arms chrX_q,chrY_q | allelic 0.08 | internal 0.1 | ratio 1.25 | outside 1.45 | out_ratio 18.12
+tier.C1	arms chr10_q,chr4_q | allelic 0.21 | internal 0.6 | ratio 2.86 | outside 1.98 | out_ratio 9.43
+tier.C3	arms chr11_p,chr15_q,chr19_p,chr3_q | allelic 0.185 | internal 0.64 | ratio 3.46 | outside 1.22 | out_ratio 6.59
+tier.C11	arms chr1_p,chr5_q,chr6_q,chr8_p | allelic 0.17 | internal 0.59 | ratio 3.47 | outside 1.34 | out_ratio 7.88
+tier.C8	arms chr16_q,chr7_p,chr9_q | allelic 0.17 | internal 0.63 | ratio 3.71 | outside 1.28 | out_ratio 7.53
+tier.C12	arms chr20_p,chr2_q | allelic 0.195 | internal 1.34 | ratio 6.87 | outside 1.4 | out_ratio 7.18
+tier.C5	arms chr12_p,chr20_q,chr6_p,chr9_p | allelic 0.14 | internal 1.365 | ratio 9.75 | outside 1.31 | out_ratio 9.36
+tier.C2	arms chr10_p,chr18_p | allelic 0.105 | internal 1.28 | ratio 12.19 | outside 2.84 | out_ratio 27.05
+tier.C6	arms chr13_q,chr17_q,chr19_q,chr1_q,chr21_q,chr22_q | allelic 0.15 | internal 1.85 | ratio 12.33 | outside 2.24 | out_ratio 14.93
+tier.C4	arms chr12_q,chr7_q | allelic 0.15 | internal 4.08 | ratio 27.2 | outside 2.41 | out_ratio 16.07
+tier.ratio acro C7, PAR1 C15	[1.0, 1.0]
+tier.ratio C1 C11 C3 C8 (min-max)	2.86-3.71
+tier.ratio other communities (min-max, without C7 C15 C14 C1 C11 C3 C8)	6.87-27.20
+tier.max community ratio (weakest)	27.2
+curve.median over arms, bins 6-16 kb (min-max)	1.19-2.11 (6-8 1.86/42, 8-10 1.19/39, 10-12 2.08/40, 12-14 1.80/38, 14-16 2.11/39)
+curve.median over arms, 200-500 kb bin	6.91 (30 arms)
+curve.n_arms_in_json	48
+R.per-arm median 6-10 kb	1.68 (arms 42; T 105148 generations; 1/(R-1) 1.47)
+R.per-arm median 20-100 kb	3.09 (arms 41; T 193182 generations; 1/(R-1) 0.48)
+R.per-arm median 200-500 kb	6.91 (arms 30; T 431771 generations; 1/(R-1) 0.17)
+telo.all arms with a ratio	44 arms; Spearman(median telomere length, closest-paralog/allelic ratio) = 0.014, permutation p = 0.929
+telo.without acrocentric p, X and Y	35 arms; Spearman(median telomere length, closest-paralog/allelic ratio) = 0.343, permutation p = 0.0423
+telo.ranks among 39 arms without acrocentric p, X and Y (1 = shortest)	chr17_p 4, chr20_q 10, chr12_p 1, chr4_q 23, chr12_q 25, chr3_p 32
+telo.shortest 6	chr12_p (7368), chr7_p (7477), chr9_p (7568), chr17_p (7638), chr11_q (7644), chr2_q (7664)
+telo.longest 6	chr5_p (8802), chr19_q (8886), chr1_q (8973), chr13_q (9043), chr14_q (9188), chr4_p (9418)
+conv.windows/tracts/embedded	('18794', '43042', '36637')
+conv.loci/one-individual	('1681', '533')
+conv.embedded tracts shared between individuals	35413 of 36637 (96.7%)
+conv.2kb tracts Flagger-overlapping (from 4-digit fractions)	1.49% of 36342; avoid 98.51%; scored bins flagged 0.68%
+sites.significant events Flagger-overlapping (from 4-digit fractions)	2.88% of 7337; avoid 97.12%; scored bins flagged 0.68%
+conv.fraction of scored bins converted [hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv]	C3 6.31%, C8 5.49%, C11 3.44%, C2 0.07%, C7 12.21%
+conv.fraction of scored bins converted [hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv]	C3 6.92%, C8 5.23%, C11 3.44%, C2 0.07%, C7 12.21%
+sites.runs / significant / expected false / FDR	('69974', '31998', '560.7', '0.018')
+sites.events with a significant run	7420
+sites.flagger events	232 BEDs; events 7420: {'clean': 7184, 'flagged': 211, 'no_bed': 25} | clean events 7184: one individual 1507, shared 5619, outside 2 kb tracts 4743, embedded 5963, terminal 1163, median span 456.5 bp, median sites 4.0

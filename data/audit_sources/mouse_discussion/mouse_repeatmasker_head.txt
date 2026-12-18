@@ -1,0 +1,25 @@
+RepeatMasker version 4.2.4
+Search Engine: NCBI/RMBLAST [ 2.17.1+ ]
+
+Using FamDB: /moosefs/guarracino/condatools/repeatmasker/4.2.4/share/famdb-3.0.0
+  Title    : Dfam
+  Version  : 4.0
+  Date     : 2026-05-22
+  Families : 30,659
+
+Species/Taxa Search:
+  Mus musculus [NCBI Taxonomy ID: 10090]
+  Lineage: root;cellular organisms;Eukaryota;Opisthokonta;Metazoa;
+           Eumetazoa;Bilateria;Deuterostomia;Chordata;
+           Craniata <chordates>;Vertebrata <vertebrates>;
+           Gnathostomata <vertebrates>;Teleostomi;Euteleostomi;
+           Sarcopterygii;Dipnotetrapodomorpha;Tetrapoda;Amniota;
+           Mammalia;Theria <mammals>;Eutheria;Boreoeutheria;
+           Euarchontoglires;Glires;Rodentia;Myomorpha;Muroidea;Muridae
+Including only curated families:
+  1353/1353 families in ancestor taxa; 27/27 lineage-specific families
+
+Building species libraries in: /moosefs/guarracino/condatools/repeatmasker/4.2.4/share/RepeatMasker/Libraries/CONS-Dfam_4.0/mus_musculus
+
+analyzing file flanks.fa
+identifying Simple Repeats in batch 1 of 1373

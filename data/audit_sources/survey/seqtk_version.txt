@@ -1,0 +1,3 @@
+
+Usage:   seqtk <command> <arguments>
+Version: 1.4-r130-dirty

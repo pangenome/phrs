@@ -1,0 +1,24 @@
+[2026-12-07 12:31:36] HG002_HiC regression vs analysis/community_based/50000bp/hg002_contact_matrix.tsv: max abs difference 0.000e+00
+[2026-12-07 12:32:07] HG002_PoreC regression vs analysis/community_based/50000bp/hg002_porec_contact_matrix.tsv: max abs difference 0.000e+00
+[2026-12-07 12:32:38] HG002_CiFi regression vs analysis/community_based/50000bp/hg002_cifi_contact_matrix.tsv: max abs difference 0.000e+00
+[2026-12-07 12:32:48] CHM13_HiC regression vs analysis/community_based/50000bp/chm13_contact_matrix.tsv: max abs difference 0.000e+00
+[2026-12-07T12:32:49-06:00] t0.01 all CHM13_HiC: arms with unique bp 3
+[2026-12-07T12:32:49-06:00] t0.01 all HG002_HiC: arms with unique bp 0
+[2026-12-07T12:32:49-06:00] t0.01 all HG002_PoreC: arms with unique bp 0
+[2026-12-07T12:32:49-06:00] t0.01 all HG002_CiFi: arms with unique bp 0
+[2026-12-07T12:33:43-06:00] t0.01 unique CHM13_HiC: arms with unique bp 3
+[2026-12-07T12:33:43-06:00] t0.01 unique HG002_HiC: arms with unique bp 0
+[2026-12-07T12:33:43-06:00] t0.01 unique HG002_PoreC: arms with unique bp 0
+[2026-12-07T12:33:43-06:00] t0.01 unique HG002_CiFi: arms with unique bp 0
+[2026-12-07 12:34:29] HG002_HiC regression vs analysis/community_based/50000bp/hg002_contact_matrix.tsv: max abs difference 0.000e+00
+[2026-12-07 12:35:07] HG002_PoreC regression vs analysis/community_based/50000bp/hg002_porec_contact_matrix.tsv: max abs difference 0.000e+00
+[2026-12-07 12:35:41] HG002_CiFi regression vs analysis/community_based/50000bp/hg002_cifi_contact_matrix.tsv: max abs difference 0.000e+00
+[2026-12-07 12:35:50] CHM13_HiC regression vs analysis/community_based/50000bp/chm13_contact_matrix.tsv: max abs difference 0.000e+00
+[2026-12-07T12:35:51-06:00] t0.05 all CHM13_HiC: arms with unique bp 14
+[2026-12-07T12:35:51-06:00] t0.05 all HG002_HiC: arms with unique bp 16
+[2026-12-07T12:35:51-06:00] t0.05 all HG002_PoreC: arms with unique bp 16
+[2026-12-07T12:35:51-06:00] t0.05 all HG002_CiFi: arms with unique bp 16
+[2026-12-07T12:36:40-06:00] t0.05 unique CHM13_HiC: arms with unique bp 14
+[2026-12-07T12:36:40-06:00] t0.05 unique HG002_HiC: arms with unique bp 16
+[2026-12-07T12:36:40-06:00] t0.05 unique HG002_PoreC: arms with unique bp 16
+[2026-12-07T12:36:40-06:00] t0.05 unique HG002_CiFi: arms with unique bp 16

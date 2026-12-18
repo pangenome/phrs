@@ -1,0 +1,8 @@
+@click.option(
+    "--ignore-diags",
+    help="Number of diagonals of the contact matrix to ignore, including the "
+    "main diagonal. Examples: 0 ignores nothing, 1 ignores the main "
+    "diagonal, 2 ignores diagonals (-1, 0, 1), etc.",
+    type=int,
+    default=2,
+    show_default=True,

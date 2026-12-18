@@ -1,0 +1,26 @@
+contact	statistic	subset	n_arms	n_pairs	rho	p_perm
+CHM13_HiC	mantel	all arms	38	688	-0.013	0.58
+CHM13_HiC	mantel	all	14	88	0.082	0.16
+CHM13_HiC	partial	all	14	88	0.109	0.12
+CHM13_HiC	oe	all	14	88	-0.048	0.69
+CHM13_HiC	mantel	same-type pairs	14	42	0.057	0.37
+CHM13_HiC	mantel	p-q pairs	14	46	0.084	0.24
+CHM13_HiC	mantel	without acrocentric p and X/Y	14	64	0.188	0.018
+HG002_HiC	mantel	all arms	41	803	0.178	0.0038
+HG002_HiC	mantel	all	16	117	0.294	0.0003
+HG002_HiC	partial	all	16	117	0.348	0.0001
+HG002_HiC	oe	all	16	117	0.253	0.0003
+HG002_HiC	mantel	same-type pairs	16	57	0.305	0.014
+HG002_HiC	mantel	p-q pairs	16	60	0.294	0.012
+HG002_HiC	mantel	without acrocentric p and X/Y	16	117	0.294	0.0006
+HG002_PoreC	mantel	all arms	41	803	0.068	0.093
+HG002_PoreC	mantel	all	10	43	0.073	0.33
+HG002_PoreC	partial	all	10	43	0.001	0.5
+HG002_PoreC	oe	all	10	43	0.057	0.37
+HG002_PoreC	mantel	same-type pairs	10	20	0.087	0.38
+HG002_PoreC	mantel	p-q pairs	10	23	0.153	0.26
+HG002_PoreC	mantel	without acrocentric p and X/Y	10	43	0.073	0.33
+HG002_CiFi	mantel	all arms	41	803	0.014	0.34
+HG002_CiFi	mantel	all	4	5	0.112	0.51
+HG002_CiFi	partial	all	4	5	0.602	0.42
+HG002_CiFi	oe	all	4	5	-0.112	0.66

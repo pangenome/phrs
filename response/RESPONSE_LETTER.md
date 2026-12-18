@@ -211,7 +211,7 @@ All three of the referee's concerns were correct.
 | corrected chr9q haplotype 2 of PAN011 (grandfather), from his own HiFi reads only, no data from PAN027 | 1.0000 |
 | chr3q haplotype 2 of PAN011 | 0.9985 |
 | released (misassembled) chr9q haplotype 2 of PAN011 | 0.9918 |
-| chr9q haplotype 1 of PAN011 | no dice value (minimap2 asm5 aligns only 265 bp of the 20 kb tract to the last 3 Mb of this haplotype) |
+| chr9q haplotype 1 of PAN011 | no dice value (minimap2 gives no alignment of the 20 kb tract in the last 3 Mb of this haplotype with the asm5 preset, and one of 495 bp, 442 matching bases, with asm20) |
 
   The homolog wins.
   The difference between chr3q and the homolog is 0.15% in graph dice.
@@ -357,7 +357,7 @@ Simulation code paths in Methods.
 We ran this control, and the answer depends on the assay.
 We drew pairs of segmental duplications from the same genome (SEDEF calls for CHM13, the HG002 v1.1 release calls for HG002), with both loci at least 1 Mb from chromosome ends and outside acrocentric short arms, so interstitial and pericentromeric.
 We matched them to the PHR pairs by caliper matching on identity, alignment length and family copy number (caliper 0.25, up to three controls per PHR pair, without replacement).
-The PHR pairs that found controls are 100 of 357 in CHM13 and 215 of 734 in HG002, and the standardized mean differences are 0.06 or less in HG002 and 0.11 or less in CHM13.
+The PHR pairs that found controls are 100 of 357 in CHM13 and 215 of 734 in HG002, and the standardized mean differences are 0.06 or less in HG002 and 0.10 or less in CHM13.
 In CHM13 the control set has 155 loci (84 interstitial, 71 pericentromeric), and we used the same set as the target of the enrichment control (major point 9).
 We computed the same similarity-contact correlation on the same contact matrices.
 PHR pairs exceed the matched controls by +0.227 and +0.235 in Pore-C at 20 and 50 kb and by +0.154 and +0.131 in CiFi, with bootstrap intervals that exclude zero.
@@ -970,6 +970,7 @@ We tested each threshold that the stored alignments let us vary, and we repeated
   Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on three other arms (1p, 4q and Xq) that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
 - At least two chromosomes.
   Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs).
+  Requiring one chromosome, which the flank's own chromosome satisfies, gives a PHR on 18,793 flanks and on all 48 arms.
 - The 95% identity.
   On the 18,794 flanks of the final set, raising the identity to 97% or 99% gives 15,613 and 13,824 PHRs (15,641 at 95%), on 41 and 40 arms.
   The 99% call loses the 445 PHRs of 7q and shortens or removes PHRs on 12q (448 removed), 13q (447) and 17p (325), so these ends share sequence at 95 to 99% identity.
@@ -977,9 +978,9 @@ We tested each threshold that the stored alignments let us vary, and we repeated
 - Five alignments per chromosome.
   Requiring 10 alignments instead of 5 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10 kb on 5p, shared with 11p.
 - The 5 kb window is fixed in the stored alignment index, and we did not vary it.
-  We repeated the call with mash distances on 5 kb windows, without alignments, and both calls find a PHR in 15,641 flanks, the k-mer call alone in 413 and the alignment call alone in none, on the same 41 arms plus 5 to 10 kb next to the telomere on 371 chr8q flanks.
+  We repeated the call with mash distances on 5 kb windows, without alignments, and both calls find a PHR in 15,641 flanks, the k-mer call alone in 413 and the alignment call alone in none, on the same 41 arms plus 5 to 10 kb next to the telomere on 371 chr8q flanks and 10 kb on one chr5p flank.
 
-The arm count therefore stays at 41 under every threshold we varied except three, the number of chromosomes required per window (37 to 40 arms), a 99% identity (40 arms, 7q lost) and three alignments per chromosome (42 arms, 13 PHRs of 10 kb on 5p).
+The arm count therefore stays at 41 under every threshold we varied except three, the number of chromosomes required per window (37 to 40 arms when we require three or more, 48 when we require one), a 99% identity (40 arms, 7q lost) and three alignments per chromosome (42 arms, 13 PHRs of 10 kb on 5p).
 
 **Changes.**
 Methods "Alignment, implicit pangenome graph and PHR detection" (sensitivity).

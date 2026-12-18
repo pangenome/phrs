@@ -1,0 +1,5 @@
+[2026-12-05T04:16:48+00:00] host octopus02; v0.23.0-41-gb5f0ff1c; seqwish v0.7.11-4-g9a7131d; smoothxg v0.8.2-2-g2a6f17f; gfaffix 0.2.1; odgi v0.9.2-0-gbe6a0202; pggb v0.7.4-26-g498c5d7
+[2026-12-05T04:16:48+00:00] input /scratch/guarracino/pggb_final33/input/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz: 15641 sequences, 2.2607e+09 bp
++ pggb -i /scratch/guarracino/pggb_final33/input/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz -o /scratch/guarracino/pggb_final33/pggb -p 95 -D /scratch/guarracino/tmp/phrs/pggb.Ki1J -t 48
+#length	nodes	edges	paths	steps
+5643689	475864	785162	15641	758804540

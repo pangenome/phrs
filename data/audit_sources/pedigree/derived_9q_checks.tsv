@@ -1,0 +1,16 @@
+check	value	detail
+kmer_block_bp	61919	last bp of PAN011 chr9 haplotype 2, v1.3.1 (fig5_v131_check/README.md)
+kmer_k	21	Merqury k
+kmer_total	61899	canonical k-mers without N
+kmer_in_chr1p	61899	of them in the first 200 kb of PAN011 chr1 haplotype 1 (both strands)
+kmer_anti_diagonal_kmers	61874	k-mers on the dominant anti-diagonal i+j=61905
+collinear_probe_0	1	probe position on the dominant anti-diagonal (1 yes, 0 no)
+collinear_probe_1000	1	probe position on the dominant anti-diagonal (1 yes, 0 no)
+collinear_probe_20000	1	probe position on the dominant anti-diagonal (1 yes, 0 no)
+collinear_probe_60000	1	probe position on the dominant anti-diagonal (1 yes, 0 no)
+asm5_alignments	0	minimap2 -x asm5 of PAN027#2#chr9:136175665-136195664 (v1.3.2) against the last 3 Mb of PAN011#1#chr9
+asm5_aligned_bp	0	sum of alignment block lengths (PAF column 11)
+asm5_matching_bp	0	sum of residue matches (PAF column 10)
+asm20_alignments	1	minimap2 -x asm20 of PAN027#2#chr9:136175665-136195664 (v1.3.2) against the last 3 Mb of PAN011#1#chr9
+asm20_aligned_bp	495	sum of alignment block lengths (PAF column 11)
+asm20_matching_bp	442	sum of residue matches (PAF column 10)

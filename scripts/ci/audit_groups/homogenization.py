@@ -1,0 +1,320 @@
+"""Audit group "homogenization": allelic against paralogous divergence, community tiers, ratio against distance from the telomere,
+duplicon copy trees, exchange regimes, gene-conversion scans and their checks (paper: Results "Non-homologous ends are homogenized",
+Methods "Tests of homogenization", legends of Fig. 4, ED4, ED5, ED7 and the two Extended Data tables; letter: Referee #1 Major point 1).
+Sources are the final-set outputs of scripts/final33_reruns (copies in data/audit_sources/homogenization/, made by
+scripts/ci/audit_groups/make_homogenization_sources.py, with MANIFEST.tsv) and the committed checks in paper_prep/_brainstorming/final33_*."""
+import ast, json, math, re, statistics as st
+from collections import defaultdict
+
+
+def run(A):
+    G, D, P, L = "homogenization", "data/audit_sources/homogenization/", A.PAPER, A.LETTER
+    W, E = A.WORD, A.EXEMPT
+    need = lambda d, ph, src: A.need(G, d, ph, src)
+    fact = lambda what, ok, src: A.fact(G, what, ok, src)
+    pct = lambda x, f=".2f": f"{x * 100:{f}}%"
+    arm_name = lambda a: a.replace("chr", "").replace("_parm", "p").replace("_qarm", "q").replace("_p", "p").replace("_q", "q")
+    chnum = lambda a: (int(re.sub(r"\D", "", a.split("_")[0]) or 99), a)  # chr7_p before chr12_p, X and Y last
+    FIG4, ED4, ED5 = ("paper_prep/figures/fig5_concerted/figure_fig5_concerted.py", "paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py",
+                      "paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py")
+    HET, DUP, ACRO = D + "hprc_het.json.xz", D + "duplicon_monophyly_pangenome.json.xz", "scripts/cladistics/duplicon_monophyly.json"
+
+    # ---- assemblies behind the 18,794 windows (keep18794.txt, the final flank list)
+    win = A.raw(D + "keep18794.txt.xz").split(); haps = {"#".join(w.split("#")[:2]) for w in win}; kept_set = set(win)
+    n_win, n_asm = len(win), len(haps); n_hap = sum(not h.startswith("CHM13#") for h in haps); n_ind = len({h.split("#")[0] for h in haps} - {"CHM13"})
+    for d in (P,):
+        need(d, f"The dataset comprised {n_hap} haplotype-resolved HPRCv2 assemblies from {n_ind} individuals plus CHM13v2.0, for {n_asm} near-complete assemblies", D + "keep18794.txt.xz")
+
+    # ---- allelic and paralogous divergence (hprc_het.json, final33_reruns/final/divergence)
+    het = json.loads(A.raw(HET)); sm = het["summary"]; cl = sm["classes"]; MU = sm["mu"]
+    fact("hprc_het.json covers the final windows", sm["n_files"] == n_win, HET)
+    al, pa, intra = (cl[k]["d_sub_median_record"] for k in ("allelic_between_indiv", "paralog_inter_chrom", "paralog_intra_chrom")); nw = f"{sm['n_files']:,}"
+
+    def hist_median(parts):  # median of the weighted histograms, as median_of() of the ED4 script
+        pts = sorted((i / b, w) for h, b in parts for i, w in enumerate(h) if w); tot = sum(w for _, w in pts); run_ = 0
+        for x, w in pts:
+            run_ += w
+            if run_ >= 0.5 * tot: return x
+    bpu = lambda k: cl[k]["hist_bins_per_unit"]
+    al_h = hist_median([(cl[k]["hist"], bpu(k)) for k in ("allelic_between_indiv", "allelic_within_indiv")]); intra_h = hist_median([(cl["paralog_intra_chrom"]["hist"], bpu("paralog_intra_chrom"))])
+    pa_h = hist_median([(cl["paralog_inter_chrom"]["hist"], bpu("paralog_inter_chrom"))])
+    fact("histogram medians (ED4a) equal the record medians of the summary (Fig. 4b) at the printed precision", (round(al_h, 4), round(intra_h, 4), round(pa_h, 4)) == (al, intra, pa), HET)
+    need(P, f"all-against-all alignment of the {nw} telomere-anchored windows", HET); need(L, f"all-against-all alignment of the {nw} telomere-anchored windows", HET)
+    need(P, f"Paralogous copies are {W[round(pa / al)]} times more divergent overall (median {pct(pa)} against {pct(al)}", HET)
+    need(L, f"Paralogous copies are {pct(pa)} divergent against {pct(al)} for allelic copies (medians)", HET)
+    need(P, f"homologous copies of an arm (allelic, median {pct(al)}) and copies on different chromosomes (paralogous, median {pct(pa)})", HET)
+    need(P, f"for homologous copies of the same arm (allelic, median {pct(al_h)}), copies on the other arm of the same chromosome ({pct(intra_h)}) and copies on different chromosomes ({pct(pa_h)})", HET)
+    mn = A.grab("scripts/ci/hprc_heterolog_divergence.py", r"if mx < (\d{4}):", int) / 1000
+    need(P, f"alignment records of at least {mn:g} kb), weighted by aligned base pairs", HET); need(P, f"over records with at least {mn:g} kb aligned", HET)
+    need(P, f"alignment records with at least {mn:g} kb of aligned positions", HET)
+
+    # ---- partition and community tiers (community_tiers.py definitions, 754-seed partition)
+    comm = {r["ChromArm"]: r["Community"] for r in A.tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")}
+    cnames = sorted(set(comm.values()), key=lambda z: int(z[1:])); K = len(cnames); members = {c: sorted((a for a, v in comm.items() if v == c), key=chnum) for c in cnames}
+    pairs = het["pairs"]; ale = {p["arm_a"]: float(p["d_median_record"]) for p in pairs if p["arm_a"] == p["arm_b"]}; ch = lambda a: a.rsplit("_", 1)[0]
+    inter = [p for p in pairs if p["arm_a"] != p["arm_b"] and ch(p["arm_a"]) != ch(p["arm_b"])]; tier = {}
+    for c in cnames:
+        ia = [float(p["d_median_record"]) for p in inter if comm.get(p["arm_a"]) == c == comm.get(p["arm_b"])]
+        oa = [float(p["d_median_record"]) for p in inter if (comm.get(p["arm_a"]) == c) != (comm.get(p["arm_b"]) == c)]; a_ = [ale[a] for a in members[c] if a in ale]
+        if not ia or not a_: continue
+        m, i, o = st.median(a_), st.median(ia), st.median(oa); tier[c] = dict(arms=members[c], allelic=round(m * 100, 4), internal=round(i * 100, 4), ratio=round(i / m, 2), outside=round(o * 100, 4), out_ratio=round(o / m, 2), n_int=len(ia))
+    TS = D + "tiers.final.tsv"; ref = {r["community"]: r for r in A.tsv(TS)}
+    fact("our tier table equals the final33_reruns tiers.final.tsv (allelic, internal, ratio, outside, outside ratio of every community)", set(ref) == set(tier) and all(
+        (float(ref[c]["member_allelic_pct"]), float(ref[c]["internal_paralog_pct"]), float(ref[c]["ratio"]), float(ref[c]["outside_paralog_pct"]), float(ref[c]["outside_ratio"])) ==
+        (t["allelic"], t["internal"], t["ratio"], t["outside"], t["out_ratio"]) for c, t in tier.items()), TS)
+    acro_c, par1_c, par2_c = comm["chr13_p"], comm["chrX_p"], comm["chrX_q"]; R = lambda c: tier[c]["ratio"]
+    need(P, f"For each of the {len(tier)} Leiden communities with two or more arms, median divergence among member arms divided by the median allelic divergence of those arms", D + "tiers.final.tsv")
+    for c in tier:  # Extended Data Table 1, row by row (bold marks the three known exchange systems)
+        t = tier[c]; b = "\\textbf" if c in (acro_c, par1_c, par2_c) else ""
+        need(P, f"& {t['allelic']:.3f} & {t['internal']:.3f} & {b}{t['ratio']:.2f} & {t['outside']:.3f} & {t['out_ratio']:.2f} \\\\", TS)
+        row = re.search(rf"{c} & ([^&]*) &", A.TEXT[P][A.TEXT[P].index("§Legend: Three regimes of inter-arm exchange"):]); fact(f"the arms listed for {c} in Extended Data Table 1 are its members", row and sorted(row.group(1).replace(" ", "").split(",")) == sorted(arm_name(a) for a in members[c]), TS)
+    need(P, f"For each Leiden (k={K}) community with at least two arms", D + "tiers.final.tsv")
+    cohesive, middle, far = ("C1", "C3", "C8", "C11"), ("C2", "C5", "C6", "C12"), "C4"
+    fact("tiers are ordered: cohesive ratios below the next group below the residual pairing", max(R(c) for c in cohesive) < min(R(c) for c in middle) < R(far), TS)
+    rng = lambda cs, f: f"{f.format(min(R(c) for c in cs))} to {f.format(max(R(c) for c in cs))}"
+    need(P, f"as similar as alleles in the acrocentric short arms and PAR1 (ratio {R(acro_c):.1f}), {R(par2_c):g} times more divergent in PAR2, {rng(cohesive, '{:.1f}')} times in C1, C3, C11 and C8, "
+         f"{rng(middle, '{:.1f}')} times in C12, C5, C2 and C6, and {R(far):.0f} times in C4, a residual pairing of {W[len(tier[far]['arms'])]} arms", TS)
+    need(L, f"The ratio of the two is {R(acro_c):.1f} in the acrocentric short arms and PAR1, {rng(cohesive, '{:.1f}')} in communities C1, C3, C11 and C8, {R(par2_c):g} in PAR2, "
+         f"{rng(middle, '{:.1f}')} in C12, C5, C2 and C6, and {R(far):.0f} in C4, a residual pairing of {W[len(tier[far]['arms'])]} arms", TS)
+    need(P, f"C4 ({R(far):.1f}) is a residual pairing", TS)
+    fact("the ratio of the acrocentric short arms and PAR1 are both 1.0", R(acro_c) == R(par1_c) == 1.0, TS)
+    c5 = tier["C5"]; need(P, f"C5 is not either ({c5['internal']:g}% inside against {c5['outside']:g}% outside)", TS)
+    # C4 shares almost no near-identical sequence: fraction of its aligned bases at >= 99.5% identity
+    c4p = [p for p in pairs if comm.get(p["arm_a"]) == far == comm.get(p["arm_b"]) and p["arm_a"] != p["arm_b"]]; fact("C4 has one internal pair", len(c4p) == 1, HET)
+    thr = 100 - 100 * A.grab("scripts/ci/hprc_heterolog_divergence.py", r"if d <= ([\d.]+):", float)
+    need(P, f"C4 pairs two arms that share almost no near-identical sequence ({pct(float(c4p[0]['frac_at_99.5pct']), '.1f')} of aligned bases at \\geq {thr:g}% identity)", HET)
+
+    # ---- Extended Data Fig. 4: pooled divergence of arm pairs inside and outside each community, and the closest partner of each end
+    MINPAIRS, MINOUT = A.grab(ED4, r"if len\(ia\) >= (\d+) and len\(ob\) >= \d+:", int), A.grab(ED4, r"if len\(ia\) >= \d+ and len\(ob\) >= (\d+):", int)
+    pp = [{**p, "d_sub": float(p["d_sub"])} for p in pairs if p["arm_a"] != p["arm_b"]]; coh = []
+    for c in cnames:
+        mem = set(members[c]); ia = [p["d_sub"] for p in pp if p["arm_a"] in mem and p["arm_b"] in mem]; ob = [p["d_sub"] for p in pp if (p["arm_a"] in mem) != (p["arm_b"] in mem)]
+        if len(ia) >= MINPAIRS and len(ob) >= MINOUT: coh.append((st.median(ia) / st.median(ob), c))
+    coh.sort(); below = [x for x in coh if x[0] < 1]; above = [x for x in coh if x[0] >= 1]
+    MINARMS = MINPAIRS  # a community of k arms has k(k-1)/2 pairs at most, three pairs need three arms, checked next
+    fact("the communities of ED4c are those with at least three arms (three pairs)", sorted(c for _, c in coh) == sorted(c for c in cnames if len(members[c]) >= MINARMS) and MINPAIRS == 3, HET)
+    fact("the one community without cohesion in ED4c is the acrocentric one", [c for _, c in above] == [acro_c], HET)
+    need(P, f"in {W[len(below)]} of the {W[len(coh)]} communities with {W[MINARMS]} or more arms member arms are also less divergent from each other than from arms outside the community "
+         f"(ratio {below[0][0]:.2f} in {below[0][1]} to {below[-1][0]:.2f} in {below[-1][1]}), and in the acrocentric short arms of {acro_c} they are not ({above[0][0]:.2f},", HET)
+    need(P, f"For each of the {W[len(coh)]} communities with at least {W[MINARMS]} arms", HET)
+    best = {}
+    for p in pp:
+        if ch(p["arm_a"]) == ch(p["arm_b"]) or p["d_median_record"] != p["d_median_record"]: continue
+        for e1, e2 in ((p["arm_a"], p["arm_b"]), (p["arm_b"], p["arm_a"])):
+            if e1 not in best or float(p["d_median_record"]) < best[e1]: best[e1] = float(p["d_median_record"])
+    need(P, f"For each of {len(best)} chromosome ends", HET); need(P, f"Solid line, per-end median ({pct(st.median(best.values()))})", HET); need(P, f"Dotted line, allelic median ({pct(al_h)})", HET)
+    lo, hi = A.grab(ED4, r"axhspan\((\d+), \d+,", int), A.grab(ED4, r"axhspan\(\d+, (\d+),", int)
+    need(P, f"with the full {lo}-{hi:,}-fold range as a grey band", ED4)
+    allends = {f"chr{c}_{x}" for c in list(range(1, 23)) + ["X", "Y"] for x in "pq"}; nophr = sorted(allends - set(comm), key=chnum); left = sorted(allends - set(best), key=chnum)
+    fact("2p, 5p and 8q are not among the signal-bearing arms of the 754-seed partition", {"chr2_p", "chr5_p", "chr8_q"} <= set(nophr), HET)
+    fact("the ends left out of the plotted ends of ED4d (no partner on another chromosome) are 3p, 11q, 14q and 18q, as its legend says", left == ["chr3_p", "chr11_q", "chr14_q", "chr18_q"] and "(3p, 11q, 14q and 18q have no such partner)" in A.plain(A.PAPER), HET)
+    sh = lambda x: x.removeprefix("chr").replace("_", ""); need(P, f"For each of {len(best)} chromosome ends ({', '.join(sh(x) for x in left[:-1])} and {sh(left[-1])} have no such partner)", HET)
+
+    # ---- distance from the telomere (telomere_end_curves.json, per-arm table)
+    MT = {r["key"]: r["value"] for r in A.tsv(D + "telomere_end_curves.meta.tsv")}; CS = D + "telomere_end_curves.arms.tsv.xz"; MASK = float(MT["mask_kb"]); edges = [float(x) for x in MT["edges_kb"].split()]
+    arms = defaultdict(list)
+    for r in A.tsv(CS): arms[r["arm"]].append((float(r["from_kb"]), float(r["to_kb"]), None if r["ratio"] == "NA" else float(r["ratio"])))
+    fact("the curves cover the final windows", int(MT["n_files"]) == n_win, D + "telomere_end_curves.meta.tsv")
+    minarms = A.grab(FIG4, r'if x\.get\("ratio"\) and x\["from_kb"\] == lo\]\n\s+if len\(vals\) >= (\d+):', int)
+    minbins_arm = A.grab(FIG4, r"if len\(xs\) >= (\d+): ax\.plot\(xs, ys, color=\"#b0b0b0\"", int)
+    bins = sorted({(f, t) for rr in arms.values() for f, t, _ in rr if f >= MASK}); curve = {}
+    for f, t in bins:
+        v = [x[2] for rr in arms.values() for x in rr if x[2] and x[0] == f]
+        if len(v) >= minarms: curve[(f, t)] = st.median(v)
+    TIP = A.grab("scripts/final33_reruns/final33_numbers.py", r"if hi <= (\d+)\]", int); tip = [(b, m) for b, m in curve.items() if b[1] <= TIP]; last = max(curve)
+    need(P, f"the median ratio is {min(m for _, m in tip):.1f}-{max(m for _, m in tip):.1f} between {MASK:g} and {TIP:g} kb and {curve[last]:.1f} at {last[0]:g}-{last[1]:g} kb", CS)
+    need(L, f"the median ratio is {min(m for _, m in tip):.1f} to {max(m for _, m in tip):.1f} between {MASK:g} and {TIP:g} kb and {curve[last]:.1f} at {last[0]:g} to {last[1]:g} kb", CS)
+    b1, b2 = [m for b, m in sorted(curve.items()) if b[0] >= MASK][:2]; need(P, f"from {b1:.2f} and {b2:.2f} in the two bins between {MASK:g} and {sorted(curve)[1][1]:g} kb to {curve[last]:.2f} in the last bin ({last[0]:g}-{last[1]:g} kb)", CS)
+    n5 = sum(sum(1 for x in rr if x[2] and x[0] >= MASK) >= minbins_arm for rr in arms.values())
+    ends = {r["end"]: int(r["n_bins_with_ratio_from_mask"]) for r in A.tsv(D + "telomere_end_curves.ends.tsv.xz")}; minbins_end = A.grab(FIG4, r"usable = \{k: v for k, v in usable\.items\(\) if len\(v\) >= (\d+)\}", int)
+    usable = [k for k, v in ends.items() if v >= minbins_end]; mincomm_ends = A.grab(FIG4, r"if len\(sub\) < (\d+): continue", int); minends = A.grab(FIG4, r'for v in sub for r in v if r\["from_kb"\] == lo\]\n\s+if len\(vals\) >= (\d+):', int)
+    clab = ast.literal_eval(re.search(r"CLAB = (\{.*?\})", A.raw(FIG4), re.S).group(1))
+    need(P, f"one curve for each of the {n5} arms with a ratio in at least {W[minbins_arm]} bins (grey) and the median over the arms with a ratio in each bin, drawn for bins with at least {minarms} arms (black), "
+         f"and for {W[len(clab)]} communities the median over the chromosome ends (individual × arm) of the community with a ratio in at least {W[minbins_end]} bins, drawn for bins with at least {minends} ends", CS)
+    ns = A.grab(ED5, r"min\((\d+), len\(usable\)\)", int); xmin = A.grab(ED5, r"set_xlim\(left=(\d+)\)", int); cmin = A.grab(ED5, r'x\["from_kb"\] >= (10)\]', int)
+    need(P, f"for {ns} of the {len(usable):,} usable ends drawn at random", D + "telomere_end_curves.ends.tsv.xz")
+    need(P, f"For each arm, the median ratio over its bins at {cmin} kb or more", ED5)
+    need(P, f"Hatched zone, {xmin}-{MASK:g} kb (the axis starts at {xmin} kb)", ED5)
+    fine = max(e for e in edges if e <= 50); step = edges[1] - edges[0]; coarse = [(a, b) for a, b in zip([fine] + [e for e in edges if e > fine], [e for e in edges if e > fine])]
+    cs = ", ".join(f"{a:g}-{b:g}" for a, b in coarse[:-1]) + f" and {coarse[-1][0]:g}-{coarse[-1][1]:g}"
+    need(P, f"({step:g} kb bins to {fine:g} kb, then {cs} kb)", CS)
+    need(P, f"({step:g} kb bins to {fine:g} kb, coarser beyond)", CS)
+
+    # ---- exchange regimes (Extended Data Table 2)
+    T0 = al / (2 * MU); mant = MU / 10 ** math.floor(math.log10(MU)); ex = math.floor(math.log10(MU)); regs = {}
+    for lo_, hi_ in ((6, 10), (20, 100), (200, 500)):
+        per = [st.median(v) for v in ([x[2] for x in rr if x[2] and x[0] >= lo_ and x[1] <= hi_] for rr in arms.values()) if v]; regs[(lo_, hi_)] = round(st.median(per), 2)
+    Ravg = round(pa / al, 2); cohes = max((c for c in tier if c != far), key=R)
+    Tm = lambda r: f"{round(r * T0):,}"; inv = lambda r, f=".2f": f"{1 / (r - 1):{f}}"
+    rows = [("Telomeric end", (6, 10)), ("Mid compartment", (20, 100)), ("Average block (length-weighted)", None), ("Far interior", (200, 500))]
+    for nm, k in rows:
+        r = Ravg if k is None else regs[k]; lab = nm if k is None else f"{nm} ({k[0]}-{k[1]} kb)"
+        need(P, f"{lab} & {r:.2f} & {Tm(r)} & {inv(r)} \\\\", CS)
+    need(P, f"Least cohesive community ({cohes}) & {R(cohes):.2f} & {Tm(R(cohes))} & {inv(R(cohes), '.3f')} \\\\", TS)
+    need(P, f"Complete mixing (acrocentric short arms, PAR1) & {R(acro_c):.2f} & as alleles", TS)
+    fact("complete-mixing rows: the acrocentric short arms and PAR1 have the same ratio", R(acro_c) == R(par1_c), TS)
+    a1, a2 = tier[par1_c]["allelic"] / 100, tier[acro_c]["allelic"] / 100
+    need(P, f"(about {round(a1 / (2 * MU), -3):,.0f} generations in PAR1 and {round(a2 / (2 * MU), -3):,.0f} on the acrocentric short arms, from their allelic divergence of {a1 * 100:g}% and {a2 * 100:g}%)", HET)
+    need(P, f"The other times are R times {T0:,.0f} generations, the coalescence time of two alleles at the cohort median allelic divergence of {pct(al)}", HET)
+    need(P, f"Times assume {mant:.1f}×10^{ex} substitutions per base per generation", HET)
+
+    # ---- duplicon copy trees (final33_reruns/dup_scipy/final)
+    dj = json.loads(A.raw(DUP)); fams = dj["families"]; PR = dj["parameters"]; fact("no family failed", not any("error" in v for v in fams.values()), DUP)
+    ex_ = dj["inputs"]["exclude"]; cf = dj["inputs"]["copies_fasta"]; rm = A.raw(D + "remove33.txt").split()
+    fact("the duplicon run dropped the 33 removed ends and kept the final windows", ex_["n_names"] == ex_["dropped"]["copies"] == len(rm) and sum(cf["arms"].values()) == cf["n_windows"] - len(rm) == n_win, DUP)
+    info = {}
+    for f, v in fams.items():
+        r = v["regimes"]["regime_f8192"]; lab = r["strata"]["all_blocks"]["arm"]["labels"]; s = v["sampling"]
+        info[f] = dict(arms=len(lab), own=sum(x["mono_point"] == 1 for x in lab.values()), sampled=len({h for hs in s["haplotypes"].values() for h in hs}), carry=len(r["copies_per_haplotype"]), mode=s["mode"], v=v)
+    drawn = {f: x for f, x in info.items() if x["arms"] >= 2}; perarm = {f: x for f, x in drawn.items() if x["mode"] == "per_arm"}
+    par = sorted(f for f, x in drawn.items() if all(a.startswith(("chrX", "chrY")) for a in x["v"]["arms"])); onearm = sorted(set(fams) - set(drawn))
+    fact("no end forms its own clade in any of the pseudoautosomal families", all(drawn[f]["own"] == 0 for f in par), DUP)
+    fact("every end forms its own clade in FAM87, FRG2 and TUBB8", all(drawn[f]["own"] == drawn[f]["arms"] for f in ("FAM87", "FRG2", "TUBB8")), DUP)
+    fact("IL9R and WASIR2 form their own clades apart from their pseudoautosomal (X and Y) arms", all(drawn[f]["own"] == sum(not a.startswith(("chrX", "chrY")) for a in drawn[f]["v"]["arms"]) for f in ("IL9R", "WASIR2")), DUP)
+    fact("no end forms its own clade in D4Z4, CIC, FAM138, OR4G, AGGF1, CLUH and WASHC1", all(drawn[f]["own"] == 0 for f in ("D4Z4_DUX4L", "CIC", "FAM138", "OR4G", "AGGF1", "CLUH", "WASHC1")), DUP)
+    fact("only some ends form their own clade in WASH, DDX11L, SEPTIN14, OR4F and FAM157", all(0 < drawn[f]["own"] < drawn[f]["arms"] for f in ("WASH", "DDX11L", "SEPTIN14", "OR4F", "FAM157")), DUP)
+    need(P, f"{W[len(onearm)]} families had copies on one arm only and were not drawn".replace(W[len(onearm)], W[len(onearm)].capitalize(), 1), DUP)
+    need(P, f"in the acrocentric short arms and in all {W[len(par)]} pseudoautosomal families", DUP)
+    ac = json.loads(A.raw(ACRO))["families"]["ACRO_P_REPEAT"]; ar = ac["regimes"]["regime_f8192"]; alab = ar["strata"]["all_blocks"]["arm"]["labels"]
+    a_samp, a_carry = len({h for hs in ac["sampling"]["haplotypes"].values() for h in hs}), len(ar["copies_per_haplotype"])
+    mm = lambda xs: (min(xs), max(xs)); sa, ca, sp = mm([x["sampled"] for x in drawn.values()]), mm([x["carry"] for x in drawn.values()]), mm([x["sampled"] for x in perarm.values()])
+    need(P, f"We built trees of the copies of {len(drawn)} gene families that have copies at two or more ends across the {n_asm} haplotypes, together with the acrocentric short-arm repeat "
+         f"(copies from {sa[0]} to {sa[1]} sampled haplotypes per family and {a_samp} for the acrocentric short-arm repeat", DUP)
+    need(L, f"We built neighbour-joining trees of the copies of {len(drawn)} gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, from {sa[0]} to {sa[1]} sampled haplotypes per family "
+         f"({ca[0]} to {ca[1]} of them carry copies) and {a_samp} for the repeat ({a_carry} carry copies)", DUP)
+    need(P, f"the neighbour-joining tree of its copies in {sa[0]} to {sa[1]} sampled haplotypes, of which {ca[0]} to {ca[1]} carry copies ({a_carry} of {a_samp} sampled for the acrocentric short-arm repeat", DUP)
+    own = lambda x: f"{x['own']} of {x['arms']}"; arow = {"own": sum(x["mono_point"] == 1 for x in alab.values()), "arms": len(alab)}
+    need(P, f"copies from different ends interleave ({own(arow)}, {own(info['DDX11L'])} and {own(info['OR4G'])} ends form their own clade), whereas in TUBB8 the copies of each end form their own clade ({own(info['TUBB8'])})", DUP + " + " + ACRO)
+    fact("the acrocentric short-arm repeat sampling avoids the 33 removed ends", not any(tuple(h.split("#")) + (a,) in
+         {tuple(re.match(r"([^#]+)#([^#]+)#.*_(chr[0-9XY]+_[pq]arm)$", l).groups()) for l in A.raw(D + "remove33.txt").split()} for a, hs in ac["sampling"]["haplotypes"].items() for h in hs), ACRO)
+    PF = D + "pgfam_families.tsv"; pf = A.tsv(PF); nfam = sum(int(r["arms_final_windows"]) >= 2 for r in pf); oldf = {r["family"] for r in A.tsv(D + "families.stem.tsv")}
+    fact("the recount on all 18,827 windows reproduces the published list of families on two or more arms", {r["family"] for r in pf if int(r["arms_all_windows"]) >= 2} == oldf, PF + " + " + D + "families.stem.tsv")
+    mlen = {r["family"]: int(r["median_length_final_windows"]) for r in pf}; named = {f for f in mlen if not re.match(r"(LOC|LINC|MIR)", f) and int(next(r for r in pf if r["family"] == f)["arms_final_windows"]) >= 2}
+    longer = {f for f in named if mlen[f] >= 1000}; merged = {"D4Z4_DUX4L" if f in ("DUX4", "DUX4L") else f for f in longer} | {"OR4F", "OR4G"}; MINLEN = min(mlen[f] for f in longer) // 1000
+    fact("the tested families are the named families (gene symbols, not LOC, LINC or MIR identifiers) on two or more arms whose median copy is longer than 1 kb, with DUX4 and DUX4L merged as the D4Z4 unit, plus OR4F and OR4G", merged == set(fams), PF)
+    need(P, f"Of {nfam} families with copies on at least two arms in at least {A.grab('scripts/ci/audit_groups/make_homogenization_sources.py', r'>= (0.10) \* len', float) * 100:.0f}% of the haplotypes, we tested {len(fams)}: "
+         f"the named families with a median copy longer than {MINLEN} kb, plus OR4F and OR4G", PF)
+    need(P, f"reference of up to {PR['REF_MAX'] / 1000:g} kb from its CHM13 copy", DUP); need(P, f"kept copies aligned at \\geq {PR['MIN_UNIT_ID'] * 100:.0f}% identity (at most {W[PR['MAX_COPIES_PER_WINDOW']]} evenly spaced copies per window) in {PR['MAX_HAPS']} haplotypes", DUP)
+    need(P, f"or, for the {len(perarm)} drawn families and the acrocentric short-arm repeat in which fewer than {PR['MIN_COMMON_HAPS']} haplotypes have a window on every arm, in up to {PR['MAX_HAPS_PER_ARM']} haplotypes per arm "
+         f"({sp[0]} to {sp[1]} haplotypes per family, {a_samp} for the acrocentric short-arm repeat)", DUP)
+    fc = {f: x["v"]["flank_control"]["regimes"]["f8192"] for f, x in info.items()}; combos = [(f, a, e) for f, r in fc.items() for a, e in r["arms"].items() if "error" not in e]
+    one = all(all(l["n_copies"] == 1 and l["mono_point"] == 1 for l in e["labels"].values()) for _, _, e in combos); fact("every flank control tree has one copy per haplotype, each its own clade", one, DUP)
+    xa = {f: {a: n for a, n in r["cross_arm_alignments"].items() if n} for f, r in fc.items() if any(r["cross_arm_alignments"].values())}; fact("flank copies on another arm occur only between the X and Y short arms", all(set(a) <= {"chrX_parm", "chrY_parm"} for a in xa.values()), DUP)
+    nh = sorted({len(e["labels"]) for _, _, e in combos}); fk = A.grab("scripts/cladistics/duplicon_monophyly.py", r"flanking_(\d+)kb\.fa\.gz")
+    need(P, f"on the adjacent {fk} kb of unique sequence finds one copy per haplotype in each of the {len(combos)} family and arm combinations we could test ({len({a for _, a, _ in combos})} arms, {nh[0]} or {nh[1]} haplotypes each), "
+         f"and no copy on another arm except between the X and Y short arms of {W[len(xa)]} pseudoautosomal families", DUP)
+    need(L, f"on the adjacent {fk} kb of unique sequence finds one copy per haplotype in each of the {len(combos)} family and arm combinations we could test ({len({a for _, a, _ in combos})} arms), "
+         f"and no copy on another arm except between the X and Y short arms of {W[len(xa)]} pseudoautosomal families", DUP)
+
+    # ---- gene conversion: GENECONV parameters (scripts that ran the final analysis)
+    GC = "scripts/conversion/geneconv_families.py"; batch = A.grab("scripts/final33_reruns/gcall_lambda.sh", r"--batch-haps (\d+) --jobs 32 > \$W/gc_tubb8", int)
+    mc, mcd = A.grab(GC, r'"--min-complete", type=float, default=([\d.]+)', float), A.grab(GC, r'"--max-cons-dist", type=float,\s+default=([\d.]+)', float)
+    mf = A.grab("scripts/conversion/geneconv_summary.py", r'"--min-frags", type=int, default=(\d+)', int); sp_ = A.grab("scripts/conversion/geneconv_summary.py", r'float\(f\["sim_p"\]\) < ([\d.]+) / nb', float)
+    gv = A.grab("scripts/conversion/geneconv_families.py", r"patched (\d+\.\d+a)")
+    A.exempt(P, f"GENECONV {gv}", E[1])
+    need(P, f"across all haplotypes in batches of {batch} haplotypes, after removing copies with less than {mc * 100:.0f}% of columns or more than {mcd * 100:.0f}% divergence from the consensus of their own arm", GC)
+    need(P, f"when it appeared in at least {W[mf]} fragments between arms with simulated p < {sp_:g} divided by the number of batches", "scripts/conversion/geneconv_summary.py")
+    k = A.grab("scripts/conversion/junction_kmers.py", r'add_argument\("--k", type=int, default=(\d+)\)', int); need(P, f"canonical {k}-mers specific to the converted segment", "scripts/conversion/junction_kmers.py")
+    A.exempt(P, "1000 Genomes", E[1]); A.exempt(L, "1000 Genomes", E[1])
+    # genome-wide scans of 2 kb bins and of single sites
+    CS_, SS = "scripts/conversion/conversion_scan.py", "scripts/conversion/conversion_sites.py"; binw = A.grab(CS_, r'"--bin", type=int, default=(\d+)', int) / 1000; cov = A.grab(CS_, r'"--min-cov", type=float, default=([\d.]+)', float)
+    mal, mac = A.grab(CS_, r'"--min-alleles", type=int, default=(\d+)', int), A.grab(CS_, r'"--min-arm-copies", type=int, default=(\d+)', int); dl = A.grab(CS_, r'"--min-delta", type=float, default=([\d.]+)', float)
+    need(P, f"alignments were cut into {binw:g} kb bins, and for every other haplotype we kept the record covering most of the bin (at least {cov * 100:.0f}%)", CS_)
+    need(P, f"A bin is converted when it has at least {mal} allelic copies and the median divergence to the copies of some other arm, with at least {mac} copies, is lower than the median allelic divergence by at least {dl * 100:g}%", CS_)
+    mcop, hi_, lo_, msit = A.grab(SS, r'"--min-copies", type=int, default=(\d+)', int), A.grab(SS, r'"--hi", type=float, default=([\d.]+)', float), A.grab(SS, r'"--lo", type=float, default=([\d.]+)', float), A.grab(SS, r'"--min-sites", type=int, default=(\d+)', int)
+    need(L, f"The {binw:g} kb scan cannot see conversion tracts shorter than a bin", CS_); need(L, f"using at least {mcop} copies of each", SS)
+    need(L, f"where at least {hi_ * 100:.0f}% of the copies of another arm share the haplotype's base and at most {lo_ * 100:.0f}% of the copies of its own arm do, and a tract where at least {W[msit]} donor-type sites run", SS)
+    # 2 kb scan results (all.log, all.tracts.tsv, partition_conv.tsv, all.flagger.tsv)
+    lg = D + "all.log"; ntr, nloc = A.grab(lg, r"(\d+) windows, \d+ tracts, \d+ embedded", int), A.grab(lg, r"(\d+) loci, \d+ in one individual", int); nemb = A.grab(lg, r"windows, \d+ tracts, (\d+) embedded", int)
+    fact("the scan covers the final windows", ntr == n_win, lg)
+    tr = A.tsv(D + "all.tracts.tsv.xz"); fact("all.tracts.tsv holds the embedded tracts", len(tr) == nemb, D + "all.tracts.tsv.xz"); shared = sum(int(r["n_other_individuals"]) > 0 for r in tr)
+    need(P, f"a scan of the alignments in {binw:g} kb bins finds {nemb:,} tracts, at {nloc:,} distinct positions, in which a haplotype is closer to another end than to its own arm, and {shared / len(tr) * 100:.0f}% of them are shared between individuals", lg + " + " + D + "all.tracts.tsv.xz")
+    need(L, f"A scan of all windows in {binw:g} kb bins finds {nemb:,} tracts at {nloc:,} distinct positions in which a haplotype is closer to another end than to its own arm, and {shared / len(tr) * 100:.0f}% of them are shared between individuals", lg + " + " + D + "all.tracts.tsv.xz")
+    pc = [l.rstrip("\n").split("\t") for l in A.raw(D + "partition_conv.tsv").splitlines()]; pc = [x for x in pc if x[0].endswith("freq754.tsv")]; fact("partition_conv.tsv has one line for the 754-seed partition", len(pc) == 1, D + "partition_conv.tsv")
+    fr = {m.group(1): float(m.group(2)) for x in pc[0][1:] for m in [re.match(r"(\w+) ([\d.]+) \(", x)]}
+    need(P, f"They cover {fr[acro_c] * 100:.1f}% of the scored sequence in the acrocentric short arms, {fr['C3'] * 100:.1f}% in C3, {fr['C8'] * 100:.1f}% in C8 and {fr['C11'] * 100:.1f}% in C11, and {fr['C2'] * 100:.2f}% in C2", D + "partition_conv.tsv")
+    need(L, f"They cover {fr['C3'] * 100:.1f}% of the scored sequence in C3, {fr['C8'] * 100:.1f}% in C8, {fr['C11'] * 100:.1f}% in C11, {fr['C2'] * 100:.2f}% in C2 and {fr[acro_c] * 100:.1f}% in the acrocentric short arms", D + "partition_conv.tsv")
+    fa = next(r for r in A.tsv(D + "all.flagger.tsv") if r["community"] == "ALL"); n1, n2 = int(fa["singleton_tracts"]), int(fa["shared_tracts"]); fl = (n1 * float(fa["singleton_flagged_frac"]) + n2 * float(fa["shared_flagged_frac"])) / (n1 + n2)
+    # HiFi read support of sampled tracts and events (paper_prep/_brainstorming/final33_hifi, seed 20261124 on the final tracts)
+    HS = "paper_prep/_brainstorming/final33_hifi/"; sc = A.raw(HS + "score.txt"); gs = re.findall(r"== (bins|sites)/(singleton|shared): (\d+) of (\d+) with 0 discordant", sc)
+    nb = {(m, s): (int(k), int(n)) for m, s, k, n in gs}; kb_, nb_ = sum(v[0] for (m, s), v in nb.items() if m == "bins"), sum(v[1] for (m, s), v in nb.items() if m == "bins"); fact("all sampled tracts have no discordant read column", kb_ == nb_, HS + "score.txt")
+    tidx = {}
+    for r in tr:
+        m_ = re.match(r"^(.+):(\d+)-\d+_chr\w+$", r["target"]); tidx[(m_.group(1), r["arm"], int(r["start"]) + int(m_.group(2)) - 1, int(r["end"]) + int(m_.group(2)) - 1)] = int(r["n_other_individuals"])
+    bs = {k_: [tidx.get((x[5], x[3], int(x[6]), int(x[7]))) for x in (l.split("\t") for l in A.raw(HS + f"sample.bins_{k_}.tsv").splitlines())] for k_ in ("singleton", "shared")}
+    fact("the sampled tracts are tracts of the final scan, the one-individual ones without and the shared ones with another individual", all(v is not None for x in bs.values() for v in x) and all(v == 0 for v in bs["singleton"]) and all(v > 0 for v in bs["shared"]), HS + "sample.bins_*.tsv")
+    need(P, f"All {nb_} tracts we sampled are supported by HiFi reads, and {100 - fl * 100:.1f}% of tracts avoid regions flagged by assembly quality control", HS + "score.txt + " + D + "all.flagger.tsv")
+    need(P, f"inspected HiFi reads at {nb[('bins', 'singleton')][1]} tracts found in one individual and {nb[('bins', 'shared')][1]} shared tracts", HS + "score.txt")
+    # site-level scan (null.log, sites.sig.flagger_events.tsv, sites.sig.flagger.tsv)
+    nl = D + "null.log"; runs, sig = A.grab(nl, r"runs (\d+), significant \(E_ge", int), A.grab(nl, r"significant \(E_ge <= [\d.]+ in their pair\) (\d+);", int)
+    exp_, fdr, eth = A.grab(nl, r"expected false significant runs <= ([\d.]+)", float), A.grab(nl, r"\(FDR <= ([\d.]+)\)", float), A.grab(nl, r"significant \(E_ge <= ([\d.]+) in their pair\)", float)
+    nev = A.grab(nl, r"events all: \d+, with a significant run (\d+)", int)
+    need(L, f"we kept a run only when fewer than {eth:g} runs at least as long are expected by chance in that window", nl)
+    need(L, f"Of {runs:,} runs, {sig:,} pass, with at most {exp_:.0f} expected by chance (false discovery rate at most {fdr * 100:.1f}%)", nl)
+    ev = A.tsv(D + "sites.sig.flagger_events.tsv.xz"); fact("the event table holds the events with a passing run", len(ev) == nev, D + "sites.sig.flagger_events.tsv.xz")
+    need(L, f"{nev:,} events contain a passing run", nl)
+    fe = D + "sites.sig.flagger_events.log"; nfl, nnb, ncl = (A.grab(fe, rf"'{k}': (\d+)", int) for k in ("flagged", "no_bed", "clean"))
+    ft = next(r for r in A.tsv(D + "sites.sig.flagger.tsv") if r["community"] == "ALL"); m1, m2 = int(ft["singleton_tracts"]), int(ft["shared_tracts"])
+    fl2 = (m1 * float(ft["singleton_flagged_frac"]) + m2 * float(ft["shared_flagged_frac"])) / (m1 + m2); bf = float(ft["bins_flagged_frac"])
+    fact("the clean, flagged and no-bed events add up to the events with a passing run", ncl + nfl + nnb == nev, fe)
+    need(L, f"{fl2 * 100:.1f}% of these events overlapped an HMM-Flagger call of the HPRC release against {bf * 100:.2f}% of scored {binw:g} kb bins, so we removed the {nfl} events that overlap a call and the {nnb} events of samples without Flagger calls",
+         D + "sites.sig.flagger.tsv + " + fe)
+    cl_ = [r for r in ev if r["flagger"] == "clean"]; one_ = sum(r["n_individuals_locus"] == "1" for r in cl_); na = sum(r["n_individuals_locus"] in ("NA", "") for r in cl_)
+    shr = len(cl_) - one_ - na; outs = sum(r["bin_tract_overlap"] == "0" for r in cl_)
+    fact("the clean events of the table are the clean events of the Flagger log", len(cl_) == ncl, fe)
+    need(L, f"After these filters {len(cl_):,} events remain, with median length {st.median(int(r['span']) for r in cl_):g} bp and {st.median(int(r['n_sites']) for r in cl_):g} donor-type sites", D + "sites.sig.flagger_events.tsv.xz")
+    need(L, f"We find {one_:,} of them in a single individual, {shr:,} shared between individuals and {na} without an individual count at their locus, and {outs:,} lie outside the {binw:g} kb tracts", D + "sites.sig.flagger_events.tsv.xz")
+    # the two TUBB8 cases
+    t38 = [r for r in ev if r["sample"] == "HG01884" and r["hap"] == "2" and r["arm"] == "chr18_parm" and r["cls"] == "terminal" and r["primary_donor"] == "chr10_parm"]; fact("one terminal 10p-type event in the maternal 18p window of HG01884", len(t38) == 1, D + "sites.sig.flagger_events.tsv.xz")
+    hc = D + "tubb8_hand_checks.txt"
+    s0, s1 = A.grab(hc, r"sites ([\d,]+)-[\d,]+, all with", lambda s: int(s.replace(",", ""))), A.grab(hc, r"sites [\d,]+-([\d,]+), all with", lambda s: int(s.replace(",", "")))
+    need(P, f"The maternal 18p of HG01884 ends in {int(t38[0]['span']) / 1000:.0f} kb of 10p-type sequence, with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a {s1 - s0 + 1} bp tract of 18p-type sequence", D + "sites.sig.flagger_events.tsv.xz + " + hc)
+    need(L, f"The maternal 18p of HG01884 ends in {int(t38[0]['span']) / 1000:.0f} kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a {s1 - s0 + 1} bp tract of 18p-type sequence", D + "sites.sig.flagger_events.tsv.xz + " + hc)
+    # minimap2 realignment of sampled events (paper_prep/_brainstorming/final33_realign, seed 20261127)
+    RE = "paper_prep/_brainstorming/final33_realign/realign.events.tsv"; fl_ = {(r["target"], r["start"], r["end"]): r["flagger"] for r in ev}; rr = A.tsv(RE)
+    sg = [r for r in rr if r["stratum"] != "nonsig"]; fact("every realigned significant event is in the Flagger event table", all((r["target"], r["start"], r["end"]) in fl_ for r in sg), RE)
+    cln = [r for r in sg if fl_[(r["target"], r["start"], r["end"])] == "clean"]; ok = lambda r: r["reproduced"] in ("1", "True", "yes", "REPRODUCED"); kn = lambda s: (sum(ok(r) for r in cln if r["stratum"] == s), sum(r["stratum"] == s for r in cln))
+    def wilson(k, n, z=1.96):
+        p = k / n; d = 1 + z * z / n; c = (p + z * z / (2 * n)) / d; h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return c - h, c + h
+    (k1, n1_), (k2, n2_) = kn("sig_one"), kn("sig_shared"); kt, nt = k1 + k2, n1_ + n2_; wl, wh = wilson(kt, nt); CI = A.lit("95", E[4])
+    need(L, f"and {k1} of {n1_} events found in one individual and {k2} of {n2_} shared events reappear ({kt} of {nt}, {kt / nt * 100:.0f}%, {CI}% confidence interval, CI, {wl * 100:.0f}-{wh * 100:.0f}%)", RE + " + " + D + "sites.sig.flagger_events.tsv.xz")
+    # HiFi support of the 30 sampled significant events (28 outside Flagger calls)
+    ss = {}
+    for kind in ("singleton", "shared"):
+        smp = [l.rstrip("\n").split("\t") for l in A.raw(HS + f"sample.sites_{kind}.tsv").splitlines()]; ss[kind] = smp
+    scores = {(m.group(1), int(m.group(2))): int(m.group(3)) for m in re.finditer(r"sites/(singleton|shared) (\d+)\.tsv disc=(\d+)", sc)}
+    win0 = {}
+    for r in ev:
+        mm_ = re.match(r"^(.+):(\d+)-\d+_(chr\w+)$", r["target"]); win0.setdefault((mm_.group(1), r["arm"], int(r["start"]) + int(mm_.group(2)) - 1, int(r["end"]) + int(mm_.group(2)) - 1), []).append(r["flagger"])
+    samp = [(kind, i + 1, win0.get((x[5], x[3], int(x[6]), int(x[7])))) for kind, rows_ in ss.items() for i, x in enumerate(rows_)]
+    fact("each of the sampled events matches exactly one event of the table", all(c and len(c) == 1 for _, _, c in samp), HS + "sample.sites_*.tsv")
+    clean_s = [(k_, i) for k_, i, c in samp if c[0] == "clean"]; flag_s = [(k_, i) for k_, i, c in samp if c[0] != "clean"]
+    fact("no discordant read column inside any sampled event outside Flagger calls", all(scores[x] == 0 for x in clean_s), HS + "score.txt")
+    dis = [scores[x] for x in flag_s if scores[x] > 0]; fact("one of the two events inside Flagger calls has discordant columns", len(dis) == 1 and len(flag_s) == 2, HS + "score.txt")
+    need(L, f"In a random sample of {len(samp)} significant events drawn before the Flagger filter ({len(ss['singleton'])} in one individual and {len(ss['shared'])} shared), HiFi reads support all {len(clean_s)} events outside Flagger calls, with no read column inside any of them disagreeing with the assembly",
+         HS + "score.txt + " + D + "sites.sig.flagger_events.tsv.xz")
+    need(L, f"Of the {W[len(flag_s)]} events inside Flagger calls, one has {dis[0]} disagreeing columns and no read spanning it, and the Flagger filter removes both", HS + "score.txt")
+    need(L, f"HiFi reads support all {nb_} tracts we sampled ({nb[('bins', 'singleton')][1]} in one individual and {nb[('bins', 'shared')][1]} shared, final PHR set), and {100 - fl * 100:.1f}% of tracts avoid regions that assembly quality control flags", HS + "score.txt + " + D + "all.flagger.tsv")
+    # planted tracts
+    PL = "scripts/conversion/plant_eval2.tsv"; pl = [r for r in A.tsv(PL) if r["scan"] == "sites"]
+    need(L, f"the base-level scan found {sum(int(r['found']) for r in pl)} of {len(pl)}", PL)
+
+    # ---- telomere length
+    tl = D + "telomere_length_by_end.log"; nt_ = A.grab(tl, r"adjacent telomere interval: (\d+);", int); nn = A.grab(tl, r"without: (\d+)", int); perm = A.grab("scripts/ci/telomere_length_by_end.py", r"def perm_p\(x, y, n=(\d+)", int)
+    fact("every final window has an adjacent telomere interval", nt_ == n_win and nn == 0, tl)
+    need(P, f"called next to each of the {nt_:,} windows (all windows have one)", tl); need(P, f"(Spearman, {perm:,} permutations)", "scripts/ci/telomere_length_by_end.py")
+
+    # ---- numbers that are not data: conventions, layout, quoted values
+    for ph in ("1.0 (vertical line) means non-homologous copies are as similar as alleles", "A value of 1.0 indicates no internal cohesion", "and 1.0 means non-homologous copies are as similar as alleles",
+               "The dotted line marks a ratio of 1,", "R=1 is complete mixing", "1/(R-1)=4N_e m", "The last column is mixing relative to complete mixing, 1/(R-1)",
+               "whiskers extend to 1.5 times the interquartile range", "(61-29-37 repeats and its CpG island)"):
+        A.exempt(P, ph, E[5] if ph.startswith("(61-") else E[4])
+    A.exempt(P, "Regime & R & T (generations) & 1/(R-1) \\\\", E[4])
+    # layout of the LaTeX figure environments that follow the legends (panel-letter positions and widths of overpic), not data
+    for ph in ("scale=1,abs,unit=1pt]fig/ExtendedDataFigures/ED_Fig5_telomere_profile.pdf% \\put(0,144)\\textbf\\large\\sffamily a\\put(123,144)\\textbf\\large\\sffamily b\\put(240,144)",
+               "\\fivesw[1]\\textcolor[HTML]#1\\rule[-0.2ex]2.2ex1.9ex% \\makebox[\\linewidth][l]% \\beginoverpic[width=135pt]fig/MainFigures/Fig5A_pedigree.pdf% \\put(1,60.7)\\textbf\\large\\sffamily a\\endoverpic\\hfill "
+               "\\beginoverpic[width=195pt]fig/MainFigures/Fig5B_zoom9q3q.pdf% \\put(-3.5,42)\\textbf\\large\\sffamily b\\endoverpic\\\\[9pt] \\beginoverpic[width=\\linewidth]fig/MainFigures/ED7C_paternal_corrected.png% \\put(0.4,17.0)",
+               "width=0.86\\linewidth]fig/MainFigures/ED8a_C1_chr4q.png% \\put(-4,13)\\textbf\\large\\sffamily a\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED8a_C1_chr10q.png\\\\[5pt] "
+               "\\makebox[\\linewidth][r]\\beginoverpic[width=0.86\\linewidth]fig/MainFigures/ED8b_C2_chr10p.png% \\put(-4,11)\\textbf\\large\\sffamily b\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED8b_C2_chr18p.png\\\\[5pt] "
+               "\\makebox[\\linewidth][r]\\beginoverpic[width=0.86\\linewidth]fig/MainFigures/ED8c_C11_chr5q.png% \\put(-4,49)\\textbf\\large\\sffamily c\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED8c_C11_chr6q.png"):
+        A.exempt(P, ph, E[0])

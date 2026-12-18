@@ -1,0 +1,52 @@
+other n 17612 median Mb 0.07 reach 5 Mb 0 min-max Mb 0.0 0.615
+   chr10_parm 442 median Mb 0.07 reach 5 Mb 0
+   chr10_qarm 354 median Mb 0.135 reach 5 Mb 0
+   chr11_parm 447 median Mb 0.215 reach 5 Mb 0
+   chr11_qarm 451 median Mb 0.0 reach 5 Mb 0
+   chr12_parm 454 median Mb 0.07 reach 5 Mb 0
+   chr12_qarm 450 median Mb 0.025 reach 5 Mb 0
+   chr13_qarm 449 median Mb 0.01 reach 5 Mb 0
+   chr14_qarm 388 median Mb 0.0 reach 5 Mb 0
+   chr15_qarm 449 median Mb 0.125 reach 5 Mb 0
+   chr16_parm 439 median Mb 0.025 reach 5 Mb 0
+   chr16_qarm 449 median Mb 0.155 reach 5 Mb 0
+   chr17_parm 448 median Mb 0.045 reach 5 Mb 0
+   chr17_qarm 450 median Mb 0.045 reach 5 Mb 0
+   chr18_parm 446 median Mb 0.105 reach 5 Mb 0
+   chr18_qarm 456 median Mb 0.0 reach 5 Mb 0
+   chr19_parm 433 median Mb 0.205 reach 5 Mb 0
+   chr19_qarm 457 median Mb 0.02 reach 5 Mb 0
+   chr1_parm 437 median Mb 0.295 reach 5 Mb 0
+   chr1_qarm 444 median Mb 0.015 reach 5 Mb 0
+   chr20_parm 453 median Mb 0.1 reach 5 Mb 0
+   chr20_qarm 441 median Mb 0.105 reach 5 Mb 0
+   chr21_qarm 448 median Mb 0.02 reach 5 Mb 0
+   chr22_qarm 450 median Mb 0.02 reach 5 Mb 0
+   chr2_parm 436 median Mb 0.0 reach 5 Mb 0
+   chr2_qarm 450 median Mb 0.12 reach 5 Mb 0
+   chr3_parm 453 median Mb 0.0 reach 5 Mb 0
+   chr3_qarm 435 median Mb 0.25 reach 5 Mb 0
+   chr4_parm 448 median Mb 0.06 reach 5 Mb 0
+   chr4_qarm 354 median Mb 0.155 reach 5 Mb 0
+   chr5_parm 450 median Mb 0.0 reach 5 Mb 0
+   chr5_qarm 443 median Mb 0.21 reach 5 Mb 0
+   chr6_parm 447 median Mb 0.1 reach 5 Mb 0
+   chr6_qarm 439 median Mb 0.145 reach 5 Mb 0
+   chr7_parm 438 median Mb 0.175 reach 5 Mb 0
+   chr7_qarm 446 median Mb 0.04 reach 5 Mb 0
+   chr8_parm 458 median Mb 0.17 reach 5 Mb 0
+   chr8_qarm 452 median Mb 0.0 reach 5 Mb 0
+   chr9_parm 448 median Mb 0.04 reach 5 Mb 0
+   chr9_qarm 450 median Mb 0.23 reach 5 Mb 0
+   chrX_qarm 329 median Mb 0.33 reach 5 Mb 0
+   chrY_qarm 101 median Mb 0.43 reach 5 Mb 0
+acro_p n 763 median Mb 4.19 reach 5 Mb 229 min-max Mb 0.07 5.0
+   chr13_parm 76 median Mb 5.0 reach 5 Mb 44
+   chr14_parm 229 median Mb 3.5 reach 5 Mb 29
+   chr15_parm 119 median Mb 4.45 reach 5 Mb 46
+   chr21_parm 116 median Mb 5.0 reach 5 Mb 62
+   chr22_parm 223 median Mb 4.275 reach 5 Mb 48
+XY_p n 419 median Mb 2.435 reach 5 Mb 0 min-max Mb 0.06 2.825
+acro_p reach the flank end (5 Mb or the contig end, within one 5 kb window) 507 of 763
+XY_p reach the flank end (5 Mb or the contig end, within one 5 kb window) 2 of 419
+other reach the flank end (5 Mb or the contig end, within one 5 kb window) 8253 of 17612

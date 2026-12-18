@@ -1,0 +1,1 @@
+/usr/local/anaconda/envs/HiC-Pro_v3.0.0/bin/bowtie2-align-s version 2.3.5.1

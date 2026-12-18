@@ -1,0 +1,39 @@
+python 3.7.3; annot /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/annot_v132; merqury /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/cenfix/own/merqury tags {'PAN010': 'v132', 'PAN028': 'v132', 'PAN011': 'v132', 'PAN027': 'v132'}; rates /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/cenfix/own/rates/v132.*.summary.tsv; KID.m hap2 ['chr1', 'chr12', 'chr14', 'chr15', 'chr18', 'chr21', 'chr22', 'chr3', 'chr4', 'chr5', 'chr7', 'chr9', 'chrX']
+merqury v132 PAN027 hap2: 51232 error k-mers
+merqury v132 PAN011 hap2: 91645 error k-mers
+merqury v132 PAN011 hap1: 66443 error k-mers
+pat: 23 runs from /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/cenfix/own/runs/pat/PAN027pat_vs_PAN011_joint.whole_genome_ribbon_runs.tsv
+merqury v132 PAN027 hap1: 61088 error k-mers
+merqury v132 PAN010 hap1: 120229 error k-mers
+merqury v132 PAN010 hap2: 110142 error k-mers
+mat: 8 runs from /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/cenfix/own/runs/mat/PAN027mat_vs_PAN010_joint.whole_genome_ribbon_runs.tsv
+merqury v132 PAN028 hap2: 78151 error k-mers
+merqury v132 PAN028 hap1: 61589 error k-mers
+kid: 20 runs from /moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/cenfix/own/runs/kid/PAN028mat_vs_PAN027_joint.whole_genome_ribbon_runs.tsv
+runs	51
+runs_bp	1044000
+within_community	50
+within_fraction	0.9804
+within_wilson95	0.8970-0.9965
+null_mean	0.9058
+null_95	0.9020-0.9412
+null_p_ge_observed	0.001100
+kid_runs	20
+kid_within	20
+kid_categories	acro_acro=20
+mat_runs	8
+mat_within	8
+mat_categories	acro_acro=8
+pat_runs	23
+pat_within	22
+pat_categories	PAR_XY=2;acro_acro=20;acro_other=1
+merqury_kmers_query	26
+merqury_kmers_query_expected	21.4
+runs_with_kmers_query	2
+merqury_kmers_donor	91
+merqury_kmers_donor_expected	27.8
+runs_with_kmers_donor	2
+acro_flanks	11
+acro_flank_runs_min_max	1-11
+acro_flank_donor_arms_min_max	1-4
+NOT WITHIN or CEN: pat chr1_run0063 acro_other PAN027#2#chr1:131018000-131028000 (chr1_q, C6) -> PAN011#1#chr22:9237064-9247065 (chr22_p, C7)

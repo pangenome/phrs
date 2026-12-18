@@ -1,0 +1,14 @@
+measure	value
+end_pairs	2830
+observed_total	339897
+expected_lo_total	101649
+expected_hi_total	132941
+expected_lo_over_observed	0.299058
+expected_hi_over_observed	0.391121
+end_pairs_expected_hi_ge_observed	211
+arm_pairs	803
+arm_pairs_jaccard_gt0	770
+rho_jaccard_observed	0.761463
+rho_jaccard_excess_hi	0.732929
+rho_jaccard_observed_jaccard_gt0	0.805156
+rho_jaccard_excess_hi_jaccard_gt0	0.777935

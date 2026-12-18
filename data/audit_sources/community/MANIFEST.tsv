@@ -1,0 +1,11 @@
+file	origin	origin_md5	how
+odgi_stats.2994072.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/odgistats/odgistats.2994072.log	3b39fb805d7d15dd8fb4d7dd734f5e29	copied
+maincomp.2994578.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/odgistats/maincomp.2994578.log	6e1fe07bcf4020dcd95e462937f3a0a8	copied
+comm.2927019.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/logs/comm.2927019.log	19dd7ccdac70e861ee5fd4310d6daaec	copied
+arm-leiden.seeds.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/communities/arm-leiden.seeds.tsv	0150740d9938536b00addcba7309e4e1	copied, xz -9e
+arm.arm-leiden.leiden_scan.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/communities/arm.arm-leiden.leiden_scan.tsv	662f36134dcb21df1cb6489a4ec60967	copied
+arm-upgma.communities.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/communities/arm-upgma.communities.tsv	c7525bb23489c16194b99f4d6f8d69ba	copied
+arm.arm-leiden.communities.freq754.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/communities/arm.arm-leiden.communities.freq754.tsv	bb5f4b133c08dc708c3d60d789b0d578	copied
+remove33.txt	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/remove33.txt	08372f24ec64fc6637f8fcd3d602187d	copied
+affinity.final.freq754_231x.lambda01.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/affinity.final.freq754_231x.lambda01.tsv	085066244dd3e4590297f627fd9f9ac7	copied, xz -9e
+pggb.2927018.extract.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/logs/pggb.2927018.log	7e6acd5cb005084289e2552ad4226245	grep of the host line, the input line, the pggb command and the odgi stats line of the 13 MB log

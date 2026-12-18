@@ -136,10 +136,11 @@ def fst():
     pv = lambda k: f"AFR-{k} {f('AFR-' + k, 'subtelo_fst'):+.3f} versus {f('AFR-' + k, 'genomewide_hprcv2_hudson_fst'):+.3f}"
     CI = lit("95", EXEMPT[4]); blk = grab("scripts/popgen/genomewide_fst_hprcv2.py", r"BLOCK = ([\d_]+)", int) // 10 ** 6
     need("fst", PAPER, f"gives {a[0]}-{a[1]} (block-jackknife {CI}% confidence interval, CI, {lo:+.2f} to {hi:+.2f} across {nb} arm/community blocks), against genome-wide values of {g[0]}-{g[1]}", src)
-    need("fst", PAPER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same @@ individuals (ratios {ra[0]}-{ra[1]}; {pv('EAS')}; {pv('EUR')})", src)
+    nind = len({r["sample"] for r in tsv("data/audit_sources/community/affinity.final.freq754_231x.lambda01.tsv.xz")})  # individuals of the affinity table that the F_ST run read
+    need("fst", PAPER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same {nind} individuals (ratios {ra[0]}-{ra[1]}; {pv('EAS')}; {pv('EUR')})", src)
     need("fst", PAPER, f"values are {nn[0]} to {nn[1]}, against {gn[0]}-{gn[1]} genome-wide", src)
     need("fst", LETTER, f"is {a[0]} to {a[1]} (block-jackknife {CI}% CI {lo:.2f} to {hi:+.2f} across {nb} arm/community blocks), against genome-wide values of {g[0]} to {g[1]}", src)
-    need("fst", LETTER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same @@ individuals", src)
+    need("fst", LETTER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same {nind} individuals", src)
     need("fst", LETTER, f"(ratios {ra[0]} to {ra[1]}, and every AFR interval includes the genome-wide value)", src)
     inside = lambda k, e="": f(k, e + "jk95_lo") <= f(k, "genomewide_hprcv2_" + ("uncorrected" if e else "hudson") + "_fst") <= f(k, e + "jk95_hi")
     fact("fst", "all AFR values above the genome-wide value", all(f(k, "subtelo_fst") > f(k, "genomewide_hprcv2_hudson_fst") for k in afr), src)
@@ -178,7 +179,8 @@ def module():
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between communities, one-sided Mann-Whitney p = {sci(jp)}) and the length of the shared blocks (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between, one-sided Mann-Whitney p = {sci(jp)}) and shared block length (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", LETTER, f"(Jaccard {js} within against {jd} between communities, one-sided Mann-Whitney p = {sci(jp)}) and the length of the shared blocks (median {bs} against {bd} kb)", osrc + " + " + bsrc)
-    need("module", PAPER, f"{nt} of the @@ arm ends receive enough inter-arm alignment to be tiled", C + "tiling.final33.freq754.tsv")
+    nchm = sum(r["seq"].startswith("CHM13#") for r in tsv("data/all-vs-all.1Mb.p95.id95.len.final33.tsv"))  # CHM13 flanks of the final call, the ends that arm_module_architecture.py reads
+    need("module", PAPER, f"{nt} of the {nchm} arm ends receive enough inter-arm alignment to be tiled", C + "tiling.final33.freq754.tsv")
 
 
 def clade():
@@ -230,7 +232,8 @@ def mouse():
 def release():
     v = sorted((ROOT / "data/pedigree_v1.3.2").glob("*.vcf.gz")); n = sum(int(subprocess.run(["bcftools", "index", "-n", str(x)], capture_output=True, text=True, check=True).stdout) for x in v)
     src = "data/pedigree_v1.3.2/*.vcf.gz (indexes)"; log(f"source {src}: {len(v)} files, {n} records")
-    need("release", PAPER, f"@@ changes in {n:,} records", src)
+    napp = sum(int(r["changes"].replace(",", "")) for r in tsv("data/audit_sources/pedigree/release_changes.summary.tsv") if r["status"] == "applied")
+    need("release", PAPER, f"{napp:,} changes in {n:,} records", src + ", data/audit_sources/pedigree/release_changes.summary.tsv")
     for d in ("data/pedigree_v1.3.2/README.md", "scripts/pedigree/fig5_v131_check/release_v132_README.md"): need("release", d, f"{n:,} records in all", src)
 
 
@@ -238,7 +241,7 @@ if __name__ == "__main__":
     log("start"); TEXT = {d: plain(d) for d in (PAPER, LETTER)}
     for group in (fst, module, clade, armtype, mouse, release): group()
     only = os.environ.get("AUDIT_GROUPS")  # comma-separated group file names, to run a subset
-    gf = [f for f in sorted((ROOT / "scripts/ci/audit_groups").glob("*.py")) if not only or f.stem in only.split(",")]
+    gf = [f for f in sorted((ROOT / "scripts/ci/audit_groups").glob("*.py")) if not f.name.startswith("make_") and (not only or f.stem in only.split(","))]  # make_*.py derive source tables, they are not groups
     for f in gf:
         log(f"group file {f.relative_to(ROOT)}"); sp = importlib.util.spec_from_file_location(f.stem, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); m.run(sys.modules[__name__])
     auto()

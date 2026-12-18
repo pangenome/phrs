@@ -1,0 +1,3 @@
+test	within_mean	between_mean	n_within	n_between	U_statistic	p_value
+within_vs_between	0.0918468870873377	0.010333609182403333	256	2670	522400.0	3.02518685381374e-48
+mantel	NA	NA	NA	41	0.49225977042784763	0.0

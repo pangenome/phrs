@@ -1,0 +1,7 @@
+18827 flanks in /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/mash_screen/screen, 18827 distinct
+475 screen files, 25 chromosomes: chr1 chr10 chr11 chr12 chr13 chr14 chr15 chr16 chr17 chr18 chr19 chr2 chr20 chr21 chr22 chr3 chr4 chr5 chr6 chr7 chr8 chr9 chrM chrX chrY
+final list: 18794 flanks; matched in screen: 18794
+Traceback (most recent call last):
+  File "/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/mash_screen/mash_screen_summary.py", line 42, in <module>
+    fo.write(f"{label}\t{len(sel)}\t{st.median(o):.3f}\t{st.median(b):.3f}\t{st.quantiles(b, n=4)[2]:.3f}\t{g}\t{100 * g / len(sel):.1f}\n")
+AttributeError: module 'statistics' has no attribute 'quantiles'

@@ -1,0 +1,18 @@
+== sim_pat.2994208
+[2026-12-13T15:32:16-06:00] host=tux05 cid=PAN027pat_vs_PAN011_joint raw=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_pat/raw_paf/PAN027pat_vs_PAN011_joint.frequency32.piece2000000.batches8.paf.gz out=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/n18/pat work=/scratch/guarracino.fig5sim.2994208
+sweepga 0.1.1
+impg 0.4.1
+[2026-12-13T15:34:42-06:00] raw PAF lines=1556739
+[INFO ] [sweepga::start 0.0s] 2026-12-13 15:34:48 | /home/erikg/.cargo/bin/sweepga --num-mappings 18:18 --scaffold-jump 0 --scoring ani --temp-dir /scratch/guarracino.fig5sim.2994208 --output-file filt.paf raw.paf  (rss:3.89 MB disk:0 bytes peak_disk:0 bytes)
+== sim_mat.2994209
+[2026-12-13T15:18:07-06:00] host=tux06 cid=PAN027mat_vs_PAN010_joint raw=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_mat/raw_paf/PAN027mat_vs_PAN010_joint.frequency32.piece2000000.batches4.paf.gz out=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/n18/mat work=/scratch/guarracino.fig5sim.2994209
+sweepga 0.1.1
+impg 0.4.1
+[2026-12-13T15:20:16-06:00] raw PAF lines=1538545
+[INFO ] [sweepga::start 0.0s] 2026-12-13 15:20:22 | /home/erikg/.cargo/bin/sweepga --num-mappings 18:18 --scaffold-jump 0 --scoring ani --temp-dir /scratch/guarracino.fig5sim.2994209 --output-file filt.paf raw.paf  (rss:3.89 MB disk:0 bytes peak_disk:0 bytes)
+== sim_kid.2994210
+[2026-12-13T16:00:30-06:00] host=tux05 cid=PAN028mat_vs_PAN027_joint raw=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/out_kid/raw_paf/PAN028mat_vs_PAN027_joint.frequency32.piece2000000.batches8.paf.gz out=/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/n18/kid work=/scratch/guarracino.fig5sim.2994210
+sweepga 0.1.1
+impg 0.4.1
+[2026-12-13T16:02:52-06:00] raw PAF lines=1541690
+[INFO ] [sweepga::start 0.0s] 2026-12-13 16:02:58 | /home/erikg/.cargo/bin/sweepga --num-mappings 18:18 --scaffold-jump 0 --scoring ani --temp-dir /scratch/guarracino.fig5sim.2994210 --output-file filt.paf raw.paf  (rss:3.86 MB disk:0 bytes peak_disk:0 bytes)

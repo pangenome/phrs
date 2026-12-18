@@ -1,0 +1,4 @@
++ TL=10000
++ D=/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/fig1a
++ echo 'min-transitive-len 10000'
+impg 0.3.4

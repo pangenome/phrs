@@ -386,7 +386,7 @@ CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore
 0.262 in HG002 CiFi, remaining significant throughout ($p<10^{-4}$, Methods). Contact propensity is the
 strongest of these covariates (rank correlation with contact $+0.26$ to $+0.52$) and the largest single
 reason the controlled value is lower. Against non-telomeric segmental duplications matched to the PHR
-pairs on identity, length and copy number, with standardized mean differences of 0.11 or less, PHRs exceed the
+pairs on identity, length and copy number, with standardized mean differences of 0.10 or less, PHRs exceed the
 controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
 intervals excluding zero, but not in HG002 Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($+0.048$ and
 $-0.044$), where the intervals span zero. The advantage over matched unique flanking sequence is of
@@ -541,8 +541,8 @@ second at 0.9985. The chr3-like character of the terminus is therefore real, but
 is similarity between shared subtelomeric blocks rather than a donor relationship: a 0.15\%
 difference in dice, well inside the range we measure at chromosome ends generally, where the
 median end's closest non-homologous partner is 0.54\% divergent (Extended Data Fig.~\ref{fig:ed4}d).
-His other chr9q haplotype does not carry this sequence: the 20\,kb tract aligns to
-the last 3\,Mb of that haplotype only over 265\,bp (minimap2 asm5). That the PAN011 chr3q terminus matches the PAN027 chr9q at 0.9985
+His other chr9q haplotype does not carry this sequence: minimap2 gives no alignment of the 20\,kb tract in
+the last 3\,Mb of that haplotype with the asm5 preset, and one of 495\,bp (442 matching bases) with asm20. That the PAN011 chr3q terminus matches the PAN027 chr9q at 0.9985
 while one of his own chr9q copies lacks the sequence is the concerted-evolution signal itself: a
 non-homologous end carries a block that a homologous end does not.
 
@@ -1101,7 +1101,7 @@ uncharacterized \texttt{LOC} loci). K = 189 was tested across 31{,}235
 term-by-set combinations, with the copy-number-aware background described above,
 and 211 terms passed. Of those 211 terms, 124 draw every copy from a single gene family,
 which is reported alongside each term so that family-driven results are not read
-as compartment-wide functional statements. To count families instead of copies, we repeated the test
+as compartment-wide functional statements. When we remove each term's largest contributing family from the PHR copies and keep the genome background unchanged, none of the 211 terms stays significant. When we remove that family from the background as well, one term does (GO:0045893, positive regulation of DNA-templated transcription, led by DUX4). To count families instead of copies, we repeated the test
 with the gene family (the gene that supplies each copy's annotation) as the unit: $N=20{,}225$ families
 with an annotated copy, $K=40$ families with a copy whose midpoint lies in a PHR, the complement as
 background, a family counted for a term if one of its PHR copies (in the background, one of its copies)
@@ -1192,7 +1192,7 @@ both loci at least 1 Mb from chromosome ends and outside acrocentric short arms 
 pericentromeric), matched to the PHR pairs by caliper matching on identity, alignment length and family
 copy number (caliper 0.25, up to three controls per PHR pair, without replacement), and computed the same
 similarity-contact correlation on the PHR pairs that found controls (100 of 357 in CHM13, 215 of 734 in
-HG002). Standardized mean differences against these PHR pairs were 0.06 or less in HG002 and 0.11 or less
+HG002). Standardized mean differences against these PHR pairs were 0.06 or less in HG002 and 0.10 or less
 in CHM13. The CHM13 control loci are also the target of the enrichment control above. The contrast between PHR pairs and matched control pairs is
 reported per dataset with a bootstrap interval over pairs.
 
@@ -1229,7 +1229,7 @@ and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the HG00
 hydatidiform mole \cite{Nurk2022}. The mouse contact maps come from spermatocytes at successive
 meiotic stages \cite{Zuo2021}.
 We reprocessed Hi-C, Pore-C and CiFi from raw reads against the corresponding T2T reference (CHM13v2.0 or the matched HPRCv2 haplotype).
-We processed Pore-C (NlaIII) and CiFi (DpnII) with pore-c-py 2.1.5, minimap2 2.30 and pairtools 1.1.3, and Hi-C with HiC-Pro 3.0.0 and Bowtie2 2.5.3, binning contacts with cooler 0.10.4 and samtools 1.23 under Python 3.12.12 (numpy 1.26.4, pandas 3.0.0, scipy 1.17.0).
+We processed Pore-C (NlaIII) and CiFi (DpnII) with pore-c-py 2.1.5, minimap2 2.30 and pairtools 1.1.3, and Hi-C with HiC-Pro 3.0.0 and Bowtie2 2.3.5.1, binning contacts with cooler 0.10.4 and samtools 1.23 under Python 3.12.12 (numpy 1.26.4, pandas 3.0.0, scipy 1.17.0).
 For Hi-C we kept multi-mapping reads (HiC-Pro \texttt{MIN\_MAPQ} 0, \texttt{RM\_MULTI} 0, Bowtie2 local mode), so a read that maps equally well to several paralogous ends is placed at one of them at random, and contact inside PHRs is an aggregate over these near-identical ends.
 For Pore-C and CiFi, \texttt{pairtools parse2} kept only uniquely mapped monomers (its default \texttt{--min-mapq 1}), and we also rebuilt both with multi-mapping monomers kept (\texttt{--min-mapq 0}).
 We generated contact matrices at 5, 10, 20, 50 and 100 kb resolution.
@@ -1628,7 +1628,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     out-of-community divergence, not allelic divergence, so these values differ from the ratios of
     Extended Data Table~\ref{tab:community_tiers}. A value of 1.0 indicates no internal cohesion.
     Communities with two arms have a single member pair and are not shown. \textbf{d}, For each of 44
-    chromosome ends (2p, 5p and 8q carry no PHR), sorted, the divergence of its closest partner on another chromosome (in parentheses). Dotted line, allelic median (0.15\%). Solid line, per-end median (0.54\%).}
+    chromosome ends (3p, 11q, 14q and 18q have no such partner), sorted, the divergence of its closest partner on another chromosome (in parentheses). Dotted line, allelic median (0.15\%). Solid line, per-end median (0.54\%).}
   \label{fig:ed4}
 \end{figure}
 

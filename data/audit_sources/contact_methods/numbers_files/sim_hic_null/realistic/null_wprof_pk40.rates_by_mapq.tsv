@@ -1,0 +1,4 @@
+min_mapq	pairs	reads	in_phr_of_homologous_end	in_phr_of_another_arm	rate_another_arm
+0	862380	1724760	141608	382304	0.221656
+1	504905	1009810	78603	199433	0.197496
+2	62166	124332	862	2268	0.0182415

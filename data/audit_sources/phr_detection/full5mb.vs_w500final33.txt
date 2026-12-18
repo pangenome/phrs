@@ -1,0 +1,22 @@
+original calls 18794 (15641 with a region); new calls 18794
+names 18794; 5 Mb sequences with per-window rows 18794; their 500 kb flanks with per-window rows 18794
+SELF-CHECK: the replay on the paper's per-window rows gives the paper's length for 18794 of 18794 flanks
+DERIVE 500 kb: replayed length vs paper for 18794 flanks: same 18161, longer 596, shorter 37; windows compared 519646, pass/fail differs {'orig fail, 5 Mb pass': 998, 'orig pass, 5 Mb fail': 2}; q flanks with offset windows 124
+PHRs at the 500 kb edge in the paper: 1110
+arm	n	median_5mb_Mb	min	max	at_flank_edge (region ends in the last 4 windows: length is a floor)
+chr1p	1	0.61	0.61	0.61	0
+chr3q	1	0.50	0.50	0.50	0
+chr4q	1	0.51	0.51	0.51	0
+chr13p	71	5.00	0.82	5.00	46
+chr14p	207	3.56	0.67	5.00	146
+chr15p	116	4.39	1.58	5.00	87
+chr21p	110	5.00	0.89	5.00	73
+chr22p	214	4.29	1.01	5.00	129
+chrXp	302	2.44	0.96	2.83	2
+chrXq	1	0.53	0.53	0.53	0
+chrYp	86	2.44	1.01	2.65	0
+   censored in the paper with 5 Mb length >= 1 Mb: 1098 of 1110
+   censored in the paper with 5 Mb length >= 2 Mb: 1070 of 1110
+   censored in the paper with 5 Mb length >= 3 Mb: 582 of 1110
+   censored in the paper with 5 Mb length >= 4 Mb: 408 of 1110
+   censored in the paper still at the 5 Mb flank edge: 483 of 1110
