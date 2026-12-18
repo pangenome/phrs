@@ -95,14 +95,14 @@ ancient and recurrent, rather than detectable as individual events within a fami
 
 Human subtelomeres are among the most rearrangement-prone and fast-evolving
 regions of the human genome \cite{MeffordTrask2002}. Cytogenetic and clone-based studies established that each chromosome end is a mosaic of duplicated segments also found at the ends of several other, non-homologous chromosomes \cite{Flint1997,Linardopoulou2005}. These mosaics are organized into two domains: a proximal region of chromosome-specific sequence and a distal zone of repeats shared across many ends.
-These duplicated blocks harbor subtelomeric copies of gene families and
+These duplicated blocks harbour subtelomeric copies of gene families and
 repeat-associated loci (olfactory receptors, tubulins and the D4Z4/DUX4
 macrosatellite), with copy number and sequence varying within and between human
 populations
 \cite{MeffordTrask2002,segdup_bailey_eichler2006,segdup_jeong_yoo2025}.
 These chromosome ends also exchange sequence ectopically, between non-allelic sites (often on non-homologous chromosomes), by translocation and gene conversion \cite{Brown1990,Wilkie1991,Trask1991}, and that exchange has continued into recent human evolution, leaving much of subtelomeric sequence derived from duplications specific to the human lineage \cite{Linardopoulou2005}.
 
-This ectopic exchange has well-known consequences at particular chromosome ends.
+This ectopic exchange has known consequences at particular chromosome ends.
 The pseudoautosomal regions PAR1 and PAR2 are shared by the sex chromosomes,
 and PAR1 carries the obligate male sex-chromosome crossover
 \cite{Rouyer1986,sexchrompars_bellott2024}.
@@ -138,7 +138,7 @@ analyses use the assembly of the genome whose contacts were measured.
 
 \subsection*{A whole-genome survey reveals subtelomeric sharing}
 
-We began with an unbiased, genome-wide survey of inter-chromosomal sequence sharing. We aligned 25,272 sampled
+We began with a genome-wide survey of inter-chromosomal sequence sharing. We aligned 25,272 sampled
 ordered pairs (11.6\% of all possible) from a 466-sequence whole-genome set
 comprising 464 HPRCv2 haplotypes plus CHM13v2.0 and GRCh38.
 The sample lies well above the modelled connectivity threshold for the
@@ -201,7 +201,7 @@ connectivity, partitions the 41 PHR-bearing arms into 15 arm-level communities
 (Fig.~\ref{fig:fig2}b, right).
 The communities recover every previously described case of inter-chromosomal
 subtelomere homology: the two pseudoautosomal pairs Xp/Yp and Xq/Yq
-\cite{sexchrompars_acquaviva2020}, the five acrocentric short arms
+\cite{Rouyer1986,sexchrompars_bellott2024}, the five acrocentric short arms
 \cite{acrocentric_Altemose2022}, the 10p/18p pair first reported by Linardopoulou
 and colleagues \cite{Linardopoulou2005}, and the 4q/10q D4Z4 pair
 \cite{dux4_d4z4_fshd_lemmers2010worldwide}.
@@ -258,7 +258,7 @@ loci. The result therefore rests on the 189 annotated copies. Those 189 copies
 derive from only 40 gene families, and the eight that are the largest contributor to at least one enriched term (DUX4, SEPTIN14, WBP1L, RPL23A, DDX11, WASHC1, CIC and IL9R) contribute 143.
 The consequence is direct: 124 of the 211 significantly enriched terms draw every
 one of their copies from a single family, and removing each term's largest contributing family
-leaves none of the 211 significant. Counting each family once (40 families with a PHR copy among the
+from the PHR copies leaves none of the 211 significant (removing it from the genome background as well leaves one, GO:0045893, positive regulation of DNA-templated transcription, led by DUX4). Counting each family once (40 families with a PHR copy among the
 20,225 annotated families, a family counted for a term if one of its PHR copies carries it) also leaves none
 of the 211 significant (smallest within-collection $q=0.25$). The analysis therefore describes the
 abundance of a small number of amplified duplicon families, not a functional
@@ -335,7 +335,7 @@ some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C6/chr19q $+0.0
 as differentiated as any autosomal region (C5/chr6p $+0.31$, C1/chr4q $+0.18$). All four AFR
 values lie above the genome-wide value, but every AFR jackknife interval
 includes the genome-wide value, so we do not read these as differences. Within non-Africa, all six values
-lie below their genome-wide values, the EAS--EUR and EAS--SAS intervals exclude them ($+0.01$, interval $-0.03$ to $+0.04$, against $+0.10$, and $+0.01$, interval $-0.04$ to $+0.06$, against $+0.06$), and no pair has an interval above its genome-wide value. The two PAR1 blocks
+lie below their genome-wide values, the EAS--EUR and EAS--SAS intervals exclude them ($+0.006$, interval $-0.032$ to $+0.044$, against $+0.098$, and $+0.010$, interval $-0.037$ to $+0.057$, against $+0.061$), and no pair has an interval above its genome-wide value. The two PAR1 blocks
 (C15/chrXp and C15/chrYp) do not enter the test: Xp and Yp carry the same sequence, so the
 cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
 does not separate them. Blocks whose arm is more distant from the rest of its community tend to be
@@ -428,8 +428,7 @@ should approach allelic divergence where exchange is frequent. We compared, over
 pair of the all-against-all alignment of the 18,794 telomere-anchored windows, the divergence between
 copies of the same arm in different haplotypes (allelic) with that between copies on different
 chromosomes (paralogous). Paralogous copies are six times more divergent overall (median 0.89\%
-against 0.15\%, Fig.~\ref{fig:fig4}b, Extended Data Fig.~\ref{fig:ed4}a,b), and the ratio separates three regimes
-(Fig.~\ref{fig:fig4}a, Extended Data Table~\ref{tab:community_tiers}). With the divergence of an arm pair pooled over its alignment records, in five of the six communities with three or more arms member arms are also less divergent from each other than from arms outside the community (ratio 0.47 in C11 to 0.95 in C5), and in the acrocentric short arms of C7 they are not (1.13, Extended Data Fig.~\ref{fig:ed4}c). With the median divergence of Extended Data Table~\ref{tab:community_tiers}, C5 is not either (1.365\% inside against 1.31\% outside). Non-homologous copies are as
+against 0.15\%), and the ratio separates three regimes, which Fig.~\ref{fig:fig4}a labels complete mixing (ratio 1.0), cohesive (2.9 to 3.7) and facultative (6.9 to 12.3) (Extended Data Table~\ref{tab:community_tiers}, with the divergence distributions in Fig.~\ref{fig:fig4}b and Extended Data Fig.~\ref{fig:ed4}a,b). With the divergence of an arm pair pooled over its alignment records, in five of the six communities with three or more arms member arms are also less divergent from each other than from arms outside the community (ratio 0.47 in C11 to 0.95 in C5), and in the acrocentric short arms of C7 they are not (1.13, Extended Data Fig.~\ref{fig:ed4}c). With the median divergence of Extended Data Table~\ref{tab:community_tiers}, C5 is not either (1.365\% inside against 1.31\% outside). Non-homologous copies are as
 similar as alleles in the acrocentric short arms and PAR1 (ratio 1.0), 1.25 times more divergent in PAR2,
 2.9 to 3.7 times in C1, C3, C11 and C8, 6.9 to 12.3 times in C12, C5, C2 and C6, and 27 times in C4, a residual pairing of two arms. Along the
 chromosome end the median ratio is 1.2--2.1 between 6 and 16\,kb and 6.9 at 200--500\,kb
@@ -441,7 +440,7 @@ The topology of duplicon copies gives a second test. We built trees of the copie
 24 gene families that have copies at two or more ends across the 465 haplotypes, together with the
 acrocentric short-arm repeat (copies from 16 to 20 sampled haplotypes per family and 27 for the acrocentric short-arm repeat, Methods, Fig.~\ref{fig:fig4}d, Extended Data Fig.~\ref{fig:ed7}).
 Where exchange is known to occur, in the acrocentric short arms and in all seven pseudoautosomal families
-(obligate crossover in PAR1), copies from different ends interleave, so the test detects exchange there.
+(four in PAR1, where a crossover is obligate in male meiosis, and three in PAR2), copies from different ends interleave, so the test detects exchange there.
 Outside these compartments the families split. Copies of each end form their own clade in FAM87,
 FRG2 and TUBB8, and in IL9R and WASIR2 apart from their pseudoautosomal copies, the pattern of an old
 duplication without later exchange. No end forms its own clade in D4Z4, CIC, FAM138, OR4G, AGGF1, CLUH
@@ -543,8 +542,8 @@ difference in dice, well inside the range we measure at chromosome ends generall
 median end's closest non-homologous partner is 0.54\% divergent (Extended Data Fig.~\ref{fig:ed4}d).
 His other chr9q haplotype does not carry this sequence: minimap2 gives no alignment of the 20\,kb tract in
 the last 3\,Mb of that haplotype with the asm5 preset, and one of 495\,bp (442 matching bases) with asm20. That the PAN011 chr3q terminus matches the PAN027 chr9q at 0.9985
-while one of his own chr9q copies lacks the sequence is the concerted-evolution signal itself: a
-non-homologous end carries a block that a homologous end does not.
+while one of his own chr9q copies lacks the sequence shows that a non-homologous end can carry a block
+that one homologous end lacks, a pattern that standing paralogy with allelic variation also produces without any exchange in this pedigree.
 
 The second candidate, the chr1p/chr5q similarity visible in the same scans, is likewise an artefact, of the alignment rather
 than of the assembly. At the seed-frequency cutoff used for the whole-genome scan the PAN011 chr5q
@@ -661,10 +660,9 @@ a stable foundation for chromosome transmission and the flexibility needed for
 germline systems to accommodate continuing change in chromosome-end sequence and
 organization.
 
-One mechanism we can exclude is a role for the genes at the tip. Whether an arm carries an annotated
-subtelomeric gene within 5\,kb of its tract, most often a DDX11L pseudogene (9 of 15 genes), has no bearing on
-how homogenized that arm is ($p = 0.63$). The homogenization is a property of the shared repeat
-architecture, not of the gene complement annotated alongside it.
+We find no evidence for a role of the genes at the tip. Whether an arm carries an annotated
+subtelomeric gene within 5\,kb of its tract, most often a DDX11L pseudogene (9 of 15 genes), is not associated with
+how homogenized that arm is ($p = 0.63$), so we have no sign that the gene complement annotated alongside the shared repeat architecture shapes its homogenization.
 Telomere length is also specific to each chromosome end and conserved across individuals
 \cite{Karimian2024}. The telomere tracts assembled next to our 18,794 windows reproduce the shortest
 ends of that study, 12p and 17p ranking first and fourth of 39 ends without the acrocentric short
@@ -821,8 +819,8 @@ The authors declare no competing interests.
     \put(0,299){\textbf{\large\sffamily a}}\put(176,299){\textbf{\large\sffamily b}}\put(0,187){\textbf{\large\sffamily c}}\put(0,77){\textbf{\large\sffamily d}}\end{overpic}
   \caption{\textbf{Concerted evolution of human subtelomeres.}
     \textbf{a}, For each of the 12 Leiden communities with two or more arms, median divergence among member arms divided by the median
-    allelic divergence of those arms. 1.0 (vertical line) means non-homologous copies are as similar as alleles. Grey, communities not drawn in \textbf{c}.
-    Ratios per community are in Extended Data Table~\ref{tab:community_tiers}. C4 (27.2) is a residual pairing,
+    allelic divergence of those arms (vertical line, 1.0, copies as similar as alleles). Grey, communities not drawn in \textbf{c}.
+    Ratios and regime labels as in the Results and Extended Data Table~\ref{tab:community_tiers}. C4 (27.2) is a residual pairing,
     not a cohesive group. \textbf{b}, Cumulative distribution of substitution divergence, weighted by
     aligned base pairs, for homologous copies of an arm (allelic, median 0.15\%) and copies on different
     chromosomes (paralogous, median 0.89\%). \textbf{c}, Paralogous-to-allelic ratio against distance from
@@ -1428,7 +1426,7 @@ not used as evidence in this paper. Second, the assembly check: we corrected all
 individual's own reads (above), and rescanned every transmission on the corrected assemblies. Genome-wide, among the 2\,kb windows of each transmitted haplotype that align to any non-homologous chromosome of the transmitting parent and also match the homolog (186,264--192,217 per transmission), 0.30--0.48\% have a negative margin, as do 2.3--7.9\% of those within 500\,kb of a chromosome end. In the original scan, among its own 167,355--174,942 windows per transmission, the initial candidates sat at the 0.40th--0.59th percentile (the PAN028 chr5q tract, which was her paternal copy compared with PAN027, at the 0.40th), and on the corrected assemblies they sit at the 1.7th--2.9th percentile, with positive margins.
 
 \emph{Competitive similarity test.} Because a call can be lost or created simply by which candidates reach
-the aligner, the definitive test offers all candidate ends simultaneously. We took the terminal 200\,kb of
+the aligner, the competitive test offers all candidate ends simultaneously. We took the terminal 200\,kb of
 the paternal chr9q of PAN027 (mother) and of every competing end of PAN011 (grandfather) from the corrected assemblies (his
 chr9q haplotypes 1 and 2, his chr3q, chr19q and chr1p, and his chr2p as a no-signal control,
 with p ends reverse-complemented so that the telomere comes last), added the released chr9q haplotype 2,
@@ -1510,7 +1508,7 @@ No new human genomic data were generated in this study. The tables underlying th
 per-flank PHR calls, the arm-level similarity matrix, the community assignments and the per-pair
 similarity and contact values, are in the \texttt{data} directory of the code repository below.
 
-The chromosome-contact and annotation datasets we reanalyzed are public. HG002 Hi-C is the HPRC
+The chromosome-contact and annotation datasets we reanalysed are public. HG002 Hi-C is the HPRC
 release listed in the HPRC data table \texttt{data\_hic\_pre\_release.index.csv} (18 FASTQ files under
 \url{s3://human-pangenomics/working/HPRC_PLUS/HG002/raw_data/hic/}), CHM13 Hi-C is the T2T Arima
 release (\url{s3://human-pangenomics/T2T/CHM13/arima/}) \cite{Nurk2022}, and the CHM13v2.0
@@ -1578,7 +1576,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     subtelomeric-similarity tree. The seven PHR-free arms are appended at right
     under a grey ``no PHR signal'' header and hold no copies. Cell values are gene-copy counts: duplicated copies are counted
     separately rather than collapsed by gene name or family, and the values are
-    not counts of redundant GO/Reactome terms.
+    not counts of redundant GO/Reactome terms. The SEPTIN14 row also counts SEPTIN14P20 on 20q, which carries none of the SEPTIN14 terms, so the row holds 20 copies and the Results count the 19 copies that carry these terms.
     The six rows group the significantly enriched ontology terms into
     DUX4/ZGA (zygotic genome activation)/transcription/nuclear-envelope/cell-cycle,
     WASH/endosomal-actin/exocyst, DDX11/helicase/chromosome,
@@ -1755,7 +1753,7 @@ on a different chromosome (outside paralogous). For each arm pair, divergence is
 weighted by aligned base pairs, of substitutions per aligned position (mismatches divided by matches plus mismatches)
 over alignment records with at least 2\,kb of aligned positions, and each column is the median
 of these pair values. The ratio column is internal paralogous divided by allelic, and 1.0 means
-non-homologous copies are as similar as alleles.}
+non-homologous copies are as similar as alleles. The out.\ ratio column is outside paralogous divided by allelic.}
 \label{tab:community_tiers}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrr}

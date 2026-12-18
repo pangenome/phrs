@@ -5,7 +5,7 @@ Manuscript "Concerted evolution and unorthodox recombination of human subtelomer
 Dear Dr. Trenkmann,
 
 We thank you and the five referees for their review.
-The referees found real defects, and we corrected each of them.
+The referees found real defects. We corrected them, and where we did not change the analysis as asked (the 5 kb window of the call, the comparison of meiotic stages) we say why.
 We retracted both pedigree exchange candidates, because one came from an assembly error and the other from an alignment artefact in the transmission to PAN027 (mother) and from a comparison with the paternal copy of PAN028 (granddaughter) in the transmission to her.
 We added the tests of concerted evolution that Referee #1 asked for, and they now form a Results section of their own.
 We tested the contact analyses against simulated placement errors, uniquely mapped reads, covariates and matched segmental duplications, and we reduced the contact claims to what these controls support.
@@ -27,7 +27,7 @@ Figure numbers in our responses refer to the revised manuscript, and the quoted 
 
 ## Summary of the main changes
 
-- We tested concerted evolution directly, with the three tests Referee #1 proposed (allelic against paralogous divergence along the chromosome end, duplicon copy trees, and gene conversion), in a new Results section and in Fig. 4a-d.
+- We tested concerted evolution directly, with versions of the three tests Referee #1 proposed (allelic against paralogous divergence along the chromosome end, duplicon copy trees, and gene conversion), in a new Results section and in Fig. 4a-d.
 - We retracted both pedigree exchange candidates.
   We corrected the assemblies of all four pedigree members with each person's own long and short reads (63,394 changes, release v1.3.2) and repeated the scan, which finds no exchange between non-homologous ends outside the first pseudoautosomal region (PAR1) and the acrocentric short arms.
 - We simulated read placement errors from the matched assemblies, rebuilt Hi-C with uniquely mapped reads, controlled the contact association for seven covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
@@ -78,7 +78,8 @@ Discussion, first paragraph.
 
 **Response.**
 The referee is right that the submitted manuscript did not test concerted evolution, and that high identity alone does not show it.
-We ran all three tests the referee proposed.
+We ran a version of each of the three tests the referee proposed.
+The divergence test pools all alignment records and compares copies on different chromosomes across all haplotypes with copies of the same arm in different haplotypes, so it is not the per-family comparison within one individual that the referee describes, and none of the three tests compares the similarity of copies with their divergence times.
 
 *Allelic against paralogous divergence along the chromosome end.*
 Over every aligned base pair of the all-against-all alignment of the 18,794 telomere-anchored windows, we compared the divergence between copies of the same arm in different haplotypes (allelic) with the divergence between copies on different chromosomes (paralogous).
@@ -218,7 +219,7 @@ All three of the referee's concerns were correct.
   That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.54% divergent (Extended Data Fig. 4d).
 
   The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence.
-  A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
+  A non-homologous end can carry a block that one homologous end lacks, and, as the referee says, standing paralogy with allelic variation produces this pattern without any exchange in the pedigree. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
   The pedigree figure moved to Extended Data Fig. 6, as a worked example of an assembly error that mimics an exchange.
 - A genome-wide distribution of identity margins.
   We computed it for every 2 kb window of the three transmitted haplotypes that aligned to any non-homologous chromosome of the transmitting parent (193,134, 188,690 and 186,572 windows from PAN011 (grandfather) to PAN027 (mother), from PAN010 (grandmother) to PAN027, and from PAN027 to PAN028 (granddaughter), of which 192,217, 188,340 and 186,264 have a match on both sides).
@@ -467,7 +468,7 @@ Methods "Hierarchical clustering and resampling controls" (C6).
 > Please report how many PHRs and communities survive repeat-masked calling.
 
 **Response.**
-We agree that the PHR definition propagates downstream, and we revisited it in four ways.
+We agree that the PHR definition propagates downstream, and we revisited it in five ways.
 
 *A final flank set.*
 While we checked the flanks for this point, we found 33 chromosome ends with an assembly error near the telomere, and we excluded them (Methods, Exclusions and flank extraction).
@@ -487,7 +488,7 @@ Within 500 kb the PHR length is identical in 96.6% of flanks (18,161 of 18,794),
 The 101 Yq PHRs grow from 330-335 kb (PAR2) to 425-440 kb, because the satellite next to PAR2 (beta satellite, HSat3 and a composite satellite in the CHM13 annotation) matches sequence that the acrocentric short arms carry 2-5 Mb from their telomere, outside their 500 kb flanks, so all 2,012 added 5 kb windows are shared with acrocentric short arms and none with chrX.
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
 The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and the longest of the 31 CHM13 PHRs that make it up is 295 kb, so the flank does not censor it.
-We relabeled the last length column of Fig. 1b as 500+, and its legend now states that this column holds the 1,145 PHRs of 490 kb or more, among them the 1,110 that reach the edge of the 500 kb flank, whose length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
+We relabelled the last length column of Fig. 1b as 500+, and its legend now states that this column holds the 1,145 PHRs of 490 kb or more, among them the 1,110 that reach the edge of the 500 kb flank, whose length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
 We restricted "walking inward from each telomere until inter-chromosomal similarity disappears" to the 14,531 of 15,641 PHRs that end inside the flank, and we give the 1,110 that reach its edge, 718 on the acrocentric short arms, 388 on Xp and Yp and 4 on other ends, as lower bounds.
 
 *Parameters and their sensitivity.*
@@ -512,7 +513,7 @@ At 99% identity the call finds the insert in 39 or 40 of 40 haplotypes on every 
 The controls behave the same way: at 97 and 99% the 4p and 12p PHRs extend over 20 and 50 kb inserts in 40 of 40 haplotypes.
 On 17p the PHR extends in at most 35 of 40, because in the other 5 haplotypes the call from the 40 spiked flanks alone truncates the natural PHR (from 50 to 80 kb to 5 to 25 kb in the same call on the unmodified flanks), so the insert lies out of reach.
 The spiked calls use the alignments of the 40 spiked flanks only, without the records in which these flanks are queries of other ends, so they are a lower bound of the full call.
-The seven arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of 20 kb or more at 97% identity, and of 5 kb or more at 99%.
+The seven arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of 20 kb or more at 97% identity, and of 5 kb or more at 99% (Supplementary Table 1).
 
 *Recovered fractions of the known systems.*
 At 5 Mb the Xp and Yp PHRs end at a median of 2.44 Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough.
@@ -569,7 +570,8 @@ We repeated the test with one unit per gene family, the gene that supplies each 
 The 189 annotated PHR copies collapse to 40 of 20,225 families, and a family counts for a term if one of its PHR copies carries it (in the background, one of its copies).
 None of the 211 terms survives (smallest within-collection q = 0.25, regulation of binding, 4 of the 40 PHR families), 79 keep a nominal p ≤ 0.05, and spermatid development drops to one family (p = 0.15).
 The result is the same when a PHR family counts a term carried by any of its copies in the genome, and with copies assigned by any overlap 1 of 210 terms survives (regulation of binding, 5 of 44 families, q = 0.020).
-When we instead remove only each term's largest contributing family, none of the 211 terms stays significant either.
+When we instead remove only each term's largest contributing family from the PHR copies, none of the 211 terms stays significant either.
+When we remove that family from the background as well, one term does (GO:0045893, positive regulation of DNA-templated transcription, led by DUX4), and the Methods give both rules.
 
 *Matched non-subtelomeric duplications as target.*
 We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5.
@@ -685,7 +687,7 @@ In the legend and text we give each B/W value with its assay, genome, resolution
 The B/W of Fig. 3b is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.093 on the final PHR set.
 The submitted value also counted the 96 pairs of arm copies on the same chromosome, among them the maternal and paternal copies of each arm, which share a community and have the highest contacts of the matrix, and on the final set that count gives 0.052. We now leave these pairs out, as the definition says.
 The Results give HG002 Hi-C at 20 kb, 0.0575 for PHR windows and 0.0142 for flanks, and at 50 kb 0.0563 and 0.0173.
-In CHM13 Hi-C at 50 kb they are 0.0687 and 0.0542.
+The Methods give CHM13 Hi-C at 50 kb, 0.0687 and 0.0542.
 All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced (iterative correction and eigenvector decomposition) contacts between the PHR regions of two arms on different chromosomes (2,830 pairs in HG002, 688 in CHM13), divided by the summed length of the regions and scaled to the largest value.
 The submitted text called this an observed/expected normalization, which was wrong, and we corrected the Results, the Fig. 3b legend and the Methods.
 
@@ -970,7 +972,7 @@ We tested each threshold that the stored alignments let us vary, and we repeated
   Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on three other arms (1p, 4q and Xq) that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
 - At least two chromosomes.
   Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs).
-  Requiring one chromosome, which the flank's own chromosome satisfies, gives a PHR on 18,793 flanks and on all 48 arms.
+  Requiring one chromosome, which the flank's own chromosome satisfies, gives a PHR on 18,793 flanks and on all 48 arms (letter only, not in the paper).
 - The 95% identity.
   On the 18,794 flanks of the final set, raising the identity to 97% or 99% gives 15,613 and 13,824 PHRs (15,641 at 95%), on 41 and 40 arms.
   The 99% call loses the 445 PHRs of 7q and shortens or removes PHRs on 12q (448 removed), 13q (447) and 17p (325), so these ends share sequence at 95 to 99% identity.
@@ -1108,7 +1110,8 @@ We now state this dependence in the Results.
 We did not run the enrichment per HPRC assembly, for the reason the referee gives.
 We recomputed the exact test of zygotic genome activation with fewer DUX4 copies in the PHR target and changed nothing else.
 The term stays significant after the global Holm correction down to 6 copies (fold 29.3, Holm 0.003) and fails at 5 (Holm 0.092).
-All 274 haplotypes with both 4q and 10q assembled carry at least 15 DUX4 copies at the two ends together (median 46, maximum 122), so in every one of them the term would remain significant, with a fold enrichment that follows the array length (68.6 at 15 copies, 169.2 at 45, 218.6 for CHM13's 65 PHR copies).
+All 274 haplotypes with both 4q and 10q assembled carry at least 15 DUX4 copies at the two ends together (median 46, maximum 122).
+We counted these copies over the 4q and 10q ends, not inside the PHRs. In CHM13, 65 of the 68 copies at these two ends lie inside the PHRs, and if most copies lie inside the PHRs in other haplotypes too, the term stays significant in each of them, with a fold enrichment that follows the array length (68.6 at 15 copies, 169.2 at 45, 218.6 for CHM13's 65 PHR copies).
 The other families also vary, and the matched-duplication control shows that the enrichment as a whole describes which families are amplified at chromosome ends (Referee #1, major point 9).
 
 **Changes.**

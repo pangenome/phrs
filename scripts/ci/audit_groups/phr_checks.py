@@ -103,7 +103,7 @@ def run(A):
     A.need(G, Lt, f"Within {kb(FL)} kb the PHR length is identical in {fx(100 * same / nfl, 1)}% of flanks ({same:,} of {nfl:,}), the {len(am)} arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at {kb(med_out[0])} kb.", s5)
     A.need(G, Lt, f"The censoring is therefore confined to the two compartments that we already treat separately, and the {kb(FL)} kb flank does not change the result elsewhere.", s5)
     bw = A.grab("submission/scripts/figures/make_fig1b_lengths.R", r"binwidth_kbp <- (\d+)", int) * 1000; n490 = sum(plen(r) >= FL - bw for r in fin)  # last length column of Fig. 1b
-    A.need(G, Lt, f"We relabeled the last length column of Fig. 1b as {kb(FL)}+, and its legend now states that this column holds the {n490:,} PHRs of {kb(FL - bw)} kb or more, among them the {ncen:,} that reach the edge of the {kb(FL)} kb flank, whose length is a lower bound.", s5 + " + submission/scripts/figures/make_fig1b_lengths.R")
+    A.need(G, Lt, f"We relabelled the last length column of Fig. 1b as {kb(FL)}+, and its legend now states that this column holds the {n490:,} PHRs of {kb(FL - bw)} kb or more, among them the {ncen:,} that reach the edge of the {kb(FL)} kb flank, whose length is a lower bound.", s5 + " + submission/scripts/figures/make_fig1b_lengths.R")
     A.need(G, Lt, f"We added the {MB5} Mb result as a sentence after the PHR length distribution and in Methods.", s5)
     A.need(G, Lt, f"to the {nphr - ncen:,} of {nphr:,} PHRs that end inside the flank, and we give the {ncen:,} that reach its edge, {len(ac)} on the acrocentric short arms, {len(xy)} on Xp and Yp and {len(ot)} on other ends, as lower bounds.", s5)
     A.need(G, Lt, f"At {MB5} Mb the Xp and Yp PHRs end at a median of {sg(xymed, 2)} Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough.", s5)
@@ -235,7 +235,7 @@ def run(A):
     A.need(G, Lt, f"The spiked calls use the alignments of the {T} spiked flanks only, without the records in which these flanks are queries of other ends, so they are a lower bound of the full call.", "scripts/phr_flank5mb/power/submit_power.sh")
     MAXMISS = 1  # a length is detected on every PHR-free arm when at most one of the haplotypes is missed
     Lmin = lambda d: min(L for L in Ls if all(T - x <= MAXMISS for x in gv(free, [L], d)))
-    A.need(G, Lt, f"The {W[len(free)]} arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of {kb(Lmin(DM))} kb or more at {pg(DM)}% identity, and of {kb(Lmin(DH))} kb or more at {pg(DH)}%.", gsrc)
+    A.need(G, Lt, f"The {W[len(free)]} arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of {kb(Lmin(DM))} kb or more at {pg(DM)}% identity, and of {kb(Lmin(DH))} kb or more at {pg(DH)}% (Supplementary Table {A.lit(1, 'reference to a figure, table, section or equation')}).", gsrc)
 
     # ================= recovered fractions of known systems in CHM13 (scripts/ci/known_system_recovery.py on the final calls)
     sd = tmp("sd.bed", A.raw(D + "chm13v2.0_SD.full.4_10_18.bed.xz")); parf = tmp("par.bed", "".join("\t".join(l[:4]) + "\n" for l in annot if l[3].startswith("PAR")))

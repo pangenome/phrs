@@ -72,6 +72,8 @@ def run(A):
     cohesive, middle, far = ("C1", "C3", "C8", "C11"), ("C2", "C5", "C6", "C12"), "C4"
     fact("tiers are ordered: cohesive ratios below the next group below the residual pairing", max(R(c) for c in cohesive) < min(R(c) for c in middle) < R(far), TS)
     rng = lambda cs, f: f"{f.format(min(R(c) for c in cs))} to {f.format(max(R(c) for c in cs))}"
+    lab = f"complete mixing (ratio {R(acro_c):.1f}), cohesive ({rng(cohesive, '{:.1f}')}) and facultative ({rng(middle, '{:.1f}')})"
+    need(P, f"labels {lab}", TS)
     need(P, f"as similar as alleles in the acrocentric short arms and PAR1 (ratio {R(acro_c):.1f}), {R(par2_c):g} times more divergent in PAR2, {rng(cohesive, '{:.1f}')} times in C1, C3, C11 and C8, "
          f"{rng(middle, '{:.1f}')} times in C12, C5, C2 and C6, and {R(far):.0f} times in C4, a residual pairing of {W[len(tier[far]['arms'])]} arms", TS)
     need(L, f"The ratio of the two is {R(acro_c):.1f} in the acrocentric short arms and PAR1, {rng(cohesive, '{:.1f}')} in communities C1, C3, C11 and C8, {R(par2_c):g} in PAR2, "
@@ -305,7 +307,7 @@ def run(A):
     need(P, f"called next to each of the {nt_:,} windows (all windows have one)", tl); need(P, f"(Spearman, {perm:,} permutations)", "scripts/ci/telomere_length_by_end.py")
 
     # ---- numbers that are not data: conventions, layout, quoted values
-    for ph in ("1.0 (vertical line) means non-homologous copies are as similar as alleles", "A value of 1.0 indicates no internal cohesion", "and 1.0 means non-homologous copies are as similar as alleles",
+    for ph in ("(vertical line, 1.0, copies as similar as alleles)", "A value of 1.0 indicates no internal cohesion", "and 1.0 means non-homologous copies are as similar as alleles",
                "The dotted line marks a ratio of 1,", "R=1 is complete mixing", "1/(R-1)=4N_e m", "The last column is mixing relative to complete mixing, 1/(R-1)",
                "whiskers extend to 1.5 times the interquartile range", "(61-29-37 repeats and its CpG island)"):
         A.exempt(P, ph, E[5] if ph.startswith("(61-") else E[4])

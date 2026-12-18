@@ -148,7 +148,7 @@ def fst():
     fact("fst", "all non-African values below the genome-wide value", all(f(k, "subtelo_fst") < f(k, "genomewide_hprcv2_hudson_fst") for k in non), src)
     fact("fst", "no pair has an interval above its genome-wide value", all(f(k, "jk95_lo") <= f(k, "genomewide_hprcv2_hudson_fst") for k in m), src)
     ex = [k for k in non if not inside(k)]; fact("fst", "the intervals that exclude the genome-wide value are EAS-EUR and EAS-SAS", ex == ["EAS-EUR", "EAS-SAS"], src)
-    need("fst", PAPER, "the EAS-EUR and EAS-SAS intervals exclude them (" + ", and ".join(f"{f(k, 'subtelo_fst'):+.2f}, interval {f(k, 'jk95_lo'):+.2f} to {f(k, 'jk95_hi'):+.2f}, against {f(k, 'genomewide_hprcv2_hudson_fst'):+.2f}" for k in ex) + ")", src)
+    need("fst", PAPER, "the EAS-EUR and EAS-SAS intervals exclude them (" + ", and ".join(f"{f(k, 'subtelo_fst'):+.3f}, interval {f(k, 'jk95_lo'):+.3f} to {f(k, 'jk95_hi'):+.3f}, against {f(k, 'genomewide_hprcv2_hudson_fst'):+.3f}" for k in ex) + ")", src)
     ur = rng(afr, "ratio_hprcv2_uncorrected"); need("fst", PAPER, f"the interval of every AFR pair includes the genome-wide value (ratios {ur[0]}-{ur[1]}), and so do those of all non-African pairs except EAS-EUR", src)
     fact("fst", "uncorrected: every AFR interval includes the genome-wide value", all(inside(k, "uncorrected_") for k in afr), src)
     fact("fst", "uncorrected: the only interval that excludes the genome-wide value is EAS-EUR", [k for k in m if not inside(k, "uncorrected_")] == ["EAS-EUR"], src)

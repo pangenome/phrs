@@ -116,7 +116,7 @@ def run(A):
     need(L, f"The B/W of Fig. {F3b} is HG002 Pore-C at {kb(RES20)} kb, {sub:.3f} in the submitted figure and {bwv(pr):.3f} on the final PHR set.", srcsub)
     need(L, f"The submitted value also counted the {same} pairs of arm copies on the same chromosome, among them the maternal and paternal copies of each arm, which share a community and have the highest contacts of the matrix, and on the final set that count gives {bwv(pr, 'all'):.3f}.", srcsub)
     need(L, f"The Results give HG002 Hi-C at {kb(RES20)} kb, {bwv(h20):.4f} for PHR windows and {bwv(f20):.4f} for flanks, and at {kb(RES50)} kb {bwv(h50):.4f} and {bwv(f50):.4f}.", BWT)
-    need(L, f"In CHM13 Hi-C at {kb(RES50)} kb they are {bwv(c50):.4f} and {bwv(fc50):.4f}.", BWT)
+    need(L, f"The Methods give CHM13 Hi-C at {kb(RES50)} kb, {bwv(c50):.4f} and {bwv(fc50):.4f}.", BWT)
     need(L, f"contacts between the PHR regions of two arms on different chromosomes ({nb(h50):,} pairs in HG002, {nb(c50)} in CHM13)", BWT)
     need(L, f"so the flanks ({bwv(f20):.4f}) show stronger enrichment than the PHR windows ({bwv(h20):.4f}) at {kb(RES20)} kb in HG002 Hi-C, over the {nb(h50):,} pairs of arm copies on different chromosomes.", BWT)
     need(L, f"We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (at {kb(RES50)} kb, {mv(h50):.3f} for PHR windows against {mv(f50):.3f} for flanks over {mn(h50)} arm pairs in HG002, {mv(c50):.3f} against {mv(fc50):.3f} over {mn(c50)} in CHM13).", BWT)

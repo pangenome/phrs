@@ -89,7 +89,7 @@ def run(A):
     need([L], f"On the {comma(N)} flanks of the final set, raising the identity to {i1}% or {i2}% gives {comma(n1)} and {comma(n2)} PHRs ({comma(NP)} at {P95}%), on {a1} and {a2} arms", "variants.calls.tsv.xz, " + LOG)
     need([L], f"The {i2}% call loses the {rem[a7]} PHRs of 7q and shortens or removes PHRs on 12q ({rem['chr12q']} removed), 13q ({rem['chr13q']}) and 17p ({rem['chr17p']}), so these ends share sequence at {P95} to {i2}% identity", "variants.calls.tsv.xz")
     need([L], f"The {P95}% identity.", LOG); need([L], f"The alignments hold no record below {wf_p}% identity, so we cannot lower it", "scripts/community/flank5mb_wfmash_split.sbatch"); need([P], f"The alignments hold no record below {wf_p}% identity, and the {win // 1000} kb window is fixed in the stored alignment index", "scripts/community/flank5mb_wfmash_split.sbatch, " + LOG)
-    need([L], f"The {win // 1000} kb window is fixed in the stored alignment index, and we did not vary it", LOG)
+    need([L], f"The {win // 1000} kb window is fixed in the stored alignment index, and we did not vary it", LOG); need([L], f"where we did not change the analysis as asked (the {win // 1000} kb window of the call, the comparison of meiotic stages)", LOG)
     # ---- alignment count (10 and 3)
     cs = sorted((t for t in V if t.startswith("cnt")), key=lambda t: runs[t]["count"]); c3, c10 = (runs[t]["count"] for t in cs); t3 = cs[0]
     fact("two count variants, one below and one above the five alignments of the final call", c3 < cnt < c10, LOG)

@@ -88,7 +88,7 @@ python3 scripts/ci/end_concentration_sd_null.py --sd /moosefs/guarracino/HPRCv2/
 python3 scripts/ci/end_profile_crosscorr.py > scripts/ci/end_profile_crosscorr.txt
 ```
 
-- Input: the 466 assemblies and `random_pairs.chm13-grch38-first.txt` (the sampled pairs).
+- Input: the 466 assemblies and `octopus01:/moosefs/guarracino/HPRCv2/map-ba8599f934840b4b1a836e83fee938d9c0bc5e77/random_pairs.chm13-grch38-first.txt` (the sampled pairs, not in the repo; its first 25,272 lines are in `data/audit_sources/survey/survey_pairs_first25272.txt.xz`).
 - Output: `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz` and its `-qend` table, `submission/fig/MainFigures/Fig1*`.
 - Note: the log of the window query (`$P/flank5mb/check/logs/fig1atl10c.2972807.log`) shows impg 0.3.4 (commit 8514a0f), not 0.4.1.
 

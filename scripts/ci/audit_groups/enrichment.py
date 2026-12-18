@@ -9,6 +9,7 @@ Sources (all of the final set: 38-interval CHM13 PHR BED data/chm13.phrs.final.b
   X  data/audit_sources/enrichment/ (EXACT_TERM_CONTRIBUTORS.final.tsv.gz, final_flank_names.tsv.xz, chm13.phrs.v7_37intervals.bed, MANIFEST.tsv; made by make_enrichment_sources.sh)
   scripts/cladistics/dux4_copies_per_window.tsv, d4z4_xiao2026_read_counts.tsv, compare_d4z4_xiao2026.txt, scripts/ci/telomere_length_by_end.{txt,tsv}"""
 import collections, csv, datetime, gzip, hashlib, io, json, re, statistics as st
+import openpyxl
 
 O = "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/"; X = "data/audit_sources/enrichment/"; C = "scripts/ci/"
 V7 = "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v7/"; V6 = "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/"; TR = "paper_prep/_brainstorming/chm13_copy_enrichment/TERM_REPORT.md"
@@ -59,7 +60,7 @@ def run(A):
     fact(G, "N and K of the family-collapsed test equal the MAPPING_COVERAGE and ledger counts", (fm["N_families"], fm["K_target_families"]) == (n_fam, len(fams)), fsj)
     spf_row = next(r for r in fr if r["term_id"] == "GO:0007286" and r["relation"] == "direct")
     # ---- matched duplication control ---------------------------------------------------------------------------------------------------------------------------------
-    cmp = A.tsv(csrc); ct, sd, sdp, pv = m9["SD_CTRL.midpoint"], m9["PHR_vs_SD_CTRL"], m9["PHR_vs_SD_PHR"], m9["SD_PHR.midpoint"]
+    cmp = A.tsv(csrc); sym = [r for r in cmp if r["PHR_survive_leaveout_sym"] == "1"]; ct, sd, sdp, pv = m9["SD_CTRL.midpoint"], m9["PHR_vs_SD_CTRL"], m9["PHR_vs_SD_PHR"], m9["SD_PHR.midpoint"]
     by = lambda tid, rel: next(r for r in cmp if r["term_id"] == tid and r["relation"] == rel); spe, zga = by("GO:0007286", "direct"), by("R-HSA-9819196", "direct")
     loci, cls = {}, collections.Counter()
     for r in A.tsv(SDP):
@@ -139,7 +140,7 @@ def run(A):
     need(G, P, f"Of the {n_phr} gene copies whose midpoints fall in a PHR, {n_inel} carry no GO or Reactome term and cannot enter the test at all, over half of them uncharacterized \\textttLOC loci", s9)
     need(G, P, f"The result therefore rests on the {n_elig} annotated copies", srcc)
     need(G, P, f"Those {n_elig} copies derive from only {len(fams)} gene families, and the {A.WORD[len(eight)]} that are the largest contributor to at least one enriched term ({names}) contribute {n8}", xs + " + " + m9src)
-    need(G, P, f"{ph['single_family_terms']} of the {nsup} significantly enriched terms draw every one of their copies from a single family, and removing each term's largest contributing family leaves {zero(ph['leaveout_m9_survive'])} of the {nsup} significant", m9src)
+    need(G, P, f"{ph['single_family_terms']} of the {nsup} significantly enriched terms draw every one of their copies from a single family, and removing each term's largest contributing family from the PHR copies leaves {zero(ph['leaveout_m9_survive'])} of the {nsup} significant (removing it from the genome background as well leaves {A.WORD[len(sym)]}, {sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']})", m9src)
     need(G, P, f"Counting each family once ({fm['K_target_families']} families with a PHR copy among the {fm['N_families']:,} annotated families, a family counted for a term if one of its PHR copies carries it) also leaves {zero(fm['supported'])} of the {fm['copy_supported']} significant (smallest within-collection q={float(fq['target_copies_bh_q']):.2f})", fsrc)
     need(G, P, f"we repeated the test with {len(loci)} segmental duplications away from chromosome ends, matched to the PHR duplications on identity, length and copy number, as the target", SDP)
     need(G, P, f"These control duplications carry {ct['K']} annotated copies and support {ct['supported']} terms, and only {sd['shared']} of the {sd['PHR_supported']} PHR terms are among them, {sd['shared_by_PHR_dominant_family']['SEPTIN14']} of the {sd['shared']} through SEPTIN14 copies", m9src)
@@ -192,9 +193,10 @@ def run(A):
     oa, ok = re.search(r"a=(\d+)/(\d+)", fo["supported_terms"][0]).groups(); oq = float(re.search(r"q=([\d.]+)", fo["supported_terms"][0]).group(1))
     fact(G, "the overlap rule: its term has the family counts of fo, and the any-copy rule supports no term", int(ok) == fo["K_target_families"] and fa["supported"] == 0, fsj)
     need(G, L, f"with copies assigned by any overlap {fo['supported']} of {fo['copy_supported']} terms survives ({fq['term_name']}, {oa} of {fo['K_target_families']} families, q = {oq:.3f})", fsj)
-    sym = [r for r in cmp if r["PHR_survive_leaveout_sym"] == "1"]; fact(G, "the terms that stay significant under the symmetric leave-out are as many as the summary says", len(sym) == ph["leaveout_sym_survive"], csrc)
+    fact(G, "the terms that stay significant under the symmetric leave-out are as many as the summary says", len(sym) == ph["leaveout_sym_survive"], csrc)
     need(G, P, f"keep the genome background unchanged, {zero(ph['leaveout_m9_survive'])} of the {nsup} terms stays significant. When we remove that family from the background as well, {A.WORD[len(sym)]} term does ({sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']})", m9src)
-    need(G, L, f"When we instead remove only each term's largest contributing family, {zero(ph['leaveout_m9_survive'])} of the {nsup} terms stays significant either", m9src)
+    need(G, L, f"When we instead remove only each term's largest contributing family from the PHR copies, {zero(ph['leaveout_m9_survive'])} of the {nsup} terms stays significant either.", m9src)
+    need(G, L, f"When we remove that family from the background as well, {A.WORD[len(sym)]} term does ({sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']}), and the Methods give both rules.", m9src)
     need(G, L, f"on {len(loci)} CHM13 segmental-duplication loci away from chromosome ends ({cls['interstitial']} interstitial, {cls['peri']} pericentromeric, {sd_mb:.1f} Mb)", SDP)
     need(G, L, f"These control duplications carry {ct['K']} annotated copies from {ct['target_families']} families and support {ct['supported']} terms, and only {sd['shared']} of the {sd['PHR_supported']} PHR terms are among them, {sd['shared_by_PHR_dominant_family']['SEPTIN14']} of the {sd['shared']} through SEPTIN14 copies", m9src)
     need(G, L, f"SEPTIN14 copies in the control duplications carry spermatid development too (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q = {float(spe['SD_CTRL_bh_q']):.3f}, not significant after the global Holm correction)", csrc)
@@ -221,4 +223,9 @@ def run(A):
     need(G, L, f"In CHM13, {zga['PHR_a']} of the {zga['PHR_K']} annotated PHR copies carry zygotic genome activation", csrc)
     need(G, L, f"The term stays significant after the global Holm correction down to {thr} copies (fold {zl(thr, 1)}, Holm {float(zl(thr, 2)):.3f}) and fails at {thr - 1} (Holm {float(zl(thr - 1, 2)):.3f})", zs)
     need(G, L, f"All {len(both)} haplotypes with both 4q and 10q assembled carry at least {dmin} DUX4 copies at the two ends together (median {st.median(both):.0f}, maximum {max(both)})", zs)
+    need(G, L, f"In CHM13, {dux_chr['chr4'] + dux_chr['chr10']} of the {int(chm['chr4_qarm']) + int(chm['chr10_qarm'])} copies at these two ends lie inside the PHRs", DUX + " + " + xs)
+    rows = list(openpyxl.load_workbook(io.BytesIO((A.ROOT / "submission/source_data/Source_Data_ED2.xlsx").read_bytes()), read_only=True)["ED2"].iter_rows(values_only=True))
+    srow = [r for r in rows if r[0] == "SEPTIN14_SEPTIN_CYTOKINESIS"]; ends = rows[0][3:]; nrow = sum(v for v in srow[0][3:] if isinstance(v, (int, float)))
+    fact(G, "the SEPTIN14 row of ED2 has one copy more than the SEPTIN14-term copies, at 20q", len(srow) == 1 and nrow == spa + 1 and srow[0][3 + list(ends).index("20q")] == 2, "submission/source_data/Source_Data_ED2.xlsx + " + csrc)
+    need(G, P, f"so the row holds {nrow} copies and the Results count the {spa} copies that carry these terms", "submission/source_data/Source_Data_ED2.xlsx + " + csrc)
     need(G, L, f"with a fold enrichment that follows the array length ({zl(dmin, 1)} at {dmin} copies, {zl(dmed, 1)} at {dmed}, {zl(len(dux), 1)} for CHM13's {len(dux)} PHR copies)", zs)

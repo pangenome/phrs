@@ -161,7 +161,7 @@ def run(A):
     r6 = {a: st.median(x[2] for x in b if x[0] >= 6 and x[2] is not None) for a, b in cv.items() if not a.startswith("chrY") and any(x[0] >= 6 and x[2] is not None for x in b)}
     pm = mannwhitneyu([v for a, v in r6.items() if a in tip], [v for a, v in r6.items() if a not in tip], alternative="two-sided").pvalue
     A.fact(G, "the tip-gene test recomputed from the curves equals the stored final result", f"{pm:.3f}" == A.grab("scripts/ci/terra_tip_summary.tsv", r"^tipgene_mwu\tfinal\t.*\tp\t([\d.]+)\t", str), "scripts/ci/terra_tip_summary.tsv")
-    need(G, P, f"within {tk} kb of its tract, most often a DDX11L pseudogene ({ddx} of {len(tg)} genes), has no bearing on how homogenized that arm is (p = {pm:.2f})", "scripts/ci/terra_tip_tss.tsv + " + csrc)
+    need(G, P, f"within {tk} kb of its tract, most often a DDX11L pseudogene ({ddx} of {len(tg)} genes), is not associated with how homogenized that arm is (p = {pm:.2f})", "scripts/ci/terra_tip_tss.tsv + " + csrc)
     tl = {r["arm"]: r for r in A.tsv(DS + "final33_telomere_length_by_end.tsv")}; tsrc3 = DS + "final33_telomere_length_by_end.tsv"
     kar = sorted((a for a in tl if a not in ACRO and not a.startswith(("chrX", "chrY"))), key=lambda a: int(tl[a]["median_telomere_bp"])); rank = {a: i + 1 for i, a in enumerate(kar)}
     txt = DS + "final33_telomere_length_by_end.txt"; A.fact(G, "the ranks recomputed from the table equal those printed by the telomere script", all(rank[a] == int(k) for a, k in re.findall(r"(chr\w+) (\d+)(?:,|$)", A.grab(txt, r"^(ranks among .*)$").split(": ")[1])), txt)
