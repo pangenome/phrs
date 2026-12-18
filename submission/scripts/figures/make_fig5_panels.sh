@@ -75,5 +75,7 @@ gen PAN027pat_vs_PAN011_joint "SELF.p (PAN027 paternal)" "DAD.h1 (PAN011)" "DAD.
 # the panel letter C that paper.tex puts at the top left
 # FIG5_CALLOUT_AT: the PAR1 label sits in the free area above chr10-12 with a leader to the run (above PAR1 it overlapped the
 # grey chrX ribbons, 2026-12-17)
-CROP_X0=0 CROP_W=3600 ONLY_CATEGORIES="PAR_XY" FIG5_CALLOUT_AT="2650,185,end" gen PAN027pat_vs_PAN011_joint "PAN027 paternal|(mother)" "PAN011|hap 1 (grandfather)" "PAN011|hap 2 (grandfather)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_corrected_v11_}"
+# FIG5_PT_PER_UNIT: text in pt on the page (paper.tex includes the panel at the 338.59 pt text width over 3600 units): track labels on
+# three lines at 6 pt, chromosome numbers at 5 pt (2026-12-18); CROP_Y0 0 and CROP_H 690 keep the raised numbers and the third label line
+CROP_X0=0 CROP_W=3600 CROP_Y0=0 CROP_H=690 FIG5_PT_PER_UNIT=0.0940522 ONLY_CATEGORIES="PAR_XY" FIG5_CALLOUT_AT="2650,185,end" gen PAN027pat_vs_PAN011_joint "PAN027|paternal|(mother)" "PAN011|hap 1|(grandfather)" "PAN011|hap 2|(grandfather)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_corrected_v11_}"
 echo "done: $OUT/Fig5C_paternal.{pdf,png} $OUT/ED7C_paternal_corrected.{pdf,png}"
