@@ -63,66 +63,46 @@ draw_meiosis <- function() {
   else { imgW <- pasp / asp; xb <- (1 - imgW) / 2; rasterImage(img, xb, 0, xb + imgW, 1) }
 }
 
-# extra left and right margins (inches) of the right column: its plot frame then spans the same
-# page width as the Fig. 3b matrix square (frame 967-1557 px against square 976-1433 px at 300 dpi before).
-right_shift <- c(0, 0.073, 0, 1.011)
+# Drawn at print size (1 pt in the PDF = 1 pt on the page) with fig_style.R. Left: the scatter of
+# Fig. 3a (st_logscatter, same size). Right: the per-stage rho, its frame as wide as the scatter
+# square, so the Fig. 3b matrix square sits above it; below it the four-stage scheme.
+source(file.path(script_dir, "fig_style.R"))
+G <- st_logscatter_geom()
+RY <- c("0.7", "0.2")                                     # widest y labels of the stage panel
+RG <- local({ pdf(NULL, width = 7, height = 7); par(cex = 0.83, family = "sans"); st_scale(1)
+              m <- st_mar(RY, "0"); dev.off(); m })
+WR <- (RG[2] + RG[4]) * G$lu + ST_Q                       # right column width (inches)
+HR <- 0.62 * G$h                                          # stage panel height, scheme below
 
 draw <- function() {
-  layout(matrix(c(1, 1, 2, 3), nrow = 2), widths = c(0.9, 1.1), heights = c(1.7, 1))
-  par(mar = c(5.6, 5.8, 1.4, 1.0), mgp = c(3.6, 1.0, 0), family = "sans", pty = "s")
+  layout(matrix(c(1, 1, 2, 3), nrow = 2), widths = c(G$w, WR), heights = c(HR, G$h - HR))
+  par(cex = 0.83, family = "sans"); st_scale(1)
+  par(mar = G$mar, pty = "s")
+  st_logscatter(d$jaccard, d$hic_contact_norm, "#1f77b4",
+                "PHR-pair Jaccard similarity", "Zygotene 3D contact frequency", rho)
 
-  # left: all-points zygotene scatter (no title; inset stats bottom-right as in 4a)
-  x <- d$jaccard; y <- d$hic_contact_norm
-  pos <- y[y > 0]; floor_y <- if (length(pos)) min(pos) / 2 else 1e-9
-  y_plot <- pmax(y, floor_y)
-  plot(x, y_plot, log = "y", pch = 21, xlim = c(0, 1),
-       bg = adjustcolor("#1f77b4", alpha.f = 0.22),
-       col = adjustcolor("#1f1f1f", alpha.f = 0.12), lwd = 0.25, cex = 0.6,
-       xlab = "PHR-pair Jaccard similarity",
-       ylab = "Zygotene 3D contact frequency",
-       main = "", cex.lab = 1.92, cex.axis = 1.68)
-  grid(col = "#e6e6e6", lwd = 0.7)
-  if (length(unique(x)) > 2) {
-    fit <- lm(log10(y_plot) ~ x)
-    xs <- seq(min(x), max(x), length.out = 100)
-    lines(xs, 10 ^ predict(fit, data.frame(x = xs)), col = "#111111", lwd = 1.35)
-  }
-  legend("bottomright", inset = c(0.02, 0.04), bty = "n", cex = 1.6,
-         text.col = "#222222",
-         legend = c(sprintf("n = %s PHR pairs", format(n, big.mark = ",")),
-                    sprintf("Spearman rho = %s",
-                            fmt_rho(rho))))
-  legend("topleft", legend = "y axis: log scale; 0 shown at floor", bty = "n",
-         cex = 1.45, text.col = "black", text.font = 3, inset = c(-0.04, -0.01))
+  # top-right: per-stage rho
+  par(mar = RG, pty = "m")
+  plot(seq_len(nrow(stages)), stages$rho, type = "n", axes = FALSE, xlab = "", ylab = "",
+       xlim = c(0.68, nrow(stages) + 0.32), ylim = c(0.13, 0.72))
+  lines(seq_len(nrow(stages)), stages$rho, lwd = 1, col = "#111111")
+  points(seq_len(nrow(stages)), stages$rho, pch = 21, bg = "#1f77b4", col = "#111111", cex = st_cex(7))
+  box(lwd = 0.75)
+  st_axes(seq_len(nrow(stages)), seq(0.2, 0.7, 0.1), "Meiotic prophase stage", "Spearman rho",
+          xlabels = unname(stage_keys[levels(stages$stage)]), ylabels = format(seq(0.2, 0.7, 0.1)),
+          ylabels_w = RY)
+  text(seq_len(nrow(stages)) + c(-0.14, 0, 0, 0), stages$rho + c(0.06, 0.06, 0.06, -0.065),
+       sprintf("%.3f", stages$rho), cex = st_cex(ST[["text"]]), xpd = NA)
 
-  # top-right: per-stage trajectory (half height, full x axis restored)
-  par(mar = c(4.8, 5.8, 1.2, 1.0), pty = "m")
-  par(mai = par("mai") + right_shift)   # right column as wide as the Fig. 3b square
-  yl <- range(stages$rho)
-  plot(seq_len(nrow(stages)), stages$rho, type = "b", pch = 21,
-       bg = "#1f77b4",
-       col = "#111111", lwd = 1.4, cex = 2.1, xaxt = "n", yaxt = "n",
-       xlim = c(0.55, nrow(stages) + 0.45),
-       ylim = c(yl[1] - 0.11, yl[2] + 0.10),
-       xlab = "Meiotic prophase stage", ylab = "Spearman rho",
-       main = "", cex.lab = 1.92, cex.axis = 1.68)
-  axis(2, at = seq(0.2, 0.7, 0.1), las = 1, cex.axis = 1.68)
-  axis(1, at = seq_len(nrow(stages)), labels = FALSE)
-  mtext(unname(stage_keys[levels(stages$stage)]), side = 1,
-        at = seq_len(nrow(stages)), line = 0.9, cex = 1.05)
-  text(seq_len(nrow(stages)) + c(-0.14, 0, 0, 0), stages$rho + c(0.068, 0.068, 0.068, -0.075),
-       sprintf("%.3f", stages$rho), cex = 1.5, xpd = NA)
-
-  # bottom-right: four-stage meiotic scheme, embedded under the trajectory
-  par(mar = c(0.5, 2.2, 0.4, 1.2))
-  par(mai = par("mai") + right_shift)
+  # bottom-right: four-stage meiotic scheme, as wide as the stage frame
+  par(mar = c(0, RG[2], 0.2, RG[4]))
   draw_meiosis()
 }
 
-png(file.path(out_dir, "Fig3c_mouse_zygotene.png"),
-    width = 1950, height = 900, res = 180, type = "cairo"); draw(); dev.off()
-pdf(file.path(out_dir, "Fig3c_mouse_zygotene.pdf"),
-    width = 10.83, height = 5.0); draw(); dev.off()
+png(file.path(out_dir, "Fig3c_mouse_zygotene.png"), width = round((G$w + WR) * 600),
+    height = round(G$h * 600), res = 600, type = "cairo"); draw(); dev.off()
+pdf(file.path(out_dir, "Fig3c_mouse_zygotene.pdf"), width = G$w + WR, height = G$h); draw(); dev.off()
+cat(sprintf("device %.3f x %.3f in\n", G$w + WR, G$h))
 
 cat(sprintf("mouse zygotene  n=%d  descriptive pointwise rho=%s\n", n, fmt_rho(rho)))
 cat("wrote ", file.path(out_dir, "Fig3c_mouse_zygotene.{png,pdf}"), "\n", sep = "")

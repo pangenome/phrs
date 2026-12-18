@@ -46,52 +46,20 @@ items <- lapply(sources, function(src) {
        rho = unname(ct$estimate), p = ct$p.value)
 })
 
-plot_one <- function(it) {
-  x <- it$d$jaccard; y <- it$d$hic_contact_norm
-  pos <- y[y > 0]; floor_y <- if (length(pos)) min(pos) / 2 else 1e-12
-  y_plot <- pmax(y, floor_y)
-  plot(x, y_plot, log = "y", pch = 21,
-       bg = adjustcolor(it$src$color, alpha.f = 0.22),
-       col = adjustcolor("#1f1f1f", alpha.f = 0.12),
-       lwd = 0.25, cex = 0.55, xaxs = "i", xlim = c(0, 1), xaxt = "n", yaxt = "n",
-       xlab = "", ylab = "",
-       main = "",
-       cex.lab = 1.56, cex.axis = 1.45)
-  grid(col = "#e6e6e6", lwd = 0.7)
-  axis(1, at = c(0, 0.2, 0.4, 0.6, 0.8, 1.0), cex.axis = 1.45)
-  yd <- seq(ceiling(par("usr")[3]), floor(par("usr")[4]))
-  axis(2, at = 10^yd, las = 1, cex.axis = 1.45,
-       labels = vapply(yd, function(d)
-                       if (d >= 0) formatC(10^d, format = "d")
-                       else if (d >= -3) formatC(10^d, format = "f", digits = -d)
-                       else sprintf("1e%03d", d), ""))
-  if (length(unique(x)) > 2) {
-    fit <- lm(log10(y_plot) ~ x)
-    xs <- seq(min(x), max(x), length.out = 100)
-    lines(xs, 10 ^ predict(fit, data.frame(x = xs)), col = "#111111", lwd = 1.35)
-  }
-  legend("bottomright", inset = c(0.01, 0.09), bty = "n", cex = 1.08,
-         text.col = "#222222",
-         legend = c(sprintf("n = %s PHR pairs", format(it$n, big.mark = ",")),
-                    sprintf("Spearman rho = %s",
-                            fmt_rho(it$rho))))
-  legend("topleft", legend = "y axis: log scale; 0 shown at floor", bty = "n",
-         cex = 0.95, text.col = "black", text.font = 3, inset = c(-0.05, -0.015))
-}
-
+# Drawn at print size (1 pt in the PDF = 1 pt on the page, so paper.tex includes it unscaled)
+# with st_logscatter() of fig_style.R, the same function as the left panel of Fig. 3c.
+source(file.path(script_dir, "fig_style.R"))
+G <- st_logscatter_geom()
 draw <- function() {
-  par(mfrow = c(1, 1), oma = c(2.6, 2.0, 0.2, 0.2),
-      mar = c(2.7, 4.0, 0.8, 0.7), mgp = c(2.4, 0.7, 0), family = "sans")
-  invisible(lapply(items, plot_one))
-  mtext("PHR-pair Jaccard similarity", side = 1, outer = TRUE,
-        line = 0.8, cex = 1.7)
-  mtext("3D contact frequency", side = 2, outer = TRUE, line = 0.6, cex = 1.7)
+  par(cex = 0.83, family = "sans", mar = G$mar, pty = "s"); st_scale(1)
+  it <- items[[1]]
+  st_logscatter(it$d$jaccard, it$d$hic_contact_norm, it$src$color,
+                "PHR-pair Jaccard similarity", "3D contact frequency", it$rho, legend_inset = c(0.02, 0.09))
 }
-
 png(file.path(out_dir, "Fig3a_human_scatter.png"),
-    width = 1120, height = 1094, res = 200, type = "cairo"); draw(); dev.off()
-pdf(file.path(out_dir, "Fig3a_human_scatter.pdf"),
-    width = 5.6, height = 5.47); draw(); dev.off()
+    width = round(G$w * 600), height = round(G$h * 600), res = 600, type = "cairo"); draw(); dev.off()
+pdf(file.path(out_dir, "Fig3a_human_scatter.pdf"), width = G$w, height = G$h); draw(); dev.off()
+cat(sprintf("device %.3f x %.3f in, mar %s\n", G$w, G$h, paste(round(G$mar, 2), collapse = " ")))
 
 for (it in items)
   cat(sprintf("%-20s n=%d  descriptive pointwise rho=%s\n",
