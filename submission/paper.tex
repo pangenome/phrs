@@ -189,7 +189,7 @@ the implicit alignment graph used for the survey, which follows sampled
 alignments on demand, this graph materializes the aligned sequence structure:
 shared sequence is represented by graph nodes and each PHR by a path through
 those nodes. Its main connected component contains 15,191 of the sequences
-(97.1\%) and is too tangled to interpret node by node. Of the other 450, 416 Xp and Yp PHRs form a second
+(97.1\%) and is too tangled to interpret node by node (Fig.~\ref{fig:fig2}a). Of the other 450, 416 Xp and Yp PHRs form a second
 component, 27 acrocentric short-arm PHRs a third and seven 7q PHRs one component each.
 We therefore measured pangenome similarity between chromosome ends as the Jaccard overlap of the graph nodes each traverses, and reduced the result to an arm-level similarity matrix (Methods).
 The matrix is structured: locally dense blocks of high similarity are
@@ -315,13 +315,13 @@ or whether they were amplified in place cannot be decided from presence alone.
 Duplications are more often stratified between human populations than deletions \cite{cnv_sudmant2015global}.
 If the exchange compartment were a distinct population-genetic entity, cross-arm sequence
 sharing should show population differentiation unlike the rest of the genome. It does not.
-% FINAL SET: F_ST from /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/freq754_231x.* (231 individuals, HG00272 and CHM13 excluded at input; baseline fst/genomewide_hprcv2.tsv, scripts/popgen/genomewide_fst_hprcv2.py) (scripts/popgen/cross_arm_affinity.py, fst_from_affinity.py, labels data/hprcv2.sample_superpopulation.tsv); PAR1 note response/notes/popgen_final_set_chrXp.md
+% FINAL SET: F_ST from /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst_hudson/freq754_231x.* (231 individuals, HG00272 and CHM13 excluded at input; baseline fst_hudson/genomewide_hprcv2.tsv, scripts/popgen/genomewide_fst_hprcv2.py) (scripts/popgen/cross_arm_affinity.py, fst_from_affinity.py, labels data/hprcv2.sample_superpopulation.tsv); PAR1 note response/notes/popgen_final_set_chrXp.md
 Hudson fixation index ($F_{ST}$) between African (AFR) and each non-African superpopulation (admixed American, AMR; East Asian, EAS; European, EUR; South Asian, SAS) computed on the
-community-restricted arms gives 0.10--0.13 (block-jackknife 95\% confidence interval, CI, $-0.03$ to $+0.28$ across five
+community-restricted arms gives 0.12--0.16 (block-jackknife 95\% confidence interval, CI, $-0.05$ to $+0.29$ across five
 arm/community blocks), against genome-wide values of 0.11--0.15 that we computed with the same
 estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals (ratios
-0.90--1.15; AFR--EAS +0.134 versus +0.148; AFR--EUR +0.127 versus +0.124). Within non-Africa the
-values are $-0.004$ to $+0.04$, against 0.03--0.10 genome-wide. Subtelomeric sharing therefore carries the continental structure
+0.97--1.27; AFR--EAS +0.155 versus +0.148; AFR--EUR +0.120 versus +0.124). Within non-Africa the
+values are $+0.01$ to $+0.03$, against 0.03--0.10 genome-wide. Subtelomeric sharing therefore carries the continental structure
 expected for these populations rather than a subtelomere-specific signature: the compartment is
 population-stratified like the rest of the genome, and exchange has not homogenized it across
 populations. All five superpopulations carry PHRs on the same 41 arms, with the same median PHR
@@ -330,17 +330,17 @@ community holds the same share of the PHRs of every superpopulation within 1.2 p
 (Supplementary Table~3).
 
 The aggregate conceals how uneven that is. Across the five arm/community blocks the AFR-versus-
-non-African values span $+0.03$ to $+0.23$ (s.d.\ 0.09 over 20 arm $\times$ pair estimates):
-some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C6/chr19q $+0.07$), and others are
-as differentiated as any autosomal region (C8/chr16q $+0.23$, C5/chr6p $+0.18$). The AFR--EUR and
-AFR--SAS values lie above the genome-wide value and AFR--AMR and AFR--EAS below it, but every AFR jackknife interval
-includes the genome-wide value, so we do not read these as differences. Within non-Africa, AMR--EAS and EAS--SAS
-lie below their genome-wide values, and no pair has an interval above its genome-wide value (AMR--EUR $+0.04$, interval $-0.04$ to $+0.13$, against $+0.03$). The two PAR1 blocks
+non-African values span $+0.03$ to $+0.31$ (s.d.\ 0.12 over 20 arm $\times$ pair estimates):
+some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C6/chr19q $+0.04$), and others are
+as differentiated as any autosomal region (C5/chr6p $+0.31$, C1/chr4q $+0.18$). The AFR--AMR, AFR--EAS and
+AFR--SAS values lie above the genome-wide value and AFR--EUR below it, but every AFR jackknife interval
+includes the genome-wide value, so we do not read these as differences. Within non-Africa, all six values
+lie below their genome-wide values, only the EAS--EUR interval excludes it ($+0.02$, interval $-0.03$ to $+0.07$, against $+0.10$), and no pair has an interval above its genome-wide value. The two PAR1 blocks
 (C15/chrXp and C15/chrYp) do not enter the test: Xp and Yp carry the same sequence, so the
 cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
 does not separate them. Blocks whose arm is more distant from the rest of its community tend to be
 more differentiated (block means of within-community Jaccard distance against AFR-vs-non-African
-$F_{ST}$, $r = +0.86$, five blocks, $p = 0.06$), a trend we do not interpret on five blocks.
+$F_{ST}$, $r = +0.75$, five blocks, $p = 0.14$), a trend we do not interpret on five blocks.
 
 \subsection*{Subtelomere similarity mirrors physical proximity}
 
@@ -858,7 +858,7 @@ pairs, representing 11.6\% of the 217,156 (466 squared) possible ordered pairs.
 We set this sample size using the Erd\H{o}s--R\'{e}nyi random-graph model.
 Under that model the network of 466 sequences is connected with near-certainty
 (probability above 99.99\%) once about 3.5\% of the possible pairs are drawn. We sampled more than
-this so that queries need few transitive hops, not only a connected network. Because alignment is symmetric, sampling 11.6\% of the ordered pairs connects about 22\% of the unordered sequence pairs, which exceeds the model's diameter-two threshold for this graph (the square root of twice the natural logarithm of 466 divided by 466, about 16\%). Any two sequences are therefore expected to be linked through at most one intermediate. We indexed the resulting pairwise alignments with IMPG v0.3.4 (commit 8514a0f). For Fig.~\ref{fig:fig1}a, we queried the implicit pangenome graph in
+this so that queries need few transitive hops, not only a connected network. Because alignment is symmetric, sampling 11.6\% of the ordered pairs connects about 22\% of the unordered sequence pairs, which exceeds the model's diameter-two threshold for this graph (the square root of the ratio of twice the natural logarithm of 466 to 466, about 16\%). Any two sequences are therefore expected to be linked through at most one intermediate. We indexed the resulting pairwise alignments with IMPG v0.3.4 (commit 8514a0f). For Fig.~\ref{fig:fig1}a, we queried the implicit pangenome graph in
 non-overlapping 100 kb windows spanning CHM13, following at most five transitive
 alignment hops at a minimum estimated identity of 98\%, continuing a transitive hop only from an
 alignment of at least 10\,kb and keeping sequences reached over at least 3\,kb, and summarized for each
@@ -935,7 +935,7 @@ internal gaps of 5--15\,kb, and 41 PHRs begin with 5 or 10\,kb that failed next 
 This defined 15,641 PHRs from the 18,794 retained flanks (83.2\%).
 The arm-level result does not depend on the stopping rule or on the scan length. Stopping after one,
 two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, and limiting the inward scan to
-25--400\,kb gives 15,641, all on the same 41 arms. Repeating the alignment and the call on the 5\,Mb next to each telomere (the whole contig for 498 shorter ends) leaves the PHR length within the first 500\,kb unchanged for 18,161 of the 18,794 flanks (96.6\%), on the same 41 arms, and carries PHRs past 500\,kb only on the acrocentric short arms, on Xp and Yp and on three other ends (1p, 4q and Xq), which stop by 615\,kb. Among the flanks whose length changes, the 101 Yq PHRs grow from 330--335\,kb, the extent of PAR2, to 425--440\,kb, because the satellite next to PAR2 (beta satellite, human satellite 3 (HSat3) and a composite satellite in the CHM13 annotation \cite{Nurk2022}) matches sequence that the acrocentric short arms carry 2--5\,Mb from their telomere, outside their 500\,kb flanks. Requiring 3, 6 or 15 chromosomes per window instead
+25--400\,kb gives 15,641, all on the same 41 arms. Repeating the alignment and the call on the 5\,Mb next to each telomere (the whole contig for 498 shorter ends) leaves the PHR length within the first 500\,kb unchanged for 18,161 of the 18,794 flanks (96.6\%), on the same 41 arms, and carries PHRs past 500\,kb only on the acrocentric short arms, on Xp and Yp and on three other arms (1p, 4q and Xq), which stop by 615\,kb. Among the flanks whose length changes, the 101 Yq PHRs grow from 330--335\,kb, the extent of PAR2, to 425--440\,kb, because the satellite next to PAR2 (beta satellite, human satellite 3 (HSat3) and a composite satellite in the CHM13 annotation \cite{Nurk2022}) matches sequence that the acrocentric short arms carry 2--5\,Mb from their telomere, outside their 500\,kb flanks. Requiring 3, 6 or 15 chromosomes per window instead
 of 2 leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs). On the 18,794 flanks of the final set,
 raising the identity from 95\% to 97\% or 99\% gives 15,613 and 13,824 PHRs (15,641 at 95\%) on 41 and
 40 arms, the 99\% call losing the 445 PHRs of 7q. Requiring 10 alignments per chromosome instead of 5
@@ -1204,8 +1204,7 @@ detectable without alignments at all. We sketched the 18,794 telomere-anchored 5
 supplied as sequence, so that the reference k-mer set is complete rather than sketched. The screen reports
 the fraction of a flank's sampled k-mers present in each chromosome. A flank's own chromosome accounts for
 a median 0.972 of its k-mers and its best other chromosome for 0.206, and only 4.3\% of flanks match
-another chromosome better than their own. The most shared ends are the obligate ones (chrYp 0.943,
-chr13p 0.916, chr22p 0.912, chr15p 0.904, chr14p 0.892, chr21p 0.881, chrYq 0.752) followed by chr3q at 0.461, and the
+another chromosome better than their own. The most shared ends are chrYp (0.943), the acrocentric short arms (chr13p 0.916, chr22p 0.912, chr15p 0.904, chr14p 0.892, chr21p 0.881) and chrYq (0.752), followed by chr3q at 0.461, and the
 seven arms on which the alignment caller found no sharing rank low on the same list: chr3p last of 48,
 then chr14q, chr11q, chr2p, chr18q and chr5p at ranks 41 to 47, and chr8q at rank 31. Grouping the arms by \texttt{mash} distance alone
 recovers the sequence communities: all ten closest arm pairs are within-community, and within-community
@@ -1315,9 +1314,9 @@ Because the default \texttt{cooler balance} filter masks low-coverage bins, whic
 
 \subsection*{Population differentiation}
 
-Hudson $F_{ST}$ was computed per arm and per superpopulation pair from the same allele
+Hudson $F_{ST}$ \cite{subtel_popgen_bhatia2013} was computed per arm and per superpopulation pair from the same allele
 frequencies used for the community analyses, restricted to the five arm/community blocks that
-carry the signal, and summarized per pair with a block jackknife over arms (5 blocks) giving a
+carry the signal, and summarized per pair as the mean of the five block values, with a block jackknife over arms (5 blocks) giving a
 95\% interval. We used the 231 individuals present in the HPRCv2 graph (HG00272 was held out of
 the graph by the HPRC) and excluded HG00272 and CHM13 from the subtelomeric analysis at input, so
 that both sides of the comparison use the same individuals. For the genome-wide baseline we took
@@ -1326,9 +1325,8 @@ least two called haplotypes per superpopulation that are polymorphic in the 231 
 counted alleles per haplotype per superpopulation, and computed Hudson $F_{ST}$ as the ratio of
 averages \cite{subtel_popgen_bhatia2013}, with a delete-one-block jackknife over 582 blocks of
 5 Mb for the 95\% interval (\texttt{scripts/popgen/genomewide\_fst\_hprcv2.py}). The same
-comparison with the genome-wide values computed by the subtelomeric formula (total heterozygosity minus mean within-population heterozygosity, divided by total heterozygosity) gives
-the same result: every AFR pair and all non-African pairs except AMR--EAS include the genome-wide
-value. We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
+comparison with both sides computed without the sample-size correction of the Hudson estimator (total heterozygosity minus mean within-population heterozygosity, divided by total heterozygosity) gives
+the same result: the interval of every AFR pair includes the genome-wide value (ratios 1.14--1.36), and so do those of all non-African pairs except AMR--EAS. We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
 r2 provides local-ancestry calls (point cloud local ancestry inference, PCLAI) that are released in assembly, CHM13 and GRCh38
 coordinates. They contain no call on the X, Y and acrocentric short-arm flanks (1,600 of the 18,794
 flanks), and the 127 flanks of CHM13 and HG00272, which have no PCLAI release, do not enter. On the other 39 arms they cover a median of 89\% of the 500\,kb flank (per-arm medians from 41\% on 17p
@@ -1398,7 +1396,7 @@ total we made 63,394 changes. We used data of relatives to decide 7,328 of them,
 lengths, and to leave 133 further sites unchanged.
 The Merqury quality value rose in all eight haplotypes (56.82--60.82 in v1.3.1, 57.22--60.93 in
 v1.3.2) and the error k-mers fell from 752,530 to 640,519. One script rebuilds each corrected assembly
-from the released one.
+from the released one, the read alignments, the variant calls and the accepted reassembled regions.
 
 For each transmission (Extended Data Fig.~\ref{fig:ed6}c for the transmission from PAN011 to PAN027) we aligned one child haplotype
 (the query) against the combined two-haplotype assembly of the transmitting
@@ -1524,9 +1522,9 @@ meiotic Hi-C is Gene Expression Omnibus (GEO) GSE155638 (runs SRR12376885--SRR12
 The B6 and CAST T2T assemblies are in ENA BioProject PRJEB47108 (GCA\_964188535
 and GCA\_964188545) \cite{Francis2025}, and the WashU three-generation T2T
 pedigree assemblies are at \url{https://github.com/biomonika/washu-pedigree}
-\cite{Cechova2025}. Every change we made to
-them is a record of a VCF file per haplotype on the released coordinates (release v1.3.2, 63,394
-changes, shared with the authors of the pedigree assemblies, in \texttt{data/pedigree\_v1.3.2} of the code repository), and the scripts that make the corrected
+\cite{Cechova2025}. The changes we made to
+them are in one VCF file per haplotype on the released coordinates, in \texttt{data/pedigree\_v1.3.2} of the code repository (release v1.3.2, 63,394
+changes in 71,393 records, shared with the authors of the pedigree assemblies), and the scripts that make the corrected
 assemblies from the released ones and the reads (\texttt{run\_v132.sh}) and write the VCF, chain and
 change tables (\texttt{make\_v132\_package.sh}) are in \texttt{scripts/pedigree/fig5\_v131\_check} of the
 code repository.

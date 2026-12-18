@@ -67,7 +67,7 @@ for lo, hi in bins:
         mx.append((lo + hi) / 2); my.append(st.median(vals))
 axA.plot(mx, my, color="black", lw=1.6, zorder=6, label="cohort median over arms")
 axA.axvspan(0, MASK, facecolor="#d9d9d9", hatch="///", edgecolor="#999999", lw=0, alpha=0.55, zorder=0)  # facecolor, not color: color= overrode edgecolor and hid the hatch
-axA.set_xscale("log"); axA.set_yscale("log"); axA.set_ylim(0.5, 60)
+axA.set_xscale("log"); axA.set_yscale("log"); axA.set_ylim(0.35, 60)  # as Fig. 4c
 axA.set_xlim(left=1)  # x axis from 1 kb so the masked 0-6 kb zone (hatched) is visible on the log axis
 plain(axA.xaxis, axA.yaxis)
 axA.set_xlabel("distance from telomere (kb)"); axA.set_ylabel("paralog / allelic ratio")
@@ -90,7 +90,7 @@ for c, col in TIERS.items():
             bx.append((lo + hi) / 2); by.append(st.median(vals))
     axB.plot(bx, by, color=col, lw=1.0, zorder=5, label=LAB[c])
 axB.axvspan(0, MASK, facecolor="#d9d9d9", hatch="///", edgecolor="#999999", lw=0, alpha=0.55, zorder=0)  # facecolor, not color: color= overrode edgecolor and hid the hatch
-axB.set_xscale("log"); axB.set_yscale("log"); axB.set_ylim(0.5, 60)
+axB.set_xscale("log"); axB.set_yscale("log"); axB.set_ylim(0.35, 60)  # 0.35: the C14 median dips to 0.39
 axB.set_xlim(left=1)
 plain(axB.xaxis, axB.yaxis)
 axB.set_xlabel("distance from telomere (kb)"); axB.set_ylabel("paralog / allelic ratio")

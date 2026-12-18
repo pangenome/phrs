@@ -22,7 +22,7 @@ Andrea Guarracino and Erik Garrison, on behalf of the authors
 We redid the PHR call on a final flank set (see Referee #1, major point 8).
 We excluded 33 chromosome ends with assembly errors at the telomere join (in 30 of them no Oxford Nanopore Technologies, ONT, read crosses the join).
 We also reran wfmash with `-F 0.01` on all targets, because the default minimizer frequency filter dropped the DXYS20 array on Xp.
-Items we have not yet written into the manuscript carry [TODO].
+Items that the authors still have to supply carry [TODO].
 Figure numbers in our responses refer to the revised manuscript, and the quoted comments keep the submitted numbers: submitted Fig. 3 (browser views) is now Extended Data Fig. 8, Fig. 4 (contacts) is Fig. 3, Fig. 5 (pedigree) is Extended Data Fig. 6, and the new Fig. 4 shows concerted evolution.
 
 ## Summary of the main changes
@@ -83,7 +83,7 @@ We ran all three tests the referee proposed.
 *Allelic against paralogous divergence along the chromosome end.*
 Over every aligned base pair of the all-against-all alignment of the 18,794 telomere-anchored windows, we compared the divergence between copies of the same arm in different haplotypes (allelic) with the divergence between copies on different chromosomes (paralogous).
 Paralogous copies are 0.89% divergent against 0.15% for allelic copies (medians).
-The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C11, C3 and C8, 1.25 in PAR2, 6.9 to 12.3 in C12, C5, C2 and C6, and 27 in C4, a residual pairing of two arms.
+The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C3, C11 and C8, 1.25 in PAR2, 6.9 to 12.3 in C12, C5, C2 and C6, and 27 in C4, a residual pairing of two arms.
 Along the chromosome end the median ratio is 1.2 to 2.1 between 6 and 16 kb and 6.9 at 200 to 500 kb.
 A single duplication followed by independent divergence would leave the same divergence along the whole duplicated block.
 We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
@@ -235,7 +235,7 @@ All three of the referee's concerns were correct.
   - On the corrected assemblies the same tracts have positive margins, because the homolog now matches at identity 1.0000. The chr9q tract has +0.0009 (1.7th percentile) and the chr5q tracts of PAN027 +0.0013 and +0.0018 (2.3rd and 2.9th percentiles).
   - The 51 runs of the final scan have run margins from -0.273 to -0.0004 and lie at or below the 0.46th percentile of their transmission. 48 join acrocentric short arms, two are PAR1 and one joins chr22p to the interior of chr1.
   - A margin of this size does not separate an exchange from the hundreds of windows where a paralogous end matches as well as or better than the homolog. We therefore no longer call a donor from a margin.
-  - Response Figure 2 (`response/figures/Response_Fig2_identity_margins.pdf`) shows the three distributions with the candidates and the runs marked, with the margin axis cut at -0.35 (70, 33 and 19 windows lie below it). We also show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6b), and we list every run of the final scan with its mean same-chromosome and non-homologous identity (`submission/supporting_material/Fig5_pedigree_runs.tsv`).
+  - Response Figure 2 (`response/figures/Response_Fig2_identity_margins.pdf`) shows the three distributions with the candidates and the runs marked, with the margin axis cut at -0.35 (77, 36 and 23 windows lie below it). We also show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6b), and we list every run of the final scan with its mean same-chromosome and non-homologous identity (`submission/supporting_material/Fig5_pedigree_runs.tsv`).
 - A false-positive estimate from permuted parent-child pairs.
   We ran the same scan, with the same parameters, on the two permuted pairs that this family allows, the paternal haplotype of PAN027 (mother) against PAN010 (grandmother), and her maternal haplotype against PAN011 (grandfather).
   Methods now describe this control and its counts (pedigree section, "Permuted parent-child pairs").
@@ -752,11 +752,11 @@ Methods "Pedigree direct-alignment windows" (pedigree runs and Leiden communitie
 **Response.**
 We added a population-stratified analysis and a descriptive summary.
 The referee's premise is supported: duplications are more often stratified between human populations than deletions (Sudmant et al. 2015, Science 349:aab3761), so we tested whether subtelomeric sharing differs between superpopulations more than the rest of the genome does.
-Hudson F_ST between Africans (AFR) and each non-African superpopulation, computed on the community-restricted arms, is 0.10 to 0.13 (block-jackknife 95% CI -0.03 to +0.28 across five arm/community blocks), against genome-wide values of 0.11 to 0.15 that we computed with the same estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals in the HPRC v2 Minigraph-Cactus variant call format (VCF) file (ratios 0.90 to 1.15, and every AFR interval includes the genome-wide value).
-Within non-Africa the subtelomeric values are -0.004 to +0.04, against 0.03 to 0.10 genome-wide, and no pair is more differentiated than the genome (AMR-EAS and EAS-SAS are less differentiated).
+Hudson F_ST between Africans (AFR) and each non-African superpopulation, computed on the community-restricted arms, is 0.12 to 0.16 (block-jackknife 95% CI -0.05 to +0.29 across five arm/community blocks), against genome-wide values of 0.11 to 0.15 that we computed with the same estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals in the HPRC v2 Minigraph-Cactus variant call format (VCF) file (ratios 0.97 to 1.27, and every AFR interval includes the genome-wide value).
+Within non-Africa the subtelomeric values are +0.01 to +0.03, against 0.03 to 0.10 genome-wide, and no pair is more differentiated than the genome (EAS-EUR is less differentiated).
 Both sides use the same 231 individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input.
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
-Across the five blocks the AFR-versus-non-African values span +0.03 to +0.23, with a weak trend toward more differentiation on arms more distant from the rest of their community (r = +0.86 between block-mean within-community Jaccard distance and F_ST, five blocks, p = 0.06), which we do not interpret on five blocks. The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
+Across the five blocks the AFR-versus-non-African values span +0.03 to +0.31, with a weak trend toward more differentiation on arms more distant from the rest of their community (r = +0.75 between block-mean within-community Jaccard distance and F_ST, five blocks, p = 0.14), which we do not interpret on five blocks. The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
 In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table 2).
 Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs, Supplementary Table 3).
 
@@ -967,7 +967,7 @@ We tested each threshold that the stored alignments let us vary, and we repeated
 - Four consecutive failed windows.
   Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, all on the same 41 arms.
 - The 500 kb flank.
-  Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on three other ends (1p, 4q and Xq) that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
+  Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on three other arms (1p, 4q and Xq) that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
 - At least two chromosomes.
   Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs).
 - The 95% identity.
@@ -1202,7 +1202,7 @@ Repository README.
 | Ethics statement in Methods | open, to be supplied by the authors [TODO] |
 | Extended Data as .jpg, .tif or .eps | done, 8 figures as .tif in `submission/fig/ExtendedDataFigures/tif/` |
 | At most 10 Extended Data items | 8 figures and 2 tables, 10 items. The 33 excluded ends are described in Methods only, with no figure |
-| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`). `Source_Data_Fig2.xlsx` (27.6 MB) goes to the journal and Zenodo but not into git, and `make_source_data_fig2.py` rebuilds it in 75 s |
+| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`). `Source_Data_Fig2.xlsx` (25.2 MB) goes to the journal and Zenodo but not into git, and `make_source_data_fig2.py` rebuilds it in 75 s |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |
-| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (68 pages, 0 undefined references, rebuilt 2026-12-18). Rebuild with `submission/make_tracked_changes.sh` after the last text change |
+| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (69 pages, 0 undefined references, rebuilt 2026-12-18). Rebuild with `submission/make_tracked_changes.sh` after the last text change |

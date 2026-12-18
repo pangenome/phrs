@@ -6,7 +6,7 @@ Input stream (one autosome, from genomewide_fst_hprcv2.sbatch): CHROM POS then A
 counts and missing genotypes do not count. Kept: one ALT allele (AC_AFR without a comma, as AC has one value per ALT: the
 -m2 -M2 filter, applied here so the multiallelic SNV records are counted in the same pass), AN >= 2 in every superpopulation. Per site and pair, two estimators:
   hudson (Bhatia 2013 eq. 10): N = (p1-p2)^2 - p1(1-p1)/(n1-1) - p2(1-p2)/(n2-1), D = p1(1-p2) + p2(1-p1)
-  subtelo formula (fst_from_affinity.hudson, no sample-size correction): N = Ht - Hs, D = Ht
+  uncorrected (no sample-size correction, the second estimator of fst_from_affinity.py): N = Ht - Hs, D = Ht
 F_ST = sum N / sum D over sites (ratio of averages). Sums per 5 Mb CHM13 block; 95% CI from the weighted delete-one-block
 jackknife (Busing et al. 1999, weights = kept sites per block), estimate +- 1.96 SE.
 usage: genomewide_fst_hprcv2.py blocks CHROM < stream > blocks.tsv
@@ -55,21 +55,22 @@ def combine(out, subtelo, ratio_out, files):
     m = [int(r[2]) for r in rows]; log(f"{len(files)} block files, {len(rows)} blocks of {BLOCK:,} bp, {sum(m):,} sites")
     res = {}
     with open(out, "x") as o:
-        o.write("superpop_pair\thudson_fst\thudson_se\thudson_jk95_lo\thudson_jk95_hi\tsubtelo_formula_fst\tsubtelo_formula_jk95_lo\tsubtelo_formula_jk95_hi\tpublished_fst\tsites\tblocks\n")
+        o.write("superpop_pair\thudson_fst\thudson_se\thudson_jk95_lo\thudson_jk95_hi\tuncorrected_fst\tuncorrected_jk95_lo\tuncorrected_jk95_hi\tpublished_fst\tsites\tblocks\n")
         for k, (i, j) in enumerate(PAIRS):
             col = lambda t: [float(r[hdr.index(f"{SP[i]}-{SP[j]}_{t}")]) for r in rows]
             h, hse = jackknife(col("hN"), col("hD"), m); s, sse = jackknife(col("sN"), col("sD"), m)
             pair = f"{SP[i]}-{SP[j]}"; pub = PUBLISHED_FST_1000G_HGDP[(SP[i], SP[j])]; res[pair] = (h, h - 1.96 * hse, h + 1.96 * hse, s, pub)
             o.write(f"{pair}\t{h:.5f}\t{hse:.5f}\t{h - 1.96 * hse:.5f}\t{h + 1.96 * hse:.5f}\t{s:.5f}\t{s - 1.96 * sse:.5f}\t{s + 1.96 * sse:.5f}\t{pub:.3f}\t{sum(m)}\t{len(m)}\n")
-            log(f"{pair}: Hudson {h:.4f} [{h - 1.96 * hse:.4f}, {h + 1.96 * hse:.4f}], subtelo formula {s:.4f} [{s - 1.96 * sse:.4f}, {s + 1.96 * sse:.4f}], published {pub:.3f}")
+            log(f"{pair}: Hudson {h:.4f} [{h - 1.96 * hse:.4f}, {h + 1.96 * hse:.4f}], uncorrected {s:.4f} [{s - 1.96 * sse:.4f}, {s + 1.96 * sse:.4f}], published {pub:.3f}")
     L = open(subtelo).read().splitlines(); hdr = L[0].split("\t")
     with open(ratio_out, "x") as o:
-        o.write("superpop_pair\tsubtelo_fst\tjk95_lo\tjk95_hi\tgenomewide_hprcv2_hudson_fst\tratio_hprcv2\tbaseline_in_subtelo_ci\tgenomewide_hprcv2_subtelo_formula_fst\tratio_hprcv2_subtelo_formula\tsubtelo_formula_baseline_in_ci\tpublished_fst\tratio_published\tn_blocks\n")
+        o.write("superpop_pair\tsubtelo_fst\tjk95_lo\tjk95_hi\tgenomewide_hprcv2_hudson_fst\tratio_hprcv2\tbaseline_in_subtelo_ci\tsubtelo_uncorrected_fst\tuncorrected_jk95_lo\tuncorrected_jk95_hi\tgenomewide_hprcv2_uncorrected_fst\tratio_hprcv2_uncorrected\tuncorrected_baseline_in_ci\tpublished_fst\tratio_published\tn_blocks\n")
         for l in L[1:]:
             r = dict(zip(hdr, l.split("\t"))); f, lo, hi = float(r["subtelo_fst"]), float(r["jk95_lo"]), float(r["jk95_hi"]); h, _, _, s, pub = res[r["superpop_pair"]]
-            yn = lambda g: "yes" if lo <= g <= hi else "no"
-            o.write(f"{r['superpop_pair']}\t{f:+.4f}\t{lo:+.4f}\t{hi:+.4f}\t{h:.4f}\t{f / h:.3f}\t{yn(h)}\t{s:.4f}\t{f / s:.3f}\t{yn(s)}\t{pub:.3f}\t{f / pub:.3f}\t{r['n_blocks']}\n")
-            log(f"{r['superpop_pair']}: subtelo {f:+.4f} [{lo:+.4f}, {hi:+.4f}] / HPRC v2 Hudson {h:.4f} = {f / h:.3f} (in CI {yn(h)}); / subtelo formula {s:.4f} = {f / s:.3f} (in CI {yn(s)}); old published {pub:.3f} ratio {f / pub:.3f}")
+            u, ulo, uhi = float(r["uncorrected_fst"]), float(r["uncorrected_jk95_lo"]), float(r["uncorrected_jk95_hi"])
+            yn = lambda a, g, b: "yes" if a <= g <= b else "no"
+            o.write(f"{r['superpop_pair']}\t{f:+.4f}\t{lo:+.4f}\t{hi:+.4f}\t{h:.4f}\t{f / h:.3f}\t{yn(lo, h, hi)}\t{u:+.4f}\t{ulo:+.4f}\t{uhi:+.4f}\t{s:.4f}\t{u / s:.3f}\t{yn(ulo, s, uhi)}\t{pub:.3f}\t{f / pub:.3f}\t{r['n_blocks']}\n")
+            log(f"{r['superpop_pair']}: Hudson subtelo {f:+.4f} [{lo:+.4f}, {hi:+.4f}] / HPRC v2 {h:.4f} = {f / h:.3f} (in CI {yn(lo, h, hi)}); uncorrected subtelo {u:+.4f} [{ulo:+.4f}, {uhi:+.4f}] / HPRC v2 {s:.4f} = {u / s:.3f} (in CI {yn(ulo, s, uhi)}); old published {pub:.3f} ratio {f / pub:.3f}")
 
 if __name__ == "__main__":
     log("argv:", " ".join(sys.argv))

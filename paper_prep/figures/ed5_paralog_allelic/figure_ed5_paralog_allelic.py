@@ -155,7 +155,7 @@ def main():
             median_of(inter_pt) / base,
             min(r["d_sub"] for r in pairs if r["d_sub"] == r["d_sub"]) / base,
             100.0]
-    cols = [C_ALLELE, C_OUT, C_IN, C_OUT, "#2a9d8f", "#cccccc"]
+    cols = [C_ALLELE, C_IN, C_IN, C_IN, "#2a9d8f", "#cccccc"]  # orange = paralog on a different chromosome, as panel a
     bars = ax.bar(range(len(vals)), vals, color=cols, edgecolor="white")
     bars[-1].set_hatch("///")
     ax.set_yscale("log")
@@ -211,7 +211,7 @@ def main():
     axv.axhline(st.median(vals), color=C_IN, lw=1.0, zorder=2)
     axv.set_yscale("log")
     plain(axv.yaxis)
-    axv.set_xlim(-0.8, len(ends) - 0.2)
+    axv.set_xlim(-0.8, len(ends) - 0.2); axv.set_ylim(min(vals) * 0.7, max(vals) * 1.4)  # first and last dots clear of the frame
     axv.set_xticks(range(len(ends)))
     axv.set_xticklabels([f"{short(e)} ({short(bestp[e][1])})" for e in ends], rotation=90, fontsize=FS.SMALL)
     # y title longer than the 32 pt frame: top at the frame top (clear of the letter d), GAP pt left of the tick labels,
@@ -221,8 +221,8 @@ def main():
     fig.text((x0 - FS.GAP * fig.dpi / 72) / fig.bbox.width, 1 - Y3 / CH, "median divergence,\nclosest partner",
              rotation=90, ha="right", va="top", fontsize=FS.TITLE, linespacing=1.0)
     axv.set_xlabel("chromosome end (its closest partner on another chromosome)")
-    axv.text(len(ends) - 0.6, base * 1.08, "allelic %.2f%%" % (base * 100), color=C_ALLELE, ha="right")  # right end: no dots near the lines there
-    axv.text(0.2, st.median(vals) * 1.08, "median end %.2f%%" % (st.median(vals) * 100), color=C_IN)  # left end: dots stay below the line there
+    axv.text(len(ends) - 0.6, base * 1.25, "allelic %.2f%%" % (base * 100), color=C_ALLELE, ha="right")  # right end: no dots near the lines there
+    axv.text(0.2, st.median(vals) * 1.25, "median end %.2f%%" % (st.median(vals) * 100), color=C_IN)  # left end: dots stay below the line there
     # no panel titles (removed 2026-12-17): the caption describes each panel
 
     # no figure title (removed 2026-12-17, the caption names the figure); inputs logged instead

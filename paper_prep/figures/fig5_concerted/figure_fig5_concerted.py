@@ -90,7 +90,7 @@ ax.text(5.0, _row["C11"], "cohesive", fontsize=FS_NOTE, color="#555555", va="cen
 ax.text(16.0, _row["C5"], "facultative", fontsize=FS_NOTE, color="#555555", va="center")
 _c4 = [i for i, r in enumerate(rows) if r[0] == "C4"]
 if _c4:
-    ax.text(rows[_c4[0]][1] * 0.9, _c4[0] + 0.62, "residual (forced pairing)", fontsize=FS_NOTE, color="#4d4d4d",
+    ax.text(rows[_c4[0]][1] * 0.9, _c4[0] + 0.75, "residual (forced pairing)", fontsize=FS_NOTE, color="#4d4d4d",
             ha="right", va="center")  # above the C4 line, left of its dot, inside the frame
 
 # ---- b: ECDF allelic vs paralogous

@@ -1,10 +1,10 @@
 # submission/scripts/figures — main-figure generators
 
 Reproduces every manuscript figure. Most generators read inputs already in the repo (`data/`,
-base R). The Fig. 4, ED4, ED5 and ED7 generators read JSON outputs on `/moosefs`, named in their rows below. Run from the repo root unless noted, then rebuild:
+base R). The Fig. 4, ED4, ED5 and ED7 generators read JSON outputs on `/moosefs` (ED7 in its row below, the others in the script headers: `FIG5_INPUT_DIR`, `--json`, `ED6_JSON`) and write `figure_*.{pdf,png}` next to the script, which we then copy to the file named in the table. Run from the repo root unless noted, then rebuild:
 `( cd submission && make )`.
 
-All figures share one style at print size, set in `fig_style.R` (R) and `fig_style.py` (Python): axis titles 7 pt, tick labels, legends and text 6 pt, dense labels 4-5 pt, horizontal tick labels. `( cd submission && bash scripts/figures/make_ed_tif.sh )` writes the Extended Data TIFFs, with a dpi per figure that keeps at least the former pixel width (values in its header). Each PDF is drawn at its size on the page and `paper.tex` includes it at scale 1 (`overpic [scale=1,abs,unit=1pt]` or a width equal to the PDF width), with panel letters placed in pt.
+All figures share one style at print size, set in `fig_style.R` (R) and `fig_style.py` (Python): axis titles 7 pt, tick labels, legends and text 6 pt, dense labels 4-5 pt, horizontal tick labels. `( cd submission && bash scripts/figures/make_ed_tif.sh )` writes the Extended Data TIFFs, with a dpi per figure that keeps at least the former pixel width (values in its header). Each PDF is drawn at its size on the page and `paper.tex` includes it at scale 1 (`overpic [scale=1,abs,unit=1pt]` or a width equal to the PDF width), with panel letters placed in pt. Fig. 1a, Fig. 1b and Fig. 2b are drawn larger (their scripts multiply the font sizes by `PG`) and included at the text width, where their fonts have the same sizes.
 
 ## What is computed vs copied
 
@@ -22,7 +22,7 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 | Fig. 2B | `Fig2bc_jaccard.{pdf,png}` | `make_fig2bc_jaccard_heatmaps.R` (here), final-graph matrix, 754-seed partition |
 | Fig. 3A | `Fig3a_human_scatter.pdf` | `make_fig4a_human_scatter.R` (here) |
 | Fig. 3B | `Fig3b_porec_community.pdf` | `make_fig4b_porec_community.R` (here), `FIG4B_COMMS` for the partition |
-| Fig. 3C | `Fig3c_mouse_zygotene.pdf` | `make_fig4c_mouse_zygotene.R` (here) |
+| Fig. 3C | `Fig3c_mouse_zygotene.pdf` | `make_fig4c_mouse_zygotene.R` (here), which reads the stage scheme `Fig4d_meiosis_stages.png` from its output folder (`OUT_DIR=submission/fig/MainFigures Rscript submission/scripts/figures/make_fig4_meiosis_stages.R` writes it) |
 | Fig. 4 | `Fig4_concerted_evolution.pdf` | `paper_prep/figures/fig5_concerted/figure_fig5_concerted.py` |
 | ED1 | `ED_Fig1_human_contacts.pdf` | `make_ed1_human_contacts.R` (here) |
 | ED2 | `ED_Fig2_copy_number_ontology_heatmap.pdf` | `scripts/community_rerun/ed2_partition.sh V7FINAL_DIR COMMUNITIES_TSV COMMUNITY_BLOCKS_TSV CHROM_SIZES OUT_DIR` (arguments described in its header; runs `make_functional_component_heatmap.R` with a partition) |
@@ -30,7 +30,7 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 | ED4 | `ED_Fig4_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
 | ED5 | `ED_Fig5_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
 | ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here); on WashU v1.3.2 B and C were made by `scripts/pedigree/fig5_v131_check/p1/figs_cluster.sbatch` (job 2994224, relabelled locally 2026-12-17 (PAN ID + role): `FIG5_ZOOM_REL=data/fig5_rel131_*`, `FIG5_ZOOM_SHIFT=7731`, `FIG5_ZOOM_CORR=data/fig5_v132_*`, `FIG5_ZOOM_CORR_SHIFT=67`, `ED7C_PREFIX=fig5_v132_`). Since 2026-12-18 `data/fig5_v132_*` and `data/fig5_rel131_*` class winners come from the scan with each assembly's own centromere and C, first written as `scripts/pedigree/fig5_v131_check/cenfix/ed6/ED7C_paternal_corrected.png`, is rebuilt from the same `data/fig5_v132_*` inputs with text at print size by `ED7C_PREFIX=fig5_v132_ bash submission/scripts/figures/make_fig5_panels.sh` (track labels 6 pt, chromosome numbers 5 pt, 2026-12-18) |
-| ED7 | `ED_Fig7_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py --json /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT` |
+| ED7 | `ED_Fig7_duplicon_trees.pdf` | `python3 scripts/cladistics/plot_duplicon_trees.py --json /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT --out submission/fig/ExtendedDataFigures/ED_Fig7_duplicon_trees` |
 | ED8 | `ED8{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
 
 `paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED6C (`ED7C_paternal_corrected.png`)
@@ -39,7 +39,7 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 ## Computed — scripts here (location-aware, run from anywhere)
 
 ```bash
-Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv   # Fig1b  final set;  per-end PHR length heatstrip (terminal 500 kbp, 10 kbp columns, q arms flipped)
+Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv   # Fig1b  final set;  PHR length heatstrip per arm (10 kbp length columns from 0 to 500+, p and q panels both left to right)
 Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.clean28.og.lay.tsv.gz --node-comm data/fig2a_node_community.clean28.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.clean28.tsv --rotate 152   # Fig2a  graph without the 28 excluded ends (2026-11-28); without options it redraws the March graph
 Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.final33.og.lay.tsv.gz --node-comm data/fig2a_node_community.final33.freq754.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.final33.tsv --rotate 332   # Fig2a  final graph (33 ends excluded), 754-seed partition (2026-12-09). Inputs: scripts/community_rerun/fig2a_inputs.sbatch steps; anchors from the clean28 nodes by scripts/community_rerun/fig2a_anchor_translate.sh, except PAR1: the CHM13 SHOX node lies in the separate PAR1 component, so we used the C15 node of the main component with most C15 nodes within 3 kb of layout distance (456657)
 Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.bed data/all-vs-all.1Mb.p95.id95.len.final33.tsv data/chm13.chrom.sizes   # Fig2bc on the final graph (33 ends excluded) with the 754-seed partition (2026-12-09); the clean28 inputs with data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv redraw the previous panel; without arguments it redraws the March matrix
@@ -80,4 +80,4 @@ python3 submission/scripts/figures/fix_fig3_sedef_label.py
 
 ```
 
-Fonts: the R figures (Fig. 1b, Fig. 2b,c, Fig. 3a-c, ED1, ED6a,b) are written with the unembedded base-14 Helvetica. After regenerating one, embed its fonts with `gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -dSubsetFonts=true -dCompatibilityLevel=1.6 -dAutoRotatePages=/None -dDownsampleColorImages=false -dDownsampleGrayImages=false -dDownsampleMonoImages=false -dAutoFilterColorImages=false -dAutoFilterGrayImages=false -dColorImageFilter=/FlateEncode -dGrayImageFilter=/FlateEncode -sOutputFile=OUT.pdf IN.pdf` (Nimbus Sans, metric-identical to Helvetica), then check `pdffonts submission/paper.pdf` lists no font with emb "no".
+Fonts: the R figures drawn with `pdf()` (Fig. 3a-c, ED1, ED6a,b) are written with the unembedded base-14 Helvetica (Fig. 1b and Fig. 2b use `cairo_pdf`, which embeds its fonts). After regenerating one, embed its fonts with `gs -q -dNOPAUSE -dBATCH -sDEVICE=pdfwrite -dPDFSETTINGS=/prepress -dEmbedAllFonts=true -dSubsetFonts=true -dCompatibilityLevel=1.6 -dAutoRotatePages=/None -dDownsampleColorImages=false -dDownsampleGrayImages=false -dDownsampleMonoImages=false -dAutoFilterColorImages=false -dAutoFilterGrayImages=false -dColorImageFilter=/FlateEncode -dGrayImageFilter=/FlateEncode -sOutputFile=OUT.pdf IN.pdf` (Nimbus Sans, metric-identical to Helvetica), then check `pdffonts submission/paper.pdf` lists no font with emb "no".

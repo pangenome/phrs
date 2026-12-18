@@ -18,7 +18,7 @@
 #       PMC84352); chiasmata/bivalent shape + obligate CO, mouse ~20 bivalents,
 #       ~1.3 CO/chr (Wikipedia chiasma/bivalent; PubMed 8565707, 17483430).
 # Run: Rscript submission/scripts/figures/make_fig4_meiosis_stages.R
-# Output (override OUT_DIR=...): meiosis_stages.{png,pdf}
+# Output (override OUT_DIR=...): Fig4d_meiosis_stages.{png,pdf}
 
 out_dir <- Sys.getenv("OUT_DIR", "/tmp")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)

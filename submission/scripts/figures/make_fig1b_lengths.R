@@ -1,9 +1,8 @@
 #!/usr/bin/env Rscript
 
-# Manuscript Fig 1b -- PHR length distribution by chromosome end, as a per-end
-# heatstrip over the terminal 500 kbp in 10 kbp columns, q arms flipped so each
-# row reads p telomere -> q telomere. Color = number of PHRs per 10 kbp bin, on
-# a pseudo-log scale.
+# Manuscript Fig 1b -- PHR length distribution by chromosome arm, as a heatstrip
+# per arm over PHR length in 10 kbp columns from 0 to 500+ (p and q panels both
+# left to right). Color = number of PHRs per 10 kbp length bin, on a pseudo-log scale.
 # Location-aware: reads data/ at the repo root, writes submission/fig/MainFigures.
 # Ported verbatim (plot code) from the frozen slide generator
 # slides/v2-review-zoom/_revision_assets/v9/06a_q_axis_kbp/make_06a_q_axis_kbp.R.
@@ -131,7 +130,7 @@ theme_heatstrip_slide <- function(base_size = 16) {
       panel.grid = element_blank(),
       legend.position = c(0.5, 0.46),
       legend.direction = "vertical",
-      legend.background = element_rect(fill = "white", colour = NA),
+      legend.background = element_rect(fill = NA, colour = NA),   # a white box would cover the two axis lines
       legend.margin = margin(3, 6, 4, 6),
       legend.title = element_text(size = 6 * PG, colour = "#222222"),
       legend.text = element_text(size = 6 * PG, colour = "#222222"),

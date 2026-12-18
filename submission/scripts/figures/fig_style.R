@@ -64,6 +64,7 @@ st_logscatter <- function(x, y, col, xlab, ylab, rho, legend_inset = c(0.02, 0.0
                     sprintf("Spearman rho = %s", formatC(rho, format = "f", digits = 3))))
   legend("topleft", legend = "y axis: log scale; 0 shown at floor", bty = "o", bg = adjustcolor("white", 0.8), box.col = NA,
          cex = st_cex(ST[["text"]]), text.font = 3, inset = c(-0.03, -0.01))
+  box(lwd = 0.75)                                  # the note background covers part of the frame line
 }
 # Geometry of that scatter, in inches at print size: square side Q, margins from st_mar.
 ST_Q <- 111 / 72                                   # square side, 111 pt
