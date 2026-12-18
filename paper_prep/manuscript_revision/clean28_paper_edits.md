@@ -1,5 +1,7 @@
 # Modifiche proposte a submission/paper.tex dopo l'esclusione delle 28 estremità
 
+Superseded 2026-12-18: the paper excludes 33 ends (18,794 flanks, 15,641 PHRs, call w500final33.f773342), not the 28 of these edits.
+
 Stato al 2026-11-25 21:30 MST. paper.tex non è stato modificato. Numeri delle righe riferiti a paper.tex di oggi.
 
 Fonte dei numeri: chiamata nuova `w500clean.f773342` (stesso programma del paper con la correzione del conteggio dei contig con "chr" nel nome; 28 estremità tolte come bersagli e come partner), `/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/`. Le 28 estremità sono in `remove28.txt` (22 giunzioni sbagliate e 3 sbagliate per meno di 10 kb da `scripts/phr-detection/flank_joins_read_check.tsv`, più HG03521#2 3q, HG02922#1 Xq e NA18982#1 18q).

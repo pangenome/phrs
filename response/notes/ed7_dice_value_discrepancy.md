@@ -1,5 +1,7 @@
 # Open discrepancy: the released chr9q haplotype scores 0.9918 or 0.994 in the tract
 
+Resolved 2026-12-18: the paper (Results) and the letter give 0.9918 for the released haplotype and 1.0000 for the corrected one, from the v1.3.2 scan. The text below is the earlier discussion.
+
 The manuscript states, in three places (Results, the Fig. 5 discussion of the released assembly, and the
 Extended Data Fig. 7 caption), that against the daughter's sequence the **released** chr9q haplotype
 reaches IMPG dice **0.9918** in the called tract.

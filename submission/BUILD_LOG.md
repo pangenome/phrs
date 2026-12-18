@@ -1118,3 +1118,4 @@ Build: exit 0, 0 undefined.
 ## 2026-12-18 15:52 CET Print-size figure style (fig_style.R, fig_style.py) for Fig. 1-4 and ED1-ED7, scale-1 includes, ED6c text at 6/5 pt. compile.sh exit 0, 68 pages, 0 undefined in paper.log, no Float too large, all fonts embedded; tracked-changes PDF 68 pages.
 
 ## 2026-12-18 17:06 CET Audit 8: subtelomeric F_ST by the Hudson estimator, figure fixes (Fig. 1b, 3a, 3c, 4, ED1, ED4, ED5). compile.sh exit 0, 68 pages, 0 undefined in paper.log, no Float too large; tracked-changes PDF 69 pages, 0 undefined; 8 Extended Data TIFFs rebuilt (same pixel sizes).
+## 2026-12-18 17:24 CET Subtelomeric F_ST as ratio of sums with t(0.975, 4) jackknife intervals, Oxford spelling in paper and letter, ED4d caption (2p, 5p, 8q), Pore-C cell source wording, HiFi blood / ONT duplex cell line. compile.sh exit 0, 68 pages, 0 undefined in paper.log, no Float too large; tracked-changes PDF 69 pages, 0 undefined.

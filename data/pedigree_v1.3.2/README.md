@@ -32,7 +32,7 @@ Files, one per haplotype:
 
 ## 3. What we changed
 
-We aligned all reads of each person (Illumina and Element short reads from the cell line, Illumina short reads from blood, PacBio HiFi and ONT duplex long reads from blood) to that person's v1.3.1 assembly.
+We aligned all reads of each person (Illumina and Element short reads from the cell line, Illumina short reads from blood, PacBio HiFi long reads from blood and ONT duplex long reads from the cell line) to that person's v1.3.1 assembly.
 Where the long reads showed a local assembly problem (HiFi depth at most a quarter of the contig median, or clustered HiFi differences), we reassembled the region from the person's HiFi and ONT reads (hifiasm 0.25.0, Flye) and kept the new sequence only when more HiFi and more ONT reads aligned better to it and the Illumina error k-mers (Merqury) did not rise.
 We also fixed two chromosome ends (section 4).
 Elsewhere we called variants with Parabricks 4.7.1 DeepVariant and changed the assembly where both cell-line short-read sets called the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called it.

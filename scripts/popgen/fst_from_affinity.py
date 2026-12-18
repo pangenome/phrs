@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Superpopulation enrichment of cross-arm affinity and Hudson F_ST (Module 3 of analyze-within-arm-heterogeneity.R at arm
-level, then compute_fst_superpop.py and the block jackknife of matched_fst_d_m6.py), from cross_arm_affinity.py output.
+level, then compute_fst_superpop.py), from cross_arm_affinity.py output.
 Per (community, arm): sequences on the arm (at least 5), cross = affinity > 1.0, self = the rest (at least 2 of each),
 superpopulation of each sequence from LABELS (CHM13 = EUR as in the R script), 2 x 5 Fisher test with simulated p
 (R fisher.test, B = 10,000, set.seed(SEED)), BH over all arms. Blocks with BH < 0.05 enter F_ST per superpopulation pair, by
 two estimators on the cross-arm frequency p of each superpopulation (n sequences): Hudson (Bhatia 2013 eq. 10, the reported
 one), ((p1-p2)^2 - p1(1-p1)/(n1-1) - p2(1-p2)/(n2-1)) / (p1(1-p2) + p2(1-p1)), and uncorrected (no sample-size correction),
-(Ht - Hs)/Ht; per-pair mean and leave-one-block-out jackknife 95% interval (matched_fst_d_m6.block_jackknife_ci); comparison with
+(Ht - Hs)/Ht. Per pair, each estimator is the ratio of the sums of numerators and denominators over the blocks (ratio of
+averages, Bhatia 2013, as the genome-wide baseline of genomewide_fst_hprcv2.py), with a delete-one-block jackknife: standard
+error from the pseudo-values, 95% interval estimate +- t(0.975, blocks - 1) x SE; comparison with
 the published genome-wide values (matched_fst_d_m6.PUBLISHED_FST_1000G_HGDP). Per block: mean AFR-vs-non-African F_ST and
 mean arm-level Jaccard distance between the block arm and the other arms of its community (ARM_DIST), and their Pearson r.
 SAMPLE=DROP removes that sample's sequences from every count (the affinity of the other sequences is unchanged).
@@ -14,7 +16,8 @@ usage: fst_from_affinity.py AFFINITY_TSV LABELS_TSV ARM_DIST_TSV SEED OUT_PREFIX
 import collections, csv, itertools, math, re, statistics as st, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from matched_fst_d_m6 import PUBLISHED_FST_1000G_HGDP, block_jackknife_ci
+from matched_fst_d_m6 import PUBLISHED_FST_1000G_HGDP
+from scipy.stats import t as student_t
 
 aff, labels, armdist, seed, out = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5]
 log = lambda *m: print(time.strftime("%Y-%m-%d %H:%M:%S %Z"), *m, file=sys.stderr, flush=True)
@@ -61,11 +64,17 @@ with open(out + ".enrichment.tsv", "w") as f:
         f.write(f"{c}\t{a}\t{sum(b['cross'].values())}\t{sum(b['self'].values())}\t{d('cross')}\t{d('self')}\t{r['fisher_p']}\t{r['p_adjusted']}\n")
 sig = [(c, a, b) for c, a, b in tested if float(fp[f"{c}|{a}"]["p_adjusted"]) < 0.05]
 log(f"{len(tested)} blocks tested, {len(sig)} with BH < 0.05: " + ", ".join(f"{c}/{a}" for c, a, _ in sig))
+def ratio_jackknife(N, D):
+    """Ratio of sums sum(N)/sum(D) over blocks, delete-one-block jackknife SE from the pseudo-values, interval with t(0.975, g-1)."""
+    g, tN, tD = len(N), sum(N), sum(D); est = tN / tD
+    ps = [g * est - (g - 1) * (tN - a) / (tD - b) for a, b in zip(N, D)]; mp = sum(ps) / g
+    se = math.sqrt(sum((p - mp) ** 2 for p in ps) / (g * (g - 1))); q = student_t.ppf(0.975, g - 1)
+    return est, est - q * se, est + q * se
 def fst(ci, ni, cj, nj):
-    """(Hudson, uncorrected) F_ST of one block and pair."""
+    """(Hudson N, Hudson D, uncorrected N, uncorrected D) of one block and pair."""
     pi, pj = ci / ni, cj / nj; d = pi * (1 - pj) + pj * (1 - pi); hs = (2 * pi * (1 - pi) + 2 * pj * (1 - pj)) / 2; pp = (ci + cj) / (ni + nj); ht = 2 * pp * (1 - pp)
     if d == 0 or ht == 0: sys.exit(f"FATAL F_ST undefined, both superpopulations fixed: counts {ci}/{ni}, {cj}/{nj}")
-    return ((pi - pj) ** 2 - pi * (1 - pi) / (ni - 1) - pj * (1 - pj) / (nj - 1)) / d, (ht - hs) / ht
+    return (pi - pj) ** 2 - pi * (1 - pi) / (ni - 1) - pj * (1 - pj) / (nj - 1), d, ht - hs, ht
 per = collections.defaultdict(list); unc = collections.defaultdict(list); blockrows = []
 with open(out + ".fst_per_arm_per_pair.tsv", "w") as f:
     f.write("pop1\tpop2\tarm_community\tfst\tfst_uncorrected\n")
@@ -73,13 +82,13 @@ with open(out + ".fst_per_arm_per_pair.tsv", "w") as f:
         for c, a, b in sig:
             ni, nj = b["cross"][p1] + b["self"][p1], b["cross"][p2] + b["self"][p2]
             if ni == 0 or nj == 0: log(f"  skip {c}/{a} {p1}-{p2}: n {ni}, {nj}"); continue
-            v, u = fst(b["cross"][p1], ni, b["cross"][p2], nj); per[(p1, p2)].append(v); unc[(p1, p2)].append(u)
+            hn, hd, un, ud = fst(b["cross"][p1], ni, b["cross"][p2], nj); per[(p1, p2)].append((hn, hd)); unc[(p1, p2)].append((un, ud)); v, u = hn / hd, un / ud
             f.write(f"{p1}\t{p2}\t{c}/{a.replace('arm', '')}\t{v:.6f}\t{u:.6f}\n")
 with open(out + ".matched.tsv", "w") as f:
     f.write("superpop_pair\tsubtelo_fst\tjk95_lo\tjk95_hi\tmatched_genomewide_fst\tratio\tn_blocks\tuncorrected_fst\tuncorrected_jk95_lo\tuncorrected_jk95_hi\n")
     for (p1, p2), v in per.items():
-        m, lo, hi = block_jackknife_ci(v); g = PUBLISHED_FST_1000G_HGDP.get((p1, p2), PUBLISHED_FST_1000G_HGDP.get((p2, p1)))
-        um, ulo, uhi = block_jackknife_ci(unc[(p1, p2)])
+        m, lo, hi = ratio_jackknife([a for a, _ in v], [b for _, b in v]); g = PUBLISHED_FST_1000G_HGDP.get((p1, p2), PUBLISHED_FST_1000G_HGDP.get((p2, p1)))
+        um, ulo, uhi = ratio_jackknife([a for a, _ in unc[(p1, p2)]], [b for _, b in unc[(p1, p2)]])
         f.write(f"{p1}-{p2}\t{m:+.4f}\t{lo:+.4f}\t{hi:+.4f}\t{g:.3f}\t{m / g:.3f}\t{len(v)}\t{um:+.4f}\t{ulo:+.4f}\t{uhi:+.4f}\n"); log(f"{p1}-{p2} Hudson F_ST {m:+.4f} [{lo:+.4f}, {hi:+.4f}] published genome-wide {g:.3f} ratio {m / g:.3f}; uncorrected {um:+.4f} [{ulo:+.4f}, {uhi:+.4f}] ({len(v)} blocks)")
 D = {}
 with open(armdist) as f:
@@ -96,11 +105,11 @@ with open(out + ".blocks.tsv", "w") as f:
         vals = []
         for p in SP[1:]:
             ni, nj = b["cross"]["AFR"] + b["self"]["AFR"], b["cross"][p] + b["self"][p]
-            if ni and nj: vals.append(fst(b["cross"]["AFR"], ni, b["cross"][p], nj)[0])
+            if ni and nj: x = fst(b["cross"]["AFR"], ni, b["cross"][p], nj); vals.append(x[0] / x[1])
         afr_all += vals; others = sorted(comm_arms[c] - {a})
         dist = st.mean(D[norm(a)][norm(o)] for o in others); m = st.mean(vals)
         blockrows.append((m, dist)); f.write(f"{c}/{a}\t{m:.4f}\t{dist:.4f}\n"); log(f"block {c}/{a}: AFR-vs-non-African F_ST {m:+.4f} (pairs " + ", ".join(f"{v:+.3f}" for v in vals) + f"), mean arm distance to {','.join(others)} {dist:.4f}")
 r = st.correlation([x for x, _ in blockrows], [y for _, y in blockrows]) if len(blockrows) > 2 else float("nan")
-allv = [v for vs in per.values() for v in vs]
+allv = [a / b for vs in per.values() for a, b in vs]
 log(f"Hudson AFR-vs-non-African block means span {min(x for x, _ in blockrows):+.3f} to {max(x for x, _ in blockrows):+.3f}; s.d. over {len(allv)} block x pair estimates {st.stdev(allv):.3f}; Pearson r (block F_ST, block distance) {r:+.3f} over {len(blockrows)} blocks")
 log("done")

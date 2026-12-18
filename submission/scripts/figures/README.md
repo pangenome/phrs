@@ -1,4 +1,4 @@
-# submission/scripts/figures — main-figure generators
+# submission/scripts/figures: main-figure generators
 
 Reproduces every manuscript figure. Most generators read inputs already in the repo (`data/`,
 base R). The Fig. 4, ED4, ED5 and ED7 generators read JSON outputs on `/moosefs` (ED7 in its row below, the others in the script headers: `FIG5_INPUT_DIR`, `--json`, `ED6_JSON`) and write `figure_*.{pdf,png}` next to the script, which we then copy to the file named in the table. Run from the repo root unless noted, then rebuild:
@@ -16,7 +16,7 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 
 | Figure | Files | Generator |
 |---|---|---|
-| Fig. 1A | `Fig1a_genomewide.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1a_genomewide.R` (reads `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz`, legend bins [a, b) labelled 5-9, 10-14, 15+ since 2026-12-11) |
+| Fig. 1A | `Fig1a_genomewide.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1a_genomewide.R` (reads `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz`, legend bins [a, b) labeled 5-9, 10-14, 15+ since 2026-12-11) |
 | Fig. 1B | `Fig1b_lengths.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv` (final set; without the argument the script reads the submitted set) |
 | Fig. 2A | `Fig2a_pggb_layout.png` | `make_fig2a_pggb_layout.R` (here), final graph, 754-seed partition (command below) |
 | Fig. 2B | `Fig2bc_jaccard.{pdf,png}` | `make_fig2bc_jaccard_heatmaps.R` (here), final-graph matrix, 754-seed partition |
@@ -29,14 +29,14 @@ Every figure is computed by a script except ED8 (UCSC browser screenshots).
 | ED3 | `ED_Fig3_module_maps.pdf` | `paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R` (tables from `scripts/cladistics/arm_module_*.py`) |
 | ED4 | `ED_Fig4_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
 | ED5 | `ED_Fig5_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
-| ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here); on WashU v1.3.2 B and C were made by `scripts/pedigree/fig5_v131_check/p1/figs_cluster.sbatch` (job 2994224, relabelled locally 2026-12-17 (PAN ID + role): `FIG5_ZOOM_REL=data/fig5_rel131_*`, `FIG5_ZOOM_SHIFT=7731`, `FIG5_ZOOM_CORR=data/fig5_v132_*`, `FIG5_ZOOM_CORR_SHIFT=67`, `ED7C_PREFIX=fig5_v132_`). Since 2026-12-18 `data/fig5_v132_*` and `data/fig5_rel131_*` class winners come from the scan with each assembly's own centromere and C, first written as `scripts/pedigree/fig5_v131_check/cenfix/ed6/ED7C_paternal_corrected.png`, is rebuilt from the same `data/fig5_v132_*` inputs with text at print size by `ED7C_PREFIX=fig5_v132_ bash submission/scripts/figures/make_fig5_panels.sh` (track labels 6 pt, chromosome numbers 5 pt, 2026-12-18) |
+| ED6 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R`, `make_fig5_zoom.R`, `make_fig5_panels.sh` (here); on WashU v1.3.2 B and C were made by `scripts/pedigree/fig5_v131_check/p1/figs_cluster.sbatch` (job 2994224, relabeled locally 2026-12-17 (PAN ID + role): `FIG5_ZOOM_REL=data/fig5_rel131_*`, `FIG5_ZOOM_SHIFT=7731`, `FIG5_ZOOM_CORR=data/fig5_v132_*`, `FIG5_ZOOM_CORR_SHIFT=67`, `ED7C_PREFIX=fig5_v132_`). Since 2026-12-18 `data/fig5_v132_*` and `data/fig5_rel131_*` class winners come from the scan with each assembly's own centromere and C, first written as `scripts/pedigree/fig5_v131_check/cenfix/ed6/ED7C_paternal_corrected.png`, is rebuilt from the same `data/fig5_v132_*` inputs with text at print size by `ED7C_PREFIX=fig5_v132_ bash submission/scripts/figures/make_fig5_panels.sh` (track labels 6 pt, chromosome numbers 5 pt, 2026-12-18) |
 | ED7 | `ED_Fig7_duplicon_trees.pdf` | `python3 scripts/cladistics/plot_duplicon_trees.py --json /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT --out submission/fig/ExtendedDataFigures/ED_Fig7_duplicon_trees` |
 | ED8 | `ED8{a,b,c}_C*.png` | **copied, not computed**: UCSC hs1 browser screenshots (`fix_fig3_sedef_label.py`, below) |
 
 `paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED6C (`ED7C_paternal_corrected.png`)
 (`.png`); Fig. 2B is a single combined `Fig2bc_jaccard.pdf`; the ED8 browser panels are `.png`.
 
-## Computed — scripts here (location-aware, run from anywhere)
+## Computed scripts here (location-aware, run from anywhere)
 
 ```bash
 Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv   # Fig1b  final set;  PHR length heatstrip per arm (10 kbp length columns from 0 to 500+, p and q panels both left to right)
@@ -52,10 +52,10 @@ Rscript submission/scripts/figures/make_fig4c_mouse_zygotene.R     # Fig. 3C  mo
 These resolve `data/` and `submission/fig/` from their own path (override with
 `DATA_DIR=` / `OUT_DIR=`). Fig. 3A (HG002 Pore-C) and ED1 (CHM13 Hi-C) are each one
 dot per inter-chromosomal PHR sequence pair, single-sample (a sample's own PHRs
-vs its own length-normalised contact). The full 2-panel HG002+CHM13 version of
+vs its own length-normalized contact). The full 2-panel HG002+CHM13 version of
 the old Fig4a is preserved in `_backup/make_fig4a_human_scatter_full.R`.
 
-## Computed — deck generators (migrated)
+## Computed deck generators (migrated)
 
 Fig1b and Fig2a were previously rendered by frozen slide generators under
 `slides/v2-review-zoom/_revision_assets/` and copied in. Both are now built
@@ -67,13 +67,13 @@ frozen slide assets are left untouched for provenance;
 
 `Rscript submission/scripts/figures/make_fig1a_genomewide.R` writes `submission/fig/MainFigures/Fig1a_genomewide.{png,pdf}`
 from `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz` (2026-12-11: its PNG differs from the submitted one only in
-the three relabelled legend entries). The external `pangenome/HPRCv2` script `plot-impg-coverage.inter-chr-map.R` draws other
+the three relabeled legend entries). The external `pangenome/HPRCv2` script `plot-impg-coverage.inter-chr-map.R` draws other
 insets from an older table and is not the source of the paper panel.
 
-## VENDORED — copied, not computed
+## VENDORED: copied, not computed
 
 ```bash
-# ED8 (submitted Fig. 3) — the May 2026 UCSC hs1 panels (slides/chm13-phr-ucsc-browser/_assets/ucsc/panels/, from
+# ED8 (submitted Fig. 3): the May 2026 UCSC hs1 panels (slides/chm13-phr-ucsc-browser/_assets/ucsc/panels/, from
 #   slides/chm13-phr-ucsc-browser/_scripts/render_ucsc_browser_suite.py) without their 1 px border, with the cut "S" of
 #   "SEDEF Segmental Dups" completed from the "S" of "Scale" in the same image (6 white columns added on the left):
 python3 submission/scripts/figures/fix_fig3_sedef_label.py

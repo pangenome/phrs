@@ -280,12 +280,12 @@ sbatch --parsable --export=ALL,MINSAT=0.5 --dependency=afterok:2982181 $P/mouse_
 ```
 $PY $S $D/sim.tsv.gz $D/arm.arm-leiden.communities.freq754.tsv $D/x231.tsv HG00272,CHM13
 FST_DIR=/mnt/nvme3n1/guarracino/phrs_fst SLURM_JOB_ID=lambda01b SLURM_CPUS_PER_TASK=10 SCRIPT_DIR=/moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/bin bash genomewide_fst_hprcv2.sbatch /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/bin/hprcv2.sample_superpopulation.tsv /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/freq754.matched.tsv /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/genomewide_hprcv2.tsv /moosefs/guarracino/HPRCv2/PHR_III/popgen_final33/fst/freq754.matched_hprcv2.tsv
-python3 scripts/popgen/fst_from_affinity.py $P/popgen_final33/affinity.final.freq754_231x.lambda01.tsv data/hprcv2.sample_superpopulation.tsv data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv 20261208 $P/popgen_final33/fst_hudson/freq754_231x
-python3 scripts/popgen/genomewide_fst_hprcv2.py combine $P/popgen_final33/fst_hudson/genomewide_hprcv2.tsv $P/popgen_final33/fst_hudson/freq754_231x.matched.tsv $P/popgen_final33/fst_hudson/freq754_231x.matched_hprcv2.tsv $P/popgen_final33/fst/genomewide_run_lambda01/run.lambda01b/blocks.chr*.tsv
+python3 scripts/popgen/fst_from_affinity.py $P/popgen_final33/affinity.final.freq754_231x.lambda01.tsv data/hprcv2.sample_superpopulation.tsv data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv 20261208 $P/popgen_final33/fst_hudson_ratio/freq754_231x
+python3 scripts/popgen/genomewide_fst_hprcv2.py combine $P/popgen_final33/fst_hudson_ratio/genomewide_hprcv2.tsv $P/popgen_final33/fst_hudson_ratio/freq754_231x.matched.tsv $P/popgen_final33/fst_hudson_ratio/freq754_231x.matched_hprcv2.tsv $P/popgen_final33/fst/genomewide_run_lambda01/run.lambda01b/blocks.chr*.tsv
 ```
 
 - Input: the odgi similarity table, the 754-seed partition, `data/hprcv2.sample_superpopulation.tsv`, `hprc-v2.0-mc-chm13.wave.vcf.gz`.
-- Output: `$P/popgen_final33/affinity.final.freq754_231x.lambda01.tsv`, `$P/popgen_final33/fst_hudson/freq754_231x.*`, `$P/popgen_final33/fst_hudson/genomewide_hprcv2.tsv` (subtelomeric F<sub>ST</sub> by the Hudson estimator of Bhatia et al. 2013, as the genome-wide one. `$P/popgen_final33/fst/` holds the earlier run without the sample-size correction, now the `uncorrected` columns).
+- Output: `$P/popgen_final33/affinity.final.freq754_231x.lambda01.tsv`, `$P/popgen_final33/fst_hudson_ratio/freq754_231x.*`, `$P/popgen_final33/fst_hudson_ratio/genomewide_hprcv2.tsv` (subtelomeric F<sub>ST</sub> by the Hudson estimator of Bhatia et al. 2013 and the ratio of sums over the five blocks, as the genome-wide one. `$P/popgen_final33/fst/` holds the earlier run without the sample-size correction and with the mean of the block values, `$P/popgen_final33/fst_hudson/` the Hudson estimator with the mean of the block values).
 - The tables `scripts/ci/fst_per_arm_per_pair.tsv` and `scripts/ci/fst_block_jackknife.tsv` come from an earlier PHR set and are not the final result.
 - PCLAI ancestry coverage of the flanks: `scripts/popgen/pclai_flank_coverage.py` (output `scripts/popgen/pclai_flank_coverage.final.txt`).
 

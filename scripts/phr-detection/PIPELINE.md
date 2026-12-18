@@ -1,5 +1,7 @@
 # Subtelomeric PHR detection pipeline
 
+Superseded numbers (2026-12-18): this file records the submitted PHR set (18,827 flanks, 15,668 PHRs). The revision excludes 33 ends and calls 15,641 PHRs on 18,794 flanks (call `w500final33.f773342`). The top-level `README.md` gives the commands of the revised set.
+
 Command-level record of how the subtelomeric pseudo-homolog regions (PHRs) were
 detected, from telomere-bearing contig selection through the pangenome graph.
 Copied from the source-of-truth lab notes
