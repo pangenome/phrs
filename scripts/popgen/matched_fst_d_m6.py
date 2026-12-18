@@ -56,6 +56,7 @@ import random
 import sys
 from collections import OrderedDict
 from typing import Dict, List, Tuple
+from scipy.stats import t as student_t
 
 SUPERPOPS = ["AFR", "AMR", "EAS", "EUR", "SAS"]
 P_THRESHOLD = 0.05
@@ -183,23 +184,9 @@ def block_jackknife_ci(values: List[float], conf: float = 0.95) -> Tuple[float, 
     # Jackknife variance estimator (Efron & Tibshirani 1993 eq 11.5)
     var = ((n - 1) / n) * sum((x - loo_mean) ** 2 for x in loo)
     se = math.sqrt(var)
-    # Normal approx CI (n=9 blocks => use t_8 = 2.306 for exact match; we report
-    # both but the v6 sentence uses normal-approx for simplicity).
-    if conf == 0.95:
-        if n - 1 <= 0:
-            z = 1.96
-        elif n - 1 == 1:
-            z = 12.706
-        elif n - 1 == 2:
-            z = 4.303
-        elif n - 1 <= 5:
-            z = 2.571
-        elif n - 1 <= 10:
-            z = 2.306  # t_0.025,8 (close enough for 7-10 d.f.)
-        else:
-            z = 1.96
-    else:
-        z = 1.96
+    # Student's t quantile with n - 1 degrees of freedom (2026-12-18: replaces a lookup that gave 2.571 for
+    # 3 to 5 degrees of freedom and 2.306 for 6 to 10, correct only for 5 and 8).
+    z = student_t.ppf(0.5 + conf / 2, n - 1)
     return full_mean, full_mean - z * se, full_mean + z * se
 
 
