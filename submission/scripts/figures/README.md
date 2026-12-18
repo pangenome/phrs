@@ -4,6 +4,8 @@ Reproduces every manuscript figure. Most generators read inputs already in the r
 base R). The Fig. 4, ED4, ED5 and ED7 generators read JSON outputs on `/moosefs`, named in their rows below. Run from the repo root unless noted, then rebuild:
 `( cd submission && make )`.
 
+All figures share one style at print size, set in `fig_style.R` (R) and `fig_style.py` (Python): axis titles 7 pt, tick labels, legends and text 6 pt, dense labels 4-5 pt, horizontal tick labels. Each PDF is drawn at its size on the page and `paper.tex` includes it at scale 1 (`overpic [scale=1,abs,unit=1pt]` or a width equal to the PDF width), with panel letters placed in pt.
+
 ## What is computed vs copied
 
 Numbering below is the current paper (4 main figures, ED1-ED8, since 2026-12-10 when the pairwise-alignment figure and the
