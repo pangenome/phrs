@@ -48,49 +48,33 @@ items <- lapply(sources, function(src) {
   list(src = src, d = d, n = nrow(d), rho = unname(ct$estimate), p = ct$p.value)
 })
 
+# Drawn at print size (1 pt in the PDF = 1 pt on the page) with st_logscatter() of fig_style.R,
+# the function of Fig. 3a: same 111 pt square, text sizes, labels and axis titles. Three such
+# panels do not fit one 338.6 pt text line, so a and b form the top row and c sits below a.
+# The panel's dataset (caption a-c) is written above n and rho, bold, 6 pt.
+source(file.path(script_dir, "fig_style.R"))
+G <- st_logscatter_geom()
+# In these panels the fit line runs under the text: every legend gets a white, 80% opaque
+# background (st_logscatter() calls legend(); this wrapper only adds the background).
+legend <- function(..., bty) graphics::legend(..., bty = "o", bg = adjustcolor("white", 0.8), box.col = NA)
 plot_one <- function(it) {
-  x <- it$d$jaccard; y <- it$d$hic_contact_norm
-  pos <- y[y > 0]; floor_y <- if (length(pos)) min(pos) / 2 else 1e-12
-  y_plot <- pmax(y, floor_y)
-  plot(x, y_plot, log = "y", pch = 21,
-       bg = adjustcolor(it$src$color, alpha.f = 0.22),
-       col = adjustcolor("#1f1f1f", alpha.f = 0.12),
-       lwd = 0.25, cex = 0.55, xaxs = "i", xlim = c(0, 1), xaxt = "n", yaxt = "n",
-       xlab = "", ylab = "", main = it$src$dataset, cex.main = 2.2,
-       cex.lab = 1.56, cex.axis = 1.75)
-  grid(col = "#e6e6e6", lwd = 0.7)
-  axis(1, at = c(0, 0.2, 0.4, 0.6, 0.8, 1.0), cex.axis = 1.75)
-  yd <- seq(ceiling(par("usr")[3]), floor(par("usr")[4]))
-  axis(2, at = 10^yd, las = 1, cex.axis = 1.75,
-       labels = vapply(yd, function(d)
-                       if (d >= 0) formatC(10^d, format = "d")
-                       else if (d >= -3) formatC(10^d, format = "f", digits = -d)
-                       else sprintf("1e%03d", d), ""))
-  if (length(unique(x)) > 2) {
-    fit <- lm(log10(y_plot) ~ x)
-    xs <- seq(min(x), max(x), length.out = 100)
-    lines(xs, 10 ^ predict(fit, data.frame(x = xs)), col = "#111111", lwd = 1.35)
-  }
-  legend("bottomright", inset = c(0.01, 0.05), bty = "n", cex = 1.55,
-         text.col = "#222222",
-         legend = c(sprintf("n = %s PHR pairs", format(it$n, big.mark = ",")),
-                    sprintf("Spearman rho = %s",
-                            fmt_rho(it$rho))))
+  par(mar = G$mar, pty = "s")
+  st_logscatter(it$d$jaccard, it$d$hic_contact_norm, it$src$color,
+                "PHR-pair Jaccard similarity", "3D contact frequency", it$rho,
+                legend_inset = c(0.02, 0.09))
+  legend("bottomright", inset = c(0.02, 0.25), bty = "n", cex = st_cex(ST[["text"]]),
+         text.font = 2, text.col = "#222222", legend = it$src$dataset)
+  box(lwd = 0.75)                               # the note background covers the top frame line
 }
-
 draw <- function() {
-  par(mfrow = c(1, 3), oma = c(3.0, 3.0, 0.4, 0.4),
-      mar = c(2.7, 4.7, 2.2, 1.4), mgp = c(2.4, 0.7, 0), family = "sans")
+  layout(matrix(c(1, 2, 3, 0), 2, byrow = TRUE), widths = c(G$w, G$w), heights = c(G$h, G$h))
+  par(cex = 0.83, family = "sans"); st_scale(1)
   invisible(lapply(items, plot_one))
-  mtext("PHR sequence-pair Jaccard similarity", side = 1, outer = TRUE,
-        line = 1.0, cex = 1.5)
-  mtext("3D contact frequency", side = 2, outer = TRUE, line = 1.0, cex = 1.5)
 }
-
-png(file.path(out_dir, "ED_Fig1_human_contacts.png"),
-    width = 2700, height = 900, res = 200, type = "cairo"); draw(); dev.off()
-pdf(file.path(out_dir, "ED_Fig1_human_contacts.pdf"),
-    width = 13.5, height = 4.5); draw(); dev.off()
+png(file.path(out_dir, "ED_Fig1_human_contacts.png"), width = round(2 * G$w * 600),
+    height = round(2 * G$h * 600), res = 600, type = "cairo"); draw(); dev.off()
+pdf(file.path(out_dir, "ED_Fig1_human_contacts.pdf"), width = 2 * G$w, height = 2 * G$h); draw(); dev.off()
+cat(sprintf("device %.2f x %.2f pt, panel %.2f x %.2f pt\n", 144 * G$w, 144 * G$h, 72 * G$w, 72 * G$h))
 
 for (it in items)
   cat(sprintf("%-12s n=%d  descriptive pointwise rho=%s\n",

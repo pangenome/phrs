@@ -13,7 +13,12 @@ library(viridisLite)
 .args <- commandArgs(trailingOnly = FALSE)
 .f    <- sub("^--file=", "", .args[grep("^--file=", .args)])
 root  <- if (length(.f)) normalizePath(file.path(dirname(.f), "..", "..", "..")) else getwd()
-out_dir <- file.path(root, "submission/fig/MainFigures")
+out_dir <- Sys.getenv("OUT_DIR", file.path(root, "submission/fig/MainFigures"))
+# Text sizes are set in points on the printed page (submission/scripts/figures/fig_style.R:
+# axis titles 7, tick labels and legends 6). The 16 in (1152 pt) wide figure is printed at the
+# 338.59 pt text width, so 1 page pt = PG device pt. The insets are ~37 pt wide with a 1.9 pt
+# row pitch on the page: their chromosome names, cell counts and ticks keep their former sizes.
+PG <- 1152 / 338.59
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Drop only trailing windows with no inter-chromosomal signal (the empty telomeric
@@ -412,14 +417,14 @@ p_inset <- ggplot(inset_heatmap_filtered,
   scale_x_continuous(breaks = scales::pretty_breaks(n = 4), expand = c(0.01, 0)) +
   coord_cartesian(xlim = c(i1_lo, i1_hi)) +
   labs(x = "Mb", y = NULL,
-       title = paste0("chr10 end  ", round(i1_lo, 1),
+       title = paste0("chr10 end ", round(i1_lo, 1),
                       "\u2013", round(i1_hi, 1), " Mb")) +
   theme_minimal() +
   theme(
     axis.text.x = element_text(size = 11),
     axis.text.y = element_text(size = 9),
     axis.title.x = element_text(size = 11),
-    plot.title = element_text(size = 13, face = "bold", hjust = 0.5),
+    plot.title = element_text(size = 4.3 * PG, face = "bold", hjust = 0.5),  # 4.3 pt (3.8 before): wider titles hit the chr3 end and the legend
     panel.grid = element_blank(),
     panel.border = element_rect(color = "black", fill = NA, linewidth = 0.6),
     plot.background = element_rect(fill = "transparent", color = NA),
@@ -503,13 +508,13 @@ p_inset2 <- ggplot(inset2_filtered,
   scale_x_continuous(breaks = scales::pretty_breaks(n = 4), expand = c(0.01, 0)) +
   coord_cartesian(xlim = c(i2_lo, i2_hi)) +
   labs(x = "Mb", y = NULL,
-       title = paste0("chr5 end  ", round(i2_lo, 1), "\u2013", round(i2_hi, 1), " Mb")) +
+       title = paste0("chr5 end ", round(i2_lo, 1), "\u2013", round(i2_hi, 1), " Mb")) +
   theme_minimal() +
   theme(
     axis.text.x = element_text(size = 11),
     axis.text.y = element_text(size = 9),
     axis.title.x = element_text(size = 11),
-    plot.title = element_text(size = 13, face = "bold", hjust = 0.5),
+    plot.title = element_text(size = 4.3 * PG, face = "bold", hjust = 0.5),  # 4.3 pt (3.8 before): wider titles hit the chr3 end and the legend
     panel.grid = element_blank(),
     panel.border = element_rect(color = "black", fill = NA, linewidth = 0.6),
     plot.background = element_rect(fill = "transparent", color = NA),
@@ -584,13 +589,13 @@ p_inset3 <- ggplot(inset3_filtered,
   scale_x_continuous(breaks = scales::pretty_breaks(n = 4), expand = c(0.01, 0)) +
   coord_cartesian(xlim = c(i3_lo, i3_hi)) +
   labs(x = "Mb", y = NULL,
-       title = paste0(acro_chr, " p arm  ", round(i3_lo, 1), "\u2013", round(i3_hi, 1), " Mb")) +
+       title = paste0(acro_chr, " p arm ", round(i3_lo, 1), "\u2013", round(i3_hi, 1), " Mb")) +
   theme_minimal() +
   theme(
     axis.text.x = element_text(size = 11),
     axis.text.y = element_text(size = 11),
     axis.title.x = element_text(size = 11),
-    plot.title = element_text(size = 13, face = "bold", hjust = 0.5),
+    plot.title = element_text(size = 4.3 * PG, face = "bold", hjust = 0.5),  # 4.3 pt (3.8 before): wider titles hit the chr3 end and the legend
     panel.grid = element_blank(),
     panel.border = element_rect(color = "black", fill = NA, linewidth = 0.6),
     plot.background = element_rect(fill = "transparent", color = NA),
@@ -614,8 +619,8 @@ cat("Inset chr4q: ", n_chr_inset1, "chroms, height =", round(inset1_height, 3), 
 cat("Inset chr1:  ", n_chr_inset2, "chroms, height =", round(inset2_height, 3), "\n")
 
 # Right column (chr1 top, chr4q bottom): narrower than before, moved right
-right_left <- 0.78
-right_right <- 0.97
+right_left <- 0.79   # 0.78 before: the 6 pt axis text narrows the panel, keep the chr5 inset title clear of the chr3 end
+right_right <- 0.98
 
 # Vertical base offset for all three insets (lower = further down)
 inset_base_y <- -0.01
@@ -698,8 +703,8 @@ if (!is.null(bed_karyogram)) {
                   fill = name),
               inherit.aes = FALSE) +
     scale_fill_manual(values = bed_colors, name = "Region", breaks = names(bed_colors),
-                      guide = guide_legend(keywidth = unit(0.5, "cm"),
-                                           keyheight = unit(0.5, "cm"))) +
+                      guide = guide_legend(keywidth = unit(7 * PG, "pt"),
+                                           keyheight = unit(7 * PG, "pt"))) +
     new_scale_fill()
 }
 
@@ -710,8 +715,8 @@ p_karyogram_count_rainbow <- p_karyogram_count_rainbow +
                 fill = count_bin),
             linewidth = 0) +
   scale_fill_manual(values = count_rainbow, name = "# other\nchromosomes",
-                    guide = guide_legend(keywidth = unit(0.6, "cm"),
-                                         keyheight = unit(0.6, "cm"))) +
+                    guide = guide_legend(keywidth = unit(7 * PG, "pt"),
+                                         keyheight = unit(7 * PG, "pt"))) +
   scale_x_continuous(breaks = seq(0, 300, 50), expand = c(0.01, 0)) +
   scale_y_continuous(
     breaks = 1:length(levels(karyogram_data$chromosome)),
@@ -726,17 +731,17 @@ p_karyogram_count_rainbow <- p_karyogram_count_rainbow +
   ) +
   theme_minimal() +
   theme(
-    axis.text.y = element_text(size = 14, face = "bold"),
-    axis.text.x = element_text(size = 13),
-    axis.title = element_text(size = 15),
+    axis.text.y = element_text(size = 6 * PG, face = "bold"),
+    axis.text.x = element_text(size = 6 * PG),
+    axis.title = element_text(size = 7 * PG),
     plot.caption = element_text(size = 11, hjust = 1, color = "gray40"),
     plot.margin = margin(26, 2, 2, 2, "pt"),
     panel.grid.major.y = element_blank(),
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_line(color = "gray90", linewidth = 0.15),
     legend.position = "right",
-    legend.title = element_text(size = 16, face = "bold"),
-    legend.text = element_text(size = 14),
+    legend.title = element_text(size = 6 * PG, face = "bold"),
+    legend.text = element_text(size = 6 * PG),
     legend.spacing.y = unit(0.3, "cm")
   )
 

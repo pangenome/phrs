@@ -34,6 +34,10 @@ patc <- env("FIG5_ZOOM_CORR", file.path(root, "data/fig5_corrected_v11_PAN027pat
 SH <- as.numeric(env("FIG5_ZOOM_SHIFT", "0")); RSH <- as.numeric(env("FIG5_ZOOM_REL_SHIFT", "0")); CSH <- as.numeric(env("FIG5_ZOOM_CORR_SHIFT", "0"))
 cat("zoom inputs: released", pat, "shift", RSH, "; corrected", patc, "shift", CSH, "; 9q3q window shift", SH, "\n")
 TEXT <- "#202124"; GREY <- "#6f6f6f"
+# Print size (1 pt in the PDF = 1 pt on the page; paper.tex sets it at 195 pt): text sizes of
+# submission/scripts/figures/fig_style.R (axis titles 7 pt, ticks, legend and labels 6 pt); line and
+# point sizes are the former ones times K, the scale at which the former 6.6 in panel was printed.
+W_IN <- 195 / 72; H_IN <- W_IN * 3.0 / 6.6; K <- W_IN / 6.6
 
 cfgs <- list(
   list(id="9q3q", file=pat, corr=patc, qchr="chr9",  lo=136130000 + SH, hi=136190000 + SH, tlo=136168000 + SH, thi=136188000 + SH, fsh=RSH, csh=CSH,
@@ -64,18 +68,20 @@ build <- function(cfg) {
     annotate("rect", xmin = cfg$tlo/1e6, xmax = cfg$thi/1e6, ymin = -Inf, ymax = Inf,
              fill = cfg$col, alpha = 0.08) +
     annotate("text", x = (cfg$tlo + cfg$thi)/2/1e6, y = yann,
-             label = cfg$tract, size = 5.2, color = cfg$col, fontface = "bold") +
-    geom_line(linewidth = 0.9) + geom_point(size = 1.7) +
+             label = cfg$tract, size = 6 / .pt, color = cfg$col, fontface = "bold") +
+    geom_line(linewidth = 0.9 * K) + geom_point(size = 1.7 * K) +
     scale_color_manual(values = COL, name = cfg$legend) +
     scale_y_continuous("best-match\nidentity", limits = c(cfg$ylo, 1.002)) +
     scale_x_continuous(cfg$xlab) +
-    theme_classic(base_size = 16) +
+    theme_classic(base_size = 7, base_line_size = 16 / 22 * K) +
     theme(legend.position = "bottom", legend.direction = "horizontal", legend.margin = margin(0, 0, 0, 0),
-          legend.key.height = unit(15, "pt"), legend.background = element_blank(),
-          legend.text = element_text(size = 13, color = TEXT), legend.title = element_text(size = 13, color = TEXT),
-          axis.title = element_text(size = 15, color = TEXT),
-          axis.text  = element_text(size = 13, color = TEXT),
-          plot.margin = margin(8, 12, 6, 6))
+          legend.key.height = unit(15 * K, "pt"), legend.key.width = unit(7, "pt"), legend.background = element_blank(),
+          legend.key.spacing.x = unit(2, "pt"),
+          legend.text = element_text(size = 6, color = TEXT, margin = margin(l = 1.5)), legend.title = element_text(size = 6, color = TEXT),
+          axis.title = element_text(size = 7, color = TEXT),
+          axis.title.x = element_text(margin = margin(t = 2.5)), axis.title.y = element_text(margin = margin(r = 2.5)),
+          axis.text  = element_text(size = 6, color = TEXT), axis.ticks.length = unit(2, "pt"),
+          plot.margin = margin(8, 12, 6, 6) * K)
 }
 
 if (REVIEW) {
@@ -86,7 +92,7 @@ if (REVIEW) {
   }
 } else {
   p <- build(cfgs[[1]])   # 9q/3q is the chosen paper panel
-  ggsave(file.path(mfig, "Fig5B_zoom9q3q.pdf"), p, width = 6.6, height = 3.0, bg = "white")
-  ggsave(file.path(mfig, "Fig5B_zoom9q3q.png"), p, width = 6.6, height = 3.0, dpi = 300, bg = "white")
+  ggsave(file.path(mfig, "Fig5B_zoom9q3q.pdf"), p, width = W_IN, height = H_IN, bg = "white")
+  ggsave(file.path(mfig, "Fig5B_zoom9q3q.png"), p, width = W_IN, height = H_IN, dpi = 732, bg = "white")
   cat("wrote canonical", file.path(mfig, "Fig5B_zoom9q3q.{pdf,png}"), "\n")
 }

@@ -815,8 +815,9 @@ The authors declare no competing interests.
 
 \begin{figure}[h!]
   \centering
-  \begin{overpic}[width=0.85\linewidth]{fig/MainFigures/Fig4_concerted_evolution.pdf}%
-    \put(0.5,97.1){\textbf{\large\sffamily a}}\put(49.5,97.1){\textbf{\large\sffamily b}}\put(0.5,61.6){\textbf{\large\sffamily c}}\put(0.5,27.9){\textbf{\large\sffamily d}}\end{overpic}
+  % Fig. 4 drawn at print size (337 x 309 bp, fig_style.py): scale 1, panel letters in pt from the image bottom-left.
+  \begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig4_concerted_evolution.pdf}%
+    \put(0,299){\textbf{\large\sffamily a}}\put(176,299){\textbf{\large\sffamily b}}\put(0,187){\textbf{\large\sffamily c}}\put(0,77){\textbf{\large\sffamily d}}\end{overpic}
   \caption{\textbf{Concerted evolution of human subtelomeres.}
     \textbf{a}, For each of the 12 Leiden communities with two or more arms, median divergence among member arms divided by the median
     allelic divergence of those arms. 1.0 (vertical line) means non-homologous copies are as similar as alleles. Gray, communities not drawn in \textbf{c}.
@@ -1546,8 +1547,10 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 
 \begin{figure}[htb!]
   \centering
-  \begin{overpic}[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig1_human_contacts.pdf}%
-    \put(0.5,31.5){\textbf{\large\sffamily a}}\put(33.5,31.5){\textbf{\large\sffamily b}}\put(66.5,31.5){\textbf{\large\sffamily c}}\end{overpic}
+  % Drawn at print size (scale 1) with st_logscatter() of fig_style.R, as Fig. 3a: 111 pt squares,
+  % panels 151.4 x 141.8 pt, a and b on top, c below a. Letters in pt from the bottom-left.
+  \begin{overpic}[scale=1,abs,unit=1pt]{fig/ExtendedDataFigures/ED_Fig1_human_contacts.pdf}%
+    \put(-6,275){\textbf{\large\sffamily a}}\put(145.4,275){\textbf{\large\sffamily b}}\put(-6,133){\textbf{\large\sffamily c}}\end{overpic}
   \caption{\textbf{The sequence-to-3D relationship replicates across genomes and
     contact assays.} Three companions to Fig.~\ref{fig:fig3}a, each panel a
     different genome and contact assay (two genomes across three assays), with
@@ -1612,8 +1615,8 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[htb!]
   \centering
-  \begin{overpic}[width=0.92\linewidth]{fig/ExtendedDataFigures/ED_Fig4_paralog_allelic_scope.pdf}%
-    \put(0.9,84.9){\textbf{\large\sffamily a}}\put(50.7,84.9){\textbf{\large\sffamily b}}\put(0.9,53.9){\textbf{\large\sffamily c}}\put(0.8,18.5){\textbf{\large\sffamily d}}\end{overpic}
+  \begin{overpic}[scale=1,abs,unit=1pt]{fig/ExtendedDataFigures/ED_Fig4_paralog_allelic_scope.pdf}%
+    \put(0,255){\textbf{\large\sffamily a}}\put(175,255){\textbf{\large\sffamily b}}\put(0,139){\textbf{\large\sffamily c}}\put(0,70){\textbf{\large\sffamily d}}\end{overpic}
   \caption{\textbf{Allelic, paralogous and community-level divergence in human subtelomeres.}
     \textbf{a}, Cumulative distribution of substitution divergence (substitutions per aligned position,
     alignment records of at least 2\,kb), weighted by aligned base pairs, for homologous copies of the
@@ -1635,8 +1638,8 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[htb!]
   \centering
-  \begin{overpic}[width=\linewidth]{fig/ExtendedDataFigures/ED_Fig5_telomere_profile.pdf}%
-    \put(0,27.9){\textbf{\large\sffamily a}}\put(36.75,27.9){\textbf{\large\sffamily b}}\put(73.5,27.9){\textbf{\large\sffamily c}}\end{overpic}
+  \begin{overpic}[scale=1,abs,unit=1pt]{fig/ExtendedDataFigures/ED_Fig5_telomere_profile.pdf}%
+    \put(0,144){\textbf{\large\sffamily a}}\put(123,144){\textbf{\large\sffamily b}}\put(240,144){\textbf{\large\sffamily c}}\end{overpic}
   \caption{\textbf{Divergence ratio against distance from the telomere.}
     The ordinate is the paralogous/allelic divergence ratio: the median inter-chromosomal paralogous
     divergence of a distance bin (2\,kb bins to 50\,kb, then 50--75, 75--100, 100--150, 150--200 and
@@ -1664,13 +1667,13 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
   \centering
   \newcommand{\fivesw}[1]{\textcolor[HTML]{#1}{\rule[-0.2ex]{2.2ex}{1.9ex}}}%
   \makebox[\linewidth][l]{%
-    \begin{overpic}[width=0.40\linewidth]{fig/MainFigures/Fig5A_pedigree.pdf}%
+    \begin{overpic}[width=135pt]{fig/MainFigures/Fig5A_pedigree.pdf}%
       \put(1,50){\textbf{\large\sffamily a}}\end{overpic}\hfill
-    \begin{overpic}[width=0.575\linewidth]{fig/MainFigures/Fig5B_zoom9q3q.pdf}%
-      \put(-3.5,42){\textbf{\large\sffamily b}}\end{overpic}}\\[3pt]
+    \begin{overpic}[width=195pt]{fig/MainFigures/Fig5B_zoom9q3q.pdf}%
+      \put(-3.5,42){\textbf{\large\sffamily b}}\end{overpic}}\\[9pt]
   \begin{overpic}[width=\linewidth]{fig/MainFigures/ED7C_paternal_corrected.png}%
-    \put(0.4,15.0){\textbf{\large\sffamily c}}\end{overpic}\\[3pt]
-  {\footnotesize\sffamily\textbf{Match type}\quad
+    \put(0.4,17.0){\textbf{\large\sffamily c}}\end{overpic}\\[3pt]
+  {\fontsize{6}{7}\selectfont\sffamily\textbf{Match type}\quad
     \fivesw{b8bdc3}~same chromosome\quad
     \fivesw{6f6f6f}~acrocentric\quad
     \fivesw{E7298A}~PAR1 (obligate)}
@@ -1701,7 +1704,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=0.95\linewidth]{fig/ExtendedDataFigures/ED_Fig7_duplicon_trees.pdf}
+  \includegraphics[width=322pt]{fig/ExtendedDataFigures/ED_Fig7_duplicon_trees.pdf}
   \caption{\textbf{Copy trees of duplicon families shared between chromosome ends.} For each family,
     the neighbor-joining tree of its copies in 16 to 20 sampled haplotypes, of which 9 to 20 carry copies (24 of 27 sampled for the acrocentric short-arm repeat, Methods), topology only with an arbitrary root, with,
     below it, the chromosome arm of each copy in tree order. One block of color per arm means that

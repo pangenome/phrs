@@ -17,6 +17,7 @@ args <- commandArgs(trailingOnly = TRUE)
 .this_file <- sub("^--file=", "", .cmd_args[grep("^--file=", .cmd_args)])
 script_dir <- if (length(.this_file)) normalizePath(dirname(.this_file)) else getwd()
 repo_root  <- normalizePath(file.path(script_dir, "..", "..", ".."))
+source(file.path(script_dir, "fig_style.R"))   # st_spread()
 
 dist_path <- if (length(args) >= 1) args[[1]] else
   file.path(repo_root, "data/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv")
@@ -126,10 +127,20 @@ community_order <- unlist(lapply(community_levels, function(comm) {
 stopifnot(setequal(tree_order, community_order))
 stopifnot(length(community_order) == n)
 
-tree_row_label_font_pt <- 10.5
-tree_col_label_font_pt <- 10.5
-community_row_label_font_pt <- 10.5
-community_col_label_font_pt <- 10.5
+# Text sizes in points on the printed page (submission/scripts/figures/fig_style.R): legend text 6,
+# community labels 4 (2.9 before). The PAGE_W in (PAGE_W * 72 pt) wide figure is printed at the
+# 338.59 pt text width, so 1 page pt = PG device pt. Arm labels keep their former 3.5 pt page size
+# and their former ratio to the row pitch (2.8 pt on the page). PAGE_W is 1.5 in wider than before to
+# fit the 6 pt legend between the panels and 0.3 in wider matrices, PAGE_H 0.6 in taller to fit
+# the wider matrices and the 4 pt community labels above the band.
+PAGE_W <- 16.3
+PAGE_H <- 7.1
+PG <- PAGE_W * 72 / 338.59
+LWK <- PAGE_W / 14.8                            # line widths keep their former page width (old PAGE_W 14.8 in)
+tree_row_label_font_pt <- 3.5 * PG
+tree_col_label_font_pt <- 3.5 * PG
+community_row_label_font_pt <- 3.5 * PG
+community_col_label_font_pt <- 3.5 * PG
 label_size_policy <- paste0(
   "Chromosome arm labels are enlarged about 1.5x versus the v3/current ",
   "baseline: tree view row/column labels ",
@@ -482,19 +493,19 @@ draw_heatmap_body <- function(order, heat_left, heat_bottom, matrix_size) {
             y = unit(heat_bottom + matrix_size / 2, "in"),
             width = unit(matrix_size, "in"),
             height = unit(matrix_size, "in"),
-            gp = gpar(fill = NA, col = "#202020", lwd = 0.8))
+            gp = gpar(fill = NA, col = "#202020", lwd = 0.8 * LWK))
 
   line_col <- "#5C5C5C40"
   grid.segments(x0 = unit(heat_left + seq(0, matrix_size, by = cell), "in"),
                 y0 = unit(rep(heat_bottom, length(order) + 1), "in"),
                 x1 = unit(heat_left + seq(0, matrix_size, by = cell), "in"),
                 y1 = unit(rep(heat_bottom + matrix_size, length(order) + 1), "in"),
-                gp = gpar(col = line_col, lwd = 0.25))
+                gp = gpar(col = line_col, lwd = 0.25 * LWK))
   grid.segments(x0 = unit(rep(heat_left, length(order) + 1), "in"),
                 y0 = unit(heat_bottom + seq(0, matrix_size, by = cell), "in"),
                 x1 = unit(rep(heat_left + matrix_size, length(order) + 1), "in"),
                 y1 = unit(heat_bottom + seq(0, matrix_size, by = cell), "in"),
-                gp = gpar(col = line_col, lwd = 0.25))
+                gp = gpar(col = line_col, lwd = 0.25 * LWK))
 }
 
 draw_arm_labels <- function(order, heat_left, heat_bottom, matrix_size,
@@ -522,6 +533,17 @@ draw_arm_labels <- function(order, heat_left, heat_bottom, matrix_size,
 draw_community_blocks <- function(order, heat_left, heat_bottom, matrix_size) {
   cell <- matrix_size / length(order)
   blocks <- make_community_blocks(order)
+  # 4 pt labels: where blocks are narrower than a label (single-arm C9, C10, C13), st_spread()
+  # moves labels apart and a short grey leader joins each label to its band, as in Fig. 3b.
+  clab_fs <- 4 * PG
+  sep  <- 1.25 * clab_fs / 72                   # in
+  lead <- 2.5 * PG / 72                         # 2.5 pt on the page
+  top_band_y  <- heat_bottom + matrix_size + 0.09
+  left_band_x <- heat_left - 0.09
+  mid_x <- heat_left + ((blocks$start_position + blocks$end_position) / 2 - 0.5) * cell
+  mid_y <- heat_bottom + (length(order) - (blocks$start_position + blocks$end_position) / 2 + 0.5) * cell
+  lx <- st_spread(mid_x, sep, heat_left + sep / 2, heat_left + matrix_size - sep / 2)
+  ly <- st_spread(mid_y, sep, heat_bottom + sep / 2, heat_bottom + matrix_size - sep / 2)
 
   for (i in seq_len(nrow(blocks))) {
     start <- blocks$start_position[i]
@@ -539,23 +561,24 @@ draw_community_blocks <- function(order, heat_left, heat_bottom, matrix_size) {
               y = unit(y_mid, "in"),
               width = unit(block_w, "in"),
               height = unit(block_h, "in"),
-              gp = gpar(fill = NA, col = col, lwd = 1.8))
+              gp = gpar(fill = NA, col = col, lwd = 1.8 * LWK))
 
-    top_band_y <- heat_bottom + matrix_size + 0.09
     grid.rect(x = unit(x_mid, "in"),
               y = unit(top_band_y, "in"),
               width = unit(block_w, "in"),
               height = unit(0.13, "in"),
               gp = gpar(fill = grDevices::adjustcolor(col, alpha.f = 0.88),
                         col = NA))
+    yb <- top_band_y + 0.065
+    grid.segments(unit(x_mid, "in"), unit(yb, "in"), unit(lx[i], "in"), unit(yb + lead, "in"),
+                  gp = gpar(col = "#777777", lwd = 0.8 * LWK))
     grid.text(comm,
-              x = unit(x_mid, "in"),
-              y = unit(top_band_y + 0.20, "in"),
+              x = unit(lx[i], "in"),
+              y = unit(yb + lead + 0.02, "in"),
               rot = 90,
-              just = c("center", "center"),
-              gp = gpar(fontsize = 8.5, fontface = "bold", col = "#333333"))
+              just = c("left", "center"),
+              gp = gpar(fontsize = clab_fs, fontface = "bold", col = "#333333"))
 
-    left_band_x <- heat_left - 0.09
     y_top <- heat_bottom + (length(order) - start + 1) * cell
     y_bottom <- heat_bottom + (length(order) - end) * cell
     y_center <- (y_top + y_bottom) / 2
@@ -566,19 +589,19 @@ draw_community_blocks <- function(order, heat_left, heat_bottom, matrix_size) {
               height = unit(block_height, "in"),
               gp = gpar(fill = grDevices::adjustcolor(col, alpha.f = 0.88),
                         col = NA))
+    xb <- left_band_x - 0.065
+    grid.segments(unit(xb, "in"), unit(y_center, "in"), unit(xb - lead, "in"), unit(ly[i], "in"),
+                  gp = gpar(col = "#777777", lwd = 0.8 * LWK))
     grid.text(comm,
-              x = unit(left_band_x - 0.24, "in"),
-              y = unit(y_center, "in"),
-              just = c("center", "center"),
-              gp = gpar(fontsize = 8.5, fontface = "bold", col = "#333333"))
+              x = unit(xb - lead - 0.02, "in"),
+              y = unit(ly[i], "in"),
+              just = c("right", "center"),
+              gp = gpar(fontsize = clab_fs, fontface = "bold", col = "#333333"))
   }
 }
 
-PAGE_W <- 14.8
-PAGE_H <- 6.5
-
 draw_shared_legend <- function(lx, ltop) {
-  sw <- 0.17
+  sw <- 0.22
   cb_w <- 0.17
   cb_cx <- lx + 0.07 + cb_w / 2
   grid.rect(x = unit(lx + 0.085, "in"), y = unit(ltop, "in"),
@@ -586,20 +609,20 @@ draw_shared_legend <- function(lx, ltop) {
             gp = gpar(fill = arm_cols[["p"]], col = NA))
   grid.text("p arm", x = unit(lx + 0.24, "in"), y = unit(ltop, "in"),
             just = c("left", "center"),
-            gp = gpar(fontsize = 13, col = arm_cols[["p"]]))
-  grid.rect(x = unit(lx + 0.085, "in"), y = unit(ltop - 0.25, "in"),
+            gp = gpar(fontsize = 6 * PG, col = arm_cols[["p"]]))
+  grid.rect(x = unit(lx + 0.085, "in"), y = unit(ltop - 0.32, "in"),
             width = unit(sw, "in"), height = unit(sw, "in"),
             gp = gpar(fill = arm_cols[["q"]], col = NA))
-  grid.text("q arm", x = unit(lx + 0.24, "in"), y = unit(ltop - 0.25, "in"),
+  grid.text("q arm", x = unit(lx + 0.24, "in"), y = unit(ltop - 0.32, "in"),
             just = c("left", "center"),
-            gp = gpar(fontsize = 13, col = arm_cols[["q"]]))
+            gp = gpar(fontsize = 6 * PG, col = arm_cols[["q"]]))
 
-  grid.text("Jaccard\nsimilarity", x = unit(lx, "in"), y = unit(ltop - 0.56, "in"),
+  grid.text("Jaccard\nsimilarity", x = unit(lx, "in"), y = unit(ltop - 0.62, "in"),
             just = c("left", "top"),
-            gp = gpar(fontsize = 13, fontface = "bold", col = "#333333",
+            gp = gpar(fontsize = 6 * PG, fontface = "bold", col = "#333333",
                       lineheight = 1.0))
   cb_n <- length(palette_heat)
-  cb_top <- ltop - 1.12
+  cb_top <- ltop - 1.42
   cb_h <- 2.00
   cb_y <- seq(cb_top - cb_h, cb_top, length.out = cb_n)
   grid.rect(x = unit(rep(cb_cx, cb_n), "in"), y = unit(cb_y, "in"),
@@ -607,10 +630,10 @@ draw_shared_legend <- function(lx, ltop) {
             gp = gpar(fill = palette_heat, col = NA))
   grid.rect(x = unit(cb_cx, "in"), y = unit(cb_top - cb_h / 2, "in"),
             width = unit(cb_w, "in"), height = unit(cb_h, "in"),
-            gp = gpar(fill = NA, col = "#333333", lwd = 0.6))
+            gp = gpar(fill = NA, col = "#333333", lwd = 0.6 * LWK))
   grid.text(c("1.0", "0.5", "0.0"), x = unit(rep(cb_cx + cb_w / 2 + 0.06, 3), "in"),
             y = unit(c(cb_top, cb_top - cb_h / 2, cb_top - cb_h), "in"),
-            just = c("left", "center"), gp = gpar(fontsize = 12, col = "#333333"))
+            just = c("left", "center"), gp = gpar(fontsize = 6 * PG, col = "#333333"))
 }
 
 # Per-arm p/q annotation strip (top + left): red = p arm, blue = q arm.
@@ -633,7 +656,7 @@ draw_fig2bc <- function() {
   grid.newpage()
   grid.rect(gp = gpar(fill = "white", col = NA))
 
-  matrix_size <- 5.2
+  matrix_size <- 5.5
   heat_bottom <- 0.78
   cell <- matrix_size / n
 
@@ -657,14 +680,14 @@ draw_fig2bc <- function() {
   ty <- function(y) heat_bottom + (y - 0.5) * cell
   grid.segments(x0 = unit(tx(segs$x), "in"), y0 = unit(ty(segs$y), "in"),
                 x1 = unit(tx(segs$xend), "in"), y1 = unit(ty(segs$yend), "in"),
-                gp = gpar(col = "#333333", lwd = 0.7, lineend = "square"))
+                gp = gpar(col = "#333333", lwd = 0.7 * LWK, lineend = "square"))
 
   ## Shared legend, in the gap between the two heatmaps, vertically centred on them
-  legend_w    <- 0.60
+  legend_w    <- 1.50
   legend_gap  <- 0.15
   band_space  <- 0.48
   legend_left <- labelB_x + 0.42 + legend_gap
-  legend_h    <- 3.12
+  legend_h    <- 3.42
   legend_top  <- heat_bottom + (matrix_size + legend_h) / 2
   draw_shared_legend(legend_left, legend_top)
 
@@ -689,7 +712,7 @@ stopifnot(identical(tree_tip_order_from_y, tree_order),
 
 pdf_path <- file.path(out_dir, "Fig2bc_jaccard.pdf")
 png_path <- file.path(out_dir, "Fig2bc_jaccard.png")
-pdf(pdf_path, width = PAGE_W, height = PAGE_H, useDingbats = FALSE); draw_fig2bc(); dev.off()
+cairo_pdf(pdf_path, width = PAGE_W, height = PAGE_H); draw_fig2bc(); dev.off()   # cairo keeps fractional font sizes
 png(png_path, width = round(PAGE_W * 300), height = round(PAGE_H * 300),
     res = 300, type = "cairo"); draw_fig2bc(); dev.off()
 
