@@ -231,7 +231,7 @@ All three of the referee's concerns were correct.
 | PAN027 to PAN028 | 186,264 | -0.027 | 0.000 | 0.004 | 0.299 | 730 (0.39%) | 131 (3.0% of 4,403) |
 
   - Negative margins are 8 to 16 times more frequent in the 500 kb chromosome ends than genome-wide, and a further 839 to 1,052 windows per transmission tie at a margin of exactly 0.
-  - The initial candidates sat in this tail, not beyond it. In the original scan the chr9q tract of PAN027 had a margin of -0.0068 (811 windows of 174,942 as low or lower, 0.46th percentile) and the two chr5q tracts -0.0063 and -0.0032 (0.48th and 0.59th percentiles). On the released v1.3.1 assemblies the chr9q tract had -0.0072 (0.39th percentile).
+  - The initial candidates sat in this tail, not beyond it. In the original scan the chr9q tract of PAN027 had a margin of -0.0068 (811 windows of 174,942 as low or lower, 0.46th percentile) and the two chr5q tracts -0.0063 and -0.0032 (0.48th and 0.59th percentiles). On the released v1.3.1 assemblies the chr9q tract had -0.0072 (0.35th percentile).
   - On the corrected assemblies the same tracts have positive margins, because the homolog now matches at identity 1.0000. The chr9q tract has +0.0009 (1.7th percentile) and the chr5q tracts +0.0013 and +0.0018 (2.3rd and 2.9th percentiles).
   - The 51 runs of the final scan have run margins from -0.273 to -0.0004 and lie at or below the 0.46th percentile of their transmission. 48 join acrocentric short arms, two are PAR1 and one joins chr22p to the interior of chr1.
   - A margin of this size does not separate an exchange from the hundreds of windows where a paralogous end matches as well as or better than the homolog. We therefore no longer call a donor from a margin.
@@ -242,7 +242,7 @@ All three of the referee's concerns were correct.
   Neither parent transmitted these copies, so the target holds no identical-by-descent homolog.
   - Runs between non-acrocentric chromosomes number 13 (226 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions outside PAR1. The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 (25 runs, 432 kb).
 
-  - Runs between acrocentric short arms number 189 and 198, against 20 and 8 in the true paternal and maternal transmissions.
+  - Runs between acrocentric short arms number 187 and 189, against 20 and 8 in the true paternal and maternal transmissions.
   - The withdrawn candidates come back.
     The first pair calls the same pairs of ends, chr1p/chr5q (5 runs) and chr9q/chr3q (one run at 136.198-136.214 Mb of the v1.3.2 assembly, next to the former tract).
     In these runs the own chr1p and chr9q of PAN010 (grandmother) did align, at identity 0.928-0.996 and 0.9894, but her chr5q and chr3q matched better (0.999 and 0.9922).

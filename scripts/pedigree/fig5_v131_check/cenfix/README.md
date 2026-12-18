@@ -10,3 +10,7 @@ Results:
 - `repro/`: BED, depth report, depth summary and skip table byte-identical to `v132/n18`; class winners identical after sorting (`repro_class_winners_sorted_md5.txt`, row order differs); runs and statistics byte-identical.
 - `own/`: windows dropped as centromeric 43,496 / 41,181 / 42,870 (pat / mat / kid), scored windows 193,134 / 188,690 / 186,572 (was 188,177 / 183,508 / 179,908); runs tables, `stats/pedigree_runs.*` and `paper_numbers.tsv` byte-identical to v1.3.2 (`runs_compare.log`).
 - `margins/`: `margins/margins.py` (env `MARGINS_V132_PREFIX=cenfix/own/`) on the own-mask tables; no window or item margin value changes, only counts and percentiles.
+
+Second round (`cenfix_submit2.sh`, `cenfix_runs.sbatch`, jobs in `jobs2.tsv`): released v1.3.1 paternal scan (own mask `masks/rel131pat.own_cen.bed` from `annot_v131b`) and the two permuted parent-child pairs (same PAN027 queries, so `masks/pat.own_cen.bed` and `masks/mat.own_cen.bed`), roots `rel131_{repro,own}` and `perm_{repro,own}`.
+- Old mask: BED, depth report, depth summary, skip table and runs byte-identical; class winners identical after sorting (`repro2_class_winners_sorted_md5.txt`).
+- Own mask: 13 runs lost, all inside the own mask and the active HOR, none gained, no identity change (`runs_compare2.*`); `margins2/` = margins with both own-mask scans (released chr9q tract 0.3944 -> 0.3520 percentile); `ed6/` = ED6c panel with the own-mask v1.3.2 class winners.

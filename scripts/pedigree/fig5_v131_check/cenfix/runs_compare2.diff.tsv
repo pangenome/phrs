@@ -1,0 +1,14 @@
+state	transmission	side	query_chrom	query_start	query_end	donor_chrom	donor_haplotype	category	bp	mean_same_identity	mean_inter_identity
+own	rel131	only_in_old	chr3	96786000	96804000	chr21	h1	acro_other	18000	0.945285	0.994951
+own	permpat	only_in_old	chr13	9816000	9832000	chr21	h2	acro_acro	16000	0.777125	0.950964
+own	permpat	only_in_old	chr13	9860000	9872000	chr21	h2	acro_acro	12000	0.979428	0.985109
+own	permpat	only_in_old	chr3	96604000	96614000	chr14	h2	acro_other	10000	0.879921	0.954808
+own	permmat	only_in_old	chr21	9378000	9408000	chr13	h2	acro_acro	30000	0.819020	0.980055
+own	permmat	only_in_old	chr21	9410000	9424000	chr13	h2	acro_acro	14000	0.832463	0.982357
+own	permmat	only_in_old	chr22	11342000	11368000	chr14	h1	acro_acro	26000	0.887568	0.980056
+own	permmat	only_in_old	chr22	11374000	11386000	chr14	h1	acro_acro	12000	0.971200	0.972874
+own	permmat	only_in_old	chr22	11402000	11428000	chr14	h1	acro_acro	26000	0.828850	0.967773
+own	permmat	only_in_old	chr22	11432000	11452000	chr14	h2	acro_acro	20000	0.852413	0.981231
+own	permmat	only_in_old	chr22	11518000	11534000	chr14	h2	acro_acro	16000	0.859328	0.977601
+own	permmat	only_in_old	chr22	11536000	11556000	chr14	h2	acro_acro	20000	0.831700	0.978038
+own	permmat	only_in_old	chr22	11590000	11626000	chr14	h1	acro_acro	36000	0.827607	0.980127

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Drawn runs of the pedigree scan: v1.3.2 run (CHM13-coordinate centromere mask) vs reproduction vs own-assembly mask.
-usage: compare_runs_cenfix.py OUT_TSV STATE=DIR ...   (DIR holds T.runs.tsv for T in pat mat kid, the plotter's whole_genome_ribbon_runs.tsv)
+usage: [CMP_SETS=a,b] compare_runs_cenfix.py OUT_TSV STATE=DIR ...   (DIR holds T.runs.tsv for T in CMP_SETS, default pat,mat,kid, the plotter's whole_genome_ribbon_runs.tsv)
 First STATE is the reference. Class: acrocentric (category acro_acro, query and donor acrocentric), PAR1 (PAR_XY), other (all the rest, e.g. acro_other).
 Prints per state, transmission and plotter category: runs and bp; then every run present in one state and absent in another
 (key: query chrom, start, end, donor chrom, donor haplotype)."""
-import csv, sys
+import csv, os, sys
 from datetime import datetime
 ACRO = {"chr13", "chr14", "chr15", "chr21", "chr22"}
 def log(*a): print(f"[{datetime.now().astimezone().isoformat(timespec='seconds')}]", *a, flush=True)
-OUT = sys.argv[1]; ST = [a.split("=", 1) for a in sys.argv[2:]]
+OUT = sys.argv[1]; ST = [a.split("=", 1) for a in sys.argv[2:]]; TS = os.environ.get("CMP_SETS", "pat,mat,kid").split(",")
 log("start", " ".join(sys.argv[1:]))
 R = {}
 for st, d in ST:
-    for t in ("pat", "mat", "kid"):
+    for t in TS:
         R[st, t] = {(r["query_chrom"], int(r["query_start"]), int(r["query_end"]), r["target_chrom"], r["donor_haplotype"]): r
                     for r in csv.DictReader(open(f"{d}/{t}.runs.tsv"), delimiter="\t")}
 def cls(r):
@@ -21,7 +21,7 @@ def cls(r):
     return "other"
 rows = []
 for st, _ in ST:
-    for t in ("pat", "mat", "kid"):
+    for t in TS:
         n = {}
         for r in R[st, t].values():
             for k in (r["category"], "class:" + cls(r), "all"):
@@ -30,7 +30,7 @@ for st, _ in ST:
 ref = ST[0][0]
 diff = []
 for st, _ in ST[1:]:
-    for t in ("pat", "mat", "kid"):
+    for t in TS:
         a, b = R[ref, t], R[st, t]
         for k in sorted(set(a) - set(b)): diff.append([st, t, "only_in_" + ref, *k, a[k]["category"], a[k]["bp"], a[k]["mean_same_identity"], a[k]["mean_inter_identity"]])
         for k in sorted(set(b) - set(a)): diff.append([st, t, "only_in_" + st, *k, b[k]["category"], b[k]["bp"], b[k]["mean_same_identity"], b[k]["mean_inter_identity"]])
