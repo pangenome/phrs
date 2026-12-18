@@ -28,10 +28,15 @@ dd[, run := cumsum(c(1, diff(bin) != 1 | partner_arm[-1] != partner_arm[-.N])), 
 blk <- dd[, .(xmin = min(start) / 1e3, xmax = max(end) / 1e3, n = .N, partner = short(partner_arm[1]),
               comm = partner_community[1], y = y[1]), by = .(arm, run)]
 cat("blocks:", nrow(blk), "from", nrow(dd), "bins, all labelled\n")
-# fonts, legend position and page size as ED2 (make_functional_component_heatmap.R), canonical paper community palette
+# Print size: drawn 338.6 pt (the paper text width) wide and included at scale 1, so sizes are page
+# points (geom_text size in mm = pt / .pt). Paper style (submission/scripts/figures/fig_style.R): axis
+# title 7 pt, ticks, row labels and legend 6 pt, partner labels 5 pt (3.5 pt before). Line widths keep
+# their former page width (old 15 in device printed at 0.3135).
+K <- 0.3135; PT <- ggplot2::.pt
+# legend position and colours as ED2 (make_functional_component_heatmap.R), canonical paper community palette
 # (submission/scripts/figures/make_fig2a_pggb_layout.R)
 pal <- c(C1 = "#2E6FBB", C2 = "#D95F02", C3 = "#1B9E77", C4 = "#7570B3", C5 = "#E7298A", C6 = "#66A61E",
-         C7 = "#E6AB02", C8 = "#A6761D", C9 = "#1F78B4", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
+         C7 = "#E6AB02", C8 = "#A6761D", C9 = "#17BECF", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
          C13 = "#CAB2D6", C14 = "#6A3D9A", C15 = "#B15928")
 lum <- function(h) { v <- col2rgb(h) / 255; drop(c(0.299, 0.587, 0.114) %*% v) }
 blk[, txt := ifelse(lum(pal[comm]) < 0.6, "white", "#1f1f1f")]
@@ -39,21 +44,22 @@ ylab_col <- ifelse(grepl("_p$", rev(ex$arm)), "#CC3B38", "#1F5EA8")   # p/q colo
 p <- ggplot(blk) +
   geom_rect(data = data.table(y = seq_len(nrow(ex))), aes(xmin = 0, xmax = 500, ymin = y - 0.45, ymax = y + 0.45),
             fill = "#f2f2f2", inherit.aes = FALSE) +
-  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = y - 0.45, ymax = y + 0.45, fill = comm), colour = "white", linewidth = 0.35) +
-  geom_text(aes(x = (xmin + xmax) / 2, y = y, label = partner, colour = txt), size = 3.9, fontface = "bold") +
+  geom_rect(aes(xmin = xmin, xmax = xmax, ymin = y - 0.45, ymax = y + 0.45, fill = comm), colour = "white", linewidth = 0.35 * K) +
+  geom_text(aes(x = (xmin + xmax) / 2, y = y, label = partner, colour = txt), size = 5 / PT, fontface = "bold") +
   scale_colour_identity() +
   scale_fill_manual(values = pal, breaks = intersect(paste0("C", 1:15), unique(blk$comm)), name = "Partner community") +
   scale_x_continuous(breaks = seq(0, 500, 100), limits = c(0, 500), expand = c(0.005, 0)) +
   scale_y_continuous(breaks = seq_len(nrow(ex)), labels = rev(ex$lab), expand = c(0.01, 0)) +
   labs(x = "Distance from the telomere (kb)", y = NULL, title = NULL) +
-  theme_minimal(base_size = 14) +
+  theme_minimal(base_size = 6) +
   theme(panel.grid = element_blank(),
-        axis.text.y = element_text(size = 15, colour = ylab_col),
-        axis.text.x = element_text(size = 13),
-        axis.title.x = element_text(size = 16, margin = margin(t = 6)),
-        legend.position = "bottom", legend.key.size = unit(0.6, "cm"), legend.box.spacing = unit(0.1, "cm"),
-        legend.title = element_text(size = 15), legend.text = element_text(size = 14)) +
+        axis.text.y = element_text(size = 6, colour = ylab_col),
+        axis.text.x = element_text(size = 6),
+        axis.title.x = element_text(size = 7, margin = margin(t = 2.5)),
+        legend.position = "bottom", legend.key.size = unit(6, "pt"), legend.box.spacing = unit(2, "pt"),
+        legend.margin = margin(0, 0, 0, 0), legend.title = element_text(size = 6),
+        legend.text = element_text(size = 6, margin = margin(l = 1.5)), plot.margin = margin(3, 6, 2, 3)) +
   guides(fill = guide_legend(nrow = 1, label.position = "right"))
-ggsave(file.path(here, "figure_ed3_module_maps.pdf"), p, width = 15, height = 6.5, units = "in", device = cairo_pdf, bg = "white")
-ggsave(file.path(here, "figure_ed3_module_maps.png"), p, width = 15, height = 6.5, units = "in", dpi = 220, bg = "white")
+ggsave(file.path(here, "figure_ed3_module_maps.pdf"), p, width = 338.59 / 72, height = 2.04, units = "in", device = cairo_pdf, bg = "white")
+ggsave(file.path(here, "figure_ed3_module_maps.png"), p, width = 338.59 / 72, height = 2.04, units = "in", dpi = 600, bg = "white")
 cat("wrote", file.path(here, "figure_ed3_module_maps.pdf"), "\n")

@@ -2,14 +2,14 @@
 
 Manuscript "Concerted evolution and unorthodox recombination of human subtelomeres"
 
-Dear Dr Trenkmann,
+Dear Dr. Trenkmann,
 
 We thank you and the five referees for their review.
 The referees found real defects, and we corrected each of them.
-We retracted both pedigree exchange candidates, because one came from an assembly error and the other from an alignment artefact.
+We retracted both pedigree exchange candidates, because one came from an assembly error and the other from an alignment artifact in the transmission to PAN027 (mother) and from a comparison with the paternal copy of PAN028 (granddaughter) in the transmission to her.
 We added the tests of concerted evolution that Referee #1 asked for, and they now form a Results section of their own.
 We tested the contact analyses against simulated placement errors, uniquely mapped reads, covariates and matched segmental duplications, and we reduced the contact claims to what these controls support.
-We also redid the PHR call on a final flank set, and every number in the paper and in this letter comes from it.
+We also redid the call of pseudo-homolog regions (PHRs) on a final flank set, and every number in the paper and in this letter comes from it.
 Below we answer each point, quote the referee's comment verbatim, and name the sections and figures we changed.
 We submit a tracked-changes PDF against the submitted version (`submission/paper_tracked_changes.pdf`, made by `submission/make_tracked_changes.sh`), and we will give the final word count of the main text in the covering letter [TODO].
 
@@ -20,7 +20,7 @@ Andrea Guarracino and Erik Garrison, on behalf of the authors
 ## Notes on the tags in this letter
 
 We redid the PHR call on a final flank set (see Referee #1, major point 8).
-We excluded 33 chromosome ends with assembly errors at the telomere join (in 30 of them no ONT read crosses the join).
+We excluded 33 chromosome ends with assembly errors at the telomere join (in 30 of them no Oxford Nanopore Technologies, ONT, read crosses the join).
 We also reran wfmash with `-F 0.01` on all targets, because the default minimizer frequency filter dropped the DXYS20 array on Xp.
 Items we have not yet written into the manuscript carry [TODO].
 Figure numbers in our responses refer to the revised manuscript, and the quoted comments keep the submitted numbers: submitted Fig. 3 (browser views) is now Extended Data Fig. 8, Fig. 4 (contacts) is Fig. 3, Fig. 5 (pedigree) is Extended Data Fig. 6, and the new Fig. 4 shows concerted evolution.
@@ -29,20 +29,25 @@ Figure numbers in our responses refer to the revised manuscript, and the quoted 
 
 - We tested concerted evolution directly, with the three tests Referee #1 proposed (allelic against paralogous divergence along the chromosome end, duplicon copy trees, and gene conversion), in a new Results section and in Fig. 4a-d.
 - We retracted both pedigree exchange candidates.
-  We corrected the assemblies of all four pedigree members with each person's own long and short reads (63,394 changes, release v1.3.2) and repeated the scan, which finds no exchange between non-homologous ends outside PAR1 and the acrocentric short arms.
-- We simulated read placement errors from the matched assemblies, rebuilt Hi-C with uniquely mapped reads, controlled the contact association for six covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
+  We corrected the assemblies of all four pedigree members with each person's own long and short reads (63,394 changes, release v1.3.2) and repeated the scan, which finds no exchange between non-homologous ends outside the first pseudoautosomal region (PAR1) and the acrocentric short arms.
+- We simulated read placement errors from the matched assemblies, rebuilt Hi-C with uniquely mapped reads, controlled the contact association for seven covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
   We now describe sequence-contact concordance as a gradient and not as a property exclusive to PHR sequence.
 - We tested the mouse stages with pair-level inference, clustered standard errors and a permutation null that keeps the arm-pair structure.
   The shared mouse sequence is mostly satellite, so we removed the stage comparison from the paper and state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 - We showed that the gene-copy enrichment rests on a few amplified families, ran it against matched non-telomeric segmental duplications, and rewrote the abstract and Results to describe copy abundance of these families and not a functional repertoire.
 - We redid the PHR call on a final flank set, repeated it on 5 Mb flanks, varied the stopping rule, the scan length and the number of chromosomes per window, and repeated it without alignments using k-mers.
-- We quantified the two claims that rested on Fig. 1A by eye, the concentration of sharing at chromosome ends against a segmental-duplication density null and the shared positional profile against circular shifts.
+- We quantified the two claims that rested on Fig. 1a by eye, the concentration of sharing at chromosome ends against a segmental-duplication density null and the shared positional profile against circular shifts.
 - We separated sequence sharing, exchange and proximity in the Introduction and Discussion, added the comparative frame (great apes, common bean, yeasts, Plasmodium, vertebrates), and related the communities to the D4Z4 characterization of Xiao et al. 2026 and the end-specific telomere lengths of Karimian et al. 2024.
-- We added a population comparison (Hudson F_ST against genome-wide values from the same individuals), the cell type of every contact dataset, and the repository README the referees asked for.
+- We added a population comparison (Hudson fixation index, F_ST, against genome-wide values from the same individuals), the cell type of every contact dataset, and the repository README the referees asked for.
 
 ## Referee #1
 
 ### General comments
+
+> The manuscript carries no line numbers, which made the review process not so straightforward, so we refer to locations by page and figure when appropriate.
+
+**Response.**
+We apologize. The revised manuscript carries continuous line numbers.
 
 > The compartment itself is not new.
 > Linardopoulou et al. and Riethman and Ambrosini established the phenomenon, and the PHR concept and proximity-driven model come from the authors' own work on acrocentrics and Robertsonian chromosomes.
@@ -78,14 +83,14 @@ We ran all three tests the referee proposed.
 *Allelic against paralogous divergence along the chromosome end.*
 Over every aligned base pair of the all-against-all alignment of the 18,794 telomere-anchored windows, we compared the divergence between copies of the same arm in different haplotypes (allelic) with the divergence between copies on different chromosomes (paralogous).
 Paralogous copies are 0.89% divergent against 0.15% for allelic copies (medians).
-The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C11, C3 and C8, 1.25 in PAR2, and 6.9 to 27 in the other communities.
-Along the chromosome end the median ratio is 1.2 to 2.1 within the first 16 kb and 6.9 at 200 to 500 kb.
+The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C11, C3 and C8, 1.25 in PAR2, 6.9 to 12.3 in C12, C5, C2 and C6, and 27 in C4, a residual pairing of two arms.
+Along the chromosome end the median ratio is 1.2 to 2.1 between 6 and 16 kb and 6.9 at 200 to 500 kb.
 A single duplication followed by independent divergence would leave the same divergence along the whole duplicated block.
 We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
 
 *Duplicon copy trees.*
-We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, from 20 sampled haplotypes (9 to 20 carry copies of a family, 24 for the repeat).
-As a control, the same procedure on the adjacent 100 kb of unique sequence recovers each individual's two haplotypes as sister copies for all 124 arms we tested.
+We built neighbor-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, from 16 to 20 sampled haplotypes per family (9 to 20 of them carry copies) and 27 for the repeat (24 carry copies).
+As a control, the same procedure on the adjacent 100 kb of unique sequence finds one copy per haplotype in each of the 124 family and arm combinations we could test (27 arms), and no copy on another arm except between the X and Y short arms of four pseudoautosomal families, whose flank is itself pseudoautosomal.
 Where exchange is known to occur, in the acrocentric short arms and in all seven pseudoautosomal families, copies from different arms interleave, so the test detects exchange where it is known.
 For the families the referee named, the D4Z4 copies interleave across ends, the TUBB8 copies form one clade per end, and in SEPTIN14 and OR4F only some ends form their own clade.
 Copies of each end also form their own clade in FAM87 and FRG2, and in IL9R and WASIR2 apart from their pseudoautosomal copies, which is the pattern of an old duplication without later exchange.
@@ -94,8 +99,8 @@ A tree cannot date an exchange, but interleaved copies show that some copies at 
 
 *Gene conversion.*
 On the copy alignments of the duplicon families, GENECONV detects two events among TUBB8 copies, one in SEPTIN14 (inside an Alu element shared with 1p and 7p) and none in OR4F.
-HiFi and ONT reads support both TUBB8 events, and the children inherited them.
-The maternal 18p of HG01884 ends in 38 kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a 180 bp tract of 18p-type sequence.
+PacBio high-fidelity (HiFi) and ONT reads support both TUBB8 events, and the children inherited them.
+The maternal 18p of HG01884 ends in 38 kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a 184 bp tract of 18p-type sequence.
 In both families the 1000 Genomes reads place the segment in the mother.
 A scan of all windows in 2 kb bins finds 36,637 tracts at 1,681 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
 They cover 6.9% of the scored sequence in C3, 5.2% in C8, 3.4% in C11, 0.07% in C2 and 12.2% in the acrocentric short arms.
@@ -107,9 +112,9 @@ At each position we compared the haplotype with the other haplotypes of its own 
 We called a donor-type site where at least 90% of the copies of another arm share the haplotype's base and at most 10% of the copies of its own arm do, and a tract where at least two donor-type sites run with no own-arm-type site between them.
 We applied three controls before counting.
 First, independent errors or recurrent mutations would scatter donor-type sites among own-arm sites, so for each haplotype window and donor arm we computed the exact expected number of runs if the two kinds of site were in random order, and we kept a run only when fewer than 0.05 runs at least as long are expected by chance in that window.
-Of 69,974 runs, 31,998 pass, with at most 561 expected by chance (false discovery rate at most 1.8%).
+Of 69,974 runs, 31,998 pass, with at most 561 expected by chance (false discovery rate at most 1.8%). We merged the runs of different donor arms that overlap in the same haplotype window into one event, and 7,420 events contain a passing run.
 Second, 2.9% of these events overlapped an HMM-Flagger call of the HPRC release against 0.68% of scored 2 kb bins, so we removed the 211 events that overlap a call and the 25 events of samples without Flagger calls.
-Third, we realigned the copies of a random sample of events with minimap2 instead of wfmash and recomputed the sites with the same thresholds, and 46 of 49 events found in one individual and 22 of 30 shared events reappear (68 of 79, 86%, 95% CI 77-92%).
+Third, we realigned the copies of a random sample of events with minimap2 instead of wfmash and recomputed the sites with the same thresholds, and 46 of 49 events found in one individual and 22 of 30 shared events reappear (68 of 79, 86%, 95% confidence interval, CI, 77-92%).
 After these filters 7,184 events remain, with median length 456.5 bp and 4 donor-type sites.
 We find 1,507 of them in a single individual, 5,619 shared between individuals and 58 without an individual count at their locus, and 4,743 lie outside the 2 kb tracts.
 In a random sample of 30 significant events drawn before the Flagger filter (20 in one individual and 10 shared), HiFi reads support all 28 events outside Flagger calls, with no read column inside any of them disagreeing with the assembly.
@@ -144,7 +149,7 @@ Discussion, paragraph on the ratio of genealogical depths R.
 The referees were right about the pedigree.
 We retract both exchange candidates.
 The corrected analysis finds no exchange between non-homologous chromosome ends outside PAR1 and the acrocentric short arms.
-The genome-wide result, inter-chromosomal subtelomeric sharing organised into communities across 232 individuals, does not depend on the pedigree.
+The genome-wide result, inter-chromosomal subtelomeric sharing organized into communities across 232 individuals, does not depend on the pedigree.
 In this letter we name the four family members PAN011 (grandfather), PAN010 (grandmother), PAN027 (mother, their daughter) and PAN028 (granddaughter, the daughter of PAN027).
 
 *What we did.*
@@ -152,8 +157,8 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
    We corrected the version 1.3.1 assemblies of all four family members with each person's own reads, which gave version 1.3.2.
    We aligned all reads of each person (Illumina and Element short reads from the cell line, Illumina short reads from blood, PacBio HiFi and ONT duplex long reads from blood) to that person's version 1.3.1 assembly.
    Where the long reads showed a local assembly problem, we reassembled the region from the person's HiFi and ONT reads and kept the new sequence only when more HiFi and more ONT reads aligned better to it and the Illumina error k-mers (Merqury) did not rise.
-   We also fixed two chromosome ends. We replaced the last 63 kb of the chr9q haplotype 2 of PAN011 (grandfather), which repeated his chr1p end, with a contig assembled from his HiFi reads, and we removed a 10 kb tail without telomeric repeats from the maternal chr22q of PAN027 (mother).
-   Elsewhere we called variants with DeepVariant and changed the assembly where both cell-line short-read sets called the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called it.
+   We also fixed two chromosome ends. We replaced the last 63 kb of the chr9q haplotype 2 of PAN011 (grandfather), which contained a 62 kb copy of his chr1p end, with a contig assembled from his HiFi reads, and we removed a 10 kb tail without telomeric repeats from the maternal chr22q of PAN027 (mother).
+   Elsewhere we called variants with DeepVariant and changed the assembly where both cell-line short-read sets called the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called it. Where fewer than 90% of the short-read bases at a site had mapping quality 20 or more, as in duplicated sequence, we accepted a short-read change only when the HiFi or ONT reads supported it, because short reads misplaced between copies can make the copies falsely identical.
    At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each haplotype the length that its other haplotype lacked.
    In the two children we took repeat lengths at heterozygous sites from the copy inherited from a parent.
    We repeated the calls on the corrected sequence until no correctable site was left.
@@ -180,17 +185,18 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
 All three of the referee's concerns were correct.
 - All three calls fell on one paternal haplotype.
   The chr9q/chr3q call came from a misassembly of that haplotype.
-  - In both releases the terminal ~150 kb of the chr9q haplotype 2 of PAN011 (grandfather) disagree with his own long reads, and the release QC marks a misjoin at the start of the block.
+  - In both releases the terminal 62 kb of the chr9q haplotype 2 of PAN011 (grandfather) is a copy of his own chr1p end and disagrees with his own long reads, and the release quality control (QC) marks a misjoin at the start of the block.
   - The released terminus carries a reverse-complement copy of a segment of his own chr1p, with 100% of its canonical 21-mers within chr1p, collinear over 60 kb.
   - His own chr9q sequence was therefore missing at that terminus, and his chr3q won by default.
 - chr5q/chr1p was called in two transmissions.
-  This was an alignment artefact.
-  - At the seed-frequency cutoff of the original scan, the chr5q homologue of PAN011 (grandfather) never entered the alignment, so chr1p won by default.
-  - At threshold 48 the chr5q homologue reaches the last base of its contig at identity 1.0000.
+  In the transmission to PAN028 (granddaughter) the original scan compared the wrong copy: it took haplotype 1 of every chromosome as her maternal copy, and on chr5 haplotype 1 is the copy from her father, so the chr5q of PAN027 (mother) could not match it (same-chromosome identity 0.891).
+  In the transmission to PAN027 (mother) it was an alignment artifact.
+  - At the seed-frequency cutoff of the original scan, the chr5q homolog of PAN011 (grandfather) never entered the alignment, so chr1p won by default.
+  - At threshold 48 the chr5q homolog reaches the last base of its contig at identity 1.0000.
     It matches the tract of PAN027 (mother) at 48 diagnostic sites against 1 for chr1p.
   - No chr1p/chr5q run remains on the corrected assemblies.
 - The margin was 1% or less.
-  We agree that a margin of this size cannot identify a donor at subtelomeric ends, where the competing sequences are near-identical paralogues.
+  We agree that a margin of this size cannot identify a donor at subtelomeric ends, where the competing sequences are near-identical paralogs.
   We no longer use the margin as evidence (Methods, "Why a margin alone cannot identify a donor here").
 
 *The four requests.*
@@ -198,31 +204,45 @@ All three of the referee's concerns were correct.
   Every scan now aligns the transmitted haplotype to both haplotypes of the transmitting parent.
   At the former candidate we went further, because the set of candidates that reaches the aligner can create or remove a call.
   - We offered every competing paternal end at once, in one all-against-all alignment, with a seed-frequency threshold high enough to filter nothing.
-  - We scored each candidate with IMPG graph dice over the 20 kb tract (Methods).
+  - We scored each candidate with the graph dice similarity of IMPG (implicit pangenome graph) over the 20 kb tract (Methods).
 
 | candidate (corrected assemblies, plus the released chr9q) | graph dice to the paternal chr9q of PAN027 (mother), across the tract |
 |---|---|
 | corrected chr9q haplotype 2 of PAN011 (grandfather), from his own HiFi reads only, no data from PAN027 | 1.0000 |
 | chr3q haplotype 2 of PAN011 | 0.9985 |
 | released (misassembled) chr9q haplotype 2 of PAN011 | 0.9918 |
-| chr9q haplotype 1 of PAN011 | no alignment (the 20 kb tract has no hit in the last 3 Mb of this haplotype) |
+| chr9q haplotype 1 of PAN011 | no dice value (minimap2 asm5 aligns only 265 bp of the 20 kb tract to the last 3 Mb of this haplotype) |
 
-  The homologue wins.
-  The difference between chr3q and the homologue is 0.15% in graph dice.
+  The homolog wins.
+  The difference between chr3q and the homolog is 0.15% in graph dice.
   That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.54% divergent (Extended Data Fig. 4d).
 
-  The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence at all.
+  The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence.
   A non-homologous end that carries a block missing from one of the homologous ends is the concerted-evolution signal itself. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
   The pedigree figure moved to Extended Data Fig. 6, as a worked example of an assembly error that mimics an exchange.
 - A genome-wide distribution of identity margins.
-  We no longer call a donor from a margin, and no candidate remains to locate on such a distribution.
-  - We show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6B).
-  - We list every run of the final scan with its mean same-chromosome and non-homologous identity (`submission/supporting_material/Fig5_pedigree_runs.tsv`).
+  We computed it for every 2 kb window of the three transmitted haplotypes that aligned to any non-homologous chromosome of the transmitting parent (193,134, 188,690 and 186,572 windows from PAN011 (grandfather) to PAN027 (mother), from PAN010 (grandmother) to PAN027, and from PAN027 to PAN028 (granddaughter), of which 192,217, 188,340 and 186,264 have a match on both sides).
+  The margin is the identity to the best window of the same chromosome in the parent minus the identity to the best window on any other parental chromosome.
+
+| transmission (corrected assemblies) | windows with both matches | 0.1% quantile | 1% quantile | 5% quantile | median | windows with a negative margin | of these in the 500 kb chromosome ends |
+|---|---|---|---|---|---|---|---|
+| PAN011 to PAN027 | 192,217 | -0.108 | 0.000 | 0.004 | 0.291 | 928 (0.48%) | 355 (7.9% of 4,478 end windows) |
+| PAN010 to PAN027 | 188,340 | -0.040 | 0.001 | 0.004 | 0.293 | 573 (0.30%) | 109 (2.3% of 4,647) |
+| PAN027 to PAN028 | 186,264 | -0.027 | 0.000 | 0.004 | 0.299 | 730 (0.39%) | 131 (3.0% of 4,403) |
+
+  - Negative margins are 7.6 to 16.4 times more frequent in the 500 kb chromosome ends than genome-wide, and a further 839 to 1,052 windows per transmission tie at a margin of exactly 0.
+  - The initial candidates sat in this tail, not beyond it. In the original scan the chr9q tract of PAN027 had a margin of -0.0068 (811 windows of 174,942 as low or lower, 0.46th percentile) and the two chr5q tracts -0.0063 and -0.0032 (0.48th and 0.59th percentiles). The chr5q tract of PAN028 (granddaughter), compared with her paternal copy, had -0.107 (674 windows of 167,355, 0.40th percentile). On the released v1.3.1 assemblies the chr9q tract had -0.0072 (0.35th percentile).
+  - On the corrected assemblies the same tracts have positive margins, because the homolog now matches at identity 1.0000. The chr9q tract has +0.0009 (1.7th percentile) and the chr5q tracts of PAN027 +0.0013 and +0.0018 (2.3rd and 2.9th percentiles).
+  - The 51 runs of the final scan have run margins from -0.273 to -0.0004 and lie at or below the 0.46th percentile of their transmission. 48 join acrocentric short arms, two are PAR1 and one joins chr22p to the interior of chr1.
+  - A margin of this size does not separate an exchange from the hundreds of windows where a paralogous end matches as well as or better than the homolog. We therefore no longer call a donor from a margin.
+  - Response Figure 2 (`response/figures/Response_Fig2_identity_margins.pdf`) shows the three distributions with the candidates and the runs marked, with the margin axis cut at -0.35 (70, 33 and 19 windows lie below it). We also show the window-level best matches across the former tract, on the released and on the corrected assemblies (Extended Data Fig. 6b), and we list every run of the final scan with its mean same-chromosome and non-homologous identity (`submission/supporting_material/Fig5_pedigree_runs.tsv`).
 - A false-positive estimate from permuted parent-child pairs.
   We ran the same scan, with the same parameters, on the two permuted pairs that this family allows, the paternal haplotype of PAN027 (mother) against PAN010 (grandmother), and her maternal haplotype against PAN011 (grandfather).
+  Methods now describe this control and its counts (pedigree section, "Permuted parent-child pairs").
   Neither parent transmitted these copies, so the target holds no identical-by-descent homolog.
-  - Runs between non-acrocentric chromosome ends number 13 (226 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions outside PAR1.
-  - Runs between acrocentric short arms number 189 and 198, against 20 and 8 in the true paternal and maternal transmissions.
+  - Runs between non-acrocentric chromosomes number 13 (226 kb) in the first pair and 9 (134 kb) in the second, against 0 in each of the three true transmissions outside PAR1. The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 (25 runs, 432 kb).
+
+  - Runs between acrocentric short arms number 187 and 189, against 20 and 8 in the true paternal and maternal transmissions.
   - The withdrawn candidates come back.
     The first pair calls the same pairs of ends, chr1p/chr5q (5 runs) and chr9q/chr3q (one run at 136.198-136.214 Mb of the v1.3.2 assembly, next to the former tract).
     In these runs the own chr1p and chr9q of PAN010 (grandmother) did align, at identity 0.928-0.996 and 0.9894, but her chr5q and chr3q matched better (0.999 and 0.9922).
@@ -241,7 +261,8 @@ All three of the referee's concerns were correct.
 Results "Direct test for exchange between non-homologous ends", rewritten as a direct test with a negative result.
 Abstract, last sentences.
 Extended Data Fig. 6 (pedigree, released and corrected windows across the former tract, paternal scan on the corrected assemblies).
-Methods "Pedigree direct-alignment windows" (assembly correction, transmission scan, "Why a margin alone cannot identify a donor here", competitive similarity test, chromosome-copy assignment, runs and Leiden communities, assembly quality of the runs).
+Results "Direct test for exchange between non-homologous ends", chr5q call in the transmission to PAN028.
+Methods "Pedigree direct-alignment windows" (assembly correction, transmission scan with each assembly's own centromere, "Why a margin alone cannot identify a donor here" with the genome-wide margin distribution, "Permuted parent-child pairs", competitive similarity test, chromosome-copy assignment, runs and Leiden communities, assembly quality of the runs).
 Data availability (list of corrections and the rebuild script).
 
 ### Major point 3
@@ -253,7 +274,7 @@ Data availability (list of corrections and the rebuild script).
 
 **Response.**
 The referee's second alternative was correct.
-The calls were artefacts.
+The calls were artifacts.
 After the retraction the pedigree calls no exchange outside PAR1 and the acrocentric short arms.
 It therefore implies no rate that conflicts with the four discrete 4q/10q transfers that Lemmers et al. (2010) found across human populations.
 On the request for a per-meiosis rate with its uncertainty, zero events in three transmissions give a Poisson 95% upper bound of 1.0 event per transmission (-ln 0.05 / 3).
@@ -261,7 +282,7 @@ Three transmissions cannot constrain the rate more tightly than that.
 The population data constrain exchange better, as a ratio of genealogical depths R (Discussion and Extended Data Table 2).
 - In PAR1 a crossover is obligate in every male meiosis, yet copies on X and Y still coalesce about 200,000 generations ago, as deep as two alleles there (allelic divergence 0.48%), because exchange makes the two loci a single pool.
 - R is 1.00 where mixing is complete (acrocentric short arms, PAR1).
-  It is 1.68 at the telomeric end of the compartment, 5.93 for the average block and 12.3 in the least cohesive community (C6; C4 at 27.2 is a residual pairing of two arms, not a cohesive group).
+  It is 1.68 at the telomeric end of the compartment, 5.93 for the average block and 12.3 in the least cohesive community (C6), and C4 at 27.2 is a residual pairing of two arms, not a cohesive group.
 - Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.47 down to 0.088.
 
 **Changes.**
@@ -284,15 +305,15 @@ We agree with the referee's reading of the flank control and we added the simula
 *The flank control.*
 The 100 kb immediately centromere-ward of each PHR carries no shared paralogous sequence and is uniquely mappable, so it is the first of the two options the referee lists.
 We now report two statistics on the identical arm-pair set.
-The binary contrast B/W is 0.0263 in PHR windows and 0.0020 in the flanks at 50 kb, and 0.0284 against 0.0012 at 20 kb (HG002 Hi-C).
+Over the 2,830 pairs of HG002 arm copies on different chromosomes, the binary contrast B/W is 0.0563 in PHR windows and 0.0173 in the flanks at 50 kb, and 0.0575 against 0.0142 at 20 kb (HG002 Hi-C).
 B/W therefore places the flanks above the PHR windows, as the referee read.
-The arm-level Mantel ρ between sequence similarity and contact orders the two window types the other way, 0.655 against 0.522 in HG002 and 0.655 against 0.525 in CHM13.
+The arm-level Mantel ρ between sequence similarity and contact at 50 kb orders the two window types the other way, 0.655 against 0.524 in HG002 (803 pairs of arms on different chromosomes) and 0.673 against 0.533 in CHM13 (688 pairs).
 B/W is a ratio of two class means, so it follows contact that crosses a community boundary, whereas the Mantel ρ is a rank correlation over the whole arm matrix.
 We agree that the flank comparison by itself does not exclude placement errors, and we no longer use it as that test.
 
 *Read-level simulation.*
 For each chromosome end we simulated reads whose two ends come from the same end, so that every contact between two ends is a mapping error, and we processed them with the same pipelines as the real data, on the assembly of the same genome.
-The error profiles come from the real reads, sampled along every input file, and the mapped simulated reads match the real ones (HG002 Hi-C read 1 mismatches per aligned base 1.17% simulated against 1.15% real, pairs passing MAPQ ≥ 1 58.5% against 54.7%, MAPQ ≥ 2 7.2% against 7.48%).
+The error profiles come from the real reads, sampled along every input file, and the mapped simulated reads match the real ones (HG002 Hi-C read 1 mismatches per aligned base 1.17% simulated against 1.15% real, pairs passing mapping quality (MAPQ) ≥ 1 58.5% against 54.7%, MAPQ ≥ 2 7.2% against 7.48%).
 In HG002 Hi-C the rate at which reads from one PHR were placed on another follows the sequence similarity of the two PHRs, with Spearman ρ = 0.775 over 2,830 pairs.
 This is the mis-assignment against Jaccard similarity the referee asked for, and it confirms the concern.
 The simulated matrices alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C and 0.660 in Pore-C at 50 kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity.
@@ -308,10 +329,10 @@ We restricted reads and monomers by mapping quality.
 *Uniquely mappable bins.*
 We also ran the restricted analysis the referee asks for.
 From the realistic read simulation we know, for every simulated read, where it comes from and where the pipeline placed it.
-We called a 50 kb bin uniquely mappable when at least 95% of the reads simulated from it return to its own chromosome (maternal or paternal) and at most 5% of the reads placed in it come from another chromosome.
+We called a 50 kb bin uniquely mappable when it has at least 20 simulated reads, at least 95% of the reads simulated from it return to its own chromosome (maternal or paternal) and at most 5% of the reads placed in it come from another chromosome.
 These bins cover 4.5% of the PHR sequence in HG002 (0.62 of 13.90 Mb, 16 arms) and 13.9% in CHM13 (0.95 of 6.84 Mb, 14 arms), and no acrocentric short arm keeps any.
 With a 1% limit instead of 5%, 3 arms keep a bin in CHM13 and none in HG002, too few for a test.
-We rebuilt the arm-level contact matrices from these bins only, with the published procedure, after checking that the same code on all bins reproduces the arm-level matrices of the final PHR set exactly (maximum difference 0) and their Mantel values over pairs of arms on different chromosomes (0.748, 0.655, 0.483 and 0.302).
+We rebuilt the arm-level contact matrices from these bins only, with the published procedure, after checking that the same code on all bins reproduces the arm-level matrices of the final PHR set exactly (maximum difference 0) and their Mantel values over pairs of arms on different chromosomes (0.748 in CHM13 Hi-C over 652 pairs of the 37 arms with contacts, 0.655, 0.483 and 0.302 in HG002 Hi-C, Pore-C and CiFi over 803 pairs).
 On the arms that keep unique bins, the arm-level Mantel ρ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, p = 0.0003) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, p = 0.16) against 0.810, and 0.073 in Pore-C (10 arms with contacts, 43 pairs, p = 0.33) against 0.458 with all bins of the 16 HG002 arms, and CiFi keeps contacts on only 4 arms.
 So restricting to uniquely mappable bins removes 86 to 96% of the PHR sequence, which by construction is the sequence shared between chromosomes, and on the small remainder the association persists only in HG002 Hi-C.
 We read this as the limit of what proximity ligation can resolve inside shared sequence, and we rely on the simulation-based subtraction of expected placement errors (above) as the test of whether misplacement explains the association.
@@ -334,7 +355,7 @@ Simulation code paths in Methods.
 
 **Response.**
 We ran this control, and the answer depends on the assay.
-We drew pairs of segmental duplications from the same genome (SEDEF), with both loci at least 1 Mb from chromosome ends and outside acrocentric short arms, so interstitial and pericentromeric.
+We drew pairs of segmental duplications from the same genome (SEDEF calls for CHM13, the HG002 v1.1 release calls for HG002), with both loci at least 1 Mb from chromosome ends and outside acrocentric short arms, so interstitial and pericentromeric.
 We matched them to the PHR pairs by caliper matching on identity, alignment length and family copy number (caliper 0.25, up to three controls per PHR pair, without replacement).
 The PHR pairs that found controls are 100 of 357 in CHM13 and 215 of 734 in HG002, and the standardized mean differences are 0.06 or less in HG002 and 0.11 or less in CHM13.
 In CHM13 the control set has 155 loci (84 interstitial, 71 pericentromeric), and we used the same set as the target of the enrichment control (major point 9).
@@ -362,26 +383,26 @@ New Methods section "Contact controls: partial Mantel and matched duplications".
 The referee is right on the composition, and we now state it and re-ran the analysis with satellite excluded.
 We annotated the 78 mouse flanks with RepeatMasker 4.2.4 and the Dfam 4.0 library: satellite covers 95.9% of the p-arm flank sequence (36.95 of 38.54 Mb, mostly major satellite GSAT_MM and minor satellite SYNREP_MM) and 0.14% of the q-arm flank sequence.
 Before any masked run we reproduced the published distance matrix and all eight contact tables exactly, and the published arm-level Mantel values to the fourth decimal.
-Satellite carries most of the shared sequence: with satellite masked before calling, 12 PHRs on 9 arms remain instead of 49 on 27, and only three arm pairs still share sequence (chr7p-chrXq, Jaccard 0.63; chr11q-chrXq, 0.08; chr11q-chr7p, 0.06).
-These three pairs rank first, second and tenth in contact among 35 arm pairs at 20 kb at leptotene and pachytene, and the arm-level Mantel association persists (rho 0.31 to 0.47, p 0.0003 to 0.037 over the four stages, 20 and 50 kb, and contact bins dropped at 25%, 50% or 90% satellite).
-Dropping only the satellite-rich contact bins and keeping the original PHRs also leaves the association positive (rho 0.40 to 0.81 at 20 kb, all p <= 1e-4).
-On the same 318 arm pairs, the association is 0.39, 0.57, 0.62 and 0.34 (leptotene to diplotene) with all contact bins and 0.80, 0.81, 0.79 and 0.80 without the bins that are at least half satellite, so contacts measured on satellite weaken the association rather than create it.
+Satellite carries most of the shared sequence: with satellite masked before calling, 12 PHRs on 9 arms remain instead of 49 on 27, and only three arm pairs still share sequence (chr7p-chrXq with Jaccard 0.63, chr11q-chr7p with 0.06 and chr11q-chrXq with 0.08).
+With contact bins at least 25% or 50% satellite removed, these three pairs rank first, second and tenth in contact among 35 arm pairs at 20 kb at leptotene and pachytene (first, second and seventh at 90%), and the arm-level Mantel association persists (rho 0.31 to 0.47, p 0.0003 to 0.037 over the four stages, 20 and 50 kb, and contact bins dropped at 25%, 50% or 90% satellite).
+Dropping only the satellite-rich contact bins and keeping the original PHRs also leaves the association positive (rho 0.40 to 0.81 at 20 kb, all p ≤ 10^-4).
+On the 318 arm pairs that keep contact after we drop the bins that are at least half satellite, the association is 0.39, 0.57, 0.62 and 0.34 (leptotene to diplotene) with all contact bins and 0.80, 0.81, 0.79 and 0.80 without the bins that are at least half satellite, so contacts measured on satellite weaken the association rather than create it.
 Similar non-satellite subtelomeres are therefore among the most contacting mouse ends, but three arm pairs cannot resolve stages, so the stage comparison rests on the satellite-rich p-arm ends.
 The split by arm type shows the same, because the q-arm flanks are nearly satellite-free.
 Over pairs of two p-arm PHRs the correlation is 0.285, 0.508, 0.323 and 0.023 from leptotene to diplotene (n = 722), with its maximum at zygotene.
 Over pairs of two q-arm PHRs it is 0.352, 0.338, 0.406 and 0.420 (n = 42), with its maximum at diplotene.
 The zygotene maximum is therefore a feature of the satellite-rich p-arm ends, as the referee says, and we cannot exclude chromocenter clustering as its cause.
-We therefore removed the stage comparison from the abstract, the Results and the Discussion, Fig. 3C keeps the per-stage values with a legend that says we do not compare them, and we state that the human contact maps are somatic (Discussion).
+We therefore removed the stage comparison from the abstract, the Results and the Discussion, Fig. 3c keeps the per-stage values with a legend that says we do not compare them, and we state that the human contact maps are somatic (Discussion).
 Of the 27 mouse arms with PHRs, 20 are p-arm ends and 7 are q-arm ends.
 As the referee notes, mouse chromosomes are telocentric, so the 20 p-arm flanks are the centromere-side ends.
 They are the ends of all 19 autosomes and chrX, and the 7 q-arm ends are those of chr8, chr9, chr10, chr11, chr17, chr19 and chrX (Methods, mouse pipeline).
-We now state that the shared mouse sequence is mostly satellite next to the centromere and that completing this analysis will require Pore-C contact maps of mouse meiosis (Results, mouse paragraph).
+We now state that the shared mouse sequence is mostly satellite next to the centromere and that completing this analysis will require Pore-C contact maps of mouse meiosis (Results, mouse sentences at the end of the second paragraph of "Subtelomere similarity mirrors physical proximity").
 
 **Changes.**
-Results "Subtelomere similarity mirrors physical proximity", mouse paragraph (satellite fraction from Dfam 4.0, satellite-masked call and contact tests, stage comparison removed, Pore-C sentence).
+Results "Subtelomere similarity mirrors physical proximity", mouse sentences at the end of the second paragraph (satellite fraction from Dfam 4.0, satellite-masked call and contact tests, stage comparison removed, Pore-C sentence).
 Methods "Mouse pipeline", satellite annotation, masking and regression check (scripts/mouse/satmask/), stage contrasts removed.
 Abstract (mouse sentence).
-Fig. 3C legend (the per-stage values are not compared).
+Fig. 3c legend (the per-stage values are not compared).
 Discussion, model paragraph (mouse shared sequence is satellite, somatic human maps).
 Methods "Mouse pipeline", list of centromere-side ends.
 
@@ -409,8 +430,8 @@ The two-way cluster-robust slope gives narrower intervals (for HG002 Pore-C 0.34
 The within-arm-pair permutation does not apply to a single human genome, because an arm pair holds at most four PHR pairs (the two haplotypes of each end) and one in CHM13, so the permutation leaves almost all similarity in place (null mean 0.370 against the observed 0.376 in HG002 Pore-C).
 The variation in similarity is between arm pairs, and the arm-level Mantel test, which permutes whole arms, is the test of that association.
 
-*An explicit test for Fig. 3C.*
-A paired test of the stage contrasts with clustered variance and a bootstrap over the 27 chromosome ends does not separate zygotene from pachytene, and because the shared mouse sequence is mostly satellite (major point 6) we no longer compare stages in the paper, and the Fig. 3C legend says so.
+*An explicit test for Fig. 3c.*
+A paired test of the stage contrasts with clustered variance and a bootstrap over the 27 chromosome ends does not separate zygotene from pachytene, and because the shared mouse sequence is mostly satellite (major point 6) we no longer compare stages in the paper, and the Fig. 3c legend says so.
 
 *Arm-type assortativity.*
 We now test it with arm type permuted across arms and community sizes fixed (20,000 permutations).
@@ -419,9 +440,9 @@ Without C7, C6 and the two pseudoautosomal communities, 11 of 25 within-communit
 The referee is right that the excess comes from these communities, and the other communities show no arm-type excess.
 
 *Stability of C6.*
-We tested C6 with a bootstrap that resamples the PHRs of every arm 1,000 times and rebuilds the arm-level matrix and trees: C6 is recovered in every replicate by neighbour-joining and by UPGMA, and 11 of the 12 communities with two or more arms are recovered in at least 94% of replicates (Methods, "Statistical controls for the clustering statistics"). C6 is softer under other distances.
+We tested C6 with a bootstrap that resamples the PHRs of every arm 1,000 times and rebuilds the arm-level matrix and trees: C6 is recovered in every replicate by neighbor-joining and by UPGMA, and 11 of the 12 communities with two or more arms are recovered in at least 94% of replicates (Methods, "Statistical controls for the clustering statistics"). C6 is softer under other distances.
 In an alignment-free check that replaces the graph distance by a k-mer (mash) distance, Leiden gives 16 arm-level communities against our 15 (adjusted Rand index 0.81), and the differences fall in C6, the 2q/20p pair and the placement of 4p.
-In Methods we now report community stability across 1,000 Leiden seeds on the final set. We now report the partition that comes out most often, in 754 seeds, in which 3q, 11p, 15q and 19p form C3 and 7p, 9q and 16q form C8. The second partition, in 213 seeds (mean silhouette 0.336 against 0.351), joins these seven arms except 15q in one community, and all other communities are identical. We state in Methods that community assignment summarises the strongest relationships between arms and that the boundary between C3 and C8 is not fixed by the data.
+In Methods we now report community stability across 1,000 Leiden seeds on the final set. We now report the partition that comes out most often, in 754 seeds, in which 3q, 11p, 15q and 19p form C3 and 7p, 9q and 16q form C8. The second partition, in 213 seeds (mean silhouette 0.336 against 0.351), joins these seven arms except 15q in one community, and all other communities are identical. We state in Results and Methods that community assignment summarizes the strongest relationships between arms and that the boundary between C3 and C8 is not fixed by the data.
 
 *The causal sentence.*
 We removed "PHR sharing is therefore constrained by chromosome-arm context".
@@ -430,8 +451,8 @@ The Results now report the counts and the permutation p-values above without a c
 **Changes.**
 Abstract (mouse sentence).
 Results "Community structure of subtelomeric sharing", last paragraph (arm-type test).
-Results "Subtelomere similarity mirrors physical proximity", first paragraph (human intervals) and mouse paragraph.
-Fig. 3C legend.
+Results "Subtelomere similarity mirrors physical proximity", first paragraph (human intervals) and mouse sentences at the end of the second paragraph.
+Fig. 3c legend.
 Methods "Hi-C, Pore-C and CiFi pipeline" (bootstrap over chromosome ends), "Mouse pipeline" and "Pangenome graph, similarity and community detection" (arm-type permutation).
 Methods "Hierarchical clustering and resampling controls" (C6).
 
@@ -450,7 +471,7 @@ We agree that the PHR definition propagates downstream, and we revisited it in f
 
 *A final flank set.*
 While we checked the flanks for this point, we found 33 chromosome ends with an assembly error near the telomere, and we excluded them (Methods, Exclusions and flank extraction).
-They fall in four groups, an internal telomere and TAR1 next to an N run (23 ends), an N run that no read crosses (4), a short outer piece ending in telomeric repeat (3), and scaffolding chimeras, including the NA18982 18q flank that the submitted version already excluded (3).
+They fall in four groups, an internal telomere and TAR1 (telomere-associated repeat 1) next to an N run (23 ends), an N run that no read crosses (4), a short outer piece ending in telomeric repeat (3), and scaffolding chimeras, including the NA18982 18q flank that the submitted version already excluded (3).
 In 30 of them no ONT read crosses the join, 0 to 445 kb from the terminal telomere, whereas 10 to 22 ONT reads cross the N runs of 8 control ends whose joins are correct.
 The release labels 26 of the 33 as telomere-to-telomere scaffolds and none as gapless telomere-to-telomere contigs.
 We also found that the default wfmash minimizer frequency filter dropped the DXYS20 minisatellite array on Xp, so that no mapping started there.
@@ -466,10 +487,11 @@ Within 500 kb the PHR length is identical in 96.6% of flanks (18,161 of 18,794),
 The 101 Yq PHRs grow from 330-335 kb (PAR2) to 425-440 kb, because the satellite next to PAR2 (beta satellite, HSat3 and a composite satellite in the CHM13 annotation) matches sequence that the acrocentric short arms carry 2-5 Mb from their telomere, outside their 500 kb flanks, so all 2,012 added 5 kb windows are shared with acrocentric short arms and none with chrX.
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
 The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and the longest of the 31 CHM13 PHRs that make it up is 295 kb, so the flank does not censor it.
-We relabelled the last length column of Fig. 1B as 500+, and its legend now states that PHRs in that column reach the edge of the 500 kb flank, so their length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
+We relabeled the last length column of Fig. 1b as 500+, and its legend now states that this column holds the 1,145 PHRs of 490 kb or more, among them the 1,110 that reach the edge of the 500 kb flank, whose length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
 We restricted "walking inward from each telomere until inter-chromosomal similarity disappears" to the 14,531 of 15,641 PHRs that end inside the flank, and we give the 1,110 that reach its edge, 718 on the acrocentric short arms, 388 on Xp and Yp and 4 on other ends, as lower bounds.
 
 *Parameters and their sensitivity.*
+We justify each parameter of the call by measuring how much the result depends on it.
 Stopping after one, two or three failed windows instead of four gives 15,600, 15,638 and 15,641 PHRs, and limiting the inward scan to 25 to 400 kb gives 15,641, all on the same 41 arms.
 Raising the identity from 95% to 97% or 99% gives 15,613 and 13,824 PHRs, and requiring 10 or 3 alignments per chromosome instead of 5 gives 15,638 and 15,654 PHRs (Methods). The alignments hold no record below 95% identity, and the 5 kb window is fixed in the stored alignment index.
 We therefore also repeated the PHR call without alignments, which uses none of these parameters.
@@ -478,7 +500,7 @@ Of the 18,794 flanks, both calls find a PHR in 15,641, the k-mer call alone in 4
 The k-mer PHRs lie on the same 41 arms, plus 5 to 10 kb next to the telomere on 371 chr8q flanks, whose telomeric windows match flanks of chr9, chr16 and chr3, and 10 kb on one chr5p flank.
 In a mash screen of the 18,794 flanks against each CHM13 chromosome, chr3p ranks last of 48 arms in sharing with another chromosome, chr14q, chr11q, chr2p, chr18q and chr5p rank 41 to 47, and chr8q ranks 31.
 We compared the PHRs with the Ambrosini duplicon annotation (Additional data file 3 of Ambrosini et al. 2007, 1,151 modules and 2,045 aligned duplicons, BLAST at 90% identity or more on repeat-masked 500 kb subtelomere assemblies).
-For each of the 40 ends that the annotation covers outside the pseudoautosomal regions, we measured the sequence that has a duplicon on another subtelomere and the extent of that sequence from the telomere.
+For each of the 40 ends that the annotation covers outside PAR1 (including Xq and Yq, which carry PAR2), we measured the sequence that has a duplicon on another subtelomere and the extent of that sequence from the telomere.
 At 95% identity, the identity of our call, 30 ends carry both shared duplicons (3 kb or more) and PHRs, 6 carry neither (2p, 3p, 5p, 8q, 11q and 14q, all PHR-free in our call), no end carries shared duplicons without PHRs, and 4 carry PHRs without shared duplicons (7q, 12q, 13q and 20p).
 Across the 40 ends, the extent of the shared duplicons from the telomere correlates with our median PHR length (Spearman ρ = 0.82).
 Of the four PHR-only ends, Ambrosini et al. report an unsequenced gap next to the telomere of 20p, with a subtelomeric repeat region that hybridization shows to be extensive and to contain large duplicons, and on 7q, 12q and 13q the PHRs that transposable-element masking removes (423 of 445, 449 of 449 and 446 of 449) are 61 to 71% transposable elements (medians), which their repeat-masked search does not align.
@@ -486,7 +508,7 @@ At their own 90% threshold, 2p and 5p also carry 36 and 49 kb of shared duplicon
 We measured per-arm detection power by spiking shared sequence into the flanks and repeating the alignment and the call with the paper's parameters.
 In every haplotype of each of the seven PHR-free arms we replaced the L bp next to the telomere with the L bp next to the 16q telomere of the same haplotype (sequence that 16q shares with other ends), carrying exactly the substitutions that give identity D to the donor, for L = 5, 20 and 50 kb and D = 95, 97 and 99%, and called 40 haplotypes per arm and condition.
 As controls we placed the same inserts right after the natural PHR of 4p, 12p and 17p.
-At 99% identity the call finds the insert in 39 or 40 of 40 haplotypes on every PHR-free arm already at 5 kb, and in 40 of 40 at 20 and 50 kb; at 97% in 36 to 39 of 40 at 5 kb and 40 of 40 at 20 and 50 kb; at 95%, the call's identity threshold, in 1 to 11 of 40 at 5 kb and 37 to 40 of 40 at 20 and 50 kb.
+At 99% identity the call finds the insert in 39 or 40 of 40 haplotypes on every PHR-free arm already at 5 kb, and in 40 of 40 at 20 and 50 kb. At 97% it finds it in 36 to 39 of 40 at 5 kb and 40 of 40 at 20 and 50 kb. At 95%, the call's identity threshold, it finds it in 1 to 11 of 40 at 5 kb and 37 to 40 of 40 at 20 and 50 kb.
 The controls behave the same way: at 97 and 99% the 4p and 12p PHRs extend over 20 and 50 kb inserts in 40 of 40 haplotypes.
 On 17p the PHR extends in at most 35 of 40, because in the other 5 haplotypes the call from the 40 spiked flanks alone truncates the natural PHR (from 50 to 80 kb to 5 to 25 kb in the same call on the unmodified flanks), so the insert lies out of reach.
 The spiked calls use the alignments of the 40 spiked flanks only, without the records in which these flanks are queries of other ends, so they are a lower bound of the full call.
@@ -495,8 +517,8 @@ The seven arms without PHRs therefore do not lack sharing for want of power: on 
 *Recovered fractions of the known systems.*
 At 5 Mb the Xp and Yp PHRs end at a median of 2.44 Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough.
 We measured the recovered fractions in CHM13, where the truth is annotated, as the share of the truth inside the 500 kb flank that the CHM13 PHR covers on the final set.
-For PAR2 we used the T2T PAR annotation (chm13v2.0_PAR.bed), and for 4q/10q and 10p/18p the T2T segmental-duplication calls (SEDEF, chm13v2.0_SD.full.bed) on one end whose partner lies in the flank of the other end.
-The CHM13 PHR recovers 99.7% of PAR2 (330 of 331 kb inside the flank), 98.2% of the 4q segmental duplications shared with 10q (180 of 183 kb), 99.4% of the 10q duplications shared with 4q (180 of 181 kb), 100% of the 18p duplications shared with 10p (241 of 241 kb) and 88.6% of the 10p duplications shared with 18p (70 of 79 kb).
+For PAR2 we used the telomere-to-telomere (T2T) PAR annotation (chm13v2.0_PAR.bed), and for 4q/10q and 10p/18p the T2T segmental-duplication calls (SEDEF, chm13v2.0_SD.full.bed) on one end whose partner lies in the flank of the other end.
+The CHM13 PHR recovers 99.7% of PAR2 (330 of 331 kb inside the flank), 98.2% of the 4q segmental duplications shared with 10q (180.0 of 183.4 kb), 99.4% of the 10q duplications shared with 4q (180 of 181 kb), 100% of the 18p duplications shared with 10p (241 of 241 kb) and 88.6% of the 10p duplications shared with 18p (70 of 79 kb).
 Restricting the duplications to 95% identity or more changes only 4q, to 99.2%.
 Across all haplotypes the Xq and Yq PHRs have a median length of 330 kb (329 of 329 Xq flanks and 101 of 101 Yq flanks carry a PHR), against 333.7 kb for PAR2 on CHM13 chrX.
 The 138 kb PAR1 tract of the pedigree scan measures something else.
@@ -512,18 +534,18 @@ We characterize the terminal sequence in a new Results section, where we show th
 We repeated the call with repeats masked after the alignment, using the RepeatMasker annotation of each assembly: only alignments that keep 3 kb of unmasked sequence count, and windows with less than 3 kb of unmasked sequence are skipped, so the scan walks through repeat-dense stretches.
 Masking satellites (including TAR1) and interstitial telomeric repeats gives 15,620 PHRs (15,641 unmasked) on the same 41 arms, with a median length of 100 kb (105 kb unmasked).
 Masking transposable elements as well gives 13,946 PHRs on 40 arms, with a median length of 115 kb, and the median PHR keeps 95.8% of its unmasked length.
-Of the 1,696 PHRs lost, 1,628 lie on four ends, 12q (449, all of its PHRs), 13q (446), 7q (423) and 1q (310). Transposable elements cover a median of 61 to 74% of these PHRs (49% of the PHRs that remain), 1,270 of the 1,696 lost PHRs keep no 5 kb window with 3 kb of unmasked sequence, and the other 426 keep a median of one such window, which does not pass. On these ends the masked call therefore has almost nothing left to test.
+Of the 1,696 PHRs lost (one chr14p flank also gains a PHR, so 15,641 - 1,696 + 1 = 13,946), 1,628 lie on four ends, 12q (449, all of its PHRs), 13q (446), 7q (423) and 1q (310). Transposable elements cover a median of 61 to 74% of these PHRs (49% of the PHRs that remain), 1,270 of the 1,696 lost PHRs keep no 5 kb window with 3 kb of unmasked sequence, and the other 426 keep a median of one such window, which does not pass. On these ends the masked call therefore has almost nothing left to test.
 With mash distances, the arm-level communities of the masked PHRs agree with the 15 communities of the paper as well as those of the unmasked PHRs do: the adjusted Rand index is 0.81 unmasked, 0.81 with satellites and interstitial telomeric repeats masked and 0.79 with transposable elements also masked (40 arms, 12q has no PHR left), and the arm-level distances correlate with those of the paper at Spearman 0.89, 0.87 and 0.91.
 We rebuilt the pggb graph and the communities on both masked PHR sets. With satellites and interstitial telomeric repeats masked, UPGMA gives the same 14 clusters, and arm-level Leiden gives our 15 communities exactly (adjusted Rand index 1.00). With transposable elements also masked, Leiden gives 17 communities on 40 arms (adjusted Rand index 0.84): C1, C3, C7, C8, C11, C12, C14, C15 and the single-arm communities of 16p, 17p and 4p are unchanged, 13q joins 10p and 18p, 17q separates from the other C6 arms, 9p separates from C5, and 7q stands alone because 12q has no PHR left.
 
 **Changes.**
 Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (PHR rule as coded, 5 Mb sentence).
 Methods "Alignment, implicit pangenome graph and PHR detection" (identity 97% and 99%, 3 and 10 alignments, repeat-masked calls and their graph communities, recovered fractions of PAR2, 4q/10q and 10p/18p, comparison with the Ambrosini duplicon annotation, per-arm detection power).
-Fig. 1B legend (saturation at 500 kb).
+Fig. 1b legend (saturation at 500 kb).
 Methods "Exclusions and flank extraction" (final flank set, 18,794 flanks).
 Methods "Alignment, implicit pangenome graph and PHR detection" (rule as coded, failed windows bridged inside a PHR, stopping-rule, scan-length and chromosome-count sensitivity).
 New Methods section "Alignment-free check of PHR calling".
-New Results section "The exchange junction is a copy-variable TERRA promoter".
+New Results section "The exchange junction is a copy-variable promoter of telomeric repeat-containing RNA".
 
 ### Major point 9
 
@@ -537,28 +559,32 @@ New Results section "The exchange junction is a copy-variable TERRA promoter".
 **Response.**
 The referee's arithmetic is correct and we made all three changes.
 We report the counts on the final PHR set, whose CHM13 PHR on 8p grows from 10 to 30 kb and on 17p from 15 to 45 kb and takes in two more annotated copies (RPL23AP53 on 8p and SCGB1C2 on 17p), so 402, 187 and 209 become 404, 189 and 211.
-Of the 404 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term and cannot enter the test, and over half of these are uncharacterised `LOC` loci.
+Of the 404 gene copies whose midpoints fall in a PHR, 215 carry no Gene Ontology (GO) or Reactome term and cannot enter the test, and over half of these are uncharacterized `LOC` loci.
 The 189 annotated copies derive from only 40 gene families, and eight families contribute 143 of them.
 124 of the 211 enriched terms draw every one of their copies from a single family.
 The 19 SEPTIN14-associated copies behind the 25-fold spermatid development term lie at 10 loci, one subtelomere on each of 10 chromosomes, so they are one family, as the referee says.
 
 *Copies collapsed to families.*
-When we remove each term's largest contributing family, none of the 211 terms stays significant.
+We repeated the test with one unit per gene family, the gene that supplies each copy's annotation, with the same hypergeometric test, Benjamini-Hochberg correction within each collection, Holm correction across the 31,235 tests and thresholds.
+The 189 annotated PHR copies collapse to 40 of 20,225 families, and a family counts for a term if one of its PHR copies carries it (in the background, one of its copies).
+None of the 211 terms survives (smallest within-collection q = 0.25, regulation of binding, 4 of the 40 PHR families), 79 keep a nominal p ≤ 0.05, and spermatid development drops to one family (p = 0.15).
+The result is the same when a PHR family counts a term carried by any of its copies in the genome, and with copies assigned by any overlap 1 of 210 terms survives (regulation of binding, 5 of 44 families, q = 0.020).
+When we instead remove only each term's largest contributing family, none of the 211 terms stays significant either.
 
 *Matched non-subtelomeric duplications as target.*
 We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5.
 These control duplications carry 404 annotated copies from 146 families and support 288 terms, and only 21 of the 211 PHR terms are among them, 19 of the 21 through SEPTIN14 copies.
 SEPTIN14 copies in the control duplications carry spermatid development too (fold 4.5, within-family q = 0.023, not significant after the global Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome ends.
-The DUX4 terms are absent from the control duplications, which hold one DUX4 copy.
+The DUX4 terms are not enriched in the control duplications, which hold one DUX4 and three DUXA copies.
 As a check, the 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recover 210 of the 211 PHR terms among their 212.
 
 *The abstract.*
-The abstract now says that copy-number enrichment is concentrated in a few amplified gene families, and the Results end the enrichment paragraph with "The analysis therefore describes the abundance of a small number of amplified duplicon families, not a functional repertoire of the compartment".
+The abstract now says that the gene copies come mostly from a few amplified gene families and that counting each family once leaves no gene-ontology term significantly enriched, and the Results state in the enrichment paragraph "The analysis therefore describes the abundance of a small number of amplified duplicon families, not a functional repertoire of the compartment".
 
 **Changes.**
 Abstract.
 Results "Functional enrichment within subtelomeric PHRs", rewritten.
-Methods "Copy-number-aware gene ontology enrichment", new paragraph on the duplication control.
+Methods "Copy-number-aware gene ontology enrichment", new paragraph on the duplication control and new sentences on the family-level test.
 Extended Data Fig. 2.
 
 ### Major point 10
@@ -587,7 +613,7 @@ Discussion, new paragraph "Exchange between non-homologous chromosome ends is no
 **Response.**
 We added a scope statement at the end of the Introduction.
 PHR calling, the sequence communities, population structure and the tests of homogenization compare the 465 assemblies with one another, without a reference.
-CHM13 is the coordinate system of the genome-wide survey (Fig. 1A) and of the browser views (Extended Data Fig. 8), and its gene annotation is the substrate of the gene-copy enrichment (Extended Data Fig. 2).
+CHM13 is the coordinate system of the genome-wide survey (Fig. 1a) and of the browser views (Extended Data Fig. 8), and its gene annotation is the substrate of the gene-copy enrichment (Extended Data Fig. 2).
 The contact analyses use the assembly of the genome whose contacts we measured.
 
 **Changes.**
@@ -599,15 +625,15 @@ Introduction, last paragraph.
 > We assume these are telomeric or subtelomeric repeats rather than PHRs, but the reader would be better served if the panels agreed, or if called PHRs had their own track in 1A.
 
 **Response.**
-The signal at chr3p and chr8q in the submitted Fig. 1A came from short sequences, 87 bp to 2.5 kb, reached through transitive alignment hops.
-We redrew Fig. 1A keeping only sequences reached over at least 3 kb.
+The signal at chr3p and chr8q in the submitted Fig. 1a came from short sequences, 87 bp to 2.5 kb, reached through transitive alignment hops.
+We redrew Fig. 1a keeping only sequences reached over at least 3 kb.
 In the new panel none of the seven arms without PHRs (chr2p, chr3p, chr5p, chr8q, chr11q, chr14q, chr18q) shows a partner chromosome in its terminal 500 kb, even at a single haplotype, so the two panels agree.
-The legend states the rule of each panel, and the region track of Fig. 1A marks the called PHRs.
+The legend states the rule of each panel, and the region track of Fig. 1a marks the called PHRs.
 The referee's reading of chr8q agrees with our alignment-free call, which finds sharing only in the first 5 to 10 kb of 371 chr8q flanks, in telomeric windows that match chr9, chr16 and chr3.
 
 **Changes.**
-Fig. 1A legend.
-Fig. 1A redrawn with a 3 kb minimum length and a 10 kb minimum transitive length, legend, and Methods "Whole-genome implicit pangenome survey".
+Fig. 1a legend.
+Fig. 1a redrawn with a 3 kb minimum length and a 10 kb minimum transitive length, legend, and Methods "Whole-genome implicit pangenome survey".
 
 ### Minor point 5
 
@@ -615,13 +641,13 @@ Fig. 1A redrawn with a 3 kb minimum length and a 10 kb minimum transitive length
 
 **Response.**
 We drew the centromeres of all 24 chromosomes from the CHM13 cytoband annotation on their own row, so chrY, chr14 and chr21 have their centromere and no centromere lies over a PHR.
-We gave the insets a green scale, distinct from Fig. 1B.
+We gave the insets a green scale, distinct from Fig. 1b.
 Both changes are in the redrawn panel.
-The region track now marks the PHRs of this study and, as a separate class, the acrocentric PHRs on the short arms proximal to the rDNA arrays, from our earlier study.
+The region track now marks the PHRs of this study and, as a separate class, the acrocentric PHRs on the short arms proximal to the ribosomal DNA (rDNA) arrays, from our earlier study.
 
 **Changes.**
-Fig. 1A (centromere row, inset colour scale), redrawn.
-Fig. 1A region track (PHRs of this study, acrocentric short-arm PHRs as a separate class) and legend.
+Fig. 1a (centromere row, inset color scale), redrawn.
+Fig. 1a region track (PHRs of this study, acrocentric short-arm PHRs as a separate class) and legend.
 
 ### Minor point 6
 
@@ -648,26 +674,27 @@ Methods "Whole-genome implicit pangenome survey".
 > We would be happy if the authors could comment on that.
 
 **Response.**
-We redrew Fig. 3A and Fig. 3B on the final PHR set and made the following changes.
+We redrew Fig. 3a and Fig. 3b on the final PHR set and made the following changes.
 
 *Points on the vertical axis.*
 These are PHR pairs with Jaccard similarity 0, which share no graph node, 630 of 2,830 pairs in HG002 Pore-C.
 We do not filter pairs on similarity, so these pairs stay in the panel, and the legend now says so.
 
-*B/W labelled per assay.*
+*B/W labeled per assay.*
 In the legend and text we give each B/W value with its assay, genome, resolution and normalization.
-The B/W of Fig. 3B is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.052 on the final PHR set.
-The 0.0284 and 0.0012 of the Results are HG002 Hi-C at 20 kb for PHR windows and flanks, and at 50 kb the values are 0.0263 and 0.0020.
-In CHM13 Hi-C at 50 kb they are 0.0671 and 0.0529.
-All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced contacts between the PHR regions of two arms on different chromosomes, divided by the summed length of the regions and scaled to the largest value.
-The submitted text called this an observed/expected normalization, which was wrong, and we corrected the Results, the Fig. 3B legend and the Methods.
+The B/W of Fig. 3b is HG002 Pore-C at 20 kb, 0.054 in the submitted figure and 0.093 on the final PHR set.
+The submitted value also counted the 96 pairs of arm copies on the same chromosome, among them the maternal and paternal copies of each arm, which share a community and have the highest contacts of the matrix, and on the final set that count gives 0.052. We now leave these pairs out, as the definition says.
+The Results give HG002 Hi-C at 20 kb, 0.0575 for PHR windows and 0.0142 for flanks, and at 50 kb 0.0563 and 0.0173.
+In CHM13 Hi-C at 50 kb they are 0.0687 and 0.0542.
+All B/W values, Hi-C and Pore-C alike, come from the same arm-level matrices: ICE-balanced (iterative correction and eigenvector decomposition) contacts between the PHR regions of two arms on different chromosomes (2,830 pairs in HG002, 688 in CHM13), divided by the summed length of the regions and scaled to the largest value.
+The submitted text called this an observed/expected normalization, which was wrong, and we corrected the Results, the Fig. 3b legend and the Methods.
 
 *Pair inclusion.*
 Each point is one unordered pair of the PHR sequences of one genome, because a contact map holds only its own sample.
-In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 3A.
+In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 3a.
 The other panels differ for three reasons.
 HG002 Hi-C now has all 2,830 pairs (the submitted table had 2,413, because the earlier run of the per-pair script dropped 417 pairs that have valid bins in the balanced matrix, and rerunning the same script on the same matrix keeps them), CiFi (2,757) lacks one PHR sequence of chr13p, and CHM13 Hi-C (688) comes from a different genome with 38 PHR sequences.
-We put this rule in the legends of Fig. 3A and Extended Data Fig. 1.
+We put this rule in the legends of Fig. 3a and Extended Data Fig. 1.
 
 *Non-zero CiFi pairs.*
 At 50 kb, 2,468 of the 2,757 CiFi pairs have zero contact, which leaves 289 non-zero pairs.
@@ -677,12 +704,12 @@ At 20 kb, the resolution of Extended Data Fig. 1, 264 of the 2,757 pairs have no
 We think that read placement explains most of the difference.
 Our Hi-C matrices keep multi-mapping reads and place them at random among equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers.
 In the simulation the misplaced Hi-C reads follow sequence similarity (ρ = 0.775), and placement errors alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C against 0.660 in Pore-C.
-In the simple Mantel test HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.483), a difference of 0.172.
+In the simple Mantel test over all 820 arm pairs, the pair set of the corrected values, HG002 Hi-C exceeds HG002 Pore-C (0.655 against 0.485), a difference of 0.170.
 After we subtract the expected errors, the arm-level Mantel ρ at 50 kb is 0.490 in HG002 Hi-C and 0.477 in Pore-C, a difference of 0.013, so the correction removes 92% of the gap.
 We added this comment to the Results.
 
 **Changes.**
-Fig. 3A and Fig. 3B redrawn on the final PHR set, Fig. 3A, Fig. 3B and Extended Data Fig. 1 legends.
+Fig. 3a and Fig. 3b redrawn on the final PHR set, Fig. 3a, Fig. 3b and Extended Data Fig. 1 legends.
 Methods "Hi-C, Pore-C and CiFi pipeline", paragraph on pair formation.
 Results "Subtelomere similarity mirrors physical proximity", paragraph on placement errors (Hi-C against Pore-C).
 
@@ -706,7 +733,7 @@ Results "Subtelomere similarity mirrors physical proximity", paragraph on placem
 - The crossover-map argument and "the strongest non-acrocentric signal occurred in the paternal comparison".
   We removed both.
 - The chr21p/chr4p run with a pericentromeric partner.
-  It disappeared with the old scan.
+  It came from the original scan and is absent from the corrected scan.
   The corrected scan has one run of the same kind, 10 kb from the chr1q pericentromeric region at 131 Mb to chr22p.
   We report it as an interior run, not as an exchange between chromosome ends.
   It is the satellite-type call the referee anticipated, 1 of the 51 runs and 10 kb of 1,044 kb.
@@ -725,17 +752,17 @@ Methods "Pedigree direct-alignment windows" (pedigree runs and Leiden communitie
 **Response.**
 We added a population-stratified analysis and a descriptive summary.
 The referee's premise is supported: duplications are more often stratified between human populations than deletions (Sudmant et al. 2015, Science 349:aab3761), so we tested whether subtelomeric sharing differs between superpopulations more than the rest of the genome does.
-Hudson F_ST between AFR and each non-African superpopulation, computed on the community-restricted arms, is 0.10 to 0.13 (block-jackknife 95% CI -0.03 to +0.28 across five arm/community blocks), against genome-wide values of 0.11 to 0.15 that we computed with the same estimator from 35.4 million biallelic autosomal SNVs of the same 231 individuals in the HPRC v2 Minigraph-Cactus VCF (ratios 0.90 to 1.15; every AFR interval includes the genome-wide value).
+Hudson F_ST between Africans (AFR) and each non-African superpopulation, computed on the community-restricted arms, is 0.10 to 0.13 (block-jackknife 95% CI -0.03 to +0.28 across five arm/community blocks), against genome-wide values of 0.11 to 0.15 that we computed with the same estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals in the HPRC v2 Minigraph-Cactus variant call format (VCF) file (ratios 0.90 to 1.15, and every AFR interval includes the genome-wide value).
 Within non-Africa the subtelomeric values are -0.004 to +0.04, against 0.03 to 0.10 genome-wide, and no pair is more differentiated than the genome (AMR-EAS and EAS-SAS are less differentiated).
 Both sides use the same 231 individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input.
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
-Across the five blocks the AFR-versus-non-African values span +0.03 to +0.23, with a weak trend towards more differentiation on arms more distant from the rest of their community (r = +0.86 between block-mean within-community Jaccard distance and F_ST, five blocks, P = 0.06), which we do not interpret on five blocks. The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
+Across the five blocks the AFR-versus-non-African values span +0.03 to +0.23, with a weak trend toward more differentiation on arms more distant from the rest of their community (r = +0.86 between block-mean within-community Jaccard distance and F_ST, five blocks, p = 0.06), which we do not interpret on five blocks. The two PAR1 blocks (Xp and Yp) do not enter the test, because Xp and Yp carry the same sequence and the cross-arm label cannot separate them.
 In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table 2).
-Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs; Supplementary Table 3).
+Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs, Supplementary Table 3).
 
 **Changes.**
 New Results section "Communities carry ordinary continental population structure".
-Methods "Population differentiation" (genome-wide baseline computed on the same 231 individuals, scripts/popgen/genomewide_fst_hprcv2.py) and label sources cited (1000 Genomes Project Consortium 2015; Lewis et al. 2022).
+Methods "Population differentiation" (genome-wide baseline computed on the same 231 individuals, scripts/popgen/genomewide_fst_hprcv2.py). Methods "Whole-genome implicit pangenome survey" cites the label sources (1000 Genomes Project Consortium 2015, Lewis et al. 2022).
 Results, same section: one sentence with these descriptives, citing Supplementary Table 2 (descriptives per superpopulation) and Supplementary Table 3 (community shares per superpopulation).
 
 ### Minor point 12
@@ -750,7 +777,7 @@ The read-level analysis of Xiao et al. further resolves the 4qA, 4qB, 10qA and 1
 
 *Karimian et al. 2024.*
 The telomere tracts assembled next to our 18,794 windows reproduce the shortest ends of that study, with 12p and 17p ranking first and fourth of 39 ends without the acrocentric short arms and the sex chromosomes, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd.
-Our telomeres come from lymphoblastoid cell lines, whose telomeres lengthen after immortalization, rather than from blood, which may explain the difference.
+Our telomeres come from lymphoblastoid cell lines, whose telomeres lengthen after immortalization, rather than from blood, and we did not test whether this explains the difference.
 Median telomere length per end correlates weakly with how homogenized the end is (Spearman ρ = 0.34 over 35 ends, permutation p = 0.04, and ρ = 0.01 when we include the acrocentric short arms and the sex chromosomes).
 
 **Changes.**
@@ -871,15 +898,15 @@ Pore-C and CiFi keep only uniquely mapped monomers in our main matrices.
 We now interpret contact at a PHR window as an aggregate over its near-identical copies rather than as reads uniquely assigned to a single PHR.
 
 *Covariates.*
-In one partial Mantel test, over the 803 pairs of arms on different chromosomes in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity, each entered as the pair sum and the absolute difference.
+In one partial Mantel test, over the 803 pairs of arms on different chromosomes in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity. A/B compartment, Alu, L1 and chromosome size enter as the pair sum and the absolute difference, median PHR length and contact propensity as the sum, and arm type as whether both arms are p or both q and as the number of acrocentric short arms and of X or Y arms in the pair.
 The correlation falls from 0.748 to 0.685 in CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to 0.262 in HG002 CiFi, and it stays significant throughout (p < 10^-4).
-Contact propensity is the strongest of these covariates (rank correlation with contact +0.27 to +0.52) and the largest single reason the controlled value is lower.
+Contact propensity is the strongest of these covariates (rank correlation with contact +0.26 to +0.52) and the largest single reason the controlled value is lower.
 Every PHR starts at the telomere, so telomere position is fixed by design, and median PHR length enters as a covariate.
 We also compared PHR pairs with matched non-telomeric segmental duplications, and PHR pairs exceed the controls in Pore-C and CiFi but not in Hi-C (Referee #1, major point 5).
 
 *Non-independence.*
 For the arm-level statistics we permute arm labels, rows and columns together (10,000 permutations), which keeps the dependence between pairs that share an end.
-We report the pointwise Spearman correlations of Fig. 3A and Extended Data Fig. 1 as descriptive measures without a p-value.
+We report the pointwise Spearman correlations of Fig. 3a and Extended Data Fig. 1 as descriptive measures without a p-value.
 For mouse we use two-way clustered standard errors over both arms and a permutation null within arm pairs (Referee #1, major point 7).
 
 **Changes.**
@@ -897,16 +924,16 @@ New Methods sections "Contact controls: partial Mantel and matched duplications"
 
 **Response.**
 The referee is right, and the submitted interpretation was wrong.
-Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0012) show stronger enrichment than the PHR windows (0.0284) at 20 kb in HG002 Hi-C.
-We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (0.655 for PHR windows against 0.522 for flanks in HG002, 0.655 against 0.525 in CHM13).
+Under our definition the lower B/W value means stronger within-community enrichment, so the flanks (0.0142) show stronger enrichment than the PHR windows (0.0575) at 20 kb in HG002 Hi-C, over the 2,830 pairs of arm copies on different chromosomes.
+We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (at 50 kb, 0.655 for PHR windows against 0.524 for flanks over 803 arm pairs in HG002, 0.673 against 0.533 over 688 in CHM13).
 We explain the difference between the two statistics in the Results and Methods, and we no longer use the flank comparison to exclude placement errors (Referee #1, major point 4).
-The B/W of Fig. 3B (0.054 submitted, 0.052 on the final PHR set) comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
-We labelled each B/W value with its assay, genome and resolution in the text and legends.
+The B/W of Fig. 3b (0.054 submitted, 0.093 on the final PHR set without the pairs on the same chromosome) comes from a different assay, HG002 Pore-C at 20 kb, with the same normalization, which we now state in Methods.
+We labeled each B/W value with its assay, genome and resolution in the text and legends.
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", first paragraph.
 Methods "Hi-C, Pore-C and CiFi pipeline", B/W paragraph.
-Fig. 3B legend.
+Fig. 3b legend.
 
 ### Major point 5
 
@@ -922,11 +949,11 @@ We no longer compare meiotic stages in the paper, because a bootstrap over the 2
 Because the shared mouse sequence is mostly satellite next to the centromere (Referee #1, major point 6), we removed the stage comparison from the paper, including "strongest at the zygotene bouquet", and we state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 We state in Methods that all human contact maps come from somatic cell lines, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic-stage data come only from mouse.
 We present the link between proximity and exchange as an association and leave open whether proximity causes exchange.
-In the Discussion we removed "most strongly in meiotic prophase" and "self-reinforcing", and we now present telomere clustering, ectopic recombination and co-localization as one model consistent with the pattern that our data do not test, adding that our human contact maps are somatic so we cannot place the association in human meiosis.
+In the Discussion we removed "self-reinforcing", and we now present telomere clustering, ectopic recombination and co-localization as one model consistent with the pattern that our data do not test, adding that our human contact maps are somatic so we cannot place the association in human meiosis.
 
 **Changes.**
 Abstract.
-Results "Subtelomere similarity mirrors physical proximity", mouse paragraphs.
+Results "Subtelomere similarity mirrors physical proximity", mouse sentences at the end of the second paragraph.
 Discussion, first paragraph, the model paragraph and the last paragraph.
 Methods "Hi-C, Pore-C and CiFi pipeline" (cell types) and "Mouse pipeline".
 
@@ -940,7 +967,7 @@ We tested each threshold that the stored alignments let us vary, and we repeated
 - Four consecutive failed windows.
   Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, all on the same 41 arms.
 - The 500 kb flank.
-  Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on four other ends that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
+  Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on three other ends (1p, 4q and Xq) that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
 - At least two chromosomes.
   Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs).
 - The 95% identity.
@@ -952,7 +979,7 @@ We tested each threshold that the stored alignments let us vary, and we repeated
 - The 5 kb window is fixed in the stored alignment index, and we did not vary it.
   We repeated the call with mash distances on 5 kb windows, without alignments, and both calls find a PHR in 15,641 flanks, the k-mer call alone in 413 and the alignment call alone in none, on the same 41 arms plus 5 to 10 kb next to the telomere on 371 chr8q flanks.
 
-The arm count therefore stays at 41 under every threshold we varied except two, the number of chromosomes required per window (37 to 40 arms) and a 99% identity (40 arms, 7q lost).
+The arm count therefore stays at 41 under every threshold we varied except three, the number of chromosomes required per window (37 to 40 arms), a 99% identity (40 arms, 7q lost) and three alignments per chromosome (42 arms, 13 PHRs of 10 kb on 5p).
 
 **Changes.**
 Methods "Alignment, implicit pangenome graph and PHR detection" (sensitivity).
@@ -967,17 +994,17 @@ New Methods section "Alignment-free check of PHR calling".
 
 **Response.**
 We now call the Jaccard measure "pangenome similarity" and "shared sequence", and we added two positional analyses.
-The first is the positional profile test of Fig. 1A (major point 2).
+The first is the positional profile test of Fig. 1a (major point 2).
 The second measures order and orientation of the shared modules along the chromosome ends (Extended Data Fig. 3).
-Across 757 arm pairs and 9.5 Gbp of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is negligible and does not improve within communities.
+Across 757 arm pairs and 9.5 Gb of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is low (median Spearman ρ 0.21 within and 0.02 between communities, one-sided Mann-Whitney p = 0.02).
 Community membership tracks the module repertoire (Jaccard 0.81 within against 0.58 between communities, one-sided Mann-Whitney p = 3 × 10^-8) and the length of the shared blocks (median 13.9 against 9.9 kb), rather than their arrangement.
 The referee's distinction therefore holds in the data, and the communities share sequence content in a consistent orientation, not a conserved order.
-We replaced "similar subtelomeric PHR profiles" in the Fig. 2B legend by "similar PHR sequence content".
+We replaced "similar subtelomeric PHR profiles" in the Fig. 2b legend by "similar PHR sequence content".
 
 **Changes.**
 Discussion, first paragraph (module architecture).
 New Extended Data Fig. 3.
-Fig. 2B legend wording.
+Fig. 2b legend wording.
 
 ### Major point 8
 
@@ -1050,7 +1077,7 @@ We thank the referee and answer each point below.
 
 **Response.**
 The submitted text did not separate two steps, and we rewrote it.
-We use the 100 kb windows only for the genome-wide survey of Fig. 1A.
+We use the 100 kb windows only for the genome-wide survey of Fig. 1a.
 We call PHRs in a separate, complete all-against-all alignment of the 500 kb telomere-anchored flanks, in 5 kb windows walked inward from each telomere, so the PHR call is already ten times finer than the 50 kb windows the referee suggests.
 The stopping rule, the scan length and the number of chromosomes per window change the number of PHRs as follows.
 Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, limiting the scan to 25 to 400 kb gives 15,641, and requiring 3, 6 or 15 chromosomes per window gives 14,343, 13,372 and 10,010 PHRs.
@@ -1098,7 +1125,7 @@ Results "Functional enrichment within subtelomeric PHRs", DUX4 paragraph.
 **Response.**
 We now state the source and cell type of every dataset in the first lines of the Methods section on the contact pipeline.
 All human contact maps come from somatic cell lines, none from germ cells.
-The HG002 Hi-C, Pore-C and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the other HPRC samples from lymphoblastoid cell lines, and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete hydatidiform mole.
+The HG002 Hi-C, Pore-C and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete hydatidiform mole.
 The mouse contact maps come from spermatocytes at successive meiotic stages.
 The Data availability section gives the accession of each dataset.
 We also state the somatic origin of the human maps as a limitation in the Discussion.
@@ -1117,7 +1144,7 @@ Discussion, last paragraph.
 **Response.**
 We did not filter on similarity or contact.
 The 15,641 PHRs are called across 465 assemblies, whereas a contact map holds only its own sample, so we form pairs within one genome.
-In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 3A.
+In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 3a.
 We now state this in Methods.
 
 **Changes.**
@@ -1132,11 +1159,11 @@ Methods "Hi-C, Pore-C and CiFi pipeline", paragraph on pair formation.
 
 **Response.**
 The referee's reading is correct.
-The pedigree figure is now Extended Data Fig. 6, and its legend and colour key state that grey ribbons are same-chromosome chains, dark grey ribbons join acrocentric short arms, and the pink ribbon marks PAR1.
+The pedigree figure is now Extended Data Fig. 6, and its legend and color key state that gray ribbons are same-chromosome chains, dark gray ribbons join acrocentric short arms, and the pink ribbon marks PAR1.
 The Results give the runs between acrocentric short arms for each transmission (20 runs and 348 kb from PAN011 (grandfather) to PAN027 (mother), 8 runs and 190 kb from PAN010 (grandmother) to PAN027, 20 runs and 358 kb from PAN027 to PAN028 (granddaughter)) and state that this sharing is expected from the rDNA exchange system.
 
 **Changes.**
-Extended Data Fig. 6 legend and colour key.
+Extended Data Fig. 6 legend and color key.
 Results "Direct test for exchange between non-homologous ends".
 
 ### L348-351
@@ -1149,7 +1176,7 @@ Results "Direct test for exchange between non-homologous ends".
 We sampled more than the connectivity threshold so that queries need few transitive hops, not only a connected network.
 Because alignment is symmetric, sampling 11.6% of the ordered pairs connects about 22% of the unordered sequence pairs, which exceeds the diameter-two threshold of the random-graph model for 466 sequences (about 16%), so any two sequences are expected to be linked through at most one intermediate.
 We added this reasoning to Methods.
-The sampled survey serves only Fig. 1A.
+The sampled survey serves only Fig. 1a.
 The PHR call does not use it, because we call PHRs on a complete all-against-all alignment of the flanks in 5 kb windows (L86-90).
 
 **Changes.**
@@ -1174,8 +1201,8 @@ Repository README.
 | Code deposited in a DOI-minting repository and cited | open, Zenodo DOI to be supplied by the authors [TODO] |
 | Ethics statement in Methods | open, to be supplied by the authors [TODO] |
 | Extended Data as .jpg, .tif or .eps | done, 8 figures as .tif in `submission/fig/ExtendedDataFigures/tif/` |
-| At most 10 Extended Data items | 8 figures and 2 tables, 10 items; the 33 excluded ends are described in Methods only, with no figure |
-| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`); `Source_Data_Fig2.xlsx` (27.6 MB) goes to the journal and Zenodo but not into git, and `make_source_data_fig2.py` rebuilds it in 75 s |
+| At most 10 Extended Data items | 8 figures and 2 tables, 10 items. The 33 excluded ends are described in Methods only, with no figure |
+| Source Data, one file per figure | done for Fig. 1, 3, 4 and ED1-ED8 (`submission/source_data/`, one sheet per panel, scripts in `submission/scripts/source_data/`). `Source_Data_Fig2.xlsx` (27.6 MB) goes to the journal and Zenodo but not into git, and `make_source_data_fig2.py` rebuilds it in 75 s |
 | Third-party rights table | open [TODO] |
 | Reporting Summary and Code and software checklist, updated | open [TODO] |
-| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (65 pages, 0 undefined references, rebuilt 2026-12-17); rebuild with `submission/make_tracked_changes.sh` after the last text change |
+| Tracked-changes PDF | done, latexdiff 1.4.0 against the submitted version (commit cc7921d), `submission/paper_tracked_changes.pdf` (68 pages, 0 undefined references, rebuilt 2026-12-18). Rebuild with `submission/make_tracked_changes.sh` after the last text change |

@@ -1,0 +1,47 @@
+[2026-12-17T23:29:25+01:00] start /home/guarracino/git/phrs/scripts/pedigree/fig5_v131_check/cenfix/runs_compare.tsv v132=old repro=repro own=own
+[2026-12-17T23:29:25+01:00] v132 pat PAR_XY: 2 runs, 138000 bp
+[2026-12-17T23:29:25+01:00] v132 pat acro_acro: 20 runs, 348000 bp
+[2026-12-17T23:29:25+01:00] v132 pat acro_other: 1 runs, 10000 bp
+[2026-12-17T23:29:25+01:00] v132 pat all: 23 runs, 496000 bp
+[2026-12-17T23:29:25+01:00] v132 pat class:PAR1: 2 runs, 138000 bp
+[2026-12-17T23:29:25+01:00] v132 pat class:acrocentric: 20 runs, 348000 bp
+[2026-12-17T23:29:25+01:00] v132 pat class:other: 1 runs, 10000 bp
+[2026-12-17T23:29:25+01:00] v132 mat acro_acro: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] v132 mat all: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] v132 mat class:acrocentric: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] v132 kid acro_acro: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] v132 kid all: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] v132 kid class:acrocentric: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] repro pat PAR_XY: 2 runs, 138000 bp
+[2026-12-17T23:29:25+01:00] repro pat acro_acro: 20 runs, 348000 bp
+[2026-12-17T23:29:25+01:00] repro pat acro_other: 1 runs, 10000 bp
+[2026-12-17T23:29:25+01:00] repro pat all: 23 runs, 496000 bp
+[2026-12-17T23:29:25+01:00] repro pat class:PAR1: 2 runs, 138000 bp
+[2026-12-17T23:29:25+01:00] repro pat class:acrocentric: 20 runs, 348000 bp
+[2026-12-17T23:29:25+01:00] repro pat class:other: 1 runs, 10000 bp
+[2026-12-17T23:29:25+01:00] repro mat acro_acro: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] repro mat all: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] repro mat class:acrocentric: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] repro kid acro_acro: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] repro kid all: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] repro kid class:acrocentric: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] own pat PAR_XY: 2 runs, 138000 bp
+[2026-12-17T23:29:25+01:00] own pat acro_acro: 20 runs, 348000 bp
+[2026-12-17T23:29:25+01:00] own pat acro_other: 1 runs, 10000 bp
+[2026-12-17T23:29:25+01:00] own pat all: 23 runs, 496000 bp
+[2026-12-17T23:29:25+01:00] own pat class:PAR1: 2 runs, 138000 bp
+[2026-12-17T23:29:25+01:00] own pat class:acrocentric: 20 runs, 348000 bp
+[2026-12-17T23:29:25+01:00] own pat class:other: 1 runs, 10000 bp
+[2026-12-17T23:29:25+01:00] own mat acro_acro: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] own mat all: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] own mat class:acrocentric: 8 runs, 190000 bp
+[2026-12-17T23:29:25+01:00] own kid acro_acro: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] own kid all: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] own kid class:acrocentric: 20 runs, 358000 bp
+[2026-12-17T23:29:25+01:00] v132 vs repro pat: shared 23 (identity values differ in 0), only v132 0, only repro 0
+[2026-12-17T23:29:25+01:00] v132 vs repro mat: shared 8 (identity values differ in 0), only v132 0, only repro 0
+[2026-12-17T23:29:25+01:00] v132 vs repro kid: shared 20 (identity values differ in 0), only v132 0, only repro 0
+[2026-12-17T23:29:25+01:00] v132 vs own pat: shared 23 (identity values differ in 0), only v132 0, only own 0
+[2026-12-17T23:29:25+01:00] v132 vs own mat: shared 8 (identity values differ in 0), only v132 0, only own 0
+[2026-12-17T23:29:25+01:00] v132 vs own kid: shared 20 (identity values differ in 0), only v132 0, only own 0
+[2026-12-17T23:29:25+01:00] DONE

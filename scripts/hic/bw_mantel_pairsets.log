@@ -1,0 +1,213 @@
+[2026-12-17 10:01:32] analyze_hic_communities analyze_hic_communities.py; run partition hprcv2.1Mb.subtelo.arm-leiden.communities.tsv; 754-seed partition arm.communities.freq754.paper_names.tsv; B/W reference /home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv; arm distances arm_dist_matrix.tsv; 10000 permutations; out /home/guarracino/git/phrs/scripts/hic/bw_mantel_pairsets.tsv; 16 run dirs
+[2026-12-17 10:01:33] partition run: 41 arms, 15 communities
+[2026-12-17 10:01:33] partition freq754: 41 arms, 15 communities
+[2026-12-17 10:01:33] arm distance matrix: 41 arms
+[2026-12-17 10:01:33] CHM13_hic_20000: runs/CHM13_hic_20000/chm13_contact_matrix.tsv 38 haplotype arms, 703 pairs
+[2026-12-17 10:01:33] CHM13_hic_20000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:01:33] CHM13_hic_20000 run B/W all: 0.0744 (within 0.16249 n 53, between 0.01209 n 650, same-chromosome pairs dropped 0) U 30680.0 p 1.3e-21
+[2026-12-17 10:01:33] CHM13_hic_20000 run B/W inter: 0.0762 (within 0.16249 n 53, between 0.01237 n 635, same-chromosome pairs dropped 15) U 29900.0 p 2.43e-21
+[2026-12-17 10:01:33] CHM13_hic_20000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:01:33] CHM13_hic_20000 freq754 B/W all: 0.0699 (within 0.17735 n 47, between 0.01240 n 656, same-chromosome pairs dropped 0) U 27133.0 p 1.34e-18
+[2026-12-17 10:01:33] CHM13_hic_20000 freq754 B/W inter: 0.0716 (within 0.17735 n 47, between 0.01269 n 641, same-chromosome pairs dropped 15) U 26443.0 p 2.37e-18
+[2026-12-17 10:01:33] CHM13_hic_20000: collapsed to 38 arms; 38 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:01:33] CHM13_hic_20000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:01:34] CHM13_hic_20000 Mantel all pairs: regression passed (global_test rho 0.7186782894617453)
+[2026-12-17 10:01:34] CHM13_hic_20000 Mantel all: rho 0.7187 arms 38 pairs 703 p 0.0001
+[2026-12-17 10:01:36] CHM13_hic_20000 Mantel inter: rho 0.7390 arms 38 pairs 688 p 0.0001
+[2026-12-17 10:01:37] CHM13_hic_20000 Mantel inter_contact: rho 0.7390 arms 38 pairs 688 p 0.0001
+[2026-12-17 10:01:37] CHM13_hic_50000: runs/CHM13_hic_50000/chm13_contact_matrix.tsv 38 haplotype arms, 703 pairs
+[2026-12-17 10:01:37] CHM13_hic_50000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:01:37] CHM13_hic_50000 run B/W all: 0.0705 (within 0.15944 n 53, between 0.01124 n 650, same-chromosome pairs dropped 0) U 29356.5 p 5.92e-18
+[2026-12-17 10:01:37] CHM13_hic_50000 run B/W inter: 0.0722 (within 0.15944 n 53, between 0.01150 n 635, same-chromosome pairs dropped 15) U 28599.0 p 1.1e-17
+[2026-12-17 10:01:37] CHM13_hic_50000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:01:37] CHM13_hic_50000 freq754 B/W all: 0.0671 (within 0.17306 n 47, between 0.01162 n 656, same-chromosome pairs dropped 0) U 25804.5 p 4.85e-15
+[2026-12-17 10:01:37] CHM13_hic_50000 freq754 B/W inter: 0.0687 (within 0.17306 n 47, between 0.01189 n 641, same-chromosome pairs dropped 15) U 25137.0 p 8.44e-15
+[2026-12-17 10:01:37] CHM13_hic_50000: collapsed to 38 arms; 38 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:01:37] CHM13_hic_50000: arms without contact to any other arm (dropped in inter_contact): ['chr13_q']
+[2026-12-17 10:01:39] CHM13_hic_50000 Mantel all pairs: regression passed (global_test rho 0.6553172786146175)
+[2026-12-17 10:01:39] CHM13_hic_50000 Mantel all: rho 0.6553 arms 38 pairs 703 p 0.0001
+[2026-12-17 10:01:40] CHM13_hic_50000 Mantel inter: rho 0.6735 arms 38 pairs 688 p 0.0001
+[2026-12-17 10:01:42] CHM13_hic_50000 Mantel inter_contact: rho 0.7483 arms 37 pairs 652 p 0.0001
+[2026-12-17 10:01:42] flank_CHM13_hic_10000: runs/flank_CHM13_hic_10000/chm13_contact_matrix.tsv 38 haplotype arms, 703 pairs
+[2026-12-17 10:01:42] flank_CHM13_hic_10000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:01:42] flank_CHM13_hic_10000 run B/W all: 0.0706 (within 0.04536 n 53, between 0.00320 n 650, same-chromosome pairs dropped 0) U 22740.0 p 6.86e-06
+[2026-12-17 10:01:42] flank_CHM13_hic_10000 run B/W inter: 0.0722 (within 0.04536 n 53, between 0.00328 n 635, same-chromosome pairs dropped 15) U 22110.0 p 1.14e-05
+[2026-12-17 10:01:42] flank_CHM13_hic_10000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:01:42] flank_CHM13_hic_10000 freq754 B/W all: 0.0658 (within 0.04972 n 47, between 0.00327 n 656, same-chromosome pairs dropped 0) U 20484.5 p 1.2e-05
+[2026-12-17 10:01:42] flank_CHM13_hic_10000 freq754 B/W inter: 0.0674 (within 0.04972 n 47, between 0.00335 n 641, same-chromosome pairs dropped 15) U 19922.0 p 1.92e-05
+[2026-12-17 10:01:42] flank_CHM13_hic_10000: collapsed to 38 arms; 38 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:01:42] flank_CHM13_hic_10000: arms without contact to any other arm (dropped in inter_contact): ['chr13_p', 'chr14_p']
+[2026-12-17 10:01:43] flank_CHM13_hic_10000 Mantel all pairs: regression passed (global_test rho 0.3168393792969845)
+[2026-12-17 10:01:43] flank_CHM13_hic_10000 Mantel all: rho 0.3168 arms 38 pairs 703 p 0.0001
+[2026-12-17 10:01:45] flank_CHM13_hic_10000 Mantel inter: rho 0.3187 arms 38 pairs 688 p 0.0001
+[2026-12-17 10:01:46] flank_CHM13_hic_10000 Mantel inter_contact: rho 0.3074 arms 36 pairs 616 p 0.0001
+[2026-12-17 10:01:46] flank_CHM13_hic_20000: runs/flank_CHM13_hic_20000/chm13_contact_matrix.tsv 38 haplotype arms, 703 pairs
+[2026-12-17 10:01:46] flank_CHM13_hic_20000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:01:46] flank_CHM13_hic_20000 run B/W all: 0.0556 (within 0.06144 n 53, between 0.00342 n 650, same-chromosome pairs dropped 0) U 26439.0 p 1.26e-12
+[2026-12-17 10:01:46] flank_CHM13_hic_20000 run B/W inter: 0.0569 (within 0.06144 n 53, between 0.00350 n 635, same-chromosome pairs dropped 15) U 25734.0 p 2.81e-12
+[2026-12-17 10:01:46] flank_CHM13_hic_20000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:01:46] flank_CHM13_hic_20000 freq754 B/W all: 0.0528 (within 0.06707 n 47, between 0.00354 n 656, same-chromosome pairs dropped 0) U 23475.5 p 4.76e-11
+[2026-12-17 10:01:46] flank_CHM13_hic_20000 freq754 B/W inter: 0.0541 (within 0.06707 n 47, between 0.00363 n 641, same-chromosome pairs dropped 15) U 22853.0 p 9.58e-11
+[2026-12-17 10:01:46] flank_CHM13_hic_20000: collapsed to 38 arms; 38 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:01:46] flank_CHM13_hic_20000: arms without contact to any other arm (dropped in inter_contact): ['chr13_p', 'chr14_p']
+[2026-12-17 10:01:48] flank_CHM13_hic_20000 Mantel all pairs: regression passed (global_test rho 0.4386682100447394)
+[2026-12-17 10:01:48] flank_CHM13_hic_20000 Mantel all: rho 0.4387 arms 38 pairs 703 p 0.0001
+[2026-12-17 10:01:49] flank_CHM13_hic_20000 Mantel inter: rho 0.4434 arms 38 pairs 688 p 0.0001
+[2026-12-17 10:01:51] flank_CHM13_hic_20000 Mantel inter_contact: rho 0.4481 arms 36 pairs 616 p 0.0001
+[2026-12-17 10:01:51] flank_CHM13_hic_50000: runs/flank_CHM13_hic_50000/chm13_contact_matrix.tsv 38 haplotype arms, 703 pairs
+[2026-12-17 10:01:51] flank_CHM13_hic_50000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:01:51] flank_CHM13_hic_50000 run B/W all: 0.0567 (within 0.08758 n 53, between 0.00496 n 650, same-chromosome pairs dropped 0) U 26272.0 p 2.1e-11
+[2026-12-17 10:01:51] flank_CHM13_hic_50000 run B/W inter: 0.0580 (within 0.08758 n 53, between 0.00508 n 635, same-chromosome pairs dropped 15) U 25559.5 p 4.31e-11
+[2026-12-17 10:01:51] flank_CHM13_hic_50000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:01:51] flank_CHM13_hic_50000 freq754 B/W all: 0.0529 (within 0.09625 n 47, between 0.00510 n 656, same-chromosome pairs dropped 0) U 23745.0 p 6.83e-11
+[2026-12-17 10:01:51] flank_CHM13_hic_50000 freq754 B/W inter: 0.0542 (within 0.09625 n 47, between 0.00522 n 641, same-chromosome pairs dropped 15) U 23107.5 p 1.32e-10
+[2026-12-17 10:01:51] flank_CHM13_hic_50000: collapsed to 38 arms; 38 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:01:51] flank_CHM13_hic_50000: arms without contact to any other arm (dropped in inter_contact): ['chr13_p', 'chr14_p']
+[2026-12-17 10:01:52] flank_CHM13_hic_50000 Mantel all pairs: regression passed (global_test rho 0.5251941560072186)
+[2026-12-17 10:01:52] flank_CHM13_hic_50000 Mantel all: rho 0.5252 arms 38 pairs 703 p 0.0001
+[2026-12-17 10:01:54] flank_CHM13_hic_50000 Mantel inter: rho 0.5330 arms 38 pairs 688 p 0.0001
+[2026-12-17 10:01:56] flank_CHM13_hic_50000 Mantel inter_contact: rho 0.5520 arms 36 pairs 616 p 0.0001
+[2026-12-17 10:01:56] flank_HG002_hic_10000: runs/flank_HG002_hic_10000/hg002_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:01:56] flank_HG002_hic_10000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:01:56] flank_HG002_hic_10000 run B/W all: 0.0011 (within 0.11025 n 256, between 0.00012 n 2670, same-chromosome pairs dropped 0) U 512057.0 p 7.21e-50
+[2026-12-17 10:01:56] flank_HG002_hic_10000 run B/W inter: 0.0152 (within 0.00782 n 220, between 0.00012 n 2610, same-chromosome pairs dropped 96) U 408283.0 p 4.9e-32
+[2026-12-17 10:01:56] flank_HG002_hic_10000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:01:56] flank_HG002_hic_10000 freq754 B/W all: 0.0010 (within 0.12161 n 232, between 0.00012 n 2694, same-chromosome pairs dropped 0) U 460753.5 p 1.11e-41
+[2026-12-17 10:01:56] flank_HG002_hic_10000 freq754 B/W inter: 0.0139 (within 0.00873 n 196, between 0.00012 n 2634, same-chromosome pairs dropped 96) U 357333.0 p 2.25e-24
+[2026-12-17 10:01:56] flank_HG002_hic_10000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:01:56] flank_HG002_hic_10000: arms without contact to any other arm (dropped in inter_contact): ['chr21_p']
+[2026-12-17 10:01:57] flank_HG002_hic_10000 Mantel all pairs: regression passed (global_test rho 0.3806661909697654)
+[2026-12-17 10:01:57] flank_HG002_hic_10000 Mantel all: rho 0.3807 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:01:59] flank_HG002_hic_10000 Mantel inter: rho 0.3829 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:01] flank_HG002_hic_10000 Mantel inter_contact: rho 0.3813 arms 40 pairs 764 p 0.0001
+[2026-12-17 10:02:01] flank_HG002_hic_20000: runs/flank_HG002_hic_20000/hg002_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:01] flank_HG002_hic_20000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:01] flank_HG002_hic_20000 run B/W all: 0.0013 (within 0.11093 n 256, between 0.00014 n 2670, same-chromosome pairs dropped 0) U 546784.5 p 3.31e-67
+[2026-12-17 10:02:01] flank_HG002_hic_20000 run B/W inter: 0.0154 (within 0.00935 n 220, between 0.00014 n 2610, same-chromosome pairs dropped 96) U 442372.0 p 3.18e-48
+[2026-12-17 10:02:01] flank_HG002_hic_20000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:01] flank_HG002_hic_20000 freq754 B/W all: 0.0012 (within 0.12235 n 232, between 0.00015 n 2694, same-chromosome pairs dropped 0) U 493682.5 p 1.05e-57
+[2026-12-17 10:02:01] flank_HG002_hic_20000 freq754 B/W inter: 0.0142 (within 0.01042 n 196, between 0.00015 n 2634, same-chromosome pairs dropped 96) U 389660.0 p 6.7e-39
+[2026-12-17 10:02:01] flank_HG002_hic_20000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:01] flank_HG002_hic_20000: arms without contact to any other arm (dropped in inter_contact): ['chr21_p']
+[2026-12-17 10:02:02] flank_HG002_hic_20000 Mantel all pairs: regression passed (global_test rho 0.4458504276454682)
+[2026-12-17 10:02:02] flank_HG002_hic_20000 Mantel all: rho 0.4459 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:04] flank_HG002_hic_20000 Mantel inter: rho 0.4470 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:06] flank_HG002_hic_20000 Mantel inter_contact: rho 0.4504 arms 40 pairs 764 p 0.0001
+[2026-12-17 10:02:06] flank_HG002_hic_50000: runs/flank_HG002_hic_50000/hg002_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:06] flank_HG002_hic_50000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:06] flank_HG002_hic_50000 run B/W all: 0.0021 (within 0.10763 n 256, between 0.00023 n 2670, same-chromosome pairs dropped 0) U 554440.5 p 3.53e-66
+[2026-12-17 10:02:06] flank_HG002_hic_50000 run B/W inter: 0.0183 (within 0.01263 n 220, between 0.00023 n 2610, same-chromosome pairs dropped 96) U 449880.0 p 2.61e-48
+[2026-12-17 10:02:06] flank_HG002_hic_50000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:06] flank_HG002_hic_50000 freq754 B/W all: 0.0020 (within 0.11862 n 232, between 0.00024 n 2694, same-chromosome pairs dropped 0) U 500043.5 p 1.36e-56
+[2026-12-17 10:02:06] flank_HG002_hic_50000 freq754 B/W inter: 0.0173 (within 0.01400 n 196, between 0.00024 n 2634, same-chromosome pairs dropped 96) U 395914.0 p 6.53e-39
+[2026-12-17 10:02:06] flank_HG002_hic_50000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:06] flank_HG002_hic_50000: arms without contact to any other arm (dropped in inter_contact): ['chr21_p']
+[2026-12-17 10:02:07] flank_HG002_hic_50000 Mantel all pairs: regression passed (global_test rho 0.5224515799712673)
+[2026-12-17 10:02:07] flank_HG002_hic_50000 Mantel all: rho 0.5225 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:09] flank_HG002_hic_50000 Mantel inter: rho 0.5243 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:11] flank_HG002_hic_50000 Mantel inter_contact: rho 0.5370 arms 40 pairs 764 p 0.0001
+[2026-12-17 10:02:11] HG002_cifi_20000: runs/HG002_cifi_20000/hg002_cifi_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:11] HG002_cifi_20000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:11] HG002_cifi_20000 run B/W all: 0.0410 (within 0.04966 n 256, between 0.00204 n 2670, same-chromosome pairs dropped 0) U 468868.0 p 1.75e-79
+[2026-12-17 10:02:11] HG002_cifi_20000 run B/W inter: 0.0590 (within 0.03428 n 220, between 0.00202 n 2610, same-chromosome pairs dropped 96) U 376201.5 p 2.67e-52
+[2026-12-17 10:02:11] HG002_cifi_20000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:11] HG002_cifi_20000 freq754 B/W all: 0.0476 (within 0.05040 n 232, between 0.00240 n 2694, same-chromosome pairs dropped 0) U 423387.0 p 1.63e-66
+[2026-12-17 10:02:11] HG002_cifi_20000 freq754 B/W inter: 0.0719 (within 0.03328 n 196, between 0.00239 n 2634, same-chromosome pairs dropped 96) U 331196.0 p 1.24e-39
+[2026-12-17 10:02:11] HG002_cifi_20000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:11] HG002_cifi_20000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:02:12] HG002_cifi_20000 Mantel all pairs: regression passed (global_test rho 0.3232903568294967)
+[2026-12-17 10:02:12] HG002_cifi_20000 Mantel all: rho 0.3233 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:14] HG002_cifi_20000 Mantel inter: rho 0.3205 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:16] HG002_cifi_20000 Mantel inter_contact: rho 0.3205 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:16] HG002_cifi_50000: runs/HG002_cifi_50000/hg002_cifi_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:16] HG002_cifi_50000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:16] HG002_cifi_50000 run B/W all: 0.0358 (within 0.02070 n 256, between 0.00074 n 2670, same-chromosome pairs dropped 0) U 469367.0 p 1.92e-74
+[2026-12-17 10:02:16] HG002_cifi_50000 run B/W inter: 0.0541 (within 0.01349 n 220, between 0.00073 n 2610, same-chromosome pairs dropped 96) U 375211.0 p 2.36e-47
+[2026-12-17 10:02:16] HG002_cifi_50000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:16] HG002_cifi_50000 freq754 B/W all: 0.0414 (within 0.02118 n 232, between 0.00088 n 2694, same-chromosome pairs dropped 0) U 421343.0 p 1.15e-59
+[2026-12-17 10:02:16] HG002_cifi_50000 freq754 B/W inter: 0.0660 (within 0.01318 n 196, between 0.00087 n 2634, same-chromosome pairs dropped 96) U 327688.0 p 1.92e-33
+[2026-12-17 10:02:16] HG002_cifi_50000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:16] HG002_cifi_50000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:02:17] HG002_cifi_50000 Mantel all pairs: regression passed (global_test rho 0.3059654612745227)
+[2026-12-17 10:02:17] HG002_cifi_50000 Mantel all: rho 0.3060 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:19] HG002_cifi_50000 Mantel inter: rho 0.3025 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:20] HG002_cifi_50000 Mantel inter_contact: rho 0.3025 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:20] HG002_hic_20000: runs/HG002_hic_20000/hg002_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:20] HG002_hic_20000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:20] HG002_hic_20000 run B/W all: 0.0282 (within 0.10445 n 256, between 0.00294 n 2670, same-chromosome pairs dropped 0) U 612280.5 p 5.5e-98
+[2026-12-17 10:02:20] HG002_hic_20000 run B/W inter: 0.0558 (within 0.05258 n 220, between 0.00293 n 2610, same-chromosome pairs dropped 96) U 504215.5 p 4.16e-78
+[2026-12-17 10:02:20] HG002_hic_20000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:20] HG002_hic_20000 freq754 B/W all: 0.0284 (within 0.11215 n 232, between 0.00318 n 2694, same-chromosome pairs dropped 0) U 554048.5 p 1.02e-85
+[2026-12-17 10:02:20] HG002_hic_20000 freq754 B/W inter: 0.0575 (within 0.05534 n 196, between 0.00318 n 2634, same-chromosome pairs dropped 96) U 446529.5 p 9.2e-66
+[2026-12-17 10:02:20] HG002_hic_20000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:20] HG002_hic_20000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:02:22] HG002_hic_20000 Mantel all pairs: regression passed (global_test rho 0.6493781749867092)
+[2026-12-17 10:02:22] HG002_hic_20000 Mantel all: rho 0.6494 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:24] HG002_hic_20000 Mantel inter: rho 0.6504 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:25] HG002_hic_20000 Mantel inter_contact: rho 0.6504 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:25] HG002_hic_50000: runs/HG002_hic_50000/hg002_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:25] HG002_hic_50000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:25] HG002_hic_50000 run B/W all: 0.0267 (within 0.05830 n 256, between 0.00155 n 2670, same-chromosome pairs dropped 0) U 561932.0 p 4.66e-66
+[2026-12-17 10:02:25] HG002_hic_50000 run B/W inter: 0.0561 (within 0.02764 n 220, between 0.00155 n 2610, same-chromosome pairs dropped 96) U 464102.0 p 6.25e-53
+[2026-12-17 10:02:25] HG002_hic_50000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:25] HG002_hic_50000 freq754 B/W all: 0.0263 (within 0.06297 n 232, between 0.00166 n 2694, same-chromosome pairs dropped 0) U 504873.0 p 1.69e-55
+[2026-12-17 10:02:25] HG002_hic_50000 freq754 B/W inter: 0.0563 (within 0.02941 n 196, between 0.00166 n 2634, same-chromosome pairs dropped 96) U 407657.0 p 1.94e-42
+[2026-12-17 10:02:25] HG002_hic_50000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:25] HG002_hic_50000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:02:27] HG002_hic_50000 Mantel all pairs: regression passed (global_test rho 0.6552354998349)
+[2026-12-17 10:02:27] HG002_hic_50000 Mantel all: rho 0.6552 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:29] HG002_hic_50000 Mantel inter: rho 0.6554 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:30] HG002_hic_50000 Mantel inter_contact: rho 0.6554 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:30] HG002_porec_20000: runs/HG002_porec_20000/hg002_porec_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:30] HG002_porec_20000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:30] HG002_porec_20000 run B/W all: 0.0557 (within 0.04037 n 256, between 0.00225 n 2670, same-chromosome pairs dropped 0) U 573217.0 p 3.17e-89
+[2026-12-17 10:02:30] HG002_porec_20000 run B/W inter: 0.1006 (within 0.02237 n 220, between 0.00225 n 2610, same-chromosome pairs dropped 96) U 466556.0 p 1.02e-66
+[2026-12-17 10:02:30] HG002_porec_20000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:30] HG002_porec_20000 freq754 B/W all: 0.0517 (within 0.04402 n 232, between 0.00228 n 2694, same-chromosome pairs dropped 0) U 522670.5 p 1.14e-80
+[2026-12-17 10:02:30] HG002_porec_20000 freq754 B/W inter: 0.0930 (within 0.02448 n 196, between 0.00228 n 2634, same-chromosome pairs dropped 96) U 416382.0 p 5.43e-58
+[2026-12-17 10:02:30] HG002_porec_20000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:30] HG002_porec_20000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:02:32] HG002_porec_20000 Mantel all pairs: regression passed (global_test rho 0.4762142858380866)
+[2026-12-17 10:02:32] HG002_porec_20000 Mantel all: rho 0.4762 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:34] HG002_porec_20000 Mantel inter: rho 0.4761 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:35] HG002_porec_20000 Mantel inter_contact: rho 0.4761 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:35] HG002_porec_50000: runs/HG002_porec_50000/hg002_porec_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:35] HG002_porec_50000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:35] HG002_porec_50000 run B/W all: 0.0572 (within 0.03324 n 256, between 0.00190 n 2670, same-chromosome pairs dropped 0) U 570660.0 p 3.8e-85
+[2026-12-17 10:02:35] HG002_porec_50000 run B/W inter: 0.0985 (within 0.01946 n 220, between 0.00192 n 2610, same-chromosome pairs dropped 96) U 463981.0 p 3.42e-63
+[2026-12-17 10:02:35] HG002_porec_50000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:35] HG002_porec_50000 freq754 B/W all: 0.0546 (within 0.03584 n 232, between 0.00196 n 2694, same-chromosome pairs dropped 0) U 518693.0 p 8.39e-76
+[2026-12-17 10:02:35] HG002_porec_50000 freq754 B/W inter: 0.0946 (within 0.02086 n 196, between 0.00197 n 2634, same-chromosome pairs dropped 96) U 412470.0 p 7.8e-54
+[2026-12-17 10:02:35] HG002_porec_50000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:35] HG002_porec_50000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:02:37] HG002_porec_50000 Mantel all pairs: regression passed (global_test rho 0.4846637659637886)
+[2026-12-17 10:02:37] HG002_porec_50000 Mantel all: rho 0.4847 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:39] HG002_porec_50000 Mantel inter: rho 0.4834 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:40] HG002_porec_50000 Mantel inter_contact: rho 0.4834 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:40] phr_CHM13_hic_10000: runs/phr_CHM13_hic_10000/chm13_contact_matrix.tsv 38 haplotype arms, 703 pairs
+[2026-12-17 10:02:40] phr_CHM13_hic_10000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:40] phr_CHM13_hic_10000 run B/W all: 0.0724 (within 0.18626 n 53, between 0.01349 n 650, same-chromosome pairs dropped 0) U 31035.5 p 1.19e-22
+[2026-12-17 10:02:40] phr_CHM13_hic_10000 run B/W inter: 0.0741 (within 0.18626 n 53, between 0.01381 n 635, same-chromosome pairs dropped 15) U 30248.0 p 2.22e-22
+[2026-12-17 10:02:40] phr_CHM13_hic_10000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:40] phr_CHM13_hic_10000 freq754 B/W all: 0.0689 (within 0.20218 n 47, between 0.01393 n 656, same-chromosome pairs dropped 0) U 27493.5 p 1.25e-19
+[2026-12-17 10:02:40] phr_CHM13_hic_10000 freq754 B/W inter: 0.0705 (within 0.20218 n 47, between 0.01425 n 641, same-chromosome pairs dropped 15) U 26796.0 p 2.21e-19
+[2026-12-17 10:02:40] phr_CHM13_hic_10000: collapsed to 38 arms; 38 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:40] phr_CHM13_hic_10000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:02:42] phr_CHM13_hic_10000 Mantel all pairs: regression passed (global_test rho 0.7161606578823334)
+[2026-12-17 10:02:42] phr_CHM13_hic_10000 Mantel all: rho 0.7162 arms 38 pairs 703 p 0.0001
+[2026-12-17 10:02:44] phr_CHM13_hic_10000 Mantel inter: rho 0.7367 arms 38 pairs 688 p 0.0001
+[2026-12-17 10:02:45] phr_CHM13_hic_10000 Mantel inter_contact: rho 0.7367 arms 38 pairs 688 p 0.0001
+[2026-12-17 10:02:45] phr_HG002_hic_10000: runs/phr_HG002_hic_10000/hg002_contact_matrix.tsv 77 haplotype arms, 2926 pairs
+[2026-12-17 10:02:45] phr_HG002_hic_10000 run B/W all pairs: regression passed (global_test)
+[2026-12-17 10:02:45] phr_HG002_hic_10000 run B/W all: 0.0286 (within 0.11197 n 256, between 0.00320 n 2670, same-chromosome pairs dropped 0) U 629937.0 p 6.96e-111
+[2026-12-17 10:02:45] phr_HG002_hic_10000 run B/W inter: 0.0527 (within 0.06060 n 220, between 0.00319 n 2610, same-chromosome pairs dropped 96) U 521730.0 p 7.66e-91
+[2026-12-17 10:02:45] phr_HG002_hic_10000 freq754 B/W all pairs: regression passed (/home/guarracino/git/phrs/paper_prep/_brainstorming/community_freq754/bw_freq754.tsv)
+[2026-12-17 10:02:45] phr_HG002_hic_10000 freq754 B/W all: 0.0286 (within 0.12033 n 232, between 0.00345 n 2694, same-chromosome pairs dropped 0) U 572348.0 p 7.69e-99
+[2026-12-17 10:02:45] phr_HG002_hic_10000 freq754 B/W inter: 0.0537 (within 0.06420 n 196, between 0.00345 n 2634, same-chromosome pairs dropped 96) U 464695.0 p 1.3e-78
+[2026-12-17 10:02:45] phr_HG002_hic_10000: collapsed to 41 arms; 41 in the distance matrix; dropped (not in distance matrix) []
+[2026-12-17 10:02:45] phr_HG002_hic_10000: arms without contact to any other arm (dropped in inter_contact): []
+[2026-12-17 10:02:47] phr_HG002_hic_10000 Mantel all pairs: regression passed (global_test rho 0.7060409483538989)
+[2026-12-17 10:02:47] phr_HG002_hic_10000 Mantel all: rho 0.7060 arms 41 pairs 820 p 0.0001
+[2026-12-17 10:02:48] phr_HG002_hic_10000 Mantel inter: rho 0.7088 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:50] phr_HG002_hic_10000 Mantel inter_contact: rho 0.7088 arms 41 pairs 803 p 0.0001
+[2026-12-17 10:02:50] wrote /home/guarracino/git/phrs/scripts/hic/bw_mantel_pairsets.tsv (112 rows)

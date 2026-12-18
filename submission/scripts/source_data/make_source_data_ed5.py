@@ -64,7 +64,7 @@ usable = {k: [r for r in v if r.get("ratio") and r["from_kb"] >= MASK] for k, v 
 usable = {k: v for k, v in usable.items() if len(v) >= 6}
 log(f"ED5b: {len(usable)} usable ends (>= 6 bins with a ratio beyond {MASK} kb), {len(ends) - len(usable)} dropped")
 random.seed(3); shown = random.sample(sorted(usable), min(350, len(usable)))
-B = [("end (grey)", k, r["from_kb"], r["to_kb"], (r["from_kb"] + r["to_kb"]) / 2, r["ratio"], None) for k in shown for r in usable[k]]
+B = [("end (gray)", k, r["from_kb"], r["to_kb"], (r["from_kb"] + r["to_kb"]) / 2, r["ratio"], None) for k in shown for r in usable[k]]
 for c in TIERS:
     sub = [v for k, v in usable.items() if comm.get(k.split("|")[1]) == c]
     if len(sub) < 3:

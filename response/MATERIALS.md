@@ -1,5 +1,7 @@
 # Materials index: every analysis in the heterolog / coalescence / telomere cycle
 
+> Superseded 2026-12-18: this index predates the final PHR set (15,641 PHRs on 18,794 flanks, 49 sequence-level communities). Its counts (for example 18,827 inputs) and panel lists (ED4 now has 4 panels) are historical. The current values are in `submission/paper.tex`.
+
 Purpose: a complete, auditable map from question -> script -> input -> output -> note -> figure -> status,
 so that each analysis contributing to the response can be located, re-run and cited. Companion to
 `ROADMAP_analysis_integration.md` (what remains) and `PROVENANCE.md` (data lineage, P1-P18).

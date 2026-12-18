@@ -76,6 +76,13 @@ FOOTNOTE_Y2 = 990
 TEXT = "#202124"
 MUTED = "#5f6368"
 FONT_SCALE = 1.55  # global multiplier on every text size (bump to enlarge fonts)
+# FIG5_PT_PER_UNIT (pt on the printed page per SVG unit; ED6c: 338.59 pt text width / 3600 units) sets the text in pt on
+# the page, as fig_style.R: labels 6 pt, chromosome numbers 5 pt (staggered upward where neighbours would touch)
+PT = float(os.environ["FIG5_PT_PER_UNIT"]) if os.environ.get("FIG5_PT_PER_UNIT") else None
+
+
+def fs(size: float, pt: float) -> float:
+    return pt / PT / FONT_SCALE if PT else size
 GRID = "#e8eaed"
 CHROM_BORDER = "#111111"
 HOMOLOG_COLOR = "#b8bdc3"
@@ -883,7 +890,12 @@ def draw_genome_track(svg: SVG, layout: GenomeLayout, y: float) -> None:
     # two-line row label (sample id over haplotype), right-aligned: narrower than a
     # single line, so a larger font still clears the panel letter added in paper.tex; a "|" in the label sets the break
     _lab = layout.label.split("|", 1) if "|" in layout.label else layout.label.rsplit(" ", 1)
-    if len(_lab) == 2:
+    if PT:  # one line per "|" piece, 6 pt, centred on the track
+        _lab = layout.label.split("|")
+        gap = 1.0 * 6 / PT
+        for i, piece in enumerate(_lab):
+            svg.text(TRACK_LABEL_X, y + TRACK_H / 2 + 0.36 * 6 / PT + (i - (len(_lab) - 1) / 2) * gap, piece, fs(31, 6), "700", TEXT, "end")
+    elif len(_lab) == 2:
         svg.text(TRACK_LABEL_X, y + 0, _lab[0], 31, "700", TEXT, "end")
         svg.text(TRACK_LABEL_X, y + 43, _lab[1], 31, "700", TEXT, "end")
     else:
@@ -895,7 +907,7 @@ def draw_genome_track(svg: SVG, layout: GenomeLayout, y: float) -> None:
         x1 = x_for(layout, chrom, layout.lengths[chrom])
         fill = "#eef0f2" if idx % 2 == 0 else "#dfe3e6"
         svg.rect(x0, y, x1 - x0, TRACK_H, fill, "#ffffff", 1.1, 1.0, rx=0)
-        if x1 - x0 >= 38:
+        if x1 - x0 >= 38 and not PT:
             label = chrom.replace("chr", "")
             svg.text((x0 + x1) / 2, y - 9, label, 19, "600", MUTED, "middle")
         if chrom in {"chr1", "chr3", "chr5", "chr9", "chr13", "chr15", "chr21", "chr22", "chrX", "chrY"}:
@@ -919,6 +931,19 @@ def draw_chromosome_boundary_bars(svg: SVG, layout: GenomeLayout, y: float) -> N
 
 
 def draw_chromosome_labels(svg: SVG, layout: GenomeLayout, y: float) -> None:
+    if PT:  # every chromosome labelled at 5 pt; a label that would come within 1 pt of the previous one moves up one line
+        u = 5 / PT
+        prev_right = -1e9
+        for chrom in CHROM_ORDER:
+            if chrom not in layout.lengths:
+                continue
+            label = chrom.replace("chr", "")
+            cx = (x_for(layout, chrom, 0) + x_for(layout, chrom, layout.lengths[chrom])) / 2
+            half = 0.5 * u * sum(0.667 if c in "XY" else 0.556 for c in label)
+            up = cx - half < prev_right + 1 / PT
+            svg.text(cx, y - 9 - (1.1 * u if up else 0), label, fs(20, 5), "700", TEXT, "middle")
+            prev_right = -1e9 if up else cx + half
+        return
     for chrom in CHROM_ORDER:
         if chrom not in layout.lengths:
             continue
@@ -1001,21 +1026,32 @@ def draw_callouts(svg: SVG, runs: list[Run], query_layout: GenomeLayout) -> None
         if ONLY_CATEGORIES is not None and run.category not in ONLY_CATEGORIES:
             drawn_category = "other_nonacro"
         color = COLORS[drawn_category]
-        svg.line(center, Y_QUERY - 9, center, y + 8, color, 1.4, 0.9)
+        # FIG5_CALLOUT_AT="x,y,anchor" (SVG units) puts the label of a coloured run in a free area instead of above it,
+        # where it overlapped the ribbons (ED6c 2026-12-17); the leader then runs up from the run and across to the label
+        at = os.environ.get("FIG5_CALLOUT_AT") if drawn_category == run.category else None
+        if at:
+            lx, ly, anchor = at.split(",")
+            lx, ly = float(lx), float(ly)
+            svg.line(center, Y_QUERY - 9, center, ly - 9, color, 1.4, 0.9)
+            svg.line(center, ly - 9, lx + (6 if anchor == "start" else -6), ly - 9, color, 1.4, 0.9)
+            center, y, text_anchor = lx, ly, anchor
+        else:
+            svg.line(center, Y_QUERY - 9, center, y + 8, color, 1.4, 0.9)
+            text_anchor = "middle"
         if drawn_category == run.category:
             # the callout gives the total of all runs of the category (PAR1 is 92 + 46 kb in two runs), not only the longest
             cat_runs = [r for r in runs if r.category == run.category]
             haps = sorted({r.donor_haplotype for r in cat_runs})
             span = f"{sum(r.bp for r in cat_runs) / 1000:.0f} kb" + (f" in {len(cat_runs)} runs" if len(cat_runs) > 1 else "")
-            svg.text(center, y, label_text(run), 27, "700", color, "middle")
+            svg.text(center, y, label_text(run), fs(27, 6), "700", color, text_anchor)
             svg.text(
                 center,
-                y + int(29 * FONT_SCALE),
+                y + (1.2 * 6 / PT if PT else int(29 * FONT_SCALE)),
                 f"{span}, " + ", ".join(h.replace("h", "hap ") for h in haps),
-                24,
+                fs(24, 5),
                 "600",
                 TEXT,
-                "middle",
+                text_anchor,
             )
 
 

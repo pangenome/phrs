@@ -1,5 +1,7 @@
 # Provenance register
 
+> Superseded 2026-12-18: this register predates the final PHR set (15,641 PHRs on 18,794 flanks). Its counts (15,668 PHRs, 764 pairs, 9.6 Gbp, Jaccard 0.83 versus 0.57) and its 'not performed' notes (matched-SD control, 2-5 Mb re-extraction, both since done) are historical. The current values are in `submission/paper.tex` (757 pairs, 9.5 Gb, Jaccard 0.81 versus 0.58).
+
 One entry per artefact: what produced it, from what inputs, with what parameters, and what may and may
 not be cited from it. Every note in `response/notes/` opens with a pointer here. Tool versions and pins:
 `response/notes/tool_versions_and_pins.md`.

@@ -34,7 +34,7 @@ log(f"tiling: {len(t)} bins on {len(nb)} ends; kept the 12 ends with most bins (
 short = lambda a: a.replace("chr", "").replace("_", "")
 wb = openpyxl.Workbook(); ws = wb.active; ws.title = "ED3"
 ws.append(["row_top_to_bottom", "chromosome_end", "own_community", "bin_index (25 kb bins, telomere at 0)", "bin_start_bp",
-           "bin_end_bp", "top_partner_arm (most aligned bp)", "partner_community (fill colour)", "aligned_bp_from_partner (bp)",
+           "bin_end_bp", "top_partner_arm (most aligned bp)", "partner_community (fill color)", "aligned_bp_from_partner (bp)",
            "block (adjacent bins with the same partner, drawn as one box)", "block_start_kb", "block_end_kb", "block_label_drawn"])
 n = nblk = 0
 for i, a in enumerate(ex, 1):

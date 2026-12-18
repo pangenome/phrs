@@ -4,7 +4,8 @@ a haplotype with fewer DUX4 copies? We redo the exact hypergeometric upper tail 
 ZGA term with D DUX4 copies in the PHR target instead of CHM13's 65 (all 65 PHR ZGA copies are DUX4), changing only D:
 a = D, K = 187 - 65 + D, N = 31,966 - 65 + D, non-PHR term copies c = 50; global Holm for the top-ranked term = p x 31,235
 hypotheses. Then we count the DUX4 copies at 4q plus 10q of every haplotype with both flanks (dux4_copies_per_window.tsv).
-usage: zga_dux4_copy_threshold.py DUX4_COPIES_TSV [K P_V7]  (final PHR set: K 189, P_V7 5.4474887893119799e-118)"""
+usage: zga_dux4_copy_threshold.py DUX4_COPIES_TSV [K P_V7 [CALLS_TSV]]  (final PHR set: K 189, P_V7 5.4474887893119799e-118,
+CALLS_TSV w500final33.f773342.calls.tsv: only the windows of its flanks, first column, are counted)"""
 import collections, statistics as st, sys
 K_IN, P_V7 = (int(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 2 else (187, 2.346e-118)
 from scipy.stats import hypergeom
@@ -19,8 +20,12 @@ for a in (65, 45, 30, 20, 15, 10, 8, 6, 5, 4, 3, 2, 1):
     p, h, f = test(a); print(f"D {a}\tfold {f:.1f}\tp {p:.3g}\tHolm {h:.3g}")
 thr = min(a for a in range(1, A0 + 1) if test(a)[1] <= 0.05)
 print(f"smallest D with global Holm <= 0.05: {thr}")
-d = collections.defaultdict(dict)
+keep = {l.split("\t")[0] for l in open(sys.argv[4])} if len(sys.argv) > 4 else None
+d = collections.defaultdict(dict); nw = nk = 0
 for l in open(sys.argv[1]):
-    f, arm, n = l.rstrip("\n").split("\t"); h = "#".join(f.split("#")[:2]); d[h][arm] = d[h].get(arm, 0) + int(n)
+    f, arm, n = l.rstrip("\n").split("\t"); nw += 1
+    if keep is not None and f not in keep: continue
+    nk += 1; h = "#".join(f.split("#")[:2]); d[h][arm] = d[h].get(arm, 0) + int(n)
+print(f"DUX4 windows {nw}, counted {nk}" + (f" (in {sys.argv[4].split('/')[-1]})" if keep is not None else ""))
 both = [v["chr4_qarm"] + v["chr10_qarm"] for v in d.values() if "chr4_qarm" in v and "chr10_qarm" in v]
 print(f"haplotypes with both 4q and 10q flanks {len(both)} of {len(d)}; 4q + 10q DUX4 copies median {st.median(both)}, min {min(both)}, max {max(both)}; below {thr}: {sum(x < thr for x in both)}")

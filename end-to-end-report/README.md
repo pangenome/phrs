@@ -1,5 +1,7 @@
 # Subtelomeric Analysis Report
 
+> Historical report (superseded 2026-12-18): it describes the submitted set (15,668 PHRs, 50 sequence-level communities). The final set has 15,641 PHRs on 18,794 flanks and 49 sequence-level communities, see `submission/paper.tex`.
+
 ## Overview
 
 **What it does.** Identifies and characterizes inter-chromosomal subtelomeric sequence sharing across 232 HPRCv2 individuals, validates the findings with 3D genome data from multiple technologies and organisms.

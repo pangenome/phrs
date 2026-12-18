@@ -69,7 +69,7 @@ lay$node <- lay$idx %/% 2L + 1L
 # submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R and
 # make_fig4b_porec_community.R (Leiden C1..C15 in numeric order). NA = gray.
 pal <- c(C1="#2E6FBB", C2="#D95F02", C3="#1B9E77", C4="#7570B3", C5="#E7298A",
-         C6="#66A61E", C7="#E6AB02", C8="#A6761D", C9="#1F78B4", C10="#B2DF8A",
+         C6="#66A61E", C7="#E6AB02", C8="#A6761D", C9="#17BECF", C10="#B2DF8A",
          C11="#FB9A99", C12="#FDBF6F", C13="#CAB2D6", C14="#6A3D9A", C15="#B15928",
          `NA`="#D9D9D9")
 levs <- names(pal)
@@ -96,6 +96,9 @@ if (rotate_deg != 0) {
 }
 
 png_path <- file.path(out_dir, out_name)
+# Text at 6 pt on the printed page (submission/scripts/figures/fig_style.R): the 1920 px / 144 dpi
+# (960 pt) wide image is printed at the 338.59 pt text width, so cex = 6 pt * (960 / 338.59) / 12 pt.
+CEX6 <- 6 * (960 / 338.59) / 12
 png(png_path, width = 1920, height = 820, res = 144, bg = background, type = "cairo")
 par(mar = c(0.18, 0.18, 0.18, 0.18), xaxs = "i", yaxs = "i", family = "sans")
 plot(plot_x, plot_y, pch = 16, cex = point_cex, col = col_vec,
@@ -122,14 +125,14 @@ if (!mono) {
   d <- 0.04 * (usr[4] - usr[3])   # physical inset from the top edge
   # shifted right of the left edge to leave room for the overpic panel letter "A"
   lgd <- legend(x = usr[1] + d + 0.06 * (usr[2] - usr[1]), y = usr[4] - d, xjust = 0, yjust = 1,
-         legend = leg, col = leg_col, pch = 16, pt.cex = 1.7,
-         ncol = 2, bty = "n", cex = 1.25, text.col = "#1f1f1f", title = "Community")
+         legend = leg, col = leg_col, pch = 16, pt.cex = 1.7 * CEX6 / 1.25,
+         ncol = 2, bty = "n", cex = CEX6, text.col = "#1f1f1f", title = "Community")
 
   # Gene/feature labels (cf. Fig 3): each is auto-placed in the nearest OPEN
   # pocket around a same-colour node -- a spot whose text box hits no graph
   # points and does not collide with the legend or another label.
   hx <- 0.0028 * (usr[2] - usr[1]); hy <- 0.0028 * (usr[4] - usr[3])
-  cexL <- 1.05
+  cexL <- CEX6
   darken <- function(col, f = 0.7) {
     v <- grDevices::col2rgb(col)[, 1] * f
     grDevices::rgb(v[1], v[2], v[3], maxColorValue = 255)

@@ -13,4 +13,5 @@ D 3	fold 15.0	p 0.00125	Holm 1
 D 2	fold 10.1	p 0.018	Holm 1
 D 1	fold 5.1	p 0.182	Holm 1
 smallest D with global Holm <= 0.05: 6
-haplotypes with both 4q and 10q flanks 279 of 433; 4q + 10q DUX4 copies median 46, min 15, max 122; below 6: 0
+DUX4 windows 712, counted 705 (in w500final33.f773342.calls.tsv)
+haplotypes with both 4q and 10q flanks 274 of 431; 4q + 10q DUX4 copies median 46.0, min 15, max 122; below 6: 0

@@ -114,22 +114,27 @@ x_breaks_q <- q_panel_start_kbp + seq(0, search_window_kbp, by = 100)
 x_breaks <- c(x_breaks_p, x_breaks_q)
 x_labels <- rep(sub(paste0("^", search_window_kbp, "$"), paste0(search_window_kbp, "+"), as.character(x_breaks_p)), 2)
 
+# Text sizes in points on the printed page (submission/scripts/figures/fig_style.R: axis titles 7,
+# tick labels and legend 6). The 12.8 in (921.6 pt) wide figure is printed at the 338.59 pt text
+# width: 1 page pt = PG device pt. Chromosome names (4.6 pt row pitch on the page) and the
+# "No PHRs detected" notes (inside a row) keep their former 4.8 and 4.4 pt.
+PG <- 921.6 / 338.59
 theme_heatstrip_slide <- function(base_size = 16) {
   theme_minimal(base_size = base_size) +
     theme(
       plot.title = element_text(face = "bold", size = base_size + 8, colour = "#1A3A6B", margin = margin(b = 5)),
       plot.subtitle = element_text(size = base_size - 1, colour = "#333333", lineheight = 0.96, margin = margin(b = 10)),
       plot.caption = element_text(size = base_size - 5, colour = "#666666", hjust = 0, margin = margin(t = 8)),
-      axis.title = element_text(size = base_size, colour = "#222222"),
-      axis.text.x = element_text(size = base_size - 3, colour = "#222222"),
+      axis.title = element_text(size = 7 * PG, colour = "#222222"),
+      axis.text.x = element_text(size = 6 * PG, colour = "#222222"),
       axis.text.y = element_text(size = base_size - 3, colour = "#222222"),
       panel.grid = element_blank(),
       legend.position = c(0.5, 0.46),
       legend.direction = "vertical",
       legend.background = element_rect(fill = "white", colour = NA),
       legend.margin = margin(3, 6, 4, 6),
-      legend.title = element_text(size = base_size - 3, colour = "#222222"),
-      legend.text = element_text(size = base_size - 4, colour = "#222222"),
+      legend.title = element_text(size = 6 * PG, colour = "#222222"),
+      legend.text = element_text(size = 6 * PG, colour = "#222222"),
       plot.margin = margin(26, 22, 10, 22))
 }
 
@@ -141,14 +146,14 @@ p_heatstrip <- ggplot(arm_bins_10kbp, aes(x = display_x_kbp, y = chrom_index, fi
   geom_vline(xintercept = c(search_window_kbp, q_panel_start_kbp), colour = "black", linewidth = 0.5) +
   geom_vline(xintercept = c(0, axis_end_kbp), colour = "#CCD4DC", linewidth = 0.35) +
   geom_text(data = zero_labels, aes(x = x, y = chrom_index, label = label, hjust = hjust),
-            inherit.aes = FALSE, size = 4.1, colour = "#7B241C") +
+            inherit.aes = FALSE, size = 4.4 * PG / .pt, colour = "#7B241C") +
   geom_text(data = panel_labels, aes(x = x, y = y, label = label),
-            inherit.aes = FALSE, fontface = "bold", size = 8.2, colour = "#222222") +
+            inherit.aes = FALSE, fontface = "bold", size = 7 * PG / .pt, colour = "#222222") +
   scale_fill_gradientn("Number of\nPHRs",
     colours = c("#FFFFFF", "#DBEAF6", "#9ECAE1", "#4292C6", "#08519C"), na.value = "#F3F3F3",
     trans = scales::pseudo_log_trans(base = 10),
-    breaks = c(0, 1, 5, 20, 100, 400)) +
-  scale_x_continuous("PHR length (kbp)",
+    breaks = c(0, 5, 20, 100, 400)) +   # no 1: on the pseudo-log bar its label overlapped the 0
+  scale_x_continuous("PHR length (kb)",
     limits = c(0, axis_end_kbp), breaks = x_breaks, labels = x_labels,
     minor_breaks = NULL, oob = scales::oob_keep, expand = expansion(mult = c(0.005, 0.005))) +
   scale_y_reverse("Chromosome", breaks = seq_along(chroms), labels = chroms,
@@ -160,7 +165,8 @@ p_heatstrip <- ggplot(arm_bins_10kbp, aes(x = display_x_kbp, y = chrom_index, fi
   theme_heatstrip_slide()
 
 ggsave(file.path(out_dir, "Fig1b_lengths.png"), p_heatstrip, width = 12.8, height = 5.4, dpi = 240, bg = "white")
-ggsave(file.path(out_dir, "Fig1b_lengths.pdf"), p_heatstrip, width = 12.8, height = 5.4, bg = "white")
+ggsave(file.path(out_dir, "Fig1b_lengths.pdf"), p_heatstrip, width = 12.8, height = 5.4, bg = "white",
+       device = cairo_pdf)   # cairo keeps fractional font sizes (pdf() rounds them to whole pt)
 
 cat("wrote ", file.path(out_dir, "Fig1b_lengths.pdf"), "\n", sep = "")
 cat(fmt_int(sum(arm_counts > 0)), "/48 ends with called intervals; zero-signal: ",

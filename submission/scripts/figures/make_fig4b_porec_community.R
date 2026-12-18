@@ -268,7 +268,7 @@ blocks$members <- vapply(seq_len(nrow(blocks)), function(i) {
 
 community_cols <- setNames(
   c("#2E6FBB", "#D95F02", "#1B9E77", "#7570B3", "#E7298A", "#66A61E", "#E6AB02",
-    "#A6761D", "#1F78B4", "#B2DF8A", "#FB9A99", "#FDBF6F", "#CAB2D6", "#6A3D9A",
+    "#A6761D", "#17BECF", "#B2DF8A", "#FB9A99", "#FDBF6F", "#CAB2D6", "#6A3D9A",
     "#B15928"), paste0("C", 1:15))
 
 write.table(blocks,
@@ -389,13 +389,35 @@ audit <- data.frame(
 write.table(audit, file = file.path(out_dir, "matrix_order_audit.tsv"),
             sep = "\t", row.names = FALSE, quote = FALSE)
 
+# Print size (1 pt in the PDF = 1 pt on the page): matrix square ST_Q (111 pt, as the Fig. 3a and
+# 3c scatters), text sizes from fig_style.R. Community labels at 4 pt (2.6 pt before); where blocks are
+# narrower than the labels (single-arm C13-C15), st_spread() moves labels apart and a short leader
+# joins each moved label to its band. Line widths keep their former page width (the old 10 in
+# device was printed at 0.2).
+source(file.path(script_dir, "fig_style.R"))
+LW <- 0.2
+Qi <- ST_Q
+clab_pt <- 4                                                # pdf() rounds text sizes to whole pt
+LEAD <- 4                                                    # leader length, pt
+geom_b <- local({
+  pdf(NULL, width = 7, height = 7); par(family = "sans")
+  lbl <- max(strwidth(blocks$sequence_community, "inches", font = 2, cex = clab_pt / par("ps"))); dev.off()
+  side <- lbl + 0.038 * Qi + (LEAD + 2) / 72                # labels + leader + band + gaps, inches
+  list(mai = c(1, side * 72, side * 72, 2) / 72, w = side + Qi + 2 / 72,
+       hm = side + Qi + 1 / 72, hl = 28 / 72)
+})
+cat(sprintf("Fig3b: n = %d, community labels %.2f pt, device %.3f x %.3f in\n",
+            n, clab_pt, geom_b$w, geom_b$hm + geom_b$hl))
+
 render_plot <- function(path, device = c("png", "pdf")) {
   device <- match.arg(device)
+  W <- geom_b$w; H <- geom_b$hm + geom_b$hl
   if (device == "png") {
-    png(path, width = 2000, height = 2080, res = 200, type = "cairo")
+    png(path, width = round(W * 600), height = round(H * 600), res = 600, type = "cairo")
   } else {
-    pdf(path, width = 10, height = 10.4, onefile = TRUE, useDingbats = FALSE)
+    pdf(path, width = W, height = H, onefile = TRUE, useDingbats = FALSE)
   }
+  st_scale(1)
 
   vals <- display_contact
   pos <- vals[vals > 0]
@@ -413,61 +435,69 @@ render_plot <- function(path, device = c("png", "pdf")) {
   op <- par(no.readonly = TRUE)
   on.exit({ par(op); dev.off() }, add = TRUE)
 
-  layout(matrix(c(1, 2), 2, 1), heights = c(0.87, 0.13))
-  par(mar = c(0.4, 3.0, 4.6, 0.4), pty = "s", family = "sans")
+  layout(matrix(c(1, 2), 2, 1), heights = c(geom_b$hm, geom_b$hl))
+  par(mai = geom_b$mai, pty = "s", family = "sans")
   plot(NA, xlim = c(0.5, n + 0.5), ylim = c(0.5, n + 0.5),
        xaxs = "i", yaxs = "i", axes = FALSE, ann = FALSE)
   rasterImage(as.raster(color_matrix), 0.5, 0.5, n + 0.5, n + 0.5,
               interpolate = FALSE)
-  box(col = "#333333", lwd = 1.0)
+  box(col = "#333333", lwd = 1.0 * LW)
 
   for (bb in head(blocks$column_end_index, -1))
     abline(v = bb + 0.5, col = grDevices::adjustcolor("#333333", alpha.f = 0.22),
-           lwd = 0.5)
+           lwd = 0.5 * LW)
   for (bb in head(blocks$row_end_index, -1))
     abline(h = n - bb + 0.5, col = grDevices::adjustcolor("#333333", alpha.f = 0.22),
-           lwd = 0.5)
+           lwd = 0.5 * LW)
 
   bcol <- unname(community_cols[blocks$sequence_community])
   bcol[is.na(bcol)] <- "#888888"
   for (i in seq_len(nrow(blocks)))
     rect(blocks$x_min[i], blocks$y_min[i], blocks$x_max[i], blocks$y_max[i],
-         border = bcol[i], lwd = 1.8)
+         border = bcol[i], lwd = 1.8 * LW)
 
   ## community annotation bands + labels (top + left), as in Fig 2 community panel
   bandw <- n * 0.022
   gap   <- n * 0.006
   loff  <- n * 0.010
-  clab  <- 1.15
+  clab  <- st_cex(clab_pt)
   mid_x <- (blocks$column_start_index + blocks$column_end_index) / 2
   mid_y <- n - (blocks$row_start_index + blocks$row_end_index) / 2 + 1
+  u <- n / (Qi * 72)                                         # user units per pt
+  sep <- 1.25 * clab_pt * u; lead <- LEAD * u
+  lx <- st_spread(mid_x, sep, 0.5 + sep / 2, n + 0.5 - sep / 2)
+  ly <- st_spread(mid_y, sep, 0.5 + sep / 2, n + 0.5 - sep / 2)
   for (i in seq_len(nrow(blocks))) {
     fillc <- grDevices::adjustcolor(bcol[i], alpha.f = 0.9)
     rect(blocks$x_min[i], n + 0.5 + gap, blocks$x_max[i], n + 0.5 + gap + bandw,
          col = fillc, border = NA, xpd = NA)
-    text(mid_x[i], n + 0.5 + gap + bandw + loff, blocks$sequence_community[i],
+    yb <- n + 0.5 + gap + bandw
+    segments(mid_x[i], yb, lx[i], yb + lead, col = "#777777", lwd = 0.5 * LW * 2.5, xpd = NA)
+    text(lx[i], yb + lead + loff / 2, blocks$sequence_community[i],
          srt = 90, adj = c(0, 0.5), cex = clab, font = 2, col = "#333333", xpd = NA)
     rect(0.5 - gap - bandw, blocks$y_min[i], 0.5 - gap, blocks$y_max[i],
          col = fillc, border = NA, xpd = NA)
-    text(0.5 - gap - bandw - loff, mid_y[i], blocks$sequence_community[i],
+    xb <- 0.5 - gap - bandw
+    segments(xb, mid_y[i], xb - lead, ly[i], col = "#777777", lwd = 0.5 * LW * 2.5, xpd = NA)
+    text(xb - lead - loff / 2, ly[i], blocks$sequence_community[i],
          adj = c(1, 0.5), cex = clab, font = 2, col = "#333333", xpd = NA)
   }
 
   ## colour-bar legend (horizontal, below the heatmap)
-  par(mar = c(0.2, 3.0, 0.2, 0.4), pty = "m")
+  par(mai = c(0, geom_b$mai[2], 0, geom_b$mai[4]), pty = "m")
   plot(NA, xlim = c(0, 1), ylim = c(0, 1), axes = FALSE, ann = FALSE)
-  x <- seq(0.32, 0.68, length.out = length(pal) + 1)
+  x <- seq(0.15, 0.85, length.out = length(pal) + 1)
   for (i in seq_along(pal)) rect(x[i], 0.46, x[i + 1], 0.74, col = pal[i], border = NA)
-  rect(0.32, 0.46, 0.68, 0.74, border = "#555555", lwd = 0.8)
+  rect(0.15, 0.46, 0.85, 0.74, border = "#555555", lwd = 0.8 * LW)
   decs <- 0:floor(zlim[1])
   decs <- decs[decs >= zlim[1] & decs <= zlim[2]]
   for (e in decs) {
-    xx <- 0.32 + (e - zlim[1]) / diff(zlim) * 0.36
-    segments(xx, 0.46, xx, 0.40, col = "#555555", lwd = 0.8)
+    xx <- 0.15 + (e - zlim[1]) / diff(zlim) * 0.70
+    segments(xx, 0.46, xx, 0.40, col = "#555555", lwd = 0.8 * LW)
     lab <- if (e == 0) expression(1) else bquote(10^.(e))
-    text(xx, 0.30, lab, adj = c(0.5, 1), cex = 1.25)
+    text(xx, 0.30, lab, adj = c(0.5, 1), cex = st_cex(ST[["tick"]]))
   }
-  text(0.50, 0.94, "Pore-C contact (log scale)", adj = c(0.5, 1), cex = 1.4)
+  text(0.50, 0.98, "Pore-C contact (log scale)", adj = c(0.5, 1), cex = st_cex(ST[["text"]]))
 }
 
 png_path <- file.path(fig_out_dir, "Fig3b_porec_community.png")

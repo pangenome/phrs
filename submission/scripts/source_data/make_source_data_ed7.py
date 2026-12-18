@@ -18,6 +18,7 @@ a = ap.parse_args()
 log = lambda m: print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] {m}", flush=True)
 SRC = [(a.json, None), (f"{R}/scripts/cladistics/duplicon_monophyly.json", {"ACRO_P_REPEAT"})]
 CTRL = set("ACRO_P_REPEAT,AMD1,GTPB,PLCXD1,PPP2R3,SHOX,SPRY3,VAM,WASIR1".split(","))
+SYMBOL = {"GTPB": "GTPBP6", "VAM": "VAMP7", "PPP2R3": "PPP2R3B", "ACRO_P_REPEAT": "Acrocentric short-arm repeat"}  # full gene symbols of keys cut short in the duplicon run, as in the figure
 TOK = re.compile(r"\(|\)|,|:[-0-9.eE]+|;|[^(),:;]+")
 log(f"inputs: {[s[0] for s in SRC]}; output {a.out}")
 
@@ -65,7 +66,7 @@ fams.sort(key=lambda f: (f[1] in CTRL, -f[0], f[1]))
 nrow = -(-len(fams) // 2)
 log(f"kept {len(fams)} families, drawn in 2 columns of {nrow}")
 wb = openpyxl.Workbook(); ws = wb.active; ws.title = "ED7"; wt = wb.create_sheet("ED7_trees")
-ws.append(["family", "draw order", "tip order (left to right, 0-based)", "copy (haplotype|window|copy)", "chromosome arm (strip colour)"])
+ws.append(["family", "draw order", "tip order (left to right, 0-based)", "copy (haplotype|window|copy)", "chromosome arm (strip color)"])
 wt.append(["draw order", "panel column (1 left, 2 right)", "panel row (top to bottom)", "family", "control (acrocentric or pseudoautosomal)",
            "copies", "arms", "arms whose copies form one clade", "share of arms in one clade", "drawn topology (Newick, no branch lengths, arbitrary root)"])
 n = 0
@@ -74,11 +75,11 @@ for k, (share, fam, t, nt, mono, narm) in enumerate(fams):
     if len(tp) != nt or len(set(tp)) != nt:
         raise SystemExit(f"FATAL: {fam}: {len(tp)} tips ({len(set(tp))} distinct) vs n_taxa {nt}")
     for i, x in enumerate(tp):
-        ws.append([fam, k + 1, i, x, x.split("|")[1].split("_", 1)[1]]); n += 1
+        ws.append([SYMBOL.get(fam, fam), k + 1, i, x, x.split("|")[1].split("_", 1)[1]]); n += 1
     s = nwk(t) + ";"
     if len(s) > 32767:
         raise SystemExit(f"FATAL: {fam} Newick {len(s)} characters, over the Excel cell limit")
-    wt.append([k + 1, k // nrow + 1, k % nrow + 1, fam, fam in CTRL, nt, narm, mono, share, s])
+    wt.append([k + 1, k // nrow + 1, k % nrow + 1, SYMBOL.get(fam, fam), fam in CTRL, nt, narm, mono, share, s])
 wb.save(a.out)
 log(f"wrote {a.out}: ED7 {n} tips, ED7_trees {len(fams)} families")
 own = [f[1] for f in fams if f[4] == f[5]]; none = [f[1] for f in fams if f[4] == 0 and f[1] not in CTRL]

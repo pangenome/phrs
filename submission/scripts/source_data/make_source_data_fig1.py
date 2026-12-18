@@ -54,8 +54,8 @@ log(f"partner entries ignored as the generator does (not chr1-22/X/Y/M, e.g. chr
 d["n_other"] = [len(p) for p in parts]
 max_other = int(d.n_other.max())
 if max_other <= 5: br, lab = list(range(max_other + 2)), [str(i) for i in range(max_other + 1)]
-elif max_other < 11: br, lab = [0, 1, 2, 3, 4, 5, 10, max_other + 1], ["0", "1", "2", "3", "4", "5", f"6-{max_other}"]
-else: br, lab = [0, 1, 2, 3, 4, 5, 10, 15, np.inf], ["0", "1", "2", "3", "4", "5", "6-10", "11+"]
+elif max_other < 11: br, lab = [0, 1, 2, 3, 4, 5, 10, max_other + 1], ["0", "1", "2", "3", "4", "5-9", f"10-{max_other}"]
+else: br, lab = [0, 1, 2, 3, 4, 5, 10, 15, np.inf], ["0", "1", "2", "3", "4", "5-9", "10-14", "15+"]
 # R cut(right = FALSE, include.lowest = TRUE): [b_i, b_i+1), last interval closed
 bi = np.minimum(np.searchsorted(br, d.n_other, side="right") - 1, len(lab) - 1)
 d["bin"] = [lab[i] for i in bi]
@@ -69,7 +69,7 @@ d["p"] = parts
 d = d.sort_values(["order", "start"], kind="mergesort").reset_index(drop=True)
 main = pd.DataFrame({"chromosome (CHM13, top to bottom)": d.chromosome, "window start (bp, 0-based)": d.start,
                      "window end (bp)": d.end, "other chromosomes reached (count)": d.n_other,
-                     "colour bin as drawn (legend label)": d.bin,
+                     "color bin as drawn (legend label)": d.bin,
                      "other chromosomes reached (chromosome:haplotypes, count)": d.partners})
 
 # ---------------- Fig1a: region track ----------------
@@ -129,12 +129,12 @@ M.index.name = "chromosome (top to bottom) \\ PHR length bin (PHRs, count)"
 
 with pd.ExcelWriter(OUT, engine="openpyxl") as w:
     H = write_blocks(w, "Fig1a", [
-        ("Fig. 1A main tracks: CHM13 100 kb windows, coloured by the number of other chromosomes reached (legend bins as the generator labels them)", main, False),
-        ("Fig. 1A region track (drawn under each chromosome)", region, False),
-        ("Fig. 1A inset chr10 q-end: haplotypes reaching each partner chromosome (count)", i10, True),
-        ("Fig. 1A inset chr5 q-end: haplotypes reaching each partner chromosome (count)", i5, True),
-        ("Fig. 1A inset chr21 p-arm: haplotypes reaching each partner chromosome (count)", i21, True)])
-    write_blocks(w, "Fig1b", [("Fig. 1B: PHRs per 10 kbp length bin, p-arm panel (left) and q-arm panel (right); last bin 490-500 kbp is drawn as 500+ and includes PHRs of exactly 500 kbp", M, True)])
+        ("Fig. 1a main tracks: CHM13 100 kb windows, colored by the number of other chromosomes reached (legend bins as the generator labels them)", main, False),
+        ("Fig. 1a region track (drawn under each chromosome)", region, False),
+        ("Fig. 1a inset chr10 q-end: haplotypes reaching each partner chromosome (count)", i10, True),
+        ("Fig. 1a inset chr5 q-end: haplotypes reaching each partner chromosome (count)", i5, True),
+        ("Fig. 1a inset chr21 p-arm: haplotypes reaching each partner chromosome (count)", i21, True)])
+    write_blocks(w, "Fig1b", [("Fig. 1b: PHRs per 10 kbp length bin, p-arm panel (left) and q-arm panel (right); last bin 490-500 kbp is drawn as 500+ and includes PHRs of exactly 500 kbp", M, True)])
 log(f"wrote {OUT}")
 
 # ---------------- verification, read back from the sheets ----------------

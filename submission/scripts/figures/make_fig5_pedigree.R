@@ -9,14 +9,17 @@ suppressPackageStartupMessages(library(ggplot2))
 .args <- commandArgs(trailingOnly = FALSE)
 .f    <- sub("^--file=", "", .args[grep("^--file=", .args)])
 root  <- if (length(.f)) normalizePath(file.path(dirname(.f), "..", "..", "..")) else getwd()
-out   <- file.path(root, "submission/fig/MainFigures")
+out   <- Sys.getenv("OUT_DIR", file.path(root, "submission/fig/MainFigures"))
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 
 TEXT <- "#202124"
-GG_TS <- function(svg) svg * 1.55 / 11.856
+# Print size (1 pt in the PDF = 1 pt on the page; paper.tex sets it at 135 pt): labels at 6 pt
+# (submission/scripts/figures/fig_style.R text size); symbol and line sizes are the former ones
+# times K, the scale at which the former 2.9 in panel was printed.
+W_IN <- 135 / 72; K <- W_IN / 2.9
 
 # tight framing window around the pedigree only (data units; y grows downward)
-XLO <- 55; XHI <- 515; YLO <- -14; YHI <- 235
+XLO <- 38; XHI <- 515; YLO <- -14; YHI <- 235   # XLO 55 -> 38: "unsampled" at 6 pt fits
 G1Y <- 60; G2Y <- 130; G3Y <- 200   # three generation rows (compact vertical spacing)
 
 # Faithful WashU trio-of-trios topology (Cechova et al.):
@@ -50,15 +53,15 @@ lines <- data.frame(
 
 p <- ggplot() +
   geom_segment(data = lines, aes(x = x, xend = xend, y = y, yend = yend),
-               color = "#333333", linewidth = 0.8, lineend = "round") +
+               color = "#333333", linewidth = 0.8 * K, lineend = "round") +
   geom_point(data = partner, aes(x = x, y = y), shape = 22, fill = "grey88",
-             color = "grey55", size = 9, stroke = 1.1) +
+             color = "grey55", size = 9 * K, stroke = 1.1 * K) +
   geom_point(data = ped, aes(x = x, y = y, shape = shape), fill = "white",
-             color = "black", size = 9, stroke = 1.4) +
+             color = "black", size = 9 * K, stroke = 1.4 * K) +
   geom_text(data = ped, aes(x = labx, y = laby, label = lab, hjust = hj),
-            size = GG_TS(24), fontface = "bold", color = TEXT, lineheight = 0.85) +
+            size = 6 / .pt, fontface = "bold", color = TEXT, lineheight = 0.85) +
   geom_text(data = partner, aes(x = x, y = y + 42), label = "unsampled",
-            size = GG_TS(22), color = "grey45", fontface = "italic") +
+            size = 6 / .pt, color = "grey45", fontface = "italic") +
   scale_shape_identity() + scale_fill_identity() +
   scale_y_reverse(limits = c(YHI, YLO), expand = c(0, 0)) +
   scale_x_continuous(limits = c(XLO, XHI), expand = c(0, 0)) +
@@ -67,7 +70,7 @@ p <- ggplot() +
     plot.background = element_rect(fill = "white", color = NA))
 
 ggsave(file.path(out, "Fig5A_pedigree.pdf"), p,
-       width = 2.9, height = 2.9 * (YHI - YLO) / (XHI - XLO), bg = "white")
+       width = W_IN, height = W_IN * (YHI - YLO) / (XHI - XLO), bg = "white")
 ggsave(file.path(out, "Fig5A_pedigree.png"), p,
-       width = 2.9, height = 2.9 * (YHI - YLO) / (XHI - XLO), dpi = 300, bg = "white")
+       width = W_IN, height = W_IN * (YHI - YLO) / (XHI - XLO), dpi = 464, bg = "white")
 cat("wrote", file.path(out, "Fig5A_pedigree.{pdf,png}"), "\n")

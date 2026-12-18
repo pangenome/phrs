@@ -1,0 +1,93 @@
+[2026-12-18T09:27:06+01:00] start /home/guarracino/git/phrs/scripts/pedigree/fig5_v131_check/cenfix/runs_compare2.tsv old=r2/old repro=r2/repro own=r2/own
+[2026-12-18T09:27:06+01:00] old rel131 PAR_XY: 2 runs, 138000 bp
+[2026-12-18T09:27:06+01:00] old rel131 acro_acro: 23 runs, 438000 bp
+[2026-12-18T09:27:06+01:00] old rel131 acro_other: 2 runs, 28000 bp
+[2026-12-18T09:27:06+01:00] old rel131 all: 28 runs, 614000 bp
+[2026-12-18T09:27:06+01:00] old rel131 chr9_chr3_candidate: 1 runs, 10000 bp
+[2026-12-18T09:27:06+01:00] old rel131 class:PAR1: 2 runs, 138000 bp
+[2026-12-18T09:27:06+01:00] old rel131 class:acrocentric: 23 runs, 438000 bp
+[2026-12-18T09:27:06+01:00] old rel131 class:other: 3 runs, 38000 bp
+[2026-12-18T09:27:06+01:00] old permpat acro_acro: 189 runs, 3892000 bp
+[2026-12-18T09:27:06+01:00] old permpat acro_other: 6 runs, 100000 bp
+[2026-12-18T09:27:06+01:00] old permpat all: 208 runs, 4218000 bp
+[2026-12-18T09:27:06+01:00] old permpat chr9_chr3_candidate: 1 runs, 16000 bp
+[2026-12-18T09:27:06+01:00] old permpat class:acrocentric: 189 runs, 3892000 bp
+[2026-12-18T09:27:06+01:00] old permpat class:other: 19 runs, 326000 bp
+[2026-12-18T09:27:06+01:00] old permpat other_nonacro: 12 runs, 210000 bp
+[2026-12-18T09:27:06+01:00] old permmat PAR_XY: 25 runs, 432000 bp
+[2026-12-18T09:27:06+01:00] old permmat acro_acro: 198 runs, 3544000 bp
+[2026-12-18T09:27:06+01:00] old permmat acro_other: 6 runs, 80000 bp
+[2026-12-18T09:27:06+01:00] old permmat all: 239 runs, 4200000 bp
+[2026-12-18T09:27:06+01:00] old permmat chr21_chr4_candidate: 1 runs, 10000 bp
+[2026-12-18T09:27:06+01:00] old permmat class:PAR1: 25 runs, 432000 bp
+[2026-12-18T09:27:06+01:00] old permmat class:acrocentric: 198 runs, 3544000 bp
+[2026-12-18T09:27:06+01:00] old permmat class:other: 16 runs, 224000 bp
+[2026-12-18T09:27:06+01:00] old permmat other_nonacro: 9 runs, 134000 bp
+[2026-12-18T09:27:06+01:00] repro rel131 PAR_XY: 2 runs, 138000 bp
+[2026-12-18T09:27:06+01:00] repro rel131 acro_acro: 23 runs, 438000 bp
+[2026-12-18T09:27:06+01:00] repro rel131 acro_other: 2 runs, 28000 bp
+[2026-12-18T09:27:06+01:00] repro rel131 all: 28 runs, 614000 bp
+[2026-12-18T09:27:06+01:00] repro rel131 chr9_chr3_candidate: 1 runs, 10000 bp
+[2026-12-18T09:27:06+01:00] repro rel131 class:PAR1: 2 runs, 138000 bp
+[2026-12-18T09:27:06+01:00] repro rel131 class:acrocentric: 23 runs, 438000 bp
+[2026-12-18T09:27:06+01:00] repro rel131 class:other: 3 runs, 38000 bp
+[2026-12-18T09:27:06+01:00] repro permpat acro_acro: 189 runs, 3892000 bp
+[2026-12-18T09:27:06+01:00] repro permpat acro_other: 6 runs, 100000 bp
+[2026-12-18T09:27:06+01:00] repro permpat all: 208 runs, 4218000 bp
+[2026-12-18T09:27:06+01:00] repro permpat chr9_chr3_candidate: 1 runs, 16000 bp
+[2026-12-18T09:27:06+01:00] repro permpat class:acrocentric: 189 runs, 3892000 bp
+[2026-12-18T09:27:06+01:00] repro permpat class:other: 19 runs, 326000 bp
+[2026-12-18T09:27:06+01:00] repro permpat other_nonacro: 12 runs, 210000 bp
+[2026-12-18T09:27:06+01:00] repro permmat PAR_XY: 25 runs, 432000 bp
+[2026-12-18T09:27:06+01:00] repro permmat acro_acro: 198 runs, 3544000 bp
+[2026-12-18T09:27:06+01:00] repro permmat acro_other: 6 runs, 80000 bp
+[2026-12-18T09:27:06+01:00] repro permmat all: 239 runs, 4200000 bp
+[2026-12-18T09:27:06+01:00] repro permmat chr21_chr4_candidate: 1 runs, 10000 bp
+[2026-12-18T09:27:06+01:00] repro permmat class:PAR1: 25 runs, 432000 bp
+[2026-12-18T09:27:06+01:00] repro permmat class:acrocentric: 198 runs, 3544000 bp
+[2026-12-18T09:27:06+01:00] repro permmat class:other: 16 runs, 224000 bp
+[2026-12-18T09:27:06+01:00] repro permmat other_nonacro: 9 runs, 134000 bp
+[2026-12-18T09:27:06+01:00] own rel131 PAR_XY: 2 runs, 138000 bp
+[2026-12-18T09:27:06+01:00] own rel131 acro_acro: 23 runs, 438000 bp
+[2026-12-18T09:27:06+01:00] own rel131 acro_other: 1 runs, 10000 bp
+[2026-12-18T09:27:06+01:00] own rel131 all: 27 runs, 596000 bp
+[2026-12-18T09:27:06+01:00] own rel131 chr9_chr3_candidate: 1 runs, 10000 bp
+[2026-12-18T09:27:06+01:00] own rel131 class:PAR1: 2 runs, 138000 bp
+[2026-12-18T09:27:06+01:00] own rel131 class:acrocentric: 23 runs, 438000 bp
+[2026-12-18T09:27:06+01:00] own rel131 class:other: 2 runs, 20000 bp
+[2026-12-18T09:27:06+01:00] own permpat acro_acro: 187 runs, 3864000 bp
+[2026-12-18T09:27:06+01:00] own permpat acro_other: 5 runs, 90000 bp
+[2026-12-18T09:27:06+01:00] own permpat all: 205 runs, 4180000 bp
+[2026-12-18T09:27:06+01:00] own permpat chr9_chr3_candidate: 1 runs, 16000 bp
+[2026-12-18T09:27:06+01:00] own permpat class:acrocentric: 187 runs, 3864000 bp
+[2026-12-18T09:27:06+01:00] own permpat class:other: 18 runs, 316000 bp
+[2026-12-18T09:27:06+01:00] own permpat other_nonacro: 12 runs, 210000 bp
+[2026-12-18T09:27:06+01:00] own permmat PAR_XY: 25 runs, 432000 bp
+[2026-12-18T09:27:06+01:00] own permmat acro_acro: 189 runs, 3344000 bp
+[2026-12-18T09:27:06+01:00] own permmat acro_other: 6 runs, 80000 bp
+[2026-12-18T09:27:06+01:00] own permmat all: 230 runs, 4000000 bp
+[2026-12-18T09:27:06+01:00] own permmat chr21_chr4_candidate: 1 runs, 10000 bp
+[2026-12-18T09:27:06+01:00] own permmat class:PAR1: 25 runs, 432000 bp
+[2026-12-18T09:27:06+01:00] own permmat class:acrocentric: 189 runs, 3344000 bp
+[2026-12-18T09:27:06+01:00] own permmat class:other: 16 runs, 224000 bp
+[2026-12-18T09:27:06+01:00] own permmat other_nonacro: 9 runs, 134000 bp
+[2026-12-18T09:27:06+01:00] old vs repro rel131: shared 28 (identity values differ in 0), only old 0, only repro 0
+[2026-12-18T09:27:06+01:00] old vs repro permpat: shared 208 (identity values differ in 0), only old 0, only repro 0
+[2026-12-18T09:27:06+01:00] old vs repro permmat: shared 239 (identity values differ in 0), only old 0, only repro 0
+[2026-12-18T09:27:06+01:00] old vs own rel131: shared 27 (identity values differ in 0), only old 1, only own 0
+[2026-12-18T09:27:06+01:00] old vs own permpat: shared 205 (identity values differ in 0), only old 3, only own 0
+[2026-12-18T09:27:06+01:00] old vs own permmat: shared 230 (identity values differ in 0), only old 9, only own 0
+[2026-12-18T09:27:06+01:00]   own rel131 only_in_old chr3 96786000 96804000 chr21 h1 acro_other 18000 0.945285 0.994951
+[2026-12-18T09:27:06+01:00]   own permpat only_in_old chr13 9816000 9832000 chr21 h2 acro_acro 16000 0.777125 0.950964
+[2026-12-18T09:27:06+01:00]   own permpat only_in_old chr13 9860000 9872000 chr21 h2 acro_acro 12000 0.979428 0.985109
+[2026-12-18T09:27:06+01:00]   own permpat only_in_old chr3 96604000 96614000 chr14 h2 acro_other 10000 0.879921 0.954808
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr21 9378000 9408000 chr13 h2 acro_acro 30000 0.819020 0.980055
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr21 9410000 9424000 chr13 h2 acro_acro 14000 0.832463 0.982357
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr22 11342000 11368000 chr14 h1 acro_acro 26000 0.887568 0.980056
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr22 11374000 11386000 chr14 h1 acro_acro 12000 0.971200 0.972874
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr22 11402000 11428000 chr14 h1 acro_acro 26000 0.828850 0.967773
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr22 11432000 11452000 chr14 h2 acro_acro 20000 0.852413 0.981231
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr22 11518000 11534000 chr14 h2 acro_acro 16000 0.859328 0.977601
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr22 11536000 11556000 chr14 h2 acro_acro 20000 0.831700 0.978038
+[2026-12-18T09:27:06+01:00]   own permmat only_in_old chr22 11590000 11626000 chr14 h1 acro_acro 36000 0.827607 0.980127
+[2026-12-18T09:27:06+01:00] DONE

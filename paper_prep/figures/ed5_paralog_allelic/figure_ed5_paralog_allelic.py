@@ -32,14 +32,19 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, NullFormatter
+# Print size and text sizes of submission/scripts/figures/fig_style.py (1 pt here = 1 pt on the page, Nimbus Sans):
+# axis titles 7 pt, ticks 6 pt, notes and legends 6 pt, the 44 end labels of panel d 5 pt.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../submission/scripts/figures"))
+import fig_style as FS
+FS.setup()
 PLAIN = FuncFormatter(lambda v, _: f"{v:g}")  # log axes labelled 0.001, 1, 10, not 10^-3, 10^0, 10^1 (as Fig. 4)
 
 
 def plain(axis):
     axis.set_major_formatter(PLAIN); axis.set_minor_formatter(NullFormatter())
 
-K15 = os.environ.get("ED5_K15", "/moosefs/guarracino/HPRCv2/PHR_III/similarity/"
-                     "hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
+K15 = os.environ.get("ED5_K15", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "../../../data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))  # 754-seed partition
 C_ALLELE = "#4c72b0"
 C_IN = "#D95F02"
 C_OUT = "#757575"
@@ -73,7 +78,7 @@ def median_of(points):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json",
-                    default="/moosefs/erikg/phrs_tmp/hprc_het_final.json",
+                    default="/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/divergence/hprc_het.json",  # final set (the submission used /moosefs/erikg/phrs_tmp/hprc_het_final.json)
                     help="cohort run of scripts/ci/hprc_heterolog_divergence.py (see sources.tsv)")
     ap.add_argument("--out", default="figure_ed5_paralog_allelic")
     a = ap.parse_args()
@@ -108,33 +113,40 @@ def main():
     inter_pt = [(r["d_median_record"], r["aligned_bp"]) for r in inter_rows]
 
     base = median_of(alle_pt) if alle_pt else 1e-3
-    fig = plt.figure(figsize=(11.5, 7.4))
-    gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.28)
+    # Geometry in pt from the top-left (fig_style.Canvas), full text width: a and b frames of the same size,
+    # c and d frames end at the right edge of b; d starts at the left edge of a.
+    XL, F, XB = 40.0, 129.0, 205.0
+    XR = XB + F
+    Y1, H1, H2, H3 = 10.0, 62.0, 40.0, 32.0
+    Y2 = Y1 + H1 + 54                           # c frame, under the a title and the three legend rows of a
+    Y3 = Y2 + H2 + 32                           # d frame, under the c ticks and title
+    CW, CH = 337.0, Y3 + H3 + 35                # 337 bp = 338.3 pt, within \textwidth (338.6 pt); 35 pt for the end labels and title
+    cv = FS.Canvas(CW, CH); fig = cv.fig
 
     # ---- A: ECDF
-    ax = fig.add_subplot(gs[0, 0])
+    ax = cv.ax(XL, Y1, F, H1); cv.letter("a", 0, Y1 - 9)
     # record-level histograms only: exact, and consistent across curves
     inter_pt_rec = hist_to_points(classes["paralog_inter_chrom"]["hist"], bpu)
     intra_pt_rec = hist_to_points(classes["paralog_intra_chrom"]["hist"], bpu)
     for pt, lab, col in ((alle_pt, "allelic (same arm)", C_ALLELE),
-                         (intra_pt_rec, "paralog, same chromosome", C_IN),
-                         (inter_pt_rec, "paralog, different chromosome", C_OUT)):
+                         (intra_pt_rec, "paralog, same chromosome", C_OUT),
+                         (inter_pt_rec, "paralog, different chromosome", C_IN)):  # orange = different chromosome, as Fig. 4b
         xs, ys = ecdf(pt)
-        ax.plot(xs, ys, color=col, lw=1.8, label=f"{lab} (med {median_of(pt)*100:.2f}%)")
+        ax.plot(xs, ys, color=col, lw=1.2, label=f"{lab}, median {median_of(pt)*100:.2f}%")
     ax.set_xscale("log")
     ax.set_xlim(1e-4, 0.2)
     plain(ax.xaxis)
-    ax.set_xlabel("substitution divergence (d_sub)")
-    ax.set_ylabel("cumulative fraction of aligned bp")
-    ax.set_title("a  allelic vs paralogous divergence", fontsize=9, loc="left")
-    ax.legend(fontsize=6.5, loc="lower right")
-    ax.axvline(base, color=C_ALLELE, ls=":", lw=1)
-    ax.text(base * 0.92, 0.9, "allelic median\n%.2f%%" % (base * 100), color=C_ALLELE, fontsize=6, ha="right")
+    ax.set_xlabel("substitution divergence")
+    ax.set_ylabel("cumulative fraction\nof aligned bp")
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.02, -24 / H1), frameon=False)  # below the panel (paper style), 24 pt under the frame (27 left the last row on the c labels)
+    ax.axvline(base, color=C_ALLELE, ls=":", lw=0.8)
+    ax.text(base * 0.92, 0.97, "allelic median\n%.2f%%" % (base * 100), color=C_ALLELE, ha="right", va="top", linespacing=1.0)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])  # the 0.2 steps of the earlier version, not the 0.25 steps of a 62 pt frame
 
     # ---- B: fold-change bars
-    ax = fig.add_subplot(gs[0, 1])
-    labs = ["allelic", "paralog\nall (record)", "paralog\nin-\ncommunity\n(pair)", "paralog\nout-of-\ncommunity\n(pair)",
-            "tightest\npair", "ancient dup\nfamilies"]
+    ax = cv.ax(XB, Y1, F, H1); cv.letter("b", XB - 30, Y1 - 9)
+    labs = ["allelic", "paralog\nall\n(record)", "paralog\nin com-\nmunity\n(pair)", "paralog\nout of\ncom-\nmunity\n(pair)",
+            "tightest\npair", "ancient\ndup\nfamilies"]   # 5 pt, hyphenated: six labels share 130 pt
     # record-level medians (exact) for allelic/all-paralog; pair-level medians for the
     # community split (labelled as such), which the aggregator does not accumulate per record
     vals = [1.0,
@@ -149,16 +161,17 @@ def main():
     ax.set_yscale("log")
     plain(ax.yaxis)
     ax.set_xticks(range(len(vals)))
-    ax.set_xticklabels(labs, fontsize=6.2)
-    ax.set_ylabel("fold over allelic median")
-    ax.set_title("b  how many X over allelic", fontsize=9, loc="left")
+    ax.set_xticklabels(labs, linespacing=1.0, fontsize=FS.SMALL)
+    ax.set_xlim(-0.6, 5.75)
+    ax.set_ylabel("fold over\nallelic median", linespacing=1.0)  # two lines: one is longer than the 62 pt frame
     for i, v in enumerate(vals):
-        ax.text(i, v * 1.12, f"{v:.1f}x" if v < 100 else "100-1000x", ha="center", fontsize=6.2)
+        ax.text(i if v < 100 else 5.65, v * 1.12, f"{v:.1f}x" if v < 100 else "100-1000x", ha="center" if v < 100 else "right")  # band label inside the frame
     ax.axhspan(100, 1000, color="#cccccc", alpha=0.35, zorder=0)
     ax.set_ylim(0.3, 2500)
 
     # ---- C: per-community cohesion
-    ax = fig.add_subplot(gs[1, :])  # panel D (divergence against the >= 99.5% fraction of the same records) removed 2026-12-11: its two axes are not independent
+    XC = 74.0                                   # c frame left: room for its row labels
+    ax = cv.ax(XC, Y2, XR - XC, H2); cv.letter("c", 0, Y2 - 9)  # panel D (divergence against the >= 99.5% fraction of the same records) removed 2026-12-11: its two axes are not independent
     rows = []
     for c in sorted(set(comm.values()), key=lambda z: int(z[1:])):
         memb = {x for x, v in comm.items() if v == c}
@@ -168,15 +181,15 @@ def main():
             rows.append((c, st.median(ia) / st.median(ob), len(ia), len(memb)))
     rows.sort(key=lambda r: r[1])
     ys = range(len(rows))
-    ax.hlines(list(ys), 1.0, [r[1] for r in rows], color="#999999", lw=1)
-    ax.plot([r[1] for r in rows], list(ys), "o", color=C_IN, ms=7)
-    ax.axvline(1.0, color="k", lw=1)
+    ax.hlines(list(ys), 1.0, [r[1] for r in rows], color="#999999", lw=0.8)
+    ax.plot([r[1] for r in rows], list(ys), "o", color=C_IN, ms=4)
+    ax.axvline(1.0, color="k", lw=0.8)
     ax.set_yticks(list(ys))
-    ax.set_yticklabels([f"{r[0]} ({r[3]} arms, {r[2]} pairs)" for r in rows], fontsize=7)
+    ax.set_yticklabels([f"{r[0]} ({r[3]} arms, {r[2]} pairs)" for r in rows])
     ax.set_xlabel("within-community divergence / out-of-community divergence")
-    ax.set_title("c  community cohesion is community-specific", fontsize=9, loc="left")
     ax.set_xlim(0.3, 1.15)
-    ax.text(1.01, len(rows) - 0.6, "no\ncohesion", fontsize=6, ha="left", color="#666666")
+    ax.set_ylim(-0.6, len(rows) - 0.4)          # the top dot (C7) clear of the frame
+    ax.text(1.01, 1.5, "no\ncohesion", ha="left", va="center", color="#666666", linespacing=1.0)  # right of 1, between rows free of lines
 
     # ---- E: best non-homolog partner per end
     bestp = {}
@@ -192,27 +205,29 @@ def main():
     ends = sorted(bestp, key=lambda e: bestp[e][0])
     vals = [bestp[e][0] for e in ends]
     print(f"panel E: {len(ends)} ends with an inter-chromosomal partner")
-    axv = fig.add_axes([0.09, -0.24, 0.86, 0.15])
-    axv.scatter(range(len(ends)), vals, s=22, color="#6a4c93", alpha=0.8, zorder=3)
-    axv.axhline(base, color=C_ALLELE, ls=":", lw=1.2, zorder=2)
-    axv.axhline(st.median(vals), color=C_IN, lw=1.5, zorder=2)
+    axv = cv.ax(XL, Y3, XR - XL, H3); cv.letter("d", 0, Y3 - 12)  # 3 pt higher: the y title starts at the frame top
+    axv.scatter(range(len(ends)), vals, s=8, color="#6a4c93", alpha=0.8, zorder=3, linewidths=0)
+    axv.axhline(base, color=C_ALLELE, ls=":", lw=0.8, zorder=2)
+    axv.axhline(st.median(vals), color=C_IN, lw=1.0, zorder=2)
     axv.set_yscale("log")
     plain(axv.yaxis)
     axv.set_xlim(-0.8, len(ends) - 0.2)
     axv.set_xticks(range(len(ends)))
-    axv.set_xticklabels([f"{short(e)} ({short(bestp[e][1])})" for e in ends], rotation=90, fontsize=6.5)
-    axv.set_ylabel("median divergence,\nclosest partner", fontsize=7.5)
-    axv.set_xlabel("chromosome end (its closest partner on another chromosome)", fontsize=7.5)
-    axv.tick_params(axis="y", labelsize=7)
-    axv.text(0.2, base * 1.08, "allelic %.2f%%" % (base * 100), color=C_ALLELE, fontsize=6)
-    axv.text(0.2, st.median(vals) * 1.08, "median end %.2f%%" % (st.median(vals) * 100), color=C_IN, fontsize=6)
-    axv.set_title("d  every end's closest partner on ANOTHER chromosome", fontsize=9, loc="left")
+    axv.set_xticklabels([f"{short(e)} ({short(bestp[e][1])})" for e in ends], rotation=90, fontsize=FS.SMALL)
+    # y title longer than the 32 pt frame: top at the frame top (clear of the letter d), GAP pt left of the tick labels,
+    # the excess runs down beside the end labels
+    fig.canvas.draw(); rd = fig.canvas.get_renderer()
+    x0 = min(t.get_window_extent(rd).x0 for t in axv.get_yticklabels() if t.get_text())
+    fig.text((x0 - FS.GAP * fig.dpi / 72) / fig.bbox.width, 1 - Y3 / CH, "median divergence,\nclosest partner",
+             rotation=90, ha="right", va="top", fontsize=FS.TITLE, linespacing=1.0)
+    axv.set_xlabel("chromosome end (its closest partner on another chromosome)")
+    axv.text(len(ends) - 0.6, base * 1.08, "allelic %.2f%%" % (base * 100), color=C_ALLELE, ha="right")  # right end: no dots near the lines there
+    axv.text(0.2, st.median(vals) * 1.08, "median end %.2f%%" % (st.median(vals) * 100), color=C_IN)  # left end: dots stay below the line there
+    # no panel titles (removed 2026-12-17): the caption describes each panel
 
     # no figure title (removed 2026-12-17, the caption names the figure); inputs logged instead
     print("input: %s window PAFs, %d arm pairs, %d communities" % (d["summary"]["n_files"], len(d["pairs"]), len(set(comm.values()))))
-    for ext in ("pdf", "png"):
-        fig.savefig(a.out + "." + ext, dpi=190, bbox_inches="tight")
-    print("wrote", a.out + ".pdf/.png")
+    cv.save(a.out)
 
     print("\nsummary for caption:")
     print(f"  allelic median       {base*100:.3f}%")

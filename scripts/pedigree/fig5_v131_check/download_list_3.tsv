@@ -1,0 +1,2 @@
+person	hg	run	platform	model	bases	file	bytes	md5	url	dest
+PAN027	HG06807	SRR23732285	PACBIO_SMRT	Sequel II	110065163025	SRR23732285	81198421665	91015e70a6ebabf9dac2eb8ac9364879	https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR23732285/SRR23732285	hifi/sra/SRR23732285.sra

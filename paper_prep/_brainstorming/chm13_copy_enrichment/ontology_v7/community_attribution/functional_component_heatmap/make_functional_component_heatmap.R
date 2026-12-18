@@ -237,7 +237,7 @@ fill_values <- c(
 community_palette <- c(
   C1 = "#2E6FBB", C2 = "#D95F02", C3 = "#1B9E77", C4 = "#7570B3",
   C5 = "#E7298A", C6 = "#66A61E", C7 = "#E6AB02", C8 = "#A6761D",
-  C9 = "#1F78B4", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
+  C9 = "#17BECF", C10 = "#B2DF8A", C11 = "#FB9A99", C12 = "#FDBF6F",
   C13 = "#CAB2D6", C14 = "#6A3D9A", C15 = "#B15928",
   NO_SIGNAL_ARM = "#bdbdbd"
 )
@@ -258,6 +258,13 @@ make_blocks <- function(order_vec) {
   )
 }
 
+# Print size: the figure is drawn 338.6 pt (the paper text width) wide, so ggplot sizes are page
+# points (text size in mm = pt / .pt). Paper style (submission/scripts/figures/fig_style.R): axis
+# title 7 pt, row labels and legend 6 pt. Dense labels as large as fits a 5.5 pt column: arm
+# names 5 pt (4.1 before), cell counts 4 pt (3.5 before), community labels up to 5 pt, never below
+# their former page size (3.3 pt, 2.7 pt for C10 and C13). Line widths keep their former page width (old 15 in device
+# printed at 0.3135).
+W_IN <- 338.59 / 72; H_IN <- 1.9; K <- 0.3135; PT <- ggplot2::.pt
 plot_one <- function(order_name, order_vec, out_prefix) {
   plot_dt <- copy(component_counts)
   plot_dt <- plot_dt[chrom_arm %in% order_vec & class_id %in% present_classes]
@@ -277,6 +284,8 @@ plot_one <- function(order_name, order_vec, out_prefix) {
   y_breaks <- seq_along(rev(present_classes))
   y_labels <- unname(class_labels[rev(present_classes)])
 
+  # column width (pt) for fitting community labels: panel = page width - widest row label - margins
+  col_pt <- (338.59 - 6 - 2.5 - max(nchar(y_labels)) * 0.5 * 6) / length(order_vec)
   # Invisible layer carrying one real row per copy bin, so every legend key
   # renders even for bins (3-5, 6-10) that no chromosome end actually reaches.
   legend_dummy <- data.table(
@@ -298,19 +307,19 @@ plot_one <- function(order_name, order_vec, out_prefix) {
       fill = "#e8e8e8",
       alpha = 0.55
     )} +
-    geom_tile(aes(fill = fill_bin), color = "#ffffff", linewidth = 0.35) +
+    geom_tile(aes(fill = fill_bin), color = "#ffffff", linewidth = 0.35 * K) +
     geom_tile(data = legend_dummy, aes(x = x, y = y, fill = fill_bin),
               alpha = 0, inherit.aes = FALSE,
               show.legend = c(fill = TRUE, colour = FALSE)) +
     geom_text(
       data = plot_dt[copy_burden > 0 & copy_burden <= 5],
       aes(label = text_label),
-      color = "#1f1f1f", size = 3.9, fontface = "bold", show.legend = FALSE
+      color = "#1f1f1f", size = 4 / PT, fontface = "bold", show.legend = FALSE
     ) +
     geom_text(
       data = plot_dt[copy_burden > 5],
       aes(label = text_label),
-      color = "white", size = 3.9, fontface = "bold", show.legend = FALSE
+      color = "white", size = 4 / PT, fontface = "bold", show.legend = FALSE
     ) +
     geom_point(
       data = data.table(x = 1, y = 1, arm = factor(c("p", "q"), levels = c("p", "q"))),
@@ -330,37 +339,38 @@ plot_one <- function(order_name, order_vec, out_prefix) {
       x = "Chromosome end",
       y = NULL
     ) +
-    theme_minimal(base_size = 14) +
+    theme_minimal(base_size = 6) +
     theme(
       plot.background = element_rect(fill = "white", color = NA),
       panel.background = element_rect(fill = "white", color = NA),
       panel.grid = element_blank(),
-      axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 13,
+      axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 5,
                                  colour = x_label_cols),
-      axis.text.y = element_text(size = 15),
-      axis.title.x = element_text(size = 16, margin = margin(t = 6)),
+      axis.text.y = element_text(size = 6),
+      axis.title.x = element_text(size = 7, margin = margin(t = 2.5)),
       legend.position = "bottom",
       legend.key = element_rect(fill = "white", color = NA),
-      legend.key.size = unit(0.6, "cm"),
-      legend.spacing.x = unit(1.4, "cm"),
-      legend.box.spacing = unit(0.1, "cm"),
-      legend.title = element_text(size = 15),
-      legend.text = element_text(size = 14),
-      plot.margin = margin(t = 10, r = 10, b = 8, l = 10)
+      legend.key.size = unit(6, "pt"),
+      legend.spacing.x = unit(1.4 * K, "cm"),
+      legend.box.spacing = unit(2, "pt"),
+      legend.title = element_text(size = 6),
+      legend.text = element_text(size = 6, margin = margin(l = 1.5)),
+      legend.margin = margin(0, 0, 0, 0),
+      plot.margin = margin(t = 3, r = 3, b = 2, l = 3)
     ) +
     guides(fill = guide_legend(nrow = 1, label.position = "right", order = 1,
                                override.aes = list(fill = unname(fill_values),
                                                    alpha = 1,
                                                    colour = "#cccccc")),
            colour = guide_legend(nrow = 1, label.position = "right", order = 2,
-                                 override.aes = list(alpha = 1, size = 5)))
+                                 override.aes = list(alpha = 1, size = 2)))
 
   if (nrow(blocks) > 0) {
     p <- p +
       geom_vline(
         xintercept = blocks[end < length(order_vec), end + 0.5],
         color = "#4d4d4d",
-        linewidth = 0.25
+        linewidth = 0.25 * K
       )
   }
   if (nrow(signal_blocks) > 0) {
@@ -370,7 +380,8 @@ plot_one <- function(order_name, order_vec, out_prefix) {
         x = signal_blocks$mid,
         y = n_rows + 0.72,
         label = signal_blocks$community,
-        size = ifelse(signal_blocks$community %in% c("C10", "C13"), 3.0, 3.7),
+        size = pmax(ifelse(signal_blocks$community %in% c("C10", "C13"), 3.0, 3.7) * K * PT,
+                    pmin(5, 0.8 * signal_blocks$n_arms * col_pt / (0.72 * nchar(signal_blocks$community)))) / PT,
         fontface = "bold",
         color = community_palette[signal_blocks$community]
       )
@@ -382,7 +393,7 @@ plot_one <- function(order_name, order_vec, out_prefix) {
         x = no_signal_block$mid,
         y = n_rows + 0.72,
         label = "no PHR signal",
-        size = 3.5,
+        size = 5 / PT,
         fontface = "bold",
         color = "#737373"
       )
@@ -390,10 +401,10 @@ plot_one <- function(order_name, order_vec, out_prefix) {
 
   pdf_path <- paste0(out_prefix, ".pdf")
   png_path <- paste0(out_prefix, ".png")
-  ggsave(pdf_path, p, width = 15.0, height = 5.0, units = "in",
+  ggsave(pdf_path, p, width = W_IN, height = H_IN, units = "in",
          device = cairo_pdf, bg = "white")
-  ggsave(png_path, p, width = 15.0, height = 5.0, units = "in",
-         dpi = 220, bg = "white")
+  ggsave(png_path, p, width = W_IN, height = H_IN, units = "in",
+         dpi = 600, bg = "white")
   invisible(p)
 }
 

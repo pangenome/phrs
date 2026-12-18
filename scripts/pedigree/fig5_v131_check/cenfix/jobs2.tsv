@@ -1,0 +1,9 @@
+JobID|JobName|State|Elapsed|NodeList|AllocCPUS|CPUTimeRAW
+2994614|cenfix_rel131_repro|COMPLETED|00:12:13|tux05|48|35184
+2994615|cenfix_rel131_own|COMPLETED|00:12:10|tux05|48|35040
+2994616|cenfix_perm_repro_pat|COMPLETED|00:18:06|tux06|48|52128
+2994617|cenfix_perm_own_pat|COMPLETED|00:19:12|tux06|48|55296
+2994618|cenfix_perm_repro_mat|COMPLETED|00:17:35|tux07|48|50640
+2994619|cenfix_perm_own_mat|COMPLETED|00:19:24|tux07|48|55872
+2994620|cenfix_runs_repro|COMPLETED|00:04:01|octopus09|2|482
+2994621|cenfix_runs_own|COMPLETED|00:04:12|octopus09|2|504
