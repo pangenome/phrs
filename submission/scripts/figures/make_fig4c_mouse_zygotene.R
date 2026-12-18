@@ -63,6 +63,10 @@ draw_meiosis <- function() {
   else { imgW <- pasp / asp; xb <- (1 - imgW) / 2; rasterImage(img, xb, 0, xb + imgW, 1) }
 }
 
+# extra left and right margins (inches) of the right column: its plot frame then spans the same
+# page width as the Fig. 3b matrix square (frame 967-1557 px against square 976-1433 px at 300 dpi before).
+right_shift <- c(0, 0.073, 0, 1.011)
+
 draw <- function() {
   layout(matrix(c(1, 1, 2, 3), nrow = 2), widths = c(0.9, 1.1), heights = c(1.7, 1))
   par(mar = c(5.6, 5.8, 1.4, 1.0), mgp = c(3.6, 1.0, 0), family = "sans", pty = "s")
@@ -93,23 +97,25 @@ draw <- function() {
 
   # top-right: per-stage trajectory (half height, full x axis restored)
   par(mar = c(4.8, 5.8, 1.2, 1.0), pty = "m")
+  par(mai = par("mai") + right_shift)   # right column as wide as the Fig. 3b square
   yl <- range(stages$rho)
   plot(seq_len(nrow(stages)), stages$rho, type = "b", pch = 21,
        bg = "#1f77b4",
        col = "#111111", lwd = 1.4, cex = 2.1, xaxt = "n", yaxt = "n",
        xlim = c(0.55, nrow(stages) + 0.45),
-       ylim = c(yl[1] - 0.06, yl[2] + 0.10),
+       ylim = c(yl[1] - 0.11, yl[2] + 0.10),
        xlab = "Meiotic prophase stage", ylab = "Spearman rho",
        main = "", cex.lab = 1.92, cex.axis = 1.68)
   axis(2, at = seq(0.2, 0.7, 0.1), las = 1, cex.axis = 1.68)
   axis(1, at = seq_len(nrow(stages)), labels = FALSE)
   mtext(unname(stage_keys[levels(stages$stage)]), side = 1,
-        at = seq_len(nrow(stages)), line = 0.9, cex = 1.3)
-  text(seq_len(nrow(stages)) + c(0, 0, 0, 0.16), stages$rho + 0.068,
+        at = seq_len(nrow(stages)), line = 0.9, cex = 1.05)
+  text(seq_len(nrow(stages)) + c(-0.14, 0, 0, 0), stages$rho + c(0.068, 0.068, 0.068, -0.075),
        sprintf("%.3f", stages$rho), cex = 1.5, xpd = NA)
 
   # bottom-right: four-stage meiotic scheme, embedded under the trajectory
   par(mar = c(0.5, 2.2, 0.4, 1.2))
+  par(mai = par("mai") + right_shift)
   draw_meiosis()
 }
 
