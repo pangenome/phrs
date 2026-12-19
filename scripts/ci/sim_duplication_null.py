@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Simulated chromosome ends for the null "one duplication, then independent divergence" and a positive control.
 
-Three pairs of arms (chr1p/chr2p, chr3p/chr4p, chr5p/chr6p), N haplotypes per arm, L bp per flank, telomere at position 0.
+PAIRS pairs of arms (chr1p/chr2p, chr3p/chr4p, ..., default 3), N haplotypes per arm, L bp per flank, telomere at position 0.
 Each BLOCK bp has its own genealogy (stands for recombination between blocks). Time unit: 2Ne generations, so two
 alleles of an arm differ by THETA on average and two copies on the two arms of a pair by THETA * (T + 1).
 Scenarios:
@@ -22,7 +22,7 @@ ap.add_argument("--profile", help="allelic_alignability.tsv.xz (tipmu)")
 ap.add_argument("--n", type=int, default=20); ap.add_argument("--length", type=int, default=300000)
 ap.add_argument("--block", type=int, default=10000); ap.add_argument("--theta", type=float, default=0.0015)
 ap.add_argument("--paralog", type=float, default=0.0089); ap.add_argument("--tip", type=int, default=20000)
-ap.add_argument("--seed", type=int, default=1)
+ap.add_argument("--seed", type=int, default=1); ap.add_argument("--pairs", type=int, default=3)
 a = ap.parse_args()
 log = lambda s: print(f"[{time.strftime('%F %T %Z')}] {s}", file=sys.stderr, flush=True)
 rng = np.random.default_rng(a.seed); T = a.paralog / a.theta - 1
@@ -32,7 +32,7 @@ if a.scenario == "tipmu":
     d = {int(r["bin_kb"].split("-")[0]): float(r["divergence_pct"]) for r in rows}
     for lo in range(0, 30, 2): mult[lo * 1000:(lo + 2) * 1000] = d[lo] / d[48]
     log("tipmu multipliers per 2 kb bin to 30 kb: " + " ".join(f"{d[lo] / d[48]:.2f}" for lo in range(0, 30, 2)))
-log(f"scenario {a.scenario}, n {a.n} haplotypes per arm, 3 arm pairs, length {a.length}, block {a.block}, theta {a.theta}, paralog target {a.paralog}, T {T:.3f} (2Ne units), tip {a.tip}, seed {a.seed}")
+log(f"scenario {a.scenario}, n {a.n} haplotypes per arm, {a.pairs} arm pairs, length {a.length}, block {a.block}, theta {a.theta}, paralog target {a.paralog}, T {T:.3f} (2Ne units), tip {a.tip}, seed {a.seed}")
 
 
 def coalesce(k, t0):
@@ -49,7 +49,7 @@ def coalesce(k, t0):
 
 comp = {65: 67, 67: 65, 71: 84, 84: 71}
 nmut = 0
-for pair in range(3):
+for pair in range(a.pairs):
     ca, cb = 2 * pair + 1, 2 * pair + 2
     anc = rng.choice(np.frombuffer(b"ACGT", dtype=np.uint8), a.length, p=[0.295, 0.205, 0.205, 0.295])
     seqs = np.tile(anc, (2 * a.n, 1))
