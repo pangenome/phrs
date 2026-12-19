@@ -47,7 +47,7 @@ def run(A):
     ci = lambda k: f"{float(PD[DS[k]]['boot_ci95_lo']):.2f}-{float(PD[DS[k]]['boot_ci95_hi']):.2f}"
     po, hi, ci_, ch = "HG002_porec", "HG002_hic", "HG002_cifi", "CHM13_hic"
     need(P, f"pointwise Spearman ρ = {rho[po]:.3f}, n = {n[po]:,}, {CI}% interval {ci(po)} from a bootstrap over chromosome ends)", src_pd)
-    need(P, f"with contact increasing similarly in CHM13 Hi-C, HG002 Hi-C and HG002 CiFi (ρ = {rho[ch]:.3f}, {rho[hi]:.3f} and {rho[ci_]:.3f}, intervals {ci(ch)}, {ci(hi)} and {ci(ci_)}", src_pd)
+    need(P, f"with contact also rising with similarity in CHM13 Hi-C, HG002 Hi-C and HG002 CiFi (ρ = {rho[ch]:.3f}, {rho[hi]:.3f} and {rho[ci_]:.3f}, intervals {ci(ch)}, {ci(hi)} and {ci(ci_)}", src_pd)
     need(P, f"CHM13 Hi-C (a second genome, ρ = {rho[ch]:.3f}, n = {n[ch]:,})", src_sq); need(P, f"different assay, ρ = {rho[hi]:.3f}, n = {n[hi]:,})", src_sq)  # the Fig. 3a reference before it is a \ref that the plain text keeps as a macro
     zc = [float(r["hic_contact_norm"]) == 0 for r in SQ[ci_]]; nz = len(zc) - sum(zc)
     fact("CiFi at 20 kb is the sparsest assay (largest share of zero-contact pairs)", all(sum(float(r["hic_contact_norm"]) == 0 for r in SQ[k]) / n[k] < sum(zc) / n[ci_] for k in DS if k != ci_), src_sq)

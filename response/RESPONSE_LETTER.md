@@ -372,7 +372,8 @@ PHR pairs exceed the matched controls by +0.227 and +0.235 in Pore-C at 20 and 5
 In HG002 Hi-C the differences are +0.022 and +0.049 and in CHM13 Hi-C +0.048 and -0.044, with intervals that span zero.
 By the referee's criterion, the subtelomeric relationship is steeper in the two multi-way long-read assays and not in Hi-C, where we cannot separate it from a generic property of high-identity duplications.
 We also controlled the association for covariates in a partial Mantel test (Referee #3, major point 3).
-We therefore describe sequence-contact concordance as a gradient, strongest for PHR sequence, weaker but present for matched unique flanking sequence, and weaker again, or not resolvable by proximity ligation, for matched non-telomeric duplications.
+We therefore describe sequence-contact concordance as a gradient in Pore-C and CiFi, strongest for PHR sequence and weaker for matched non-telomeric duplications, which in Hi-C do not differ from the PHRs.
+The flank comparison uses the arm-level Mantel ρ rather than this pairwise statistic, so we do not place the flanks on the same scale.
 We no longer describe it as a property exclusive to PHR sequence.
 
 **Changes.**

@@ -327,10 +327,10 @@ $F_{ST}$, $r = +0.75$, five blocks, $p = 0.14$), a trend we do not interpret on 
 
 \subsection*{Subtelomere similarity mirrors physical proximity}
 
-To explore the three-dimensional configuration of these regions, we measured inter-chromosomal contact at PHR coordinates in Hi-C, Pore-C and CiFi maps, CiFi being chromosome conformation capture sequenced with PacBio high-fidelity (HiFi) reads. These assays quantify contact frequency between genomic regions as a proxy for nuclear proximity. Across all of them, contact between subtelomeres increases with their PHR sequence similarity.
+To explore the three-dimensional configuration of these regions, we measured inter-chromosomal contact at PHR coordinates in Hi-C, Pore-C and CiFi maps, three chromosome conformation capture assays sequenced with Illumina short reads, with Oxford Nanopore Technologies (ONT) long reads and with PacBio high-fidelity (HiFi) reads, respectively. These assays quantify contact frequency between genomic regions as a proxy for nuclear proximity. Across all of them, contact between subtelomeres increases with their PHR sequence similarity.
 We measured this per inter-chromosomal PHR pair within a single genome in
 HG002 Pore-C (Fig.~\ref{fig:fig3}a, pointwise
-Spearman $\rho = 0.376$, $n = 2{,}830$, 95\% interval 0.25--0.50 from a bootstrap over chromosome ends), with contact increasing similarly in
+Spearman $\rho = 0.376$, $n = 2{,}830$, 95\% interval 0.25--0.50 from a bootstrap over chromosome ends), with contact also rising with similarity in
 CHM13 Hi-C, HG002 Hi-C and HG002 CiFi ($\rho = 0.738$, 0.618 and 0.198, intervals 0.59--0.85, 0.46--0.76
 and 0.10--0.30, Extended Data Fig.~\ref{fig:ed1}).
 Because near-identical PHRs on non-homologous chromosomes cannot be told apart by
@@ -371,11 +371,11 @@ reason the controlled value is lower. Against non-telomeric segmental duplicatio
 pairs on identity, length and copy number, with standardized mean differences of 0.10 or less, PHRs exceed the
 controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
 intervals excluding zero, but not in HG002 Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($+0.048$ and
-$-0.044$), where the intervals span zero. The advantage over matched unique flanking sequence is of
-similar size (the flank comparison above). We therefore describe
-sequence-contact concordance as a gradient: strongest for PHR sequence, weaker but present for matched
-unique flanking sequence, and weaker again, or not resolvable by proximity ligation, for matched
-non-telomeric duplications, rather than as a property exclusive to PHR sequence.
+$-0.044$), where the intervals span zero. The flank comparison above uses the arm-level Mantel
+$\rho$ rather than this pairwise statistic, so it does not place the flanks on the same scale. We therefore
+describe sequence-contact concordance as a gradient in Pore-C and CiFi, strongest for PHR sequence and
+weaker for matched non-telomeric duplications, which in Hi-C do not differ from the PHRs, rather than
+as a property exclusive to PHR sequence.
 A Pore-C contact matrix \cite{Ulahannan2019} ordered by arm-level community shows
 the same community block structure (Fig.~\ref{fig:fig3}b), with inter-chromosomal contacts
 of the matrix balanced by iterative correction and eigenvector decomposition (ICE) \cite{hic3d_imakaev2012} normalized by the length of the PHR
@@ -439,8 +439,8 @@ position 42,937 (38\,kb) and 18p-type sequence from position 43,069, so the junc
 coding exon of TUBB8B. In HG03239 the maternal 10p carries, in the first exon of TUBB8, a 60\,bp block
 of eight variants that none of the other 441 10p flanks carries, whereas 437 of the 449 16q flanks, 106
 of the 353 4q flanks and 100 of the 438 18p flanks that cover the block carry it, so we cannot name the
-donor arm. In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment carry it,
-Oxford Nanopore Technologies (ONT) reads show the same pattern, and in both families the 1000 Genomes
+donor arm. In each individual all 23 HiFi reads across the segment carry it,
+ONT reads show the same pattern, and in both families the 1000 Genomes
 reads of the mother carry sequence specific to the segment and those of the father do not (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 36,637
 tracts, at 1,681 distinct positions, in which a haplotype is closer to another end than to its own
 arm, and 97\% of them are shared between individuals. They cover 12.2\% of the scored sequence in the acrocentric short arms, 6.9\% in C3, 5.2\% in C8
@@ -709,9 +709,8 @@ The authors declare no competing interests.
 
 \clearpage
 
-\subsection*{Figure Legends}
-
 \begin{figure}[h!]
+  \noindent{\large\bfseries Figure Legends}\par\medskip
   \centering
   \begin{overpic}[width=\linewidth]{fig/MainFigures/Fig1a_genomewide.pdf}%
     \put(0.5,50){\textbf{\large\sffamily a}}\end{overpic}\\[4pt]
