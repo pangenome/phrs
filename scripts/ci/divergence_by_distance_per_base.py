@@ -3,6 +3,7 @@
 
 Unlike telomere_end_ratio_curves.py, which assigns a whole record to the bin of its midpoint, each aligned base is
 counted in the bin of its own target position, so a long record contributes to every bin it crosses.
+Rows are also given per query arm (query_arm, the arm of the other flank; ALL = every query arm), so that one pair of arms can be followed along the flank.
 Class allelic: query and target on the same arm. Class paralog: on different chromosomes (same chromosome, other arm, skipped).
 For every target flank and every other flank (a pair), in each distance bin from the telomere
 (2 kb bins to 50 kb, then 50-75, 75-100, 100-150, 150-200 and 200-500 kb, the bins of telomere_end_ratio_curves.py), from the CIGAR restricted to the bin:
@@ -75,7 +76,7 @@ def process(path):
             if mc is None: raise SystemExit(f"FATAL: no cg tag in {path}")
             ops = CIGAR_RE.findall(mc.group(1))
             if sum(int(n) for n, op in ops if op in "=XM") < 1000: continue
-            nused += 1; tname = tn; arm = mt.group(4) + ("_p" if p else "_q")
+            nused += 1; tname = tn; arm = mt.group(4) + ("_p" if p else "_q"); qarm = mt_arm(qn)
             t, q = ts, (qs if strand == "+" else qe)
             acc = {}  # bin -> [m, x, ins, del, tmin, tmax, offset]
             for n, op in ops:
@@ -106,13 +107,13 @@ def process(path):
                     t += step; left -= step
                     if op != "D": q += step if strand == "+" else -step
             for b, a in acc.items():
-                k = (cls, arm, b, satclass(SAT.get(tn, (0,) * len(BINS))[b] / (BINS[b][1] - BINS[b][0])))
+                k = (cls, arm, qarm, b, satclass(SAT.get(tn, (0,) * len(BINS))[b] / (BINS[b][1] - BINS[b][0])))
                 o = out[k]; o[3] += a[0]; o[4] += a[1]; o[5] += a[2]; o[6] += a[3]; o[7] += 1; o[8] += strand == "-"
                 c = sum(a[6] >= x for x in OFF); o[9 + c] += 1; o[14 + 2 * c] += a[0]; o[15 + 2 * c] += a[1]
                 pr = pair[(cls, qn)][b]; pr[0].append((a[4], a[5])); pr[1] += a[0]; pr[2] += a[1]
     for (cls, qn), bins in pair.items():
         for b, (iv, m, x) in bins.items():
-            k = (cls, mt_arm(tname), b, satclass(SAT.get(tname, (0,) * len(BINS))[b] / (BINS[b][1] - BINS[b][0]))); o = out[k]
+            k = (cls, mt_arm(tname), mt_arm(qn), b, satclass(SAT.get(tname, (0,) * len(BINS))[b] / (BINS[b][1] - BINS[b][0]))); o = out[k]
             iv.sort(); cov = amb = 0; end = -1
             for s, e in iv:
                 if s >= end: cov += e - s
@@ -149,17 +150,17 @@ def main():
     log(f"records read {nrec}, used {nused} (allelic or paralog, other flank, overlapping a bin, at least 1,000 aligned bases), dropped {nrec - nused}")
     cols = "pairs covered_bp ambiguous_bp match mismatch ins_bp del_bp records minus_strand off_lt50 off_50_499 off_500_1999 off_ge2000 pairs_div_gt1pct match_off_lt50 mismatch_off_lt50 match_off_50_499 mismatch_off_50_499 match_off_500_1999 mismatch_off_500_1999 match_off_ge2000 mismatch_off_ge2000".split()
     with open(a.out, "w") as f:
-        f.write("class\tarm\tbin_kb\tsat_class\t" + "\t".join(cols) + "\tdivergence_pct\tambiguous_pct\tdivergence_off_lt2000_pct\tdivergence_off_ge2000_pct\n")
+        f.write("class\tarm\tquery_arm\tbin_kb\tsat_class\t" + "\t".join(cols) + "\tdivergence_pct\tambiguous_pct\tdivergence_off_lt2000_pct\tdivergence_off_ge2000_pct\n")
         agg = defaultdict(lambda: [0] * 22)
-        for (cls, arm, b, sc), v in sorted(tot.items()):
-            for key in ((cls, arm, b, sc), (cls, arm, b, "any"), (cls, "ALL", b, sc), (cls, "ALL", b, "any")):
+        for (cls, arm, qa, b, sc), v in sorted(tot.items()):
+            for key in ((cls, arm, qa, b, "any"), (cls, arm, "ALL", b, sc), (cls, arm, "ALL", b, "any"), (cls, "ALL", "ALL", b, sc), (cls, "ALL", "ALL", b, "any")):
                 o = agg[key]
                 for j, x in enumerate(v): o[j] += x
-        for (cls, arm, b, sc), v in sorted(agg.items()):
+        for (cls, arm, qa, b, sc), v in sorted(agg.items()):
             div = 100 * v[4] / (v[3] + v[4]) if v[3] + v[4] else float("nan"); amb = 100 * v[2] / v[1] if v[1] else float("nan")
             ml, xl = v[14] + v[16] + v[18], v[15] + v[17] + v[19]
             dl = 100 * xl / (ml + xl) if ml + xl else float("nan"); dg = 100 * v[21] / (v[20] + v[21]) if v[20] + v[21] else float("nan")
-            f.write(f"{cls}\t{arm}\t{BINS[b][0] // 1000}-{BINS[b][1] // 1000}\t{sc}\t" + "\t".join(map(str, v)) + f"\t{div:.4f}\t{amb:.4f}\t{dl:.4f}\t{dg:.4f}\n")
+            f.write(f"{cls}\t{arm}\t{qa}\t{BINS[b][0] // 1000}-{BINS[b][1] // 1000}\t{sc}\t" + "\t".join(map(str, v)) + f"\t{div:.4f}\t{amb:.4f}\t{dl:.4f}\t{dg:.4f}\n")
     log(f"written {a.out}: {len(agg)} rows, {int(time.time() - t0)} s")
 
 
