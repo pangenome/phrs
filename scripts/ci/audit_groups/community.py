@@ -70,6 +70,12 @@ def run(A):
     six = [a for k in p213 - ref for a in k if len(k) > 1]; alone = [a for k in p213 - ref for a in k if len(k) == 1]; shared = len(ref & p213)
     fact("the six arms joined by the 213-seed partition are the arms of C3 and C8 without 15q, which stays alone", set(six) == set().union(*(comm[c] for c in ds)) - set(alone) and alone == ["chr15_q"], SD)
     mean_sil = lambda rows: st.mean(float(r["final_silhouette"]) for r in rows); sil754, sil213 = sil(asg), sil({a: k for k, s in enumerate(p213) for a in s})
+    Sm = 1 - D; ix = {a: i for i, a in enumerate(names)}; sim = lambda a, b: Sm[ix[a], ix[b]]; two = lambda x: f"{x:.2f}"
+    c6 = sorted(comm["C6"]); pr = [(sim(a, b), a, b) for i, a in enumerate(c6) for b in c6[i + 1:]]; lo, hi = min(pr), max(pr)
+    btw = [Sm[i, j] for i in range(len(names)) for j in range(i + 1, len(names)) if asg[names[i]] != asg[names[j]]]
+    core = [a for a in c6 if a not in (lo[1], lo[2])]; cp = [sim(a, b) for i, a in enumerate(core) for b in core[i + 1:]]; wk = [sim(a, b) for a in (lo[1], lo[2]) for b in core]
+    fact("the two C6 arms of the weakest pair are the two arms least similar to the other four", max(wk) < min(cp), DM)
+    need(N, f"The {len(pr)} pairs of C6 arms range from {two(lo[0])} ({andl(arms([lo[1], lo[2]]))}) to {two(hi[0])} ({andl(arms([hi[1], hi[2]]))}), with a mean of {two(st.mean(p for p, _, _ in pr))} against {two(st.mean(btw))} for pairs of arms in different communities: {andl(arms(core))} are {two(min(cp))} to {two(max(cp))} similar to each other, whereas {andl(arms([lo[1], lo[2]]))} join them at {two(min(wk))} to {two(max(wk))}, so C6 is a neighbourhood with a core of {W[len(core)]} arms and {W[2]} weaker members", DM + " + " + AS)
     fact("the silhouettes of the seed table are the ones computed from the arm distance matrix", abs(mean_sil(r754) - sil754) < 1e-6 and abs(mean_sil(parts[p213]) - sil213) < 1e-6, f"{SD}, {DM}")
     res = sorted({float(r["resolution"]) for r in r754}); fact("two resolutions give the reported partition", len(res) == 2, SD)
     sc = [float(r["resolution"]) for r in A.tsv(S + "arm.arm-leiden.leiden_scan.tsv")]; nseed = A.grab(S + "comm.2927019.log", r"arm_leiden_seeds\.R \S+ \S+ (\d+) ", int)

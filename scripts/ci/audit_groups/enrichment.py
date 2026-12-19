@@ -20,6 +20,9 @@ long_date = lambda s: (lambda d: f"{d.day} {d.strftime('%B')} {d.year}")(datetim
 
 
 def run(A):
+    zt = (A.ROOT / "scripts/ci/zga_dux4_copy_threshold.py").read_text(); z = re.search(r"N0, K0, A0, C, H = (\d+), K_IN, (\d+), (\d+), (\d+)", zt)
+    A.need("enrichment", A.PAPER, f"with a smaller number of DUX4 copies in the PHR target in place of the {z[2]} of CHM13", "scripts/ci/zga_dux4_copy_threshold.py"); A.need("enrichment", A.PAPER, f"applied the global Holm correction over the {int(z[4]):,} tests", "scripts/ci/zga_dux4_copy_threshold.py")
+    A.fact("enrichment", "the comparison script with the read counts pairs values as the Methods say", "sorted order" in (A.ROOT / "scripts/cladistics/compare_d4z4_xiao2026.py").read_text() and "closest unused value" in (A.ROOT / "scripts/cladistics/compare_d4z4_xiao2026.py").read_text(), "scripts/cladistics/compare_d4z4_xiao2026.py")
     P, L, G, need, fact = A.PAPER, A.LETTER, "enrichment", A.need, A.fact
     # ---- counts of the V7 run on the final PHR set ------------------------------------------------------------------------------------------------------------------------
     cov = {r["assignment"]: r for r in A.tsv(O + "MAPPING_COVERAGE.tsv")}["midpoint"]; srcc = O + "MAPPING_COVERAGE.tsv"; xs = X + "EXACT_TERM_CONTRIBUTORS.final.tsv.gz"

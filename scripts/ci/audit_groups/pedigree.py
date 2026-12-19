@@ -100,7 +100,8 @@ def run(A):
     tr = lambda r: tuple(int(x) for x in re.search(r":(\d+)-(\d+)$", r["interval"]).groups()); t0, t1 = tr(cand("v132", "chr9q_tract")); tkb = (t1 - t0) // 1000
     tw = int(dc["DAD_chr9h2_CORR"]["tract_windows"]); A.fact(G, "the tract spans as many windows as the graph dice table counts", len([s for s in range(0, t1, win) if t0 <= s < t1]) == tw, dsrc)
     msrc = f"{DK} (minimap2 -c of the tract against the last {last} Mb of PAN011 chr9 haplotype 1, presets asm5 and asm20)"; A.fact(G, "minimap2 asm5 gives no alignment of the tract and asm20 gives one", dk["asm5_alignments"] == 0 and dk["asm20_alignments"] == 1, msrc)
-    A.need(G, P, f"minimap2 gives no alignment of the {tkb} kb tract in the last {last} Mb of that haplotype with the asm5 preset, and one of {dk['asm20_aligned_bp']} bp ({dk['asm20_matching_bp']} matching bases) with asm20", msrc)
+    mmv = A.tsv(DK)[[r["check"] for r in A.tsv(DK)].index("asm5_alignments")]["detail"].split()[1].split("-")[0]
+    A.need(G, P, f"minimap2 {mmv} gives no alignment of the {tkb} kb tract in the last {last} Mb of that haplotype with the asm5 preset, and one of {dk['asm20_aligned_bp']} bp ({dk['asm20_matching_bp']} matching bases) with asm20", msrc)
     A.need(G, L, f"(minimap2 gives no alignment of the {tkb} kb tract in the last {last} Mb of this haplotype with the asm5 preset, and one of {dk['asm20_aligned_bp']} bp, {dk['asm20_matching_bp']} matching bases, with asm20)", msrc)
     A.need(G, L, f"We scored each candidate with the graph dice similarity of IMPG (implicit pangenome graph) over the {tkb} kb tract", dsrc)
     A.need(G, L, f"| {dco:.4f} |", dsrc); A.need(G, L, f"| chr3q haplotype {H2} of PAN011 | {dch3:.4f} |", dsrc); A.need(G, L, f"| released (misassembled) chr9q haplotype {H2} of PAN011 | {dor:.4f} |", dsrc)

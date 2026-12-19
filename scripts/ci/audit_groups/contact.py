@@ -110,6 +110,8 @@ def run(A):
     ph = {RES10: f"phr_HG002_hic_{RES10}", RES20: h20, RES50: h50}; fl = {r: f"flank_HG002_hic_{r}" for r in ph}; pc_ = {RES10: f"phr_CHM13_hic_{RES10}", RES20: f"CHM13_hic_{RES20}", RES50: c50}; fc = {r: f"flank_CHM13_hic_{r}" for r in ph}
     rs = sorted(ph); gap = lambda a, b: [mv(a[r]) - mv(b[r]) for r in rs]
     fact("PHR windows exceed the flanks in both genomes at every resolution", all(g > 0 for g in gap(ph, fl) + gap(pc_, fc)), BWT)
+    tri = lambda a: ", ".join(f"{mv(a[r]):.3f}" for r in rs[:-1]) + f" and {mv(a[rs[-1]]):.3f}"
+    need(P, f"At {', '.join(kb(r) for r in rs[:-1])} and {kb(rs[-1])} kb, the Mantel ρ is {tri(ph)} for the PHR windows against {tri(fl)} for the flanks in HG002 Hi-C, and {tri(pc_)} against {tri(fc)} in CHM13 Hi-C.", BWT)
     fact("the gap between PHR windows and flanks widens as bins get finer in both genomes", all(g[0] > g[1] > g[2] for g in (gap(ph, fl), gap(pc_, fc))), BWT)
     need(P, f"On it the PHR windows exceed the flanks in both genomes at each of the {W[len(rs)]} resolutions tested, and the gap widens as bins get finer ({kb(rs[0])} kb: {mv(ph[rs[0]]):.3f} against {mv(fl[rs[0]]):.3f} in HG002, {mv(pc_[rs[0]]):.3f} against {mv(fc[rs[0]]):.3f} in CHM13).", BWT)
     FK = A.grab("scripts/community_rerun/graph_flank_stats.sbatch", r'EXTRA="--flanking-kb (\d+)"', int)

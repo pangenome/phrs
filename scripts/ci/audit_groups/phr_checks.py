@@ -96,7 +96,7 @@ def run(A):
     med_out = [st.median(f(r) for r in v5 if f(r) > 0 and not isac(r) and not isxy(r)) for f in (lp, l5)]; A.fact(G, "outside the acrocentric p and X/Y p arms the median PHR length is the same at 500 kb and 5 Mb", med_out[0] == med_out[1], s5)
     annot = [l.split("\t") for l in A.raw("data/chm13-annotations.bed").splitlines()]; par1 = [int(l[2]) for l in annot if l[3] == "PAR1"]
     A.fact(G, "the median of the Xp and Yp PHRs at 5 Mb lies between the end of PAR1 on chrX and on chrY", min(par1) / 1e6 <= xymed <= max(par1) / 1e6, "data/chm13-annotations.bed + " + s5)
-    A.need(G, Lt, f"Right-censoring and {MB5} Mb flanks.", s5)
+    A.need(G, Lt, f"Right-censoring and {MB5} Mb flanks.", s5); A.need(G, A.PAPER, f"A PHR reaches the end of its flank when it covers the whole {kb(FL)} kb flank, or, on the {MB5} Mb flanks, when it ends in the last {window // 1000} kb window of the flank or of a shorter contig", s5)
     A.need(G, Lt, f"We repeated the alignment and the PHR call on {MB5} Mb flanks with the same caller and parameters, on the final set of {nfl:,} flanks.", s5)
     A.need(G, Lt, f"Of the {ncen:,} PHRs that reached {kb(FL)} kb (of {nphr:,}), {len(ac)} are on the acrocentric short arms (median {sg(ac_lo, 2)} to {sg(ac_hi, 2)} Mb per arm, {reach} reach the end of the flank) and {len(xy)} on Xp and Yp (median {sg(xymed, 2)} Mb, the PAR1 boundary).", s5)
     A.need(G, Lt, f"The other {W[len(ot)]} end between {kb(olo)} and {kb(ohi)} kb.", s5)

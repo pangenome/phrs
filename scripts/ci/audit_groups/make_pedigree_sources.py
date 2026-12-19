@@ -53,10 +53,11 @@ tg = ">t\n" + fasta(f"{A132}/PAN011#1.fa.gz", f"PAN011#1#chr9:{L1 - LAST_MB * 10
 import tempfile
 with tempfile.TemporaryDirectory() as t:
     Path(t, "t.fa").write_text(tg + "\n"); Path(t, "q.fa").write_text(qy + "\n")
+    MMV = subprocess.run(["minimap2", "--version"], capture_output=True, text=True, check=True).stdout.strip(); log(f"minimap2 version {MMV}")
     for preset in ("asm5", "asm20"):
         paf = subprocess.run(["minimap2", "-c", "-x", preset, f"{t}/t.fa", f"{t}/q.fa"], capture_output=True, text=True, check=True).stdout
         al = [l.split("\t") for l in paf.strip().split("\n") if l]; log(f"minimap2 -x {preset}: {len(al)} alignments")
-        rows += [(f"{preset}_alignments", len(al), f"minimap2 -x {preset} of {TRACT} (v1.3.2) against the last {LAST_MB} Mb of PAN011#1#chr9"), (f"{preset}_aligned_bp", sum(int(a[10]) for a in al), "sum of alignment block lengths (PAF column 11)"), (f"{preset}_matching_bp", sum(int(a[9]) for a in al), "sum of residue matches (PAF column 10)")]
+        rows += [(f"{preset}_alignments", len(al), f"minimap2 {MMV} -x {preset} of {TRACT} (v1.3.2) against the last {LAST_MB} Mb of PAN011#1#chr9"), (f"{preset}_aligned_bp", sum(int(a[10]) for a in al), "sum of alignment block lengths (PAF column 11)"), (f"{preset}_matching_bp", sum(int(a[9]) for a in al), "sum of residue matches (PAF column 10)")]
 with open(OUT / "derived_9q_checks.tsv", "w") as f:
     f.write("check\tvalue\tdetail\n"); f.writelines(f"{a}\t{b}\t{c}\n" for a, b, c in rows)
 # windows below the margin axis cut of Response Figure 2

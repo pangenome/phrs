@@ -206,6 +206,7 @@ def run(A):
     need(G, [P], f"(all {comma(NP)} PHRs, median {rnd(st.median(lens) / 1000)} kb, mean {rnd(st.mean(lens) / 1000)} kb", CALLS)
     need(G, [P], f"The other {comma(NE)} PHRs reach the end of the flank, {edge['acrocentric short arms']} on the acrocentric short arms, {edge['Xp and Yp']} on Xp and Yp and {edge['other ends']} on other ends", CALLS)
     need(G, [P], f"On {MB5 // 10 ** 6} Mb flanks the acrocentric short-arm PHRs reach a median of {rnd(st.median(x for x, _ in s5['acro']) / 1e6, 1)} Mb, {sum(e for _, e in s5['acro'])} of {len(s5['acro'])} up to the end of the flank, and the Xp and Yp PHRs end at a median of {rnd(st.median(x for x, _ in s5['xy']) / 1e6, 2)} Mb", D + "sat1110.calls.tsv.xz")
+    need(G, [P], f"summed their lengths ({len(keep)} PHRs, {rnd(sum(b - a for _, a, b, _ in keep) / 1e6, 2)} Mb, median {rnd(medk / 1000)} kb)", "data/chm13.phrs.final.bed, data/chm13-annotations.bed")
     need(G, [P], f"the {len(keep)} PHRs total {rnd(sum(b - a for _, a, b, _ in keep) / 1e6, 2)} Mb of subtelomeric sequence, with the median PHR about a {A.ORD[round(par2 / medk)]} the length of PAR2", "data/chm13.phrs.final.bed, data/chm13-annotations.bed")
     # =============================== paper: Fig. 1 legend
     need(G, [P], f"comprising {NH} HPRCv2 haplotypes, CHM13 and GRCh38", D + "survey_sequences.txt.xz")
