@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Do same-arm (allelic) alignments misalign in the tandem repeats next to the telomere? Measured on every flank.
+
+For every target flank and every other flank of the same arm (a pair), in each distance bin from the telomere
+(2 kb bins to 30 kb, and 48-50, 98-100, 198-200 kb as interior references), from the CIGAR restricted to the bin:
+  covered_bp    target bp of the bin covered by at least one record of the pair
+  ambiguous_bp  target bp covered by two or more records of the same pair (the same target sequence placed twice)
+  match, mismatch, ins_bp, del_bp  inside the bin (divergence = mismatch / (match + mismatch), as the profile script)
+  offset        per record, |query distance from its telomere - target distance from its telomere| at the first aligned
+                base in the bin (a record placed on another copy of a tandem array is shifted by the copy length)
+Rows are split by the share of the target bin annotated as satellite (tandem) in the repeat mask: <5%, 5-50%, >=50%.
+Records with fewer than 1,000 aligned bases are skipped, as in telomere_end_ratio_curves.py.
+"""
+import argparse, glob, gzip, os, re, sys, time
+from collections import defaultdict
+from multiprocessing import Pool
+
+NAME_RE = re.compile(r"^(.*?):(\d+)-(\d+)_(chr[0-9XY]+)_(parm|qarm)$")
+CIGAR_RE = re.compile(r"(\d+)([=XIDM])")
+CG_TAG = re.compile(r"cg:Z:([^\t\n]+)")
+BINS = [(i, i + 2000) for i in range(0, 30000, 2000)] + [(48000, 50000), (98000, 100000), (198000, 200000)]
+OFF = (50, 500, 2000)  # offset classes: <50, 50-499, 500-1999, >=2000 bp
+SAT = {}
+
+
+def binof(d):
+    if d < 30000: return d // 2000
+    for i in (15, 16, 17):
+        if BINS[i][0] <= d < BINS[i][1]: return i
+    return -1
+
+
+def satclass(share):
+    return "sat<5%" if share < 0.05 else ("sat5-50%" if share < 0.5 else "sat>=50%")
+
+
+def load_mask(path, keep):
+    bp = defaultdict(lambda: [0] * len(BINS)); n = 0
+    with gzip.open(path, "rt") as f:
+        for l in f:
+            name, s, e, c = l.rstrip("\n").split("\t")
+            if c != "sat" or name not in keep: continue
+            n += 1; s, e = int(s), int(e)
+            if name.endswith("_qarm"): s, e = 500000 - e, 500000 - s
+            for i, (lo, hi) in enumerate(BINS):
+                o = min(e, hi) - max(s, lo)
+                if o > 0: bp[name][i] += o
+    return {k: tuple(v) for k, v in bp.items()}, n
+
+
+def process(path):
+    out = defaultdict(lambda: [0] * 14)  # pairs, covered, ambiguous, m, x, ins, del, records, minus, off0..off3, pairs_div>1%
+    pair = defaultdict(lambda: defaultdict(lambda: [[], 0, 0]))  # query -> bin -> [intervals, m, x]
+    tname = None; nrec = nused = 0
+    with gzip.open(path, "rt") as fh:
+        for line in fh:
+            f = line.split("\t", 12)
+            qn, tn = f[0], f[5]
+            mq, mt = NAME_RE.match(qn), NAME_RE.match(tn)
+            if not mq or not mt: raise SystemExit(f"FATAL: name not parsed in {path}: {qn} {tn}")
+            nrec += 1
+            if qn == tn or (mq.group(4), mq.group(5)) != (mt.group(4), mt.group(5)): continue
+            qlen, qs, qe, strand, tlen, ts, te = int(f[1]), int(f[2]), int(f[3]), f[4], int(f[6]), int(f[7]), int(f[8])
+            p = mt.group(5) == "parm"
+            dlo, dhi = (ts, te) if p else (tlen - te, tlen - ts)
+            if not any(dlo < hi and dhi > lo for lo, hi in BINS): continue
+            mc = CG_TAG.search(line)
+            if mc is None: raise SystemExit(f"FATAL: no cg tag in {path}")
+            ops = CIGAR_RE.findall(mc.group(1))
+            if sum(int(n) for n, op in ops if op in "=XM") < 1000: continue
+            nused += 1; tname = tn; arm = mt.group(4) + ("_p" if p else "_q")
+            t, q = ts, (qs if strand == "+" else qe)
+            acc = {}  # bin -> [m, x, ins, del, tmin, tmax, offset]
+            for n, op in ops:
+                n = int(n)
+                if op == "I":
+                    b = binof(t if p else tlen - t)
+                    if b >= 0 and b in acc: acc[b][2] += n
+                    q += n if strand == "+" else -n
+                    continue
+                left = n
+                while left:
+                    d = t if p else tlen - t - 1
+                    b = binof(d)
+                    if b >= 0:
+                        step = min(left, (BINS[b][1] - d) if p else (d - BINS[b][0] + 1))
+                    else:  # jump to the next bin of interest along the target
+                        nxt = [lo - d for lo, hi in BINS if lo > d] if p else [d - hi + 1 for lo, hi in BINS if hi <= d]
+                        step = min(left, min(nxt)) if nxt else left
+                    if b >= 0:
+                        a = acc.get(b)
+                        if a is None:
+                            dq = (q if strand == "+" else qlen - q) if p else (qlen - q if strand == "+" else q)
+                            a = acc[b] = [0, 0, 0, 0, t, t, abs(dq - (t if p else tlen - t))]
+                        if op == "D": a[3] += step
+                        elif op == "X": a[1] += step
+                        else: a[0] += step
+                        a[5] = t + step
+                    t += step; left -= step
+                    if op != "D": q += step if strand == "+" else -step
+            for b, a in acc.items():
+                k = (arm, b, satclass(SAT.get(tn, (0,) * len(BINS))[b] / 2000))
+                o = out[k]; o[3] += a[0]; o[4] += a[1]; o[5] += a[2]; o[6] += a[3]; o[7] += 1; o[8] += strand == "-"
+                o[9 + sum(a[6] >= x for x in OFF)] += 1
+                pr = pair[qn][b]; pr[0].append((a[4], a[5])); pr[1] += a[0]; pr[2] += a[1]
+    for qn, bins in pair.items():
+        for b, (iv, m, x) in bins.items():
+            k = (mt_arm(tname), b, satclass(SAT.get(tname, (0,) * len(BINS))[b] / 2000)); o = out[k]
+            iv.sort(); cov = amb = 0; end = -1
+            for s, e in iv:
+                if s >= end: cov += e - s
+                else: amb += min(e, end) - s; cov += max(0, e - end)
+                end = max(end, e)
+            o[0] += 1; o[1] += cov; o[2] += amb; o[13] += (m + x > 0 and x / (m + x) > 0.01)
+    return dict(out), nrec, nused
+
+
+def mt_arm(name):
+    m = NAME_RE.match(name); return m.group(4) + ("_p" if m.group(5) == "parm" else "_q")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pafdir", required=True); ap.add_argument("--mask", required=True); ap.add_argument("--keep", required=True)
+    ap.add_argument("--workers", type=int, default=14); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--out", required=True)
+    a = ap.parse_args(); t0 = time.time()
+    log = lambda s: print(f"[{time.strftime('%F %T %Z')}] {s}", file=sys.stderr, flush=True)
+    files = sorted(glob.glob(os.path.join(a.pafdir, "*.paf.gz")))
+    if a.limit: files = files[:a.limit]
+    keep = set(l.strip() for l in open(a.keep))
+    global SAT
+    SAT, nrows = load_mask(a.mask, keep)
+    log(f"inputs: {len(files)} PAFs in {a.pafdir}, keep {len(keep)} flanks ({a.keep}), mask {a.mask}: {nrows} satellite rows on {len(SAT)} flanks, bins {BINS}, workers {a.workers}")
+    tot = defaultdict(lambda: [0] * 14); nrec = nused = 0
+    with Pool(a.workers) as pool:
+        for i, (part, r, u) in enumerate(pool.imap_unordered(process, files, chunksize=4), 1):
+            nrec += r; nused += u
+            for k, v in part.items():
+                o = tot[k]
+                for j, x in enumerate(v): o[j] += x
+            if i % 1000 == 0: log(f"{i}/{len(files)} PAFs, {int(time.time() - t0)} s")
+    log(f"records read {nrec}, used {nused} (same arm, other flank, overlapping a bin, at least 1,000 aligned bases), dropped {nrec - nused}")
+    cols = "pairs covered_bp ambiguous_bp match mismatch ins_bp del_bp records minus_strand off_lt50 off_50_499 off_500_1999 off_ge2000 pairs_div_gt1pct".split()
+    with open(a.out, "w") as f:
+        f.write("arm\tbin_kb\tsat_class\t" + "\t".join(cols) + "\tdivergence_pct\tambiguous_pct\n")
+        agg = defaultdict(lambda: [0] * 14)
+        for (arm, b, sc), v in sorted(tot.items()):
+            for key in ((arm, b, sc), ("ALL", b, sc), ("ALL", b, "any")):
+                o = agg[key]
+                for j, x in enumerate(v): o[j] += x
+        for (arm, b, sc), v in sorted(agg.items()):
+            div = 100 * v[4] / (v[3] + v[4]) if v[3] + v[4] else float("nan"); amb = 100 * v[2] / v[1] if v[1] else float("nan")
+            f.write(f"{arm}\t{BINS[b][0] // 1000}-{BINS[b][1] // 1000}\t{sc}\t" + "\t".join(map(str, v)) + f"\t{div:.4f}\t{amb:.4f}\n")
+    log(f"written {a.out}: {len(agg)} rows, {int(time.time() - t0)} s")
+
+
+if __name__ == "__main__":
+    main()
