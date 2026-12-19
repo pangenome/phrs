@@ -11,9 +11,9 @@
 # planted flank in the place of the original in the flank FASTA, realign it with the final command (wfmash -p 95 -F 0.01
 # --target-prefix, queries = the 18,794 final flanks in 16 lists, 4 at a time, as flank5mb_wfmash_split.sbatch), scan the
 # planted and the original PAF with the final scan (2 kb bins, defaults).
-# usage: sbatch --array=1-N%M -o LOG plant_final.sbatch TASKS OUTDIR LENGTHS MAX_INDEL
+# usage: sbatch --array=1-N%M -o LOG plant_final.sbatch TASKS OUTDIR LENGTHS MAX_INDEL [more plant_tracts.py options, e.g. --min-informative 0]
 set -euxo pipefail
-TASKS=$1; O=$2; LENGTHS=$3; MAXINDEL=$4
+TASKS=$1; O=$2; LENGTHS=$3; MAXINDEL=$4; shift 4
 read RA DA I < <(sed -n "${SLURM_ARRAY_TASK_ID}p" $TASKS); [ -n "$I" ] || { echo "ERROR no line $SLURM_ARRAY_TASK_ID in $TASKS"; exit 1; }
 B=/moosefs/guarracino/HPRCv2/PHR_III; R=$B/final33_reruns; FA=$B/hprcv2.1Mb.telo_500kb_trimmed.fa.gz; KEEP=$B/pggb_final33/keep18794.txt
 WF=/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin/wfmash; ST=/gnu/store/02z0lccy5klz70a7z2d5fdaaljp3w3jz-samtools-1.19/bin/samtools
@@ -23,7 +23,7 @@ log () { echo "[$(date '+%F %T %Z')] $*"; }
 N=${RA}_from_${DA}_$I
 [ ! -e $O/$N.plants.tsv ] || { log "ERROR $O/$N.plants.tsv exists, never overwrite"; exit 1; }
 free=$(df --output=avail -BG /scratch | tail -1 | tr -dc 0-9)
-log "host $(hostname), task $SLURM_ARRAY_TASK_ID: recipient $RA, donor $DA, index $I, lengths $LENGTHS, max indel $MAXINDEL, /scratch free ${free} GB, $($WF --version 2>&1 | head -1), scripts md5 $(md5sum $R/scripts/plant_tracts.py $R/scripts/conversion_scan.py | cut -c1-32 | tr '\n' ' ')"
+log "host $(hostname), task $SLURM_ARRAY_TASK_ID: recipient $RA, donor $DA, index $I, lengths $LENGTHS, max indel $MAXINDEL, extra options '$*', /scratch free ${free} GB, $($WF --version 2>&1 | head -1), scripts md5 $(md5sum $R/scripts/plant_tracts.py $R/scripts/conversion_scan.py | cut -c1-32 | tr '\n' ' ')"
 [ $free -ge 60 ] || { log "ERROR less than 60 GB free on /scratch"; exit 1; }
 W=/scratch/guarracino/tmp/final33_reruns/plantF.$SLURM_ARRAY_JOB_ID.$SLURM_ARRAY_TASK_ID; mkdir -p $W/out
 trap 'rc=$?; rm -rf $W $W.paf $W.paf.cnt; echo "exit status $rc"' EXIT
@@ -31,7 +31,7 @@ grep "_${RA}.paf.gz$" $R/lists/final.list > $W/src.txt; log "$(wc -l < $W/src.tx
 bash $R/scripts/stage_pafs.sh $W/src.txt $KEEP $W.paf 8
 ls $W.paf/*.paf.gz > $W/local.txt
 $PY $R/scripts/plant_tracts.py --list $W/local.txt --fasta $FA --recipient-arm $RA --donor-arm $DA --index $I --lengths $LENGTHS \
-    --max-indel $MAXINDEL --min-placed 1 --samtools $ST --out $W/out/$N 2> $W/out/$N.plant.log
+    --max-indel $MAXINDEL --min-placed 1 --samtools $ST --out $W/out/$N "$@" 2> $W/out/$N.plant.log
 log "planted: $(tail -1 $W/out/$N.plant.log)"
 NAME=$(head -1 $W/out/$N.fa | cut -c2-); ORIG=$W.paf/hprcv2.1Mb.telo_500kb_trimmed.all-vs-$(echo "$NAME" | tr ':@#-' '____').paf.gz
 [ -s $ORIG ] || { log "ERROR no staged original PAF $ORIG"; exit 1; }
