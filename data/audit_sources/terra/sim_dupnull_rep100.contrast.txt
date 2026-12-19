@@ -1,0 +1,20 @@
+REAL interior ratio 3.51 0-2: ratio 2.17 contrast 0.618 0-6: ratio 2.38 contrast 0.678 6-10: ratio 3.26 contrast 0.928 0-10: ratio 2.66 contrast 0.757 10-30: ratio 5.48 contrast 1.560
+REAL divergence relative to the interior: 0-2 allelic x4.88 paralog x3.02 0-6 allelic x2.86 paralog x1.94 6-10 allelic x1.85 paralog x1.72 0-10 allelic x2.44 paralog x1.85 10-30 allelic x1.06 paralog x1.66
+uniform n 100 interior ratio median 5.91 [4.92-6.79]
+   0-2    contrast median 0.998, 2.5% 0.827, 97.5% 1.259, min 0.784, max 1.282 | replicates with contrast <= real (0.618): 0 of 100, p = 0.0099 | allelic x0.99 paralog x1.00 (medians)
+   0-6    contrast median 1.003, 2.5% 0.810, 97.5% 1.266, min 0.764, max 1.321 | replicates with contrast <= real (0.678): 0 of 100, p = 0.0099 | allelic x0.98 paralog x1.01 (medians)
+   6-10   contrast median 0.996, 2.5% 0.818, 97.5% 1.239, min 0.756, max 1.361 | replicates with contrast <= real (0.928): 27 of 100, p = 0.2772 | allelic x1.00 paralog x1.00 (medians)
+   0-10   contrast median 0.996, 2.5% 0.816, 97.5% 1.243, min 0.762, max 1.304 | replicates with contrast <= real (0.757): 0 of 100, p = 0.0099 | allelic x1.00 paralog x1.01 (medians)
+   10-30  contrast median 1.012, 2.5% 0.843, 97.5% 1.187, min 0.806, max 1.270 | replicates with contrast <= real (1.560): 100 of 100, p = 1.0000 | allelic x0.99 paralog x1.00 (medians)
+tipmu n 100 interior ratio median 6.01 [5.05-6.87]
+   0-2    contrast median 0.987, 2.5% 0.827, 97.5% 1.175, min 0.802, max 1.370 | replicates with contrast <= real (0.618): 0 of 100, p = 0.0099 | allelic x5.45 paralog x5.41 (medians)
+   0-6    contrast median 0.973, 2.5% 0.812, 97.5% 1.191, min 0.777, max 1.356 | replicates with contrast <= real (0.678): 0 of 100, p = 0.0099 | allelic x3.67 paralog x3.57 (medians)
+   6-10   contrast median 1.000, 2.5% 0.840, 97.5% 1.200, min 0.772, max 1.384 | replicates with contrast <= real (0.928): 28 of 100, p = 0.2871 | allelic x2.49 paralog x2.48 (medians)
+   0-10   contrast median 0.980, 2.5% 0.832, 97.5% 1.181, min 0.774, max 1.361 | replicates with contrast <= real (0.757): 0 of 100, p = 0.0099 | allelic x3.20 paralog x3.13 (medians)
+   10-30  contrast median 0.997, 2.5% 0.871, 97.5% 1.164, min 0.838, max 1.259 | replicates with contrast <= real (1.560): 100 of 100, p = 1.0000 | allelic x2.01 paralog x1.99 (medians)
+tipexchange n 100 interior ratio median 6.01 [5.34-6.91]
+   0-2    contrast median 0.167, 2.5% 0.150, 97.5% 0.182, min 0.146, max 0.189 | replicates with contrast <= real (0.618): 100 of 100, p = 1.0000 | allelic x1.02 paralog x0.17 (medians)
+   0-6    contrast median 0.167, 2.5% 0.150, 97.5% 0.181, min 0.146, max 0.188 | replicates with contrast <= real (0.678): 100 of 100, p = 1.0000 | allelic x1.01 paralog x0.17 (medians)
+   6-10   contrast median 0.167, 2.5% 0.150, 97.5% 0.182, min 0.146, max 0.190 | replicates with contrast <= real (0.928): 100 of 100, p = 1.0000 | allelic x1.02 paralog x0.17 (medians)
+   0-10   contrast median 0.167, 2.5% 0.150, 97.5% 0.181, min 0.146, max 0.189 | replicates with contrast <= real (0.757): 100 of 100, p = 1.0000 | allelic x1.02 paralog x0.17 (medians)
+   10-30  contrast median 0.584, 2.5% 0.487, 97.5% 0.664, min 0.475, max 0.760 | replicates with contrast <= real (1.560): 100 of 100, p = 1.0000 | allelic x0.99 paralog x0.58 (medians)
