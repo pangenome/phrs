@@ -257,7 +257,7 @@ All three of the referee's concerns were correct.
   The corrected chr9q end is one contig assembled from the HiFi reads of PAN011 (grandfather), joined to the assembly 1,000 bp before its first difference from the released sequence, over a 20 kb anchor identical to the assembly.
   All 51 runs of the final scan, on the transmitted and on the donor side, lie in sequence without any N (102 intervals in the v1.3.2 assemblies), so no run spans an assembly gap.
   Within 50 kb of the runs, the only gap is one of 5,000 N on chr14 haplotype 2 of PAN011 (grandfather), next to the donor side of two acrocentric runs (chr21_run0013 and chr21_run0015).
-  We did not check that single reads span each run.
+  Each of the 102 intervals is also spanned end to end, with 5 kb on each side, by single ONT reads of the person who carries it at mapping quality 20 or more (at least 4 reads per interval, median 18.5 in the best data set), and 75 of them also by single HiFi reads, which are too short for the others (median length of those intervals 32 kb). We checked this on the read alignments to version 1.3.1, after lifting each interval with the release chain, and no interval differs between versions 1.3.1 and 1.3.2.
 
   For the 51 runs of the final scan we also counted Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads) on both sides of each run.
   - The 49 runs outside PAR1 carry 0 such k-mers on either side, against 19.0 and 23.4 expected from each haplotype's genome-wide rate.

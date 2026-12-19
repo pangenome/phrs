@@ -9,8 +9,6 @@ The 21-mer and collinearity check and the minimap2 alignment of the 20 kb tract 
 import collections, hashlib, io, math, random, re, statistics
 
 
-import re
-
 def run(A):
     P, L, G, E, W = A.PAPER, A.LETTER, "pedigree", A.EXEMPT, A.WORD
     D, F = "data/audit_sources/pedigree/", "scripts/pedigree/fig5_v131_check/"; M = F + "cenfix/margins2/"
@@ -87,6 +85,17 @@ def run(A):
     NS = "data/audit_sources/pedigree/pedigree_runs_N.tsv"; ns = A.tsv(NS); runs = A.tsv("data/audit_sources/pedigree/own_pedigree_runs.runs.tsv")
     A.fact(G, "the N table holds the query and donor interval of every run", len(ns) == 2 * len(runs) and {(r["run_id"], r["region"]) for r in ns} == {(r["run_id"], r[k]) for r in runs for k in ("query", "donor")}, NS)
     A.fact(G, "no interval holds an N or another non-ACGT base, and every interval was read in full", all(int(r["N_in"]) == 0 and int(r["nonACGTN_in"]) == 0 for r in ns) and all(int(r["len_read"]) == int(r["region"].rsplit("-", 1)[1]) - int(r["region"].rsplit(":", 1)[1].split("-")[0]) for r in ns), NS)
+    RS = "data/audit_sources/pedigree/runs_read_span.tsv"; rsp = A.tsv(RS); iv = {}
+    for r in rsp: iv.setdefault((r["run_id"], r["role"], r["region_v132"]), []).append(r)
+    bst = lambda v, k, t="": max([int(r[k]) for r in v if r["dataset"].startswith(t)] or [0]); mg = int(re.search(r"interval plus (\d) kb", (A.ROOT / "scripts/pedigree/fig5_v131_check/runspan/runs_read_span.py").read_text())[1])
+    mq = int(re.search(r"also at MAPQ >= (\d+)", (A.ROOT / "scripts/pedigree/fig5_v131_check/runspan/runs_read_span.py").read_text())[1]); VER = A.EXEMPT[1]
+    A.need(G, P, f"counted on the winnowmap {A.lit('2.03', VER)} alignments of each person's reads to version {A.lit('1.3.1', VER)} after lifting the intervals with the release chain", "scripts/pedigree/fig5_v131_check/runspan/runs_read_span.py")
+    A.exempt(L, "no interval differs between versions 1.3.1 and 1.3.2", VER)
+    A.fact(G, "the read-span table covers the same intervals as the N table and no interval changed between v1.3.1 and v1.3.2", set(k[2] for k in iv) == {r["region"] for r in ns} and len(iv) == len(ns) and all(int(r["bp_changed_v131_v132"]) == 0 for r in rsp), RS)
+    ont = [bst(v, "span5k_q20", "ont") for v in iv.values()]; nh = [k for k, v in iv.items() if bst(v, "span0_q20", "hifi") > 0]; nhl = [int(v[0]["len"]) for k, v in iv.items() if bst(v, "span0_q20", "hifi") == 0]
+    A.fact(G, "the best data set of every interval is an ONT one", [bst(v, "span5k_q20") for v in iv.values()] == ont, RS)
+    A.need(G, L, f"Each of the {len(iv)} intervals is also spanned end to end, with {mg} kb on each side, by single ONT reads of the person who carries it at mapping quality {mq} or more (at least {min(ont)} reads per interval, median {statistics.median(ont):g} in the best data set), and {len(nh)} of them also by single HiFi reads, which are too short for the others (median length of those intervals {statistics.median(nhl) / 1000:.0f} kb)", RS)
+    A.need(G, P, f"None of the {len(ns)} run intervals ({len(runs)} runs, transmitted and donor side) contains an N, and each is spanned end to end, with {mg} kb on each side, by at least {min(ont)} single ONT reads of its carrier at mapping quality {mq} or more ({len(nh)} also by single HiFi reads)", RS + " + " + NS)
     gap = [r for r in ns if int(r["N_in_pm50kb"]) > 0]; gc = {r["region"].split(":")[0] for r in gap}
     A.fact(G, "the N within 50 kb belong to one gap shared by two donor intervals of PAN011 chr14 haplotype 2", gc == {"PAN011#2#chr14"} and {r["role"] for r in gap} == {"donor"} and len({r["N_in_pm50kb"] for r in gap}) == 1, NS)
     A.need(G, L, f"All {len(runs)} runs of the final scan, on the transmitted and on the donor side, lie in sequence without any N ({len(ns)} intervals in the v1.3.2 assemblies)", NS)
