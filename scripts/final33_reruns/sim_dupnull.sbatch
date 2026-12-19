@@ -1,0 +1,29 @@
+#!/bin/bash
+#SBATCH -J simdup
+#SBATCH -c 48
+#SBATCH --mem=64G
+#SBATCH -t 04:00:00
+#SBATCH -p allnodes
+#SBATCH --exclude=octopus02,octopus05,octopus06,octopus07
+# Null for the distance profile: simulated flanks (scripts/ci/sim_duplication_null.py, made on the workstation because the
+# cluster Python has no numpy) aligned all-against-all with the command of the final alignments (wfmash -p 95 -F 0.01, one run
+# per target with --target-prefix), then telomere_end_ratio_curves.py as for Fig. 4c.
+# usage: sbatch -o LOG sim_dupnull.sbatch SCENARIO   (reads $R/sim_dupnull/in/SCENARIO.fa, writes $R/sim_dupnull/SCENARIO/)
+set -euxo pipefail
+SC=$1; R=/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns; IN=$R/sim_dupnull/in/$SC.fa; OUT=$R/sim_dupnull/$SC
+PY=/gnu/store/0lgafk053frwnlxa6fqdd0xk357mh6gd-python-3.11.14/bin/python3
+WF=/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin/wfmash; BGZ=$(ls -d /gnu/store/*htslib-1.19*/bin/bgzip | head -1); ST=$(ls -d /gnu/store/*samtools-1.19*/bin/samtools | head -1)
+log () { echo "[$(date '+%F %T %Z')] $*"; }
+[ ! -e $OUT ] || { log "ERROR $OUT exists, never overwrite"; exit 1; }
+W=/scratch/guarracino/tmp/final33_reruns/sim.$SC.$SLURM_JOB_ID; mkdir -p $W/paf $W/out
+trap 'rc=$?; rm -rf $W; echo "exit status $rc"' EXIT
+log "host $(hostname), scenario $SC, input $IN (md5 $(md5sum < $IN | cut -c1-32)), $($WF --version 2>&1 | head -1), wfmash -p 95 -F 0.01"
+cp $IN $W/s.fa; $ST faidx $W/s.fa; n=$(wc -l < $W/s.fa.fai); log "$n sequences, $(awk '{s += $2} END {print s}' $W/s.fa.fai) bp"
+export WF BGZ W
+cut -f1 $W/s.fa.fai | xargs -P 12 -I{} bash -c 'set -euo pipefail; o=$(echo "{}" | tr ":@#-" "____"); $WF -p 95 -F 0.01 --target-prefix "{}" -t 4 $W/s.fa --quiet 2> $W/paf/$o.err | $BGZ > $W/paf/$o.paf.gz'
+m=$(ls $W/paf/*.paf.gz | wc -l); [ $m -eq $n ] || { log "ERROR $m PAFs for $n targets"; exit 1; }
+log "wfmash done: $m PAFs, $(zcat $W/paf/*.paf.gz | wc -l) records, mappings reported $(cat $W/paf/*.err | awk '/Found [0-9]+ mapping records/ {f += $3} END {print f + 0}')"
+$PY $R/scripts/telomere_end_ratio_curves.py --pafdir $W/paf --workers 14 --out $W/out/curves > $W/out/curves.stdout 2> $W/out/curves.log
+log "curves: $(tail -1 $W/out/curves.log)"
+mkdir -p $OUT.part && cp $W/out/* $OUT.part/ && mv $OUT.part $OUT
+log "done: $(ls $OUT | tr '\n' ' ')"
