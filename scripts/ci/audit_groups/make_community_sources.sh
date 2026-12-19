@@ -27,6 +27,15 @@ grep -a -E '^\[[0-9T:+-]+\] (host|input) ' $L; grep -a -E '^\+ pggb -i ' $L; gre
 EOS
 m=$(grep ORIGIN_MD5 $t | cut -d' ' -f2); grep -v ORIGIN_MD5 $t > $OUT/pggb.2927018.extract.log; rm -f $t
 printf 'pggb.2927018.extract.log\t%s:%s\t%s\tgrep of the host line, the input line, the pggb command and the odgi stats line of the 13 MB log\n' $H $G/logs/pggb.2927018.log $m >> $M
+# vg: the lines of the log and of the parameter file that say whether vg ran (the audit group reads them, the text names a vg version)
+t=$(mktemp); ssh $H bash -s > $t <<'EOS'
+G=/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33; Y=$(ls $G/pggb/*.params.yml)
+echo "## $G/logs/pggb.2927018.log (grep of vg lines)"; grep -a -n -i -E '(^|[^a-z])vg([^a-z]|$)' $G/logs/pggb.2927018.log
+echo "## $Y (vg block)"; grep -a -n -A2 '^vg:' $Y
+md5sum $G/logs/pggb.2927018.log | sed 's/^/ORIGIN_MD5 log /'; md5sum $Y | sed 's/^/ORIGIN_MD5 params /'
+EOS
+ml=$(awk '$2=="log"{print $3}' $t); mp=$(awk '$2=="params"{print $3}' $t); yf=$(awk '$2=="params"{print $4}' $t); grep -v ORIGIN_MD5 $t > $OUT/pggb.2927018.vg_evidence.log; rm -f $t
+printf 'pggb.2927018.vg_evidence.log\t%s:%s + %s:%s\t%s (log) + %s (params)\tgrep of the vg lines of the 13 MB log and the vg block of the pggb parameter file: vg was not found in the run and no vg version is recorded\n' $H $G/logs/pggb.2927018.log $H $yf $ml $mp >> $M
 # the arm distance matrix of the repository must be the cluster file
 r=$(md5sum /home/guarracino/git/phrs/data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv | cut -d' ' -f1); c=$(ssh $H md5sum $G/communities/arm.dist_matrix.tsv | cut -d' ' -f1)
 log "arm distance matrix md5: repository $r, cluster $c"; [ "$r" = "$c" ]

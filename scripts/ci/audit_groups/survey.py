@@ -18,7 +18,7 @@ from pathlib import Path
 
 G = "survey"; D = "data/audit_sources/survey/"; CALLS = "data/all-vs-all.1Mb.p95.id95.len.final33.tsv"
 SURV = "data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz"; SURVQ = SURV.replace(".tsv.gz", "-qend.tsv.gz")
-P_DRAW, P_CONN = 0.035, 0.9999  # connection probability and fraction of the possible pairs the Methods quote for the random-graph model
+P_CONN, GRID = 0.9999, 5  # connection probability the Methods quote for the random-graph model, and the step of the quoted share of pairs in thousandths (0.5%)
 HAP_INSET = 100  # haplotypes per partner chromosome the Fig. 1a legend counts at the chr5 q-end
 CHR_SHOWN = (3, 6, 15)  # chromosome counts per window of the sensitivity table the letter quotes
 ALT_HAPS = (1, 5, 24)  # haplotype thresholds of the profile test besides the default of the script
@@ -69,11 +69,17 @@ def run(A):
         for y in adj[todo.pop()] - comp: comp.add(y); todo.append(y)
     fact("the sampled pairs connect all sequences", len(comp) == NS == len(seen), D + "survey_pairs_first25272.txt.xz")
     fact("the share of unordered pairs covered by the sample equals the model value 1-(1-p)^2 to within 0.1 point", abs(frac_und - (1 - (1 - fr) ** 2)) < 0.001, D + "survey_pairs_first25272.txt.xz")
-    pd = er_disconnected(NS, P_DRAW); lo_, hi_ = 0.02, P_DRAW  # bisection for the share at which P(connected) first exceeds the quoted value (the recursion is only stable above about 1% of the pairs)
+    # the text says the network is connected with probability above P_CONN "once about 3.5% of the possible pairs are drawn": 3.5% must be the first value of the grid of the quoted figure (steps of
+    # GRID of the possible pairs, from 2%, since the recursion is only stable above about 1% of the pairs) at which the probability of a disconnected random graph is at most 1 - P_CONN
+    pnot = {}
+    for k in range(20, 1000, GRID):  # stops at the first grid value
+        pnot[k] = er_disconnected(NS, k / 1000)
+        if pnot[k] <= 1 - P_CONN: break
+    first = k; P_DRAW = first / 1000; lo_, hi_ = (first - GRID) / 1000, P_DRAW
     for _ in range(40): mid = (lo_ + hi_) / 2; lo_, hi_ = (mid, hi_) if er_disconnected(NS, mid) > 1 - P_CONN else (lo_, mid)
-    xing = hi_
-    A.log(f"random graph on {NS} vertices: P(not connected) at p={P_DRAW} is {pd:.3g}, P(connected) first exceeds {P_CONN} at p={xing:.5f}")
-    fact("a random graph of the sequences is connected with probability above the quoted value once the quoted share of the possible pairs is drawn", pd < 1 - P_CONN and xing <= P_DRAW, "exact recursion over the component of one vertex")
+    xing = hi_  # exact share at which P(connected) first reaches P_CONN
+    A.log(f"random graph on {NS} vertices: P(not connected) at {', '.join(f'{k / 10:g}%: {v:.3g}' for k, v in pnot.items())}; first grid value (step {GRID / 10:g}%) with P(not connected) <= {1 - P_CONN:.1e} is {100 * P_DRAW:g}%, exact crossing {100 * xing:.3f}%")
+    fact("the random graph of the sequences is connected with probability above the quoted value from the first grid value of the quoted share on, and the grid value before it is not", pnot[first] <= 1 - P_CONN < pnot[first - GRID] and xing <= P_DRAW, f"exact recursion over the component of one vertex, grid steps of {GRID / 10:g}% of the possible pairs (exact crossing {100 * xing:.3f}%)")
     dia = math.sqrt(2 * math.log(NS) / NS); fact("the share of unordered pairs covered by the sample exceeds the diameter-two threshold", frac_und > dia, "sqrt(2 ln n / n)")
     # ---- survey parameters (impg 0.3.4 query of the survey tables)
     SB = "scripts/phr_flank5mb/fig1a/fig1a_table_tl.sbatch"; hops = int(g(SB, r"-x -m (\d+) --min-identity")); ident = float(g(SB, r"--min-identity ([\d.]+) ")); lmin = int(g(SB, r"-l (\d+)"))
@@ -159,6 +165,7 @@ def run(A):
     def terminal(a):  # partner chromosomes (chrUn too) in the terminal 500 kb of an arm at one haplotype
         c = a[:-1]; w = [r for r in M if r[0] == c and r[1] < FL] if a[-1] == "p" else [r for r in QW if r[0] == c and r[2] > Lc[c] - FL]
         assert len(w) * width == FL, (a, len(w)); return {k for r in w for k in r[3] if k != c}
+    need(G, (P,), f"The remaining {W[len(free)]} arms ({', '.join(free)}) contained no PHR under our detection criteria", CALLS)
     fact("none of the arms without PHRs has a partner chromosome in its terminal 500 kb in the survey table, at one haplotype", all(not terminal(a) for a in free), f"{SURV}, {SURVQ}")
     last2 = [r for r in M if r[0] == "chr5"][-2:]; c5 = [sum(1 for k, v in r[3].items() if k not in ("chr5", "chrUn") and v >= HAP_INSET) for r in last2]
     fact("the last two windows of chr5 each have the same number of partner chromosomes", len(set(c5)) == 1, SURV)

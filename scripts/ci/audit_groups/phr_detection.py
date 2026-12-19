@@ -48,6 +48,10 @@ def run(A):
     need([P], f"We aligned all {comma(N)} flank sequences", CALLS); need([P], f"IMPG v{iv} (commit {ic})", LOG)
     need([P], f"we queried {win // 1000} kb windows in {step // 1000} kb steps, stopping after {W[stop]} consecutive windows failed the detection criteria", LOG)
     need([P], f"returned at least {W[cnt]} alignments from each of at least {W[chrs]} chromosomes, which may include its own", LOG)
+    need([P], f"to the last {win // 1000} kb window that contained at least {W[cnt]} alignments from each of at least {W[chrs]} chromosomes, which may include its own, at \\geq {P95}% identity, bridging up to {W[stop - 1]} windows that did not", LOG)
+    need([P], f"a PHR in b needs at least {W[cnt]} alignments from each of at least {W[chrs]} chromosomes", LOG)
+    fact("the chromosome count of the call is two, so one other chromosome plus the own chromosome can pass a window", chrs == 2, LOG)
+    need([L], f"As coded, a window passes with at least {W[cnt]} alignments from each of at least {W[chrs]} chromosomes, and the flank's own chromosome may count but is not required, so {W[cnt]} alignments from {W[chrs - 1]} other chromosome plus the own chromosome can pass a window", LOG)
     need([P], f"at a minimum identity of {P95}% and minimum output length of {ol // 1000} kb", LOG)
     need([P], f"This defined {comma(NP)} PHRs from the {comma(N)} retained flanks ({100 * NP / N:.1f}%)", CALLS)
     # ---- the six variant calls of the caller log and their tables

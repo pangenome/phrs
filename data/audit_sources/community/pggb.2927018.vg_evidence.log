@@ -1,0 +1,6 @@
+## /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/logs/pggb.2927018.log (grep of vg lines)
+165:/moosefs/guarracino/pggb_wfmash023/pggb/pggb: line 494: vg: command not found
+## /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.12-05-2026_041649.params.yml (vg block)
+55:vg:
+56-  version:            
+57-  deconstruct:        false

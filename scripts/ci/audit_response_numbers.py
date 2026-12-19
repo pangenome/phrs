@@ -15,7 +15,13 @@ A.exempt(document, phrase, reason) for a number that is not data (reasons in EXE
 typed number: a number that is not data but must sit inside a phrase is written {A.lit("95", reason)}, and --lint lists
 every typed number left in a phrase. References (figures, tables, referee points, citation years, headings) are exempt
 by pattern (AUTO). --uncovered lists every numeric token of the two documents that no phrase covers, with its section and
-sentence, --plain prints the plain text of a document one sentence per line. AUDIT_GROUPS=a,b runs only those group files.
+sentence, and the number words (one to twenty, thirty, forty, fifty, hundred) that stand within two words before a noun that
+counts data (events, copies, covariates, communities, families, arms, ends, haplotypes, individuals, pairs, blocks, runs, genes,
+loci, sites, windows, chromosomes, samples, terms). --plain prints the plain text of a document one sentence per line.
+AUDIT_GROUPS=a,b runs only those group files (then the repeated-sentence check is skipped).
+A phrase that matches in one place can leave another copy of the same sentence with other numbers: for each phrase we also
+match the sentence with every number replaced by a number pattern, and the copies that the phrase does not match are printed as
+REPEAT-MISMATCH (exit 1) when they hold a number that no check covers.
 
 Groups and sources (final set: 18,794 flanks, 15,641 PHRs, 754-seed partition):
   fst      scripts/popgen/fst_final/ (copies of popgen_final33/fst_hudson_ratio/ on moosefs, README step 13)
@@ -69,10 +75,24 @@ def plain(p):
 
 checks, SPANS = [], {}  # (group, document, phrase, source, found); document -> [(start, end, "checked" or exemption reason)]
 EXEMPT = ("reference to a figure, table, section or equation", "identifier, accession, grant or version", "date", "name of a chromosome, locus or sample", "definition or convention", "quoted from a cited publication")
+NUMPAT = r"[-+]?\d+(?:,\d{3})*(?:\.\d+)?(?:×10\^-?\d+|\^-?\d+)?%?"  # any number as the documents write it
+NWORDS = ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "hundred")
+NWRX = r"\b(?:" + "|".join(NWORDS) + r")\b"  # number words, the pattern of a word is matched without regard to case
+NOUNS = ("events", "copies", "covariates", "communities", "families", "arms", "ends", "haplotypes", "individuals", "pairs", "blocks", "runs", "genes", "loci", "sites", "windows", "chromosomes", "samples", "terms")
+SKEL, REPEATS = [], []  # (group, document, phrase, source, skeleton regex, tokens of the phrase, spans of its exact matches); the repeated copies that differ from their phrase
+def skeleton(phrase):  # the phrase with every number and number word replaced by a capture group, to find the copies of the sentence that carry other numbers
+    toks, out = [], []
+    for part in phrase.split("@@"):
+        pos, s = 0, ""
+        for t in re.finditer(NUM.pattern + "|" + NWRX, part, re.I):
+            toks.append(t.group().lower()); s += re.escape(part[pos:t.start()]) + "(" + (NUMPAT if re.match(r"[-+\d]", t.group()) else "(?i:" + "|".join(NWORDS) + ")") + ")"; pos = t.end()
+        out.append(s + re.escape(part[pos:]))
+    return r"\S+".join(out), toks
 def need(group, doc, phrase, src, kind="checked"):
     if doc not in TEXT: TEXT[doc] = plain(doc)
-    rx = r"\S+".join(re.escape(x) for x in re.sub(r"\s*×\s*", "×", re.sub(r"\s+", " ", phrase)).split("@@")); m = list(re.finditer(rx, TEXT[doc]))
+    ph = re.sub(r"\s*×\s*", "×", re.sub(r"\s+", " ", phrase)); rx = r"\S+".join(re.escape(x) for x in ph.split("@@")); m = list(re.finditer(rx, TEXT[doc]))
     SPANS.setdefault(doc, []).extend((x.start(), x.end(), kind) for x in m); checks.append((group, doc, phrase, src, bool(m)))
+    if m: sk, toks = skeleton(ph); SKEL.append((group, doc, phrase, src, sk, toks, [(x.start(), x.end()) for x in m]))
 def fact(group, what, ok, src): checks.append((group, "property", what, src, bool(ok)))
 LITS = []
 def lit(text, reason):  # a number that is not data, written inside a need() phrase
@@ -81,6 +101,13 @@ def lit(text, reason):  # a number that is not data, written inside a need() phr
 AUTO = (r"§[^§]*§", r"Referee #\d", r"(?i:major|minor) points? \d+(?:(?:, \d+)* and \d+)?", r"(?:Extended Data |Supplementary )?(?:Figs?\.|Tables?|Note) \d+[a-z]?(?:(?:-|, | and | to )\d+[a-z]?(?![\d.,]*\d? ?(?:kb|Mb|bp|%)))*", r"et al\.,? \(?\d{4}[a-z]?")
 def auto():
     for d in (PAPER, LETTER): SPANS.setdefault(d, []).extend((m.start(), m.end(), EXEMPT[0]) for rx in AUTO for m in re.finditer(rx, TEXT[d]))
+def repeats():  # a phrase that holds in one place of a document must not leave another copy of the same sentence with other numbers unchecked
+    for g, d, ph, src, sk, toks, ex in SKEL:
+        for x in re.finditer(sk, TEXT[d]):
+            if any(x.start() < b and a < x.end() for a, b in ex): continue  # an exact match of the phrase
+            diff = [(x.start(i), x.end(i)) for i in range(1, len(toks) + 1) if x.group(i).lower() != toks[i - 1]]
+            lone = [(a, b) for a, b in diff if not any(c <= a and b <= e for c, e, _ in SPANS.get(d, []))]  # differing numbers that no other check covers
+            if lone: REPEATS.append((g, d, ph, src, x.start(), TEXT[d][max(0, x.start() - 40):x.end() + 40], [TEXT[d][a:b] for a, b in lone], toks))
 def sentences(t): return re.finditer(r".+?(?:(?<=[.!?])\s(?=[A-Z\\(§])|$)", t)
 def lint(files):  # typed numbers in the phrase argument of need(), and in the strings assigned to the names used there
     n = 0
@@ -101,19 +128,23 @@ def exempt(doc, phrase, reason):
     if reason not in EXEMPT: raise SystemExit(f"exempt: reason {reason!r} is not one of {EXEMPT}")
     need("exempt", doc, phrase, reason, reason)
 NUM = re.compile(r"(?<![\w.^])[-+]?\d+(?:,\d{3})*(?:\.\d+)?(?:×10\^-?\d+|\^-?\d+)?%?(?![A-Za-z\d])")
-def uncovered():  # every numeric token outside all phrase spans, with its section and sentence
+def uncovered():  # every numeric token outside all phrase spans, with its section and sentence: digits, and number words followed within two words by a data noun
+    WORDNUM = re.compile(r"\b(" + "|".join(NWORDS) + r")\b(?:\s+[\w'’-]+)?\s+(?:" + "|".join(NOUNS) + r")\b", re.I); total = 0
     for d in (PAPER, LETTER):
-        t = TEXT[d]; sp = SPANS.get(d, []); n = c = 0; kinds = {}
+        t = TEXT[d]; sp = SPANS.get(d, []); n = c = nw = cw = 0; kinds = {}
         sec = {m.start(): m.group(1) for m in re.finditer(r"§([^§]*)§", t)}; pos = sorted(sec)
         for s in sentences(t):
             out, last, miss = [], s.start(), 0; here = next((sec[a] for a in reversed(pos) if a <= s.start()), "start")
-            for m in NUM.finditer(t, s.start(), s.end()):
-                n += 1; k = next((k for a, b, k in sp if a <= m.start() and m.end() <= b), None)
+            toks = sorted([(m.start(), m.end(), False) for m in NUM.finditer(t, s.start(), s.end())] + [(m.start(1), m.end(1), True) for m in WORDNUM.finditer(t, s.start(), s.end())])
+            for a, b, word in toks:
+                if word: nw += 1
+                else: n += 1
+                k = next((k for x, y, k in sp if x <= a and b <= y), None)
                 if k: kinds[k] = kinds.get(k, 0) + 1; continue
-                miss += 1; out.append(t[last:m.start()] + "«" + m.group() + "»"); last = m.end()
+                miss += 1; cw += word; out.append(t[last:a] + "«" + t[a:b] + "»"); last = b
             if miss: c += miss; print(f"UNCOVERED\t{d}\t{here}\t{''.join(out) + t[last:s.end()].rstrip()}")
-        log(f"{d}: {n} numeric tokens, {kinds.get('checked', 0)} checked, {sum(v for k, v in kinds.items() if k != 'checked')} exempt, {c} uncovered")
-
+        log(f"{d}: {n} numeric tokens and {nw} number words before a data noun, {kinds.get('checked', 0)} checked, {sum(v for k, v in kinds.items() if k != 'checked')} exempt, {c} uncovered ({cw} of them number words)"); total += c
+    return total
 
 def sci(p):  # 2.8e-08 -> 3×10^-8
     e = math.floor(math.log10(p)); m = round(p / 10 ** e)
@@ -160,6 +191,7 @@ def fst():
     sb = [bn(k) for k in sorted(sel, key=lambda k: (int(k.split("|")[0][1:]), k))]
     seed = re.search(r"B = ([\d,]*\d)", (ROOT / "scripts/popgen/fst_from_affinity.py").read_text())[1]
     need("fst", PAPER, f"Of the {nblk} community/arm blocks, {len(fi)} have at least {lit(5, EXEMPT[4])} sequences and at least {lit(2, EXEMPT[4])} of each label, and for each we tested the label against the five superpopulations with a {lit(2, EXEMPT[4])}×{lit(5, EXEMPT[4])} Fisher exact test ({seed} simulated tables) with Benjamini-Hochberg correction over the {len(fi)} blocks. The {len(sel)} blocks with adjusted P<{lit('0.05', EXEMPT[4])} ({', '.join(sb[:-1])} and {sb[-1]})", fsrc)
+    need("fst", PAPER, f"We chose the {WORD[len(sel)]} blocks by a test of the same label against superpopulation", fsrc)
     need("fst", PAPER, f"(one minus the graph similarity, {lit(1, EXEMPT[4])} for pairs without one)", "scripts/popgen/cross_arm_affinity.py"); need("fst", PAPER, f"we labelled the sequence cross-arm when the affinity exceeds {lit('1.0', EXEMPT[4])}", "scripts/popgen/cross_arm_affinity.py")
     par = {r["block"]: float(r["p_adjusted"]) for r in fi if r["block"].startswith("C15|")}
     need("fst", PAPER, f"do not pass the block test (adjusted P {par['C15|chrX_parm']:.2f} and {par['C15|chrY_parm']:.2f}, Methods)", fsrc)
@@ -169,6 +201,7 @@ def fst():
     need("fst", PAPER, f"({b[0][1]} {b[0][0]:+.2f}, {b[1][1]} {b[1][0]:+.2f}), and others are as differentiated as any autosomal region ({b[-1][1]} {b[-1][0]:+.2f}, {b[-2][1]} {b[-2][0]:+.2f})", src)
     r, p = pearsonr([float(x["mean_arm_jaccard_distance_to_community"]) for x in bl], [float(x["afr_vs_nonafr_fst"]) for x in bl])
     need("fst", LETTER, f"values span {sp}, with a weak trend toward more differentiation on arms more distant from the rest of their community (r = {r:+.2f} between block-mean within-community Jaccard distance and F_ST, {WORD[len(bl)]} blocks, p = {p:.2f})", src)
+    need("fst", LETTER, f"Across the {WORD[len(bl)]} blocks the AFR-versus-non-African values span {sp}", src); need("fst", LETTER, f"p = {p:.2f}), which we do not interpret on {WORD[len(bl)]} blocks", src)
 
 
 def module():
@@ -187,7 +220,7 @@ def module():
     so = tsv("scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv")[0]; ssrc = "scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv"
     fact("module", "the stratified permutation uses the medians of the order table", (f"{float(so['median_within']):.2f}", f"{float(so['median_between']):.2f}") == (rs, rd), ssrc)
     mo = (ROOT / "scripts/cladistics/arm_module_order.py").read_text(); mins = int(re.search(r"if len\(shared\) < (\d+):", mo)[1]); minkb = float(re.search(r'"--min-kb", type=float, default=([\d.]+)', mo)[1])
-    need("module", PAPER, f"that share at least {WORD[mins]} partner arms with at least {minkb:g} kb each)", "scripts/cladistics/arm_module_order.py")
+    need("module", PAPER, f"that share at least {WORD[mins]} partner arms with at least {minkb:g} kb each)", "scripts/cladistics/arm_module_order.py"); exempt(PAPER, "partner modules along two arms that share", EXEMPT[4])
     sp_ = f"and p = {float(so['p_one_sided_stratified']):.2f} when we permute the community label only among pairs that share as many partner arms)"
     need("module", PAPER, f"(median Spearman ρ {rd} between communities and {rs} within, one-sided Mann-Whitney p = {rp:.2f}, {sp_}", osrc + " + " + ssrc)
     for d in (PAPER, LETTER): need("module", d, f"(median Spearman ρ {rs} within and {rd} between communities, one-sided Mann-Whitney p = {rp:.2f}, {sp_}", osrc + " + " + ssrc)
@@ -260,14 +293,17 @@ if __name__ == "__main__":
     for f in gf:
         log(f"group file {f.relative_to(ROOT)}"); sp = importlib.util.spec_from_file_location(f.stem, f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); m.run(sys.modules[__name__])
     auto()
+    if only: log(f"AUDIT_GROUPS={only}: repeated-sentence check skipped, the groups that cover the other copies did not run")
+    else: repeats()
     if "--plain" in sys.argv:
         for d in sys.argv[sys.argv.index("--plain") + 1:] or (PAPER, LETTER):
             for x in sentences(TEXT[d] if d in TEXT else plain(d)): print(f"PLAIN\t{d}\t{x.group().strip()}")
-    if "--uncovered" in sys.argv: uncovered()
+    nu = uncovered() if "--uncovered" in sys.argv else None
     nl = lint([Path(__file__)] + gf) if "--lint" in sys.argv else 0
     bad = [c for c in checks if not c[4]]; ex = sum(c[0] == "exempt" for c in checks); wild = [c for c in checks if "@@" in c[2]]
     for g, d, ph, src, ok in checks: print(f"{'ok     ' if ok else 'MISSING'}\t{g}\t{d}\t{ph}\t[{src}]")
+    for g, d, ph, src, at, ctx, nums, toks in REPEATS: print(f"REPEAT-MISMATCH\t{g}\t{d}\t{ph}\t[{src}]\tcopy at character {at} has numbers {nums} that no check covers: {ctx!r}")
     for g, d, ph, src, ok in wild: print(f"not computed here (@@)\t{g}\t{d}\t{ph}")
-    log(f"done: {len(checks)} checks ({sum(c[1] == 'property' for c in checks)} properties), {len(checks) - len(bad)} ok, {len(bad)} missing, {ex} exemptions, {len(wild)} phrases with a number not computed here")
+    log(f"done: {len(checks)} checks ({sum(c[1] == 'property' for c in checks)} properties), {len(checks) - len(bad)} ok, {len(bad)} missing, {len(REPEATS)} repeat-mismatches, {ex} exemptions, {len(wild)} phrases with a number not computed here" + (f", {nu} uncovered" if nu is not None else "") + f", {nl} lint")
     for t, r in sorted(set(LITS)): print(f"lit\t{t}\t{r}")
-    sys.exit(1 if bad or nl else 0)
+    sys.exit(1 if bad or REPEATS or nl else 0)

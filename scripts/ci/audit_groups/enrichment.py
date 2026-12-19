@@ -88,9 +88,9 @@ def run(A):
     dux = [r for r in own.values() if r["functional_source_symbol"] == "DUX4"]; dux_chr = collections.Counter(r["seqid"] for r in dux)
     fact(G, "all ZGA copies of the PHRs are DUX4 copies", int(zga["PHR_a"]) == len(dux) and zga["PHR_largest_family"] == "DUX4" and zga["PHR_largest_family_copies"] == zga["PHR_a"], csrc)
     # community of the SEPTIN14 copies (754-seed partition, arm of the PHR that holds the copy midpoint)
-    asg = {r["ChromArm"]: r["Community"] for r in A.tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")}; cc = collections.Counter(); cd = collections.defaultdict(set)
+    asg = {r["ChromArm"]: r["Community"] for r in A.tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")}; cc = collections.Counter(); cd = collections.defaultdict(set); fc = collections.defaultdict(set)
     for r in own.values():
-        m = (int(r["start0"]) + int(r["end0"])) // 2; arm = next(a for s, e, a in iv[r["seqid"]] if s <= m < e)
+        m = (int(r["start0"]) + int(r["end0"])) // 2; arm = next(a for s, e, a in iv[r["seqid"]] if s <= m < e); fc[r["functional_source_symbol"]].add(asg[arm])
         if r["functional_source_symbol"] == "SEPTIN14": cc[asg[arm]] += 1
         if r["functional_source_symbol"] in ("DDX11", "WASHC1"): cd[r["functional_source_symbol"]].add(asg[arm])
     ranked = sorted(cc, key=lambda c: (-cc[c], int(c[1:]))); big = [c for c in ranked if cc[c] == cc[ranked[0]]]; rest = sorted((c for c in ranked if c not in big), key=lambda c: int(c[1:]))
@@ -173,6 +173,12 @@ def run(A):
     need(G, P, f"A further {n_inel} of the {n_phr} copies with midpoints in PHRs had no confident annotation", srcc)
     need(G, P, f"(both raw and with {haldane} added to each cell, the Haldane-Anscombe correction", V7 + "v7_copy_enrichment.py")
     need(G, P, f"Holm across all {hyp:,} tests, calling a term enriched when its within-family q≤{alpha} and global Holm-adjusted P≤{alpha}", V7 + "v7_copy_enrichment.py + " + C + "m9_family_collapsed.log")
+    nosig = {r["chrom_arm"] for r in hr if r["community"] == "NO_SIGNAL_ARM"}; fact(G, "the PHR-free arms of the heatmap hold no copies", all(float(r["copy_burden"]) == 0 for r in hr if r["chrom_arm"] in nosig), hm)
+    need(G, P, f"The {A.WORD[len(nosig)]} PHR-free arms are appended at right under a grey ``no PHR signal'' header and hold no copies", hm)
+    wbp = sorted(fc["WBP1L"] | fc["CXCL12"], key=lambda c_: int(c_[1:])); fact(G, "WBP1L and CXCL12 copies lie in two communities and RPL23A copies in more", len(wbp) == 2 and len(fc["RPL23A"]) > 2, xs + " + data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv + data/chm13.phrs.final.bed")
+    need(G, P, f"associated with WBP1L/CXCL12 ({wbp[0]} and {wbp[1]}) and ribosomal and nucleolar functions associated with RPL23A ({A.WORD[len(fc['RPL23A'])]} communities)", xs + " + data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv + data/chm13.phrs.final.bed")
+    colls = {(r["collection"], r["ontology"]) for r in led}; fact(G, "the annotation families of the tests are the three GO namespaces and Reactome", {o for _, o in colls} == {"GO", "Reactome"} and sum(o == "GO" for _, o in colls) == 3, xs)
+    need(G, P, f"within each of the {A.WORD[len(colls)]} annotation families (GO biological process, molecular function, cellular component, and Reactome)", xs)
     need(G, P, f"back to the {len(comm)} arm communities and grouped related terms into the {A.WORD[len({r['class_id'] for r in hr})]} functional classes shown in Extended Data", hm)
     need(G, P, f"on a different target: {len(loci)} CHM13 segmental-duplication loci away from chromosome ends ({cls['interstitial']} interstitial, {cls['peri']} pericentromeric; {sd_mb:.1f} Mb)", SDP)
     need(G, P, f"giving K={ct['K']} copies from {ct['target_families']} families", m9src)
@@ -210,7 +216,10 @@ def run(A):
         A.exempt(L, t, A.EXEMPT[5])
     tex = A.raw(P); i = tex.index("Exchange between non-homologous chromosome ends is not peculiar to humans."); par = tex[i:tex.index("\n\n", i)]
     refs = {k for m in re.finditer(r"\\cite\{([^}]*)\}", par) for k in m.group(1).split(",")}  # all nine keys were absent from paper.tex before commit 093d10f
-    need(G, L, f"with {A.WORD[len(refs)]} added references", P)
+    bib = {m.group(1) for m in re.finditer(r"^@\w+\{([^,\s]+),", A.raw("submission/bibliography.bib"), re.M)}
+    CONS = "consistency of the letter with the paper, not a data check: the count is the number of distinct citation keys in the paragraph of submission/paper.tex"
+    fact(G, f"consistency of the letter with the paper (not a data check): each of the {len(refs)} keys cited in the paragraph on exchange in other species of paper.tex is an entry of submission/bibliography.bib", len(refs) > 0 and refs <= bib, "submission/paper.tex + submission/bibliography.bib")
+    need(G, L, f"with {A.WORD[len(refs)]} added references", CONS + " that the letter calls added (their absence before commit 093d10f is not checked here)")
     # the same quoted numbers in the Discussion of the paper
     for t in ("sit at 42 and 80 of 96 chromosome tips, respectively", "remain associated after the bouquet stage in 32% of pachytene cells", "reached most terminal knobs within 0.165 million years", "Across 117 vertebrate genomes"): A.exempt(P, t, A.EXEMPT[5])
     A.exempt(P, "subterminal caps of a 32-bp satellite", A.EXEMPT[5])

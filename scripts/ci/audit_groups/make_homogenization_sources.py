@@ -6,9 +6,11 @@ The final-set outputs sit on octopus01 (/moosefs/guarracino/HPRCv2/PHR_III/...).
 /home/guarracino/git/phrs/data/audit_sources/homogenization/ and lists every file, its origin, the md5 of the origin and how we
 made it in MANIFEST.tsv. Small files are copied (xz -9e when larger than 100 kB), the 36.8 MB curve table is cut to the per-arm
 curves and the per-end count of usable bins, and the 130-family count is recounted on the 18,794 final windows from the Liftoff
-gene tables.
+gene tables. The GENECONV runs are kept as their batch tables and their cross-arm fragments. The four HG03239 windows of the
+TUBB8 case (hg03239_windows.fa, read with make_homogenization_fetch_windows.py) are aligned here with minimap2 and written as the
+table of sites where the paternal 10p differs from the maternal 10p.
 usage: make_homogenization_sources.py STAGE_DIR"""
-import csv, glob, hashlib, json, lzma, re, statistics as st, sys, time
+import csv, glob, hashlib, json, lzma, re, statistics as st, subprocess, sys, tempfile, time
 from collections import defaultdict
 from pathlib import Path
 
@@ -20,6 +22,10 @@ ORIGIN = {  # stage file -> origin path
     "duplicon_monophyly_pangenome.json": f"{R}/dup_scipy/final/duplicon_monophyly_pangenome.json", "tiers.final.tsv": f"{R}/report/tiers.final.tsv",
     "telomere_length_by_end.log": f"{R}/final/telo/telomere_length_by_end.log", "telomere_length_by_end.txt": f"{R}/final/telo/telomere_length_by_end.txt",
     "remove33.txt": f"{P}/pggb_final33/remove33.txt", "keep18794.txt": f"{P}/pggb_final33/keep18794.txt", "families.stem.tsv": f"{P}/conversion/pgfam/families.stem.tsv"}
+for g in ("tubb8", "rest", "acro"):
+    ORIGIN[f"gc_{g}.fragments.tsv"], ORIGIN[f"gc_{g}.summary.tsv"] = f"{R}/gcall/final/gc_{g}/fragments.tsv", f"{R}/gcall/final/gc_{g}/summary.tsv"
+ORIGIN["geneconv.summary.txt"] = f"{R}/gcall/final/summary.txt"
+ORIGIN["hg03239_windows.fa"] = f"{P}/hprcv2.1Mb.telo_500kb_trimmed.fa.gz"  # md5 of the four windows read from it
 for f in ("all.log", "all.flagger.tsv", "all.tracts.tsv", "partition_conv.tsv", "null.log", "sites.sig.flagger.tsv", "sites.sig.flagger_events.log", "sites.sig.flagger_events.tsv"):
     ORIGIN[f] = f"{R}/final/conversion/agg/{f}"
 stage = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); rows = []
@@ -65,10 +71,39 @@ put("pgfam_families.tsv", t.encode(), f"{H}{P}/conversion/pgfam/out/chunk_*.tsv 
     "families (stem of gene_name) with copies on 2+ arms in at least 10% of the haplotypes of the arm, all 18,827 windows and the 18,794 final windows (our recount of pangenome_gene_families.py summarize --stem)")
 omd5[f"{H}{P}/conversion/pgfam/out/chunk_*.tsv"] = hashlib.md5("".join(f"{md5(t)}  {Path(t).name}\n" for t in tabs).encode()).hexdigest() + " (md5 of the output of: md5sum chunk_*.tsv | LC_ALL=C sort -k2, run in that directory)"
 omd5[H + ORIGIN["keep18794.txt"]] = md5(stage / "keep18794.txt")
-# the hand analysis of the two TUBB8 cases (HiFi and ONT reads, junction k-mers): one line of the project log, no table exists
-cl = (ROOT / "code.md").read_text().splitlines(); n = [i for i, l in enumerate(cl) if "mat 10p differs from pat 10p at" in l]; assert len(n) == 1, n
-o = f"/home/guarracino/git/phrs/code.md (untracked project log, line {n[0] + 1})"; omd5[o] = md5(ROOT / "code.md")
-put("tubb8_hand_checks.txt", (cl[n[0]].strip() + "\n").encode(), o, "one line copied verbatim: the HG03239 maternal 10p tract found by hand (contig coordinates)")
+# GENECONV (input of scripts/conversion/geneconv_summary.py): the batch table of each run and its cross-arm fragments (all columns)
+for g in ("tubb8", "rest", "acro"):
+    copy(f"gc_{g}.summary.tsv"); fl = (stage / f"gc_{g}.fragments.tsv").read_text().splitlines(); c = fl[0].split("\t").index("pair_class")
+    kf = [fl[0]] + [l for l in fl[1:] if l.split("\t")[c] == "cross_arm"]
+    put(f"gc_{g}.fragments.cross_arm.tsv", ("\n".join(kf) + "\n").encode(), H + ORIGIN[f"gc_{g}.fragments.tsv"], f"header and the {len(kf) - 1} of {len(fl) - 1} rows with pair_class cross_arm, all columns")
+copy("geneconv.summary.txt")
+# HG03239 (TUBB8 case): the maternal and paternal 10p and 18p windows, each of the other three aligned to the maternal 10p window with minimap2
+WIN = {"M10": "HG03239#2#CM088765.1:12821-512820_chr10_parm", "P10": "HG03239#1#CM088751.1:6659-506658_chr10_parm", "P18": "HG03239#1#JBHIHS010000045.1:8277-508276_chr18_parm", "M18": "HG03239#2#JBHIHT010000046.1:9822-509821_chr18_parm"}
+fa, cur = {}, None
+for l in (stage / "hg03239_windows.fa").read_text().splitlines():
+    if l[0] == ">": cur = l[1:]; fa[cur] = ""
+    else: fa[cur] += l
+assert sorted(fa) == sorted(WIN.values()), sorted(fa)
+mm = subprocess.run(["minimap2", "--version"], capture_output=True, text=True, check=True).stdout.strip(); WS = int(re.search(r":(\d+)-", WIN["M10"]).group(1))
+def bases(role):  # offset in the maternal 10p window -> (base of the other window, '=' or 'X'), plus-strand alignments, longest first
+    with tempfile.TemporaryDirectory() as d:
+        for k, v in (("r", "M10"), ("q", role)): Path(d, k + ".fa").write_text(f">{k}\n{fa[WIN[v]]}\n")
+        paf = subprocess.run(["minimap2", "-cx", "asm20", "--eqx", "-t", "8", f"{d}/r.fa", f"{d}/q.fa"], capture_output=True, text=True, check=True).stdout.splitlines()
+    out, q = {}, fa[WIN[role]]; kept = 0
+    for x in sorted((l.split("\t") for l in paf), key=lambda x: -int(x[9])):
+        if x[4] != "+": log(f"{role}: skipped the minus-strand alignment of {int(x[3]) - int(x[2])} bp (query {x[2]}-{x[3]}, window {x[7]}-{x[8]})"); continue
+        kept += 1; qs, rs = int(x[2]), int(x[7])
+        for n, op in re.findall(r"(\d+)([=XID])", re.search(r"cg:Z:(\S+)", "\t".join(x[12:])).group(1)):
+            n = int(n)
+            if op in "=X":
+                for k in range(n): out.setdefault(rs + k, (q[qs + k], op))
+                qs += n; rs += n
+            elif op == "I": qs += n
+            else: rs += n
+    log(f"{role}: {kept} plus-strand alignments, {len(out)} positions of the maternal 10p window aligned"); return out
+B = {r: bases(r) for r in ("P10", "P18", "M18")}; m10 = fa[WIN["M10"]]
+t = "contig_pos\twindow_offset\tmat10p\tpat10p\tpat18p\tmat18p\n" + "".join(f"{r + WS}\t{r}\t{m10[r]}\t{b}\t{B['P18'].get(r, ('NA',))[0]}\t{B['M18'].get(r, ('NA',))[0]}\n" for r, (b, op) in sorted(B["P10"].items()) if op == "X")
+put("hg03239_10p_sites.tsv", t.encode(), H + ORIGIN["hg03239_windows.fa"], f"{mm} -cx asm20 --eqx of the paternal 10p, paternal 18p and maternal 18p windows against the maternal 10p window, one row per single-base mismatch between the paternal and the maternal 10p window with the aligned base of the two 18p windows (NA when not aligned), contig_pos = window start of the name ({WS}) + offset, origin_md5 is the md5 of the four windows as read from the bgzip FASTA (names in the file, reader make_homogenization_fetch_windows.py)")
 with open(OUT / "MANIFEST.tsv", "w") as fh:
     fh.write("file\torigin\torigin_md5\thow\n")
     for f, o, how in rows: fh.write(f"{f}\t{o}\t{omd5[o.split(' + ')[0]]}\t{how}\n")

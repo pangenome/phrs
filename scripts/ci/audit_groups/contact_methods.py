@@ -251,5 +251,12 @@ def run(A):
     cp_ = {c: pm[c][0] for c in DS}
     A.fact(G, "the recomputed contact propensity correlations equal the table of the controlled tests to three decimals, on the same arms and pairs", all(round(pm[c][0], 3) == cov[c]["log contact propensity"] and pm[c][1:] == (int(ar(c, "partial")["n_arms"]), np_[c]) for c in DS), ac + ".txt + " + MT)
     A.fact(G, "in every dataset contact propensity has the largest absolute rank correlation with contact among the covariates", all(max(cov[c], key=lambda k_: abs(cov[c][k_])) == "log contact propensity" for c in DS), ac + ".txt")
+    CC = "scripts/hic/contact_controls_r3m3.py"; blk = A.raw(CC).split("Pair covariates:\n")[1].split("Statistics")[0]; ngrp = sum(l.startswith("  ") and not l.startswith("   ") for l in blk.splitlines())
+    armc = {m for m in re.findall(r"arm covariates (\[.*?\]) added", A.raw(ac + ".txt"))}; A.fact(G, "every dataset adds the same arm covariates (compartment, Alu and L1 content) to the covariate groups of the script", len(armc) == 1 and ngrp > 0, ac + ".txt + " + CC)
+    ncov = ngrp + len(re.findall(r"'\w+'", next(iter(armc)))); A.need(G, L, f"controlled the contact association for {A.WORD[ncov]} covariates in a partial Mantel test", ac + ".txt + " + CC)
+    for d_, ph_ in ((A.PAPER, "whose two ends come from the same chromosome end, so that every contact between two ends is a mapping error"), (L, "whose two ends come from the same end, so that every contact between two ends is a mapping error"),
+                    (A.PAPER, "by the length of the PHR regions of the two arms"), (A.PAPER, "as the absolute difference between the two arms"), (A.PAPER, "spanning the two PHR windows"),
+                    (A.PAPER, "the two HG002 copies of an end share the arm and are drawn together"), (A.PAPER, "for two arms we summed the contacts between each pair of their regions"), (A.PAPER, "the summed length of the regions of the two arms"),
+                    (A.PAPER, "the smaller and the larger of the two ends' factors as lower and upper bounds")): A.exempt(d_, ph_, A.EXEMPT[4])  # a pair has two ends or arms, a diploid genome two copies of an end
     A.need(G, L, f"Contact propensity is the strongest of these covariates (rank correlation with contact {min(cp_.values()):+.2f} to {max(cp_.values()):+.2f})", ac + ".txt")
     A.need(G, L, f"we permute arm labels, rows and columns together ({ap:,} permutations)", "scripts/hic/armcov_partial.sbatch")

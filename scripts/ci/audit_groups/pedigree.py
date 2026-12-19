@@ -64,6 +64,11 @@ def run(A):
     hap = [r for r in qv if r["haplotype"] != "both"]; v1, v2 = [[r for r in hap if r["version"] == v] for v in ("v1.3.1", "v1.3.2")]; qs = lambda rows: (f"{min(float(r['QV']) for r in rows):.2f}", f"{max(float(r['QV']) for r in rows):.2f}")
     up = sum(float(a["QV"]) < float(b["QV"]) for a in v1 for b in v2 if (a["sample"], a["haplotype"]) == (b["sample"], b["haplotype"]))
     A.fact(G, "the quality value rose in every haplotype", up == len(v1) == len(v2), D + "release_qv.tsv")
+    ind = sorted({r["sample"] for r in qv}); A.fact(G, "the quality table holds the four individuals of the family, one of them the focal individual PAN027 and each in both versions", len(ind) == len({r["sample"] for r in v1}) == len({r["sample"] for r in v2}) and "PAN027" in ind, D + "release_qv.tsv")
+    A.need(G, P, f"we corrected the version {v1[0]['version'][1:]} assemblies of the {W[len(ind)]} individuals with each individual's own reads, which gave version {v2[0]['version'][1:]}", D + "release_qv.tsv")
+    A.need(G, P, f"on the assemblies of all {W[len(ind)]} individuals corrected with their own reads (Methods)", D + "release_qv.tsv")
+    A.need(G, P, f"after we corrected the assemblies of all {W[len(ind)]} individuals (Methods)", D + "release_qv.tsv")
+    for ph_ in ("We joined two neighbouring windows into one run only when", "separate the two copies of every chromosome", "identity to that parent's two haplotypes before comparison", "with the two haplotypes of PAN011 (upper, lower)", "differs from one of the two copies only"): A.exempt(P, ph_, E[4])  # a diploid individual has two haplotypes, a join takes two windows
     both(f"The Merqury quality value rose in all {W[up]} haplotypes", D + "release_qv.tsv"); both(f"({qs(v1)[0]}-{qs(v1)[1]} in v1.3.1, {qs(v2)[0]}-{qs(v2)[1]} in v1.3.2)", D + "release_qv.tsv")
     both(f"the error k-mers fell from {sum(int(r['error_kmers']) for r in v1):,} to {sum(int(r['error_kmers']) for r in v2):,}", D + "release_qv.tsv")
     old, tail = A.grab(RD, r"the last ([\d,]+) bp of PAN011 haplotype 2 chr9q", num), A.grab(RD, r"a ([\d,]+) bp tail without telomeric repeats", num)
@@ -271,6 +276,10 @@ def run(A):
     # ---- the chr9q end of PAN011 joined to the assembly, the individuals, Referee #5
     fx = F + "g1_manual_fixes_minimal.tsv"; fr_ = next(r for r in A.tsv(fx) if r["version"] == "v131" and r["sample"] == "PAN011" and r["step"] == "end_replace")
     gap = num(re.search(r"released ([\d,]+)\)", fr_["reason"]).group(1)) - int(fr_["pos"]); anch = A.grab(F + "g1_end_replace.py", r"a = r\[pos - (\d+):pos\]", int)
+    fixes = [r for r in A.tsv(fx) if r["version"] == "v131"]; ends_ = {(r["sample"], r["contig"]) for r in fixes if r["step"] in ("end_replace", "tip_trim")}; nend = len(ends_)
+    A.fact(G, "every other manual fix of version 1.3.1 lies on a contig of one of these ends", all((r["sample"], r["contig"]) in ends_ for r in fixes), fx)
+    both(f"We also fixed {W[nend]} chromosome ends", fx)
+    A.need(G, P, f"on the {W[len(pp)]} parent-child pairs of this family that did not transmit the query copy", PS); A.need(G, L, f"on the {W[len(pp)]} permuted pairs that this family allows", PS)
     A.need(G, L, f"joined to the assembly {gap:,} bp before its first difference from the released sequence, over a {kb(anch)} kb anchor identical to the assembly", f"{fx}, {F}g1_end_replace.py")
     ni = len(A.tsv("data/hprcv2.sample_superpopulation.tsv")); A.need(G, L, f"organized into communities across {ni} individuals", "data/hprcv2.sample_superpopulation.tsv")
     A.need(G, L, f"({pat['acro_acro'][0]} runs and {kb(pat['acro_acro'][1])} kb from PAN011 (grandfather) to PAN027 (mother), {mat['acro_acro'][0]} runs and {kb(mat['acro_acro'][1])} kb from PAN010 (grandmother) to PAN027, {kid['acro_acro'][0]} runs and {kb(kid['acro_acro'][1])} kb from PAN027 to PAN028 (granddaughter))", sr)

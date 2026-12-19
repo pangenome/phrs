@@ -1,1 +1,0 @@
-# mat 10p differs from pat 10p at 9 sites 52,472-52,655, all with the pat 18p allele; HiFi 23/23 and ONT 33-36 reads carry them

@@ -55,7 +55,9 @@ def run(A):
     # ---- software and parameters of the graph
     V = {k: A.grab(P, rx) for k, rx in dict(pggb=r"pggb (v[\d.]+)-", commit=r"pggb v[\d.]+-\d+-g([0-9a-f]{7})", wfmash=r"host \S+; (v[\d.]+)-", seqwish=r"seqwish (v[\d.]+)-", smoothxg=r"smoothxg (v[\d.]+)-", odgi=r"odgi (v[\d.]+)-", gfaffix=r"gfaffix ([\d.]+);").items()}
     pid = A.grab(P, r"pggb -i \S+ -o \S+ -p (\d+) ")
-    need(N, f"input to pggb {V['pggb']} (commit {V['commit']}, with wfmash {V['wfmash']}, seqwish {V['seqwish']}, smoothxg {V['smoothxg']}, odgi {V['odgi']}, GFAffix v{V['gfaffix']} and vg @@) at {pid}% identity, giving an explicit graph with {nodes:,} nodes and {edges:,} edges", f"{P} and, for vg, response/notes/tool_versions_and_pins.md")
+    VG = S + "pggb.2927018.vg_evidence.log"; vgt = A.raw(VG)  # vg is not computed: the run did not have it (see the fact below), so the version in the text stays @@
+    fact("the final graph run had no vg: its log says vg was not found, its parameter file has an empty vg version and no vg deconstruct, so no vg version can be computed for this graph", "vg: command not found" in vgt and re.search(r"^\d+-\s+version:\s*$", vgt, re.M) is not None and "deconstruct:        false" in vgt, VG)
+    need(N, f"input to pggb {V['pggb']} (commit {V['commit']}, with wfmash {V['wfmash']}, seqwish {V['seqwish']}, smoothxg {V['smoothxg']}, odgi {V['odgi']}, GFAffix v{V['gfaffix']} and vg @@) at {pid}% identity, giving an explicit graph with {nodes:,} nodes and {edges:,} edges", f"{P}; vg: not found in this run ({VG}), the only vg version in the repository is the pin of the earlier graph (submission call) in response/notes/tool_versions_and_pins.md")
     nm = A.grab(S + "comm.2927019.log", r"\[CHECK\] Distance matrix: (\d+) x \d+", int); fact("the similarity matrix of the community job has one row per PHR", nm == n_phr, S + "comm.2927019.log")
     need(N, f"giving a {nm:,}×{nm:,} matrix", S + "comm.2927019.log")
     # ---- communities, seeds, silhouettes
@@ -84,6 +86,7 @@ def run(A):
     need(N, f"scanning Leiden resolution from {min(sc):.1f} to {max(sc):.1f}, and we selected the maximum-silhouette partition (resolution {res[0]:.2f} or {res[1]:.2f} for the reported partition)", f"{S}arm.arm-leiden.leiden_scan.tsv, {SD}")
     need(N, f"we repeated the resolution scan and the final partition with {n_seed:,} seeds on the arm-level matrix of the final PHR set", SD)
     need(N, f"They gave {W[len(parts)]} distinct partitions: a {n_comm}-community partition in {n754} seeds, which we report, a second {len(p213)}-community partition in {n213} seeds (mean silhouette {sil213:.3f} against {sil754:.3f}), a {len(p32)}-community partition in {len(parts[p32])} seeds and a fourth {len(p1)}-community partition in {W[len(parts[p1])]} seed", SD)
+    need(L, f"The second partition, in {n213} seeds (mean silhouette {sil213:.3f} against {sil754:.3f}), joins these {W[len(six) + len(alone)]} arms except {arms(alone)} in one community, and all other communities are identical", SD)
     need(N, f"The {n213}-seed partition differs from ours only in {ds[0]} ({arms(comm[ds[0]])}) and {ds[1]} ({arms(comm[ds[1]])}): it joins {andl(arms(six))} in one community and leaves {arms(alone)} alone, and all other communities are identical", SD)
     need(N, f"The {n754}-seed and {n213}-seed partitions together account for {n754 + n213} of the {n_seed:,} seeds and share {shared} of their {n_comm} communities", SD)
     need(N, f"compared the within-community counts with the corresponding counts across all {n_arm * (n_arm - 1) // 2} possible pairs of the {n_arm} PHR-bearing arms", AS)
@@ -110,6 +113,8 @@ def run(A):
     A.log(f"source {s} --exclude {','.join(ex)}: ran"); m = lambda rx: re.search(rx, out).groups()
     w, wt, a, at = map(int, m(r"within communities (\d+) of (\d+) \([\d.]+\); all arm pairs (\d+) of (\d+)")); narm, = map(int, m(r"arms: (\d+)")); p, = m(r"\(P-Q <= obs\): ([\d.]+)")
     need(N, f"{w} of {wt} within-community pairs ({100 * w / wt:.0f}%) join arms of the same type, against {a} of {at} ({100 * a / at:.0f}%) among all pairs of the remaining {narm} arms (p = {float(p):.2f})", s)
+    fact("the communities left out are the acrocentric community, the pseudoautosomal communities and the community of q-arms", ex == c7 + sorted(par_c, key=lambda c_: int(c_[1:])) + c6, AS)
+    need(N, f"Without {c7[0]}, {c6[0]} and the {W[len(par_c)]} pseudoautosomal communities, {w} of {wt} within-community pairs", s)
     need(N, f"once over all {n_arm} arms and once without the acrocentric community {ex[0]}, the pseudoautosomal communities {ex[1]} and {ex[2]}, and {ex[3]} ({narm} arms, {at} pairs)", s)
     fact("the arms remaining without the four communities, and every pair of them counts", narm == n_arm - sum(len(comm[c]) for c in ex) and at == narm * (narm - 1) // 2, s)
     # ---- D4Z4: DUX4/DUX4L copies per 4q and 10q window without the 33 removed ends, and the comparison with spanning reads
@@ -153,6 +158,10 @@ def run(A):
     need(L, f"Each community holds the same share of the PHRs of every superpopulation, {sh} (largest range in {top}, the acrocentric short arms, {100 * share[top][lo]:.1f}% of {lo} PHRs to {100 * share[top][hi]:.1f}% of {hi} PHRs", f"{CT}, {AS}, {LB}")
     aff = A.tsv(S + "affinity.final.freq754_231x.lambda01.tsv.xz"); AF = S + "affinity.final.freq754_231x.lambda01.tsv.xz"; ni = len({r["sample"] for r in aff})
     fact("the affinity table of the 231 individuals holds neither HG00272 nor CHM13 and has 231 samples, one fewer than the HPRC individuals", ni == n_ind - 1 and not {"HG00272", "CHM13"} & {r["sample"] for r in aff} and ni == len(lab) - 1, AF)
+    anmin = A.grab("scripts/popgen/genomewide_fst_hprcv2.py", r'if min\(an\) < (\d+): n\["an_lt2"\]', int); need(N, f"with at least {W[anmin]} called haplotypes per superpopulation that are polymorphic in the {ni} individuals", "scripts/popgen/genomewide_fst_hprcv2.py")
+    ed8 = [re.fullmatch(r"ED8\w_(C\d+)_chr(\d+|[XY])([pq])\.png", f.name).groups() for f in sorted((R / "submission/fig/MainFigures").glob("ED8*.png"))]
+    fact("every ED8 panel shows an arm of the community in its file name", all(f"chr{a}_{b}" in comm[c] for c, a, b in ed8), "submission/fig/MainFigures/ED8* + " + AS)
+    need(N, f"duplications and gene models) of {W[len({c for c, _, _ in ed8})]} communities", "submission/fig/MainFigures/ED8*")
     need(N, f"that are polymorphic in the {ni} individuals, counted alleles per haplotype per superpopulation", AF); need(N, f"for the {A.lit(CI, E[4])}% interval", "definition of the interval level")
     need(N, f"We used the {ni} individuals present in the HPRCv2 graph (HG00272 was held out of the graph by the HPRC) and excluded HG00272 and CHM13 from the subtelomeric analysis at input", AF)
     need(L, f"Both sides use the same {ni} individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input", AF)
@@ -161,7 +170,14 @@ def run(A):
     thr = A.grab("scripts/popgen/cross_arm_affinity.py", r"int\(aff > ([\d.]+)\)", float)
     need(N, f"so the cross-arm affinity of every PAR1 sequence lies within {min(par):.2f}-{max(par):.2f} and the cross-arm label at {thr:.1f} does not separate them", f"{AF}, scripts/popgen/cross_arm_affinity.py")
     F = "scripts/popgen/fst_final/"; bl = A.tsv(F + "freq754_231x.blocks.tsv"); nb = len(bl); r_, p_ = pearsonr([float(x["mean_arm_jaccard_distance_to_community"]) for x in bl], [float(x["afr_vs_nonafr_fst"]) for x in bl])
-    need(N, f"block means of within-community Jaccard distance against AFR-vs-non-African F_ST, r = {r_:+.2f}, {W[nb]} blocks, p = {p_:.2f}", F + "freq754_231x.blocks.tsv")
+    need(N, f"block means of within-community Jaccard distance against AFR-vs-non-African F_ST, r = {r_:+.2f}, {W[nb]} blocks, p = {p_:.2f}", F + "freq754_231x.blocks.tsv"); need(N, f"p = {p_:.2f}), a trend we do not interpret on {W[nb]} blocks", F + "freq754_231x.blocks.tsv")
+    parb = sorted({r["own_arm"] for r in aff if r["community"] == asg["chrX_p"]}); xy = [re.sub(r"^chr|_?([pq])arm$", r"\1", a) for a in parb]; cx = asg["chrX_p"]
+    fact("the PAR1 blocks are the blocks of the PAR1 community, and none of them is a block of the F_ST table", len(parb) == len(comm[cx]) and not any(r["block"].startswith(cx + "/") for r in bl), F + "freq754_231x.blocks.tsv + " + AF)
+    need(N, f"The {W[len(parb)]} PAR1 blocks ({cx}/chr{xy[0]} and {cx}/chr{xy[1]}) do not pass the block test", F + "freq754_231x.blocks.tsv + " + AF)
+    A.exempt(N, "We measured the similarity of two arms as one minus their distance in the arm-level matrix", E[4])
+    need(L, f"We chose the {W[nb]} blocks by a test of the same cross-arm label against superpopulation (Methods)", F + "freq754_231x.blocks.tsv")
+    fpar = {r["block"]: float(r["p_adjusted"]) for r in A.tsv(F + "freq754_231x.fisher.tsv") if r["block"].startswith("C15|")}
+    need(L, f"The {W[len(parb)]} PAR1 blocks ({xy[0]} and {xy[1]}) do not pass that test (adjusted P {fpar['C15|chrX_parm']:.2f} and {fpar['C15|chrY_parm']:.2f}), and because {xy[0]} and {xy[1]} carry the same sequence the cross-arm label cannot separate them", F + "freq754_231x.fisher.tsv + " + AF)
     mt = {r["superpop_pair"]: r for r in A.tsv(F + "freq754_231x.matched_hprcv2.tsv")}; non = [k for k in mt if not k.startswith("AFR-")]
     f2 = lambda ks, c, fmt: (fmt.format(min(float(mt[k][c]) for k in ks)), fmt.format(max(float(mt[k][c]) for k in ks))); nn, gn = f2(non, "subtelo_fst", "{:+.2f}"), f2(non, "genomewide_hprcv2_hudson_fst", "{:.2f}")
     need(L, f"Within non-Africa the subtelomeric values are {nn[0]} to {nn[1]}, against {gn[0]} to {gn[1]} genome-wide", F + "freq754_231x.matched_hprcv2.tsv")

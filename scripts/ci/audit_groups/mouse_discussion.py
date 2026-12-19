@@ -92,6 +92,8 @@ def run(A):
     A.fact(G, "each arm pair that still shares sequence has one similarity value in every contact table", all(len({x["similarity"] for x in spr if x["arm_pair"] == p}) == 1 for _, p in shared), M + "sharing_pair_ranks.tsv")
     j = [f"{float(sim[p]):.2f}" for _, p in shared]; pr = [nm(p) for _, p in shared]; k3 = len(shared)
     need(G, P, f"when we mask it before calling, {a1} PHRs on {r1} arms remain instead of {a0} on {r0}, and only {A.WORD[k3]} arm pairs still share sequence ({pr[0]}, Jaccard {j[0]}; {pr[1]}, {j[1]}; {pr[2]}, {j[2]})", DS + "mouse_{unmasked,satmasked}_phr.fa.fai, " + M + "sharing_pair_ranks.tsv")
+    A.exempt(P, "over the two arms of each pair, with the arm pair as the intersection term", A.EXEMPT[4])
+    need(G, P, f"but {A.WORD[k3]} arm pairs are too few to say more", M + "sharing_pair_ranks.tsv"); need(G, L, f"but {A.WORD[k3]} arm pairs cannot resolve stages", M + "sharing_pair_ranks.tsv")
     need(G, L, f"with satellite masked before calling, {a1} PHRs on {r1} arms remain instead of {a0} on {r0}, and only {A.WORD[k3]} arm pairs still share sequence ({pr[0]} with Jaccard {j[0]}, {pr[1]} with {j[1]} and {pr[2]} with {j[2]})", DS + "mouse_{unmasked,satmasked}_phr.fa.fai, " + M + "sharing_pair_ranks.tsv")
     th = sorted({int(x["variant"][-3:]) for x in A.tsv(M + "mantel_all_summary.tsv") if x["variant"].startswith("both")}); tsrc = M + "mantel_all_summary.tsv"
     for d in (P, L): need(G, d, f"With contact bins at least {th[0]}% or {th[1]}% satellite removed", tsrc)

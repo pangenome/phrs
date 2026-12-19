@@ -99,6 +99,9 @@ def run(A):
     need(P, f"in {W[len(below)]} of the {W[len(coh)]} communities with {W[MINARMS]} or more arms member arms are also less divergent from each other than from arms outside the community "
          f"(ratio {below[0][0]:.2f} in {below[0][1]} to {below[-1][0]:.2f} in {below[-1][1]}), and in the acrocentric short arms of {acro_c} they are not ({above[0][0]:.2f},", HET)
     need(P, f"For each of the {W[len(coh)]} communities with at least {W[MINARMS]} arms", HET)
+    hid = {len(members[c]) for c in cnames if c not in {c_ for _, c_ in coh}}; fact("the communities that ED4c does not show have one arm (no pair) or two arms (a single pair)", len(hid - {1}) == 1 and math.comb(min(hid - {1}), 2) == 1 and hid <= {1, 2}, HET)
+    need(P, f"Communities with {W[min(hid - {1})]} arms have a single member pair and are not shown", HET)
+    A.exempt(P, "or in two different communities of each pair's median record divergence", E[4])
     best = {}
     for p in pp:
         if ch(p["arm_a"]) == ch(p["arm_b"]) or p["d_median_record"] != p["d_median_record"]: continue
@@ -176,7 +179,8 @@ def run(A):
     fact("no end forms its own clade in D4Z4, CIC, FAM138, OR4G, AGGF1, CLUH and WASHC1", all(drawn[f]["own"] == 0 for f in ("D4Z4_DUX4L", "CIC", "FAM138", "OR4G", "AGGF1", "CLUH", "WASHC1")), DUP)
     fact("only some ends form their own clade in WASH, DDX11L, SEPTIN14, OR4F and FAM157", all(0 < drawn[f]["own"] < drawn[f]["arms"] for f in ("WASH", "DDX11L", "SEPTIN14", "OR4F", "FAM157")), DUP)
     need(P, f"{W[len(onearm)]} families had copies on one arm only and were not drawn".replace(W[len(onearm)], W[len(onearm)].capitalize(), 1), DUP)
-    need(P, f"in the acrocentric short arms and in all {W[len(par)]} pseudoautosomal families", DUP)
+    need(P, f"in the acrocentric short arms and in all {W[len(par)]} pseudoautosomal families", DUP); need(L, f"in the acrocentric short arms and in all {W[len(par)]} pseudoautosomal families", DUP)
+    need(P, f"The acrocentric short-arm repeat and the {W[len(par)]} pseudoautosomal families (controls) are drawn last", DUP)
     ac = json.loads(A.raw(ACRO))["families"]["ACRO_P_REPEAT"]; ar = ac["regimes"]["regime_f8192"]; alab = ar["strata"]["all_blocks"]["arm"]["labels"]
     a_samp, a_carry = len({h for hs in ac["sampling"]["haplotypes"].values() for h in hs}), len(ar["copies_per_haplotype"])
     mm = lambda xs: (min(xs), max(xs)); sa, ca, sp = mm([x["sampled"] for x in drawn.values()]), mm([x["carry"] for x in drawn.values()]), mm([x["sampled"] for x in perarm.values()])
@@ -187,6 +191,10 @@ def run(A):
     need(P, f"the neighbour-joining tree of its copies in {sa[0]} to {sa[1]} sampled haplotypes, of which {ca[0]} to {ca[1]} carry copies ({a_carry} of {a_samp} sampled for the acrocentric short-arm repeat", DUP)
     own = lambda x: f"{x['own']} of {x['arms']}"; arow = {"own": sum(x["mono_point"] == 1 for x in alab.values()), "arms": len(alab)}
     need(P, f"copies from different ends interleave ({own(arow)}, {own(info['DDX11L'])} and {own(info['OR4G'])} ends form their own clade), whereas in TUBB8 the copies of each end form their own clade ({own(info['TUBB8'])})", DUP + " + " + ACRO)
+    f4 = ["ACRO_P_REPEAT"] + re.findall(r'"(\w+)"', re.search(r'ACRO_P_REPEAT"\)\] \+ \[.*?for f in \(([^)]+)\)', A.raw(FIG4), re.S).group(1)); o4 = {f: arow if f == "ACRO_P_REPEAT" else info[f] for f in f4}
+    mix, apart = [f for f in f4 if o4[f]["own"] < o4[f]["arms"]], [f for f in f4 if o4[f]["own"] == o4[f]["arms"]]; fact("of the families of panel d, TUBB8 is the only one whose ends all form their own clade", apart == ["TUBB8"], FIG4 + " + " + DUP + " + " + ACRO)
+    need(P, f"Copy trees of {W[len(f4)]} duplicon families (neighbour-joining topology", FIG4 + " + " + DUP + " + " + ACRO); need(L, f"Fig. 4d now shows copy trees of {W[len(f4)]} duplicon families, where copies of different ends interleave in {W[len(mix)]} and stay apart in {apart[0]}", FIG4 + " + " + DUP + " + " + ACRO)
+    A.exempt(L, "because exchange makes the two loci a single pool", E[4]); A.exempt(P, "R=1 is complete mixing, in which the two loci behave as a single pool", E[4]); A.exempt(P, "the recombination rates of the two copies of a fixed segmental duplication are correlated", E[5])
     fact("the acrocentric short-arm repeat sampling avoids the 33 removed ends", not any(tuple(h.split("#")) + (a,) in
          {tuple(re.match(r"([^#]+)#([^#]+)#.*_(chr[0-9XY]+_[pq]arm)$", l).groups()) for l in A.raw(D + "remove33.txt").split()} for a, hs in ac["sampling"]["haplotypes"].items() for h in hs), ACRO)
     PF = D + "pgfam_families.tsv"; pf = A.tsv(PF); nfam = sum(int(r["arms_final_windows"]) >= 2 for r in pf); oldf = {r["family"] for r in A.tsv(D + "families.stem.tsv")}
@@ -216,6 +224,30 @@ def run(A):
     A.exempt(P, f"GENECONV {gv}", E[1])
     need(P, f"across all haplotypes in batches of {batch} haplotypes, after removing copies with less than {mc * 100:.0f}% of columns or more than {mcd * 100:.0f}% divergence from the consensus of their own arm", GC)
     need(P, f"when it appeared in at least {W[mf]} fragments between arms with simulated p < {sp_:g} divided by the number of batches", "scripts/conversion/geneconv_summary.py")
+    # GENECONV events from the cross-arm fragments of the final runs (scripts/conversion/geneconv_summary.py rule: a copy recurs when it is in at least mf fragments with simulated p < sp_ / number of batches of its family)
+    GN = ("tubb8", "rest", "acro"); gb = [r for g in GN for r in A.tsv(D + f"gc_{g}.summary.tsv")]; gf = [r for g in GN for r in A.tsv(D + f"gc_{g}.fragments.cross_arm.tsv")]
+    gfam = lambda a: re.sub(r"_b\d+$", "", a); nbat, ncross, nsig, frg = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(lambda: defaultdict(list))
+    for r in gb: nbat[gfam(r["alignment"])] += 1
+    for r in gf:
+        g_ = gfam(r["alignment"]); ncross[g_] += 1
+        if float(r["sim_p"]) < sp_ / nbat[g_]:
+            nsig[g_] += 1; nm = r["names"].split(";")
+            for x in nm: frg[g_][(r["alignment"], x)].append((r["begin"], r["end"], tuple(sorted(y for y in nm if y != x))))
+    recur = {g_: {k_: v for k_, v in d.items() if len(v) >= mf} for g_, d in frg.items()}
+    gs = [l.split("\t") for l in A.raw(D + "geneconv.summary.txt").splitlines() if l.count("\t") >= 7][1:]
+    fact("our recount of batches, cross-arm fragments, significant fragments and recurrent copies reproduces every family row of the GENECONV summary of the run", {g_[0] for g_ in gs} == set(nbat) and
+         all((int(g_[1]), int(g_[4]), int(g_[5]), int(g_[6])) == (nbat[g_[0]], ncross[g_[0]], nsig[g_[0]], len(recur.get(g_[0], {}))) for g_ in gs), D + "geneconv.summary.txt + " + D + "gc_*")
+    def gc_events(fam, lvl):  # recurrent copies that carry the same fragments (same columns, same partner copies) in the same batch are one converted segment
+        g_ = [k_ for k_ in nbat if re.fullmatch(rf"{fam}(_\w+)?_f\d+_{lvl}", k_)]; assert len(g_) == 1, (fam, lvl, g_)
+        return {(b, frozenset(fr)) for (b, _), fr in recur.get(g_[0], {}).items()}, sum(1 for _ in recur.get(g_[0], {}))
+    evs = {f: gc_events(f, "arrays") for f in ("TUBB8", "SEPTIN14", "OR4F")}; nE = {f: len(v[0]) for f, v in evs.items()}
+    fact("the units give the same events as the arrays in TUBB8, SEPTIN14 and OR4F", all(len(gc_events(f, "units")[0]) == nE[f] for f in nE), D + "gc_*")
+    fact(f"TUBB8 has {evs['TUBB8'][1]} recurrent copies in {nE['TUBB8']} events and SEPTIN14 has {evs['SEPTIN14'][1]} recurrent copies in {nE['SEPTIN14']} event (the copies of two individuals with the same fragments and partners), a difference between copies and events that the Methods do not state", evs["TUBB8"][1] == nE["TUBB8"] and evs["SEPTIN14"][1] > nE["SEPTIN14"], D + "gc_*")
+    sh = re.search(r"inside an Alu element shared with (\w+) and (\w+)", A.plain(P)).groups(); sep = [fr for b, fr in evs["SEPTIN14"][0]][0]; partners = {x.split("_")[0] for _, _, ps in sep for x in ps}
+    fact(f"the partner copies of the SEPTIN14 event are on {', '.join(sorted(partners))}, which include the {sh[0]} and {sh[1]} that the text names (the Alu element is not computed here)", set(sh) <= partners, D + "gc_rest.fragments.cross_arm.tsv")
+    nof = lambda n: "none" if n == 0 else W[n]
+    need(P, f"detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(P, f"and {nof(nE['OR4F'])} in OR4F", D + "gc_*")
+    need(L, f"GENECONV detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(L, f"and {nof(nE['OR4F'])} in OR4F.", D + "gc_*")
     k = A.grab("scripts/conversion/junction_kmers.py", r'add_argument\("--k", type=int, default=(\d+)\)', int); need(P, f"canonical {k}-mers specific to the converted segment", "scripts/conversion/junction_kmers.py")
     A.exempt(P, "1000 Genomes", E[1]); A.exempt(L, "1000 Genomes", E[1])
     # genome-wide scans of 2 kb bins and of single sites
@@ -268,10 +300,19 @@ def run(A):
     need(L, f"We find {one_:,} of them in a single individual, {shr:,} shared between individuals and {na} without an individual count at their locus, and {outs:,} lie outside the {binw:g} kb tracts", D + "sites.sig.flagger_events.tsv.xz")
     # the two TUBB8 cases
     t38 = [r for r in ev if r["sample"] == "HG01884" and r["hap"] == "2" and r["arm"] == "chr18_parm" and r["cls"] == "terminal" and r["primary_donor"] == "chr10_parm"]; fact("one terminal 10p-type event in the maternal 18p window of HG01884", len(t38) == 1, D + "sites.sig.flagger_events.tsv.xz")
-    hc = D + "tubb8_hand_checks.txt"
-    s0, s1 = A.grab(hc, r"sites ([\d,]+)-[\d,]+, all with", lambda s: int(s.replace(",", ""))), A.grab(hc, r"sites [\d,]+-([\d,]+), all with", lambda s: int(s.replace(",", "")))
-    need(P, f"The maternal 18p of HG01884 ends in {int(t38[0]['span']) / 1000:.0f} kb of 10p-type sequence, with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a {s1 - s0 + 1} bp tract of 18p-type sequence", D + "sites.sig.flagger_events.tsv.xz + " + hc)
-    need(L, f"The maternal 18p of HG01884 ends in {int(t38[0]['span']) / 1000:.0f} kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a {s1 - s0 + 1} bp tract of 18p-type sequence", D + "sites.sig.flagger_events.tsv.xz + " + hc)
+    # the maternal 10p of HG03239: sites where the paternal 10p differs from the maternal 10p (minimap2 of the four windows), and the run of consecutive sites at which the maternal 10p carries the paternal 18p base
+    HST = D + "hg03239_10p_sites.tsv"; hs = A.tsv(HST); runs, cur = [], []
+    for r in hs:
+        if r["mat10p"] == r["pat18p"]: cur.append(r)
+        elif cur: runs.append(cur); cur = []
+    if cur: runs.append(cur)
+    tract = max(runs, key=len); s0, s1 = int(tract[0]["contig_pos"]), int(tract[-1]["contig_pos"])
+    fact("every site of the table is a difference between the maternal and the paternal 10p, and the tract is the only run of two or more such sites at which the maternal 10p carries the paternal 18p base", all(r["mat10p"] != r["pat10p"] for r in hs) and sum(len(r) >= 2 for r in runs) == 1, HST)
+    e10 = [r for r in ev if r["sample"] == "HG03239" and r["hap"] == "2" and r["arm"] == "chr10_parm"]; ne = int(e10[0]["n_sites"])
+    fact(f"the one Flagger event on the maternal 10p window of HG03239 holds the first {ne} of the {len(tract)} sites of the tract (donor {e10[0]['primary_donor']}), the other {len(tract) - ne} come after its end",
+         len(e10) == 1 and [int(x["window_offset"]) for x in tract if int(e10[0]["start"]) <= int(x["window_offset"]) < int(e10[0]["end"])] == [int(x["window_offset"]) for x in tract[:ne]] and ne < len(tract), HST + " + " + D + "sites.sig.flagger_events.tsv.xz")
+    need(P, f"The maternal 18p of HG01884 ends in {int(t38[0]['span']) / 1000:.0f} kb of 10p-type sequence, with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a {s1 - s0 + 1} bp tract of 18p-type sequence", D + "sites.sig.flagger_events.tsv.xz + " + HST)
+    need(L, f"The maternal 18p of HG01884 ends in {int(t38[0]['span']) / 1000:.0f} kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a {s1 - s0 + 1} bp tract of 18p-type sequence", D + "sites.sig.flagger_events.tsv.xz + " + HST)
     # minimap2 realignment of sampled events (paper_prep/_brainstorming/final33_realign, seed 20261127)
     RE = "paper_prep/_brainstorming/final33_realign/realign.events.tsv"; fl_ = {(r["target"], r["start"], r["end"]): r["flagger"] for r in ev}; rr = A.tsv(RE)
     sg = [r for r in rr if r["stratum"] != "nonsig"]; fact("every realigned significant event is in the Flagger event table", all((r["target"], r["start"], r["end"]) in fl_ for r in sg), RE)
