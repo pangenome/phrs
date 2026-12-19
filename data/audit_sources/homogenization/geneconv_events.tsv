@@ -1,0 +1,11 @@
+family_level	batches	cross_arm_fragments	significant_fragments_p_over_batches	converted_copies	events
+TUBB8_TUBB8B_f8192_arrays	22	222	26	2	2
+TUBB8_TUBB8B_f8192_units	22	56	26	2	2
+D4Z4_DUX4L_f8192_arrays	14	6	0	0	0
+D4Z4_DUX4L_f8192_units	14	683	255	5	5
+OR4F_f8192_arrays	21	116	0	0	0
+OR4F_f8192_units	21	116	0	0	0
+SEPTIN14_f8192_arrays	18	397	120	2	1
+SEPTIN14_f8192_units	18	403	120	2	1
+ACRO_P_REPEAT_f8192_arrays	17	1	1	0	0
+ACRO_P_REPEAT_f8192_units	17	68	29	3	3

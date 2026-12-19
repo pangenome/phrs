@@ -243,8 +243,14 @@ def run(A):
     evs = {f: gc_events(f, "arrays") for f in ("TUBB8", "SEPTIN14", "OR4F")}; nE = {f: len(v[0]) for f, v in evs.items()}
     fact("the units give the same events as the arrays in TUBB8, SEPTIN14 and OR4F", all(len(gc_events(f, "units")[0]) == nE[f] for f in nE), D + "gc_*")
     fact(f"TUBB8 has {evs['TUBB8'][1]} recurrent copies in {nE['TUBB8']} events and SEPTIN14 has {evs['SEPTIN14'][1]} recurrent copies in {nE['SEPTIN14']} event (the copies of two individuals with the same fragments and partner copies), the event rule of the Methods", evs["TUBB8"][1] == nE["TUBB8"] and evs["SEPTIN14"][1] > nE["SEPTIN14"], D + "gc_*")
-    sh = re.search(r"inside an Alu element shared with (\w+) and (\w+)", A.plain(P)).groups(); sep = [fr for b, fr in evs["SEPTIN14"][0]][0]; partners = {x.split("_")[0] for _, _, ps in sep for x in ps}
-    fact(f"the partner copies of the SEPTIN14 event are on {', '.join(sorted(partners))}, which include the {sh[0]} and {sh[1]} that the text names (the Alu element is not computed here)", set(sh) <= partners, D + "gc_rest.fragments.cross_arm.tsv")
+    sep = [fr for b, fr in evs["SEPTIN14"][0]][0]; partners = {x.split("_")[0] for _, _, ps in sep for x in ps}
+    SPN = D + "geneconv_event_spans.tsv"; spn = [r for r in A.tsv(SPN) if r["family_level"].startswith("SEPTIN14") and r["family_level"].endswith("_units")]
+    fact("the SEPTIN14 event spans of the two 2q copies hold the GENECONV partner arms, and no span lies inside one Alu", {r["partner_arm"] for r in spn} == partners and all(r["inside_one_alu"] == "0" for r in spn), SPN)
+    fact("every SEPTIN14 span contains AluSz or AluSq2 sequence and the two 2q copies have the same span lengths", all(int(r["alu_bp_in_span"]) > 0 and re.search(r"AluS[zq]", r["repeatmasker_overlaps(name:class:bp_in_span)"]) for r in spn) and sorted(int(r["length_bp"]) for r in spn if "HG02145" in r["copy"]) == sorted(int(r["length_bp"]) for r in spn if "HG02055" in r["copy"]), SPN)
+    lens = [int(r["length_bp"]) for r in spn]; u = max(int(r["contig_end"]) for r in spn if "HG02145" in r["copy"]) - min(int(r["contig_start"]) for r in spn if "HG02145" in r["copy"]) + 1
+    pa = sorted(partners, key=lambda a: (int(a[:-1]), a[-1])); pl = ", ".join(pa[:-1]) + " and " + pa[-1]
+    for d in (P, L): need(d, f"The SEPTIN14 event comprises fragments of {min(lens)} to {max(lens):,} bp, within {u / 1000:.1f} kb, that {W[len({r['copy'] for r in spn})]} copies on 2q share with copies on {pl}, and each fragment contains an AluSz or AluSq2 element", SPN + " + " + D + "septin14_repeatmasker_rows.tsv")
+
     nof = lambda n: "none" if n == 0 else W[n]
     need(P, f"detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(P, f"and {nof(nE['OR4F'])} in OR4F", D + "gc_*")
     need(L, f"GENECONV detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(L, f"and {nof(nE['OR4F'])} in OR4F.", D + "gc_*")
@@ -311,8 +317,40 @@ def run(A):
     e10 = [r for r in ev if r["sample"] == "HG03239" and r["hap"] == "2" and r["arm"] == "chr10_parm"]; ne = int(e10[0]["n_sites"])
     fact(f"the one Flagger event on the maternal 10p window of HG03239 holds the first {ne} of the {len(tract)} sites of the tract (donor {e10[0]['primary_donor']}), the other {len(tract) - ne} come after its end",
          len(e10) == 1 and [int(x["window_offset"]) for x in tract if int(e10[0]["start"]) <= int(x["window_offset"]) < int(e10[0]["end"])] == [int(x["window_offset"]) for x in tract[:ne]] and ne < len(tract), HST + " + " + D + "sites.sig.flagger_events.tsv.xz")
-    need(P, f"The maternal 18p of HG01884 ends in {int(t38[0]['span']) / 1000:.0f} kb of 10p-type sequence, with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a {s1 - s0 + 1} bp tract of 18p-type sequence", D + "sites.sig.flagger_events.tsv.xz + " + HST)
-    need(L, f"The maternal 18p of HG01884 ends in {int(t38[0]['span']) / 1000:.0f} kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a {s1 - s0 + 1} bp tract of 18p-type sequence", D + "sites.sig.flagger_events.tsv.xz + " + HST)
+    DG = D + "tubb8_hg01884_18p_diagnostic_sites.tsv"; dg = A.tsv(DG)
+    f18 = min(int(r["contig_pos"]) for r in dg if r["call"] == "18p-type"); l10 = max(int(r["contig_pos"]) for r in dg if r["call"] == "10p-type" and int(r["contig_pos"]) < f18)
+    fact("every diagnostic site up to the last 10p-type site is 10p-type and all but one site from the first 18p-type site on are 18p-type", all(r["call"] == "10p-type" for r in dg if int(r["contig_pos"]) <= l10) and sum(r["call"] != "18p-type" for r in dg if int(r["contig_pos"]) >= f18) == 1 and l10 < f18, DG)
+    tel = [int(l.split("\t")[2]) + 1 for l in A.raw(D + "tubb8_hg01884_18p_start_repeatmasker.tsv").splitlines() if l.split("\t")[3] == "(CCCTAA)n"]; assert len(tel) == 1; tel = tel[0]  # first base after the telomere repeat (RepeatMasker, no header)
+    JA = D + "tubb8_hg01884_junction_annotation.tsv"; ja = A.tsv(JA); mane = [r for r in ja if r["feature"] == "CDS" and "NM_001358689" in r["parent"]] or [r for r in ja if r["feature"] == "exon" and "NM_001358689" in r["parent"]]
+    last = min(mane, key=lambda r: int(r["start"])); fact("the junction interval lies in the last (telomere-side) coding exon of the MANE TUBB8B transcript on the minus strand", int(last["start"]) <= l10 and f18 <= int(last["end"]) and last["strand"] == "-", JA)
+    GS = D + "gc_tubb8.summary.tsv"; ak = {x.split(":")[0] for r in A.tsv(GS) if r["alignment"].startswith("TUBB8") for x in r["arms_kept"].split(";")}
+    fact("the TUBB8 copy alignments hold only 10p and 18p copies", ak == {"10p", "18p"}, GS)
+    AS = "scripts/conversion/proof_tubb8_align.sbatch"; mmv = A.grab(AS, r"against ALL [\d,]+ final flanks with minimap2 ([\d.]+)", str); nfl_ = sum(1 for _ in A.tsv("data/all-vs-all.1Mb.p95.id95.len.final33.tsv"))
+    fact("the alignment job reads the keep list of the final flanks and checks its length", f'-eq {nfl_}' in (A.ROOT / AS).read_text(), AS)
+    need(P, f"The TUBB8 alignment holds only 10p and 18p copies, so GENECONV can pair a 10p copy only with 18p copies, and we looked for the arms that carry a converted block by aligning it with minimap2 {A.lit(mmv, A.EXEMPT[1])} to all {nfl_:,} flanks", GS + " + " + AS)
+    TS = D + "tubb8_hg03239_tract_sites.tsv"; ts = A.tsv(TS); TA = D + "tubb8_hg03239_tract_arm_summary.tsv"; ta = {r["arm"]: r for r in A.tsv(TA)}
+    blk = sorted({int(r["contig_pos"]) for r in ts})[:8]; o10 = [r for r in ts if r["arm"] == "10p" and int(r["contig_pos"]) in blk]
+    fact("the 9th site is common among 10p flanks, so the block is the first eight sites", any(r["arm"] == "10p" and int(r["contig_pos"]) == sorted({int(x["contig_pos"]) for x in ts})[8] and float(r["fraction"]) > 0.5 for r in ts), TS)
+    TX = D + "tubb8_hg03239_tract_annotation.tsv"; ex1 = [r for r in A.tsv(TX) if r["feature"] == "exon" and "NM_177987" in r["parent"]]; ex1 = max(ex1, key=lambda r: int(r["end"]))
+    fact("the eight-site block lies in the first exon of the MANE TUBB8 transcript (minus strand, highest coordinates)", int(ex1["start"]) <= blk[0] and blk[-1] <= int(ex1["end"]) and ex1["strand"] == "-", TX)
+    c = lambda a: (int(ta[a]["carry_sites_1_to_8"]), int(ta[a]["flanks_with_copy_over_all_9_sites"]))
+    fact("no other 10p flank carries the eight-site block and every 10p flank covers it", c("10p")[0] == 0 and c("10p")[1] == int(ta["10p"]["flanks_scanned"]), TA)
+    blk_txt = f"a {blk[-1] - blk[0] + 1} bp block of {W[len(blk)]} variants that none of the other {c('10p')[1]} 10p flanks carries, whereas {c('16q')[0]} of the {c('16q')[1]} 16q flanks, {c('4q')[0]} of the {c('4q')[1]} 4q flanks and {c('18p')[0]} of the {c('18p')[1]} 18p flanks that cover the block carry it, so we cannot name the donor arm"
+    RH, RJ = D + "read_sites_hg03239_tract.tsv", D + "read_sites_hg01884_junction.tsv"
+    rh = [r for r in A.tsv(RH) if r["platform"] in ("hifi", "ont")]; rj = [r for r in A.tsv(RJ) if r["platform"] in ("hifi", "ont")]
+    hh = [r for r in rh if r["platform"] == "hifi"]; hj = [r for r in rj if r["platform"] == "hifi"]
+    fact("every HiFi read across the HG03239 block carries all nine tract alleles and every HiFi read across the HG01884 junction is 10p-type on the telomere side and 18p-type on the other", all(r["n_tract_allele"] == "9" for r in hh) and all(r["left_18p"] == "0" and r["right_10p"] == "0" and int(r["left_10p"]) > 0 and int(r["right_18p"]) > 0 for r in hj) and len(hh) == len(hj), RH + " + " + RJ)
+    oh = [r for r in rh if r["platform"] == "ont"]; oj = [r for r in rj if r["platform"] == "ont"]
+    fact("most ONT reads show the same pattern", sum(r["n_tract_allele"] == "9" for r in oh) > len(oh) / 2 and sum(int(r["left_10p"]) for r in oj) > 10 * sum(int(r["left_18p"]) for r in oj) and sum(int(r["right_18p"]) for r in oj) > 10 * sum(int(r["right_10p"]) for r in oj), RH + " + " + RJ)
+    KS, KC = D + "kmers_count_hg01884_specific.tsv", D + "kmers_cooccur_hg03239_tract.tsv"; ks = {r["reads"].split("/")[1].split(".")[0]: r for r in A.tsv(KS)}; kc = {r["reads"].split("/")[1].split(".")[0]: r for r in A.tsv(KC)}
+    TRIO = {"HG01884": ("HG01956", "HG01885"), "HG03239": ("HG03238", "HG03237")}  # child: (mother, father), 1000 Genomes pedigree file
+    fact("the child and the mother carry the segment-specific sequence and the father does not, in both trios", all(int(ks[x]["kmers_seen"]) > 0 for x in ("HG01884", "HG01956")) and int(ks["HG01885"]["kmers_seen"]) == 0 and all(int(kc[x]["fragments_with_a_and_b"]) > 0 for x in ("HG03239", "HG03238")) and int(kc["HG03237"]["fragments_with_a_and_b"]) == 0, KS + " + " + KC)
+    for d in (P, L):
+        need(d, f"In HG01884 the maternal 18p carries 10p-type sequence from its telomere to contig position {l10:,} ({(l10 - tel + 1) / 1000:.0f} kb) and 18p-type sequence from position {f18:,}, so the junction lies in the last coding exon of TUBB8B", DG + " + " + JA)
+        need(d, f"In HG03239 the maternal 10p carries, in the first exon of TUBB8, {blk_txt}", TS + " + " + TA + " + " + TX)
+    need(P, f"In each individual all {len(hh)} PacBio high-fidelity (HiFi) reads across the segment carry it", RH + " + " + RJ); need(L, f"In each individual all {len(hh)} PacBio high-fidelity (HiFi) reads across the segment carry it, and ONT reads show the same pattern", RH + " + " + RJ)
+    need(L, f"(HG01884: {ks['HG01956']['kmers_seen']} of {ks['HG01956']['n_specific_kmers']} specific {k}-mers in the mother, {ks['HG01885']['kmers_seen']} in the father, HG03239: {kc['HG03238']['fragments_with_a_and_b']} read pairs joining the block to its flank in the mother, {kc['HG03237']['fragments_with_a_and_b']} in the father)", KS + " + " + KC)
+
     # minimap2 realignment of sampled events (paper_prep/_brainstorming/final33_realign, seed 20261127)
     RE = "paper_prep/_brainstorming/final33_realign/realign.events.tsv"; fl_ = {(r["target"], r["start"], r["end"]): r["flagger"] for r in ev}; rr = A.tsv(RE)
     sg = [r for r in rr if r["stratum"] != "nonsig"]; fact("every realigned significant event is in the Flagger event table", all((r["target"], r["start"], r["end"]) in fl_ for r in sg), RE)

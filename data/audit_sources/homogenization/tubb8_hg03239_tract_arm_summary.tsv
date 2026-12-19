@@ -1,0 +1,9 @@
+arm	flanks_scanned	flanks_with_copy_over_all_9_sites	carry_9_of_9_tract_alleles	carry_8	carry_7	carry_6_or_fewer	carry_9_of_9_pat10p_alleles	carry_sites_1_to_8	carry_sites_1_to_6	haps_with_9_of_9	median_diff_tract	median_diff_left_472bp	median_diff_right_472bp	median_exact_run_of_9_of_9	max_exact_run	median_ident_9_of_9
+9q	450	450	0	1	84	365	0	0	0	0	NA	NA	NA	NA	NA	NA
+16q	449	449	355	90	4	0	0	437	437	355	5	24	29	0	0	0.9418
+10p	441	441	0	0	0	441	135	0	0	0	NA	NA	NA	NA	NA	NA
+18p	446	438	100	36	0	302	0	100	100	100	6.0	22.0	37.0	0.0	0	0.9259
+4q	354	353	106	16	227	4	0	106	106	106	6.0	21.0	30.0	0.0	0	0.6413
+16p	439	127	9	51	67	0	0	9	9	9	6	22	29	0	0	0.8879
+3q	435	75	0	0	0	75	0	0	0	0	NA	NA	NA	NA	NA	NA
+13q	449	2	2	0	0	0	0	2	2	2	6.0	21.0	37.0	0.0	0	0.926

@@ -1,0 +1,4 @@
+reads	n_reads	n_specific_kmers	kmers_seen	kmer_occurrences
+g1k/HG03239.sub.bam	365301	55	55	2470
+g1k/HG03238.sub.bam	367981	55	55	1169
+g1k/HG03237.sub.bam	417067	55	55	1321

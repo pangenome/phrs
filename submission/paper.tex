@@ -432,12 +432,16 @@ than copies at the same end.
 
 Last, we searched for gene conversion directly, as segments of one end that carry the sequence of
 another. On the copy alignments of the duplicon families, GENECONV \cite{Sawyer1989} detects two
-events among TUBB8 copies, one in SEPTIN14, inside an Alu element shared with 1p and 7p, and none
-in OR4F. Both TUBB8
-events are supported by PacBio high-fidelity (HiFi) and Oxford Nanopore Technologies (ONT) reads and are inherited. The maternal 18p of HG01884 ends in
-38\,kb of 10p-type sequence, with the junction inside TUBB8B, and the maternal 10p of HG03239 carries
-a 184\,bp tract of 18p-type sequence, and in both families the 1000 Genomes reads place the segment
-in the mother (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 36,637
+events among TUBB8 copies, one in SEPTIN14 and none in OR4F. The SEPTIN14 event comprises fragments of
+426 to 1,209\,bp, within 1.5\,kb, that two copies on 2q share with copies on 1p, 3q, 7p and 9q, and
+each fragment contains an AluSz or AluSq2 element. In HG01884 the maternal 18p carries 10p-type sequence from its telomere to contig
+position 42,937 (38\,kb) and 18p-type sequence from position 43,069, so the junction lies in the last
+coding exon of TUBB8B. In HG03239 the maternal 10p carries, in the first exon of TUBB8, a 60\,bp block
+of eight variants that none of the other 441 10p flanks carries, whereas 437 of the 449 16q flanks, 106
+of the 353 4q flanks and 100 of the 438 18p flanks that cover the block carry it, so we cannot name the
+donor arm. In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment carry it,
+Oxford Nanopore Technologies (ONT) reads show the same pattern, and in both families the 1000 Genomes
+reads of the mother carry sequence specific to the segment and those of the father do not (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 36,637
 tracts, at 1,681 distinct positions, in which a haplotype is closer to another end than to its own
 arm, and 97\% of them are shared between individuals. They cover 12.2\% of the scored sequence in the acrocentric short arms, 6.9\% in C3, 5.2\% in C8
 and 3.4\% in C11, and 0.07\% in C2, whose TUBB8 copies keep to their own ends. All 30 tracts we sampled are supported by HiFi reads, and 98.5\% of tracts
@@ -1014,7 +1018,8 @@ removing copies with less than 90\% of columns or more than 2\% divergence from
 the consensus of their own arm. We counted a copy as converted when it appeared in at least three
 fragments between arms with simulated $p < 0.05$ divided by the number of batches, and we counted converted copies of one batch that carry the same fragments with the same partner copies as one event. The consensus
 sequences of the 4q and 10q D4Z4 units are indistinguishable, so conversion between them cannot be
-assigned this way. We checked
+assigned this way. The TUBB8 alignment holds only 10p and 18p copies, so GENECONV can pair a 10p copy only with 18p copies, and we
+looked for the arms that carry a converted block by aligning it with minimap2 2.30 to all 18,794 flanks. We checked
 candidates with the HPRC HiFi and ONT read alignments to the same assemblies and traced them in the
 1000 Genomes high-coverage reads of the parents with canonical 31-mers specific to the converted
 segment and with read pairs joining the segment to its flanks. For the genome-wide scan, each window's

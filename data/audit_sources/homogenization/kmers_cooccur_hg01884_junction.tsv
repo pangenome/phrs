@@ -1,0 +1,4 @@
+reads	n_reads	fragments_with_a	fragments_with_b	fragments_with_a_and_b
+g1k/HG01884.sub.bam	450571	270	207	22
+g1k/HG01956.sub.bam	399887	282	199	33
+g1k/HG01885.sub.bam	413071	168	163	6

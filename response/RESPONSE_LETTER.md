@@ -101,10 +101,12 @@ No end forms its own clade in D4Z4, CIC, FAM138, OR4G, AGGF1, CLUH and WASHC1.
 A tree cannot date an exchange, but interleaved copies show that some copies at different ends share a more recent ancestor than copies at the same end.
 
 *Gene conversion.*
-On the copy alignments of the duplicon families, GENECONV detects two events among TUBB8 copies, one in SEPTIN14 (inside an Alu element shared with 1p and 7p) and none in OR4F.
-PacBio high-fidelity (HiFi) and ONT reads support both TUBB8 events, and the children inherited them.
-The maternal 18p of HG01884 ends in 38 kb of 10p-type sequence with the junction inside TUBB8B, and the maternal 10p of HG03239 carries a 184 bp tract of 18p-type sequence.
-In both families the 1000 Genomes reads place the segment in the mother.
+On the copy alignments of the duplicon families, GENECONV detects two events among TUBB8 copies, one in SEPTIN14 and none in OR4F.
+The SEPTIN14 event comprises fragments of 426 to 1,209 bp, within 1.5 kb, that two copies on 2q share with copies on 1p, 3q, 7p and 9q, and each fragment contains an AluSz or AluSq2 element.
+In HG01884 the maternal 18p carries 10p-type sequence from its telomere to contig position 42,937 (38 kb) and 18p-type sequence from position 43,069, so the junction lies in the last coding exon of TUBB8B.
+In HG03239 the maternal 10p carries, in the first exon of TUBB8, a 60 bp block of eight variants that none of the other 441 10p flanks carries, whereas 437 of the 449 16q flanks, 106 of the 353 4q flanks and 100 of the 438 18p flanks that cover the block carry it, so we cannot name the donor arm.
+In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment carry it, and ONT reads show the same pattern.
+In both families the 1000 Genomes reads of the mother carry sequence specific to the segment and those of the father do not (HG01884: 48 of 48 specific 31-mers in the mother, 0 in the father, HG03239: 28 read pairs joining the block to its flank in the mother, 0 in the father).
 A scan of all windows in 2 kb bins finds 36,637 tracts at 1,681 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
 They cover 6.9% of the scored sequence in C3, 5.2% in C8, 3.4% in C11, 0.07% in C2 and 12.2% in the acrocentric short arms.
 HiFi reads support all 30 tracts we sampled (20 in one individual and 10 shared, final PHR set), and 98.5% of tracts avoid regions that assembly quality control flags.

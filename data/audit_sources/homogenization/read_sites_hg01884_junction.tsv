@@ -1,0 +1,49 @@
+platform	read	mapq	ref_start	ref_end	strand	left_10p	left_18p	left_other	left_gap	right_10p	right_18p	right_other	right_gap
+hifi	m84046_230707_192442_s1/94308985/ccs	60	23879	47909	+	17	0	0	0	0	104	0	1
+hifi	m54329U_210713_205453/124977778/ccs	60	27031	47703	+	17	0	0	0	0	105	0	0
+hifi	m54329U_210716_214728/79693461/ccs	60	27225	47017	+	17	0	0	0	0	105	0	0
+hifi	m84046_230707_192442_s1/227018772/ccs	60	27572	43421	+	17	0	0	0	0	11	0	94
+hifi	m84046_230701_003325_s1/250284031/ccs	60	28118	48387	-	17	0	0	0	0	105	0	0
+hifi	m54329U_210716_214728/8782713/ccs	60	28365	48459	+	17	0	0	0	0	105	0	0
+hifi	m54329U_210713_205453/93586930/ccs	60	29666	46932	-	17	0	0	0	0	105	0	0
+hifi	m84046_230718_230843_s2/71369432/ccs	60	31210	45942	-	17	0	0	0	0	100	0	5
+hifi	m84046_230712_231732_s2/261555201/ccs	60	32128	48986	-	17	0	0	0	0	105	0	0
+hifi	m54329U_210713_205453/143329519/ccs	60	32170	51686	+	17	0	0	0	0	105	0	0
+hifi	m54329U_210713_205453/102237001/ccs	60	32659	48808	-	17	0	0	0	0	104	0	1
+hifi	m54329U_210718_084331/4785919/ccs	60	33379	46213	-	17	0	0	0	0	105	0	0
+hifi	m84046_230701_003325_s1/146870459/ccs	60	35385	55901	-	17	0	0	0	0	105	0	0
+hifi	m84046_230718_230843_s2/5640230/ccs	60	35884	54076	-	17	0	0	0	0	105	0	0
+hifi	m84046_230701_003325_s1/172756307/ccs	60	36525	53998	-	17	0	0	0	0	105	0	0
+hifi	m54329U_210716_214728/26282795/ccs	60	38235	58120	-	17	0	0	0	0	105	0	0
+hifi	m84046_230718_230843_s2/58593122/ccs	60	39087	54806	-	17	0	0	0	0	105	0	0
+hifi	m54329U_210716_214728/95355083/ccs	60	40403	59048	-	17	0	0	0	0	105	0	0
+hifi	m54329U_210718_084331/25691831/ccs	60	40501	56825	-	16	0	0	1	0	105	0	0
+hifi	m84046_230701_003325_s1/198118490/ccs	60	40885	55492	-	16	0	0	1	0	105	0	0
+hifi	m54329U_210713_205453/18023960/ccs	31	42519	64175	-	7	0	0	10	0	105	0	0
+hifi	m54329U_210716_214728/46203684/ccs	30	42546	61668	-	7	0	0	10	0	105	0	0
+hifi	m54329U_210718_084331/51053699/ccs	34	42622	60502	+	5	0	0	12	0	105	0	0
+ont	eee76b0e-9412-49b0-8ba2-7719a4e70e7b	60	1	51381	-	17	0	0	0	1	102	1	1
+ont	2f7f00f5-cf8a-4a9a-a097-eca5bb93ea8d	60	1	171078	-	17	0	0	0	1	100	0	4
+ont	909cf5d3-2a65-4794-a2b6-881b55a306fb	60	16	43798	-	17	0	0	0	0	28	0	77
+ont	9516fb59-2d2e-40e4-9fbb-859b579ef3b3	60	16	108502	-	17	0	0	0	0	102	0	3
+ont	f992d8d5-fc74-4f5a-ba25-a9a50f33c436	60	85	87624	-	17	0	0	0	2	100	1	2
+ont	a2df8855-cd3a-4163-9bbc-675bf732d444	60	185	49764	-	17	0	0	0	0	104	1	0
+ont	fd2a4423-b517-422d-94ce-0262806eea29	1	816	83069	-	2	14	0	1	0	99	1	5
+ont	16994c52-1412-43af-82fe-2bd33b96b554	60	1199	57042	-	16	1	0	0	1	101	2	1
+ont	c6273a41-a13f-48d2-8d00-a92ce81d1bbf	46	4018	136037	-	14	2	0	1	0	101	0	4
+ont	a2fe77c8-cca1-4141-8f9b-990bcd74fb90	60	4074	43526	-	17	0	0	0	0	14	0	91
+ont	eecb7dd8-19cb-4468-a899-c38479b9617f	45	4312	107475	-	17	0	0	0	1	99	3	2
+ont	0b7437c4-80ba-48de-98c7-50d8bd66ca47	60	4495	63536	-	17	0	0	0	3	95	2	5
+ont	c423284d-f0cf-48d0-b156-068315acc3fe	60	4659	83726	+	17	0	0	0	2	101	2	0
+ont	b64dc143-8181-41f1-9bf6-303f44619a26	33	4752	52546	-	17	0	0	0	7	92	1	5
+ont	10fde9a5-a62c-4309-b1b3-385ff7b46d65	60	8462	59796	-	15	1	0	1	5	92	3	5
+ont	b4b68b1b-4842-4663-a747-4823822211f5	51	11655	73944	-	14	2	1	0	3	97	3	2
+ont	5b69ba18-d500-4570-8ce1-0fbd9e031702	60	19457	146980	+	17	0	0	0	0	102	2	1
+ont	4743b0ec-d4b9-4830-a9d8-c5c0585dce24	60	27209	57667	-	16	0	0	1	0	102	0	3
+ont	b2911fd9-dc0b-4df3-a2ad-a0a2ca00d352	13	38303	102685	-	16	0	0	1	1	99	3	2
+ont	3c3f9f6d-f1fa-4fbb-a77d-68b5f5c5b4ca	60	38641	52995	-	16	1	0	0	1	99	2	3
+# summary
+# hifi MAPQ>=0: reads spanning 42,937 and 43,069 23; of them with all left-of-junction diagnostic bases 10p-type (no 18p-type) 23 and all right-of-junction diagnostic bases 18p-type (no 10p-type) 23; left 10p-type bases 357, left 18p-type 0, right 10p-type 0, right 18p-type 2314; of the reads that also span 5 kb on each side: 8 reads, 8 all left 10p-type, 8 all right 18p-type
+# hifi MAPQ>=20: reads spanning 42,937 and 43,069 23; of them with all left-of-junction diagnostic bases 10p-type (no 18p-type) 23 and all right-of-junction diagnostic bases 18p-type (no 10p-type) 23; left 10p-type bases 357, left 18p-type 0, right 10p-type 0, right 18p-type 2314; of the reads that also span 5 kb on each side: 8 reads, 8 all left 10p-type, 8 all right 18p-type
+# ont MAPQ>=0: reads spanning 42,937 and 43,069 20; of them with all left-of-junction diagnostic bases 10p-type (no 18p-type) 14 and all right-of-junction diagnostic bases 18p-type (no 10p-type) 8; left 10p-type bases 313, left 18p-type 21, right 10p-type 28, right 18p-type 1829; of the reads that also span 5 kb on each side: 16 reads, 11 all left 10p-type, 6 all right 18p-type
+# ont MAPQ>=20: reads spanning 42,937 and 43,069 18; of them with all left-of-junction diagnostic bases 10p-type (no 18p-type) 13 and all right-of-junction diagnostic bases 18p-type (no 10p-type) 7; left 10p-type bases 295, left 18p-type 7, right 10p-type 27, right 18p-type 1631; of the reads that also span 5 kb on each side: 15 reads, 11 all left 10p-type, 5 all right 18p-type

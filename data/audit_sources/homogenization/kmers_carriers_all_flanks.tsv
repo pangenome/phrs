@@ -1,0 +1,10 @@
+set	arm	flanks_scanned	carrying_all_kmers	carrying_at_least_half	carrying_at_least_one	source_flank_in_arm
+A	16q	449	425	435	449	0
+A	18p	446	98	136	438	0
+A	4q	354	102	116	163	0
+A	16p	439	9	60	127	0
+A	13q	449	2	2	2	0
+A	9q	450	0	1	85	0
+A	10p	441	0	0	0	1
+spec	18p	445	0	0	0	1
+spec	9q	450	0	0	1	0

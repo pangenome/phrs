@@ -1,0 +1,7 @@
+contig	feature	start	end	strand	id	parent	gene_name	product_or_tag
+HG03239#2#CM088765.1	gene	49697	79848	-	TUBB8		TUBB8	
+HG03239#2#CM088765.1	transcript	50130	52538	-	NM_177987.3	TUBB8	TUBB8	MANE Select tubulin beta 8 class VIII%2C transcript variant 1
+HG03239#2#CM088765.1	exon	52424	52538	-	exon_1076328	NM_177987.3	TUBB8	MANE Select tubulin beta 8 class VIII%2C transcript variant 1
+HG03239#2#CM088765.1	CDS	52424	52480	-	CDS_862165	NM_177987.3	TUBB8	MANE Select tubulin beta-8 chain isoform 1
+HG03239#2#CM088765.1	transcript	50134	79848	-	NM_001389618.1	TUBB8	TUBB8	tubulin beta 8 class VIII%2C transcript variant 2
+HG03239#2#CM088765.1	transcript	50134	77465	-	NM_001389619.1	TUBB8	TUBB8	tubulin beta 8 class VIII%2C transcript variant 3
