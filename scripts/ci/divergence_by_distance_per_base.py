@@ -15,6 +15,10 @@ For every target flank and every other flank (a pair), in each distance bin from
   offset        per record, |query distance from its telomere - target distance from its telomere| at the first aligned
                 base in the bin (a record placed on another copy of a tandem array is shifted by the copy length)
 Rows are split by the share of the target bin annotated as satellite (tandem) in the repeat mask: <5%, 5-50%, >=50%.
+Second output OUT.pairs.tsv: for every haplotype pair (target flank, query flank) the matches and mismatches of its records with
+offset below 2 kb, summed in the zones 0-2, 2-6, 6-10, 10-30, 30-50, 50-200 and 200-500 kb and added up by class, target arm,
+query arm and the pair's own interior divergence (30-500 kb: below 0.5%, 0.5-1, 1-2, 2-3, 3% or more, or no_interior when
+the pair has fewer than 1,000 such bases there), so the tip of a pair can be compared with the interior of the same pair.
 Records with fewer than 1,000 aligned bases are skipped, as in telomere_end_ratio_curves.py.
 """
 import argparse, bisect, glob, gzip, os, re, sys, time
@@ -26,6 +30,10 @@ CIGAR_RE = re.compile(r"(\d+)([=XIDM])")
 CG_TAG = re.compile(r"cg:Z:([^\t\n]+)")
 BINS = [(i, i + 2000) for i in range(0, 50000, 2000)] + [(50000, 75000), (75000, 100000), (100000, 150000), (150000, 200000), (200000, 500000)]  # the whole 500 kb flank
 STARTS = [lo for lo, hi in BINS]
+ZONES = ((0, 2), (2, 6), (6, 10), (10, 30), (30, 50), (50, 200), (200, 500))  # kb, for the per-pair table
+ZONE_OF = [next(i for i, (lo, hi) in enumerate(ZONES) if lo * 1000 <= s < hi * 1000) for s in STARTS]
+INTERIOR = (4, 5, 6)  # zones from 30 kb inward: the pair's own interior
+INT_CLASS = ("int<0.5%", "int0.5-1%", "int1-2%", "int2-3%", "int>=3%")
 OFF = (50, 500, 2000)  # offset classes: <50, 50-499, 500-1999, >=2000 bp
 SAT = {}
 
@@ -55,7 +63,8 @@ def load_mask(path, keep):
 
 def process(path):
     out = defaultdict(lambda: [0] * 22)  # pairs, covered, ambiguous, m, x, ins, del, records, minus, off0..off3, pairs_div>1%
-    pair = defaultdict(lambda: defaultdict(lambda: [[], 0, 0]))  # query -> bin -> [intervals, m, x]
+    pair = defaultdict(lambda: defaultdict(lambda: [[], 0, 0, 0, 0]))  # query -> bin -> [intervals, m, x, m and x of records with offset < 2 kb]
+    pz = defaultdict(lambda: [0] * (2 * len(ZONES) + 1))  # (class, arm, query arm, interior class) -> pairs, then m and x per zone
     tname = None; nrec = nused = 0
     with gzip.open(path, "rt") as fh:
         for line in fh:
@@ -76,7 +85,7 @@ def process(path):
             if mc is None: raise SystemExit(f"FATAL: no cg tag in {path}")
             ops = CIGAR_RE.findall(mc.group(1))
             if sum(int(n) for n, op in ops if op in "=XM") < 1000: continue
-            nused += 1; tname = tn; arm = mt.group(4) + ("_p" if p else "_q"); qarm = mt_arm(qn)
+            nused += 1; tname = tn; arm = mt.group(4) + ("_p" if p else "_q"); qarm = mt_arm(qn); qp = mq.group(5) == "parm"
             t, q = ts, (qs if strand == "+" else qe)
             acc = {}  # bin -> [m, x, ins, del, tmin, tmax, offset]
             for n, op in ops:
@@ -98,7 +107,7 @@ def process(path):
                     if b >= 0:
                         a = acc.get(b)
                         if a is None:
-                            dq = (q if strand == "+" else qlen - q) if p else (qlen - q if strand == "+" else q)
+                            dq = q if qp else qlen - q  # the query's own telomere: position 0 on a p arm, the end on a q arm
                             a = acc[b] = [0, 0, 0, 0, t, t, abs(dq - (t if p else tlen - t))]
                         if op == "D": a[3] += step
                         elif op == "X": a[1] += step
@@ -111,8 +120,16 @@ def process(path):
                 o = out[k]; o[3] += a[0]; o[4] += a[1]; o[5] += a[2]; o[6] += a[3]; o[7] += 1; o[8] += strand == "-"
                 c = sum(a[6] >= x for x in OFF); o[9 + c] += 1; o[14 + 2 * c] += a[0]; o[15 + 2 * c] += a[1]
                 pr = pair[(cls, qn)][b]; pr[0].append((a[4], a[5])); pr[1] += a[0]; pr[2] += a[1]
+                if c < 3: pr[3] += a[0]; pr[4] += a[1]
     for (cls, qn), bins in pair.items():
-        for b, (iv, m, x) in bins.items():
+        z = [0] * (2 * len(ZONES))
+        for b, v in bins.items():
+            z[2 * ZONE_OF[b]] += v[3]; z[2 * ZONE_OF[b] + 1] += v[4]
+        im, ix = sum(z[2 * i] for i in INTERIOR), sum(z[2 * i + 1] for i in INTERIOR)
+        ic = "no_interior" if im + ix < 1000 else INT_CLASS[sum(100 * ix / (im + ix) >= t for t in (0.5, 1, 2, 3))]
+        o = pz[(cls, mt_arm(tname), mt_arm(qn), ic)]; o[0] += 1
+        for i, v in enumerate(z): o[i + 1] += v
+        for b, (iv, m, x, _, _) in bins.items():
             k = (cls, mt_arm(tname), mt_arm(qn), b, satclass(SAT.get(tname, (0,) * len(BINS))[b] / (BINS[b][1] - BINS[b][0]))); o = out[k]
             iv.sort(); cov = amb = 0; end = -1
             for s, e in iv:
@@ -120,7 +137,7 @@ def process(path):
                 else: amb += min(e, end) - s; cov += max(0, e - end)
                 end = max(end, e)
             o[0] += 1; o[1] += cov; o[2] += amb; o[13] += (m + x > 0 and x / (m + x) > 0.01)
-    return dict(out), nrec, nused
+    return dict(out), nrec, nused, dict(pz)
 
 
 def mt_arm(name):
@@ -139,10 +156,13 @@ def main():
     global SAT
     SAT, nrows = load_mask(a.mask, keep)
     log(f"inputs: {len(files)} PAFs in {a.pafdir}, keep {len(keep)} flanks ({a.keep}), mask {a.mask}: {nrows} satellite rows on {len(SAT)} flanks, bins {BINS}, workers {a.workers}")
-    tot = defaultdict(lambda: [0] * 22); nrec = nused = 0
+    tot = defaultdict(lambda: [0] * 22); ptot = defaultdict(lambda: [0] * (2 * len(ZONES) + 1)); nrec = nused = 0
     with Pool(a.workers) as pool:
-        for i, (part, r, u) in enumerate(pool.imap_unordered(process, files, chunksize=4), 1):
+        for i, (part, r, u, pzp) in enumerate(pool.imap_unordered(process, files, chunksize=4), 1):
             nrec += r; nused += u
+            for k, v in pzp.items():
+                o = ptot[k]
+                for j, x in enumerate(v): o[j] += x
             for k, v in part.items():
                 o = tot[k]
                 for j, x in enumerate(v): o[j] += x
@@ -161,7 +181,10 @@ def main():
             ml, xl = v[14] + v[16] + v[18], v[15] + v[17] + v[19]
             dl = 100 * xl / (ml + xl) if ml + xl else float("nan"); dg = 100 * v[21] / (v[20] + v[21]) if v[20] + v[21] else float("nan")
             f.write(f"{cls}\t{arm}\t{qa}\t{BINS[b][0] // 1000}-{BINS[b][1] // 1000}\t{sc}\t" + "\t".join(map(str, v)) + f"\t{div:.4f}\t{amb:.4f}\t{dl:.4f}\t{dg:.4f}\n")
-    log(f"written {a.out}: {len(agg)} rows, {int(time.time() - t0)} s")
+    with open(a.out[:-4] + ".pairs.tsv" if a.out.endswith(".tsv") else a.out + ".pairs.tsv", "w") as f:
+        f.write("class\tarm\tquery_arm\tinterior_class\tpairs\t" + "\t".join(f"{k}_{lo}_{hi}kb" for lo, hi in ZONES for k in ("match", "mismatch")) + "\n")
+        for k, v in sorted(ptot.items()): f.write("\t".join(k) + "\t" + "\t".join(map(str, v)) + "\n")
+    log(f"written {a.out}: {len(agg)} rows, and the per-pair table: {len(ptot)} rows, {int(time.time() - t0)} s")
 
 
 if __name__ == "__main__":
