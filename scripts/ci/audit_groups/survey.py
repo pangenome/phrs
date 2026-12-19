@@ -251,7 +251,7 @@ def run(A):
     need(G, [P], f"reached by at least {hmin} haplotypes ({rnd(100 * hmin / NS)}%), and asked what share of the {nsh} shared windows lies within {endmb:g} Mb of a chromosome end ({nshe}, {rnd(100 * fsh, 1)}%, against {nend} of {comma(nw)} windows, {rnd(100 * fend, 1)}%)", SD)
     need(G, [P], f"We left out the last window of {' and '.join(sorted(set(re.findall(r'(chr\d+):', sd)), key=lambda c: int(c[3:])))}, shorter than {tl // 1000} kb, which the survey cannot query with a {tl // 1000} kb minimum transitive length", SD)
     ed = lambda i: f"{min(edges[i], 1):g}"
-    need(G, [P], f"we permuted the shared label {comma(nperm)} times among windows of the same inter-chromosomal segmental-duplication density class (CHM13v2.0 duplication annotation, partner on another chromosome; covered fraction below {ed(1)}, {ed(1)}-{ed(2)}, {ed(2)}-{ed(3)}, {ed(3)}-{ed(4)}, {ed(4)}-{ed(5)} and {ed(5)}-{ed(6)})", SD)
+    need(G, [P], f"we permuted the shared label {comma(nperm)} times among windows of the same inter-chromosomal segmental-duplication density class (CHM13v2.0 duplication annotation, partner on another chromosome, with covered fraction below {ed(1)}, {ed(1)}-{ed(2)}, {ed(2)}-{ed(3)}, {ed(3)}-{ed(4)}, {ed(4)}-{ed(5)} and {ed(5)}-{ed(6)})", SD)
     need(G, [P], f"The expected share at the ends is {rnd(100 * float(e1), 1)}% ({lvl}% interval {rnd(100 * float(lo1), 1)}-{rnd(100 * float(hi1), 1)}%), and with classes of any duplication it is {rnd(100 * float(e2), 1)}%", SD)
     need(G, [P], f"reached by at least {hmin} haplotypes in each {width // 1000} kb window over the {span:g} Mb next to the telomere", CC)
     need(G, [P], f"for q ends we queried {qper[chroms[0]]} extra windows per chromosome", SURVQ)

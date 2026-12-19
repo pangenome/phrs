@@ -156,7 +156,7 @@ chromosomes, and called a PHR from the telomere inward to the last 5\,kb window 
 five alignments from each of at least two chromosomes, which may include its own, at $\geq 95\%$ identity, bridging up to three windows that did not (Methods).
 Walking inward from each telomere until inter-chromosomal similarity disappears, which happens
 within the 500 kb flank for 14,531 of the 15,641 PHRs,
-we found that PHRs span tens to hundreds of kilobases (all 15,641 PHRs, median 105 kb, mean 145 kb;
+we found that PHRs span tens to hundreds of kilobases (all 15,641 PHRs, median 105 kb, mean 145 kb,
 Fig.~\ref{fig:fig1}b). The other 1,110 PHRs reach the end of the flank, 718 on the acrocentric
 short arms, 388 on Xp and Yp and 4 on other ends, so their length is a lower bound.
 On 5\,Mb flanks the acrocentric short-arm PHRs reach a median of 4.2\,Mb, 480 of 718 up to the end of the flank, and the Xp and Yp PHRs end at a median of 2.44\,Mb, the PAR1 boundary (Methods).
@@ -299,11 +299,11 @@ or whether they were amplified in place cannot be decided from presence alone.
 Duplications are more often stratified between human populations than deletions \cite{cnv_sudmant2015global}.
 If the exchange compartment were a distinct population-genetic entity, cross-arm sequence
 sharing should show population differentiation unlike the rest of the genome. It does not.
-Hudson fixation index ($F_{ST}$) between African (AFR) and each non-African superpopulation (admixed American, AMR; East Asian, EAS; European, EUR; South Asian, SAS) computed on the frequency of a cross-arm label of each PHR sequence (Methods) in the
+Hudson fixation index ($F_{ST}$) between African (AFR) and each non-African superpopulation, admixed American (AMR), East Asian (EAS), European (EUR) or South Asian (SAS), computed on the frequency of a cross-arm label of each PHR sequence (Methods) in the
 community-restricted arms gives 0.14--0.17 (block-jackknife 95\% confidence interval, CI, $-0.12$ to $+0.40$ across five
 arm/community blocks), against genome-wide values of 0.11--0.15 that we computed with the same
 estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals (ratios
-1.14--1.52; AFR--EAS +0.172 versus +0.148; AFR--EUR +0.140 versus +0.124). Within non-Africa the
+1.14--1.52, with AFR--EAS +0.172 versus +0.148 and AFR--EUR +0.140 versus +0.124). Within non-Africa the
 values are $+0.01$ to $+0.03$, against 0.03--0.10 genome-wide. We chose the five blocks by a test of the same label against superpopulation, so these values can overstate differentiation but not hide it. Subtelomeric sharing therefore carries the continental structure
 expected for these populations rather than a subtelomere-specific signature: the compartment is
 population-stratified like the rest of the genome, and exchange has not homogenized it across
@@ -329,8 +329,8 @@ $F_{ST}$, $r = +0.75$, five blocks, $p = 0.14$), a trend we do not interpret on 
 
 To explore the three-dimensional configuration of these regions, we measured inter-chromosomal contact at PHR coordinates in Hi-C, Pore-C and CiFi maps, CiFi being chromosome conformation capture sequenced with PacBio high-fidelity (HiFi) reads. These assays quantify contact frequency between genomic regions as a proxy for nuclear proximity. Across all of them, contact between subtelomeres increases with their PHR sequence similarity.
 We measured this per inter-chromosomal PHR pair within a single genome in
-HG002 Pore-C (Fig.~\ref{fig:fig3}a; pointwise
-Spearman $\rho = 0.376$, $n = 2{,}830$; 95\% interval 0.25--0.50 from a bootstrap over chromosome ends), with contact increasing similarly in
+HG002 Pore-C (Fig.~\ref{fig:fig3}a, pointwise
+Spearman $\rho = 0.376$, $n = 2{,}830$, 95\% interval 0.25--0.50 from a bootstrap over chromosome ends), with contact increasing similarly in
 CHM13 Hi-C, HG002 Hi-C and HG002 CiFi ($\rho = 0.738$, 0.618 and 0.198, intervals 0.59--0.85, 0.46--0.76
 and 0.10--0.30, Extended Data Fig.~\ref{fig:ed1}).
 Because near-identical PHRs on non-homologous chromosomes cannot be told apart by
@@ -361,7 +361,7 @@ We attribute to placement errors most of the difference between HG002 Hi-C and H
 After the correction the two assays give 0.490 and 0.477, so the correction removes 92\% of the difference.
 
 The association also survives controls for the properties that could produce it without any exchange.
-In one partial Mantel test over the 803 pairs of arms on different chromosomes in HG002 and 652 in CHM13 (37 arms: 13q has no contact with any other arm in CHM13 Hi-C at 50\,kb and cannot enter the contact-propensity covariate; with 13q, 688 pairs, the simple Mantel $\rho$ is 0.673), controlling simultaneously for A/B compartment, Alu and L1
+In one partial Mantel test over the 803 pairs of arms on different chromosomes in HG002 and 652 in CHM13 (37 arms, because 13q has no contact with any other arm in CHM13 Hi-C at 50\,kb and cannot enter the contact-propensity covariate, and with 13q, 688 pairs, the simple Mantel $\rho$ is 0.673), controlling simultaneously for A/B compartment, Alu and L1
 content of each end (as pair sums and as absolute differences), arm type, median PHR length,
 chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.685 in
 CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to
@@ -386,14 +386,14 @@ We compared stage-resolved Hi-C from inbred C57BL/6 (B6) spermatocytes mapped to
 and CAST/EiJ (CAST, \emph{Mus musculus castaneus}) telomere-to-telomere (T2T) reference \cite{Francis2025,Zuo2021}. Subtelomeric sequence similarity predicts
 contact between non-homologous mouse chromosome ends in each of the four stages of prophase I
 (Spearman $\rho = 0.25$ to 0.61 over 1{,}135 inter-chromosomal PHR pairs, $p \leq 1.5 \times
-10^{-3}$ against a permutation null that keeps the between-arm-pair structure;
+10^{-3}$ against a permutation null that keeps the between-arm-pair structure,
 Fig.~\ref{fig:fig3}c).
 In mouse, however, this shared sequence is satellite: the p-arm flanks are 95.9\% satellite (36.95 of
 38.54\,Mb, mostly major and minor satellite, against 0.14\% on q-arms), because the
 centromere of a telocentric chromosome sits next to its p-arm telomere. Satellite carries most
 of the shared sequence: when we mask it before calling, 12 PHRs on 9 arms remain instead of 49 on
-27, and only three arm pairs still share sequence (chr7p--chrXq, Jaccard 0.63; chr11q--chr7p,
-0.06; chr11q--chrXq, 0.08). With contact bins at least 25\% or 50\% satellite removed, these three pairs rank first, second and tenth in contact among
+27, and only three arm pairs still share sequence (Jaccard 0.63 for chr7p--chrXq,
+0.06 for chr11q--chr7p and 0.08 for chr11q--chrXq). With contact bins at least 25\% or 50\% satellite removed, these three pairs rank first, second and tenth in contact among
 35 arm pairs at 20\,kb at leptotene and pachytene (first, second and seventh at 90\%), and the arm-level association persists
 ($\rho = 0.31$--0.47, $p = 0.0003$--0.037 over the four stages, 20 and 50\,kb and three
 satellite thresholds). Removing only the satellite-rich contact bins while keeping the original
@@ -548,7 +548,7 @@ We conclude that this pedigree contains \textbf{no evidence of exchange between 
 outside the acrocentric short arms and the pseudoautosomal regions}. Within those two compartments such sharing
 is expected: PAR1 crosses over in every male meiosis, and the acrocentric short arms exchange sequence,
 including ribosomal DNA (rDNA) arrays, between non-homologous chromosomes \cite{Guarracino2023}. They are accordingly the only regions in which non-homologous copies
-are as similar as alleles (ratio 1.00 and 1.00; Extended Data Table~\ref{tab:community_tiers}). Acrocentric-acrocentric sharing
+are as similar as alleles (ratio 1.00 and 1.00, Extended Data Table~\ref{tab:community_tiers}). Acrocentric-acrocentric sharing
 appears in both germlines, consistent with the rDNA exchange system \cite{Guarracino2023}. Everywhere
 else the sharing we detect is family-level similarity between blocks that have been exchanging on a
 timescale far longer than a pedigree can observe, not a discrete event.
@@ -621,7 +621,7 @@ as that of the alleles. What the data constrain is therefore a ratio of genealog
 depths, $R$, and not an interval between exchanges: the average block's common ancestor is 5.9 times
 older than that of two alleles, the far interior 6.9 times, the telomeric end of the compartment 1.7
 times, and where mixing is complete $R = 1$ (Extended Data Table~\ref{tab:exchange_regimes}). Mixing relative to complete
-mixing follows as $1/(R-1)$, running from 1.5 at the telomeric end to 0.09 in the least cohesive community (C6; C4 is a residual pairing, Extended Data Table~\ref{tab:community_tiers}). $R$ is
+mixing follows as $1/(R-1)$, running from 1.5 at the telomeric end to 0.09 in the least cohesive community (C6, whereas C4 is a residual pairing, Extended Data Table~\ref{tab:community_tiers}). $R$ is
 the quantity we trust most: it is a ratio of two divergences measured identically in the same compartment, so
 the substitution rate cancels, whereas the absolute times inherit the uncertainty from GC-biased gene
 conversion in this GC-rich sequence and from the elevated paternal-germline rate.
@@ -779,17 +779,17 @@ The authors declare no competing interests.
     pseudo-homolog regions (PHRs). \emph{x}, their Jaccard sequence similarity in
     the pangenome graph. \emph{y}, their length-normalized 3D contact at the
     PHRs' exact coordinates in the same HG002 Pore-C map at 20 kb (log scale, zero-contact
-    pairs at the axis floor; line, linear fit). The 2,830 dots are all pairs of the 77 HG002 PHR
+    pairs at the axis floor, and the line is a linear fit). The 2,830 dots are all pairs of the 77 HG002 PHR
     sequences on 41 arms (2,926 pairs) minus the 96 pairs on the same chromosome, with no filter
     on similarity, so the 630 pairs that share no graph node sit on the vertical axis at
     Jaccard 0.
     \textbf{b}, HG002 Pore-C contact matrix at 20 kb, ordered by arm-level community
     (contacts between different sequences of the matrix balanced by iterative correction and eigenvector decomposition (ICE), normalized by PHR region length and scaled
-    to the largest value, Methods; the cells joining the maternal and paternal copies of one chromosome are shown,
+    to the largest value, Methods, and the cells joining the maternal and paternal copies of one chromosome are shown,
     and the two copies of one arm give the largest value and 14 of the 20 largest cells). Within-community contacts
     between arms on different chromosomes are enriched (HG002 Pore-C at 20 kb, $B/W = 0.093$, between/within, 2,830 pairs).
     \textbf{c}, Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST telomere-to-telomere
-    (T2T) assemblies; 20 kb contacts over 1 Mb flanks). Left, one dot per
+    (T2T) assemblies, 20 kb contacts over 1 Mb flanks). Left, one dot per
     inter-chromosomal mouse PHR sequence pair, with zygotene contact
     (per-bin-pair length-normalized as in a, log) versus PHR Jaccard similarity
     (line, linear fit). Right, the per-PHR-pair Spearman statistic at leptotene, zygotene,
@@ -855,7 +855,7 @@ what share of the 808 shared windows lies within 1\,Mb of a chromosome end (120,
 which the survey cannot query with a 10\,kb minimum transitive length. Because segmental duplications concentrate in subtelomeres, we
 permuted the shared label 10,000 times among windows of the same inter-chromosomal
 segmental-duplication density class (CHM13v2.0 duplication annotation, partner on another
-chromosome; covered fraction below 0.001, 0.001--0.1, 0.1--0.25, 0.25--0.5, 0.5--0.75 and 0.75--1). The
+chromosome, with covered fraction below 0.001, 0.001--0.1, 0.1--0.25, 0.25--0.5, 0.5--0.75 and 0.75--1). The
 expected share at the ends is 7.5\% (95\% interval 6.2--8.8\%), and with classes of any
 duplication it is 5.0\%.
 To compare positional profiles, we took for each chromosome end the number of other chromosomes
@@ -1134,7 +1134,7 @@ into the six functional classes shown in Extended Data Fig.~\ref{fig:ed2}.
 
 As a duplication control we ran the same test, with the same fixed hypotheses, universe and
 thresholds, on a different target: 155 CHM13 segmental-duplication loci away from chromosome ends (84
-interstitial, 71 pericentromeric; 25.4 Mb), the CHM13 control set of the contact analysis (Contact
+interstitial, 71 pericentromeric, 25.4 Mb), the CHM13 control set of the contact analysis (Contact
 controls, below). Only the
 membership of copies in the target changed, giving $K=404$ copies from 146 families. As a check, the
 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered 210 of
@@ -1255,7 +1255,7 @@ community-ordered matrices all use these arm-level matrices.
 
 For the community-level contact analysis we classified each pair of arms on different chromosomes
 (in HG002 each haplotype copy of an arm counts separately: 2,830 pairs after removing the 96 pairs of the same
-chromosome, that is the two copies of one arm and p with q; 688 pairs in CHM13) as within-community or between-community using the arm-level Leiden
+chromosome, that is the two copies of one arm and p with q, and 688 pairs in CHM13) as within-community or between-community using the arm-level Leiden
 ($k=15$) partition, and summarized the contrast as $B/W$, the mean contact of
 between-community pairs divided by the mean contact of within-community pairs
 (so $B/W<1$ indicates stronger within-community contact), with a one-sided Mann--Whitney test.
@@ -1348,7 +1348,7 @@ pairs per arm pair and every contact value stay fixed. We also resampled the 27 
 intervals 0.37--0.47, 0.57--0.66, 0.53--0.62 and 0.19--0.30), with permutation $p \leq 10^{-4}$ at the
 first three stages and $p = 1.5\times10^{-3}$ at diplotene. We also averaged contact over the PHR
 pairs of each arm pair and computed an arm-level Mantel test (344 arm pairs, 10,000
-row-and-column permutations; $\rho = 0.40$, 0.58, 0.63 and 0.33 from leptotene to diplotene,
+row-and-column permutations, $\rho = 0.40$, 0.58, 0.63 and 0.33 from leptotene to diplotene,
 all $p \leq 10^{-4}$), which the satellite tests below repeat. Because the shared mouse sequence
 is satellite, we do not compare stages.
 To test the satellite confound we annotated the 78 mouse flanks with RepeatMasker 4.2.4 and the
@@ -1542,9 +1542,9 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     axes as in Fig.~\ref{fig:fig3}a.
     Contact rises with similarity in every panel, reported as pointwise
     Spearman effect sizes:
-    \textbf{a}, CHM13 Hi-C (a second genome; $\rho = 0.738$, $n = 688$). \textbf{b}, HG002 Hi-C (same
-    genome as Fig.~\ref{fig:fig3}a, different assay; $\rho = 0.618$,
-    $n = 2{,}830$). \textbf{c}, HG002 CiFi (chromosome conformation capture sequenced with PacBio high-fidelity reads; $\rho = 0.198$, $n = 2{,}757$; CiFi is the
+    \textbf{a}, CHM13 Hi-C (a second genome, $\rho = 0.738$, $n = 688$). \textbf{b}, HG002 Hi-C (same
+    genome as Fig.~\ref{fig:fig3}a, different assay, $\rho = 0.618$,
+    $n = 2{,}830$). \textbf{c}, HG002 CiFi (chromosome conformation capture sequenced with PacBio high-fidelity reads, $\rho = 0.198$, $n = 2{,}757$, CiFi is the
     sparsest assay, $\sim$90\% of pairs zero-contact, consistent with the weakest
     effect size, 264 of the 2,757 pairs have non-zero contact).
     Pairs are formed as in Fig.~\ref{fig:fig3}a within one genome, all pairs of its PHR
@@ -1589,7 +1589,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     are the acrocentric p-arms. The panel makes the architecture visible: modules are reassorted in
     order but consistent in orientation. Across 757 arm pairs and 9.5 Gb of inter-arm alignment
     98.6\% of matched base pairs lie in the same orientation relative to the telomere (P--P
-    97.8\%, Q--Q 100.0\%, P--Q 98.4\%, homolog-versus-homolog pairs excluded; per-pair median
+    97.8\%, Q--Q 100.0\%, P--Q 98.4\%, homolog-versus-homolog pairs excluded, per-pair median
     100\%, 7 of 757 pairs below 90\%), whereas order concordance across shared partners (the Spearman correlation between the positions of the partner modules along two arms that share at least four partner arms with at least 5\,kb each) is
     low (median Spearman $\rho$ 0.21 within and 0.02 between communities, one-sided Mann--Whitney $p = 0.02$, and $p = 0.04$ when we permute the community label only among pairs that share as many partner arms). Community membership tracks the module
     repertoire more strongly (Jaccard 0.81 within versus 0.58 between, one-sided Mann--Whitney $p = 3\times10^{-8}$) and
@@ -1721,7 +1721,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     \textbf{b}, Community C2 (10p/18p), a TUBB8-family block: TUBB8 on 10p
     (top) and its TUBB8B paralog amid tandem tubulin-related duplicons on 18p
     (bottom).
-    \textbf{c}, Community C11 (1p, 5q, 6q and 8p; 5q top, 6q bottom), built on the OR4F
+    \textbf{c}, Community C11 (1p, 5q, 6q and 8p, with 5q on top and 6q at the bottom), built on the OR4F
     olfactory-receptor family and its pseudogenes.}
   \label{fig:ed8}
 \end{figure}

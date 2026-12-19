@@ -46,12 +46,12 @@ def run(A):
     fact("the bootstrap table (computed on data/final33) has the Spearman rho and the pair count that we recompute from data/final33", all(abs(float(PD[DS[k]]["rho"]) - rho[k]) < 5e-5 and int(PD[DS[k]]["pairs"]) == n[k] for k in DS), src_pd)
     ci = lambda k: f"{float(PD[DS[k]]['boot_ci95_lo']):.2f}-{float(PD[DS[k]]['boot_ci95_hi']):.2f}"
     po, hi, ci_, ch = "HG002_porec", "HG002_hic", "HG002_cifi", "CHM13_hic"
-    need(P, f"pointwise Spearman ρ = {rho[po]:.3f}, n = {n[po]:,}; {CI}% interval {ci(po)} from a bootstrap over chromosome ends)", src_pd)
+    need(P, f"pointwise Spearman ρ = {rho[po]:.3f}, n = {n[po]:,}, {CI}% interval {ci(po)} from a bootstrap over chromosome ends)", src_pd)
     need(P, f"with contact increasing similarly in CHM13 Hi-C, HG002 Hi-C and HG002 CiFi (ρ = {rho[ch]:.3f}, {rho[hi]:.3f} and {rho[ci_]:.3f}, intervals {ci(ch)}, {ci(hi)} and {ci(ci_)}", src_pd)
-    need(P, f"CHM13 Hi-C (a second genome; ρ = {rho[ch]:.3f}, n = {n[ch]:,})", src_sq); need(P, f"different assay; ρ = {rho[hi]:.3f}, n = {n[hi]:,})", src_sq)  # the Fig. 3a reference before it is a \ref that the plain text keeps as a macro
+    need(P, f"CHM13 Hi-C (a second genome, ρ = {rho[ch]:.3f}, n = {n[ch]:,})", src_sq); need(P, f"different assay, ρ = {rho[hi]:.3f}, n = {n[hi]:,})", src_sq)  # the Fig. 3a reference before it is a \ref that the plain text keeps as a macro
     zc = [float(r["hic_contact_norm"]) == 0 for r in SQ[ci_]]; nz = len(zc) - sum(zc)
     fact("CiFi at 20 kb is the sparsest assay (largest share of zero-contact pairs)", all(sum(float(r["hic_contact_norm"]) == 0 for r in SQ[k]) / n[k] < sum(zc) / n[ci_] for k in DS if k != ci_), src_sq)
-    need(P, f"HG002 CiFi (chromosome conformation capture sequenced with PacBio high-fidelity reads; ρ = {rho[ci_]:.3f}, n = {n[ci_]:,}; CiFi is the sparsest assay, \\sim{pc(sum(zc) / n[ci_], 0)}% of pairs zero-contact, consistent with the weakest effect size, {nz} of the {n[ci_]:,} pairs have non-zero contact)", src_sq)
+    need(P, f"HG002 CiFi (chromosome conformation capture sequenced with PacBio high-fidelity reads, ρ = {rho[ci_]:.3f}, n = {n[ci_]:,}, CiFi is the sparsest assay, \\sim{pc(sum(zc) / n[ci_], 0)}% of pairs zero-contact, consistent with the weakest effect size, {nz} of the {n[ci_]:,} pairs have non-zero contact)", src_sq)
     # pair structure of Fig. 3a
     seq = {}
     for r in SQ[po]: seq[r["seq_a"]] = r["chr_a"]; seq[r["seq_b"]] = r["chr_b"]
@@ -245,7 +245,7 @@ def run(A):
     NPC = A.grab("scripts/hic/armcov_partial.sbatch", r"--perm (\d+)", int); PBC = f"10^{round(math.log10(1 / NPC))}"
     fact("partial and simple Mantel are significant in every assay (p at most 1 over the permutations)", all(float(r["p_perm"]) <= 1 / NPC for r in A.tsv(S + "armcov5/armcov_rep.inter.tsv") if r["statistic"] in ("mantel", "partial") and r["subset"] in ("all", "all arms")), asrc)
     k4 = [("CHM13_HiC", "CHM13 Hi-C"), ("HG002_HiC", "HG002 Hi-C"), ("HG002_PoreC", "HG002 Pore-C"), ("HG002_CiFi", "HG002 CiFi")]; fl_ = lambda k: f"{float(ac_(k)):.3f} to {float(PM[k]['rho']):.3f}"
-    pr1_ = (f"In one partial Mantel test over the {ac_('HG002_HiC', 'n_pairs')} pairs of arms on different chromosomes in HG002 and {ac_('CHM13_HiC', 'n_pairs')} in CHM13 ({ac_('CHM13_HiC', 'n_arms')} arms: {dn[0]} has no contact with any other arm in CHM13 Hi-C at {kb(RES50)} kb and cannot enter the contact-propensity covariate; with {dn[0]}, {AA['CHM13_HiC']['n_pairs']} pairs, the simple Mantel ρ is {float(AA['CHM13_HiC']['rho']):.3f})")
+    pr1_ = (f"In one partial Mantel test over the {ac_('HG002_HiC', 'n_pairs')} pairs of arms on different chromosomes in HG002 and {ac_('CHM13_HiC', 'n_pairs')} in CHM13 ({ac_('CHM13_HiC', 'n_arms')} arms, because {dn[0]} has no contact with any other arm in CHM13 Hi-C at {kb(RES50)} kb and cannot enter the contact-propensity covariate, and with {dn[0]}, {AA['CHM13_HiC']['n_pairs']} pairs, the simple Mantel ρ is {float(AA['CHM13_HiC']['rho']):.3f})")
     need(P, pr1_, asrc)
     need(P, f"the correlation falls from {fl_('CHM13_HiC').replace(' to ', ' to ')} in CHM13 Hi-C, from {fl_('HG002_HiC')} in HG002 Hi-C, from {fl_('HG002_PoreC')} in HG002 Pore-C and from {fl_('HG002_CiFi')} in HG002 CiFi, remaining significant throughout (p<{PBC}, Methods).", asrc)
     cp = {k: float(re.search(rf"^{k}\t.*?\n(?:   covariate .*\n)*?   covariate log contact propensity: rho with contact (\S+),", AT, re.M).group(1)) for k, _ in k4}

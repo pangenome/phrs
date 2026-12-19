@@ -93,7 +93,7 @@ def run(A):
     sim = {x["arm_pair"]: x["similarity"] for x in spr}; shared = [(int(x["rank"]), x["arm_pair"]) for x in rk]; shared.sort(); nm = lambda p: p.replace("_", "").replace("--", "-")
     A.fact(G, "each arm pair that still shares sequence has one similarity value in every contact table", all(len({x["similarity"] for x in spr if x["arm_pair"] == p}) == 1 for _, p in shared), M + "sharing_pair_ranks.tsv")
     j = [f"{float(sim[p]):.2f}" for _, p in shared]; pr = [nm(p) for _, p in shared]; k3 = len(shared)
-    need(G, P, f"when we mask it before calling, {a1} PHRs on {r1} arms remain instead of {a0} on {r0}, and only {A.WORD[k3]} arm pairs still share sequence ({pr[0]}, Jaccard {j[0]}; {pr[1]}, {j[1]}; {pr[2]}, {j[2]})", DS + "mouse_{unmasked,satmasked}_phr.fa.fai, " + M + "sharing_pair_ranks.tsv")
+    need(G, P, f"when we mask it before calling, {a1} PHRs on {r1} arms remain instead of {a0} on {r0}, and only {A.WORD[k3]} arm pairs still share sequence (Jaccard {j[0]} for {pr[0]}, {j[1]} for {pr[1]} and {j[2]} for {pr[2]})", DS + "mouse_{unmasked,satmasked}_phr.fa.fai, " + M + "sharing_pair_ranks.tsv")
     A.exempt(P, "over the two arms of each pair, with the arm pair as the intersection term", A.EXEMPT[4])
     need(G, P, f"but {A.WORD[k3]} arm pairs are too few to say more", M + "sharing_pair_ranks.tsv"); need(G, L, f"but {A.WORD[k3]} arm pairs cannot resolve stages", M + "sharing_pair_ranks.tsv")
     need(G, L, f"with satellite masked before calling, {a1} PHRs on {r1} arms remain instead of {a0} on {r0}, and only {A.WORD[k3]} arm pairs still share sequence ({pr[0]} with Jaccard {j[0]}, {pr[1]} with {j[1]} and {pr[2]} with {j[2]})", DS + "mouse_{unmasked,satmasked}_phr.fa.fai, " + M + "sharing_pair_ranks.tsv")
@@ -107,7 +107,7 @@ def run(A):
     iv = lambda k: f"{f(k, 'boot_ci95_lo', '.2f')}-{f(k, 'boot_ci95_hi', '.2f')}"
     need(G, L, f"with the same arm resampling and {hb:,} replicates: HG002 Pore-C {f('HG002_PoreC', 'rho', '.3f')} ({CI}% interval {iv('HG002_PoreC')}, {int(h['HG002_PoreC']['pairs']):,} pairs), HG002 Hi-C {f('HG002_HiC', 'rho', '.3f')} ({iv('HG002_HiC')}), CHM13 Hi-C {f('CHM13_HiC', 'rho', '.3f')} ({iv('CHM13_HiC')}, {int(h['CHM13_HiC']['pairs']):,} pairs) and HG002 CiFi {f('HG002_CiFi', 'rho', '.3f')} ({iv('HG002_CiFi')})", H)
     need(G, L, f"(for HG002 Pore-C {f('HG002_PoreC', 'cluster_ci95_lo', '.2f')}-{f('HG002_PoreC', 'cluster_ci95_hi', '.2f')})", H)
-    need(G, P, f"pointwise Spearman ρ = {f('HG002_PoreC', 'rho', '.3f')}, n = {int(h['HG002_PoreC']['pairs']):,}; {CI}% interval {iv('HG002_PoreC')} from a bootstrap over chromosome ends), with contact increasing similarly in CHM13 Hi-C, HG002 Hi-C and HG002 CiFi (ρ = {f('CHM13_HiC', 'rho', '.3f')}, {f('HG002_HiC', 'rho', '.3f')} and {f('HG002_CiFi', 'rho', '.3f')}, intervals {iv('CHM13_HiC')}, {iv('HG002_HiC')} and {iv('HG002_CiFi')}", H)
+    need(G, P, f"pointwise Spearman ρ = {f('HG002_PoreC', 'rho', '.3f')}, n = {int(h['HG002_PoreC']['pairs']):,}, {CI}% interval {iv('HG002_PoreC')} from a bootstrap over chromosome ends), with contact increasing similarly in CHM13 Hi-C, HG002 Hi-C and HG002 CiFi (ρ = {f('CHM13_HiC', 'rho', '.3f')}, {f('HG002_HiC', 'rho', '.3f')} and {f('HG002_CiFi', 'rho', '.3f')}, intervals {iv('CHM13_HiC')}, {iv('HG002_HiC')} and {iv('HG002_CiFi')}", H)
     maxpairs = {}
     for nm_, path in (("HG002", "data/final33/human_HG002_porec_20000bp_seqlevel.tsv"), ("CHM13", "data/final33/human_CHM13_hic_20000bp_seqlevel.tsv")):
         t = [r for r in A.tsv(path) if r["chr_a"] != r["chr_b"] and r["hic_contact_norm"] != ""]; maxpairs[nm_] = max(Counter(tuple(sorted((r["arm_a"], r["arm_b"]))) for r in t).values())
@@ -163,7 +163,7 @@ def run(A):
     res = [c for c in ti if ti[c]["tier"] == "residual"]; coh = max((c for c in ti if c not in res), key=lambda c: float(ti[c]["ratio"])); A.fact(G, "one residual pairing, and C6 is the least cohesive of the other communities", res == ["C4"] and coh == "C6" and len(ti["C4"]["arms"].split(",")) == 2, tsrc2)
     need(G, P, f"the average block's common ancestor is {Rav:.1f} times older than that of two alleles, the far interior {R3:.1f} times, the telomeric end of the compartment {R1:.1f} times, and where mixing is complete R = {A.lit('1', CONV)}", dsrc + " + " + csrc)
     A.exempt(P, "Mixing relative to complete mixing follows as 1/(R-1)", CONV)
-    need(G, P, f"running from {1 / (R1 - 1):.1f} at the telomeric end to {1 / (float(ti[coh]['ratio']) - 1):.2f} in the least cohesive community ({coh}; {res[0]} is a residual pairing", csrc + " + " + tsrc2)
+    need(G, P, f"running from {1 / (R1 - 1):.1f} at the telomeric end to {1 / (float(ti[coh]['ratio']) - 1):.2f} in the least cohesive community ({coh}, whereas {res[0]} is a residual pairing", csrc + " + " + tsrc2)
     tg = A.tsv("scripts/ci/terra_tip_tss.tsv"); tip = {r["arm"] for r in tg}; ddx = sum(r["gene"].startswith("DDX11L") for r in tg); tk = A.grab("scripts/ci/terra_tip_summary.py", r"0 <= d <= (\d+)", int) // 1000
     r6 = {a: st.median(x[2] for x in b if x[0] >= 6 and x[2] is not None) for a, b in cv.items() if not a.startswith("chrY") and any(x[0] >= 6 and x[2] is not None for x in b)}
     pm = mannwhitneyu([v for a, v in r6.items() if a in tip], [v for a, v in r6.items() if a not in tip], alternative="two-sided").pvalue

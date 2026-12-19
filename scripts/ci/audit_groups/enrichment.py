@@ -180,7 +180,7 @@ def run(A):
     colls = {(r["collection"], r["ontology"]) for r in led}; fact(G, "the annotation families of the tests are the three GO namespaces and Reactome", {o for _, o in colls} == {"GO", "Reactome"} and sum(o == "GO" for _, o in colls) == 3, xs)
     need(G, P, f"within each of the {A.WORD[len(colls)]} annotation families (GO biological process, molecular function, cellular component, and Reactome)", xs)
     need(G, P, f"back to the {len(comm)} arm communities and grouped related terms into the {A.WORD[len({r['class_id'] for r in hr})]} functional classes shown in Extended Data", hm)
-    need(G, P, f"on a different target: {len(loci)} CHM13 segmental-duplication loci away from chromosome ends ({cls['interstitial']} interstitial, {cls['peri']} pericentromeric; {sd_mb:.1f} Mb)", SDP)
+    need(G, P, f"on a different target: {len(loci)} CHM13 segmental-duplication loci away from chromosome ends ({cls['interstitial']} interstitial, {cls['peri']} pericentromeric, {sd_mb:.1f} Mb)", SDP)
     need(G, P, f"giving K={ct['K']} copies from {ct['target_families']} families", m9src)
     need(G, P, f"the {n_sdphr} segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered {sdp['shared']} of the {sd['PHR_supported']} PHR terms among their {pv['supported']}", m9src)
     need(G, P, f"The {harm} PHR-bearing arms are grouped by arm-level PHR community C1-C{len(comm)}", hm)

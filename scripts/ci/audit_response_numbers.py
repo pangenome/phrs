@@ -168,7 +168,7 @@ def fst():
     CI = lit("95", EXEMPT[4]); blk = grab("scripts/popgen/genomewide_fst_hprcv2.py", r"BLOCK = ([\d_]+)", int) // 10 ** 6
     need("fst", PAPER, f"gives {a[0]}-{a[1]} (block-jackknife {CI}% confidence interval, CI, {lo:+.2f} to {hi:+.2f} across {nb} arm/community blocks), against genome-wide values of {g[0]}-{g[1]}", src)
     nind = len({r["sample"] for r in tsv("data/audit_sources/community/affinity.final.freq754_231x.lambda01.tsv.xz")})  # individuals of the affinity table that the F_ST run read
-    need("fst", PAPER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same {nind} individuals (ratios {ra[0]}-{ra[1]}; {pv('EAS')}; {pv('EUR')})", src)
+    need("fst", PAPER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same {nind} individuals (ratios {ra[0]}-{ra[1]}, with {pv('EAS')} and {pv('EUR')})", src)
     need("fst", PAPER, f"values are {nn[0]} to {nn[1]}, against {gn[0]}-{gn[1]} genome-wide", src)
     need("fst", LETTER, f"is {a[0]} to {a[1]} (block-jackknife {CI}% CI {lo:.2f} to {hi:+.2f} across {nb} arm/community blocks), against genome-wide values of {g[0]} to {g[1]}", src)
     need("fst", LETTER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same {nind} individuals", src)
@@ -215,7 +215,7 @@ def module():
     bk = tsv(C + "blocks.final33.freq754.tsv"); bs, bd = (f"{st.median(float(r['median_block']) for r in bk if r['relation'] == k) / 1e3:.1f}" for k in ("same", "diff")); bsrc = C + "blocks.final33.freq754.tsv"
     nt = len({r["arm"] for r in tsv(C + "tiling.final33.freq754.tsv")})
     need("module", PAPER, f"{gb} Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, {same}% of matched base pairs sit in the same orientation relative to the telomere ({pq}% for p-q pairs", src)
-    need("module", PAPER, f"Across {n} arm pairs and {gb} Gb of inter-arm alignment {same}% of matched base pairs lie in the same orientation relative to the telomere (P-P {pct(ty('P-P')):.1f}%, Q-Q {pct(ty('Q-Q')):.1f}%, P-Q {pq}%, homolog-versus-homolog pairs excluded; per-pair median {100 * st.median(fr):.0f}%, {low} of {n} pairs below {100 * TH:.0f}%)", src)
+    need("module", PAPER, f"Across {n} arm pairs and {gb} Gb of inter-arm alignment {same}% of matched base pairs lie in the same orientation relative to the telomere (P-P {pct(ty('P-P')):.1f}%, Q-Q {pct(ty('Q-Q')):.1f}%, P-Q {pq}%, homolog-versus-homolog pairs excluded, per-pair median {100 * st.median(fr):.0f}%, {low} of {n} pairs below {100 * TH:.0f}%)", src)
     need("module", LETTER, f"Across {n} arm pairs and {gb} Gb of inter-arm alignment, {same}% of matched base pairs lie in the same orientation relative to the telomere", src)
     so = tsv("scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv")[0]; ssrc = "scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv"
     fact("module", "the stratified permutation uses the medians of the order table", (f"{float(so['median_within']):.2f}", f"{float(so['median_between']):.2f}") == (rs, rd), ssrc)
@@ -263,7 +263,7 @@ def mouse():
     kb = sorted({int(x["res_kb"]) for x in r}); th = sorted({int(x["variant"][-3:]) for x in r if x["variant"].startswith("both")}); fact("mouse", "two resolutions and three satellite thresholds", (len(kb), len(th)) == (2, 3), src)
     nm = g("nomask", RES); n = {x["n_arm_pairs"] for x in nm}.pop(); nperm = {round(1 / float(x["p_perm"])) - 1 for x in nm}.pop()
     fact("mouse", "all four arm-level p values are at most 10^-4", all(float(x["p_perm"]) <= 1e-4 for x in nm), src)
-    need("mouse", PAPER, f"arm-level Mantel test ({n} arm pairs, {nperm:,} row-and-column permutations; ρ = {four(nm)} from leptotene to diplotene, all p ≤ {pb(nm)})", src)
+    need("mouse", PAPER, f"arm-level Mantel test ({n} arm pairs, {nperm:,} row-and-column permutations, ρ = {four(nm)} from leptotene to diplotene, all p ≤ {pb(nm)})", src)
     b = g("both"); rr = lambda rows, c, fmt: (fmt.format(min(float(x[c]) for x in rows)), fmt.format(max(float(x[c]) for x in rows))); br, bp = rr(b, "rho", "{:.2f}"), rr(b, "p_perm", "{:.2g}")
     need("mouse", PAPER, f"(ρ = {br[0]}-{br[1]}, p = {bp[0]}-{bp[1]} over the four stages, {kb[0]} and {kb[1]} kb and three satellite thresholds)", src)
     need("mouse", LETTER, f"(rho {br[0]} to {br[1]}, p {bp[0]} to {bp[1]} over the four stages, {kb[0]} and {kb[1]} kb, and contact bins dropped at {th[0]}%, {th[1]}% or {th[2]}% satellite)", src)
