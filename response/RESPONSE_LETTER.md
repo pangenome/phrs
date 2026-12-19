@@ -519,7 +519,7 @@ At 99% identity the call finds the insert in 39 or 40 of 40 haplotypes on every 
 The controls behave the same way: at 97 and 99% the 4p and 12p PHRs extend over 20 and 50 kb inserts in 40 of 40 haplotypes.
 On 17p the PHR extends in at most 35 of 40, because in the other 5 haplotypes the call from the 40 spiked flanks alone truncates the natural PHR (from 50 to 80 kb to 5 to 25 kb in the same call on the unmodified flanks), so the insert lies out of reach.
 The spiked calls use the alignments of the 40 spiked flanks only, without the records in which these flanks are queries of other ends, so they are a lower bound of the full call.
-The seven arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of 20 kb or more at 97% identity, and of 5 kb or more at 99% (Supplementary Table 1).
+The seven arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of 20 kb or more at 97% identity, and of 5 kb or more at 99% (Supplementary Table 3).
 
 *Recovered fractions of the known systems.*
 At 5 Mb the Xp and Yp PHRs end at a median of 2.44 Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough.
@@ -769,13 +769,13 @@ Within non-Africa the subtelomeric values are +0.01 to +0.03, against 0.03 to 0.
 Both sides use the same 231 individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input.
 Subtelomeric sharing therefore carries the continental structure expected for these populations, without a subtelomere-specific signature.
 Across the five blocks the AFR-versus-non-African values span +0.03 to +0.31, with a weak trend toward more differentiation on arms more distant from the rest of their community (r = +0.75 between block-mean within-community Jaccard distance and F_ST, five blocks, p = 0.14), which we do not interpret on five blocks. We chose the five blocks by a test of the same cross-arm label against superpopulation (Methods), so these values can overstate differentiation. The two PAR1 blocks (Xp and Yp) do not pass that test (adjusted P 0.64 and 0.26), and because Xp and Yp carry the same sequence the cross-arm label cannot separate them.
-In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table 2).
-Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs, Supplementary Table 3).
+In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table 1).
+Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs, Supplementary Table 2).
 
 **Changes.**
 New Results section "Communities carry ordinary continental population structure".
 Methods "Population differentiation" (genome-wide baseline computed on the same 231 individuals, scripts/popgen/genomewide_fst_hprcv2.py). Methods "Whole-genome implicit pangenome survey" cites the label sources (1000 Genomes Project Consortium 2015, Lewis et al. 2022).
-Results, same section: one sentence with these descriptives, citing Supplementary Table 2 (descriptives per superpopulation) and Supplementary Table 3 (community shares per superpopulation).
+Results, same section: one sentence with these descriptives, citing Supplementary Table 1 (descriptives per superpopulation) and Supplementary Table 2 (community shares per superpopulation).
 
 ### Minor point 12
 
@@ -789,7 +789,7 @@ The read-level analysis of Xiao et al. further resolves the 4qA, 4qB, 10qA and 1
 
 *Karimian et al. 2024.*
 The telomere tracts assembled next to our 18,794 windows reproduce two of the three shortest ends of that study, with 12p and 17p ranking first and fourth of 39 ends without the acrocentric short arms and the sex chromosomes and 20q tenth, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd.
-Our telomeres come from lymphoblastoid cell lines, whose telomeres lengthen after immortalization, rather than from blood, and we did not test whether this explains the difference.
+Our telomeres come from lymphoblastoid cell lines, whose telomere lengths do not represent those of primary tissue (Lucas et al. 2026), rather than from blood, and we did not test whether this explains the difference.
 Median telomere length per end correlates weakly with how homogenized the end is (Spearman ρ = 0.34 over 35 ends, permutation p = 0.04, and ρ = 0.01 when we include the acrocentric short arms and the sex chromosomes).
 
 **Changes.**

@@ -118,6 +118,7 @@ def run(A):
     need(P, f"On it the PHR windows exceed the flanks in both genomes at each of the {W[len(rs)]} resolutions tested, and the gap widens as bins get finer ({kb(rs[0])} kb: {mv(ph[rs[0]]):.3f} against {mv(fl[rs[0]]):.3f} in HG002, {mv(pc_[rs[0]]):.3f} against {mv(fc[rs[0]]):.3f} in CHM13).", BWT)
     FK = A.grab("scripts/community_rerun/graph_flank_stats.sbatch", r'EXTRA="--flanking-kb (\d+)"', int)
     both(f"The {FK} kb immediately centromere-ward of each PHR lies outside it", "scripts/community_rerun/graph_flank_stats.sbatch")
+    need(P, f"The same rule gives the uniquely mappable share of the {FK} kb flank sequence quoted in the Results", "scripts/community_rerun/graph_flank_stats.sbatch")
     # letter minor point 7 and referee 3 major point 4
     m3 = lambda run, pairs: bwv(run, pairs)
     sub = float(gt("data/hg002_porec_global_test_20000bp.tsv")["within_vs_between"]["between_mean"]) / float(gt("data/hg002_porec_global_test_20000bp.tsv")["within_vs_between"]["within_mean"])

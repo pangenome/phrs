@@ -239,7 +239,7 @@ def run(A):
     A.need(G, Lt, f"The spiked calls use the alignments of the {T} spiked flanks only, without the records in which these flanks are queries of other ends, so they are a lower bound of the full call.", "scripts/phr_flank5mb/power/submit_power.sh")
     MAXMISS = 1  # a length is detected on every PHR-free arm when at most one of the haplotypes is missed
     Lmin = lambda d: min(L for L in Ls if all(T - x <= MAXMISS for x in gv(free, [L], d)))
-    A.need(G, Lt, f"The {W[len(free)]} arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of {kb(Lmin(DM))} kb or more at {pg(DM)}% identity, and of {kb(Lmin(DH))} kb or more at {pg(DH)}% (Supplementary Table {A.lit(1, 'reference to a figure, table, section or equation')}).", gsrc)
+    A.need(G, Lt, f"The {W[len(free)]} arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of {kb(Lmin(DM))} kb or more at {pg(DM)}% identity, and of {kb(Lmin(DH))} kb or more at {pg(DH)}% (Supplementary Table {A.lit(3, 'reference to a figure, table, section or equation')}).", gsrc)
 
     # ================= recovered fractions of known systems in CHM13 (scripts/ci/known_system_recovery.py on the final calls)
     sd = tmp("sd.bed", A.raw(D + "chm13v2.0_SD.full.4_10_18.bed.xz")); parf = tmp("par.bed", "".join("\t".join(l[:4]) + "\n" for l in annot if l[3].startswith("PAR")))

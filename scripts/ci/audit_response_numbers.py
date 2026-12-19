@@ -229,7 +229,7 @@ def module():
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between, one-sided Mann-Whitney p = {sci(jp)}) and shared block length (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", LETTER, f"(Jaccard {js} within against {jd} between communities, one-sided Mann-Whitney p = {sci(jp)}) and the length of the shared blocks (median {bs} against {bd} kb)", osrc + " + " + bsrc)
     nchm = sum(r["seq"].startswith("CHM13#") for r in tsv("data/all-vs-all.1Mb.p95.id95.len.final33.tsv"))  # CHM13 flanks of the final call, the ends that arm_module_architecture.py reads
-    need("module", PAPER, f"{nt} of the {nchm} arm ends receive enough inter-arm alignment to be tiled", C + "tiling.final33.freq754.tsv")
+    need("module", PAPER, f"{nt} of the {nchm} CHM13 arm ends receive enough inter-arm alignment to be tiled", C + "tiling.final33.freq754.tsv")
 
 
 def clade():

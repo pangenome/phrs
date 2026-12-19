@@ -308,9 +308,9 @@ values are $+0.01$ to $+0.03$, against 0.03--0.10 genome-wide. We chose the five
 expected for these populations rather than a subtelomere-specific signature: the compartment is
 population-stratified like the rest of the genome, and exchange has not homogenized it across
 populations. All five superpopulations carry PHRs on the same 41 arms, with the same median PHR
-length of 105\,kb and 82.9--83.5\% of flanks carrying a PHR (Supplementary Table~2), and each
+length of 105\,kb and 82.9--83.5\% of flanks carrying a PHR (Supplementary Table~1), and each
 community holds the same share of the PHRs of every superpopulation within 1.2 percentage points
-(Supplementary Table~3).
+(Supplementary Table~2).
 
 The aggregate conceals how uneven that is. Across the five arm/community blocks the AFR-versus-
 non-African values span $+0.03$ to $+0.31$ (s.d.\ 0.12 over 20 arm $\times$ pair estimates):
@@ -558,7 +558,7 @@ Zero events in three transmissions give a Poisson 95\% upper bound of 1.0 event 
 
 Earlier work described human subtelomeres as mosaics of duplicated segments \cite{Linardopoulou2005} and showed that the acrocentric short arms form one recombining community \cite{Guarracino2023}. Across 465 assemblies we find that high-identity sharing extends to 41 of 48 arms and is organized into communities, in which the pseudoautosomal, acrocentric, 10p/18p and 4q/10q systems are local peaks within a broader continuum. The sharing reflects repeated exchange rather than independent duplication, because non-homologous ends are most alike near the telomere, their copies interleave in gene trees and conversion tracts pass from parent to child. Within a single family the exchange is not visible, and three transmissions in one pedigree show none outside PAR1 and the acrocentric short arms. Ends that share more sequence are also in more frequent contact, in human somatic cells and in mouse meiotic prophase, where most of the shared sequence is satellite, an association that leaves open whether proximity causes exchange.
 The shared sequence itself has a consistent internal architecture
-(Extended Data Fig.~\ref{fig:ed3}). Across the 46 arm ends and
+(Extended Data Fig.~\ref{fig:ed3}). Across the 46 CHM13 arm ends and
 9.5 Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, 98.6\% of matched base pairs
 sit in the same orientation relative to the telomere (98.4\% for p--q pairs, whose coordinate
 systems run in opposite directions), yet the order in which those modules lie along the arm is
@@ -649,7 +649,7 @@ Telomere length is also specific to each chromosome end and conserved across ind
 \cite{Karimian2024}. The telomere tracts assembled next to our 18,794 windows reproduce two of the three shortest
 ends of that study, 12p and 17p ranking first and fourth of 39 ends without the acrocentric short
 arms and the sex chromosomes and 20q tenth, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd. Our
-telomeres come from lymphoblastoid cell lines, whose telomeres lengthen after immortalization
+telomeres come from lymphoblastoid cell lines, whose telomere lengths do not represent those of primary tissue
 \cite{Lucas2026}, rather than from blood, and we did not test whether this explains the difference. Median
 telomere length per end correlates only weakly with how homogenized the end is (Spearman
 $\rho = 0.34$ over 35 such ends, permutation $p = 0.04$, longer telomeres at less homogenized ends,
@@ -955,7 +955,7 @@ alignment and the call for 40 haplotypes per arm and condition (as controls, the
 PHR of 4p, 12p and 17p). The spiked calls use only the alignments of the 40 spiked flanks as targets, a
 lower bound of the full call. At 99\% identity the call found the insert in 39 or 40 of 40 haplotypes on
 each of the seven arms from 5\,kb, at 97\% in 40 of 40 from 20\,kb, and at 95\% in 37 to 40 of 40 from 20\,kb. On the control arms, where the insert follows an existing PHR, it found the insert in 31 to 40 of 40 from 20\,kb
-(Supplementary Table~1).
+(Supplementary Table~3).
 
 \subsection*{The terminal CpG island, GC content and annotatability}
 
@@ -1278,13 +1278,14 @@ We sampled the real reads at regular intervals along every input file (every 3,0
 Mapped with the same options, the second model matched the real reads in mismatches per aligned base (HG002 Hi-C read 1: 1.17\% simulated, 1.15\% real) and in the fraction of pairs passing MAPQ $\geq1$ and $\geq2$ (58.5\% and 7.2\% simulated, 54.7\% and 7.5\% real).
 We processed the simulated reads with the pipelines above and counted the contacts placed in the PHR of another end.
 The corrected values in the Results use the second model, except CiFi, for which only the first model was run.
-From the same simulation we also marked, at 50\,kb, the bins that received at least 20 simulated reads, whose simulated reads return to their own chromosome in at least 95\% of cases and that receive at most 5\% of their reads from another chromosome. These bins cover 4.5\% of the PHR sequence in HG002 (0.62 of 13.90\,Mb, 16 arms) and 13.9\% in CHM13 (0.95 of 6.84\,Mb, 14 arms), and no acrocentric short arm keeps one. We rebuilt the arm-level contact matrices from these bins only, with code that reproduces the matrices of all bins exactly when given all bins. Over pairs of arms on different chromosomes, the arm-level Mantel $\rho$ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, $p = 3\times10^{-4}$) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, $p = 0.16$) against 0.810, and 0.073 in HG002 Pore-C (10 arms with contacts, 43 pairs, $p = 0.33$) against 0.458 with all bins of the 16 HG002 arms. CiFi keeps contacts on 4 arms, too few for a test.
+From the same simulation we also marked, at 50\,kb, the bins that received at least 20 simulated reads, whose simulated reads return to their own chromosome in at least 95\% of cases and that receive at most 5\% of their reads from another chromosome. These bins cover 4.5\% of the PHR sequence in HG002 (0.62 of 13.90\,Mb, 16 arms) and 13.9\% in CHM13 (0.95 of 6.84\,Mb, 14 arms), and no acrocentric short arm keeps one. The same rule gives the uniquely mappable share of the 100\,kb flank sequence quoted in the Results. We rebuilt the arm-level contact matrices from these bins only, with code that reproduces the matrices of all bins exactly when given all bins. Over pairs of arms on different chromosomes, the arm-level Mantel $\rho$ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, $p = 3\times10^{-4}$) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, $p = 0.16$) against 0.810, and 0.073 in HG002 Pore-C (10 arms with contacts, 43 pairs, $p = 0.33$) against 0.458 with all bins of the 16 HG002 arms. CiFi keeps contacts on 4 arms, too few for a test.
 The simulation code is in the repository: \texttt{scripts/hic/sim\_hic\_null.py} (Hi-C), \texttt{scripts/hic/sim\_porec\_null.py} (Pore-C and CiFi), \texttt{scripts/hic/sim\_hic\_rates.py} (placement rates by mapping quality) and \texttt{scripts/hic/simrerun/run\_simchain.sh}, which runs the whole chain.
 
 \subsection*{Depth calibration and subtraction of expected errors}
 
 For each end we computed a scale factor, the ratio of real to simulated raw cis contacts inside its PHR window at 5\,kb.
 For a pair of ends, the expected false contacts are the simulated contacts multiplied by a scale factor, and we took the smaller and the larger of the two ends' factors as lower and upper bounds.
+The share of the contacts between PHRs that placement errors explain is the sum of the lower or upper bounds over all pairs of ends on different chromosomes divided by the sum of the observed raw contacts between their PHR windows (\texttt{scripts/hic/calibrate\_artefact.py}).
 We subtracted the upper bound from each raw matrix pixel by pixel at the resolution of each statistic (50 and 20\,kb), set negative pixels to zero, balanced the matrix as for the original one and recomputed the arm-level Mantel test.
 As controls, the subtraction applied to a simulated matrix in place of a real one left no contact between ends, and without subtraction the procedure reproduced the original tables exactly.
 
@@ -1579,7 +1580,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     community (C1--C15), and every block carries the label of its partner arm. Rows are the 12
     ends with the most labelled bins, with their own community in parentheses (p arms in red, q arms in blue), and grey marks bins without
     a partner. 26 of the
-    46 arm ends receive enough inter-arm alignment to be tiled, and the most frequent top partners
+    46 CHM13 arm ends receive enough inter-arm alignment to be tiled, and the most frequent top partners
     are the acrocentric p-arms. The panel makes the architecture visible: modules are reassorted in
     order but consistent in orientation. Across 757 arm pairs and 9.5 Gb of inter-arm alignment
     98.6\% of matched base pairs lie in the same orientation relative to the telomere (P--P

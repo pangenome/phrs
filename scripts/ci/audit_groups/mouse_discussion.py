@@ -144,7 +144,7 @@ def run(A):
     A.fact(G, "the 46 CHM13 flanks are the 46 CHM13 files that the orientation script reads", n46 == A.grab("scripts/cladistics/arm_module_orientation.py", r"so the (\d+) CHM13 files", int), "scripts/cladistics/arm_module_orientation.py")
     for ph in (f"Across {len(asm)} assemblies we find that high-identity sharing extends to {len(asg)} of {len(arm_all)} arms", f"the {len(asm)}-assembly HPRCv2 panel"): need(G, P, ph, ksrc + " + data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
     o = A.tsv("scripts/cladistics/arm_module_orientation.final33.tsv"); gb = sum(int(x["total_bp"]) for x in o) / 1e9
-    need(G, P, f"Across the {n46} arm ends and {gb:.1f} Gb of inter-arm alignment", ksrc + " + scripts/cladistics/arm_module_orientation.final33.tsv")
+    need(G, P, f"Across the {n46} CHM13 arm ends and {gb:.1f} Gb of inter-arm alignment", ksrc + " + scripts/cladistics/arm_module_orientation.final33.tsv")
     bed = [l.split() for l in A.raw("data/chm13.phrs.final.bed").splitlines()]; par = {"chrX_p", "chrX_q", "chrY_p", "chrY_q"}  # acrocentric short arms and pseudoautosomal-region ends are excluded
     kept = [r for r in bed if r[3] not in ACRO | par]; A.log(f"CHM13 PHRs: {len(bed)}, kept {len(kept)} outside the acrocentric short arms and the pseudoautosomal-region ends, dropped {len(bed) - len(kept)}")
     need(G, P, f"The {sum(int(r[2]) - int(r[1]) for r in kept) / 1e6:.2f} Mb of subtelomeric sequence mapped here", "data/chm13.phrs.final.bed")

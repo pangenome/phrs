@@ -136,11 +136,11 @@ def run(A):
             for c in few: u = min(left, key=lambda q: abs(q - c)); left.remove(u); pairs.append((c, u) if few is x else (u, c))
         rows += [(r["sample"], b - a_) for a_, b in pairs]
     close = sum(abs(d) <= 1 for _, d in rows); need(N, f"For {len(rows)} of these arrays, in {W[len({s for s, _ in rows})]} individuals whose complete arrays were also counted on spanning nanopore reads, the two counts agree within one unit in {close}", f"{XR} and {DX} without {RM}")
-    # ---- superpopulations (Supplementary Tables 2 and 3) and the individuals of the population genetics
+    # ---- superpopulations (Supplementary Tables 1 and 2) and the individuals of the population genetics
     LB = "data/hprcv2.sample_superpopulation.tsv"; lab = {r["sample"]: r["superpopulation"] for r in A.tsv(LB)}; SP = "scripts/popgen/phr_superpop_descriptives.py"
     with tempfile.TemporaryDirectory() as t:
         subprocess.run([sys.executable, str(R / SP), str(R / CT), str(R / LB), str(flen), f"{t}/d.tsv"], capture_output=True, text=True, check=True); desc = list(csv.DictReader(open(f"{t}/d.tsv"), delimiter="\t"))
-    A.log(f"source {SP}: ran, {len(desc)} rows"); T2 = "submission/supporting_material/Supplementary_Table_2_superpopulation_descriptives.tsv"; fact("Supplementary Table 2 is what the script gives on the final calls", desc == A.tsv(T2), T2)
+    A.log(f"source {SP}: ran, {len(desc)} rows"); T2 = "submission/supporting_material/Supplementary_Table_1_superpopulation_descriptives.tsv"; fact("Supplementary Table 1 is what the script gives on the final calls", desc == A.tsv(T2), T2)
     sp5 = [r for r in desc if r["superpopulation"] != "CHM13"]; fr = [int(r["phrs"]) / int(r["flanks"]) for r in sp5]; md = {r["median_phr_kb"] for r in sp5}; na = {r["arms_with_phrs"] for r in sp5}
     fact("all five superpopulations have one median PHR length and one set of arms, the 41 arms of the partition", len(md) == len(na) == 1 and int(na.pop()) == n_arm, SP)
     fact("the five superpopulations hold the HPRC individuals, and all PHRs and flanks of the final set", sum(int(r["individuals"]) for r in sp5) == n_ind and sum(int(r["phrs"]) for r in desc) == n_phr and sum(int(r["flanks"]) for r in desc) == n_flank, SP)
@@ -149,11 +149,11 @@ def run(A):
         s_ = r["seq"].split("#")[0]
         if s_ != "CHM13": cnt[lab[s_]][asg[armof(r)]] += 1
     tot_sp = {k: sum(v.values()) for k, v in cnt.items()}; share = {c: {k: cnt[k][c] / tot_sp[k] for k in cnt} for c in comm}; T3 = "data/hprcv2.phr_superpop_community_shares.tsv"
-    fact("Supplementary Table 3 holds the PHR counts of this computation", all(int(r[f"{k}_phrs"]) == cnt[k][r["community"]] for r in A.tsv(T3) for k in cnt), T3)
+    fact("Supplementary Table 2 holds the PHR counts of this computation", all(int(r[f"{k}_phrs"]) == cnt[k][r["community"]] for r in A.tsv(T3) for k in cnt), T3)
     rg = {c: 100 * (max(v.values()) - min(v.values())) for c, v in share.items()}; top = max(rg, key=rg.get); bound = math.ceil(rg[top] * 10 - 1e-9) / 10; lo, hi = min(share[top], key=share[top].get), max(share[top], key=share[top].get)
     A.log(f"largest spread of a community share between superpopulations: {rg[top]:.3f} percentage points in {top} ({lo} {100 * share[top][lo]:.3f}% to {hi} {100 * share[top][hi]:.3f}%), stated as at most {bound:.1f}"); fact("C7 is made of the five acrocentric short arms", comm[top] == {f"chr{c}_p" for c in (13, 14, 15, 21, 22)}, AS)
     kb = f"{float(md.pop()):.0f}"; fl = f"{100 * min(fr):.1f}"; fh = f"{100 * max(fr):.1f}"; sh = f"within {bound:.1f} percentage points"
-    need(N, f"All five superpopulations carry PHRs on the same {n_arm} arms, with the same median PHR length of {kb} kb and {fl}-{fh}% of flanks carrying a PHR (Supplementary Table 2), and each community holds the same share of the PHRs of every superpopulation {sh}", f"{SP}, {CT}")
+    need(N, f"All five superpopulations carry PHRs on the same {n_arm} arms, with the same median PHR length of {kb} kb and {fl}-{fh}% of flanks carrying a PHR (Supplementary Table 1), and each community holds the same share of the PHRs of every superpopulation {sh}", f"{SP}, {CT}")
     need(L, f"all five superpopulations carry PHRs on the same {n_arm} arms, with the same median PHR length of {kb} kb and {fl} to {fh}% of flanks carrying a PHR", f"{SP}, {CT}")
     need(L, f"Each community holds the same share of the PHRs of every superpopulation, {sh} (largest range in {top}, the acrocentric short arms, {100 * share[top][lo]:.1f}% of {lo} PHRs to {100 * share[top][hi]:.1f}% of {hi} PHRs", f"{CT}, {AS}, {LB}")
     aff = A.tsv(S + "affinity.final.freq754_231x.lambda01.tsv.xz"); AF = S + "affinity.final.freq754_231x.lambda01.tsv.xz"; ni = len({r["sample"] for r in aff})
