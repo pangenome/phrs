@@ -156,7 +156,8 @@ def main():
         ind = sum(1 for op, n, t0, _ in ops if op in "ID" and s <= t0 < s + ln)
         bins = [ok_bin[b] for b in range(s // 1000, (s + ln - 1) // 1000 + 1) if b in ok_bin]
         rows.append(dict(old_start=s, old_end=s + ln, seg=seg, donor=r["q"], strand=r["strand"], subst=sub, indels=ind,
-                         d_allele=sum(x for x, _ in bins) / len(bins), d_donor=sum(y for _, y in bins) / len(bins)))
+                         n_informative=len(bins), d_allele=sum(x for x, _ in bins) / len(bins) if bins else float('nan'),
+                         d_donor=sum(y for _, y in bins) / len(bins) if bins else float('nan')))  # nan: no informative 1 kb bin in the site
     rows.sort(key=lambda x: x["old_start"])
     new, prev, shift = [], 0, 0
     for x in rows:
@@ -175,7 +176,7 @@ def main():
         fh.write(f">{target}\n")
         for i in range(0, len(mseq), 80):
             fh.write(mseq[i:i + 80] + "\n")
-    cols = ["new_start", "new_end", "old_start", "old_end", "donor", "strand", "subst", "indels", "d_allele", "d_donor"]
+    cols = ["new_start", "new_end", "old_start", "old_end", "donor", "strand", "subst", "indels", "n_informative", "d_allele", "d_donor"]
     with open(a.out + ".plants.tsv", "w") as fh:
         fh.write("target\tlength\t" + "\t".join(cols) + "\n")
         for x in rows:

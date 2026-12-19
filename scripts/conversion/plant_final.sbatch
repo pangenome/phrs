@@ -31,7 +31,7 @@ grep "_${RA}.paf.gz$" $R/lists/final.list > $W/src.txt; log "$(wc -l < $W/src.tx
 bash $R/scripts/stage_pafs.sh $W/src.txt $KEEP $W.paf 8
 ls $W.paf/*.paf.gz > $W/local.txt
 $PY $R/scripts/plant_tracts.py --list $W/local.txt --fasta $FA --recipient-arm $RA --donor-arm $DA --index $I --lengths $LENGTHS \
-    --max-indel $MAXINDEL --min-placed 1 --samtools $ST --out $W/out/$N "$@" 2> $W/out/$N.plant.log
+    --max-indel $MAXINDEL --min-placed 1 --samtools $ST --out $W/out/$N "$@" 2> $W/out/$N.plant.log || { tail -20 $W/out/$N.plant.log; log "ERROR plant_tracts.py failed"; exit 1; }
 log "planted: $(tail -1 $W/out/$N.plant.log)"
 NAME=$(head -1 $W/out/$N.fa | cut -c2-); ORIG=$W.paf/hprcv2.1Mb.telo_500kb_trimmed.all-vs-$(echo "$NAME" | tr ':@#-' '____').paf.gz
 [ -s $ORIG ] || { log "ERROR no staged original PAF $ORIG"; exit 1; }
