@@ -50,11 +50,38 @@ items <- lapply(sources, function(src) {
 # with st_logscatter() of fig_style.R, the same function as the left panel of Fig. 3c.
 source(file.path(script_dir, "fig_style.R"))
 G <- st_logscatter_geom()
+# The note "y axis: log scale; 0 shown at floor" is two lines right-aligned above the n and rho box (2026-12-18): on one line
+# at the top left it ran under the fit line, which leaves the top of the panel at x about 0.95. The check stops the script if the
+# fit line crosses the stats or note box, and logs how many dots lie under each box.
+STATS_INSET <- c(0.02, 0.09)
+check_boxes <- function(it) {
+  x <- it$d$jaccard; y <- it$d$hic_contact_norm; yp <- pmax(y, min(y[y > 0]) / 2); ly <- log10(yp); fit <- lm(ly ~ x)
+  B <- list(stats = stats_box(it), note = note_box(it))
+  for (k in names(B)) {
+    b <- B[[k]]; xs <- seq(max(b[["l"]], min(x)), min(b[["r"]], max(x)), length.out = 400)
+    fy <- predict(fit, data.frame(x = xs)); cross <- any(fy >= b[["b"]] & fy <= b[["t"]])
+    under <- sum(x >= b[["l"]] & x <= b[["r"]] & ly >= b[["b"]] & ly <= b[["t"]])
+    cat(sprintf("%-20s %-5s box y %.2f..%.2f (log10), fit line crosses: %s, dots under the box: %d of %d\n",
+                it$src$dataset, k, b[["b"]], b[["t"]], cross, under, it$n))
+    if (cross) stop(it$src$dataset, ": fit line crosses the ", k, " box")
+  }
+  if (B$note[["t"]] > par("usr")[4] + 1e-6) stop(it$src$dataset, ": note box leaves the panel")
+}
+box_of <- function(r) c(l = r$rect$left, r = r$rect$left + r$rect$w, b = r$rect$top - r$rect$h, t = r$rect$top)
+stats_args <- function(it) list(x = "bottomright", inset = STATS_INSET, cex = st_cex(ST[["text"]]),
+  legend = c(sprintf("n = %s PHR pairs", format(it$n, big.mark = ",")), sprintf("Spearman rho = %s", fmt_rho(it$rho))))
+stats_box <- function(it) box_of(do.call(legend, c(stats_args(it), plot = FALSE)))
+note_args <- function(it) list(x = "bottomright", inset = c(STATS_INSET[1], STATS_INSET[2] + (stats_box(it)[["t"]] - stats_box(it)[["b"]]) / diff(par("usr")[3:4])),
+  cex = st_cex(ST[["text"]]), text.font = 3, legend = c("y axis: log scale;", "0 shown at floor"))
+note_box <- function(it) box_of(do.call(legend, c(note_args(it), plot = FALSE)))
 draw <- function() {
   par(cex = 0.83, family = "sans", mar = G$mar, pty = "s"); st_scale(1)
   it <- items[[1]]
   st_logscatter(it$d$jaccard, it$d$hic_contact_norm, it$src$color,
-                "PHR-pair Jaccard similarity", "3D contact frequency", it$rho, legend_inset = c(0.02, 0.09))
+                "PHR-pair Jaccard similarity", "3D contact frequency", it$rho, legend_inset = STATS_INSET, note = FALSE)
+  do.call(legend, c(note_args(it), list(bty = "o", bg = adjustcolor("white", 0.8), box.col = NA)))
+  box(lwd = 0.75)
+  check_boxes(it)
 }
 png(file.path(out_dir, "Fig3a_human_scatter.png"),
     width = round(G$w * 600), height = round(G$h * 600), res = 600, type = "cairo"); draw(); dev.off()
