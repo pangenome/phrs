@@ -55,9 +55,9 @@ def run(A):
     # ---- software and parameters of the graph
     V = {k: A.grab(P, rx) for k, rx in dict(pggb=r"pggb (v[\d.]+)-", commit=r"pggb v[\d.]+-\d+-g([0-9a-f]{7})", wfmash=r"host \S+; (v[\d.]+)-", seqwish=r"seqwish (v[\d.]+)-", smoothxg=r"smoothxg (v[\d.]+)-", odgi=r"odgi (v[\d.]+)-", gfaffix=r"gfaffix ([\d.]+);").items()}
     pid = A.grab(P, r"pggb -i \S+ -o \S+ -p (\d+) ")
-    VG = S + "pggb.2927018.vg_evidence.log"; vgt = A.raw(VG)  # vg is not computed: the run did not have it (see the fact below), so the version in the text stays @@
+    VG = S + "pggb.2927018.vg_evidence.log"; vgt = A.raw(VG)  # the final run had no vg, so the Methods do not name it
     fact("the final graph run had no vg: its log says vg was not found, its parameter file has an empty vg version and no vg deconstruct, so no vg version can be computed for this graph", "vg: command not found" in vgt and re.search(r"^\d+-\s+version:\s*$", vgt, re.M) is not None and "deconstruct:        false" in vgt, VG)
-    need(N, f"input to pggb {V['pggb']} (commit {V['commit']}, with wfmash {V['wfmash']}, seqwish {V['seqwish']}, smoothxg {V['smoothxg']}, odgi {V['odgi']}, GFAffix v{V['gfaffix']} and vg @@) at {pid}% identity, giving an explicit graph with {nodes:,} nodes and {edges:,} edges", f"{P}; vg: not found in this run ({VG}), the only vg version in the repository is the pin of the earlier graph (submission call) in response/notes/tool_versions_and_pins.md")
+    need(N, f"input to pggb {V['pggb']} (commit {V['commit']}, with wfmash {V['wfmash']}, seqwish {V['seqwish']}, smoothxg {V['smoothxg']}, odgi {V['odgi']} and GFAffix v{V['gfaffix']}) at {pid}% identity, giving an explicit graph with {nodes:,} nodes and {edges:,} edges", f"{P}; vg: not found in this run ({VG}), the only vg version in the repository is the pin of the earlier graph (submission call) in response/notes/tool_versions_and_pins.md")
     nm = A.grab(S + "comm.2927019.log", r"\[CHECK\] Distance matrix: (\d+) x \d+", int); fact("the similarity matrix of the community job has one row per PHR", nm == n_phr, S + "comm.2927019.log")
     need(N, f"giving a {nm:,}×{nm:,} matrix", S + "comm.2927019.log")
     # ---- communities, seeds, silhouettes
