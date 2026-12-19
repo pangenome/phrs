@@ -260,11 +260,12 @@ make_blocks <- function(order_vec) {
 
 # Print size: the figure is drawn 338.6 pt (the paper text width) wide, so ggplot sizes are page
 # points (text size in mm = pt / .pt). Paper style (submission/scripts/figures/fig_style.R): axis
-# title 7 pt, row labels and legend 6 pt. Dense labels as large as fits a 5.5 pt column: arm
-# names 5 pt (4.1 before), cell counts 4 pt (3.5 before), community labels up to 5 pt, never below
-# their former page size (3.3 pt, 2.7 pt for C10 and C13). Line widths keep their former page width (old 15 in device
-# printed at 0.3135).
+# title 7 pt, row labels and legend 6 pt. Dense labels at the 5 pt minimum of Nature (2026-12-18, before: cell counts 4 pt,
+# community labels 2.7-5 pt): arm names, cell counts and every community label 5 pt. A community label wider than its
+# block (C10, C13: 9.2 pt in a 5.5 pt column) that would touch the previous label goes on a second line above, and the
+# separator lines stop below that line. Line widths keep their former page width (old 15 in device printed at 0.3135).
 W_IN <- 338.59 / 72; H_IN <- 1.9; K <- 0.3135; PT <- ggplot2::.pt
+LAB_PT <- 5; SEP_TOP <- 0.92; LINE2_Y <- 1.08; GAP_PT <- 2.5   # community label size (pt); separator top and second label line, in rows above the top row (first line at 0.72); least gap between labels of one line (pt)
 plot_one <- function(order_name, order_vec, out_prefix) {
   plot_dt <- copy(component_counts)
   plot_dt <- plot_dt[chrom_arm %in% order_vec & class_id %in% present_classes]
@@ -314,12 +315,12 @@ plot_one <- function(order_name, order_vec, out_prefix) {
     geom_text(
       data = plot_dt[copy_burden > 0 & copy_burden <= 5],
       aes(label = text_label),
-      color = "#1f1f1f", size = 4 / PT, fontface = "bold", show.legend = FALSE
+      color = "#1f1f1f", size = 5 / PT, fontface = "bold", show.legend = FALSE
     ) +
     geom_text(
       data = plot_dt[copy_burden > 5],
       aes(label = text_label),
-      color = "white", size = 4 / PT, fontface = "bold", show.legend = FALSE
+      color = "white", size = 5 / PT, fontface = "bold", family = "Nimbus Sans Narrow", show.legend = FALSE   # 32 and 33: 5.6 pt wide in Nimbus Sans Bold, 4.6 pt in Narrow, in a 5.5 pt column
     ) +
     geom_point(
       data = data.table(x = 1, y = 1, arm = factor(c("p", "q"), levels = c("p", "q"))),
@@ -365,25 +366,41 @@ plot_one <- function(order_name, order_vec, out_prefix) {
            colour = guide_legend(nrow = 1, label.position = "right", order = 2,
                                  override.aes = list(alpha = 1, size = 2)))
 
-  if (nrow(blocks) > 0) {
-    p <- p +
-      geom_vline(
-        xintercept = blocks[end < length(order_vec), end + 0.5],
-        color = "#4d4d4d",
-        linewidth = 0.25 * K
-      )
+  # community labels, 5 pt bold. Widths from the Nimbus Sans Bold advances of "C" (0.722 em) and digits (0.556 em). A label
+  # closer than GAP_PT to the previous label of the first line goes on the second line, which must then be free. A label on
+  # the first line wider than its block crosses the separators beside it: those stop at the top of the grid.
+  sig <- blocks$community != "NO_SIGNAL_ARM"
+  lab_w <- ifelse(sig, LAB_PT * (0.722 + 0.556 * (nchar(blocks$community) - 1)), 0)
+  cx <- blocks$mid * col_pt
+  line2 <- rep(FALSE, nrow(blocks)); right1 <- -Inf; right2 <- -Inf
+  for (i in which(sig)) {
+    left <- cx[i] - lab_w[i] / 2; right <- cx[i] + lab_w[i] / 2
+    if (left - right1 >= GAP_PT) right1 <- right
+    else if (left - right2 >= GAP_PT) { line2[i] <- TRUE; right2 <- right }
+    else stop("community label ", blocks$community[i], " overlaps both label lines")
   }
-  if (nrow(signal_blocks) > 0) {
+  wide1 <- sig & !line2 & lab_w > blocks$n_arms * col_pt
+  sep_top <- rep(n_rows + SEP_TOP, max(nrow(blocks) - 1, 0))     # separator i lies between blocks i and i + 1
+  for (i in which(wide1)) { k <- c(i - 1, i); sep_top[k[k >= 1 & k <= length(sep_top)]] <- n_rows + 0.5 }
+  message("community labels ", LAB_PT, " pt; second line: ", paste(blocks$community[line2], collapse = " "),
+          "; crossing separators, which stop at the grid: ", paste(blocks$community[wide1], collapse = " "),
+          "; widths/block (pt) ", paste(sprintf("%s %.1f/%.1f", blocks$community[sig], lab_w[sig], (blocks$n_arms * col_pt)[sig]), collapse = ", "))
+  if (nrow(blocks) > 1) {
+    xb <- blocks[end < length(order_vec), end + 0.5]
+    p <- p +
+      annotate("segment", x = xb, xend = xb, y = 0.5, yend = sep_top,
+               color = "#4d4d4d", linewidth = 0.25 * K)
+  }
+  if (any(sig)) {
     p <- p +
       annotate(
         "text",
-        x = signal_blocks$mid,
-        y = n_rows + 0.72,
-        label = signal_blocks$community,
-        size = pmax(ifelse(signal_blocks$community %in% c("C10", "C13"), 3.0, 3.7) * K * PT,
-                    pmin(5, 0.8 * signal_blocks$n_arms * col_pt / (0.72 * nchar(signal_blocks$community)))) / PT,
+        x = blocks$mid[sig],
+        y = n_rows + ifelse(line2[sig], LINE2_Y, 0.72),
+        label = blocks$community[sig],
+        size = LAB_PT / PT,
         fontface = "bold",
-        color = community_palette[signal_blocks$community]
+        color = community_palette[blocks$community[sig]]
       )
   }
   if (nrow(no_signal_block) > 0) {
@@ -415,7 +432,7 @@ for (nm in names(orderings)) {
 }
 
 combined_pdf <- file.path(out_dir, "functional_component_arm_heatmap.review_pages.pdf")
-pdf(combined_pdf, width = 12.8, height = 4.6, onefile = TRUE)
+cairo_pdf(combined_pdf, width = 12.8, height = 4.6, onefile = TRUE)   # not pdf(): its PostScript font database lacks Nimbus Sans Narrow (32 and 33 in the figure)
 for (nm in names(plots)) print(plots[[nm]])
 dev.off()
 

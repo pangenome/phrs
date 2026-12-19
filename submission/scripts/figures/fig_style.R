@@ -44,7 +44,7 @@ st_axes <- function(xat, yat, xlab, ylab, xlabels = TRUE, ylabels = TRUE, ylabel
 # positive value), linear fit on log10, n and Spearman rho bottom right, note top left.
 # Ticks at every decade, labels at every other decade counted from the top.
 st_logscatter_labels <- c("0.01", "0.001", "1e-04", "1e-05", "1e-06", "1e-07")
-st_logscatter <- function(x, y, col, xlab, ylab, rho, legend_inset = c(0.02, 0.04)) {
+st_logscatter <- function(x, y, col, xlab, ylab, rho, legend_inset = c(0.02, 0.04), note = TRUE) {   # note = FALSE: the caller draws the top-left note
   floor_y <- min(y[y > 0]) / 2; yp <- pmax(y, floor_y)
   plot(x, yp, log = "y", pch = 21, bg = adjustcolor(col, alpha.f = 0.22),
        col = adjustcolor("#1f1f1f", alpha.f = 0.12), lwd = 0.25, cex = st_cex(2.4),
@@ -62,7 +62,7 @@ st_logscatter <- function(x, y, col, xlab, ylab, rho, legend_inset = c(0.02, 0.0
   legend("bottomright", inset = legend_inset, bty = "o", bg = adjustcolor("white", 0.8), box.col = NA, cex = st_cex(ST[["text"]]), text.col = "#222222",
          legend = c(sprintf("n = %s PHR pairs", format(length(x), big.mark = ",")),
                     sprintf("Spearman rho = %s", formatC(rho, format = "f", digits = 3))))
-  legend("topleft", legend = "y axis: log scale; 0 shown at floor", bty = "o", bg = adjustcolor("white", 0.8), box.col = NA,
+  if (note) legend("topleft", legend = "y axis: log scale; 0 shown at floor", bty = "o", bg = adjustcolor("white", 0.8), box.col = NA,
          cex = st_cex(ST[["text"]]), text.font = 3, inset = c(-0.03, -0.01))
   box(lwd = 0.75)                                  # the note background covers part of the frame line
 }

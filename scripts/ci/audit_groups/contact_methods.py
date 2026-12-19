@@ -150,7 +150,7 @@ def run(A):
     T1, T2 = sorted(kept)
     A.fact(G, "the first line of mapq_filter_counts.txt is the HG002 log (sc_collect.sbatch writes mapqHG002 before mapqCHM13)", bool(re.search(r"mapqHG002\.\d+\.log \$Q/logs/mapqCHM13", A.raw("scripts/hic/sc_collect.sbatch"))), "scripts/hic/sc_collect.sbatch")
     A.fact(G, "the MAPQ thresholds of the simulation tables equal those of the real-read counts", sorted(sim_p)[1:] == [T1, T2], SC + "mapq_filter_counts.txt + " + SN + "realistic/null_wprof_pk40.rates_by_mapq.tsv")
-    A.need(G, P, f"(HG002 Hi-C read {MATE}: {100 * float(simr[0]['mismatch_per_base']):.2f}% simulated, {100 * float(real[0]['mismatch_per_base']):.2f}% real) and in the fraction of pairs passing MAPQ \\geq{T1} and \\geq{T2} ({pc(sim_p[T1] / sim_p[0])} and {pc(sim_p[T2] / sim_p[0])} simulated, {pc(kept[T1] / tot)} and {pc(kept[T2] / tot, 2)} real)", SC + "errrate/errrate6_hg002_m1.rates.tsv + " + SN + "realistic/ + " + SC + "mapq_filter_counts.txt")
+    A.need(G, P, f"(HG002 Hi-C read {MATE}: {100 * float(simr[0]['mismatch_per_base']):.2f}% simulated, {100 * float(real[0]['mismatch_per_base']):.2f}% real) and in the fraction of pairs passing MAPQ \\geq{T1} and \\geq{T2} ({pc(sim_p[T1] / sim_p[0])} and {pc(sim_p[T2] / sim_p[0])} simulated, {pc(kept[T1] / tot)} and {pc(kept[T2] / tot)} real)", SC + "errrate/errrate6_hg002_m1.rates.tsv + " + SN + "realistic/ + " + SC + "mapq_filter_counts.txt")
     # bins of the simulation that keep their reads (unique bins), threshold TH
     TH = 0.05; ua = D + "uniqbins5/uniqbins.2955263.args.txt"
     A.fact(G, "the unique-bin runs of the final set used max_out and max_foreign equal to the threshold of the text", g(ua, rf"'max_out': ({TH}), 'max_foreign': {TH}", float) == TH, ua)
