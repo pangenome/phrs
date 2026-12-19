@@ -33,7 +33,7 @@ def run(A):
     TIP_LO, TIP_HI = (A.grab("scripts/final33_reruns/final33_numbers.py", rx, int) for rx in (r"for lo, hi in \(\((\d+), \d+\)", r"for lo, hi in \(\(\d+, (\d+)\)"))  # telomeric-end bins of R (kb)
     MID = (20, 50)  # distance range (kb) the Results sentence summarizes: selects the bins below
     MU = A.grab("scripts/ci/hprc_heterolog_divergence.py", r"MU = ([\d.e-]+)", float)      # substitutions per base per generation
-    BOX_MIN, BOX_BINS = A.grab(FIG, r'x\["from_kb"\] >= (\d+)\]', int), A.grab(FIG, r"if len\(v\) >= (\d+):", int)  # Extended Data Fig. 5c: bins from this distance, at least this many
+    BOX_MIN, BOX_BINS = A.grab(FIG, r'x\["from_kb"\] >= (\d+)\]', int), A.grab(FIG, r"if len\(v\) >= (\d+):", int)  # Extended Data Fig. 6c: bins from this distance, at least this many
     BOXES = re.findall(r'"(C\d+)":', re.search(r"TIERS = \{(.*?)\}", A.raw(FIG), re.S).group(1))  # communities drawn as separate boxes
     CONF = 0.95  # confidence level of the Poisson bound (convention)
 
@@ -96,7 +96,7 @@ def run(A):
     fact("two CHM13 windows (9p and 9q) in each bin of the alignability table", len(near) == len(far) == 2, ALN)
     ab = lambda rows, c: [float(r[c]) for r in rows]; fy = {round(v, -3) for v in ab(far, "median_target_span_bp")}; fact("the median target span of the far records rounds to one value, 50,000 bp", len(fy) == 1, ALN)
     A.need(G, P, f"on the CHM13 9p and 9q windows, {int(min(ab(near, 'records')))}-{int(max(ab(near, 'records')))} records of median length {int(min(ab(near, 'median_target_span_bp'))):,}-{int(max(ab(near, 'median_target_span_bp'))):,} bp lie {NEAR}-{NEAR + ABIN} kb from the telomere, against {int(min(ab(far, 'records'))):,}-{int(max(ab(far, 'records'))):,} records of about {int(fy.pop()):,} bp beyond {FAR} kb", ALN)
-    # the per-arm curves of Extended Data Fig. 5a: median over arms per bin
+    # the per-arm curves of Extended Data Fig. 6a: median over arms per bin
     bins = sorted({(f_, t_) for rows in byarm.values() for f_, t_, v in rows if f_ >= MASK}); cur_med = {bn: st.median(v for rows in byarm.values() for f_, t_, v in rows if f_ == bn[0]) for bn in bins}
     n_in = lambda bn: sum(any(f_ == bn[0] for f_, t_, v in rows) for rows in byarm.values()); fact("every bin of the median curve has at least 10 arms", all(n_in(bn) >= 10 for bn in bins), D + "ed5_arm_curves.tsv.xz")
     tip = [bn for bn in bins if bn[1] <= TIP_HI]; mid = [bn for bn in bins if MID[0] <= bn[0] and bn[1] <= MID[1]]

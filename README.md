@@ -304,7 +304,7 @@ bash run_p1.sh --submit v132
 
 - Input: the released WashU assemblies and the HiFi, ONT and Illumina reads of the four individuals.
 - Output: `release_v1.3.2/` under the pedigree working directory and the run tables (job 2994224, `figs_cluster.sbatch`).
-- Centromere mask in each assembly's own coordinates: `scripts/pedigree/fig5_v131_check/cenfix/` (`cen_mask.py`, `cenfix_submit.sh`, `cenfix_submit2.sh`, README there). It reruns the window filter and the similarity steps of the three transmissions, the released v1.3.1 paternal scan and the permuted parent-child pairs. The runs of the three transmissions are byte-identical to job 2994224. The paper's window counts, the permuted-pair counts and Extended Data Fig. 6c come from these runs (`cenfix/ed6/`).
+- Centromere mask in each assembly's own coordinates: `scripts/pedigree/fig5_v131_check/cenfix/` (`cen_mask.py`, `cenfix_submit.sh`, `cenfix_submit2.sh`, README there). It reruns the window filter and the similarity steps of the three transmissions, the released v1.3.1 paternal scan and the permuted parent-child pairs. The runs of the three transmissions are byte-identical to job 2994224. The paper's window counts, the permuted-pair counts and Extended Data Fig. 7c come from these runs (`cenfix/ed6/`).
 - Genome-wide identity-margin distribution (Methods, Response Fig. 2): `scripts/pedigree/fig5_v131_check/margins/margins.py` and `plot_margins.R`, run on the own-mask tables (output `scripts/pedigree/fig5_v131_check/cenfix/margins2/`).
 
 ### 15. Figures, Source Data and the manuscript

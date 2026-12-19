@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extended Data Fig. 5 (file names keep the old ED6 numbering) - paralog/allelic divergence as a function of distance from the telomere.
+"""Extended Data Fig. 6 (submission numbering since 2026-12-19, the file names carry the ED6 of an older draft) - paralog/allelic divergence as a function of distance from the telomere.
 
 Panel A: per-arm curves from histogram medians (robust to heavy tails), plus the cohort median.
 Panel B: one curve per individual chromosome end (weighted ratios; texture, not magnitude), with

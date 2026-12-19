@@ -4,7 +4,7 @@
 #   tiers.final.tsv, numbers.final.tsv   copies of final33_reruns/report/ (README step 8, job 2985195)
 #   keep18794.txt.xz                     the 18,794 final window names (README step 3, call w500final33.f773342)
 #   ed5_arm_curves.tsv.xz                per arm and distance bin the paralogous/allelic ratio of final/divergence/telomere_end_curves.json
-#                                        (36.8 MB, sha256 024b404d... as recorded in submission/source_data/README.md for ED5)
+#                                        (36.8 MB, sha256 024b404d... as recorded in submission/source_data/README.md for ED6)
 #   MANIFEST.tsv                         file, origin, origin_md5, how
 # usage: bash make_terra_sources.sh
 set -euxo pipefail

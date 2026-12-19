@@ -5,10 +5,10 @@ a  Three-tier structure: for each Leiden community, divergence among its member 
    allelic divergence. 1.0 = non-homologous copies as similar as alleles.
 b  Allelic versus paralogous divergence, cumulative over aligned base pairs.
 c  Paralogous/allelic ratio against distance from the telomere, one vote per chromosome arm; the first
-   ~6 kb is excluded (TERRA promoter array, ratio undefined). Coloured: the median of each community over its
-   chromosome ends, computed as in Extended Data Fig. 5b.
+   ~6 kb is excluded (TERRA promoter array: the ratio is computed there, but tandem-copy misalignment inflates the allelic denominator). Coloured: the median of each community over its
+   chromosome ends, computed as in Extended Data Fig. 6b.
 d  Copy trees of four duplicon families (point neighbour-joining topology, arbitrary root, as Extended Data
-   Fig. 8): the acrocentric short-arm repeat, DDX11L and OR4G (copies of different ends interleave) and
+   Fig. 5): the acrocentric short-arm repeat, DDX11L and OR4G (copies of different ends interleave) and
    TUBB8 (each end forms its own clade). The strip under each tree gives the arm of each copy.
 
 Inputs are listed in sources.tsv. Run from this directory: python3 figure_fig5_concerted.py
@@ -130,7 +130,7 @@ for rr in arms.values():
     if len(xs) >= 5: ax.plot(xs, ys, color="#b0b0b0", lw=0.3, alpha=0.15, zorder=1)  # lighter than before (meeting 2026-12-08: less overplotting)
 ax.plot([], [], color="#b0b0b0", lw=0.8, label="one arm")
 ax.plot(mx, my, color="k", lw=1.6, zorder=6, label="median over arms")
-# community medians over chromosome ends, as Extended Data Fig. 5b (figure_ed6_telomere_profile.py): same JSON, ends with
+# community medians over chromosome ends, as Extended Data Fig. 6b (figure_ed6_telomere_profile.py): same JSON, ends with
 # >= 6 usable bins, communities with >= 3 ends, bins with >= 20 values
 CLAB = {"C7": "C7 acrocentric", "C15": "C15 PAR1", "C14": "C14 PAR2", "C3": "C3 (3q/11p/15q/19p)",
         "C8": "C8 (7p/9q/16q)", "C11": "C11 (1p/5q/6q/8p)", "C1": "C1 (4q/10q)"}

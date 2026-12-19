@@ -1,7 +1,7 @@
 """Audit group `pedigree`: the WashU three-generation pedigree (PAN011 grandfather, PAN010 grandmother, PAN027 mother, PAN028 granddaughter).
 
 Covers the paper sections "Direct test for exchange between non-homologous ends", "Pedigree direct-alignment windows", the legend of Extended Data
-Fig. 6, and the letter sections "Referee #1 Major point 2" and "Referee #5 L229-230". Every value comes from a table of the final scan
+Fig. 7, and the letter sections "Referee #1 Major point 2" and "Referee #5 L229-230". Every value comes from a table of the final scan
 (own centromere masks, corrected assemblies v1.3.2, 754-seed partition), the release README, a script or a log.
 Sources: data/audit_sources/pedigree/ (MANIFEST.tsv lists origin host, path and md5, scripts/ci/audit_groups/make_pedigree_sources.py derives the rest),
 scripts/pedigree/fig5_v131_check/cenfix/margins2/ (final margins), data/fig5_{v132,rel131}_*.class_winners*.tsv.gz (same md5 as the cluster files of the final scan).
@@ -285,14 +285,14 @@ def run(A):
     ni = len(A.tsv("data/hprcv2.sample_superpopulation.tsv")); A.need(G, L, f"organized into communities across {ni} individuals", "data/hprcv2.sample_superpopulation.tsv")
     A.need(G, L, f"({pat['acro_acro'][0]} runs and {kb(pat['acro_acro'][1])} kb from PAN011 (grandfather) to PAN027 (mother), {mat['acro_acro'][0]} runs and {kb(mat['acro_acro'][1])} kb from PAN010 (grandmother) to PAN027, {kid['acro_acro'][0]} runs and {kb(kid['acro_acro'][1])} kb from PAN027 to PAN028 (granddaughter))", sr)
 
-    # ---- Extended Data Fig. 6 legend
-    e6 = xl("submission/source_data/Source_Data_ED6.xlsx", "ED6b")[1:]; E6 = "submission/source_data/Source_Data_ED6.xlsx"
-    inside = lambda s_: t0 <= s_ < t1; cor = [r for r in e6 if r[0] == "corrected"]
-    tw6 = sorted({r[1] for r in cor if inside(r[1])}); inter = [r for r in cor if r[3] == "interchrom" and inside(r[1])]; h2, h1 = sum(r[4].startswith("PAN011#joint#h2_chr3") for r in inter), sum(r[4].startswith("PAN011#joint#h1_chr3") for r in inter)
-    A.fact(G, "the tract windows of the legend are the windows of the graph dice table and every interchromosomal winner there is a chr3 copy", len(tw6) == tw and h1 + h2 == len(inter) == tw and all("_chr3" in r[4] for r in inter), E6)
+    # ---- Extended Data Fig. 7 legend
+    e7 = xl("submission/source_data/Source_Data_ED7.xlsx", "ED7b")[1:]; E7 = "submission/source_data/Source_Data_ED7.xlsx"
+    inside = lambda s_: t0 <= s_ < t1; cor = [r for r in e7 if r[0] == "corrected"]
+    tw7 = sorted({r[1] for r in cor if inside(r[1])}); inter = [r for r in cor if r[3] == "interchrom" and inside(r[1])]; h2, h1 = sum(r[4].startswith("PAN011#joint#h2_chr3") for r in inter), sum(r[4].startswith("PAN011#joint#h1_chr3") for r in inter)
+    A.fact(G, "the tract windows of the legend are the windows of the graph dice table and every interchromosomal winner there is a chr3 copy", len(tw7) == tw and h1 + h2 == len(inter) == tw and all("_chr3" in r[4] for r in inter), E7)
     n19 = len({r[1] for r in cor if r[3] == "interchrom" and "chr19" in r[4] and not inside(r[1])}); cm = [r[5] for r in cor if r[3] == "same_chrom" and inside(r[1])]
-    A.need(G, P, f"Best-match identity in {win // 1000} kb windows along the PAN027 paternal chr9q subtelomere", E6)
-    A.need(G, P, f"falls across the shaded {tkb} kb tract", E6); A.need(G, P, f"in {h2} and haplotype {H1} in {h1} of the {tw} tract windows, chr19 in {n19} windows outside the tract", E6)
-    A.need(G, P, f"Methods, {dor:.4f} to the PAN027 sequence in the tract", dsrc); A.need(G, P, f"matches at {sum(cm) / len(cm):.3f} across the tract (dice {dco:.4f})", f"{E6}, {dsrc}")
+    A.need(G, P, f"Best-match identity in {win // 1000} kb windows along the PAN027 paternal chr9q subtelomere", E7)
+    A.need(G, P, f"falls across the shaded {tkb} kb tract", E7); A.need(G, P, f"in {h2} and haplotype {H1} in {h1} of the {tw} tract windows, chr19 in {n19} windows outside the tract", E7)
+    A.need(G, P, f"Methods, {dor:.4f} to the PAN027 sequence in the tract", dsrc); A.need(G, P, f"matches at {sum(cm) / len(cm):.3f} across the tract (dice {dco:.4f})", f"{E7}, {dsrc}")
     A.need(G, P, f"the pink ribbon marks PAR1 ({kb(par[1])} kb in {W[par[0]]} runs)", sr); A.need(G, P, f"matches the PAN011 chr9q at dice {dco:.4f} across the tract and his chr3q comes second ({dch3:.4f})", dsrc)
     A.need(G, P, f"the PAN027 chr1 ({xs / 1e6:.2f}-{xe / 1e6:.2f} Mb, {kb(xe - xs)} kb) to the PAN011 chr22p", sr)

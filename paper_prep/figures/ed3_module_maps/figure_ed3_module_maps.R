@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# ED3 (module maps) - see README.md: legacy paper_prep/figures/ed3/ holds an unrelated
+# ED8 (module maps, submission numbering since 2026-12-19, this directory keeps the old name) - see README.md: legacy paper_prep/figures/ed3/ holds an unrelated
 # superseded TAR1/telomere figure, so this figure lives in its own directory.
 # Module maps of subtelomeric arm ends: 25 kb bins labelled by the partner arm that
 # contributes the most aligned bp to them (HPRCv2 all-vs-all flank alignments).

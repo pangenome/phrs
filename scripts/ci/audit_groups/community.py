@@ -159,9 +159,9 @@ def run(A):
     aff = A.tsv(S + "affinity.final.freq754_231x.lambda01.tsv.xz"); AF = S + "affinity.final.freq754_231x.lambda01.tsv.xz"; ni = len({r["sample"] for r in aff})
     fact("the affinity table of the 231 individuals holds neither HG00272 nor CHM13 and has 231 samples, one fewer than the HPRC individuals", ni == n_ind - 1 and not {"HG00272", "CHM13"} & {r["sample"] for r in aff} and ni == len(lab) - 1, AF)
     anmin = A.grab("scripts/popgen/genomewide_fst_hprcv2.py", r'if min\(an\) < (\d+): n\["an_lt2"\]', int); need(N, f"with at least {W[anmin]} called haplotypes per superpopulation that are polymorphic in the {ni} individuals", "scripts/popgen/genomewide_fst_hprcv2.py")
-    ed8 = [re.fullmatch(r"ED8\w_(C\d+)_chr(\d+|[XY])([pq])\.png", f.name).groups() for f in sorted((R / "submission/fig/MainFigures").glob("ED8*.png"))]
-    fact("every ED8 panel shows an arm of the community in its file name", all(f"chr{a}_{b}" in comm[c] for c, a, b in ed8), "submission/fig/MainFigures/ED8* + " + AS)
-    need(N, f"duplications and gene models) of {W[len({c for c, _, _ in ed8})]} communities", "submission/fig/MainFigures/ED8*")
+    ed1 = [re.fullmatch(r"ED1\w_(C\d+)_chr(\d+|[XY])([pq])\.png", f.name).groups() for f in sorted((R / "submission/fig/MainFigures").glob("ED1*.png"))]
+    fact("every ED1 panel shows an arm of the community in its file name", all(f"chr{a}_{b}" in comm[c] for c, a, b in ed1), "submission/fig/MainFigures/ED1* + " + AS)
+    need(N, f"duplications and gene models) of {W[len({c for c, _, _ in ed1})]} communities", "submission/fig/MainFigures/ED1*")
     need(N, f"that are polymorphic in the {ni} individuals, counted alleles per haplotype per superpopulation", AF); need(N, f"for the {A.lit(CI, E[4])}% interval", "definition of the interval level")
     need(N, f"We used the {ni} individuals present in the HPRCv2 graph (HG00272 was held out of the graph by the HPRC) and excluded HG00272 and CHM13 from the subtelomeric analysis at input", AF)
     need(L, f"Both sides use the same {ni} individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input", AF)
@@ -195,7 +195,7 @@ def run(A):
     need(N, f"They contain no call on the X, Y and acrocentric short-arm flanks ({nofl:,} of the {n_flank:,} flanks), and the {x127} flanks of CHM13 and HG00272, which have no PCLAI release, do not enter", f"{PC}, {CT}")
     need(N, f"On the other {other} arms they cover a median of {100 * med:.0f}% of the {flen // 1000} kb flank (per-arm medians from {100 * pa[lo_a]:.0f}% on {lo_a.replace("chr", "")} to {100 * pa[hi_a]:.1f}%) and nothing on {zero} of {nfl:,} flanks, and the lowest window confidence in a flank is {lowc} or more (of {mxc:,}) in {100 * lown / withc:.0f}% of the flanks with a call", PC)
     need(N, f"Projected onto CHM13, the calls of each haplotype cover a median of {100 * chm:.0f}% of the CHM13 flank on the same arms", PC)
-    # ---- ED3 legend, ED8
+    # ---- ED8 legend, ED1
     BIN = A.grab("scripts/cladistics/arm_module_architecture.py", r"^BIN = (\d+)", int); top12 = A.grab("paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R", r"\[1:min\((\d+),", int)
     TL = "scripts/cladistics/arm_module_tiling.final33.freq754.tsv"; fact("every bin of the tiling table is one bin wide", all(int(r["end"]) - int(r["start"]) == BIN for r in A.tsv(TL)), TL)
     need(N, f"Each chromosome end is cut into {BIN // 1000} kb bins and each bin is labelled with the partner arm contributing the most aligned base pairs to it, aggregated across {n_ind} individuals and CHM13 in the HPRCv2 all-vs-all flank alignments", "scripts/cladistics/arm_module_architecture.py, " + CT)

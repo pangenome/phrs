@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Source Data for Extended Data Fig. 1 (fig:ed1): one sheet per panel, the values make_ed1_human_contacts.R draws.
+"""Source Data for Extended Data Fig. 3 (fig:ed3): one sheet per panel, the values make_ed1_human_contacts.R draws.
 
 usage (repo root): python3 submission/scripts/source_data/make_source_data_ed1.py
 Inputs as `DATA_DIR=data/final33 Rscript submission/scripts/figures/make_ed1_human_contacts.R`: per inter-chromosomal PHR
 sequence pair, Jaccard similarity and mean ICE-balanced contact per 20 kb bin pair, panels a CHM13 Hi-C, b HG002 Hi-C, c HG002 CiFi.
-out: submission/source_data/Source_Data_ED1.xlsx
+out: submission/source_data/Source_Data_ED3.xlsx
 """
 import datetime, os, sys
 import numpy as np, pandas as pd
@@ -12,10 +12,10 @@ from scipy.stats import spearmanr
 
 def log(m): print(f"[{datetime.datetime.now().astimezone():%Y-%m-%d %H:%M:%S %Z}] {m}", flush=True)
 
-OUT = "submission/source_data/Source_Data_ED1.xlsx"
-PANELS = {"ED1a": ("CHM13 Hi-C", "data/final33/human_CHM13_hic_20000bp_seqlevel.tsv", 0.738, 688),
-          "ED1b": ("HG002 Hi-C", "data/final33/human_HG002_hic_20000bp_seqlevel.tsv", 0.618, 2830),
-          "ED1c": ("HG002 CiFi", "data/final33/human_HG002_cifi_20000bp_seqlevel.tsv", 0.198, 2757)}
+OUT = "submission/source_data/Source_Data_ED3.xlsx"
+PANELS = {"ED3a": ("CHM13 Hi-C", "data/final33/human_CHM13_hic_20000bp_seqlevel.tsv", 0.738, 688),
+          "ED3b": ("HG002 Hi-C", "data/final33/human_HG002_hic_20000bp_seqlevel.tsv", 0.618, 2830),
+          "ED3c": ("HG002 CiFi", "data/final33/human_HG002_cifi_20000bp_seqlevel.tsv", 0.198, 2757)}
 X, CONTACT = "Jaccard similarity (fraction, x axis)", "contact (mean ICE-balanced contact per 20 kb bin pair)"
 
 def scatter(path):

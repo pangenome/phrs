@@ -1,5 +1,5 @@
 """Group contact: the human sequence-to-3D-contact relationship (paper Results "Subtelomere similarity mirrors physical proximity" without its mouse sentences,
-Methods "Contact controls: partial Mantel and matched duplications", the legends of Fig. 3 and Extended Data Fig. 1, and the letter points Referee #1 major 4 and 5,
+Methods "Contact controls: partial Mantel and matched duplications", the legends of Fig. 3 and Extended Data Fig. 3, and the letter points Referee #1 major 4 and 5,
 minor 7, Referee #3 major 4 and Referee #5 L193-195).
 
 Final set: 18,794 flanks, 15,641 PHRs, call w500final33.f773342, 754-seed arm partition. Sources and the proof that each is the final one:
@@ -36,9 +36,9 @@ def run(A):
     gt = lambda p: {r["test"]: r for r in A.tsv(p)}  # global_test.tsv: Mantel rho is in the column U_statistic of the row mantel
     mantel = lambda p: float(gt(p)["mantel"]["U_statistic"])
     fin = A.tsv("data/all-vs-all.1Mb.p95.id95.len.final33.tsv")  # final calls: 18,794 flanks, md5 equal to the cluster w500final33.f773342.calls.tsv (MANIFEST.tsv)
-    CI = lit("95", 4); F3a, F3b, ED1 = lit("3a", 0), lit("3b", 0), lit("1", 0)  # figure labels of the legends
+    CI = lit("95", 4); F3a, F3b, ED3 = lit("3a", 0), lit("3b", 0), lit("3", 0)  # figure labels of the legends
 
-    # ---------------------------------------------------------------- per-pair tables (Fig. 3a, Extended Data Fig. 1)
+    # ---------------------------------------------------------------- per-pair tables (Fig. 3a, Extended Data Fig. 3)
     SQ = {k: A.tsv(f"data/final33/human_{k}_{RES20}bp_seqlevel.tsv") for k in DS}
     rho = {k: spearmanr([float(r["jaccard"]) for r in v], [float(r["hic_contact_norm"]) for r in v])[0] for k, v in SQ.items()}
     n = {k: len(v) for k, v in SQ.items()}; src_sq = f"data/final33/human_*_{RES20}bp_seqlevel.tsv"
@@ -71,7 +71,7 @@ def run(A):
     need(L, f"CiFi ({n[ci_]:,}) lacks one PHR sequence of chr13p, and CHM13 Hi-C ({n[ch]:,}) comes from a different genome with {len(seq_ch)} PHR sequences.", src_sq)
     s50 = {r["test"]: r for r in A.tsv(FC + "seqlevel/HG002_cifi_50000bp_seqlevel_summary.tsv")}; n50, nz50 = int(s50["all_pairs"]["n_pairs"]), int(s50["nonzero_contact"]["n_pairs"])
     need(L, f"At {kb(RES50)} kb, {n50 - nz50:,} of the {n50:,} CiFi pairs have zero contact, which leaves {nz50} non-zero pairs.", FC + "seqlevel/HG002_cifi_50000bp_seqlevel_summary.tsv")
-    need(L, f"At {kb(RES20)} kb, the resolution of Extended Data Fig. {ED1}, {nz} of the {n[ci_]:,} pairs have non-zero contact, and the legend gives this number.", src_sq)
+    need(L, f"At {kb(RES20)} kb, the resolution of Extended Data Fig. {ED3}, {nz} of the {n[ci_]:,} pairs have non-zero contact, and the legend gives this number.", src_sq)
     # largest cells of the Pore-C matrix of Fig. 3b
     mx = list(csv.reader(io.StringIO(A.raw("data/final33/hg002_porec_contact_matrix_20000bp.tsv")), delimiter="\t")); hd = mx[0][1:]
     cells = sorted(((float(v), r[0], hd[j]) for i, r in enumerate(mx[1:]) for j, v in enumerate(r[1:]) if j > i), reverse=True)

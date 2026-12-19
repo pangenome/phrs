@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Extended Data Fig. 1 -- replication of the Fig 4a sequence<->3D coupling across
+# Extended Data Fig. 3 -- replication of the Fig 4a sequence<->3D coupling across
 # additional human contact assays and a second genome, all at 20 kbp, all-points
 # (one dot per inter-chromosomal PHR sequence pair; single-sample, no averaging):
 #   panel 1  CHM13 Hi-C        (second genome, Hi-C)
@@ -13,7 +13,7 @@
 #   data/human_HG002_hic_20000bp_seqlevel.tsv
 #   data/human_HG002_cifi_20000bp_seqlevel.tsv
 # Outputs (override dir with OUT_DIR=...):
-#   submission/fig/ExtendedDataFigures/ED_Fig1_human_contacts.{png,pdf}
+#   submission/fig/ExtendedDataFigures/ED_Fig3_human_contacts.{png,pdf}
 
 .cmd_args  <- commandArgs(trailingOnly = FALSE)
 .this_file <- sub("^--file=", "", .cmd_args[grep("^--file=", .cmd_args)])
@@ -103,12 +103,12 @@ draw <- function() {
   par(cex = 0.83, family = "sans"); st_scale(1)
   invisible(lapply(items, plot_one))
 }
-png(file.path(out_dir, "ED_Fig1_human_contacts.png"), width = round(2 * G$w * 600),
+png(file.path(out_dir, "ED_Fig3_human_contacts.png"), width = round(2 * G$w * 600),
     height = round(2 * G$h * 600), res = 600, type = "cairo"); draw(); dev.off()
-pdf(file.path(out_dir, "ED_Fig1_human_contacts.pdf"), width = 2 * G$w, height = 2 * G$h); draw(); dev.off()
+pdf(file.path(out_dir, "ED_Fig3_human_contacts.pdf"), width = 2 * G$w, height = 2 * G$h); draw(); dev.off()
 cat(sprintf("device %.2f x %.2f pt, panel %.2f x %.2f pt\n", 144 * G$w, 144 * G$h, 72 * G$w, 72 * G$h))
 
 for (it in items)
   cat(sprintf("%-12s n=%d  descriptive pointwise rho=%s\n",
               it$src$dataset, it$n, fmt_rho(it$rho)))
-cat("wrote ", file.path(out_dir, "ED_Fig1_human_contacts.{png,pdf}"), "\n", sep = "")
+cat("wrote ", file.path(out_dir, "ED_Fig3_human_contacts.{png,pdf}"), "\n", sep = "")

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Source Data for Extended Data Fig. 7 (duplicon copy trees): sheets ED7 (tip order and arm of every copy as drawn)
-and ED7_trees (one row per family: panel position, counts, drawn topology as Newick).
+"""Source Data for Extended Data Fig. 5 (duplicon copy trees): sheets ED5 (tip order and arm of every copy as drawn)
+and ED5_trees (one row per family: panel position, counts, drawn topology as Newick).
 
 Repeats the selection and drawing order of scripts/cladistics/plot_duplicon_trees.py with its default options
 (regime_f8192, all_blocks, arm labels, families on >= 2 arms, default control list) on the same inputs:
@@ -13,7 +13,7 @@ import argparse, json, os, re, datetime, openpyxl
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 ap = argparse.ArgumentParser()
 ap.add_argument("--json", default="/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json")
-ap.add_argument("--out", default=f"{R}/submission/source_data/Source_Data_ED7.xlsx")
+ap.add_argument("--out", default=f"{R}/submission/source_data/Source_Data_ED5.xlsx")
 a = ap.parse_args()
 log = lambda m: print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] {m}", flush=True)
 SRC = [(a.json, None), (f"{R}/scripts/cladistics/duplicon_monophyly.json", {"ACRO_P_REPEAT"})]
@@ -65,7 +65,7 @@ for path, keep in SRC:
 fams.sort(key=lambda f: (f[1] in CTRL, -f[0], f[1]))
 nrow = -(-len(fams) // 2)
 log(f"kept {len(fams)} families, drawn in 2 columns of {nrow}")
-wb = openpyxl.Workbook(); ws = wb.active; ws.title = "ED7"; wt = wb.create_sheet("ED7_trees")
+wb = openpyxl.Workbook(); ws = wb.active; ws.title = "ED5"; wt = wb.create_sheet("ED5_trees")
 ws.append(["family", "draw order", "tip order (left to right, 0-based)", "copy (haplotype|window|copy)", "chromosome arm (strip color)"])
 wt.append(["draw order", "panel column (1 left, 2 right)", "panel row (top to bottom)", "family", "control (acrocentric or pseudoautosomal)",
            "copies", "arms", "arms whose copies form one clade", "share of arms in one clade", "drawn topology (Newick, no branch lengths, arbitrary root)"])
@@ -81,7 +81,7 @@ for k, (share, fam, t, nt, mono, narm) in enumerate(fams):
         raise SystemExit(f"FATAL: {fam} Newick {len(s)} characters, over the Excel cell limit")
     wt.append([k + 1, k // nrow + 1, k % nrow + 1, SYMBOL.get(fam, fam), fam in CTRL, nt, narm, mono, share, s])
 wb.save(a.out)
-log(f"wrote {a.out}: ED7 {n} tips, ED7_trees {len(fams)} families")
+log(f"wrote {a.out}: ED5 {n} tips, ED5_trees {len(fams)} families")
 own = [f[1] for f in fams if f[4] == f[5]]; none = [f[1] for f in fams if f[4] == 0 and f[1] not in CTRL]
 ctl = [f[1] for f in fams if f[1] in CTRL]
 log(f"VERIFY families: {len(fams) - 1} gene families + ACRO_P_REPEAT (text: 24 families plus the acrocentric repeat); "

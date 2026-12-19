@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Source Data for Extended Data Fig. 3 (subtelomeric module maps), one sheet: ED3.
+"""Source Data for Extended Data Fig. 8 (subtelomeric module maps), one sheet: ED8.
 
 Reproduces the selection of paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R on its input
 module_tiling.tsv (= scripts/cladistics/arm_module_tiling.final33.freq754.tsv): the 12 ends with the most
@@ -14,7 +14,7 @@ import csv, os, sys, datetime, statistics as st, openpyxl
 from scipy.stats import mannwhitneyu
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
-OUT = sys.argv[1] if len(sys.argv) > 1 else f"{R}/submission/source_data/Source_Data_ED3.xlsx"
+OUT = sys.argv[1] if len(sys.argv) > 1 else f"{R}/submission/source_data/Source_Data_ED8.xlsx"
 TIL = f"{R}/paper_prep/figures/ed3_module_maps/module_tiling.tsv"
 ORI, ORD, BLK = (f"{R}/scripts/cladistics/arm_module_{x}.tsv" for x in ("orientation.final33", "order.final33.freq754", "blocks.final33.freq754"))
 log = lambda m: print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] {m}", flush=True)
@@ -32,7 +32,7 @@ ex.sort(key=lambda a: (int(own[a][1:]), -nb[a], a))  # figure: rows grouped by t
 log(f"tiling: {len(t)} bins on {len(nb)} ends; kept the 12 ends with most bins ({sum(nb[a] for a in ex)} bins), "
     f"dropped {len(nb) - 12} ends ({len(t) - sum(nb[a] for a in ex)} bins) with fewer bins, not drawn; rows {ex}")
 short = lambda a: a.replace("chr", "").replace("_", "")
-wb = openpyxl.Workbook(); ws = wb.active; ws.title = "ED3"
+wb = openpyxl.Workbook(); ws = wb.active; ws.title = "ED8"
 ws.append(["row_top_to_bottom", "chromosome_end", "own_community", "bin_index (25 kb bins, telomere at 0)", "bin_start_bp",
            "bin_end_bp", "top_partner_arm (most aligned bp)", "partner_community (fill color)", "aligned_bp_from_partner (bp)",
            "block (adjacent bins with the same partner, drawn as one box)", "block_start_kb", "block_end_kb", "block_label_drawn"])
@@ -51,7 +51,7 @@ for i, a in enumerate(ex, 1):
             ws.append([i, a, own[a], int(r["bin"]), int(r["start"]), int(r["end"]), r["partner_arm"], r["partner_community"],
                        int(r["bp"]), k, int(run[0]["start"]) / 1e3, int(run[-1]["end"]) / 1e3, short(r["partner_arm"])]); n += 1
 os.makedirs(os.path.dirname(OUT), exist_ok=True); wb.save(OUT)
-log(f"wrote {OUT}: sheet ED3, {n} tiles in {nblk} blocks on 12 ends, every block labelled")
+log(f"wrote {OUT}: sheet ED8, {n} tiles in {nblk} blocks on 12 ends, every block labelled")
 
 # verification against the caption
 log(f"VERIFY tiled ends: {len(nb)} (caption 26 of 46)")

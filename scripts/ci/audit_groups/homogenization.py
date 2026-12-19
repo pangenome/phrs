@@ -1,6 +1,6 @@
 """Audit group "homogenization": allelic against paralogous divergence, community tiers, ratio against distance from the telomere,
 duplicon copy trees, exchange regimes, gene-conversion scans and their checks (paper: Results "Non-homologous ends are homogenized",
-Methods "Tests of homogenization", legends of Fig. 4, ED4, ED5, ED7 and the two Extended Data tables; letter: Referee #1 Major point 1).
+Methods "Tests of homogenization", legends of Fig. 4, ED4, ED5, ED6 and the two Extended Data tables; letter: Referee #1 Major point 1).
 Sources are the final-set outputs of scripts/final33_reruns (copies in data/audit_sources/homogenization/, made by
 scripts/ci/audit_groups/make_homogenization_sources.py, with MANIFEST.tsv) and the committed checks in paper_prep/_brainstorming/final33_*."""
 import ast, json, math, re, statistics as st
@@ -15,7 +15,7 @@ def run(A):
     pct = lambda x, f=".2f": f"{x * 100:{f}}%"
     arm_name = lambda a: a.replace("chr", "").replace("_parm", "p").replace("_qarm", "q").replace("_p", "p").replace("_q", "q")
     chnum = lambda a: (int(re.sub(r"\D", "", a.split("_")[0]) or 99), a)  # chr7_p before chr12_p, X and Y last
-    FIG4, ED4, ED5 = ("paper_prep/figures/fig5_concerted/figure_fig5_concerted.py", "paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py",
+    FIG4, ED4, ED6 = ("paper_prep/figures/fig5_concerted/figure_fig5_concerted.py", "paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py",
                       "paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py")
     HET, DUP, ACRO = D + "hprc_het.json.xz", D + "duplicon_monophyly_pangenome.json.xz", "scripts/cladistics/duplicon_monophyly.json"
 
@@ -74,6 +74,7 @@ def run(A):
     rng = lambda cs, f: f"{f.format(min(R(c) for c in cs))} to {f.format(max(R(c) for c in cs))}"
     lab = f"complete mixing (ratio {R(acro_c):.1f}), cohesive ({rng(cohesive, '{:.1f}')}) and facultative ({rng(middle, '{:.1f}')})"
     need(P, f"labels {lab}", TS)
+    need(P, f"Copies on different chromosomes are {W[round(pa / al)]} times more divergent than alleles (median {pct(pa)} against {pct(al)}), but as similar as alleles in the acrocentric short arms and PAR1", HET); fact("the abstract ratio 1 of the acrocentric short arms and PAR1 is the Results ratio", f"{R(acro_c):.1f}" == "1.0", HET)
     need(P, f"as similar as alleles in the acrocentric short arms and PAR1 (ratio {R(acro_c):.1f}), {R(par2_c):g} times more divergent in PAR2, {rng(cohesive, '{:.1f}')} times in C1, C3, C11 and C8, "
          f"{rng(middle, '{:.1f}')} times in C12, C5, C2 and C6, and {R(far):.0f} times in C4, a residual pairing of {W[len(tier[far]['arms'])]} arms", TS)
     need(L, f"The ratio of the two is {R(acro_c):.1f} in the acrocentric short arms and PAR1, {rng(cohesive, '{:.1f}')} in communities C1, C3, C11 and C8, {R(par2_c):g} in PAR2, "
@@ -136,10 +137,10 @@ def run(A):
     clab = ast.literal_eval(re.search(r"CLAB = (\{.*?\})", A.raw(FIG4), re.S).group(1))
     need(P, f"one curve for each of the {n5} arms with a ratio in at least {W[minbins_arm]} bins (grey) and the median over the arms with a ratio in each bin, drawn for bins with at least {minarms} arms (black), "
          f"and for {W[len(clab)]} communities the median over the chromosome ends (individual × arm) of the community with a ratio in at least {W[minbins_end]} bins, drawn for bins with at least {minends} ends", CS)
-    ns = A.grab(ED5, r"min\((\d+), len\(usable\)\)", int); xmin = A.grab(ED5, r"set_xlim\(left=(\d+)\)", int); cmin = A.grab(ED5, r'x\["from_kb"\] >= (10)\]', int)
+    ns = A.grab(ED6, r"min\((\d+), len\(usable\)\)", int); xmin = A.grab(ED6, r"set_xlim\(left=(\d+)\)", int); cmin = A.grab(ED6, r'x\["from_kb"\] >= (10)\]', int)
     need(P, f"for {ns} of the {len(usable):,} usable ends drawn at random", D + "telomere_end_curves.ends.tsv.xz")
-    need(P, f"For each arm, the median ratio over its bins at {cmin} kb or more", ED5)
-    need(P, f"Hatched zone, {xmin}-{MASK:g} kb (the axis starts at {xmin} kb)", ED5)
+    need(P, f"For each arm, the median ratio over its bins at {cmin} kb or more", ED6)
+    need(P, f"Hatched zone, {xmin}-{MASK:g} kb (the axis starts at {xmin} kb)", ED6)
     fine = max(e for e in edges if e <= 50); step = edges[1] - edges[0]; coarse = [(a, b) for a, b in zip([fine] + [e for e in edges if e > fine], [e for e in edges if e > fine])]
     cs = ", ".join(f"{a:g}-{b:g}" for a, b in coarse[:-1]) + f" and {coarse[-1][0]:g}-{coarse[-1][1]:g}"
     need(P, f"({step:g} kb bins to {fine:g} kb, then {cs} kb)", CS)
@@ -392,10 +393,10 @@ def run(A):
         A.exempt(P, ph, E[5] if ph.startswith("(61-") else E[4])
     A.exempt(P, "Regime & R & T (generations) & 1/(R-1) \\\\", E[4])
     # layout of the LaTeX figure environments that follow the legends (panel-letter positions and widths of overpic), not data
-    for ph in ("scale=1,abs,unit=1pt]fig/ExtendedDataFigures/ED_Fig5_telomere_profile.pdf% \\put(0,144)\\textbf\\large\\sffamily a\\put(123,144)\\textbf\\large\\sffamily b\\put(240,144)",
+    for ph in ("scale=1,abs,unit=1pt]fig/ExtendedDataFigures/ED_Fig6_telomere_profile.pdf% \\put(0,144)\\textbf\\large\\sffamily a\\put(123,144)\\textbf\\large\\sffamily b\\put(240,144)",
                "\\fivesw[1]\\textcolor[HTML]#1\\rule[-0.2ex]2.2ex1.9ex% \\makebox[\\linewidth][l]% \\beginoverpic[width=135pt]fig/MainFigures/Fig5A_pedigree.pdf% \\put(1,60.7)\\textbf\\large\\sffamily a\\endoverpic\\hfill "
                "\\beginoverpic[width=195pt]fig/MainFigures/Fig5B_zoom9q3q.pdf% \\put(-3.5,42)\\textbf\\large\\sffamily b\\endoverpic\\\\[9pt] \\beginoverpic[width=\\linewidth]fig/MainFigures/ED7C_paternal_corrected.png% \\put(0.4,17.0)",
-               "width=0.86\\linewidth]fig/MainFigures/ED8a_C1_chr4q.png% \\put(-4,13)\\textbf\\large\\sffamily a\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED8a_C1_chr10q.png\\\\[5pt] "
-               "\\makebox[\\linewidth][r]\\beginoverpic[width=0.86\\linewidth]fig/MainFigures/ED8b_C2_chr10p.png% \\put(-4,11)\\textbf\\large\\sffamily b\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED8b_C2_chr18p.png\\\\[5pt] "
-               "\\makebox[\\linewidth][r]\\beginoverpic[width=0.86\\linewidth]fig/MainFigures/ED8c_C11_chr5q.png% \\put(-4,49)\\textbf\\large\\sffamily c\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED8c_C11_chr6q.png"):
+               "width=0.86\\linewidth]fig/MainFigures/ED1a_C1_chr4q.png% \\put(-4,13)\\textbf\\large\\sffamily a\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED1a_C1_chr10q.png\\\\[5pt] "
+               "\\makebox[\\linewidth][r]\\beginoverpic[width=0.86\\linewidth]fig/MainFigures/ED1b_C2_chr10p.png% \\put(-4,11)\\textbf\\large\\sffamily b\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED1b_C2_chr18p.png\\\\[5pt] "
+               "\\makebox[\\linewidth][r]\\beginoverpic[width=0.86\\linewidth]fig/MainFigures/ED1c_C11_chr5q.png% \\put(-4,49)\\textbf\\large\\sffamily c\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED1c_C11_chr6q.png"):
         A.exempt(P, ph, E[0])
