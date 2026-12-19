@@ -242,7 +242,7 @@ def run(A):
         return {(b, frozenset(fr)) for (b, _), fr in recur.get(g_[0], {}).items()}, sum(1 for _ in recur.get(g_[0], {}))
     evs = {f: gc_events(f, "arrays") for f in ("TUBB8", "SEPTIN14", "OR4F")}; nE = {f: len(v[0]) for f, v in evs.items()}
     fact("the units give the same events as the arrays in TUBB8, SEPTIN14 and OR4F", all(len(gc_events(f, "units")[0]) == nE[f] for f in nE), D + "gc_*")
-    fact(f"TUBB8 has {evs['TUBB8'][1]} recurrent copies in {nE['TUBB8']} events and SEPTIN14 has {evs['SEPTIN14'][1]} recurrent copies in {nE['SEPTIN14']} event (the copies of two individuals with the same fragments and partners), a difference between copies and events that the Methods do not state", evs["TUBB8"][1] == nE["TUBB8"] and evs["SEPTIN14"][1] > nE["SEPTIN14"], D + "gc_*")
+    fact(f"TUBB8 has {evs['TUBB8'][1]} recurrent copies in {nE['TUBB8']} events and SEPTIN14 has {evs['SEPTIN14'][1]} recurrent copies in {nE['SEPTIN14']} event (the copies of two individuals with the same fragments and partner copies), the event rule of the Methods", evs["TUBB8"][1] == nE["TUBB8"] and evs["SEPTIN14"][1] > nE["SEPTIN14"], D + "gc_*")
     sh = re.search(r"inside an Alu element shared with (\w+) and (\w+)", A.plain(P)).groups(); sep = [fr for b, fr in evs["SEPTIN14"][0]][0]; partners = {x.split("_")[0] for _, _, ps in sep for x in ps}
     fact(f"the partner copies of the SEPTIN14 event are on {', '.join(sorted(partners))}, which include the {sh[0]} and {sh[1]} that the text names (the Alu element is not computed here)", set(sh) <= partners, D + "gc_rest.fragments.cross_arm.tsv")
     nof = lambda n: "none" if n == 0 else W[n]

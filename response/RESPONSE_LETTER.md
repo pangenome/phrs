@@ -257,7 +257,7 @@ All three of the referee's concerns were correct.
   The corrected chr9q end is one contig assembled from the HiFi reads of PAN011 (grandfather), joined to the assembly 1,000 bp before its first difference from the released sequence, over a 20 kb anchor identical to the assembly.
   All 51 runs of the final scan, on the transmitted and on the donor side, lie in sequence without any N (102 intervals in the v1.3.2 assemblies), so no run spans an assembly gap.
   Within 50 kb of the runs, the only gap is one of 5,000 N on chr14 haplotype 2 of PAN011 (grandfather), next to the donor side of two acrocentric runs (chr21_run0013 and chr21_run0015).
-  Each of the 102 intervals is also spanned end to end, with 5 kb on each side, by single ONT reads of the person who carries it at mapping quality 20 or more (at least 4 reads per interval, median 18.5 in the best data set), and 75 of them also by single HiFi reads, which are too short for the others (median length of those intervals 32 kb). We checked this on the read alignments to version 1.3.1, after lifting each interval with the release chain, and no interval differs between versions 1.3.1 and 1.3.2.
+  Each of the 102 intervals is also spanned end to end, with 5 kb on each side, by single ONT reads of the person who carries it at mapping quality 20 or more (at least 4 reads per interval, median 18.5 in the best data set), and 75 of them also by single HiFi reads (45 with 5 kb on each side), which are too short for the others (median length of those intervals 32 kb). We checked this on the read alignments to version 1.3.1, after lifting each interval with the release chain, and no interval differs between versions 1.3.1 and 1.3.2.
 
   For the 51 runs of the final scan we also counted Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads) on both sides of each run.
   - The 49 runs outside PAR1 carry 0 such k-mers on either side, against 19.0 and 23.4 expected from each haplotype's genome-wide rate.
@@ -312,14 +312,14 @@ We agree with the referee's reading of the flank control and we added the simula
 The 100 kb immediately centromere-ward of each PHR lies outside it, and in our read simulation (below) 67.5% of this flank sequence in HG002 and 70.7% in CHM13 is uniquely mappable (81.1% in both outside the acrocentric short arms and the sex chromosomes, none on the acrocentric short arms), so it is the first of the two options the referee lists, with that limit.
 We now report two statistics on the identical arm-pair set.
 Over the 2,830 pairs of HG002 arm copies on different chromosomes, the binary contrast B/W is 0.0563 in PHR windows and 0.0173 in the flanks at 50 kb, and 0.0575 against 0.0142 at 20 kb (HG002 Hi-C).
-B/W therefore places the flanks above the PHR windows, as the referee read.
+B/W therefore places the flanks above the PHR windows (lower B/W, stronger within-community contact), as the referee read.
 The arm-level Mantel ρ between sequence similarity and contact at 50 kb orders the two window types the other way, 0.655 against 0.524 in HG002 (803 pairs of arms on different chromosomes) and 0.673 against 0.533 in CHM13 (688 pairs).
 B/W is a ratio of two class means, so it follows contact that crosses a community boundary, whereas the Mantel ρ is a rank correlation over the whole arm matrix.
 We agree that the flank comparison by itself does not exclude placement errors, and we no longer use it as that test.
 
 *Read-level simulation.*
 For each chromosome end we simulated reads whose two ends come from the same end, so that every contact between two ends is a mapping error, and we processed them with the same pipelines as the real data, on the assembly of the same genome.
-The error profiles come from the real reads, sampled along every input file, and the mapped simulated reads match the real ones (HG002 Hi-C read 1 mismatches per aligned base 1.17% simulated against 1.15% real, pairs passing mapping quality (MAPQ) ≥ 1 58.5% against 54.7%, MAPQ ≥ 2 7.2% against 7.48%).
+The error profiles come from the real reads, sampled along every input file, and the mapped simulated reads match the real ones (HG002 Hi-C read 1 mismatches per aligned base 1.17% simulated against 1.15% real, pairs passing mapping quality (MAPQ) ≥ 1 58.5% against 54.7%, MAPQ ≥ 2 7.2% against 7.5%).
 In HG002 Hi-C the rate at which reads from one PHR were placed on another follows the sequence similarity of the two PHRs, with Spearman ρ = 0.775 over 2,830 pairs.
 This is the mis-assignment against Jaccard similarity the referee asked for, and it confirms the concern.
 The simulated matrices alone give an arm-level Mantel ρ of 0.746 to 0.811 in Hi-C and 0.660 in Pore-C at 50 kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity.
@@ -421,7 +421,7 @@ Methods "Mouse pipeline", list of centromere-side ends.
 > Relatedly, "PHR sharing is therefore constrained by chromosome-arm context" (page 4) asserts causality, but a neutral statement about variation explained would be better.
 
 **Response.**
-We made all four changes.
+We made the four changes with one exception, explained below: the within-arm-pair permutation does not apply to a single human genome, so for the human data we give the bootstrap over chromosome ends and the arm-level Mantel test.
 
 *A dependency-preserving null for the mouse stages.*
 We keep pair resolution (1,135 inter-chromosomal PHR pairs) and handle the dependence in the inference.
@@ -437,7 +437,7 @@ The within-arm-pair permutation does not apply to a single human genome, because
 The variation in similarity is between arm pairs, and the arm-level Mantel test, which permutes whole arms, is the test of that association.
 
 *An explicit test for Fig. 3c.*
-A paired test of the stage contrasts with two-way clustered variance separates zygotene from pachytene at 20 kb in 1 Mb flanks (pachytene minus zygotene, ρ −0.038, 95% interval −0.069 to −0.007, P = 0.017), but a bootstrap over the 27 chromosome ends does not (−0.131 to +0.043), and in the other five combinations of flank and window the clustered difference ranges from −0.057 to +0.111 and changes sign.
+A paired test of the stage contrasts with two-way clustered variance separates zygotene from pachytene at 20 kb in 1 Mb flanks (pachytene minus zygotene, ρ −0.038, 95% interval −0.069 to −0.007, P = 0.017), but a bootstrap over the 27 chromosome ends does not (−0.131 to +0.043), and in the other five combinations of flank and window the clustered difference ranges from −0.057 to +0.111, and its interval also excludes zero in three of them, in both directions (4 Mb flanks at 20 kb −0.057, 2 Mb flanks at 50 kb +0.111, 4 Mb flanks at 50 kb +0.088).
 Because the shared mouse sequence is mostly satellite (major point 6) we no longer compare stages in the paper, and the Fig. 3c legend says so.
 
 *Arm-type assortativity.*
@@ -615,6 +615,8 @@ We describe the human compartment as one instance of this arrangement, resolved 
 **Changes.**
 Discussion, new paragraph "Exchange between non-homologous chromosome ends is not peculiar to humans", with nine added references.
 
+*The report we received numbers the minor points 2, 4 to 8 and 11 to 13, and we answer each of them below under its number.*
+
 ### Minor point 2
 
 > 2. The manuscript is framed as reference-free, yet Fig. 1A, Fig. 3, the GO enrichment and Fig. ED2 are anchored on CHM13 alone; please say which analyses are pangenome-wide and which are reference-free.
@@ -702,6 +704,7 @@ The submitted text called this an observed/expected normalization, which was wro
 Each point is one unordered pair of the PHR sequences of one genome, because a contact map holds only its own sample.
 In HG002 the 77 PHR sequences on 41 arms give 2,926 pairs, and removing the 96 pairs on the same chromosome leaves the 2,830 pairs of Fig. 3a.
 HG002 Hi-C has the same 2,830 pairs, and the other panels differ for two reasons.
+The 2,413 pairs of the submitted HG002 Hi-C panel came from an earlier run whose pair filter we could not reconstruct, and the final panel uses all 2,830 pairs, as Pore-C does.
 CiFi (2,757) lacks one PHR sequence of chr13p, and CHM13 Hi-C (688) comes from a different genome with 38 PHR sequences.
 We put this rule in the legends of Fig. 3a and Extended Data Fig. 1.
 
@@ -880,7 +883,7 @@ For each chromosome end we took the number of other chromosomes reached by at le
 For each end the null is the correlation after circularly shifting its own profile by 1 to 49 windows, which keeps its autocorrelation and breaks its alignment to the telomere.
 Of the 30 other chromosome ends that share sequence with another chromosome within 5 Mb of the telomere, 28 match the control profile, with sharing highest in the windows next to the telomere and falling inward (p < 0.05), and the two exceptions reach one (6p) and four (3p) partner chromosomes.
 The other 9 ends share no sequence above this threshold.
-Counting a partner at 1, 5 or 24 haplotypes instead of 47, 31, 30 and 28 of the 39 ends match the profile.
+With a partner counted at 1, 5 or 24 haplotypes instead of 47, the profile matches 31, 30 and 28 of the 39 ends.
 The Results now state the profile and these counts instead of "the same pattern recurs at most other chromosome ends".
 
 **Changes.**
@@ -955,7 +958,7 @@ Fig. 3b legend.
 > Please either provide a formal stage-comparison analysis or present this conclusion more cautiously.
 
 **Response.**
-We did both.
+We ran the formal stage comparison (Referee #1, major point 7), and because its result depends on the test, we removed the stage claim.
 We no longer compare meiotic stages in the paper, because whether zygotene and pachytene differ depends on the test, the flank and the window (Referee #1, major point 7).
 Because the shared mouse sequence is mostly satellite next to the centromere (Referee #1, major point 6), we removed the stage comparison from the paper, including "strongest at the zygotene bouquet", and we state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 We state in Methods that all human contact maps come from somatic cells, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic-stage data come only from mouse.
@@ -1008,7 +1011,7 @@ New Methods section "Alignment-free check of PHR calling".
 We now call the Jaccard measure "pangenome similarity" and "shared sequence", and we added two positional analyses.
 The first is the positional profile test of Fig. 1a (major point 2).
 The second measures order and orientation of the shared modules along the chromosome ends (Extended Data Fig. 3).
-Across 757 arm pairs and 9.5 Gb of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is low (median Spearman ρ 0.21 within and 0.02 between communities, one-sided Mann-Whitney p = 0.02, and p = 0.10 when we permute the community label only among pairs that share as many partner arms).
+Across 757 arm pairs and 9.5 Gb of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is low (median Spearman ρ 0.21 within and 0.02 between communities, one-sided Mann-Whitney p = 0.02, and p = 0.04 when we permute the community label only among pairs that share as many partner arms).
 Community membership tracks the module repertoire (Jaccard 0.81 within against 0.58 between communities, one-sided Mann-Whitney p = 3 × 10^-8) and the length of the shared blocks (median 13.9 against 9.9 kb), rather than their arrangement.
 The referee's distinction therefore holds in the data, and the communities share sequence content in a consistent orientation, not a conserved order.
 We replaced "similar subtelomeric PHR profiles" in the Fig. 2b legend by "similar PHR sequence content".
@@ -1187,6 +1190,7 @@ Results "Direct test for exchange between non-homologous ends".
 
 **Response.**
 We sampled more than the connectivity threshold so that queries need few transitive hops, not only a connected network.
+The model reaches a connection probability of 99.99% at 3.2% of the possible pairs, not at the 3.5% we wrote, and we corrected Methods.
 Because alignment is symmetric, sampling 11.6% of the ordered pairs connects about 22% of the unordered sequence pairs, which exceeds the diameter-two threshold of the random-graph model for 466 sequences (about 16%), so any two sequences are expected to be linked through at most one intermediate.
 We added this reasoning to Methods.
 The sampled survey serves only Fig. 1a.

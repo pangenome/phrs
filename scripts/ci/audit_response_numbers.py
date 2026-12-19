@@ -219,6 +219,7 @@ def module():
     need("module", LETTER, f"Across {n} arm pairs and {gb} Gb of inter-arm alignment, {same}% of matched base pairs lie in the same orientation relative to the telomere", src)
     so = tsv("scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv")[0]; ssrc = "scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv"
     fact("module", "the stratified permutation uses the medians of the order table", (f"{float(so['median_within']):.2f}", f"{float(so['median_between']):.2f}") == (rs, rd), ssrc)
+    fact("module", "the stratified test permutes the rank-sum statistic of the Mann-Whitney test over the same pairs", "Mann-Whitney rank sum" in (ROOT / "scripts/cladistics/arm_module_order_stratified.py").read_text() and int(so["n_pairs"]) == len(tsv(C + "order.final33.freq754.tsv")), ssrc)
     mo = (ROOT / "scripts/cladistics/arm_module_order.py").read_text(); mins = int(re.search(r"if len\(shared\) < (\d+):", mo)[1]); minkb = float(re.search(r'"--min-kb", type=float, default=([\d.]+)', mo)[1])
     need("module", PAPER, f"that share at least {WORD[mins]} partner arms with at least {minkb:g} kb each)", "scripts/cladistics/arm_module_order.py"); exempt(PAPER, "partner modules along two arms that share", EXEMPT[4])
     sp_ = f"and p = {float(so['p_one_sided_stratified']):.2f} when we permute the community label only among pairs that share as many partner arms)"
@@ -306,4 +307,4 @@ if __name__ == "__main__":
     for g, d, ph, src, ok in wild: print(f"not computed here (@@)\t{g}\t{d}\t{ph}")
     log(f"done: {len(checks)} checks ({sum(c[1] == 'property' for c in checks)} properties), {len(checks) - len(bad)} ok, {len(bad)} missing, {len(REPEATS)} repeat-mismatches, {ex} exemptions, {len(wild)} phrases with a number not computed here" + (f", {nu} uncovered" if nu is not None else "") + f", {nl} lint")
     for t, r in sorted(set(LITS)): print(f"lit\t{t}\t{r}")
-    sys.exit(1 if bad or REPEATS or nl else 0)
+    sys.exit(1 if bad or REPEATS or nl or nu else 0)

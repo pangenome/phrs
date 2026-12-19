@@ -69,7 +69,7 @@ def run(A):
         for y in adj[todo.pop()] - comp: comp.add(y); todo.append(y)
     fact("the sampled pairs connect all sequences", len(comp) == NS == len(seen), D + "survey_pairs_first25272.txt.xz")
     fact("the share of unordered pairs covered by the sample equals the model value 1-(1-p)^2 to within 0.1 point", abs(frac_und - (1 - (1 - fr) ** 2)) < 0.001, D + "survey_pairs_first25272.txt.xz")
-    # the text says the network is connected with probability above P_CONN "once about 3.5% of the possible pairs are drawn": 3.5% must be the first value of the grid of the quoted figure (steps of
+    # the text quotes the exact share of the possible pairs at which the network is connected with probability above P_CONN; the grid brackets it (steps of
     # GRID of the possible pairs, from 2%, since the recursion is only stable above about 1% of the pairs) at which the probability of a disconnected random graph is at most 1 - P_CONN
     pnot = {}
     for k in range(20, 1000, GRID):  # stops at the first grid value
@@ -230,7 +230,20 @@ def run(A):
     need(G, [P], f"({sup['AFR']} AFR, {sup['AMR']} AMR, {sup['EAS']} EAS, {sup['EUR']} EUR and {sup['SAS']} SAS individuals)", "data/hprcv2.sample_superpopulation.tsv")
     need(G, [P], f"giving {NS} input sequences", D + "survey_sequences.txt.xz")
     need(G, [P], f"(\\texttt-p {wf_p} -P inf) to align {comma(NPAIR)} sampled ordered target-query pairs, representing {pct1}% of the {comma(TOT)} ({NS} squared) possible ordered pairs", "README.md step 1, " + D + "survey_pairs_total_lines.txt")
-    need(G, [P], f"the network of {NS} sequences is connected with near-certainty (probability above {100 * P_CONN:g}%) once about {100 * P_DRAW:g}% of the possible pairs are drawn", "exact random-graph recursion")
+    need(G, [P], f"the network of {NS} sequences is connected with near-certainty (probability above {100 * P_CONN:g}%) once about {100 * xing:.1f}% of the possible pairs are drawn", "exact random-graph recursion")
+    sub35 = re.search(r"once about ([\d.]+)\\% of the possible pairs", subprocess.run(["git", "-C", str(A.ROOT), "show", "cc7921d:submission/paper.tex"], check=True, capture_output=True, text=True).stdout)[1]  # value of the submitted Methods
+    pr = (A.ROOT / "response/PEER_REVIEW.md").read_text().split("Minor points\n", 1)[1]; mn = []
+    for l in pr.splitlines():
+        m = re.match(r"(\d+)\. ", l)
+        if not m: break
+        mn.append(int(m[1]))
+    runs_ = []
+    for k in mn:
+        if runs_ and k == runs_[-1][1] + 1: runs_[-1][1] = k
+        else: runs_.append([k, k])
+    rs_ = [f"{a}" if a == b else f"{a} to {b}" for a, b in runs_]
+    need(G, [L], f"The report we received numbers the minor points {', '.join(rs_[:-1])} and {rs_[-1]}, and we answer each of them below under its number", "response/PEER_REVIEW.md (Referee #1 minor points)")
+    need(G, [L], f"The model reaches a connection probability of {100 * P_CONN:g}% at {100 * xing:.1f}% of the possible pairs, not at the {sub35}% we wrote, and we corrected Methods", "exact random-graph recursion")
     need(G, both, f"sampling {pct1}% of the ordered pairs connects about {rnd(100 * frac_und)}% of the unordered sequence pairs", D + "survey_pairs_first25272.txt.xz")
     need(G, [P], f"twice the natural logarithm of {NS} to {NS}, about {rnd(100 * dia)}%", "sqrt(2 ln n / n)")
     need(G, [P], f"in non-overlapping {width // 1000} kb windows spanning CHM13, following at most {W[hops]} transitive alignment hops at a minimum estimated identity of {rnd(100 * ident)}%", SB)
@@ -243,7 +256,7 @@ def run(A):
     need(G, [P], f"reached by at least {hmin} haplotypes in each {width // 1000} kb window over the {span:g} Mb next to the telomere", CC)
     need(G, [P], f"for q ends we queried {qper[chroms[0]]} extra windows per chromosome", SURVQ)
     need(G, [P], f"by {A.lit(1, X[4])} to {nwin - 1} windows", CC)
-    need(G, [P], f"Counting a partner chromosome at {ALT_HAPS[0]}, {ALT_HAPS[1]} or {ALT_HAPS[2]} haplotypes instead of {hmin}, {sm[ALT_HAPS[0]][1]}, {sm[ALT_HAPS[1]][1]} and {sm[ALT_HAPS[2]][1]} of the {tested} ends match the profile, and {nsig} of the ends with sharing do not at each threshold", CC)
+    need(G, [P], f"With a partner chromosome counted at {ALT_HAPS[0]}, {ALT_HAPS[1]} or {ALT_HAPS[2]} haplotypes instead of {hmin}, the profile matches {sm[ALT_HAPS[0]][1]}, {sm[ALT_HAPS[1]][1]} and {sm[ALT_HAPS[2]][1]} of the {tested} ends, and {nsig} of the ends with sharing do not match it at each threshold", CC)
     fact("the ends with sharing but without a significant profile are the same number at every haplotype threshold", {sm[h][3] for h in sm} == {nsig}, CC)
     # =============================== paper: Methods, exclusions and flank extraction
     sv = A.raw(D + "seqtk_version.txt"); need(G, [P], f"seqtk {re.search(r'Version: ([\d.]+)-r(\d+)', sv).group(1)}-r{re.search(r'Version: ([\d.]+)-r(\d+)', sv).group(2)}", D + "seqtk_version.txt")
@@ -294,7 +307,7 @@ def run(A):
     need(G, [L], f"Of the {tested - nosh} other chromosome ends that share sequence with another chromosome within {span:g} Mb of the telomere, {same} match the control profile", CC)
     need(G, [L], f"(p < {alpha}), and the two exceptions reach {W[ns['6p']]} (6p) and {W[ns['3p']]} (3p) partner chromosomes", CC)
     need(G, [L], f"The other {nosh} ends share no sequence above this threshold", CC)
-    need(G, [L], f"Counting a partner at {ALT_HAPS[0]}, {ALT_HAPS[1]} or {ALT_HAPS[2]} haplotypes instead of {hmin}, {sm[ALT_HAPS[0]][1]}, {sm[ALT_HAPS[1]][1]} and {sm[ALT_HAPS[2]][1]} of the {tested} ends match the profile", CC)
+    need(G, [L], f"With a partner counted at {ALT_HAPS[0]}, {ALT_HAPS[1]} or {ALT_HAPS[2]} haplotypes instead of {hmin}, the profile matches {sm[ALT_HAPS[0]][1]}, {sm[ALT_HAPS[1]][1]} and {sm[ALT_HAPS[2]][1]} of the {tested} ends", CC)
     ref = int(g("response/PEER_REVIEW.md", r"windows of, say, (\d+) kbp"))
     need(G, [L], f"We use the {width // 1000} kb windows only for the genome-wide survey of Fig. 1a", SURV)
     need(G, [L], f"complete all-against-all alignment of the {FL // 1000} kb telomere-anchored flanks, in {win // 1000} kb windows walked inward from each telomere, so the PHR call is already {W[ref // (win // 1000)]} times finer than the {ref} kb windows the referee suggests", f"{XTR}, response/PEER_REVIEW.md")

@@ -66,6 +66,8 @@ def run(A):
     need(L, f"These are PHR pairs with Jaccard similarity {min(jz):g}, which share no graph node, {len(jz)} of {n[po]:,} pairs in HG002 Pore-C.", src_sq)
     need(L, f"In HG002 the {ns} PHR sequences on {len(arms)} arms give {allp:,} pairs, and removing the {same} pairs on the same chromosome leaves the {n[po]:,} pairs of Fig. {F3a}.", src_sq)
     need(L, f"HG002 Hi-C has the same {n[hi]:,} pairs, and the other panels differ for two reasons.", src_sq)
+    import subprocess; sub = re.search(r"\$n = (\d)\{,\}(\d{3})\$\), and HG002 CiFi", subprocess.run(["git", "-C", str(A.ROOT), "show", "cc7921d:submission/paper.tex"], check=True, capture_output=True, text=True).stdout.replace("\n", " ")); sub = f"{sub[1]},{sub[2]}"  # HG002 Hi-C n of the submitted ED legend
+    need(L, f"The {sub} pairs of the submitted HG002 Hi-C panel came from an earlier run whose pair filter we could not reconstruct, and the final panel uses all {n[hi]:,} pairs, as Pore-C does", "git show cc7921d:submission/paper.tex + " + src_sq)
     need(L, f"CiFi ({n[ci_]:,}) lacks one PHR sequence of chr13p, and CHM13 Hi-C ({n[ch]:,}) comes from a different genome with {len(seq_ch)} PHR sequences.", src_sq)
     s50 = {r["test"]: r for r in A.tsv(FC + "seqlevel/HG002_cifi_50000bp_seqlevel_summary.tsv")}; n50, nz50 = int(s50["all_pairs"]["n_pairs"]), int(s50["nonzero_contact"]["n_pairs"])
     need(L, f"At {kb(RES50)} kb, {n50 - nz50:,} of the {n50:,} CiFi pairs have zero contact, which leaves {nz50} non-zero pairs.", FC + "seqlevel/HG002_cifi_50000bp_seqlevel_summary.tsv")
@@ -101,7 +103,7 @@ def run(A):
     gen = {"HG002": (h50, f50), "CHM13": (c50, fc50)}
     pbw = f"is {bwv(h50):.4f} in PHR windows and {bwv(f50):.4f} in the flanks at {kb(RES50)} kb, and {bwv(h20):.4f} against {bwv(f20):.4f} at {kb(RES20)} kb"
     pm = f"{mv(h50):.3f} against {mv(f50):.3f} in HG002 Hi-C ({mn(h50):,} pairs of arms on different chromosomes) and {mv(c50):.3f} against {mv(fc50):.3f} in CHM13 Hi-C ({mn(c50):,} pairs)"
-    need(P, f"over the {nb(h50):,} pairs of arm copies on different chromosomes, the binary contrast B/W (between/within, the mean contact of between-community arm pairs divided by that of within-community arm pairs) {pbw}, which places the unique-sequence flanks above the PHR windows, whereas the arm-level Mantel ρ between sequence similarity and contact does the opposite at {kb(RES50)} kb, {pm} (p<{PB}).", BWT)
+    need(P, f"over the {nb(h50):,} pairs of arm copies on different chromosomes, the binary contrast B/W (between/within, the mean contact of between-community arm pairs divided by that of within-community arm pairs) {pbw}, which places the unique-sequence flanks above the PHR windows (lower B/W, stronger within-community contact), whereas the arm-level Mantel ρ between sequence similarity and contact does the opposite at {kb(RES50)} kb, {pm} (p<{PB}).", BWT)
     need(L, f"Over the {nb(h50):,} pairs of HG002 arm copies on different chromosomes, the binary contrast B/W {pbw} (HG002 Hi-C).", BWT)
     need(L, f"The arm-level Mantel ρ between sequence similarity and contact at {kb(RES50)} kb orders the two window types the other way, {mv(h50):.3f} against {mv(f50):.3f} in HG002 ({mn(h50):,} pairs of arms on different chromosomes) and {mv(c50):.3f} against {mv(fc50):.3f} in CHM13 ({mn(c50):,} pairs).", BWT)
     fact("the B/W of the flank windows is below the B/W of the PHR windows at 50 and 20 kb in HG002 Hi-C (a lower B/W means stronger enrichment, so the flanks look more enriched)", bwv(f50) < bwv(h50) and bwv(f20) < bwv(h20), BWT)
@@ -192,7 +194,7 @@ def run(A):
     MATE = "1"; sim_e = ER(NC + "errrate/errrate6_hg002_m1.rates.tsv")[("sim", "0")]; real_e = ER(NS + "realistic/hg002_hic_whole.real_rates.tsv")[(MATE, "0")]
     rb = {int(r["min_mapq"]): r for r in A.tsv(NS + "realistic/null_wprof_pk40.rates_by_mapq.tsv")}; tot = A.raw(NC + "mapq_filter_counts.txt").splitlines()[0]
     real_m = {int(a): int(b) for a, b in re.findall(r"MAPQ >= (\d+) on both reads (\d+)", tot)}; tt = int(re.search(r"total (\d+)", tot).group(1)); m1_, m2_ = thr[0], thr[-1]
-    need(L, f"(HG002 Hi-C read {MATE} mismatches per aligned base {pc(float(sim_e['mismatch_per_base']), 2)}% simulated against {pc(float(real_e['mismatch_per_base']), 2)}% real, pairs passing mapping quality (MAPQ) ≥ {m1_} {pc(int(rb[m1_]['pairs']) / int(rb[0]['pairs']))}% against {pc(real_m[m1_] / tt)}%, MAPQ ≥ {m2_} {pc(int(rb[m2_]['pairs']) / int(rb[0]['pairs']))}% against {pc(real_m[m2_] / tt, 2)}%).",
+    need(L, f"(HG002 Hi-C read {MATE} mismatches per aligned base {pc(float(sim_e['mismatch_per_base']), 2)}% simulated against {pc(float(real_e['mismatch_per_base']), 2)}% real, pairs passing mapping quality (MAPQ) ≥ {m1_} {pc(int(rb[m1_]['pairs']) / int(rb[0]['pairs']))}% against {pc(real_m[m1_] / tt)}%, MAPQ ≥ {m2_} {pc(int(rb[m2_]['pairs']) / int(rb[0]['pairs']))}% against {pc(real_m[m2_] / tt)}%).",
          f"{NS}realistic/null_wprof_pk40.rates_by_mapq.tsv, {NC}mapq_filter_counts.txt, {NC}errrate/errrate6_hg002_m1.rates.tsv, {NS}realistic/hg002_hic_whole.real_rates.tsv")
 
     # ---------------------------------------------------------------- unique bins (letter, major point 4)
@@ -230,7 +232,7 @@ def run(A):
     fact("outside the acrocentric short arms and the sex chromosomes the two genomes give the same flank fraction at one decimal, and the acrocentric flanks have none", pc(fh["other"]) == pc(fc["other"]) and fh["acro"] == fc["acro"] == 0, fsrc)
     for d in (P, L):
         need(d, f"{pc(fh['all'])}% of this flank sequence in HG002 and {pc(fc['all'])}% in CHM13 is uniquely mappable ({pc(fh['other'])}% in both outside the acrocentric short arms and the sex chromosomes, none on the acrocentric short arms)", fsrc)
-    need(P, f"against {pc(ph_['all'])}% and {pc(pcm['all'])}% of the PHR sequence, so the flank provides the control", fsrc)
+    need(P, f"against {pc(ph_['all'])}% and {pc(pcm['all'])}% of the PHR sequence, so the flank is mostly unique sequence", fsrc)
     need(P, f"Restricted to the {kb(UR)} kb bins that the simulation marks as uniquely mappable, which keep {pc(uh / th)}% of the PHR sequence in HG002 and {pc(uc / tc)}% in CHM13, the association remains in HG002 Hi-C (ρ={float(mu['HG002_HiC']['rho']):.3f}, {mu['HG002_HiC']['n_pairs']} arm pairs, p={mu['HG002_HiC']['p_perm']}) but not in CHM13 Hi-C ({float(mu['CHM13_HiC']['rho']):.3f}, p={mu['CHM13_HiC']['p_perm']}) or HG002 Pore-C ({float(mu['HG002_PoreC']['rho']):.3f}, p={mu['HG002_PoreC']['p_perm']})", srcu)
 
     # ---------------------------------------------------------------- partial Mantel (Results and Methods)

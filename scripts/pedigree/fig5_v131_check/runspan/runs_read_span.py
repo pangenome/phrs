@@ -2,7 +2,8 @@
 """Do single long reads span each of the 51 pedigree runs (Extended Data Fig. 6), on the transmitted and on the donor side?
 For each of the 102 v1.3.2 intervals (own_pedigree_runs.runs.tsv: query and donor of every run) we lift both ends to v1.3.1 with
 the release chain (v1.3.1 -> v1.3.2, read backwards), because the long-read CRAMs (longmap/, winnowmap 2.03 to longref/<person>.dip.fa)
-are aligned to v1.3.1, and we count the v1.3.1 -> v1.3.2 differences inside the interval (bases outside chain blocks on either side).
+are aligned to v1.3.1, and we count the v1.3.1 -> v1.3.2 insertions and deletions inside the interval (bases outside chain blocks on either side; substitutions
+lie inside chain blocks and are counted from the release VCF by scripts/ci/pedigree_runs_vcf.py).
 Then, in every CRAM of the person who carries the interval (HiFi and ONT data sets), primary alignments only (-F 0x904):
   span0 / span5k: reads whose alignment covers the whole interval / the interval plus 5 kb on each side; also at MAPQ >= 20;
   min_depth / min_depth_q20: smallest primary depth at any base of the interval (samtools depth -a), all MAPQ / MAPQ >= 20.
