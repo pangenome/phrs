@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Do same-arm (allelic) alignments misalign in the tandem repeats next to the telomere? Measured on every flank.
+"""Divergence by distance from the telomere, counted base by base, for allelic and paralogous pairs of flanks.
 
-For every target flank and every other flank of the same arm (a pair), in each distance bin from the telomere
+Unlike telomere_end_ratio_curves.py, which assigns a whole record to the bin of its midpoint, each aligned base is
+counted in the bin of its own target position, so a long record contributes to every bin it crosses.
+Class allelic: query and target on the same arm. Class paralog: on different chromosomes (same chromosome, other arm, skipped).
+For every target flank and every other flank (a pair), in each distance bin from the telomere
 (2 kb bins to 30 kb, and 48-50, 98-100, 198-200 kb as interior references), from the CIGAR restricted to the bin:
   covered_bp    target bp of the bin covered by at least one record of the pair
   ambiguous_bp  target bp covered by two or more records of the same pair (the same target sequence placed twice)
   match, mismatch, ins_bp, del_bp  inside the bin (divergence = mismatch / (match + mismatch), as the profile script)
+  match_off_*, mismatch_off_*  the same counts split by the offset class of the record, so that divergence_off_lt2000_pct
+                compares only copies at the same distance from their telomere (offset below 2 kb, one bin)
   offset        per record, |query distance from its telomere - target distance from its telomere| at the first aligned
                 base in the bin (a record placed on another copy of a tandem array is shifted by the copy length)
 Rows are split by the share of the target bin annotated as satellite (tandem) in the repeat mask: <5%, 5-50%, >=50%.
@@ -18,7 +23,7 @@ from multiprocessing import Pool
 NAME_RE = re.compile(r"^(.*?):(\d+)-(\d+)_(chr[0-9XY]+)_(parm|qarm)$")
 CIGAR_RE = re.compile(r"(\d+)([=XIDM])")
 CG_TAG = re.compile(r"cg:Z:([^\t\n]+)")
-BINS = [(i, i + 2000) for i in range(0, 30000, 2000)] + [(48000, 50000), (98000, 100000), (198000, 200000)]
+BINS = [(i, i + 2000) for i in range(0, 30000, 2000)] + [(48000, 50000), (98000, 100000), (198000, 200000)]  # bins 15-17 are interior references
 OFF = (50, 500, 2000)  # offset classes: <50, 50-499, 500-1999, >=2000 bp
 SAT = {}
 
@@ -49,7 +54,7 @@ def load_mask(path, keep):
 
 
 def process(path):
-    out = defaultdict(lambda: [0] * 14)  # pairs, covered, ambiguous, m, x, ins, del, records, minus, off0..off3, pairs_div>1%
+    out = defaultdict(lambda: [0] * 22)  # pairs, covered, ambiguous, m, x, ins, del, records, minus, off0..off3, pairs_div>1%
     pair = defaultdict(lambda: defaultdict(lambda: [[], 0, 0]))  # query -> bin -> [intervals, m, x]
     tname = None; nrec = nused = 0
     with gzip.open(path, "rt") as fh:
@@ -59,7 +64,10 @@ def process(path):
             mq, mt = NAME_RE.match(qn), NAME_RE.match(tn)
             if not mq or not mt: raise SystemExit(f"FATAL: name not parsed in {path}: {qn} {tn}")
             nrec += 1
-            if qn == tn or (mq.group(4), mq.group(5)) != (mt.group(4), mt.group(5)): continue
+            if qn == tn: continue
+            if (mq.group(4), mq.group(5)) == (mt.group(4), mt.group(5)): cls = "allelic"
+            elif mq.group(4) != mt.group(4): cls = "paralog"
+            else: continue
             qlen, qs, qe, strand, tlen, ts, te = int(f[1]), int(f[2]), int(f[3]), f[4], int(f[6]), int(f[7]), int(f[8])
             p = mt.group(5) == "parm"
             dlo, dhi = (ts, te) if p else (tlen - te, tlen - ts)
@@ -99,13 +107,13 @@ def process(path):
                     t += step; left -= step
                     if op != "D": q += step if strand == "+" else -step
             for b, a in acc.items():
-                k = (arm, b, satclass(SAT.get(tn, (0,) * len(BINS))[b] / 2000))
+                k = (cls, arm, b, satclass(SAT.get(tn, (0,) * len(BINS))[b] / 2000))
                 o = out[k]; o[3] += a[0]; o[4] += a[1]; o[5] += a[2]; o[6] += a[3]; o[7] += 1; o[8] += strand == "-"
-                o[9 + sum(a[6] >= x for x in OFF)] += 1
-                pr = pair[qn][b]; pr[0].append((a[4], a[5])); pr[1] += a[0]; pr[2] += a[1]
-    for qn, bins in pair.items():
+                c = sum(a[6] >= x for x in OFF); o[9 + c] += 1; o[14 + 2 * c] += a[0]; o[15 + 2 * c] += a[1]
+                pr = pair[(cls, qn)][b]; pr[0].append((a[4], a[5])); pr[1] += a[0]; pr[2] += a[1]
+    for (cls, qn), bins in pair.items():
         for b, (iv, m, x) in bins.items():
-            k = (mt_arm(tname), b, satclass(SAT.get(tname, (0,) * len(BINS))[b] / 2000)); o = out[k]
+            k = (cls, mt_arm(tname), b, satclass(SAT.get(tname, (0,) * len(BINS))[b] / 2000)); o = out[k]
             iv.sort(); cov = amb = 0; end = -1
             for s, e in iv:
                 if s >= end: cov += e - s
@@ -131,7 +139,7 @@ def main():
     global SAT
     SAT, nrows = load_mask(a.mask, keep)
     log(f"inputs: {len(files)} PAFs in {a.pafdir}, keep {len(keep)} flanks ({a.keep}), mask {a.mask}: {nrows} satellite rows on {len(SAT)} flanks, bins {BINS}, workers {a.workers}")
-    tot = defaultdict(lambda: [0] * 14); nrec = nused = 0
+    tot = defaultdict(lambda: [0] * 22); nrec = nused = 0
     with Pool(a.workers) as pool:
         for i, (part, r, u) in enumerate(pool.imap_unordered(process, files, chunksize=4), 1):
             nrec += r; nused += u
@@ -139,18 +147,20 @@ def main():
                 o = tot[k]
                 for j, x in enumerate(v): o[j] += x
             if i % 1000 == 0: log(f"{i}/{len(files)} PAFs, {int(time.time() - t0)} s")
-    log(f"records read {nrec}, used {nused} (same arm, other flank, overlapping a bin, at least 1,000 aligned bases), dropped {nrec - nused}")
-    cols = "pairs covered_bp ambiguous_bp match mismatch ins_bp del_bp records minus_strand off_lt50 off_50_499 off_500_1999 off_ge2000 pairs_div_gt1pct".split()
+    log(f"records read {nrec}, used {nused} (allelic or paralog, other flank, overlapping a bin, at least 1,000 aligned bases), dropped {nrec - nused}")
+    cols = "pairs covered_bp ambiguous_bp match mismatch ins_bp del_bp records minus_strand off_lt50 off_50_499 off_500_1999 off_ge2000 pairs_div_gt1pct match_off_lt50 mismatch_off_lt50 match_off_50_499 mismatch_off_50_499 match_off_500_1999 mismatch_off_500_1999 match_off_ge2000 mismatch_off_ge2000".split()
     with open(a.out, "w") as f:
-        f.write("arm\tbin_kb\tsat_class\t" + "\t".join(cols) + "\tdivergence_pct\tambiguous_pct\n")
-        agg = defaultdict(lambda: [0] * 14)
-        for (arm, b, sc), v in sorted(tot.items()):
-            for key in ((arm, b, sc), ("ALL", b, sc), ("ALL", b, "any")):
+        f.write("class\tarm\tbin_kb\tsat_class\t" + "\t".join(cols) + "\tdivergence_pct\tambiguous_pct\tdivergence_off_lt2000_pct\tdivergence_off_ge2000_pct\n")
+        agg = defaultdict(lambda: [0] * 22)
+        for (cls, arm, b, sc), v in sorted(tot.items()):
+            for key in ((cls, arm, b, sc), (cls, arm, b, "any"), (cls, "ALL", b, sc), (cls, "ALL", b, "any")):
                 o = agg[key]
                 for j, x in enumerate(v): o[j] += x
-        for (arm, b, sc), v in sorted(agg.items()):
+        for (cls, arm, b, sc), v in sorted(agg.items()):
             div = 100 * v[4] / (v[3] + v[4]) if v[3] + v[4] else float("nan"); amb = 100 * v[2] / v[1] if v[1] else float("nan")
-            f.write(f"{arm}\t{BINS[b][0] // 1000}-{BINS[b][1] // 1000}\t{sc}\t" + "\t".join(map(str, v)) + f"\t{div:.4f}\t{amb:.4f}\n")
+            ml, xl = v[14] + v[16] + v[18], v[15] + v[17] + v[19]
+            dl = 100 * xl / (ml + xl) if ml + xl else float("nan"); dg = 100 * v[21] / (v[20] + v[21]) if v[20] + v[21] else float("nan")
+            f.write(f"{cls}\t{arm}\t{BINS[b][0] // 1000}-{BINS[b][1] // 1000}\t{sc}\t" + "\t".join(map(str, v)) + f"\t{div:.4f}\t{amb:.4f}\t{dl:.4f}\t{dg:.4f}\n")
     log(f"written {a.out}: {len(agg)} rows, {int(time.time() - t0)} s")
 
 
