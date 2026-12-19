@@ -46,5 +46,6 @@ log "wfmash: $(( $(date +%s) - t0 )) s, $(zcat $W/plant.paf.gz | wc -l) records,
 $PY $R/scripts/conversion_scan.py $W/plant.paf.gz --out $W/out/$N.plant.b2000 2> $W/out/$N.plant.scan.log
 $PY $R/scripts/conversion_scan.py $ORIG --out $W/out/$N.orig.b2000 2> $W/out/$N.orig.scan.log
 log "scan: planted $(( $(wc -l < $W/out/$N.plant.b2000.tracts.tsv) - 1 )) tracts, original $(( $(wc -l < $W/out/$N.orig.b2000.tracts.tsv) - 1 )) tracts"
+cp $W/plant.paf.gz $W/out/$N.plant.paf.gz; cp $ORIG $W/out/$N.orig.paf.gz  # kept, so that other scan methods run on the same alignments
 mkdir -p $O; cp $W/out/$N.* $O/
 log "done: $(ls $O | grep -c "^$N\.") files for $N"
