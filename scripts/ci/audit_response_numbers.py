@@ -56,7 +56,7 @@ def plain(p):
     s = (ROOT / p).read_text()
     if p == PAPER:  # abstract to Acknowledgements, Figure Legends to the bibliography, Extended Data legends and tables to the consortium list
         cut = lambda a, b: s[s.index(a):s.index(b)]
-        s = cut("\\abstract{", "\\subsection*{Acknowledgements}") + cut("\\subsection*{Figure Legends}", "\\bibliography{") + cut("\\section*{Extended Data Figure Legends}", "\\subsection*{Human Pangenome Reference Consortium}")
+        s = cut("\\abstract{", "\\subsection*{Acknowledgements}") + cut("{\\large\\bfseries Figure Legends}", "\\bibliography{") + cut("\\section*{Extended Data Figure Legends}", "\\subsection*{Human Pangenome Reference Consortium}")
     n = len(s.split("\n"))  # headings become §title§ marks, which uncovered() reads as section labels
     if p.endswith(".tex"):
         keep = [l for l in s.split("\n") if not l.lstrip().startswith("%")]
