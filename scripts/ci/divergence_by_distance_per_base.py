@@ -5,7 +5,7 @@ Unlike telomere_end_ratio_curves.py, which assigns a whole record to the bin of 
 counted in the bin of its own target position, so a long record contributes to every bin it crosses.
 Class allelic: query and target on the same arm. Class paralog: on different chromosomes (same chromosome, other arm, skipped).
 For every target flank and every other flank (a pair), in each distance bin from the telomere
-(2 kb bins to 30 kb, and 48-50, 98-100, 198-200 kb as interior references), from the CIGAR restricted to the bin:
+(2 kb bins to 50 kb, then 50-75, 75-100, 100-150, 150-200 and 200-500 kb, the bins of telomere_end_ratio_curves.py), from the CIGAR restricted to the bin:
   covered_bp    target bp of the bin covered by at least one record of the pair
   ambiguous_bp  target bp covered by two or more records of the same pair (the same target sequence placed twice)
   match, mismatch, ins_bp, del_bp  inside the bin (divergence = mismatch / (match + mismatch), as the profile script)
@@ -16,23 +16,22 @@ For every target flank and every other flank (a pair), in each distance bin from
 Rows are split by the share of the target bin annotated as satellite (tandem) in the repeat mask: <5%, 5-50%, >=50%.
 Records with fewer than 1,000 aligned bases are skipped, as in telomere_end_ratio_curves.py.
 """
-import argparse, glob, gzip, os, re, sys, time
+import argparse, bisect, glob, gzip, os, re, sys, time
 from collections import defaultdict
 from multiprocessing import Pool
 
 NAME_RE = re.compile(r"^(.*?):(\d+)-(\d+)_(chr[0-9XY]+)_(parm|qarm)$")
 CIGAR_RE = re.compile(r"(\d+)([=XIDM])")
 CG_TAG = re.compile(r"cg:Z:([^\t\n]+)")
-BINS = [(i, i + 2000) for i in range(0, 30000, 2000)] + [(48000, 50000), (98000, 100000), (198000, 200000)]  # bins 15-17 are interior references
+BINS = [(i, i + 2000) for i in range(0, 50000, 2000)] + [(50000, 75000), (75000, 100000), (100000, 150000), (150000, 200000), (200000, 500000)]  # the whole 500 kb flank
+STARTS = [lo for lo, hi in BINS]
 OFF = (50, 500, 2000)  # offset classes: <50, 50-499, 500-1999, >=2000 bp
 SAT = {}
 
 
 def binof(d):
-    if d < 30000: return d // 2000
-    for i in (15, 16, 17):
-        if BINS[i][0] <= d < BINS[i][1]: return i
-    return -1
+    if d < 50000: return d // 2000
+    return bisect.bisect_right(STARTS, d) - 1 if 0 <= d < BINS[-1][1] else -1
 
 
 def satclass(share):
@@ -107,13 +106,13 @@ def process(path):
                     t += step; left -= step
                     if op != "D": q += step if strand == "+" else -step
             for b, a in acc.items():
-                k = (cls, arm, b, satclass(SAT.get(tn, (0,) * len(BINS))[b] / 2000))
+                k = (cls, arm, b, satclass(SAT.get(tn, (0,) * len(BINS))[b] / (BINS[b][1] - BINS[b][0])))
                 o = out[k]; o[3] += a[0]; o[4] += a[1]; o[5] += a[2]; o[6] += a[3]; o[7] += 1; o[8] += strand == "-"
                 c = sum(a[6] >= x for x in OFF); o[9 + c] += 1; o[14 + 2 * c] += a[0]; o[15 + 2 * c] += a[1]
                 pr = pair[(cls, qn)][b]; pr[0].append((a[4], a[5])); pr[1] += a[0]; pr[2] += a[1]
     for (cls, qn), bins in pair.items():
         for b, (iv, m, x) in bins.items():
-            k = (cls, mt_arm(tname), b, satclass(SAT.get(tname, (0,) * len(BINS))[b] / 2000)); o = out[k]
+            k = (cls, mt_arm(tname), b, satclass(SAT.get(tname, (0,) * len(BINS))[b] / (BINS[b][1] - BINS[b][0]))); o = out[k]
             iv.sort(); cov = amb = 0; end = -1
             for s, e in iv:
                 if s >= end: cov += e - s
