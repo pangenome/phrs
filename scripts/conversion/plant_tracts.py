@@ -120,6 +120,8 @@ def main():
                         continue
                     if any(s - a.flank <= y and x <= e + a.flank for x, y in big):
                         continue
+                    if not all(any(op in "=X" and t0 <= t <= t0 + n for op, n, t0, _ in ops) for t in (s, e)):
+                        continue  # both ends of the site must lie in aligned (=/X) runs, or the donor segment has no defined ends
                     bs = range(s // 1000, (e - 1) // 1000 + 1)
                     if sum(b in ok_bin for b in bs) < a.min_informative * len(bs):
                         continue
