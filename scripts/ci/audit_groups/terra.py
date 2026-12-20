@@ -101,7 +101,7 @@ def run(A):
     oth = {c_: v for (c_, z_), v in cmed.items() if z_ == f"{CUT}-500" and c_ not in (c7, par1, "none", "all")}; lo_c, hi_c = min(oth, key=oth.get), max(oth, key=oth.get)
     fact("the acrocentric and PAR1 communities have a median ratio beyond the cut below every other community", max(cmed[(c7, f"{CUT}-500")], cmed[(par1, f"{CUT}-500")]) < min(oth.values()), AR + ".community.tsv")
     A.need(G, P, f"lower within {CUT} kb of the telomere than beyond in {low} of the {len(arow)} arms with a ratio", AR + ".tsv")
-    A.need(G, P, f"Beyond {CUT} kb it is close to {one} in the acrocentric short arms ({c7}, median {cmed[(c7, f'{CUT}-500')]:.2f}, against {cmed[(c7, f'0-{CUT}')]:.2f} within {CUT} kb) and in PAR1 ({par1}, {cmed[(par1, f'{CUT}-500')]:.2f} and {cmed[(par1, f'0-{CUT}')]:.2f}), and higher in the other communities, with medians from {oth[lo_c]:.1f} in {lo_c} to {oth[hi_c]:.1f} in {hi_c}", AR + ".community.tsv")
+    A.need(G, P, f"Beyond {CUT} kb it is close to {one} in the acrocentric short arms ({c7}, median {cmed[(c7, f'{CUT}-500')]:.2f}) and in PAR1 ({par1}, {cmed[(par1, f'{CUT}-500')]:.2f}), and higher in every other community", AR + ".community.tsv")
     A.need(G, P, f"Divergence ratio of each arm within and beyond {CUT} kb of the telomere.", ARPY)
     A.need(G, P, f"within {CUT} kb of the telomere (open circle)", ARPY); A.need(G, P, f"for the {len(arow)} arms with at least {MINBP // 1000} kb aligned in both classes and both zones", AR + ".tsv")
     A.need(G, P, f"and {WORD[sum(r['community'] == 'none' for r in arow)]} arm without a community, are pooled as other", AR + ".tsv")
