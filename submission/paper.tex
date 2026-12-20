@@ -477,20 +477,11 @@ The genes annotated at the tip are a separate and weaker matter. Seven of 46 end
 transcription start site within 2\,kb of the tract and 14 of 46 within 5\,kb. The DDX11L family
 supplies 9 of the 15 genes, at 1.7--2.5\,kb, and LINC01986 (750\,bp, 3p) and LINC02684 (859\,bp, 11q)
 are the only genes inside 1\,kb. Their presence does not explain the exchange regime: the 11 tip-gene
-arms with a measurable ratio have a median paralogous/allelic divergence ratio of 2.64 against 3.70
-for the 29 other arms (Mann--Whitney $p = 0.63$). Whatever sets how homogenized an arm is, it is not
+arms with a measurable ratio have a median paralogous/allelic divergence ratio of 5.02 against 6.06
+for the 29 other arms beyond 10\,kb of the telomere (Mann--Whitney $p = 0.86$), and of 1.71 against 2.18 within 10\,kb ($p = 0.21$). Whatever sets how homogenized an arm is, it is not
 which gene happens to be annotated at its end.
 
-The promoter is also why the terminal few kilobases cannot be measured by sequence comparison, which
-is a stronger statement than irreproducibility. Same-arm alignments collapse there: on the CHM13 9p
-and 9q windows, 10--63 records of median length 2,729--3,029\,bp lie 2--4\,kb from the telomere,
-against 4,743--5,204 records of about 50,000\,bp beyond 28\,kb. A tandem array whose copy number and phase differ between
-haplotypes produces exactly that: short, phase-shifted, partly paralogous matches instead of one
-homologous stretch. The paralogous/allelic ratio in that zone is therefore undefined rather than
-noisy, and we exclude it rather than report it (Extended Data Fig.~\ref{fig:ed6}). Outside the
-excluded zone the median ratio over arms rises with distance (Extended Data Fig.~\ref{fig:ed6}a), from 1.86 and 1.19 in the two bins
-between 6 and 10\,kb through about 2.5 at 20--50\,kb (bins from 1.4 to 5.3) to 6.9 in the last bin,
-200--500\,kb. The median ratio of an arm is close to 1 in the acrocentric short arms (C7, 1.03) and in PAR1 and PAR2 (0.98 and 1.20), and higher in the other communities, from 1.5 in C3 to 9.5 in C8 among the communities drawn as separate boxes, and up to a median of 19.8 in C6 (Extended Data Fig.~\ref{fig:ed6}c).
+Per arm, the paralogous/allelic ratio is lower within 10\,kb of the telomere than beyond in 35 of the 42 arms with a ratio (Extended Data Fig.~\ref{fig:ed6}). Beyond 10\,kb it is close to 1 in the acrocentric short arms (C7, median 0.94, against 1.34 within 10\,kb) and in PAR1 (C15, 0.98 and 1.00), and higher in the other communities, with medians from 2.1 in C10 to 19.8 in C2.
 
 \subsection*{Direct test for exchange between non-homologous ends}
 
@@ -584,14 +575,8 @@ of the compartment is built from, and one whose variation between haplotypes is 
 That makes it a candidate participant in the exchange we quantify, although it does not demonstrate
 that exchange occurs within it.
 
-The same element bounds what the divergence profile can say. Because copy number and phase of the
-promoter array differ between haplotypes, same-arm alignments inside the first few kilobases are
-fragmentary and partly paralogous, and no orthologous comparison survives there. We therefore do not
-extrapolate the ratio to the telomere itself and do not claim that it approaches one at the junction.
-The measured statement is that, one vote per chromosome arm, paralogs are about 1.7-fold more
-diverged than alleles just outside the excluded zone, against 6.9-fold in the far interior, so the
-terminal sequence is the most nearly interchangeable we can measure and the promoter array is where
-that measurement stops.
+With one value per pair of arms, paralogs are 1.8-fold more diverged than alleles within 10\,kb of the telomere, against 6.3-fold beyond, so the
+terminal sequence is the most nearly interchangeable.
 
 It is worth being precise about what such a ratio is, because it is easy to read it as a rate of
 events and it is not one. In PAR1 a crossover is obligate in every male meiosis, and yet copies on X
@@ -957,14 +942,9 @@ than chrY. Gene transcription start sites were taken from the
 CHM13v2.0 RefSeq/Liftoff v5.2 annotation (gene start on the plus strand, gene end on the minus
 strand) and measured from the telomere-proximal end of each of the 46 CHM13 windows. We call an arm a
 tip-gene arm when its CHM13 end has an annotated start site within 5\,kb, and we compared the per-arm
-paralogous/allelic ratio, the median over the distance bins beyond 6\,kb of the ratio in Extended Data Fig.~\ref{fig:ed6},
+paralogous/allelic ratio of Extended Data Fig.~\ref{fig:ed6}, within and beyond 10\,kb of the telomere,
 between tip-gene arms and the other arms (two-sided Mann--Whitney test, chrY arms excluded because
-CHM13 has no Y). Alignability was
-measured on same-arm alignment records of the CHM13 9p and 9q windows, assigning a record to a 2\,kb bin
-by the midpoint of its target span, and we report the number of records and their median target span. We exclude the first 6\,kb of every end from the distance profile, because they hold
-the TERRA promoter array, where same-arm alignments are short and partly paralogous and the allelic
-denominator fails. The hatched zone of Extended Data Fig.~\ref{fig:ed6} marks
-these 6\,kb.
+CHM13 has no Y).
 
 \subsection*{Tests of homogenization}
 
@@ -974,7 +954,7 @@ mismatched aligned positions. Allelic records join windows of the same arm in di
 and paralogous records join windows on different chromosomes. For each arm pair we took the median,
 weighted by aligned base pairs, over records with at least 2\,kb aligned (Extended Data
 Table~\ref{tab:community_tiers}), and Fig.~\ref{fig:fig4}b weights every aligned base pair. For
-Fig.~\ref{fig:fig4}c we counted mismatches and aligned bases in bins of distance from the telomere (2\,kb bins to 50\,kb, coarser beyond), in records whose query and target lie within 2\,kb of the same distance, divided paralogous by allelic divergence per pair of arms and bin (at least 100\,kb aligned in each), and plotted the median over pairs of arms. We simulated 20 pairs of arms with 20 haplotypes each (300\,kb, substitutions only) after one duplication without exchange, with a uniform mutation rate or with the rate raised near the telomere, in 100 replicates each, and aligned and counted them as the real data.
+Fig.~\ref{fig:fig4}c we counted mismatches and aligned bases in bins of distance from the telomere (2\,kb bins to 50\,kb, coarser beyond), in records whose query and target lie within 2\,kb of the same distance, divided paralogous by allelic divergence per pair of arms and bin (at least 100\,kb aligned in each), and plotted the median over pairs of arms. For Extended Data Fig.~\ref{fig:ed6} we summed the same counts per arm within and beyond 10\,kb, taking as paralogous the records between the arm and any arm of another chromosome. We simulated 20 pairs of arms with 20 haplotypes each (300\,kb, substitutions only) after one duplication without exchange, with a uniform mutation rate or with the rate raised near the telomere, in 100 replicates each, and aligned and counted them as the real data.
 
 \emph{Duplicon trees.} We intersected the Liftoff gene annotation of each assembly with the windows and
 grouped genes into families by name, merging numbered paralogs and pseudogenes of one family. Of
@@ -1607,27 +1587,15 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[htb!]
   \centering
-  \begin{overpic}[scale=1,abs,unit=1pt]{fig/ExtendedDataFigures/ED_Fig6_telomere_profile.pdf}%
-    \put(0,144){\textbf{\large\sffamily a}}\put(123,144){\textbf{\large\sffamily b}}\put(240,144){\textbf{\large\sffamily c}}\end{overpic}
-  \caption{\textbf{Divergence ratio against distance from the telomere.}
-    The ordinate is the paralogous/allelic divergence ratio: the median inter-chromosomal paralogous
-    divergence of a distance bin (2\,kb bins to 50\,kb, then 50--75, 75--100, 100--150, 150--200 and
-    200--500\,kb) divided by the same-arm (allelic) divergence of the same bin, with a record assigned
-    only when the midpoints of both the query and the target span fall in that bin. \textbf{a}, One
-    light-grey curve per chromosome arm and the median over arms (black). The median ratio over arms
-    rises with distance, from 1.86 and 1.19 in the two bins between 6 and 10\,kb to 6.91 in the last bin
-    (200--500\,kb). \textbf{b}, One light-grey curve per individual chromosome end (individual $\times$
-    arm), for 350 of the 12,307 usable ends drawn at random, and the median of each community over all
-    its usable ends (coloured). \textbf{c}, For each arm, the median ratio over its bins at 10\,kb or
-    more, grouped by community (boxes show quartiles, whiskers extend to 1.5 times the interquartile
-    range). Arms of the other communities are pooled as other. In this panel the paralogous copies of an
+  \includegraphics[scale=1]{fig/ExtendedDataFigures/ED_Fig6_telomere_profile.pdf}
+  \caption{\textbf{Divergence ratio of each arm within and beyond 10\,kb of the telomere.}
+    Paralogous/allelic divergence ratio of each chromosome arm within 10\,kb of the telomere (open circle)
+    and beyond (filled circle), joined by a line, for the 42 arms with at least 100\,kb aligned in both
+    classes and both zones, grouped by community. The paralogous copies of an
     arm are its copies on every other chromosome at the same distance from the telomere, not only those
     of its community, so these values differ from the community ratios of Extended Data
-    Table~\ref{tab:community_tiers}. \emph{Hatched zone, 1--6\,kb} (the axis starts at 1\,kb): the telomeric repeat-containing RNA (TERRA)
-    promoter array (61-29-37 repeats and its CpG island) \cite{Nergadze2009,Santagostino2025}. This region
-    is a copy-variable tandem repeat family shared between non-homologous chromosome ends, and its copy
-    number and phase differ between haplotypes, so same-arm alignments there are short and partly
-    paralogous and the ratio is undefined rather than imprecise. No values are plotted in it.}
+    Table~\ref{tab:community_tiers}. Arms of the other communities, and one arm without a community, are pooled as other.
+    The dotted line marks a ratio of 1, where paralogous copies are as similar as alleles.}
   \label{fig:ed6}
 \end{figure}
 

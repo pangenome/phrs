@@ -1,0 +1,19 @@
+[2026-12-20 17:25:20 CET] input data/audit_sources/terra/divergence_by_distance_byquery.tsv.xz, assignments data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv, tip summary scripts/ci/terra_tip_summary.tsv, out data/audit_sources/terra/telomere_profile_arms, min aligned bases per arm, class and zone 100000
+[2026-12-20 17:25:21 CET] rows used 26947, arms 48, arms with a community 41
+[2026-12-20 17:25:21 CET] arm chr11_q zone 0-10: no ratio (0 paralogous and 1956313536 allelic bases, 4261092 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr11_q zone 10-500: no ratio (0 paralogous and 59104639422 allelic bases, 112087509 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr14_q zone 0-10: no ratio (0 paralogous and 1444938982 allelic bases, 6070801 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr14_q zone 10-500: no ratio (0 paralogous and 40679576789 allelic bases, 126483277 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr18_q zone 0-10: no ratio (0 paralogous and 1787039239 allelic bases, 3269046 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr18_q zone 10-500: no ratio (0 paralogous and 75128681240 allelic bases, 117846521 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr2_p zone 0-10: no ratio (0 paralogous and 1818404536 allelic bases, 3726971 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr2_p zone 10-500: no ratio (0 paralogous and 54000336159 allelic bases, 94426154 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr3_p zone 0-10: no ratio (0 paralogous and 1966154613 allelic bases, 3943108 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr3_p zone 10-500: no ratio (0 paralogous and 69055695693 allelic bases, 91859070 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr8_q zone 0-10: no ratio (0 paralogous and 1377181897 allelic bases, 3849709 allelic mismatches)
+[2026-12-20 17:25:21 CET] arm chr8_q zone 10-500: no ratio (0 paralogous and 56837621519 allelic bases, 58793517 allelic mismatches)
+[2026-12-20 17:25:21 CET] arms with a ratio: 42 within 10 kb, 42 beyond, 42 in both; lower within in 35
+[2026-12-20 17:25:21 CET] tip-gene arms: 14
+[2026-12-20 17:25:21 CET] tip-gene test zone 0-10: 11 tip arms median 1.71, 29 other arms median 2.18, p 0.214
+[2026-12-20 17:25:21 CET] tip-gene test zone 10-500: 11 tip arms median 5.02, 29 other arms median 6.06, p 0.856
+[2026-12-20 17:25:21 CET] done

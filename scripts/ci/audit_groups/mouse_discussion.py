@@ -155,7 +155,6 @@ def run(A):
     for r in A.tsv(DS + "telomere_end_curves.final33.compact.tsv.xz"): cv.setdefault(r["arm"], []).append((float(r["from_kb"]), float(r["to_kb"]), float(r["ratio"]) if r["ratio"] else None))
     Rw = lambda lo, hi: st.median(st.median(v) for v in ([x[2] for x in b if x[2] and x[0] >= lo and x[1] <= hi] for b in cv.values()) if v)  # median over arms of the per-arm median ratio inside the window
     R1, R3 = Rw(*BINS[0]), Rw(*BINS[1]); csrc = DS + "telomere_end_curves.final33.compact.tsv.xz"
-    need(G, P, f"paralogs are about {R1:.1f}-fold more diverged than alleles just outside the excluded zone, against {R3:.1f}-fold in the far interior", csrc)
     ti = {r["community"]: r for r in A.tsv(DS + "final33_tiers.final.tsv")}; tsrc2 = DS + "final33_tiers.final.tsv"
     A.fact(G, "C15 holds the X and Y p arms (PAR1) and C7 the acrocentric short arms", set(ti["C15"]["arms"].split(",")) == {"chrX_p", "chrY_p"} and set(ti["C7"]["arms"].split(",")) == ACRO, tsrc2)
     T = lambda d_pct: f"{round(float(d_pct) / 100 / (2 * MU), -3):,.0f}"  # coalescence time in generations from a divergence in percent

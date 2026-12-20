@@ -128,16 +128,7 @@ def run(A):
         if len(v) >= minarms: curve[(f, t)] = st.median(v)
     TIP = A.grab("scripts/final33_reruns/final33_numbers.py", r"if hi <= (\d+)\]", int); tip = [(b, m) for b, m in curve.items() if b[1] <= TIP]; last = max(curve)
     need(L, f"the median ratio is {min(m for _, m in tip):.1f} to {max(m for _, m in tip):.1f} between {MASK:g} and {TIP:g} kb and {curve[last]:.1f} at {last[0]:g} to {last[1]:g} kb", CS)
-    b1, b2 = [m for b, m in sorted(curve.items()) if b[0] >= MASK][:2]; need(P, f"from {b1:.2f} and {b2:.2f} in the two bins between {MASK:g} and {sorted(curve)[1][1]:g} kb to {curve[last]:.2f} in the last bin ({last[0]:g}-{last[1]:g} kb)", CS)
-    ends = {r["end"]: int(r["n_bins_with_ratio_from_mask"]) for r in A.tsv(D + "telomere_end_curves.ends.tsv.xz")}; minbins_end = A.grab(ED6, r"usable = \{k: v for k, v in usable\.items\(\) if len\(v\) >= (\d+)\}", int)
-    usable = [k for k, v in ends.items() if v >= minbins_end]
-    ns = A.grab(ED6, r"min\((\d+), len\(usable\)\)", int); xmin = A.grab(ED6, r"set_xlim\(left=(\d+)\)", int); cmin = A.grab(ED6, r'x\["from_kb"\] >= (10)\]', int)
-    need(P, f"for {ns} of the {len(usable):,} usable ends drawn at random", D + "telomere_end_curves.ends.tsv.xz")
-    need(P, f"For each arm, the median ratio over its bins at {cmin} kb or more", ED6)
-    need(P, f"Hatched zone, {xmin}-{MASK:g} kb (the axis starts at {xmin} kb)", ED6)
-    fine = max(e for e in edges if e <= 50); step = edges[1] - edges[0]; coarse = [(a, b) for a, b in zip([fine] + [e for e in edges if e > fine], [e for e in edges if e > fine])]
-    cs = ", ".join(f"{a:g}-{b:g}" for a, b in coarse[:-1]) + f" and {coarse[-1][0]:g}-{coarse[-1][1]:g}"
-    need(P, f"({step:g} kb bins to {fine:g} kb, then {cs} kb)", CS)
+    fine = max(e for e in edges if e <= 50); step = edges[1] - edges[0]
     need(P, f"({step:g} kb bins to {fine:g} kb, coarser beyond)", CS)
 
     # ---- exchange regimes (Extended Data Table 2)
@@ -382,12 +373,11 @@ def run(A):
 
     # ---- numbers that are not data: conventions, layout, quoted values
     for ph in ("(vertical line, 1.0, copies as similar as alleles)", "A value of 1.0 indicates no internal cohesion", "and 1.0 means non-homologous copies are as similar as alleles",
-               "The dotted line marks a ratio of 1,", "R=1 is complete mixing", "1/(R-1)=4N_e m", "The last column is mixing relative to complete mixing, 1/(R-1)",
-               "whiskers extend to 1.5 times the interquartile range", "(61-29-37 repeats and its CpG island)"):
-        A.exempt(P, ph, E[5] if ph.startswith("(61-") else E[4])
+               "The dotted line marks a ratio of 1,", "R=1 is complete mixing", "1/(R-1)=4N_e m", "The last column is mixing relative to complete mixing, 1/(R-1)"):
+        A.exempt(P, ph, E[4])
     A.exempt(P, "Regime & R & T (generations) & 1/(R-1) \\\\", E[4])
     # layout of the LaTeX figure environments that follow the legends (panel-letter positions and widths of overpic), not data
-    for ph in ("scale=1,abs,unit=1pt]fig/ExtendedDataFigures/ED_Fig6_telomere_profile.pdf% \\put(0,144)\\textbf\\large\\sffamily a\\put(123,144)\\textbf\\large\\sffamily b\\put(240,144)",
+    for ph in ("\\includegraphics[scale=1]fig/ExtendedDataFigures/ED_Fig6_telomere_profile.pdf",
                "\\fivesw[1]\\textcolor[HTML]#1\\rule[-0.2ex]2.2ex1.9ex% \\makebox[\\linewidth][l]% \\beginoverpic[width=135pt]fig/MainFigures/Fig5A_pedigree.pdf% \\put(1,60.7)\\textbf\\large\\sffamily a\\endoverpic\\hfill "
                "\\beginoverpic[width=195pt]fig/MainFigures/Fig5B_zoom9q3q.pdf% \\put(-3.5,42)\\textbf\\large\\sffamily b\\endoverpic\\\\[9pt] \\beginoverpic[width=\\linewidth]fig/MainFigures/ED7C_paternal_corrected.png% \\put(0.4,17.0)",
                "width=0.86\\linewidth]fig/MainFigures/ED1a_C1_chr4q.png% \\put(-4,13)\\textbf\\large\\sffamily a\\endoverpic\\\\[1pt] \\makebox[\\linewidth][r]\\includegraphics[width=0.86\\linewidth]fig/MainFigures/ED1a_C1_chr10q.png\\\\[5pt] "

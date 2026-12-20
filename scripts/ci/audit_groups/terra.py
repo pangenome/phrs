@@ -26,15 +26,12 @@ def run(A):
     N30, N40 = A.grab(SUMPY, r"rng\.sample\(names, (\d+)\)", int), A.grab(SUMPY, r"Random\(seed\)\.sample\(names, (\d+)\)", int)  # sampled windows
     T2, T5, T1 = (A.grab(SUMPY, rx, int) // 1000 for rx in (r"if r\[3\] <= (\d+)\}", r"if 0 <= d <= (\d+):", r"if r\[3\] <= (\d+)\]"))  # TSS distance cut-offs (kb)
     BEYOND = A.grab(SUMPY, r'b\["from_kb"\] >= (\d+)', int)                              # the tip-gene test uses the bins from this distance (kb)
-    MASK = int(A.grab(FIG, r"^MASK = ([\d.]+)", float))                                   # excluded terminal zone (kb)
     ABIN = A.grab(ALNPY, r"dt // (\d+) \* \d+", int) // 1000                              # width (kb) of the alignability bins
     FAR = A.grab(SBATCH, r"terra_alignability\.py \$f \$k \d+ \d+ \d+ (\d+)", int)         # last bin argument: records beyond this distance (kb)
     NEAR = A.grab(SBATCH, r"terra_alignability\.py \$f \$k (\d+) \d+ \d+ \d+", int)        # first bin: its records lie NEAR to NEAR + ABIN kb
     TIP_LO, TIP_HI = (A.grab("scripts/final33_reruns/final33_numbers.py", rx, int) for rx in (r"for lo, hi in \(\((\d+), \d+\)", r"for lo, hi in \(\(\d+, (\d+)\)"))  # telomeric-end bins of R (kb)
     MID = (20, 50)  # distance range (kb) the Results sentence summarizes: selects the bins below
     MU = A.grab("scripts/ci/hprc_heterolog_divergence.py", r"MU = ([\d.e-]+)", float)      # substitutions per base per generation
-    BOX_MIN, BOX_BINS = A.grab(FIG, r'x\["from_kb"\] >= (\d+)\]', int), A.grab(FIG, r"if len\(v\) >= (\d+):", int)  # Extended Data Fig. 6c: bins from this distance, at least this many
-    BOXES = re.findall(r'"(C\d+)":', re.search(r"TIERS = \{(.*?)\}", A.raw(FIG), re.S).group(1))  # communities drawn as separate boxes
     CONF = 0.95  # confidence level of the Poisson bound (convention)
 
     one = A.lit("1", EX[4])  # the value 1 of a ratio (no difference) and of the formula 1/(R-1)
@@ -89,27 +86,26 @@ def run(A):
     arm_med = {a_: st.median(v for f_, t_, v in rows if f_ >= BEYOND) for a_, rows in byarm.items() if not a_.startswith("chrY") and any(f_ >= BEYOND for f_, t_, v in rows)}
     x, y = [v for a_, v in arm_med.items() if a_ in e5], [v for a_, v in arm_med.items() if a_ not in e5]; p = mannwhitneyu(x, y, alternative="two-sided").pvalue
     fact("the tip-gene test recomputed from the per-arm curves equals the logged row of the summary (arms, medians, p)", (len(x), len(y), q(st.median(x), 2), q(st.median(y), 2), q(p, 3)) == (int(mwu["n_tip"]), int(mwu["n_other"]), mwu["median_tip"], mwu["median_other"], mwu["p"]), SUM + " + " + D + "ed5_arm_curves.tsv.xz")
-    A.need(G, P, f"the {len(x)} tip-gene arms with a measurable ratio have a median paralogous/allelic divergence ratio of {q(st.median(x), 2)} against {q(st.median(y), 2)} for the {len(y)} other arms (Mann-Whitney p = {q(p, 2)})", SUM)
+    AR = D + "telomere_profile_arms"; ARPY = "scripts/ci/telomere_profile_arms.py"; CUT = A.grab(ARPY, r"^CUT = (\d+)", int); MINBP = A.grab(ARPY, r'"--min-bp", type=int, default=(\d+)', int)
+    tg = {r["zone_kb"]: r for r in A.tsv(AR + ".tipgene.tsv")}; tw, tb = tg[f"0-{CUT}"], tg[f"{CUT}-500"]; f2 = lambda v: f"{float(v):.2f}"
+    fact("the per-arm test has the same tip-gene and other arms in both zones", (tw["tip_arms"], tw["other_arms"]) == (tb["tip_arms"], tb["other_arms"]), AR + ".tipgene.tsv")
+    A.need(G, P, f"the {tb['tip_arms']} tip-gene arms with a measurable ratio have a median paralogous/allelic divergence ratio of {f2(tb['median_tip'])} against {f2(tb['median_other'])} for the {tb['other_arms']} other arms beyond {CUT} kb of the telomere (Mann-Whitney p = {f2(tb['mann_whitney_p'])}), and of {f2(tw['median_tip'])} against {f2(tw['median_other'])} within {CUT} kb (p = {f2(tw['mann_whitney_p'])})", AR + ".tipgene.tsv")
 
     # ---- Results: alignability and the excluded zone
     al = [r for r in A.tsv(ALN) if r["set"] == TAG and r["rule"] == "target"]; near = [r for r in al if r["bin_kb"] == f"{NEAR}-{NEAR + ABIN}"]; far = [r for r in al if r["bin_kb"] == f">={FAR}"]
     fact("two CHM13 windows (9p and 9q) in each bin of the alignability table", len(near) == len(far) == 2, ALN)
     ab = lambda rows, c: [float(r[c]) for r in rows]; fy = {round(v, -3) for v in ab(far, "median_target_span_bp")}; fact("the median target span of the far records rounds to one value, 50,000 bp", len(fy) == 1, ALN)
-    A.need(G, P, f"on the CHM13 9p and 9q windows, {int(min(ab(near, 'records')))}-{int(max(ab(near, 'records')))} records of median length {int(min(ab(near, 'median_target_span_bp'))):,}-{int(max(ab(near, 'median_target_span_bp'))):,} bp lie {NEAR}-{NEAR + ABIN} kb from the telomere, against {int(min(ab(far, 'records'))):,}-{int(max(ab(far, 'records'))):,} records of about {int(fy.pop()):,} bp beyond {FAR} kb", ALN)
-    # the per-arm curves of Extended Data Fig. 6a: median over arms per bin
-    bins = sorted({(f_, t_) for rows in byarm.values() for f_, t_, v in rows if f_ >= MASK}); cur_med = {bn: st.median(v for rows in byarm.values() for f_, t_, v in rows if f_ == bn[0]) for bn in bins}
-    n_in = lambda bn: sum(any(f_ == bn[0] for f_, t_, v in rows) for rows in byarm.values()); fact("every bin of the median curve has at least 10 arms", all(n_in(bn) >= 10 for bn in bins), D + "ed5_arm_curves.tsv.xz")
-    tip = [bn for bn in bins if bn[1] <= TIP_HI]; mid = [bn for bn in bins if MID[0] <= bn[0] and bn[1] <= MID[1]]
-    A.need(G, P, f"from {q(cur_med[tip[0]], 2)} and {q(cur_med[tip[1]], 2)} in the {WORD[len(tip)]} bins between {TIP_LO} and {TIP_HI} kb through about {q(st.median(cur_med[bn] for bn in mid), 1)} at {MID[0]}-{MID[1]} kb (bins from {q(min(cur_med[bn] for bn in mid), 1)} to {q(max(cur_med[bn] for bn in mid), 1)}) to {q(cur_med[bins[-1]], 1)} in the last bin, {int(bins[-1][0])}-{int(bins[-1][1])} kb", D + "ed5_arm_curves.tsv.xz")
-    comm = {r["ChromArm"]: r["Community"] for r in A.tsv(K15)}; per = {}  # per-arm median ratio from BOX_MIN kb, then the median over the arms of a community
-    for a_, rows in byarm.items():
-        v = [r_ for f_, t_, r_ in rows if f_ >= BOX_MIN]
-        if len(v) >= BOX_BINS: per.setdefault(comm[a_], []).append(st.median(v))
-    cm = {c_: st.median(v) for c_, v in per.items()}; c7, par1, par2, c3, c8 = (comm[x_] for x_ in ("chr13_p", "chrX_p", "chrX_q", "chr3_q", "chr9_q"))
-    boxed = {c_: cm[c_] for c_ in BOXES if c_ not in (c7, par1, par2)}; rest = {c_: v for c_, v in cm.items() if c_ not in BOXES}; lo_c, hi_c = min(boxed, key=boxed.get), max(boxed, key=boxed.get); top = max(rest, key=rest.get)
-    fact("the acrocentric, PAR1 and PAR2 communities have a median below every other community drawn as a box", max(cm[c7], cm[par1], cm[par2]) < min(boxed.values()), D + "ed5_arm_curves.tsv.xz" + " + " + K15)
-    fact("C7, PAR1 and PAR2 communities are C7, C15 and C14, the lowest box is C3, the highest C8, and the highest community outside the boxes is C6", (c7, par1, par2, lo_c, hi_c, top) == ("C7", "C15", "C14", "C3", "C8", "C6"), D + "ed5_arm_curves.tsv.xz" + " + " + K15)
-    A.need(G, P, f"The median ratio of an arm is close to {one} in the acrocentric short arms ({c7}, {q(cm[c7], 2)}) and in PAR1 and PAR2 ({q(cm[par1], 2)} and {q(cm[par2], 2)}), and higher in the other communities, from {q(boxed[lo_c], 1)} in {lo_c} to {q(boxed[hi_c], 1)} in {hi_c} among the communities drawn as separate boxes, and up to a median of {q(rest[top], 1)} in {top}", D + "ed5_arm_curves.tsv.xz + " + K15)
+    # the per-arm ratios of Extended Data Fig. 6, within and beyond CUT kb
+    arow = [r for r in A.tsv(AR + ".tsv") if "NA" not in (r[f"ratio_0-{CUT}kb"], r[f"ratio_{CUT}-500kb"])]; low = sum(float(r[f"ratio_0-{CUT}kb"]) < float(r[f"ratio_{CUT}-500kb"]) for r in arow)
+    cmed = {(r["community"], r["zone_kb"]): float(r["ratio_median"]) for r in A.tsv(AR + ".community.tsv") if r["zone_kb"] != "both"}; comm = {r["ChromArm"]: r["Community"] for r in A.tsv(K15)}; c7, par1 = comm["chr13_p"], comm["chrX_p"]
+    oth = {c_: v for (c_, z_), v in cmed.items() if z_ == f"{CUT}-500" and c_ not in (c7, par1, "none", "all")}; lo_c, hi_c = min(oth, key=oth.get), max(oth, key=oth.get)
+    fact("the acrocentric and PAR1 communities have a median ratio beyond the cut below every other community", max(cmed[(c7, f"{CUT}-500")], cmed[(par1, f"{CUT}-500")]) < min(oth.values()), AR + ".community.tsv")
+    A.need(G, P, f"lower within {CUT} kb of the telomere than beyond in {low} of the {len(arow)} arms with a ratio", AR + ".tsv")
+    A.need(G, P, f"Beyond {CUT} kb it is close to {one} in the acrocentric short arms ({c7}, median {cmed[(c7, f'{CUT}-500')]:.2f}, against {cmed[(c7, f'0-{CUT}')]:.2f} within {CUT} kb) and in PAR1 ({par1}, {cmed[(par1, f'{CUT}-500')]:.2f} and {cmed[(par1, f'0-{CUT}')]:.2f}), and higher in the other communities, with medians from {oth[lo_c]:.1f} in {lo_c} to {oth[hi_c]:.1f} in {hi_c}", AR + ".community.tsv")
+    A.need(G, P, f"Divergence ratio of each arm within and beyond {CUT} kb of the telomere.", ARPY)
+    A.need(G, P, f"within {CUT} kb of the telomere (open circle)", ARPY); A.need(G, P, f"for the {len(arow)} arms with at least {MINBP // 1000} kb aligned in both classes and both zones", AR + ".tsv")
+    A.need(G, P, f"and {WORD[sum(r['community'] == 'none' for r in arow)]} arm without a community, are pooled as other", AR + ".tsv")
+    A.need(G, P, f"we summed the same counts per arm within and beyond {CUT} kb", ARPY); A.need(G, P, f"within and beyond {CUT} kb of the telomere, between tip-gene arms", ARPY)
 
     # ---- Methods: the terminal CpG island, GC content and annotatability
     A.need(G, P, f"on the same telomere-first {FLANK} kb flanks used for PHR calling, cut into {w} kb bins measured from the junction", SBATCH)
@@ -119,10 +115,7 @@ def run(A):
     A.need(G, P, f"CpG observed/expected between {min(t[0] for t in far_iv)} and {max(t[1] for t in far_iv)} kb from the telomere in these windows is {q(min(oes), 2)}-{q(max(oes), 2)} in the {w} kb and wider bins, so the threshold lies more than twice above ordinary sequence", SUM)
     A.need(G, P, f"Statistics were taken over {N30} or {N40} telomere-anchored windows drawn at random from the {nwin:,} windows ({N30} for CpG observed/expected and GC, {N40} for telomeric repeat content)", SUM + " + " + D + "keep18794.txt.xz")
     A.need(G, P, f"measured from the telomere-proximal end of each of the {nchm} CHM13 windows", D + "keep18794.txt.xz")
-    A.need(G, P, f"has an annotated start site within {T5} kb, and we compared the per-arm paralogous/allelic ratio, the median over the distance bins beyond {BEYOND} kb of the ratio in Extended Data Fig.", SUMPY)
-    A.need(G, P, f"assigning a record to a {ABIN} kb bin by the midpoint of its target span", ALNPY)
-    A.need(G, P, f"We exclude the first {MASK} kb of every end from the distance profile", FIG)
-    A.need(G, P, f"marks these {MASK} kb", FIG)
+    A.need(G, P, f"has an annotated start site within {T5} kb, and we compared the per-arm paralogous/allelic ratio of Extended Data Fig.", SUMPY)
 
     # ---- Letter, Referee #1 Major point 3: Poisson bound and the exchange-depth ratio R
     ntrans = len(set(re.findall(r"whole_genome_ribbon_runs\.tsv:(\w+):", A.raw("scripts/pedigree/fig5_v131_check/p1/p1_post.sbatch"))))  # runs tables of the transmissions
