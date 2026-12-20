@@ -10,7 +10,8 @@ rows of X and of Y; ratio = paralogous / allelic. A pair counts in a zone when t
 least --min-bp aligned bases there. Zones: every bin of the table, and 0-10 kb, 2-10 kb, 10-500 kb.
 OUTPUT: OUT.pairs.tsv (one row per arm pair and zone), OUT.summary.tsv (per zone: arm pairs, median and quartiles of the
 paralogous divergence, the allelic divergence and the ratio, and for the tip zones the number of pairs whose value is below
-their own 10-500 kb value). Log to stderr.
+their own 10-500 kb value), OUT.both.tsv (the pairs of arms measured within and beyond 10 kb, all and by their paralogous
+divergence beyond 10 kb: medians, changes in percentage points, counts), OUT.arms.tsv (allelic divergence per arm in the two zones). Log to stderr.
 usage: telomere_profile_arm_pairs.py TABLE.tsv.xz OUT [--min-bp 100000]"""
 import argparse, csv, lzma, statistics as st, sys, time
 from collections import defaultdict
@@ -51,4 +52,21 @@ with open(a.out + ".summary.tsv", "w") as f:
         both = [(v, val["10-500"][p]) for p, v in val[z].items() if p in val["10-500"]]
         f.write(f"{z}\t{kept[z]}\t{dropped[z]}\t" + "\t".join(f"{y:.4f}" for i in range(3) for y in q([v[i] for v in val[z].values()])) + f"\t{len(both)}\t" + "\t".join(str(sum(v[i] < w[i] for v, w in both)) for i in range(3)) + "\n")
         log(f"zone {z}: {kept[z]} arm pairs kept, {dropped[z]} dropped (below {a.min_bp} aligned bases or no allelic mismatch)")
+# pairs of arms measured in both zones, all and by their paralogous divergence beyond 10 kb
+CL = (("all", 0, 1e9), ("below_1pct", 0, 1), ("1_to_2pct", 1, 2), ("2pct_or_more", 2, 1e9), ("3pct_or_more", 3, 1e9))
+both = [(val["0-10"][p], val["10-500"][p]) for p in val["0-10"] if p in val["10-500"]]
+with open(a.out + ".both.tsv", "w") as f:
+    f.write("paralogous_divergence_beyond_10kb\tarm_pairs\tratio_median_within_10kb\tratio_median_beyond_10kb\tratio_lower_within\tparalogous_median_within\tparalogous_median_beyond\tparalogous_lower_within\tparalogous_change_median_points\tallelic_change_median_points\tparalogous_rises_less_than_allelic\n")
+    for name, lo, hi in CL:
+        v = [(t, r) for t, r in both if lo <= r[0] < hi]
+        f.write(f"{name}\t{len(v)}\t{st.median(t[2] for t, r in v):.4f}\t{st.median(r[2] for t, r in v):.4f}\t{sum(t[2] < r[2] for t, r in v)}\t{st.median(t[0] for t, r in v):.4f}\t{st.median(r[0] for t, r in v):.4f}\t{sum(t[0] < r[0] for t, r in v)}\t{st.median(t[0] - r[0] for t, r in v):.4f}\t{st.median(t[1] - r[1] for t, r in v):.4f}\t{sum(t[0] - r[0] < t[1] - r[1] for t, r in v)}\n")
+        log(f"both zones, class {name}: {len(v)} arm pairs")
+# allelic divergence per arm, each arm once
+with open(a.out + ".arms.tsv", "w") as f:
+    f.write("arm\tallelic_bp_within_10kb\tallelic_pct_within_10kb\tallelic_bp_beyond_10kb\tallelic_pct_beyond_10kb\n"); na = 0
+    for arm in sorted({k[0] for k in alle}):
+        (tm, tx), (rm, rx) = alle[(arm, "0-10")], alle[(arm, "10-500")]
+        if tm + tx < a.min_bp or rm + rx < a.min_bp: log(f"arm {arm} dropped: {tm + tx} and {rm + rx} allelic bases"); continue
+        na += 1; f.write(f"{arm}\t{tm + tx}\t{100 * tx / (tm + tx):.4f}\t{rm + rx}\t{100 * rx / (rm + rx):.4f}\n")
+log(f"arms with allelic bases in both zones: {na}")
 log("done")

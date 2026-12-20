@@ -1,0 +1,6 @@
+paralogous_divergence_beyond_10kb	arm_pairs	ratio_median_within_10kb	ratio_median_beyond_10kb	ratio_lower_within	paralogous_median_within	paralogous_median_beyond	paralogous_lower_within	paralogous_change_median_points	allelic_change_median_points	paralogous_rises_less_than_allelic
+all	531	1.8014	6.2707	506	1.3820	1.1333	275	-0.0372	0.4971	421
+below_1pct	216	1.5349	3.6285	192	1.2502	0.7099	22	0.5400	0.5876	125
+1_to_2pct	128	1.8525	6.3225	127	1.3645	1.2156	72	-0.0366	0.4933	111
+2pct_or_more	187	2.5409	21.5925	187	1.6374	3.5290	181	-1.8831	0.4123	185
+3pct_or_more	144	3.1956	23.5469	144	1.8000	3.7029	142	-2.0858	0.3985	144
