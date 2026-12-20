@@ -61,7 +61,7 @@ def run(A):
     nm = A.grab(S + "comm.2927019.log", r"\[CHECK\] Distance matrix: (\d+) x \d+", int); fact("the similarity matrix of the community job has one row per PHR", nm == n_phr, S + "comm.2927019.log")
     need(N, f"giving a {nm:,}×{nm:,} matrix", S + "comm.2927019.log")
     # ---- communities, seeds, silhouettes
-    need(N, f"partitions the {n_arm} PHR-bearing arms into {n_comm} arm-level communities", AS); need(N, f"heatmap ({n_arm}×{n_arm}) from the graph of the final PHR set", AS)
+    need(N, f"partitions the {n_arm} PHR-bearing arms into {n_comm} arm-level communities", AS); need(N, f"heatmap ({n_arm}×{n_arm}) from the graph of the PHR set", AS)
     need(N, f"the same matrix ordered by the {n_comm} arm-level communities (Methods)", AS)
     lg = A.grab(S + "comm.2927019.log", r"\[CHECK\] (\d+) arms assigned to \d+ communities", int); fact("the community job log gives the same number of arms", lg == n_arm, S + "comm.2927019.log")
     sd = A.tsv(S + "arm-leiden.seeds.tsv.xz"); SD = S + "arm-leiden.seeds.tsv.xz"; parts = collections.defaultdict(list)
@@ -84,7 +84,7 @@ def run(A):
     fact("the seed scan ran the number of seeds of the table", nseed == n_seed, S + "comm.2927019.log")
     need(N, f"Repeating Leiden with {n_seed:,} random seeds gives this partition in {n754} seeds and, in {n213} seeds, a partition that differs only in {ds[0]} and {ds[1]} (Methods)", SD)
     need(N, f"scanning Leiden resolution from {min(sc):.1f} to {max(sc):.1f}, and we selected the maximum-silhouette partition (resolution {res[0]:.2f} or {res[1]:.2f} for the reported partition)", f"{S}arm.arm-leiden.leiden_scan.tsv, {SD}")
-    need(N, f"we repeated the resolution scan and the final partition with {n_seed:,} seeds on the arm-level matrix of the final PHR set", SD)
+    need(N, f"we repeated the resolution scan and the final partition with {n_seed:,} seeds on the arm-level matrix of the PHR set", SD)
     need(N, f"They gave {W[len(parts)]} distinct partitions: a {n_comm}-community partition in {n754} seeds, which we report, a second {len(p213)}-community partition in {n213} seeds (mean silhouette {sil213:.3f} against {sil754:.3f}), a {len(p32)}-community partition in {len(parts[p32])} seeds and a fourth {len(p1)}-community partition in {W[len(parts[p1])]} seed", SD)
     need(L, f"The second partition, in {n213} seeds (mean silhouette {sil213:.3f} against {sil754:.3f}), joins these {W[len(six) + len(alone)]} arms except {arms(alone)} in one community, and all other communities are identical", SD)
     need(N, f"The {n213}-seed partition differs from ours only in {ds[0]} ({arms(comm[ds[0]])}) and {ds[1]} ({arms(comm[ds[1]])}): it joins {andl(arms(six))} in one community and leaves {arms(alone)} alone, and all other communities are identical", SD)

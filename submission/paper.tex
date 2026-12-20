@@ -403,7 +403,7 @@ of the shared sequence: when we mask it before calling, 12 PHRs on 9 arms remain
 satellite thresholds). Removing only the satellite-rich contact bins while keeping the original
 PHRs also leaves the association positive ($\rho = 0.40$--0.81 at 20\,kb, all
 $p \leq 10^{-4}$). Similar non-satellite subtelomeres are therefore among the most contacting
-ends, but three arm pairs are too few to say more, and we do not compare meiotic stages.
+ends, but three arm pairs are too few to say more.
 Completing this analysis will require Pore-C contact maps of mouse meiosis.
 
 \subsection*{Non-homologous ends are homogenized, most strongly near the telomere}
@@ -747,7 +747,7 @@ The authors declare no competing interests.
     component), each node coloured by the arm-level community of the PHR paths
     crossing it (same community palette as in b), and the communities occupy
     distinct regions of the layout. C9, C10 and C13 (2,468, 2,911 and 4,691 of 364,706 nodes) lie under larger communities. The CHM13 SHOX node lies in a separate PAR1 component, so the PAR1 label marks a C15 node of the main component.
-    \textbf{b}, Arm-level Jaccard similarity heatmap ($41 \times 41$) from the graph of the final PHR set, shown
+    \textbf{b}, Arm-level Jaccard similarity heatmap ($41 \times 41$) from the graph of the PHR set, shown
     twice. \emph{Left}, ordered by an average-linkage dendrogram that
     places arms with similar PHR sequence content adjacent (p-arms red,
     q-arms blue), showing locally dense blocks on a broader similarity continuum.
@@ -793,7 +793,7 @@ The authors declare no competing interests.
     (per-bin-pair length-normalized as in a, log) versus PHR Jaccard similarity
     (line, linear fit). Right, the per-PHR-pair Spearman statistic at leptotene, zygotene,
     pachytene and diplotene, above a scheme of the four stages. Most of the shared mouse
-    sequence is satellite DNA next to the centromere, so we do not compare the stages (Results).}
+    sequence is satellite DNA next to the centromere (Results).}
   \label{fig:fig3}
 \end{figure}
 
@@ -917,7 +917,7 @@ This defined 15,641 PHRs from the 18,794 retained flanks (83.2\%).
 The arm-level result does not depend on the stopping rule or on the scan length. Stopping after one,
 two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, and limiting the inward scan to
 25--400\,kb gives 15,641, all on the same 41 arms. Repeating the alignment and the call on the 5\,Mb next to each telomere (the whole contig for 498 shorter ends) leaves the PHR length within the first 500\,kb unchanged for 18,161 of the 18,794 flanks (96.6\%), on the same 41 arms, and carries PHRs past 500\,kb only on the acrocentric short arms, on Xp and Yp and on three other arms (1p, 4q and Xq), which stop by 615\,kb. A PHR reaches the end of its flank when it covers the whole 500\,kb flank, or, on the 5\,Mb flanks, when it ends in the last 5\,kb window of the flank or of a shorter contig, and the length of such a PHR is a lower bound. Among the flanks whose length changes, the 101 Yq PHRs grow from 330--335\,kb, the extent of PAR2, to 425--440\,kb, because the satellite next to PAR2 (beta satellite, human satellite 3 (HSat3) and a composite satellite in the CHM13 annotation \cite{Nurk2022}) matches sequence that the acrocentric short arms carry 2--5\,Mb from their telomere, outside their 500\,kb flanks. Requiring 3, 6 or 15 chromosomes per window instead
-of 2 leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs). On the 18,794 flanks of the final set,
+of 2 leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs). On the 18,794 flanks,
 raising the identity from 95\% to 97\% or 99\% gives 15,613 and 13,824 PHRs (15,641 at 95\%) on 41 and
 40 arms, the 99\% call losing the 445 PHRs of 7q. Requiring 10 alignments per chromosome instead of 5
 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10\,kb
@@ -941,7 +941,7 @@ T2T annotation of the pseudoautosomal regions and with the T2T segmental-duplica
 duplications that 4q and 10q share with each other, and 100\% and 88.6\% of those that 18p and 10p
 share. Across haplotypes the Xq and Yq PHRs have a median length of 330\,kb, against 333.7\,kb for
 PAR2 on CHM13 chrX.
-For the total in CHM13 we took the CHM13 PHRs of the final call without those on the acrocentric short arms and those that overlap PAR1 or PAR2 in the T2T annotation, and summed their lengths (31 PHRs, 3.51\,Mb, median 100\,kb).
+For the total in CHM13 we took the CHM13 PHRs without those on the acrocentric short arms and those that overlap PAR1 or PAR2 in the T2T annotation, and summed their lengths (31 PHRs, 3.51\,Mb, median 100\,kb).
 We also compared the PHRs with the subtelomeric duplicon annotation of Ambrosini et al.\
 \cite{Ambrosini2007} (BLAST at $\geq 90\%$ identity on repeat-masked 500\,kb subtelomere assemblies),
 which covers 40 ends outside PAR1 (including Xq and Yq, which carry PAR2). At $\geq 95\%$ identity, 30 ends carry both
@@ -1050,11 +1050,11 @@ pairwise Jaccard distance between PHR sequences within each arm pair. From it, a
 communities were inferred with the Leiden algorithm (R, igraph) after converting distances to graph weights
 (the exponential of minus the distance divided by the median distance) and scanning Leiden resolution from
 0.1 to 3.0, and we selected the maximum-silhouette partition (resolution 1.17 or 1.18 for the reported partition).
-Leiden starts from a random seed, so we repeated the resolution scan and the final partition with 1,000 seeds on the arm-level matrix of the final PHR set.
+Leiden starts from a random seed, so we repeated the resolution scan and the final partition with 1,000 seeds on the arm-level matrix of the PHR set.
 They gave four distinct partitions: a 15-community partition in 754 seeds, which we report, a second 15-community partition in 213 seeds (mean silhouette 0.336 against 0.351), a 13-community partition in 32 seeds and a fourth 15-community partition in one seed.
 The 213-seed partition differs from ours only in C3 (3q, 11p, 15q, 19p) and C8 (7p, 9q, 16q): it joins 3q, 7p, 9q, 11p, 16q and 19p in one community and leaves 15q alone, and all other communities are identical.
 The 754-seed and 213-seed partitions together account for 967 of the 1,000 seeds and share 13 of their 15 communities. Community assignment therefore summarizes the strongest relationships between arms, and the boundary between C3 and C8 is not fixed by the data.
-We measured the similarity of two arms as one minus their distance in the arm-level matrix of the final set. The 15 pairs of C6 arms range from 0.16 (13q and 17q) to 0.83 (21q and 22q), with a mean of 0.50 against 0.04 for pairs of arms in different communities: 1q, 19q, 21q and 22q are 0.68 to 0.83 similar to each other, whereas 13q and 17q join them at 0.26 to 0.51, so C6 is a neighbourhood with a core of four arms and two weaker members rather than a set of equally close pairs.
+We measured the similarity of two arms as one minus their distance in the arm-level matrix. The 15 pairs of C6 arms range from 0.16 (13q and 17q) to 0.83 (21q and 22q), with a mean of 0.50 against 0.04 for pairs of arms in different communities: 1q, 19q, 21q and 22q are 0.68 to 0.83 similar to each other, whereas 13q and 17q join them at 0.26 to 0.51, so C6 is a neighbourhood with a core of four arms and two weaker members rather than a set of equally close pairs.
 We classified every pair of arms assigned to the same community as either
 same-type (p--p or q--q) or mixed (p--q) and compared the
 within-community counts with the corresponding counts across all
@@ -1183,7 +1183,7 @@ reported per dataset with a bootstrap interval over pairs.
 \subsection*{Alignment-free check of PHR calling}
 
 Because the PHR definition depends on five alignment parameters, we also asked whether sharing is
-detectable without alignments at all. We sketched the 18,794 telomere-anchored 500 kb flanks of the final set with
+detectable without alignments at all. We sketched the 18,794 telomere-anchored 500 kb flanks with
 \texttt{mash} ($k=21$, 100,000 hashes) and screened each flank against each of the 25 CHM13 v2.0 sequences (telomeric repeats trimmed)
 supplied as sequence, so that the reference k-mer set is complete rather than sketched. The screen reports
 the fraction of a flank's sampled k-mers present in each chromosome. A flank's own chromosome accounts for
@@ -1345,8 +1345,7 @@ intervals 0.37--0.47, 0.57--0.66, 0.53--0.62 and 0.19--0.30), with permutation $
 first three stages and $p = 1.5\times10^{-3}$ at diplotene. We also averaged contact over the PHR
 pairs of each arm pair and computed an arm-level Mantel test (344 arm pairs, 10,000
 row-and-column permutations, $\rho = 0.40$, 0.58, 0.63 and 0.33 from leptotene to diplotene,
-all $p \leq 10^{-4}$), which the satellite tests below repeat. Because the shared mouse sequence
-is satellite, we do not compare stages.
+all $p \leq 10^{-4}$), which the satellite tests below repeat.
 To test the satellite confound we annotated the 78 mouse flanks with RepeatMasker 4.2.4 and the
 Dfam 4.0 library (\texttt{-species "Mus musculus"}) and took every Satellite-class interval as
 satellite. We masked these intervals with N and repeated the PHR call, graph and arm distance
@@ -1428,9 +1427,7 @@ which we refer to throughout as \emph{graph dice}: the fraction of the combined 
 two paths that is shared. Two properties recommend it here. It is coverage-aware,
 so a candidate that matches only part of a window is penalized, which is the question we are asking of
 these ends. And it is the same overlap measure that defines the communities elsewhere in the paper, which
-is reported as a Jaccard index. For the same node multisets dice is exactly twice the Jaccard index divided by one plus the Jaccard index, a strictly monotone transform, so no ranking depends on which is quoted. The Mash-transformed \texttt{estimated.identity} emitted by the same command
-in its faster sketch mode is not used in this test: it is a function of the k-mer Jaccard rather than of the graph,
-and it compresses differences between near-identical candidates. Candidate rankings are read directly from
+is reported as a Jaccard index. For the same node multisets dice is exactly twice the Jaccard index divided by one plus the Jaccard index, a strictly monotone transform, so no ranking depends on which is quoted. Candidate rankings are read directly from
 the graph dice values, with every candidate present at once and no dependence on a frequency threshold.
 
 We joined two
