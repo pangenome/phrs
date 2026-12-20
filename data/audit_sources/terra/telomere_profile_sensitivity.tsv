@@ -1,0 +1,14 @@
+choice	terminal_zone_kb	rest_kb	offset	arms_left_out	min_aligned_bp	arm_pairs	ratio_median_terminal	ratio_median_rest	ratio_lower_terminal	paralogous_change_median_points	allelic_change_median_points	paralogous_rises_less_than_allelic
+paper	0-10	10-500	below_2kb	none	100000	531	1.8014	6.2707	506	-0.0372	0.4971	421
+cut_6kb	0-6	6-500	below_2kb	none	100000	546	1.6257	6.1973	527	0.1833	0.6087	428
+cut_20kb	0-20	20-500	below_2kb	none	100000	392	2.1227	4.9139	361	0.2031	0.3693	263
+cut_30kb	0-30	30-500	below_2kb	none	100000	301	2.1428	4.5944	273	0.1944	0.3243	188
+terminal_zone_2_to_10kb	2-10	10-500	below_2kb	none	100000	529	1.7849	6.3061	502	-0.2552	0.3639	436
+terminal_zone_6_to_10kb	6-10	10-500	below_2kb	none	100000	520	2.0194	6.2884	488	-0.2677	0.3279	418
+any_offset	0-10	10-500	any	none	100000	572	1.9355	6.2581	507	-0.0168	0.4635	422
+offset_below_50bp	0-10	10-500	below_50bp	none	100000	425	2.6189	7.0943	391	0.3557	0.3472	242
+without_acrocentric_short_arms	0-10	10-500	below_2kb	chr(13|14|15|21|22)_p	100000	415	1.8499	7.6479	402	-0.0411	0.5230	333
+without_X_and_Y_arms	0-10	10-500	below_2kb	chr[XY]_[pq]	100000	475	1.8398	6.6467	452	-0.0400	0.4626	378
+without_acrocentric_short_arms_X_and_Y	0-10	10-500	below_2kb	chr(13|14|15|21|22)_p|chr[XY]_[pq]	100000	359	1.8889	9.3764	348	-0.0483	0.4932	290
+min_10kb_aligned	0-10	10-500	below_2kb	none	10000	546	1.8078	6.2600	521	-0.0305	0.4952	431
+min_1Mb_aligned	0-10	10-500	below_2kb	none	1000000	483	1.7831	6.5237	462	-0.0583	0.4931	391
