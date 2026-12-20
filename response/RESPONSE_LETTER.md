@@ -269,7 +269,6 @@ All three of the referee's concerns were correct.
 Results "Direct test for exchange between non-homologous ends", rewritten as a direct test with a negative result.
 Abstract, last sentences.
 Extended Data Fig. 7 (pedigree, released and corrected windows across the former tract, paternal scan on the corrected assemblies).
-Results "Direct test for exchange between non-homologous ends", chr5q call in the transmission to PAN028.
 Methods "Pedigree direct-alignment windows" (assembly correction, transmission scan with each assembly's own centromere, "Why a margin alone cannot identify a donor here" with the genome-wide margin distribution, "Permuted parent-child pairs", competitive similarity test, chromosome-copy assignment, runs and Leiden communities, assembly quality of the runs).
 Data availability (list of corrections and the rebuild script).
 
@@ -401,7 +400,7 @@ The split by arm type shows the same, because the q-arm flanks are nearly satell
 Over pairs of two p-arm PHRs the correlation is 0.285, 0.508, 0.323 and 0.023 from leptotene to diplotene (n = 722), with its maximum at zygotene.
 Over pairs of two q-arm PHRs it is 0.352, 0.338, 0.406 and 0.420 (n = 42), with its maximum at diplotene.
 The zygotene maximum is therefore a feature of the satellite-rich p-arm ends, as the referee says, and we cannot exclude chromocenter clustering as its cause.
-We therefore removed the stage comparison from the abstract, the Results and the Discussion, Fig. 3c keeps the per-stage values with a legend that says we do not compare them, and we state that the human contact maps are somatic (Discussion).
+We therefore removed the stage comparison from the abstract, the Results and the Discussion, Fig. 3c keeps the per-stage values, and we state that the human contact maps are somatic (Discussion).
 Of the 27 mouse arms with PHRs, 20 are p-arm ends and 7 are q-arm ends.
 As the referee notes, mouse chromosomes are telocentric, so the 20 p-arm flanks are the centromere-side ends.
 They are the ends of all 19 autosomes and chrX, and the 7 q-arm ends are those of chr8, chr9, chr10, chr11, chr17, chr19 and chrX (Methods, mouse pipeline).
@@ -411,7 +410,7 @@ We now state that the shared mouse sequence is mostly satellite next to the cent
 Results "Subtelomere similarity mirrors physical proximity", mouse sentences at the end of the second paragraph (satellite fraction from Dfam 4.0, satellite-masked call and contact tests, stage comparison removed, Pore-C sentence).
 Methods "Mouse pipeline", satellite annotation, masking and regression check (scripts/mouse/satmask/), stage contrasts removed.
 Abstract (mouse sentence).
-Fig. 3c legend (the per-stage values are not compared).
+Fig. 3c legend (the shared mouse sequence is mostly satellite).
 Discussion, model paragraph (mouse shared sequence is satellite, somatic human maps).
 Methods "Mouse pipeline", list of centromere-side ends.
 
@@ -441,7 +440,7 @@ The variation in similarity is between arm pairs, and the arm-level Mantel test,
 
 *An explicit test for Fig. 3c.*
 A paired test of the stage contrasts with two-way clustered variance separates zygotene from pachytene at 20 kb in 1 Mb flanks (pachytene minus zygotene, ρ −0.038, 95% interval −0.069 to −0.007, P = 0.017), but a bootstrap over the 27 chromosome ends does not (−0.131 to +0.043), and in the other five combinations of flank and window the clustered difference ranges from −0.057 to +0.111, and its interval also excludes zero in three of them, in both directions (4 Mb flanks at 20 kb −0.057, 2 Mb flanks at 50 kb +0.111, 4 Mb flanks at 50 kb +0.088).
-Because the shared mouse sequence is mostly satellite (major point 6) we no longer compare stages in the paper, and the Fig. 3c legend says so.
+Because the shared mouse sequence is mostly satellite (major point 6) we no longer compare stages in the paper.
 
 *Arm-type assortativity.*
 We now test it with arm type permuted across arms and community sizes fixed (20,000 permutations).
