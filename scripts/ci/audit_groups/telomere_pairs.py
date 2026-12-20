@@ -2,7 +2,8 @@
 Sources in data/audit_sources/terra/: telomere_profile_arm_pairs.{both,arms}.tsv, written by
 scripts/ci/telomere_profile_arm_pairs.py from the per-base table of all 18,794 flanks (job 2995512), and
 sim_dupnull_rep100.arm_pairs.tsv, written by scripts/ci/sim_null_arm_pairs.py from the 300 simulated replicates."""
-import csv, re, statistics as st
+import ast, csv, lzma, re, statistics as st
+from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 
 
@@ -28,3 +29,24 @@ def run(A):
     ex = [x for x in tab(SIM) if x["scenario"] == "tipexchange"]
     A.fact(G, "positive control: with complete exchange near the telomere the ratio is lower within 10 kb in every simulated pair of arms, in every replicate", all(x["ratio_lower_within_10kb"] == x["arm_pairs"] for x in ex) and len(ex) == 100, SIM)
     A.fact(G, "in the pairs below 1% paralogous divergence is lower within 10 kb in a minority, so the text claims copying only for the pairs at 2% or more", int(lo["paralogous_lower_within"]) < 0.5 * int(lo["arm_pairs"]) and int(hi["paralogous_lower_within"]) > 0.9 * int(hi["arm_pairs"]), BOTH)
+
+    # ---- Fig. 4c legend: the curves the figure script draws from the per-pair table
+    FIG, PAIRS, SUMM, FIX, K15 = "paper_prep/figures/fig5_concerted/figure_fig5_concerted.py", D + "telomere_profile_arm_pairs.pairs.tsv.xz", D + "telomere_profile_arm_pairs.summary.tsv", D + "telomere_profile_arm_pairs.fixed.tsv", "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"
+    fsrc = open(A.ROOT / FIG).read(); zones = ast.literal_eval(re.search(r"ZONES = (\(.*?\))", fsrc).group(1))
+    minbins = int(re.search(r"if len\(v\) >= (\d+): ax\.plot\(\[mid\(b\)", fsrc).group(1)); minpairs = int(re.search(r"if len\(vals\) >= (\d+): mx\.append", fsrc).group(1))
+    clab = ast.literal_eval(re.search(r"CLAB = (\{.*?\})", fsrc, re.S).group(1)); comm = {r["ChromArm"]: r["Community"] for r in tab(K15)}
+    prof = defaultdict(set)
+    for x in csv.DictReader(lzma.open(A.ROOT / PAIRS, "rt"), delimiter="\t"):
+        if x["zone_kb"] not in zones: prof[(x["arm_1"], x["arm_2"])].add(x["zone_kb"])
+    perbin = defaultdict(int)
+    for v in prof.values():
+        for z in v: perbin[z] += 1
+    A.fact(G, "the median of Fig. 4c is drawn in every bin (each has at least the minimum number of pairs of the figure script)", min(perbin.values()) >= minpairs, FIG + " + " + PAIRS)
+    A.fact(G, "the pairs per bin of the figure are the arm_pairs of the summary table", all(int(x["arm_pairs"]) == perbin[x["zone_kb"]] for x in tab(SUMM) if x["zone_kb"] not in zones), SUMM)
+    ncomm = {c: sum(comm.get(a1) == c == comm.get(a2) for a1, a2 in prof) for c in clab}; W = A.WORD
+    by = defaultdict(list)
+    for c, n in ncomm.items(): by[n].append(c)
+    A.fact(G, "the community pair counts fall in the four groups the legend names", sorted(by) == sorted({ncomm["C7"], ncomm["C3"], ncomm["C8"], ncomm["C1"]}) and by[ncomm["C3"]] == ["C3", "C11"] and sorted(by[ncomm["C1"]]) == ["C1", "C14", "C15"], FIG + " + " + K15)
+    A.need(G, P, f"one curve for each of the {sum(len(v) >= minbins for v in prof.values())} pairs of arms with a ratio in at least {W[minbins]} bins (grey), the median over the pairs with a ratio in each bin (black, {max(perbin.values())} to {min(perbin.values())} pairs per bin), and for {W[len(clab)]} communities the median over the pairs of arms inside the community (coloured; {ncomm['C7']} pairs in C7, {ncomm['C3']} in C3 and C11, {ncomm['C8']} in C8 and {ncomm['C1']} in C1, C14 and C15)", FIG + " + " + PAIRS)
+    fx = tab(FIX); upto = int(re.search(r"if bins\[z\]\[1\] <= (\d+)\]", src).group(1)); top = max(fx, key=lambda x: float(x["ratio_median"]))
+    A.need(G, P, f"over the {fx[0]['arm_pairs_of_the_fixed_set']} pairs with a ratio in every bin to {upto} kb the median rises from {q(fx[0]['ratio_median'], 1)} at {fx[0]['zone_kb']} kb to {q(top['ratio_median'], 1)} at {top['zone_kb']} kb", FIX)

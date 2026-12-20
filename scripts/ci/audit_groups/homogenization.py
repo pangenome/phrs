@@ -121,8 +121,7 @@ def run(A):
     arms = defaultdict(list)
     for r in A.tsv(CS): arms[r["arm"]].append((float(r["from_kb"]), float(r["to_kb"]), None if r["ratio"] == "NA" else float(r["ratio"])))
     fact("the curves cover the final windows", int(MT["n_files"]) == n_win, D + "telomere_end_curves.meta.tsv")
-    minarms = A.grab(FIG4, r'if x\.get\("ratio"\) and x\["from_kb"\] == lo\]\n\s+if len\(vals\) >= (\d+):', int)
-    minbins_arm = A.grab(FIG4, r"if len\(xs\) >= (\d+): ax\.plot\(xs, ys, color=\"#b0b0b0\"", int)
+    minarms = A.grab("scripts/final33_reruns/final33_numbers.py", r"if len\(v\) >= (\d+): curve\[", int)  # Fig. 4c no longer draws this per-arm curve (it is in Extended Data Fig. 6 and the letter)
     bins = sorted({(f, t) for rr in arms.values() for f, t, _ in rr if f >= MASK}); curve = {}
     for f, t in bins:
         v = [x[2] for rr in arms.values() for x in rr if x[2] and x[0] == f]
@@ -130,12 +129,8 @@ def run(A):
     TIP = A.grab("scripts/final33_reruns/final33_numbers.py", r"if hi <= (\d+)\]", int); tip = [(b, m) for b, m in curve.items() if b[1] <= TIP]; last = max(curve)
     need(L, f"the median ratio is {min(m for _, m in tip):.1f} to {max(m for _, m in tip):.1f} between {MASK:g} and {TIP:g} kb and {curve[last]:.1f} at {last[0]:g} to {last[1]:g} kb", CS)
     b1, b2 = [m for b, m in sorted(curve.items()) if b[0] >= MASK][:2]; need(P, f"from {b1:.2f} and {b2:.2f} in the two bins between {MASK:g} and {sorted(curve)[1][1]:g} kb to {curve[last]:.2f} in the last bin ({last[0]:g}-{last[1]:g} kb)", CS)
-    n5 = sum(sum(1 for x in rr if x[2] and x[0] >= MASK) >= minbins_arm for rr in arms.values())
-    ends = {r["end"]: int(r["n_bins_with_ratio_from_mask"]) for r in A.tsv(D + "telomere_end_curves.ends.tsv.xz")}; minbins_end = A.grab(FIG4, r"usable = \{k: v for k, v in usable\.items\(\) if len\(v\) >= (\d+)\}", int)
-    usable = [k for k, v in ends.items() if v >= minbins_end]; mincomm_ends = A.grab(FIG4, r"if len\(sub\) < (\d+): continue", int); minends = A.grab(FIG4, r'for v in sub for r in v if r\["from_kb"\] == lo\]\n\s+if len\(vals\) >= (\d+):', int)
-    clab = ast.literal_eval(re.search(r"CLAB = (\{.*?\})", A.raw(FIG4), re.S).group(1))
-    need(P, f"one curve for each of the {n5} arms with a ratio in at least {W[minbins_arm]} bins (grey) and the median over the arms with a ratio in each bin, drawn for bins with at least {minarms} arms (black), "
-         f"and for {W[len(clab)]} communities the median over the chromosome ends (individual × arm) of the community with a ratio in at least {W[minbins_end]} bins, drawn for bins with at least {minends} ends", CS)
+    ends = {r["end"]: int(r["n_bins_with_ratio_from_mask"]) for r in A.tsv(D + "telomere_end_curves.ends.tsv.xz")}; minbins_end = A.grab(ED6, r"usable = \{k: v for k, v in usable\.items\(\) if len\(v\) >= (\d+)\}", int)
+    usable = [k for k, v in ends.items() if v >= minbins_end]
     ns = A.grab(ED6, r"min\((\d+), len\(usable\)\)", int); xmin = A.grab(ED6, r"set_xlim\(left=(\d+)\)", int); cmin = A.grab(ED6, r'x\["from_kb"\] >= (10)\]', int)
     need(P, f"for {ns} of the {len(usable):,} usable ends drawn at random", D + "telomere_end_curves.ends.tsv.xz")
     need(P, f"For each arm, the median ratio over its bins at {cmin} kb or more", ED6)

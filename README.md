@@ -37,7 +37,7 @@ bash compile.sh
 ```
 
 Redraw a figure from its directory, for example Fig. 4 (Python, matplotlib). It reads its inputs from
-`/moosefs` (`final33_reruns/final/divergence/hprc_het.json`, `final33_reruns/final/divergence/telomere_end_curves.json`, `final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json`), or from a local directory named by `FIG5_INPUT_DIR` that holds these three files and `data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv` under the same names. From these inputs it reproduces the figure and `Source_Data_Fig4.xlsx` of the paper:
+`/moosefs` (`final33_reruns/final/divergence/hprc_het.json`, `final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json`) and from `data/audit_sources/terra/telomere_profile_arm_pairs.pairs.tsv.xz` in this repository (panel c), or takes the `/moosefs` files from a local directory named by `FIG5_INPUT_DIR` that holds these two files and `data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv` under the same names. From these inputs it reproduces the figure and `Source_Data_Fig4.xlsx` of the paper:
 
 ```
 cd paper_prep/figures/fig5_concerted

@@ -11,7 +11,8 @@ least --min-bp aligned bases there. Zones: every bin of the table, and 0-10 kb, 
 OUTPUT: OUT.pairs.tsv (one row per arm pair and zone), OUT.summary.tsv (per zone: arm pairs, median and quartiles of the
 paralogous divergence, the allelic divergence and the ratio, and for the tip zones the number of pairs whose value is below
 their own 10-500 kb value), OUT.both.tsv (the pairs of arms measured within and beyond 10 kb, all and by their paralogous
-divergence beyond 10 kb: medians, changes in percentage points, counts), OUT.arms.tsv (allelic divergence per arm in the two zones). Log to stderr.
+divergence beyond 10 kb: medians, changes in percentage points, counts), OUT.arms.tsv (allelic divergence per arm in the two zones), OUT.fixed.tsv (median ratio per bin over the pairs of arms with a
+ratio in every bin up to 50 kb, a set that does not change with distance). Log to stderr.
 usage: telomere_profile_arm_pairs.py TABLE.tsv.xz OUT [--min-bp 100000]"""
 import argparse, csv, lzma, statistics as st, sys, time
 from collections import defaultdict
@@ -69,4 +70,13 @@ with open(a.out + ".arms.tsv", "w") as f:
         if tm + tx < a.min_bp or rm + rx < a.min_bp: log(f"arm {arm} dropped: {tm + tx} and {rm + rx} allelic bases"); continue
         na += 1; f.write(f"{arm}\t{tm + tx}\t{100 * tx / (tm + tx):.4f}\t{rm + rx}\t{100 * rx / (rm + rx):.4f}\n")
 log(f"arms with allelic bases in both zones: {na}")
+# the profile over a fixed set: the pairs of arms with a ratio in every bin up to 50 kb
+BINS = [z for z in ZONES if z in bins]; upto = [z for z in BINS if bins[z][1] <= 50]
+fixed = [p for p in val[BINS[0]] if all(p in val[z] for z in upto)]
+with open(a.out + ".fixed.tsv", "w") as f:
+    f.write("zone_kb\tarm_pairs_of_the_fixed_set\tratio_median\n")
+    for z in BINS:
+        v = [val[z][p][2] for p in fixed if p in val[z]]
+        if v: f.write(f"{z}\t{len(v)}\t{st.median(v):.4f}\n")
+log(f"fixed set: {len(fixed)} pairs of arms with a ratio in every bin up to 50 kb ({len(upto)} bins)")
 log("done")

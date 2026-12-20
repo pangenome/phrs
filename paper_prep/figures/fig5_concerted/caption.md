@@ -11,11 +11,7 @@ near-identical sequence, and chr12q is not among the closest non-homologous part
 homologous copies of an arm (allelic, median 0.15%) and copies on different chromosomes (paralogous,
 median 0.89%).
 
-**c**, Paralogous-to-allelic divergence ratio against distance from the telomere-subtelomere junction,
-one curve per chromosome arm (grey) and the median across 48 arms (black); the dotted line marks a ratio of 1. The ratio rises from about
-1.3 within the first 8 kb to 6-7 beyond 300 kb. The hatched zone is excluded: it is the TERRA promoter
-array, a copy-variable repeat family whose copy number and phase differ between haplotypes, so same-arm
-alignments there are short and partly paralogous and the ratio is undefined rather than imprecise.
+**c**, Paralogous-to-allelic divergence ratio against distance from the telomere, one value per pair of arms on different chromosomes and distance bin, from alignment records in which both copies lie at the same distance from their telomeres (scripts/ci/telomere_profile_arm_pairs.py): one curve per pair of arms (grey), the median over the pairs with a ratio in each bin (black) and, for seven communities, the median over the pairs of arms inside the community (coloured). The profile starts at 0 kb, no zone is excluded. The dotted line marks a ratio of 1. The numbers are in the legend of submission/paper.tex.
 
 **d**, Copy trees of four duplicon families (neighbour-joining topology, arbitrary root, as Extended Data
 Fig. 8), with the chromosome arm of each copy in the strip below. In the acrocentric short-arm repeat, DDX11L and
