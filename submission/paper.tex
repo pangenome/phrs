@@ -332,12 +332,7 @@ window types oppositely. In HG002 Hi-C, over the 2,830 pairs of arm copies on di
 0.0173 in the flanks at 50\,kb, and 0.0575 against 0.0142 at 20\,kb, which places
 the unique-sequence flanks above the PHR windows (lower $B/W$, stronger within-community contact), whereas the arm-level Mantel $\rho$
 between sequence similarity and contact does the opposite at 50\,kb, 0.655 against 0.524 in
-HG002 Hi-C (803 pairs of arms on different chromosomes) and 0.673 against 0.533 in CHM13 Hi-C (688 pairs) ($p<10^{-4}$). The disagreement is a
-property of the two statistics rather than of the data: $B/W$ is a ratio of class
-means and is carried by whichever term moves, so it tracks contact that crosses a
-community boundary rather than the contact the partition adds (Methods). A rank correlation over
-the whole arm matrix is not a two-class statistic and is insensitive to a
-background common to both classes. On it the PHR windows exceed the flanks in
+HG002 Hi-C (803 pairs of arms on different chromosomes) and 0.673 against 0.533 in CHM13 Hi-C (688 pairs) ($p<10^{-4}$). Relative to the flanks, the PHR windows raise between-community contact more than within-community contact (6.8-fold against 2.1-fold in HG002 Hi-C at 50\,kb, 2.3-fold against 1.8-fold in CHM13), so $B/W$ rises, although the PHR windows add 11 to 17 times more contact within communities than between them. On the Mantel $\rho$ the PHR windows exceed the flanks in
 both genomes at each of the three resolutions tested, and the gap widens as bins get
 finer (10\,kb: 0.709 against 0.383 in HG002, 0.737 against 0.319 in CHM13).
 Misplaced reads could create this pattern on their own, because a read from one PHR is most likely to be placed on the PHRs most similar to it.
@@ -1209,9 +1204,7 @@ the 100\,kb immediately centromere-ward of each PHR, outside the called PHR and
 over the same arm-pair set. We report both the $B/W$ contrast and the arm-level
 Mantel $\rho$ for the control, because they answer different questions and, for
 this comparison, rank the two window types oppositely: $B/W$ is a ratio of two
-class means and is dominated by contact crossing the community boundary,
-whereas $\rho$ is a rank correlation over all arm pairs and is invariant to a
-background shared by both classes. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0563 for
+class means, and $\rho$ is a rank correlation over all arm pairs. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0563 for
 PHR windows and 0.0173 for the flanks (2,830 haplotype-copy pairs) while $\rho$ is 0.655 and 0.524 (803 arm pairs). In CHM13
 Hi-C the same comparison gives 0.0687 against 0.0542 and 0.673 against 0.533 (688 arm pairs).
 At 10, 20 and 50\,kb, the Mantel $\rho$ is 0.709, 0.650 and 0.655 for the PHR windows against 0.383, 0.447 and 0.524 for the flanks in HG002 Hi-C, and 0.737, 0.739 and 0.673 against 0.319, 0.443 and 0.533 in CHM13 Hi-C.
