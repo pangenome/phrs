@@ -50,3 +50,15 @@ def run(A):
     A.need(G, P, f"one curve for each of the {sum(len(v) >= minbins for v in prof.values())} pairs of arms with a ratio in at least {W[minbins]} bins (grey), the median over the pairs with a ratio in each bin (black, {max(perbin.values())} to {min(perbin.values())} pairs per bin), and for {W[len(clab)]} communities the median over the pairs of arms inside the community (coloured; {ncomm['C7']} pairs in C7, {ncomm['C3']} in C3 and C11, {ncomm['C8']} in C8 and {ncomm['C1']} in C1, C14 and C15)", FIG + " + " + PAIRS)
     fx = tab(FIX); upto = int(re.search(r"if bins\[z\]\[1\] <= (\d+)\]", src).group(1)); top = max(fx, key=lambda x: float(x["ratio_median"]))
     A.need(G, P, f"over the {fx[0]['arm_pairs_of_the_fixed_set']} pairs with a ratio in every bin to {upto} kb the median rises from {q(fx[0]['ratio_median'], 1)} at {fx[0]['zone_kb']} kb to {q(top['ratio_median'], 1)} at {top['zone_kb']} kb", FIX)
+
+    # ---- Methods: the counting of Fig. 4c and the simulations
+    PB, SIMPY, SIMJOB = "scripts/ci/divergence_by_distance_per_base.py", "scripts/ci/sim_duplication_null.py", "scripts/final33_reruns/sim_dupnull_array.sbatch"
+    pb = open(A.ROOT / PB).read(); step, fine = (int(x) // 1000 for x in re.search(r"BINS = \[\(i, i \+ (\d+)\) for i in range\(0, (\d+), \d+\)\]", pb).groups())
+    offmax = max(ast.literal_eval(re.search(r"^OFF = (\(.*?\))", pb, re.M).group(1))) // 1000
+    A.fact(G, "the same-distance columns the profile sums are the offset classes below the largest offset cut of the per-base script", "500_1999" in src and "off_ge2000" not in src.split("par, alle")[0], PY + " + " + PB)
+    A.need(G, P, f"in bins of distance from the telomere ({step} kb bins to {fine} kb, coarser beyond), in records whose query and target lie within {offmax} kb of the same distance, divided paralogous by allelic divergence per pair of arms and bin (at least {minkb} kb aligned in each)", PB + " + " + PY)
+    sp, sj = open(A.ROOT / SIMPY).read(), open(A.ROOT / SIMJOB).read()
+    nh, ln = int(re.search(r'"--n", type=int, default=(\d+)', sp).group(1)), int(re.search(r'"--length", type=int, default=(\d+)', sp).group(1)) // 1000
+    npj = int(re.search(r"PAIRS=(\d+)", sj).group(1)); nrep = int(re.search(r"SEED=\$\(\(i % (\d+) \+ 1\)\)", sj).group(1))
+    A.fact(G, "the job passes neither --n nor --length, so the simulator defaults hold, and the replicate table has the replicates and pairs of the job", "--n " not in sj and "--length" not in sj and {int(x["arm_pairs"]) for x in sim} == {npj} and len(sim) == 2 * nrep, SIMJOB + " + " + SIM)
+    A.need(G, P, f"We simulated {npj} pairs of arms with {nh} haplotypes each ({ln} kb, substitutions only) after one duplication without exchange, with a uniform mutation rate or with the rate raised near the telomere, in {nrep} replicates each", SIMPY + " + " + SIMJOB)

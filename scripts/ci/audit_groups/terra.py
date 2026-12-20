@@ -119,7 +119,7 @@ def run(A):
     A.need(G, P, f"CpG observed/expected between {min(t[0] for t in far_iv)} and {max(t[1] for t in far_iv)} kb from the telomere in these windows is {q(min(oes), 2)}-{q(max(oes), 2)} in the {w} kb and wider bins, so the threshold lies more than twice above ordinary sequence", SUM)
     A.need(G, P, f"Statistics were taken over {N30} or {N40} telomere-anchored windows drawn at random from the {nwin:,} windows ({N30} for CpG observed/expected and GC, {N40} for telomeric repeat content)", SUM + " + " + D + "keep18794.txt.xz")
     A.need(G, P, f"measured from the telomere-proximal end of each of the {nchm} CHM13 windows", D + "keep18794.txt.xz")
-    A.need(G, P, f"has an annotated start site within {T5} kb, and we compared the per-arm paralogous/allelic ratio, the median over the distance bins beyond {BEYOND} kb of the ratio in Fig.", SUMPY)
+    A.need(G, P, f"has an annotated start site within {T5} kb, and we compared the per-arm paralogous/allelic ratio, the median over the distance bins beyond {BEYOND} kb of the ratio in Extended Data Fig.", SUMPY)
     A.need(G, P, f"assigning a record to a {ABIN} kb bin by the midpoint of its target span", ALNPY)
     A.need(G, P, f"We exclude the first {MASK} kb of every end from the distance profile", FIG)
     A.need(G, P, f"marks these {MASK} kb", FIG)
