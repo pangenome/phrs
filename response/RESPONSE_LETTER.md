@@ -87,9 +87,9 @@ The divergence test pools all alignment records and compares copies on different
 Over every aligned base pair of the all-against-all alignment of the 18,794 telomere-anchored windows, we compared the divergence between copies of the same arm in different haplotypes (allelic) with the divergence between copies on different chromosomes (paralogous).
 Paralogous copies are 0.89% divergent against 0.15% for allelic copies (medians).
 The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C3, C11 and C8, 1.25 in PAR2, 6.9 to 12.3 in C12, C5, C2 and C6, and 27 in C4, a residual pairing of two arms.
-Along the chromosome end the median ratio is 1.2 to 2.1 between 6 and 16 kb and 6.9 at 200 to 500 kb.
-A single duplication followed by independent divergence would leave the same divergence along the whole duplicated block.
-We observe a ratio that falls toward the telomere, which is what we expect if exchange is most frequent at the chromosome tip.
+With one value per pair of arms, the median ratio is 1.8 within 10 kb of the telomere and 6.3 beyond, and it is lower within 10 kb in 506 of the 531 pairs of arms with at least 100 kb aligned in both zones.
+In the 187 pairs of arms that differ by 2% or more beyond 10 kb, the terminal 10 kb are less divergent in 181, so terminal sequence was copied between chromosomes after the interior was duplicated.
+In simulations of a single duplication followed by independent substitution the ratio is lower within 10 kb in at most 16 of 20 pairs of arms.
 
 *Duplicon copy trees.*
 We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, from 16 to 20 sampled haplotypes per family (9 to 20 of them carry copies) and 27 for the repeat (24 carry copies).
@@ -134,7 +134,7 @@ We kept "concerted" in the title because we now test it (minor point 13).
 
 **Changes.**
 New Results section "Non-homologous ends are homogenized, most strongly near the telomere".
-New Fig. 4a-d, Extended Data Fig. 4 (allelic, paralogous and community-level divergence), Extended Data Fig. 5 (copy trees), Extended Data Fig. 6 (ratio against distance from the telomere), Extended Data Tables 1 and 2.
+New Fig. 4a-d, Extended Data Fig. 4 (allelic, paralogous and community-level divergence), Extended Data Fig. 5 (copy trees), Extended Data Fig. 6 (ratio of each arm within and beyond 10 kb of the telomere), Extended Data Tables 1 and 2.
 New Methods section "Tests of homogenization" (allelic and paralogous divergence, duplicon trees, gene conversion).
 Discussion, paragraph on the ratio of genealogical depths R.
 

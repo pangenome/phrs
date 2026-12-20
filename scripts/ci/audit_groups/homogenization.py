@@ -127,7 +127,6 @@ def run(A):
         v = [x[2] for rr in arms.values() for x in rr if x[2] and x[0] == f]
         if len(v) >= minarms: curve[(f, t)] = st.median(v)
     TIP = A.grab("scripts/final33_reruns/final33_numbers.py", r"if hi <= (\d+)\]", int); tip = [(b, m) for b, m in curve.items() if b[1] <= TIP]; last = max(curve)
-    need(L, f"the median ratio is {min(m for _, m in tip):.1f} to {max(m for _, m in tip):.1f} between {MASK:g} and {TIP:g} kb and {curve[last]:.1f} at {last[0]:g} to {last[1]:g} kb", CS)
     fine = max(e for e in edges if e <= 50); step = edges[1] - edges[0]
     need(P, f"({step:g} kb bins to {fine:g} kb, coarser beyond)", CS)
 
