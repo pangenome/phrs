@@ -1,0 +1,46 @@
+[2026-12-20 18:32:31 CET] inputs: affinity data/audit_sources/community/affinity.final.freq754_231x.lambda01.tsv.xz, labels data/hprcv2.sample_superpopulation.tsv, genome-wide scripts/popgen/fst_final/genomewide_hprcv2.tsv, fisher scripts/popgen/fst_final/freq754_231x.fisher.tsv, arm distances data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv, out scripts/popgen/fst_all_blocks/freq754_231x
+[2026-12-20 18:32:32 CET] 14211 sequences, 231 samples, 5 blocks selected by the Fisher test; rows where affinity > 1.0 disagrees with the cross column: 0
+[2026-12-20 18:32:32 CET] run all_testable, threshold 0.8, min per label 2: 19 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 0.8, min per label 5: 18 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 0.8, min per label 10: 15 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 0.9, min per label 2: 16 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 0.9, min per label 5: 12 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 0.9, min per label 10: 11 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.0, min per label 2: 16 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.0, min per label 5: 13 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.0, min per label 10: 11 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.1, min per label 2: 11 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.1, min per label 5: 11 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.1, min per label 10: 11 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.2, min per label 2: 9 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.2, min per label 5: 9 blocks
+[2026-12-20 18:32:32 CET] run all_testable, threshold 1.2, min per label 10: 8 blocks
+[2026-12-20 18:32:32 CET] run selected, threshold 1.0, min per label 2: 5 blocks
+[2026-12-20 18:32:32 CET] run not_selected, threshold 1.0, min per label 2: 11 blocks
+[2026-12-20 18:32:32 CET] blocks_tested_main: 16
+[2026-12-20 18:32:32 CET] main_african_fst_min: 0.0812407401769934
+[2026-12-20 18:32:32 CET] main_african_fst_max: 0.09461398654089517
+[2026-12-20 18:32:32 CET] main_african_lo_min: -0.02048684514843968
+[2026-12-20 18:32:32 CET] main_african_hi_max: 0.20013983973063085
+[2026-12-20 18:32:32 CET] main_african_blocks_used_min: 15
+[2026-12-20 18:32:32 CET] main_african_ratio_min: 0.6381195558163834
+[2026-12-20 18:32:32 CET] main_african_ratio_max: 0.7853331144367416
+[2026-12-20 18:32:32 CET] main_african_genomewide_inside: 4
+[2026-12-20 18:32:32 CET] main_african_zero_inside: 4
+[2026-12-20 18:32:32 CET] main_nonafrican_fst_min: 8.483953016196895e-05
+[2026-12-20 18:32:32 CET] main_nonafrican_fst_max: 0.012789760288256954
+[2026-12-20 18:32:32 CET] main_nonafrican_genomewide_inside: 3
+[2026-12-20 18:32:32 CET] main_nonafrican_pairs: 6
+[2026-12-20 18:32:32 CET] runs_all_testable: 15
+[2026-12-20 18:32:32 CET] all_runs_african_fst_min: 0.05174187496352976
+[2026-12-20 18:32:32 CET] all_runs_african_fst_max: 0.216483906742979
+[2026-12-20 18:32:32 CET] all_runs_african_ratio_min: 0.4812302358959241
+[2026-12-20 18:32:32 CET] all_runs_african_ratio_max: 2.013429192178004
+[2026-12-20 18:32:32 CET] all_runs_african_comparisons: 60
+[2026-12-20 18:32:32 CET] all_runs_african_genomewide_inside: 60
+[2026-12-20 18:32:32 CET] all_runs_african_zero_inside: 38
+[2026-12-20 18:32:32 CET] blocks_afr_fst_min: -0.00976162637245526
+[2026-12-20 18:32:32 CET] blocks_afr_fst_max: 0.31048210802355336
+[2026-12-20 18:32:32 CET] blocks_distance_pearson_r: 0.24887762557144863
+[2026-12-20 18:32:32 CET] blocks_distance_pearson_p: 0.3526301982513918
+[2026-12-20 18:32:32 CET] done

@@ -1,0 +1,17 @@
+block	selected	afr_pairs	afr_vs_nonafr_fst	mean_arm_jaccard_distance_to_community
+C11|chr6_qarm	0	4	0.0060	0.5442
+C15|chrX_parm	0	4	-0.0032	0.2242
+C15|chrY_parm	0	2	-0.0000	0.2242
+C1|chr10_qarm	0	4	0.0091	0.4138
+C1|chr4_qarm	1	4	0.1813	0.4138
+C3|chr11_parm	0	4	0.0040	0.6208
+C5|chr6_parm	1	4	0.3105	0.6209
+C6|chr13_qarm	0	4	0.0146	0.6195
+C6|chr19_qarm	1	4	0.0379	0.4020
+C6|chr22_qarm	1	4	0.0315	0.4005
+C7|chr13_parm	0	4	0.0845	0.5763
+C7|chr14_parm	0	4	0.0495	0.5495
+C7|chr15_parm	0	4	-0.0098	0.5451
+C7|chr21_parm	0	4	-0.0032	0.5702
+C7|chr22_parm	0	4	-0.0023	0.5413
+C8|chr16_qarm	1	4	0.1180	0.5594
