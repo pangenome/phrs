@@ -66,9 +66,9 @@ def run(A):
     A.fact(G, "the quality value rose in every haplotype", up == len(v1) == len(v2), D + "release_qv.tsv")
     ind = sorted({r["sample"] for r in qv}); A.fact(G, "the quality table holds the four individuals of the family, one of them the focal individual PAN027 and each in both versions", len(ind) == len({r["sample"] for r in v1}) == len({r["sample"] for r in v2}) and "PAN027" in ind, D + "release_qv.tsv")
     A.need(G, P, f"we corrected the version {v1[0]['version'][1:]} assemblies of the {W[len(ind)]} individuals with each individual's own reads, which gave version {v2[0]['version'][1:]}", D + "release_qv.tsv")
-    A.need(G, P, f"on the assemblies of all {W[len(ind)]} individuals corrected with their own reads (Methods)", D + "release_qv.tsv")
+    A.need(G, P, f"On the assemblies of all {W[len(ind)]} individuals corrected with their own reads (Methods)", D + "release_qv.tsv")
     A.need(G, P, f"after we corrected the assemblies of all {W[len(ind)]} individuals (Methods)", D + "release_qv.tsv")
-    for ph_ in ("We joined two neighbouring windows into one run only when", "separate the two copies of every chromosome", "identity to that parent's two haplotypes before comparison", "with the two haplotypes of PAN011 (upper, lower)", "differs from one of the two copies only"): A.exempt(P, ph_, E[4])  # a diploid individual has two haplotypes, a join takes two windows
+    for ph_ in ("We joined two neighbouring windows into one run only when", "separate the two copies of every chromosome", "identity to that parent's two haplotypes before comparison", "with the two haplotypes of PAN011 (upper, lower)"): A.exempt(P, ph_, E[4])  # a diploid individual has two haplotypes, a join takes two windows
     both(f"The Merqury quality value rose in all {W[up]} haplotypes", D + "release_qv.tsv"); both(f"({qs(v1)[0]}-{qs(v1)[1]} in v1.3.1, {qs(v2)[0]}-{qs(v2)[1]} in v1.3.2)", D + "release_qv.tsv")
     both(f"the error k-mers fell from {sum(int(r['error_kmers']) for r in v1):,} to {sum(int(r['error_kmers']) for r in v2):,}", D + "release_qv.tsv")
     old, tail = A.grab(RD, r"the last ([\d,]+) bp of PAN011 haplotype 2 chr9q", num), A.grab(RD, r"a ([\d,]+) bp tail without telomeric repeats", num)
@@ -83,8 +83,7 @@ def run(A):
     dc = {r["candidate"]: r for r in A.tsv(D + "fig5d_candidate_graph_dice_9q.tsv")}; dsrc = D + "fig5d_candidate_graph_dice_9q.tsv"
     dco, dor, dch3 = float(dc["DAD_chr9h2_CORR"]["tract_dice"]), float(dc["DAD_chr9h2_ORIG"]["tract_dice"]), float(dc["DAD_chr3h2"]["tract_dice"])
     A.fact(G, "chr3q is second after the corrected chr9q homolog among the candidates with a dice value, and chr9q haplotype 1 has none", dch3 == max(float(r["tract_dice"]) for k, r in dc.items() if r["tract_dice"] != "NA" and k != "DAD_chr9h2_CORR") and dc["DAD_chr9h1"]["tract_dice"] == "NA", dsrc)
-    A.need(G, P, f"Methods) {dor:.4f}, the corrected haplotype {dco:.4f}", dsrc)
-    A.need(G, P, f"IMPG dice similarity {dco:.4f} across the called tract, and his chr3q is second at {dch3:.4f}", dsrc)
+    A.need(G, P, f"Methods) {dco:.4f} across the", dsrc)
     A.fact(G, "every canonical k-mer of the segment falls within chr1p", dk["kmer_in_chr1p"] == dk["kmer_total"], DK)
     A.need(G, P, f"(all {dk['kmer_total']:,} canonical {dk['kmer_k']}-mers of the last {dk['kmer_block_bp'] / 1000:.0f} kb fall within chr1p, and {dk['kmer_anti_diagonal_kmers']:,} of them lie on one anti-diagonal", DK)
     NS = "data/audit_sources/pedigree/pedigree_runs_N.tsv"; ns = A.tsv(NS); runs = A.tsv("data/audit_sources/pedigree/own_pedigree_runs.runs.tsv")
@@ -125,9 +124,11 @@ def run(A):
     fai = [int(l.split("\t")[1]) for l in A.raw(D + "fig5d_candidates.fa.fai").splitlines()]; A.fact(G, "every candidate end is as long as the terminal piece", set(fai) == {Ecl}, D + "fig5d_candidates.fa.fai")
     A.need(G, P, f"We took the terminal {kb(Ecl)} kb of the paternal chr9q of PAN027 (mother)", CMP); A.need(G, P, f"FastGA frequency {ff} so that no candidate is filtered out", CMP); A.need(G, P, f"and scored them with impg {im}", CMP); A.need(G, P, f"similarity in {st // 1000} kb windows of the PAN027 chr9q in graph mode", CMP)
     A.exempt(P, "haplotypes 1 and 2", E[3])
-    A.need(G, P, f"averaged over the {W[tw]} windows of the called tract", dsrc)
+    A.need(G, P, f"averaged over the {W[tw]} windows of the tract", dsrc)
     t = lambda st_: cand(st_, "chr9q_tract")["interval"].split(":")[1].split("-"); a, b, c, d = (int(x) for x in t("v132") + t("v11"))
-    A.need(G, P, f"PAN027\\#{H2}\\#chr9:{a:,}-{b:,} on v1.3.2, {c:,}-{d:,} on v1.1", M + "margins_items.tsv")
+    A.need(G, P, f"PAN027\\#{H2}\\#chr9:{a:,}-{b:,})", M + "margins_items.tsv")
+    A.need(G, P, f"is the chr3q of PAN011 over a {(b - a) // 1000} kb tract", M + "margins_items.tsv")
+    A.need(G, P, f"across the {(b - a) // 1000} kb tract, against {dor:.4f} for the released haplotype, and his chr3q is second at {dch3:.4f}", dsrc)
 
     # ---- the 51 runs of the final scan
     runs = A.tsv(D + "own_pedigree_runs.runs.tsv"); RS = D + "own_pedigree_runs.runs.tsv"; ST = D + "own_pedigree_runs.summary.tsv"; STAT = F + "pedigree_run_stats.py"
@@ -190,7 +191,6 @@ def run(A):
     sb = A.grab(M + "margins.log", r"window inside (\d+) bp of a contig end", int); ql = [float(x) for x in A.grab(M + "margins.log", r"quantiles \(([\d., ]+)\)").split(", ")]
     A.need(G, P, f"Genome-wide, among the {win // 1000} kb windows of each transmitted haplotype", MSS)
     A.need(G, P, f"({min(wm):,}-{max(wm):,} per transmission), {pct(min(fa))}-{pct(max(fa))}% have a negative margin, as do {pct(min(fs), 1)}-{pct(max(fs), 1)}% of those within {kb(sb)} kb of a chromosome end", MSS)
-    A.need(G, P, f"among its own {min(w11):,}-{max(w11):,} windows per transmission", MSS)
     for i, (t_, who) in enumerate(zip(TR, ("PAN011 to PAN027", "PAN010 to PAN027", "PAN027 to PAN028"))):
         s_ = sub[i]; tailq = f"{wm[i]:,} | " + " | ".join(f"{float(cx[i][f'q{x:g}']):.3f}" for x in ql) + f" | {neg[i]:,} ({pct(fa[i])}%)"
         A.need(G, L, f"| {who} | {tailq} | {int(s_['n_margin_lt_0']):,} ({pct(fs[i], 1)}% of {int(s_['windows_with_margin']):,}" + (" end windows)" if i == 0 else ")"), MSS)
@@ -202,7 +202,6 @@ def run(A):
     A.fact(G, "the windows with both classes of the axis-cut table equal those of the margin summary", [int(r["windows_with_both_classes"]) for r in cx] == wm, D + "margin_axis_cut.tsv")
     # candidates: percentiles and margins
     c11 = [cand("v11", x) for x in ("chr9q_tract", "chr5q_tract_12kb", "chr5q_tract_28kb", "chr5q_tract_kid_30kb")]; c132 = [cand("v132", x) for x in ("chr9q_tract", "chr5q_tract_12kb", "chr5q_tract_28kb", "chr5q_tract_kid_30kb")]; pc = lambda r: float(r["rank_percentile"])
-    A.need(G, P, f"the initial candidates sat at the {ordn(min(map(pc, c11)), 2)}-{ordn(max(map(pc, c11)), 2)} percentile (the PAN028 chr5q tract, which was her paternal copy compared with PAN027, at the {ordn(pc(c11[3]), 2)}), and on the corrected assemblies they sit at the {ordn(min(map(pc, c132)), 1)}-{ordn(max(map(pc, c132)), 1)} percentile, with positive margins", M + "margins_items.tsv")
     A.fact(G, "the four candidates have positive margins on the corrected assemblies and non-positive on v1.1", all(float(r["margin"]) > 0 for r in c132) and all(float(r["margin"]) < 0 for r in c11), M + "margins_items.tsv")
     mg = lambda r, d=4: f"{float(r['margin']):.{d}f}"
     A.need(G, L, f"had a margin of {mg(c11[0])} ({c11[0]['rank_windows_le_margin']} windows of {w11[0]:,} as low or lower, {ordn(pc(c11[0]), 2)} percentile) and the two chr5q tracts {mg(c11[1])} and {mg(c11[2])} ({ordn(pc(c11[1]), 2)} and {ordn(pc(c11[2]), 2)} percentiles)", M + "margins_items.tsv")
@@ -210,7 +209,7 @@ def run(A):
     r131 = cand("rel131", "chr9q_tract"); A.need(G, L, f"the chr9q tract had {mg(r131)} ({ordn(pc(r131), 2)} percentile)", M + "margins_items.tsv")
     A.need(G, L, f"because the homolog now matches at identity {min(float(r['mean_same_identity']) for r in c132):.4f}", M + "margins_items.tsv")
     A.need(G, L, f"The chr9q tract has {float(c132[0]['margin']):+.4f} ({ordn(pc(c132[0]), 1)} percentile) and the chr5q tracts of PAN027 {float(c132[1]['margin']):+.4f} and {float(c132[2]['margin']):+.4f} ({ordn(pc(c132[1]), 1)} and {ordn(pc(c132[2]), 1)} percentiles)", M + "margins_items.tsv")
-    both(f"(same-chromosome identity {float(c11[3]['mean_same_identity']):.3f})", M + "margins_items.tsv")
+    A.need(G, A.LETTER, f"(same-chromosome identity {float(c11[3]['mean_same_identity']):.3f})", M + "margins_items.tsv")
     r132 = [r for r in itm if r["state"] == "v132" and r["kind"].startswith("run_")]; kinds = collections.Counter(r["kind"] for r in r132)
     A.fact(G, "the run items of the margin table are the 51 runs of the run table", len(r132) == n and kinds["run_acro_acro"] == aa[0] and kinds["run_PAR_XY"] == par[0] and kinds["run_acro_other"] == ao[0], M + "margins_items.tsv")
     A.need(G, L, f"The {len(r132)} runs of the final scan have run margins from {min(float(r['margin']) for r in r132):.3f} to {max(float(r['margin']) for r in r132):.4f} and lie at or below the {ordn(max(map(pc, r132)), 2)} percentile of their transmission. {kinds['run_acro_acro']} join acrocentric short arms, {W[kinds['run_PAR_XY']]} are PAR1 and {W[kinds['run_acro_other']]} joins chr22p to the interior of chr1", M + "margins_items.tsv")
@@ -227,16 +226,11 @@ def run(A):
     fs_ = A.tsv(F + "fastga_chr5_f.summary.tsv"); v11 = [r for r in fs_ if r["version"] == "v11"]; fr = [int(r["freq"]) for r in v11]; full = [int(r["freq"]) for r in v11 if r["tend"] == max(r["tend"] for r in v11)]
     A.fact(G, "at every frequency the alignment is at identity 1.0000 and from the lowest full-length frequency to the highest it reaches the contig end", all(float(r["identity"]) == 1 for r in v11) and full == [x for x in fr if x >= min(full)], F + "fastga_chr5_f.summary.tsv")
     idn = min(float(r["identity"]) for r in v11); fsrc = F + "fastga_chr5_f.summary.tsv"
-    A.need(G, P, f"at thresholds {thr[0]}, {thr[1]} and {thr[2]}, and the alignment of the PAN027 paternal chr5 alone at {', '.join(map(str, fr[:-1]))} and {fr[-1]}", f"{fsrc}, {F}fig5_cnd_runs_compare.txt")
-    A.need(G, P, f"The {int(c28[3]) // 1000} kb chr5q/chr1p run is called at {thr[0]}, absent at {thr[1]}, where the PAN011 chr5q homolog reaches the last base of its contig at identity {idn:.4f} from {min(full)} to {max(full)}, and called again at {thr[2]}, whereas the chr9q/chr3q run is called at {thr[0]} and {thr[1]} and absent at {thr[2]}", f"{fsrc}, {F}fig5_cnd_runs_compare.txt")
     dg = [r["query_matches"] for r in A.tsv(D + "diag.chr5a.v11.cols1-3.tsv")]; own, don = dg.count("own"), dg.count("donor"); A.fact(G, "every diagnostic site of the chr5q tract is like the own copy or like the donor copy", own + don == len(dg), D + "diag.chr5a.v11.cols1-3.tsv")
     dg2 = [r["query_matches"] for r in A.tsv(D + "diag.chr5a.v131.cols1-3.tsv")]; A.fact(G, "the v1.3.1 coordinates give the same counts of diagnostic sites", (dg2.count("own"), dg2.count("donor")) == (own, don), D + "diag.chr5a.v131.cols1-3.tsv")
-    A.need(G, P, f"at identity {idn:.4f} and matches the PAN027 tract at {own} diagnostic sites against {don} for chr1p", D + "diag.chr5a.v11.cols1-3.tsv")
     dl = (A.ROOT / D / "diag.chr5a.v11.log").read_text(); dq = re.search(r"query (\S+):(\d+)-(\d+) (\d+) bp; own (\S+):(\d+)-(\d+); donor (\S+):(\d+)-(\d+)", dl); ids = re.findall(r"alignments 1: 0-(\d+)\([+-]\) id=([\d.]+)", dl)
     mm = re.search(r"minimap2-([\d.]+)/bin/minimap2", (A.ROOT / "scripts/pedigree/fig5_v131_check/diag_sites.sbatch").read_text())[1]; qbp = int(dq[4])
     A.fact(G, "both diagnostic alignments cover the whole tract and the log counts the same sites as the table", all(int(e) == qbp for e, _ in ids) and len(ids) == 2 and f"covered_by_both={qbp}\tquery_like_own={own}\tquery_like_donor={don}\tneither=0" in dl, D + "diag.chr5a.v11.log")
-    A.need(G, P, f"To ask which PAN011 copy the {qbp // 1000} kb PAN027 tract resembles, we aligned it on release v1.1 with minimap2 {mm} and the asm20 preset to the last {(int(dq[7]) - int(dq[6]) + 1) // 1000} kb of PAN011 chr5 haplotype {dq[5].split('#')[1]} and to the first {int(dq[10]) // 1000} kb of PAN011 chr1 haplotype {dq[8].split('#')[1]}", D + "diag.chr5a.v11.log")
-    A.need(G, P, f"which matches chr5q at {own} diagnostic sites and chr1p at {don} (identity {ids[0][1]} and {ids[1][1]})", D + "diag.chr5a.v11.log")
     A.need(G, L, f"It matches the tract of PAN027 (mother) at {own} diagnostic sites against {don} for chr1p", D + "diag.chr5a.v11.cols1-3.tsv"); A.need(G, L, f"At threshold {min(full)} the chr5q homolog reaches the last base of its contig at identity {idn:.4f}", fsrc)
 
     # ---- chr21p example (corrected scan and released assemblies)
@@ -270,7 +264,7 @@ def run(A):
     A.need(G, L, f"Runs between acrocentric short arms number {f1['aa'][0]} and {f2['aa'][0]}, against {pat['acro_acro'][0]} and {mat['acro_acro'][0]} in the true paternal and maternal transmissions", f"{PS}, {RS}")
     c15 = [r for r in pp["first"] if r["query_chrom"] == "chr1" and r["target_chrom"] == "chr5"]; c93 = [r for r in pp["first"] if r["query_chrom"] == "chr9" and r["target_chrom"] == "chr3"]; A.fact(G, "the first pair has one chr9 to chr3 run", len(c93) == 1, PS)
     s15, i15 = [float(r["mean_same_identity"]) for r in c15], [float(r["mean_inter_identity"]) for r in c15]; A.fact(G, "the five chr1 to chr5 runs reach her chr5q at one identity to three decimals", len({f"{x:.3f}" for x in i15}) == 1, PS); r93 = c93[0]; q93 = int(r93["query_start"]), int(r93["query_end"])
-    A.need(G, P, f"{W[len(c15)]} runs from the chr1p of PAN027 to the chr5q of PAN010 (identity {min(s15):.3f}-{max(s15):.3f} to her chr1p and {i15[0]:.3f} to her chr5q), and {W[len(c93)]} run of {kb(num(r93['bp']))} kb from chr9q to chr3q next to the former tract ({float(r93['mean_same_identity']):.4f} to her chr9q and {float(r93['mean_inter_identity']):.4f} to her chr3q)", PS)
+    A.need(G, P, f"{W[len(c15)]} runs from the chr1p of PAN027 to the chr5q of PAN010 (identity {min(s15):.3f}-{max(s15):.3f} to her chr1p and {i15[0]:.3f} to her chr5q), and {W[len(c93)]} run of {kb(num(r93['bp']))} kb from chr9q to chr3q ({float(r93['mean_same_identity']):.4f} to her chr9q and {float(r93['mean_inter_identity']):.4f} to her chr3q)", PS)
     A.need(G, L, f"chr1p/chr5q ({len(c15)} runs) and chr9q/chr3q ({W[len(c93)]} run at {q93[0] / 1e6:.3f}-{q93[1] / 1e6:.3f} Mb of the v1.3.2 assembly", PS)
     A.need(G, L, f"at identity {min(s15):.3f}-{max(s15):.3f} and {float(r93['mean_same_identity']):.4f}, but her chr5q and chr3q matched better ({i15[0]:.3f} and {float(r93['mean_inter_identity']):.4f})", PS)
 
