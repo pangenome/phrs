@@ -481,7 +481,7 @@ arms with a measurable ratio have a median paralogous/allelic divergence ratio o
 for the 29 other arms beyond 10\,kb of the telomere (Mann--Whitney $p = 0.86$), and of 1.71 against 2.18 within 10\,kb ($p = 0.21$). Whatever sets how homogenized an arm is, it is not
 which gene happens to be annotated at its end.
 
-Per arm, the paralogous/allelic ratio is lower within 10\,kb of the telomere than beyond in 35 of the 42 arms with a ratio (Extended Data Fig.~\ref{fig:ed6}). Beyond 10\,kb it is close to 1 in the acrocentric short arms (C7, median 0.94, against 1.34 within 10\,kb) and in PAR1 (C15, 0.98 and 1.00), and higher in the other communities, with medians from 2.1 in C10 to 19.8 in C2. In the five acrocentric short arms the ratio is higher within 10\,kb because allelic divergence is lower there (0.48--0.53\% against 0.71--0.80\% beyond), whereas paralogous divergence is similar in the two zones (0.59--0.78\% against 0.68--0.70\%).
+Per arm, the paralogous/allelic ratio is lower within 10\,kb of the telomere than beyond in 35 of the 42 arms with a ratio (Extended Data Fig.~\ref{fig:ed6}). Beyond 10\,kb it is close to 1 in the acrocentric short arms (C7, median 0.94, against 1.34 within 10\,kb) and in PAR1 (C15, 0.98 and 1.00), and higher in the other communities, with medians from 2.1 in C10 to 19.8 in C2.
 
 \subsection*{Direct test for exchange between non-homologous ends}
 
@@ -585,9 +585,9 @@ and Y coalesce about 200,000 generations ago, as deep as two alleles there (alle
 exchange does not make a genealogy shallow, it makes both loci a single pool whose genealogy is as deep
 as that of the alleles. What the data constrain is therefore a ratio of genealogical
 depths, $R$, and not an interval between exchanges: the average block's common ancestor is 5.9 times
-older than that of two alleles, the far interior 6.9 times, the telomeric end of the compartment 1.7
+older than that of two alleles, the sequence beyond 10\,kb of the telomere 6.3 times, the terminal 10\,kb 1.8
 times, and where mixing is complete $R = 1$ (Extended Data Table~\ref{tab:exchange_regimes}). Mixing relative to complete
-mixing follows as $1/(R-1)$, running from 1.5 at the telomeric end to 0.09 in the least cohesive community (C6, whereas C4 is a residual pairing, Extended Data Table~\ref{tab:community_tiers}). $R$ is
+mixing follows as $1/(R-1)$, running from 1.25 in the terminal 10\,kb to 0.09 in the least cohesive community (C6, whereas C4 is a residual pairing, Extended Data Table~\ref{tab:community_tiers}). $R$ is
 the quantity we trust most: it is a ratio of two divergences measured identically in the same compartment, so
 the substitution rate cancels, whereas the absolute times inherit the uncertainty from GC-biased gene
 conversion in this GC-rich sequence and from the elevated paternal-germline rate.
@@ -1721,8 +1721,8 @@ the coalescence time of two alleles at the cohort median allelic divergence of 0
 base per generation and are upper bounds: GC-biased gene conversion in this GC-rich compartment, and the
 elevated paternal-germline rate, both raise the effective substitution rate and shorten the true times.
 $R$ is unaffected by that uncertainty because numerator and denominator are measured in the same
-sequence and the rate cancels. The telomeric-end, mid-compartment and far-interior rows are per-arm
-medians of the same statistic. The average-block row is the length-weighted cohort value and is not on
+sequence and the rate cancels. The rows within and beyond 10\,kb of the telomere are medians over pairs
+of arms (Fig.~\ref{fig:fig4}c). The average-block row is the length-weighted cohort value and is not on
 the same axis.}
 \label{tab:exchange_regimes}
 \small
@@ -1732,10 +1732,9 @@ the same axis.}
 Regime & $R$ & $T$ (generations) & $1/(R-1)$ \\
 \hline
 Complete mixing (acrocentric short arms, PAR1) & 1.00 & as alleles & $\infty$ \\
-Telomeric end (6--10\,kb)           & 1.68 & 105,000 & 1.47 \\
-Mid compartment (20--100\,kb)        & 3.09 & 193,125 & 0.48 \\
+Within 10\,kb of the telomere       & 1.80 & 112,500 & 1.25 \\
 Average block (length-weighted)     & 5.93 & 370,625 & 0.20 \\
-Far interior (200--500\,kb)          & 6.91 & 431,875 & 0.17 \\
+Beyond 10\,kb of the telomere       & 6.27 & 391,875 & 0.19 \\
 Least cohesive community (C6)      & 12.33 & 770,625 & 0.088 \\
 \hline
 \end{tabular}}

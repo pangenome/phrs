@@ -289,8 +289,8 @@ Three transmissions cannot constrain the rate more tightly than that.
 The population data constrain exchange better, as a ratio of genealogical depths R (Discussion and Extended Data Table 2).
 - In PAR1 a crossover is obligate in every male meiosis, yet copies on X and Y still coalesce about 200,000 generations ago, as deep as two alleles there (allelic divergence 0.48%), because exchange makes the two loci a single pool.
 - R is 1.00 where mixing is complete (acrocentric short arms, PAR1).
-  It is 1.68 at the telomeric end of the compartment, 5.93 for the average block and 12.3 in the least cohesive community (C6), and C4 at 27.2 is a residual pairing of two arms, not a cohesive group.
-- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.47 down to 0.088.
+  It is 1.80 within 10 kb of the telomere, 5.93 for the average block and 12.3 in the least cohesive community (C6), and C4 at 27.2 is a residual pairing of two arms, not a cohesive group.
+- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.25 down to 0.088.
 
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", last paragraph (no conflict with Lemmers et al. 2010).

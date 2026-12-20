@@ -135,8 +135,11 @@ def run(A):
     for lo_, hi_ in ((6, 10), (20, 100), (200, 500)):
         per = [st.median(v) for v in ([x[2] for x in rr if x[2] and x[0] >= lo_ and x[1] <= hi_] for rr in arms.values()) if v]; regs[(lo_, hi_)] = round(st.median(per), 2)
     Ravg = round(pa / al, 2); cohes = max((c for c in tier if c != far), key=R)
-    Tm = lambda r: f"{round(r * T0):,}"; inv = lambda r, f=".2f": f"{1 / (r - 1):{f}}"
-    rows = [("Telomeric end", (6, 10)), ("Mid compartment", (20, 100)), ("Average block (length-weighted)", None), ("Far interior", (200, 500))]
+    TCUT = A.grab("scripts/ci/telomere_profile_arm_pairs.py", r'\["0-(\d+)"\] if hi <= ', int); Tm = lambda r: f"{round(r * T0):,}"; inv = lambda r, f=".2f": f"{1 / (r - 1):{f}}"
+    rows = [("Average block (length-weighted)", None)]; TB = "data/audit_sources/terra/telomere_profile_arm_pairs.both.tsv"; tb = next(r for r in A.tsv(TB) if r["paralogous_divergence_beyond_10kb"] == "all")
+    for nm, col in (("Within", "ratio_median_within_10kb"), ("Beyond", "ratio_median_beyond_10kb")):
+        r = round(float(tb[col]), 2); need(P, f"{nm} {TCUT} kb of the telomere & {r:.2f} & {Tm(r)} & {inv(r)} \\\\", TB)
+    need(P, f"The rows within and beyond {TCUT} kb of the telomere are medians over pairs of arms", TB)
     for nm, k in rows:
         r = Ravg if k is None else regs[k]; lab = nm if k is None else f"{nm} ({k[0]}-{k[1]} kb)"
         need(P, f"{lab} & {r:.2f} & {Tm(r)} & {inv(r)} \\\\", CS)
