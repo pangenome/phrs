@@ -775,7 +775,7 @@ In the descriptive summary of the final PHR set, all five superpopulations carry
 Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs, Supplementary Table 2).
 
 **Changes.**
-New Results section "Communities carry ordinary continental population structure".
+New Results section "Population differentiation of cross-arm sharing".
 Methods "Population differentiation" (genome-wide baseline computed on the same 231 individuals, scripts/popgen/genomewide_fst_hprcv2.py). Methods "Whole-genome implicit pangenome survey" cites the label sources (1000 Genomes Project Consortium 2015, Lewis et al. 2022).
 Results, same section: one sentence with these descriptives, citing Supplementary Table 1 (descriptives per superpopulation) and Supplementary Table 2 (community shares per superpopulation).
 
