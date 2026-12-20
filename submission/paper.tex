@@ -300,32 +300,21 @@ or whether they were amplified in place cannot be decided from presence alone.
 
 Duplications are more often stratified between human populations than deletions \cite{cnv_sudmant2015global}.
 If the exchange compartment were a distinct population-genetic entity, cross-arm sequence
-sharing should show population differentiation unlike the rest of the genome. It does not.
-Hudson fixation index ($F_{ST}$) between African (AFR) and each non-African superpopulation, admixed American (AMR), East Asian (EAS), European (EUR) or South Asian (SAS), computed on the frequency of a cross-arm label of each PHR sequence (Methods) in the
-community-restricted arms gives 0.14--0.17 (block-jackknife 95\% confidence interval, CI, $-0.12$ to $+0.40$ across five
-arm/community blocks), against genome-wide values of 0.11--0.15 that we computed with the same
-estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals (ratios
-1.14--1.52, with AFR--EAS +0.172 versus +0.148 and AFR--EUR +0.140 versus +0.124). Within non-Africa the
-values are $+0.01$ to $+0.03$, against 0.03--0.10 genome-wide. We chose the five blocks by a test of the same label against superpopulation, so these values can overstate differentiation but not hide it. Subtelomeric sharing therefore carries the continental structure
-expected for these populations rather than a subtelomere-specific signature: the compartment is
-population-stratified like the rest of the genome, and exchange has not homogenized it across
-populations. All five superpopulations carry PHRs on the same 41 arms, with the same median PHR
+sharing should show population differentiation unlike the rest of the genome.
+Hudson fixation index ($F_{ST}$) between African (AFR) and each non-African superpopulation, admixed American (AMR), East Asian (EAS), European (EUR) or South Asian (SAS), computed on the frequency of a cross-arm label of each PHR sequence (Methods) over the
+16 arm/community blocks in which the label can be tested (15 for AMR and EAS), gives 0.08--0.09 (block-jackknife 95\% confidence interval, CI, $-0.02$ to $+0.20$),
+against genome-wide values of 0.11--0.15 that we computed with the same
+estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals. Within non-Africa the
+values are 0.00--0.01, against 0.03--0.10 genome-wide. Every AFR interval includes both zero and the genome-wide value, and over 15 combinations of label threshold and minimum number of sequences per label the AFR estimates run from 0.05 to 0.22 (Methods), so this statistic cannot tell whether the compartment is differentiated like the rest of the genome. All five superpopulations carry PHRs on the same 41 arms, with the same median PHR
 length of 105\,kb and 82.9--83.5\% of flanks carrying a PHR (Supplementary Table~1), and each
 community holds the same share of the PHRs of every superpopulation within 1.2 percentage points
 (Supplementary Table~2).
 
-The aggregate conceals how uneven that is. Across the five arm/community blocks the AFR-versus-
-non-African values span $+0.03$ to $+0.31$ (s.d.\ 0.12 over 20 arm $\times$ pair estimates):
-some blocks are effectively undifferentiated (C6/chr22q $+0.03$, C6/chr19q $+0.04$), and others are
-as differentiated as any autosomal region (C5/chr6p $+0.31$, C1/chr4q $+0.18$). All four AFR
-values lie above the genome-wide value, but every AFR jackknife interval
-includes the genome-wide value, so we do not read these as differences. Within non-Africa, all six values
-lie below their genome-wide values, the EAS--EUR and EAS--SAS intervals exclude them ($+0.006$, interval $-0.032$ to $+0.044$, against $+0.098$, and $+0.010$, interval $-0.037$ to $+0.057$, against $+0.061$), and no pair has an interval above its genome-wide value. The two PAR1 blocks
+The blocks are uneven. Across the 16 blocks the mean AFR-versus-non-African value spans $-0.01$ to $+0.31$: the five blocks in which the label differs between
+superpopulations (Fisher test, adjusted $P<0.05$, Methods) give 0.14--0.17 together and the other 11 give 0.00--0.03. The two PAR1 blocks
 (C15/chrXp and C15/chrYp) do not pass the block test (adjusted $P$ 0.64 and 0.26, Methods): Xp and Yp carry the same sequence, so the
 cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
-does not separate them. Blocks whose arm is more distant from the rest of its community tend to be
-more differentiated (block means of within-community Jaccard distance against AFR-vs-non-African
-$F_{ST}$, $r = +0.75$, five blocks, $p = 0.14$), a trend we do not interpret on five blocks.
+does not separate them.
 
 \subsection*{Subtelomere similarity mirrors physical proximity}
 
@@ -1259,17 +1248,15 @@ Because the default \texttt{cooler balance} filter masks low-coverage bins, whic
 \subsection*{Population differentiation}
 
 We computed Hudson $F_{ST}$ \cite{subtel_popgen_bhatia2013} per community/arm block and per superpopulation pair on the
-frequency of a binary cross-arm label of the PHR sequences, not on allele frequencies. For each PHR sequence on an arm of a community with two or more arms, the cross-arm affinity is its mean Jaccard distance (one minus the graph similarity, 1 for pairs without one) to the other sequences of its own arm divided by the smallest mean distance to the sequences of another arm of the community, and we labelled the sequence cross-arm when the affinity exceeds 1.0. Of the 38 community/arm blocks, 16 have at least 5 sequences and at least 2 of each label, and for each we tested the label against the five superpopulations with a $2\times5$ Fisher exact test (10,000 simulated tables) with Benjamini--Hochberg correction over the 16 blocks. The 5 blocks with adjusted $P<0.05$ (C1/4q, C5/6p, C6/19q, C6/22q and C8/16q) entered the $F_{ST}$. Because the same labels select the blocks and give the $F_{ST}$, these values are biased upward. We summarized each pair as the ratio of the sums of the numerators and denominators over the five blocks (ratio of averages, as for the genome-wide baseline), with a delete-one-block jackknife over arms giving a
-95\% interval (estimate $\pm$ the 97.5\% quantile of Student's $t$ with 4 degrees of freedom times the jackknife standard error). We used the 231 individuals present in the HPRCv2 graph (HG00272 was held out of
+frequency of a binary cross-arm label of the PHR sequences, not on allele frequencies. For each PHR sequence on an arm of a community with two or more arms, the cross-arm affinity is its mean Jaccard distance (one minus the graph similarity, 1 for pairs without one) to the other sequences of its own arm divided by the smallest mean distance to the sequences of another arm of the community, and we labelled the sequence cross-arm when the affinity exceeds 1.0. Of the 38 community/arm blocks, 16 have at least 5 sequences and at least 2 of each label, and for each we tested the label against the five superpopulations with a $2\times5$ Fisher exact test (10,000 simulated tables) with Benjamini--Hochberg correction over the 16 blocks. Five blocks have adjusted $P<0.05$ (C1/4q, C5/6p, C6/19q, C6/22q and C8/16q). All 16 blocks entered the $F_{ST}$, a block entering a pair when both superpopulations have at least two sequences in it and the label is not fixed across the two. We summarized each pair as the ratio of the sums of the numerators and denominators over the blocks (ratio of averages, as for the genome-wide baseline), with a delete-one-block jackknife giving a
+95\% interval (estimate $\pm$ the 97.5\% quantile of Student's $t$, with the number of blocks minus one degrees of freedom, times the jackknife standard error). We repeated the estimate with the label threshold at 0.8, 0.9, 1.0, 1.1 and 1.2 and with at least 2, 5 or 10 sequences of each label per block (\texttt{scripts/popgen/fst\_all\_blocks.py}). We used the 231 individuals present in the HPRCv2 graph (HG00272 was held out of
 the graph by the HPRC) and excluded HG00272 and CHM13 from the subtelomeric analysis at input, so
 that both sides of the comparison use the same individuals. For the genome-wide baseline we took
 the HPRCv2 Minigraph-Cactus CHM13 variant call format (VCF) file, kept the 35,395,303 biallelic SNVs on chr1--22 with at
 least two called haplotypes per superpopulation that are polymorphic in the 231 individuals,
 counted alleles per haplotype per superpopulation, and computed Hudson $F_{ST}$ as the ratio of
 averages \cite{subtel_popgen_bhatia2013}, with a delete-one-block jackknife over 582 blocks of
-5 Mb for the 95\% interval (\texttt{scripts/popgen/genomewide\_fst\_hprcv2.py}). The same
-comparison with both sides computed without the sample-size correction of the Hudson estimator (total heterozygosity minus mean within-population heterozygosity, divided by total heterozygosity) gives
-the same result: the interval of every AFR pair includes the genome-wide value (ratios 0.94--1.28), and so do those of all non-African pairs except EAS--EUR. We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
+5 Mb for the 95\% interval (\texttt{scripts/popgen/genomewide\_fst\_hprcv2.py}). We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
 r2 provides local-ancestry calls (point cloud local ancestry inference, PCLAI) that are released in assembly, CHM13 and GRCh38
 coordinates. They contain no call on the X, Y and acrocentric short-arm flanks (1,600 of the 18,794
 flanks), and the 127 flanks of CHM13 and HG00272, which have no PCLAI release, do not enter. On the other 39 arms they cover a median of 89\% of the 500\,kb flank (per-arm medians from 41\% on 17p

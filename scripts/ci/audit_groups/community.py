@@ -169,21 +169,14 @@ def run(A):
     par = [float(r["cross_arm_affinity"]) for r in aff if r["community"] == asg["chrX_p"]]; fact("the PAR1 community is Xp and Yp", comm[asg["chrX_p"]] == {"chrX_p", "chrY_p"}, AS)
     thr = A.grab("scripts/popgen/cross_arm_affinity.py", r"int\(aff > ([\d.]+)\)", float)
     need(N, f"so the cross-arm affinity of every PAR1 sequence lies within {min(par):.2f}-{max(par):.2f} and the cross-arm label at {thr:.1f} does not separate them", f"{AF}, scripts/popgen/cross_arm_affinity.py")
-    F = "scripts/popgen/fst_final/"; bl = A.tsv(F + "freq754_231x.blocks.tsv"); nb = len(bl); r_, p_ = pearsonr([float(x["mean_arm_jaccard_distance_to_community"]) for x in bl], [float(x["afr_vs_nonafr_fst"]) for x in bl])
-    need(N, f"block means of within-community Jaccard distance against AFR-vs-non-African F_ST, r = {r_:+.2f}, {W[nb]} blocks, p = {p_:.2f}", F + "freq754_231x.blocks.tsv"); need(N, f"p = {p_:.2f}), a trend we do not interpret on {W[nb]} blocks", F + "freq754_231x.blocks.tsv")
+    F = "scripts/popgen/fst_final/"; bl = A.tsv(F + "freq754_231x.blocks.tsv")
     parb = sorted({r["own_arm"] for r in aff if r["community"] == asg["chrX_p"]}); xy = [re.sub(r"^chr|_?([pq])arm$", r"\1", a) for a in parb]; cx = asg["chrX_p"]
     fact("the PAR1 blocks are the blocks of the PAR1 community, and none of them is a block of the F_ST table", len(parb) == len(comm[cx]) and not any(r["block"].startswith(cx + "/") for r in bl), F + "freq754_231x.blocks.tsv + " + AF)
     need(N, f"The {W[len(parb)]} PAR1 blocks ({cx}/chr{xy[0]} and {cx}/chr{xy[1]}) do not pass the block test", F + "freq754_231x.blocks.tsv + " + AF)
     A.exempt(N, "We measured the similarity of two arms as one minus their distance in the arm-level matrix", E[4])
-    need(L, f"We chose the {W[nb]} blocks by a test of the same cross-arm label against superpopulation (Methods)", F + "freq754_231x.blocks.tsv")
+    need(N, f"with a delete-one-block jackknife giving a {A.lit(CI, E[4])}% interval (estimate \\pm the {100 - (100 - CI) / 2:g}% quantile of Student's t, with the number of blocks minus one degrees of freedom, times the jackknife standard error)", "scripts/popgen/fst_all_blocks.py")
     fpar = {r["block"]: float(r["p_adjusted"]) for r in A.tsv(F + "freq754_231x.fisher.tsv") if r["block"].startswith("C15|")}
     need(L, f"The {W[len(parb)]} PAR1 blocks ({xy[0]} and {xy[1]}) do not pass that test (adjusted P {fpar['C15|chrX_parm']:.2f} and {fpar['C15|chrY_parm']:.2f}), and because {xy[0]} and {xy[1]} carry the same sequence the cross-arm label cannot separate them", F + "freq754_231x.fisher.tsv + " + AF)
-    mt = {r["superpop_pair"]: r for r in A.tsv(F + "freq754_231x.matched_hprcv2.tsv")}; non = [k for k in mt if not k.startswith("AFR-")]
-    f2 = lambda ks, c, fmt: (fmt.format(min(float(mt[k][c]) for k in ks)), fmt.format(max(float(mt[k][c]) for k in ks))); nn, gn = f2(non, "subtelo_fst", "{:+.2f}"), f2(non, "genomewide_hprcv2_hudson_fst", "{:.2f}")
-    need(L, f"Within non-Africa the subtelomeric values are {nn[0]} to {nn[1]}, against {gn[0]} to {gn[1]} genome-wide", F + "freq754_231x.matched_hprcv2.tsv")
-    nblk = {int(r["n_blocks"]) for r in mt.values()}; fact("one block count, as many as the rows of the block table", nblk == {nb}, F + "freq754_231x.matched_hprcv2.tsv")
-    need(N, f"We summarized each pair as the ratio of the sums of the numerators and denominators over the {W[nb]} blocks", F + "freq754_231x.blocks.tsv")
-    need(N, f"with a delete-one-block jackknife over arms giving a {A.lit(CI, E[4])}% interval (estimate \\pm the {100 - (100 - CI) / 2:g}% quantile of Student's t with {nb - 1} degrees of freedom times the jackknife standard error)", F + "freq754_231x.blocks.tsv")
     # ---- PCLAI coverage of the flanks
     PC = "scripts/popgen/pclai_flank_coverage.final.txt"; gp = lambda rx, cast=str: A.grab(PC, rx, cast); noarm = gp(r"arms without any call: (\d+) \[", int); nofl = gp(r"arms without any call: \d+ \[.*\] \((\d+) flanks\)", int)
     lst = ast.literal_eval(gp(r"arms without any call: \d+ (\[.*\]) \(")); fact("the nine arms without a call are the acrocentric short arms, Xp, Xq, Yp and Yq", set(lst) == {f"chr{c}p" for c in (13, 14, 15, 21, 22)} | {"chrXp", "chrXq", "chrYp", "chrYq"} and len(lst) == noarm, PC)

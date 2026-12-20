@@ -166,23 +166,31 @@ def fst():
     gblocks = {r["blocks"] for r in gw.values()}.pop(); nn, gn = rng(non, "subtelo_fst", "{:+.2f}"), rng(non, "genomewide_hprcv2_hudson_fst")
     pv = lambda k: f"AFR-{k} {f('AFR-' + k, 'subtelo_fst'):+.3f} versus {f('AFR-' + k, 'genomewide_hprcv2_hudson_fst'):+.3f}"
     CI = lit("95", EXEMPT[4]); blk = grab("scripts/popgen/genomewide_fst_hprcv2.py", r"BLOCK = ([\d_]+)", int) // 10 ** 6
-    need("fst", PAPER, f"gives {a[0]}-{a[1]} (block-jackknife {CI}% confidence interval, CI, {lo:+.2f} to {hi:+.2f} across {nb} arm/community blocks), against genome-wide values of {g[0]}-{g[1]}", src)
     nind = len({r["sample"] for r in tsv("data/audit_sources/community/affinity.final.freq754_231x.lambda01.tsv.xz")})  # individuals of the affinity table that the F_ST run read
-    need("fst", PAPER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same {nind} individuals (ratios {ra[0]}-{ra[1]}, with {pv('EAS')} and {pv('EUR')})", src)
-    need("fst", PAPER, f"values are {nn[0]} to {nn[1]}, against {gn[0]}-{gn[1]} genome-wide", src)
-    need("fst", LETTER, f"is {a[0]} to {a[1]} (block-jackknife {CI}% CI {lo:.2f} to {hi:+.2f} across {nb} arm/community blocks), against genome-wide values of {g[0]} to {g[1]}", src)
     need("fst", LETTER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same {nind} individuals", src)
-    need("fst", LETTER, f"(ratios {ra[0]} to {ra[1]}, and every AFR interval includes the genome-wide value)", src)
-    inside = lambda k, e="": f(k, e + "jk95_lo") <= f(k, "genomewide_hprcv2_" + ("uncorrected" if e else "hudson") + "_fst") <= f(k, e + "jk95_hi")
-    fact("fst", "all AFR values above the genome-wide value", all(f(k, "subtelo_fst") > f(k, "genomewide_hprcv2_hudson_fst") for k in afr), src)
-    fact("fst", "every AFR interval includes the genome-wide value", all(inside(k) for k in afr), src)
-    fact("fst", "all non-African values below the genome-wide value", all(f(k, "subtelo_fst") < f(k, "genomewide_hprcv2_hudson_fst") for k in non), src)
-    fact("fst", "no pair has an interval above its genome-wide value", all(f(k, "jk95_lo") <= f(k, "genomewide_hprcv2_hudson_fst") for k in m), src)
-    ex = [k for k in non if not inside(k)]; fact("fst", "the intervals that exclude the genome-wide value are EAS-EUR and EAS-SAS", ex == ["EAS-EUR", "EAS-SAS"], src)
-    need("fst", PAPER, "the EAS-EUR and EAS-SAS intervals exclude them (" + ", and ".join(f"{f(k, 'subtelo_fst'):+.3f}, interval {f(k, 'jk95_lo'):+.3f} to {f(k, 'jk95_hi'):+.3f}, against {f(k, 'genomewide_hprcv2_hudson_fst'):+.3f}" for k in ex) + ")", src)
-    ur = rng(afr, "ratio_hprcv2_uncorrected"); need("fst", PAPER, f"the interval of every AFR pair includes the genome-wide value (ratios {ur[0]}-{ur[1]}), and so do those of all non-African pairs except EAS-EUR", src)
-    fact("fst", "uncorrected: every AFR interval includes the genome-wide value", all(inside(k, "uncorrected_") for k in afr), src)
-    fact("fst", "uncorrected: the only interval that excludes the genome-wide value is EAS-EUR", [k for k in m if not inside(k, "uncorrected_")] == ["EAS-EUR"], src)
+    A = "scripts/popgen/fst_all_blocks/"; ru = tsv(A + "freq754_231x.runs.tsv"); S = {r["key"]: float(r["value"]) for r in tsv(A + "freq754_231x.summary.tsv")}; asrc = A + "freq754_231x.runs.tsv"
+    q = lambda name, thr="1.0", mn="2", afr_=None: [r for r in ru if r["run"] == name and r["threshold"] == thr and r["min_per_label"] == mn and (afr_ is None or r["african"] == afr_)]
+    mm = lambda rr, c, fmt="{:.2f}": (fmt.format(min(float(r[c]) for r in rr)), fmt.format(max(float(r[c]) for r in rr))); ma, mnon = q("all_testable", afr_="1"), q("all_testable", afr_="0")
+    fact("fst", "the main run of the all-block table has the label threshold and the minimum per label of the Fisher test, on the same blocks", int(ma[0]["blocks"]) == int(S["blocks_tested_main"]), asrc)
+    nb = int(ma[0]["blocks"]); used = sorted({int(r["blocks_used"]) for r in ma}); few = [r["pair"].split("-")[1] for r in ma if int(r["blocks_used"]) < nb]
+    fact("fst", "pairs that use fewer blocks use one fewer", used == [nb - 1, nb], asrc)
+    a, lo, hi, g = mm(ma, "fst"), min(float(r["lo"]) for r in ma), max(float(r["hi"]) for r in ma), mm(ma, "genomewide"); nn, gn = mm(mnon, "fst"), mm(mnon, "genomewide")
+    allr = [r for r in ru if r["run"] == "all_testable" and r["african"] == "1"]; ncomb = len({(r["threshold"], r["min_per_label"]) for r in allr}); ar = mm(allr, "fst")
+    fact("fst", "every AFR interval of the main run includes zero and the genome-wide value", all(r["zero_inside"] == "1" and r["genomewide_inside"] == "1" for r in ma), asrc)
+    need("fst", PAPER, f"over the {nb} arm/community blocks in which the label can be tested ({used[0]} for {few[0]} and {few[1]}), gives {a[0]}-{a[1]} (block-jackknife {CI}% confidence interval, CI, {lo:+.2f} to {hi:+.2f}), against genome-wide values of {g[0]}-{g[1]}", asrc)
+    need("fst", PAPER, f"from {sites / 1e6:.1f} million biallelic autosomal single-nucleotide variants (SNVs) of the same {nind} individuals. Within non-Africa the values are {nn[0]}-{nn[1]}, against {gn[0]}-{gn[1]} genome-wide", asrc)
+    need("fst", PAPER, f"over {ncomb} combinations of label threshold and minimum number of sequences per label the AFR estimates run from {ar[0]} to {ar[1]} (Methods)", asrc)
+    need("fst", LETTER, f"over the {nb} arm/community blocks in which the label can be tested, is {a[0]} to {a[1]} (block-jackknife {CI}% CI {lo:.2f} to {hi:+.2f}), against genome-wide values of {g[0]} to {g[1]}", asrc)
+    need("fst", LETTER, f"Within non-Africa the subtelomeric values are {nn[0]} to {nn[1]}, against {gn[0]} to {gn[1]} genome-wide", asrc)
+    need("fst", LETTER, f"over {ncomb} combinations of label threshold and minimum number of sequences per label the AFR estimates run from {ar[0]} to {ar[1]}", asrc)
+    thrs = sorted({r["threshold"] for r in allr}, key=float); mins_ = sorted({int(r["min_per_label"]) for r in allr})
+    need("fst", PAPER, f"with the label threshold at {', '.join(thrs[:-1])} and {thrs[-1]} and with at least {mins_[0]}, {mins_[1]} or {mins_[2]} sequences of each label per block", asrc)
+    se, ns = mm(q("selected", afr_="1"), "fst"), mm(q("not_selected", afr_="1"), "fst"); nsel, nnot = int(q("selected")[0]["blocks"]), int(q("not_selected")[0]["blocks"])
+    ab = tsv(A + "freq754_231x.blocks.tsv"); bv = [float(r["afr_vs_nonafr_fst"]) for r in ab]; fact("fst", "the block table has the tested blocks, selected plus not selected", len(ab) == nb == nsel + nnot, A + "freq754_231x.blocks.tsv")
+    need("fst", PAPER, f"Across the {nb} blocks the mean AFR-versus-non-African value spans {min(bv):+.2f} to {max(bv):+.2f}: the {WORD[nsel]} blocks in which the label differs between superpopulations (Fisher test, adjusted P<{lit('0.05', EXEMPT[4])}, Methods) give {se[0]}-{se[1]} together and the other {nnot} give {ns[0]}-{ns[1]}", A + "freq754_231x.blocks.tsv + " + asrc)
+    need("fst", LETTER, f"Across the {nb} blocks the AFR-versus-non-African values span {min(bv):+.2f} to {max(bv):+.2f}: the {WORD[nsel]} blocks in which the cross-arm label differs between superpopulations (Fisher test, adjusted P < {lit('0.05', EXEMPT[4])}, Methods) give {se[0]} to {se[1]} together and the other {nnot} give {ns[0]} to {ns[1]}", A + "freq754_231x.blocks.tsv + " + asrc)
+    need("fst", PAPER, f"All {nb} blocks entered the F_ST, a block entering a pair when both superpopulations have at least {WORD[grab('scripts/popgen/fst_all_blocks.py', r'if ni < (\d+) or nj <', int)]} sequences in it and the label is not fixed across the two", "scripts/popgen/fst_all_blocks.py")
+    fact("fst", "the all-block script drops a block from a pair when the denominator is zero", "return None if d == 0 else" in (ROOT / "scripts/popgen/fst_all_blocks.py").read_text(), "scripts/popgen/fst_all_blocks.py")
     need("fst", PAPER, f"kept the {sites:,} biallelic SNVs on chr1-{lit('22', EXEMPT[3])}", D + "genomewide_hprcv2.tsv"); need("fst", PAPER, f"delete-one-block jackknife over {gblocks} blocks of {blk} Mb", D + "genomewide_hprcv2.tsv")
     fi = tsv(D + "freq754_231x.fisher.tsv"); lg = (ROOT / (D + "freq754_231x.log")).read_text(); fsrc = D + "freq754_231x.fisher.tsv + " + D + "freq754_231x.log"
     nblk = int(re.search(r"cross-arm, (\d+) community/arm blocks", lg)[1]); mins = [int(x) for x in re.findall(r"n (\d+), cross", lg)]
@@ -190,18 +198,10 @@ def fst():
     fact("fst", "the five blocks with BH < 0.05 are the blocks of the F_ST table, and the log lists the same tested count", sorted(bn(k) for k in sel) == sorted(short(r["block"]).replace("chr", "") for r in bl) and f"{len(fi)} blocks tested, {len(sel)} with BH < 0.05" in lg, fsrc)
     sb = [bn(k) for k in sorted(sel, key=lambda k: (int(k.split("|")[0][1:]), k))]
     seed = re.search(r"B = ([\d,]*\d)", (ROOT / "scripts/popgen/fst_from_affinity.py").read_text())[1]
-    need("fst", PAPER, f"Of the {nblk} community/arm blocks, {len(fi)} have at least {lit(5, EXEMPT[4])} sequences and at least {lit(2, EXEMPT[4])} of each label, and for each we tested the label against the five superpopulations with a {lit(2, EXEMPT[4])}×{lit(5, EXEMPT[4])} Fisher exact test ({seed} simulated tables) with Benjamini-Hochberg correction over the {len(fi)} blocks. The {len(sel)} blocks with adjusted P<{lit('0.05', EXEMPT[4])} ({', '.join(sb[:-1])} and {sb[-1]})", fsrc)
-    need("fst", PAPER, f"We chose the {WORD[len(sel)]} blocks by a test of the same label against superpopulation", fsrc)
+    need("fst", PAPER, f"Of the {nblk} community/arm blocks, {len(fi)} have at least {lit(5, EXEMPT[4])} sequences and at least {lit(2, EXEMPT[4])} of each label, and for each we tested the label against the five superpopulations with a {lit(2, EXEMPT[4])}×{lit(5, EXEMPT[4])} Fisher exact test ({seed} simulated tables) with Benjamini-Hochberg correction over the {len(fi)} blocks. {WORD[len(sel)].capitalize()} blocks have adjusted P<{lit('0.05', EXEMPT[4])} ({', '.join(sb[:-1])} and {sb[-1]})", fsrc)
     need("fst", PAPER, f"(one minus the graph similarity, {lit(1, EXEMPT[4])} for pairs without one)", "scripts/popgen/cross_arm_affinity.py"); need("fst", PAPER, f"we labelled the sequence cross-arm when the affinity exceeds {lit('1.0', EXEMPT[4])}", "scripts/popgen/cross_arm_affinity.py")
     par = {r["block"]: float(r["p_adjusted"]) for r in fi if r["block"].startswith("C15|")}
     need("fst", PAPER, f"do not pass the block test (adjusted P {par['C15|chrX_parm']:.2f} and {par['C15|chrY_parm']:.2f}, Methods)", fsrc)
-    b = sorted((float(r["afr_vs_nonafr_fst"]), short(r["block"])) for r in bl); src = D + "freq754_231x.blocks.tsv"; sp = f"{b[0][0]:+.2f} to {b[-1][0]:+.2f}"
-    sd = st.stdev(float(r["fst"]) for r in pa if r["pop1"] == "AFR"); n = sum(r["pop1"] == "AFR" for r in pa)
-    need("fst", PAPER, f"values span {sp} (s.d. {sd:.2f} over {n} arm×pair estimates)", D + "freq754_231x.fst_per_arm_per_pair.tsv")
-    need("fst", PAPER, f"({b[0][1]} {b[0][0]:+.2f}, {b[1][1]} {b[1][0]:+.2f}), and others are as differentiated as any autosomal region ({b[-1][1]} {b[-1][0]:+.2f}, {b[-2][1]} {b[-2][0]:+.2f})", src)
-    r, p = pearsonr([float(x["mean_arm_jaccard_distance_to_community"]) for x in bl], [float(x["afr_vs_nonafr_fst"]) for x in bl])
-    need("fst", LETTER, f"values span {sp}, with a weak trend toward more differentiation on arms more distant from the rest of their community (r = {r:+.2f} between block-mean within-community Jaccard distance and F_ST, {WORD[len(bl)]} blocks, p = {p:.2f})", src)
-    need("fst", LETTER, f"Across the {WORD[len(bl)]} blocks the AFR-versus-non-African values span {sp}", src); need("fst", LETTER, f"p = {p:.2f}), which we do not interpret on {WORD[len(bl)]} blocks", src)
 
 
 def module():
