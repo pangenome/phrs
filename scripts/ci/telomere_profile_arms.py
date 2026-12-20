@@ -9,15 +9,15 @@ flanks of the arm, ratio = paralogous / allelic. An arm has a value in a zone wi
 both classes. Tip-gene arms (terra_tip_summary.tsv, row tss_within_2kb_ends, field tip_arms) against the other arms:
 two-sided Mann-Whitney U test per zone, chrY arms left out because CHM13 has no Y.
 Outputs: OUT.tsv (one row per arm), OUT.community.tsv (median per community and zone), OUT.tipgene.tsv. Log to stderr.
-usage: telomere_profile_arms.py TABLE.tsv.xz ASSIGNMENTS.tsv TIP_SUMMARY.tsv OUT [--min-bp 100000]"""
+usage: telomere_profile_arms.py TABLE.tsv.xz ASSIGNMENTS.tsv TIP_SUMMARY.tsv OUT [--min-bp 100000] [--offsets lt50,50_499,500_1999]"""
 import argparse, csv, lzma, statistics as st, sys, time
 from collections import defaultdict
 from scipy.stats import mannwhitneyu
-ap = argparse.ArgumentParser(); [ap.add_argument(x) for x in ("table", "assignments", "tip", "out")]; ap.add_argument("--min-bp", type=int, default=100000); a = ap.parse_args()
+ap = argparse.ArgumentParser(); [ap.add_argument(x) for x in ("table", "assignments", "tip", "out")]; ap.add_argument("--min-bp", type=int, default=100000); ap.add_argument("--offsets", default="lt50,50_499,500_1999", help="offset classes counted (lt50, 50_499, 500_1999, ge2000)"); a = ap.parse_args()
 log = lambda s: print(f"[{time.strftime('%F %T %Z')}] {s}", file=sys.stderr, flush=True)
-log(f"input {a.table}, assignments {a.assignments}, tip summary {a.tip}, out {a.out}, min aligned bases per arm, class and zone {a.min_bp}")
+log(f"input {a.table}, assignments {a.assignments}, tip summary {a.tip}, out {a.out}, min aligned bases per arm, class and zone {a.min_bp}, offset classes {a.offsets}")
 CUT = 10; ZONES = (f"0-{CUT}", f"{CUT}-500")
-M = ("match_off_lt50", "match_off_50_499", "match_off_500_1999"); X = ("mismatch_off_lt50", "mismatch_off_50_499", "mismatch_off_500_1999")
+M = [f"match_off_{o}" for o in a.offsets.split(",")]; X = [f"mismatch_off_{o}" for o in a.offsets.split(",")]
 cnt, n = defaultdict(lambda: [0, 0]), 0
 for r in csv.DictReader(lzma.open(a.table, "rt"), delimiter="\t"):
     if r["arm"] == "ALL" or r["query_arm"] == "ALL" or r["sat_class"] != "any": continue
