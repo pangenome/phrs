@@ -185,9 +185,11 @@ def run(A):
 
     # ---- Hi-C with uniquely mapped reads
     th = sorted(int(r["min_mapq"]) for r in A.tsv(SN + "realistic/null_wprof_pk40.rates_by_mapq.tsv")); other = lambda p: {int(r["min_mapq"]): int(r["in_phr_of_another_arm"]) for r in A.tsv(p)}
-    shares = [o[th[2]] / o[th[0]] for o in (other(SN + "hg002_null_pk40.rates_by_mapq.tsv"), other(SN + "realistic/null_wprof_pk40.rates_by_mapq.tsv"), other(SN + "realistic/chm13_null_wprof_pk40.rates_by_mapq.tsv"))]
-    A.fact(G, "at most one percent of the simulated reads placed in the PHR of another arm have MAPQ at least 2, so MAPQ 0 or 1 holds the multi-mapping reads (both genomes, both models)", th == [0, 1, 2] and max(shares) < 0.01, SN + "*rates_by_mapq.tsv")
-    A.need(G, P, f"In this setup Bowtie2 gives multi-mapping reads MAPQ {th[0]} or {th[1]}, so MAPQ \\geq{th[2]} keeps uniquely mapped reads", SN + "*rates_by_mapq.tsv")
+    rate = lambda p: {int(r["min_mapq"]): int(r["in_phr_of_another_arm"]) / int(r["reads"]) for r in A.tsv(p)}; rts = [rate(SN + f) for f in ("hg002_null_pk40.rates_by_mapq.tsv", "realistic/null_wprof_pk40.rates_by_mapq.tsv", "realistic/chm13_null_wprof_pk40.rates_by_mapq.tsv")]
+    kept, unf = [100 * r[th[2]] for r in rts], [100 * r[th[0]] for r in rts]
+    A.fact(G, "the simulation tables have the thresholds 0, 1 and 2, and the rate of the table is reads in the PHR of another arm over reads", th == [0, 1, 2] and all(abs(float(r["rate_another_arm"]) - int(r["in_phr_of_another_arm"]) / int(r["reads"])) < 1e-6 for f in ("hg002_null_pk40.rates_by_mapq.tsv", "realistic/null_wprof_pk40.rates_by_mapq.tsv", "realistic/chm13_null_wprof_pk40.rates_by_mapq.tsv") for r in A.tsv(SN + f)), SN + "*rates_by_mapq.tsv")
+    for doc_, pct_, ge_ in ((P, "%", "\\geq"), (L, "%", "≥ ")):
+        A.need(G, doc_, f"In our simulation of misplaced reads, {min(kept):.2f}{pct_} to {max(kept):.1f}{pct_} of the reads kept at MAPQ {ge_}{th[2]} lie in the PHR of another arm, against {min(unf):.1f}{pct_} to {max(unf):.1f}{pct_} without the filter", SN + "*rates_by_mapq.tsv")
     wl = lambda gn, v: g(SN + f"rebalance/{gn}_mapq2_{v}.weights.log", r"^50000 bp rebalanced: .*PHR windows with at least one weighted bin (\d+ of \d+)")
     mm0 = g(SIMRUN, r'madmax0\) BA="--mad-max (\d+)"', int)
     d_, m_ = wl("chm13", "default").split(" of "), wl("chm13", "madmax0").split(" of ")
@@ -219,7 +221,7 @@ def run(A):
     A.fact(G, "after subtraction of the upper bound the arm-level Mantel p of every assay (Hi-C HG002, Hi-C CHM13, Pore-C, CiFi) at 50 and 20 kb is 0 of the permutations", all(float(cr(a, r_)["p_value"]) == 0 for a in assays for r_ in (x * 1000 for x in cres)), SN + "corrected_res/*.global_test.tsv")
     rbm = lambda gn: float({x["test"]: x for x in A.tsv(SN + f"rebalance/{gn}_mapq2_madmax0.50000.global_test.tsv")}["mantel"]["U_statistic"])
     A.fact(G, "the Mantel p of both rebalanced MAPQ >= 2 matrices is 0 of the permutations", all(float({x["test"]: x for x in A.tsv(SN + f"rebalance/{gn}_mapq2_madmax0.50000.global_test.tsv")}["mantel"]["p_value"]) == 0 for gn in ("hg002", "chm13")), SN + "rebalance/*_madmax0.50000.global_test.tsv")
-    A.need(G, L, f"After we subtract the upper bound of the expected errors, the arm-level Mantel ρ stays significant in every assay (p < {A.lit("10", CONV)}^-{e10}), and with uniquely mapped Hi-C reads (MAPQ ≥ {T2} on both reads) it is {rbm('hg002'):.3f} in HG002 and {rbm('chm13'):.3f} in CHM13 at {rs // 1000} kb", SN + "corrected_res/*.global_test.tsv + " + SN + "rebalance/*_madmax0.50000.global_test.tsv")
+    A.need(G, L, f"After we subtract the upper bound of the expected errors, the arm-level Mantel ρ stays significant in every assay (p < {A.lit("10", CONV)}^-{e10}), and with Hi-C pairs of MAPQ ≥ {T2} on both reads it is {rbm('hg002'):.3f} in HG002 and {rbm('chm13'):.3f} in CHM13 at {rs // 1000} kb", SN + "corrected_res/*.global_test.tsv + " + SN + "rebalance/*_madmax0.50000.global_test.tsv")
     ac = "paper_prep/_brainstorming/final33_contact/armcov/armcov_rep.inter"; at = A.tsv(ac + ".tsv")
     ar = lambda c, s_: [r for r in at if r["contact"] == c and r["statistic"] == s_ and r["subset"] == "all"][0]
     DS = ("CHM13_HiC", "HG002_HiC", "HG002_PoreC", "HG002_CiFi"); np_ = {c: int(ar(c, "partial")["n_pairs"]) for c in DS}

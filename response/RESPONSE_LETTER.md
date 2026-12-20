@@ -10,7 +10,7 @@ We answer the first in the response to Referee #3, major point 1. For the second
 The referees found real defects. We corrected them, and where we did not change the analysis as asked (the 5 kb window of the call, the comparison of meiotic stages) we say why.
 We retracted both pedigree exchange candidates, because one came from an assembly error and the other from an alignment artefact in the transmission to PAN027 (mother) and from a comparison with the paternal copy of PAN028 (granddaughter) in the transmission to her.
 We added the tests of concerted evolution that Referee #1 asked for, and they now form a Results section of their own.
-We tested the contact analyses against simulated placement errors, uniquely mapped reads, covariates and matched segmental duplications, and we reduced the contact claims to what these controls support.
+We tested the contact analyses against simulated placement errors, Hi-C reads with MAPQ ≥ 2, covariates and matched segmental duplications, and we reduced the contact claims to what these controls support.
 We also redid the call of pseudo-homolog regions (PHRs) on a final flank set, and every number in the paper and in this letter comes from it.
 Below we answer each point, quote the referee's comment verbatim, and name the sections and figures we changed.
 We submit a tracked-changes PDF against the submitted version (`submission/paper_tracked_changes.pdf`, made by `submission/make_tracked_changes.sh`), and we will give the final word count of the main text in the covering letter [TODO].
@@ -32,7 +32,7 @@ Figure numbers in our responses refer to the revised manuscript, and the quoted 
 - We tested concerted evolution directly, with versions of the three tests Referee #1 proposed (allelic against paralogous divergence along the chromosome end, duplicon copy trees, and gene conversion), in a new Results section and in Fig. 4a-d.
 - We retracted both pedigree exchange candidates.
   We corrected the assemblies of all four pedigree members with each person's own long and short reads (63,394 changes, release v1.3.2) and repeated the scan, which finds no exchange between non-homologous ends outside the first pseudoautosomal region (PAR1) and the acrocentric short arms.
-- We simulated read placement errors from the matched assemblies, rebuilt Hi-C with uniquely mapped reads, controlled the contact association for seven covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
+- We simulated read placement errors from the matched assemblies, rebuilt Hi-C with reads of MAPQ ≥ 2, controlled the contact association for seven covariates in a partial Mantel test, and compared PHR pairs with matched non-telomeric segmental duplications.
   We now describe sequence-contact concordance as a gradient and not as a property exclusive to PHR sequence.
 - We tested the mouse stages with pair-level inference, clustered standard errors and a permutation null that keeps the arm-pair structure.
   The shared mouse sequence is mostly satellite, so we removed the stage comparison from the paper and state that completing this analysis will require Pore-C contact maps of mouse meiosis.
@@ -329,7 +329,8 @@ After we subtracted the upper bound of the expected errors from each matrix, the
 At 50 and 20 kb it is 0.490 and 0.569 in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi-C, 0.477 and 0.471 in Pore-C, 0.542 and 0.658 in Pore-C with multi-mapping reads kept, and 0.423 and 0.500 in CiFi with multi-mapping reads kept.
 
 *Uniquely mapped reads and monomers.*
-We rebuilt the Hi-C matrices with pairs that have MAPQ ≥ 2 on both reads, which in this Bowtie2 setup keeps uniquely mapped reads, and the arm-level Mantel ρ is 0.492 in HG002 and 0.503 in CHM13 at 50 kb (p < 10^-4).
+We rebuilt the Hi-C matrices with pairs that have MAPQ ≥ 2 on both reads, and the arm-level Mantel ρ is 0.492 in HG002 and 0.503 in CHM13 at 50 kb (p < 10^-4).
+In our simulation of misplaced reads, 0.08% to 1.8% of the reads kept at MAPQ ≥ 2 lie in the PHR of another arm, against 15.6% to 22.2% without the filter.
 For Pore-C and CiFi our main matrices already keep only uniquely mapped monomers (`pairtools parse2` default `--min-mapq 1`), and we rebuilt both with multi-mapping monomers kept as a comparison.
 We restricted reads and monomers by mapping quality.
 
@@ -349,7 +350,7 @@ The simulation code is in the repository: scripts/hic/sim_hic_null.py (Hi-C), sc
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", first two paragraphs rewritten.
 Methods "Hi-C, Pore-C and CiFi pipeline" (multi-mapping treatment per assay, flank control with both statistics).
-New Methods sections "Read-level simulation of placement errors", "Depth calibration and subtraction of expected errors" and "Hi-C with uniquely mapped reads".
+New Methods sections "Read-level simulation of placement errors", "Depth calibration and subtraction of expected errors" and "Hi-C with MAPQ ≥ 2 reads".
 Simulation code paths in Methods.
 
 ### Major point 5
@@ -907,7 +908,7 @@ We did all three of the options the referee lists, and added the covariates.
 *Simulation, unique reads and aggregate interpretation.*
 We simulated reads with no contact between ends and processed them with the same pipelines (Referee #1, major point 4).
 Misplaced Hi-C reads follow the sequence similarity of the two PHRs (ρ = 0.775 over 2,830 pairs), and placement errors explain up to 55.8% of the contacts between PHRs in HG002 Hi-C.
-After we subtract the upper bound of the expected errors, the arm-level Mantel ρ stays significant in every assay (p < 10^-4), and with uniquely mapped Hi-C reads (MAPQ ≥ 2 on both reads) it is 0.492 in HG002 and 0.503 in CHM13 at 50 kb.
+After we subtract the upper bound of the expected errors, the arm-level Mantel ρ stays significant in every assay (p < 10^-4), and with Hi-C pairs of MAPQ ≥ 2 on both reads it is 0.492 in HG002 and 0.503 in CHM13 at 50 kb.
 Pore-C and CiFi keep only uniquely mapped monomers in our main matrices.
 We now interpret contact at a PHR window as an aggregate over its near-identical copies rather than as reads uniquely assigned to a single PHR.
 
@@ -925,7 +926,7 @@ For mouse we use two-way clustered standard errors over both arms and a permutat
 
 **Changes.**
 Results "Subtelomere similarity mirrors physical proximity", rewritten.
-New Methods sections "Contact controls: partial Mantel and matched duplications", "Read-level simulation of placement errors", "Depth calibration and subtraction of expected errors" and "Hi-C with uniquely mapped reads".
+New Methods sections "Contact controls: partial Mantel and matched duplications", "Read-level simulation of placement errors", "Depth calibration and subtraction of expected errors" and "Hi-C with MAPQ ≥ 2 reads".
 
 ### Major point 4
 

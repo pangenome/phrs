@@ -341,7 +341,7 @@ In HG002 Hi-C, the rate at which reads from one PHR were placed on another follo
 The simulated matrices alone gave an arm-level Mantel $\rho$ of 0.746 to 0.811 in Hi-C and 0.660 in Pore-C at 50\,kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity and the flank comparison above does not exclude them.
 Scaled to the depth of each dataset, placement errors explain up to 55.8\% of the contacts between PHRs in HG002 Hi-C, up to 86.1\% in CHM13 Hi-C, 8.6\% to 78.8\% in Pore-C and 3.0\% to 7.5\% in CiFi.
 After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel $\rho$ stayed significant in every assay ($p<10^{-4}$, 10,000 permutations): 0.490 at 50\,kb and 0.569 at 20\,kb in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi-C, 0.477 and 0.471 in Pore-C, 0.542 and 0.658 in Pore-C with multi-mapping reads kept, and 0.423 and 0.500 in CiFi with multi-mapping reads kept.
-Hi-C restricted to uniquely mapped reads (mapping quality, MAPQ, $\geq2$ on both reads) gave $\rho=0.492$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
+Hi-C restricted to pairs with mapping quality (MAPQ) $\geq2$ on both reads gave $\rho=0.492$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
 Restricted to the 50\,kb bins that the simulation marks as uniquely mappable, which keep 4.5\% of the PHR sequence in HG002 and 13.9\% in CHM13, the association remains in HG002 Hi-C ($\rho=0.294$, 117 arm pairs, $p=0.0003$) but not in CHM13 Hi-C (0.082, $p=0.16$) or HG002 Pore-C (0.073, $p=0.33$), and CiFi keeps contacts on too few arms for a test (Methods).
 We attribute to placement errors most of the difference between HG002 Hi-C and HG002 Pore-C before the correction (arm-level Mantel $\rho$ 0.655 against 0.485 over all 820 arm pairs at 50\,kb, the pair set of the corrected values), because our Hi-C matrices keep multi-mapping reads and place each at random among its equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers (Methods).
 After the correction the two assays give 0.490 and 0.477, so the correction removes 92\% of the difference.
@@ -1232,10 +1232,10 @@ The share of the contacts between PHRs that placement errors explain is the sum 
 We subtracted the upper bound from each raw matrix pixel by pixel at the resolution of each statistic (50 and 20\,kb), set negative pixels to zero, balanced the matrix as for the original one and recomputed the arm-level Mantel test.
 As controls, the subtraction applied to a simulated matrix in place of a real one left no contact between ends, and without subtraction the procedure reproduced the original tables exactly.
 
-\subsection*{Hi-C with uniquely mapped reads}
+\subsection*{Hi-C with MAPQ $\geq2$ reads}
 
 From the HiC-Pro valid pairs we kept the pairs with MAPQ $\geq1$ or $\geq2$ on both reads and built the matrices as above.
-In this setup Bowtie2 gives multi-mapping reads MAPQ 0 or 1, so MAPQ $\geq2$ keeps uniquely mapped reads.
+In our simulation of misplaced reads, 0.08\% to 1.8\% of the reads kept at MAPQ $\geq2$ lie in the PHR of another arm, against 15.6\% to 22.2\% without the filter.
 Because the default \texttt{cooler balance} filter masks low-coverage bins, which in CHM13 at MAPQ $\geq2$ removed the bins of 19 of 38 PHR windows, we balanced the CHM13 matrices with \texttt{--mad-max 0}, which kept all 38.
 
 \subsection*{Population differentiation}
@@ -1311,7 +1311,7 @@ reads, and we removed a 10\,kb tail without telomeric repeats beyond the telomer
 of PAN027 (mother). Elsewhere we called variants with Parabricks 4.7.1
 DeepVariant and changed the assembly where the Illumina and Element reads of the cell line both called
 the same homozygous allele and the blood Illumina reads confirmed it, or where HiFi and ONT both called
-it. Where fewer than 90\% of the short-read bases at a site had mapping quality 20 or more, as in duplicated sequence, we accepted a short-read change only when the HiFi or ONT reads supported it, because short reads misplaced between copies can make the copies falsely identical. At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each
+it. Where fewer than 90\% of the short-read bases at a site had mapping quality 20 or more, as in duplicated sequence, we accepted a short-read change only when the HiFi or ONT reads supported it. At repeats where the Element reads showed two lengths and the assembly carried neither, we gave each
 haplotype the length that its other haplotype lacked. In the two children we took repeat lengths at heterozygous sites from the copy inherited
 from a parent. We repeated the calls on the corrected sequence until no correctable site was left. In
 total we made 63,394 changes. We used data of relatives to decide 7,328 of them, all 1--2\,bp repeat

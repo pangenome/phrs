@@ -189,10 +189,11 @@ def run(A):
     mq = f"{NS}rebalance/hg002_mapq2_default.{RES50}.global_test.tsv"; mqc = f"{NS}rebalance/chm13_mapq2_madmax0.{RES50}.global_test.tsv"
     fact("both MAPQ >= 2 tests have p below 1 over the number of permutations", all(float(gt(p)["mantel"]["p_value"]) < 1 / NPS for p in (mq, mqc)), f"{mq}, {mqc}")
     mqp = f"gave ρ={mantel(mq):.3f} in HG002 and {mantel(mqc):.3f} in CHM13 at {kb(RES50)} kb (p<{PBS})."
-    need(P, f"on both reads) {mqp}", f"{mq}, {mqc}"); need(L, f"on both reads, which in this Bowtie2 setup keeps uniquely mapped reads, and the arm-level Mantel ρ is {mantel(mq):.3f} in HG002 and {mantel(mqc):.3f} in CHM13 at {kb(RES50)} kb (p < {PBS}).", f"{mq}, {mqc}")
+    need(P, f"on both reads {mqp}", f"{mq}, {mqc}"); need(L, f"on both reads, and the arm-level Mantel ρ is {mantel(mq):.3f} in HG002 and {mantel(mqc):.3f} in CHM13 at {kb(RES50)} kb (p < {PBS}).", f"{mq}, {mqc}")
     thr = sorted({int(t) for t in re.findall(r"MAPQ >= (\d+) on both reads", A.raw(NC + "mapq_filter_counts.txt"))}); mq2 = thr[-1]
     pr1 = A.grab("scripts/hic/porec_mapq_rerun.sbatch", r"parse2 default --min-mapq (\d+)", int)
-    need(P, f"(mapping quality, MAPQ, \\geq{mq2} on both reads)", NC + "mapq_filter_counts.txt")
+    need(P, f"with mapping quality (MAPQ) \\geq{mq2} on both reads", NC + "mapq_filter_counts.txt")
+    for ph in (f"Hi-C reads with MAPQ ≥ {mq2}, covariates", f"rebuilt Hi-C with reads of MAPQ ≥ {mq2},", f'"Hi-C with MAPQ ≥ {mq2} reads"'): need(L, ph, NC + "mapq_filter_counts.txt")
     need(L, f"`pairtools parse2` default `--min-mapq {pr1}`", "scripts/hic/porec_mapq_rerun.sbatch")  # the paper sentence is in the section of contact_methods
     need(L, f"We rebuilt the Hi-C matrices with pairs that have MAPQ ≥ {mq2} on both reads", NC + "mapq_filter_counts.txt")
     # error profiles of the simulation (letter, major point 4)
