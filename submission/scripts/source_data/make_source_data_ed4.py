@@ -77,7 +77,7 @@ tight = min(r["d_sub"] for r in pairs if r["d_sub"] == r["d_sub"])
 B = [("allelic", base, 1.0), ("paralog all (record)", med(inter_rec), med(inter_rec) / base),
      ("paralog in-community (pair)", med([(r["d_median_record"], r["aligned_bp"]) for r in intra]), None),
      ("paralog out-of-community (pair)", med([(r["d_median_record"], r["aligned_bp"]) for r in inter]), None),
-     ("tightest pair", tight, tight / base), ("ancient dup families (reference band 100-1000x)", None, 100.0)]
+     ("tightest pair", tight, tight / base)]
 B = [(l, m, f if f is not None else m / base) for l, m, f in B]
 sheet("ED4b", ["bar", "median substitution divergence (fraction)", "fold over allelic median"], B)
 # c: per-community cohesion, all different-arm pairs

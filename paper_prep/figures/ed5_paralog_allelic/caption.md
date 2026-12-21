@@ -7,8 +7,7 @@ chromosome*, orange, median 0.83%); and copies on different chromosomes (*paralo
 chromosome*, grey, median 0.89%). The two paralogous classes are indistinguishable from each other and
 both lie 5.9-fold above the allelic class.
 
-**b**, Each class median expressed as a fold-change over the allelic median, with the range occupied by
-ancient duplicated gene families (100–1,000-fold) shown for scale. The in-community and
+**b**, Each class median expressed as a fold-change over the allelic median. The in-community and
 out-of-community bars are medians over arm pairs rather than over alignment records.
 
 **c**, For each Leiden community, the median divergence between its member arms divided by the median

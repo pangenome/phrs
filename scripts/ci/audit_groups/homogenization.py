@@ -123,8 +123,6 @@ def run(A):
         for e1, e2 in ((p["arm_a"], p["arm_b"]), (p["arm_b"], p["arm_a"])):
             if e1 not in best or float(p["d_median_record"]) < best[e1]: best[e1] = float(p["d_median_record"])
     need(P, f"For each of {len(best)} chromosome ends", HET); need(P, f"Solid line, per-end median ({pct(st.median(best.values()))})", HET); need(P, f"Dotted line, allelic median ({pct(al_h)})", HET)
-    lo, hi = A.grab(ED4, r"axhspan\((\d+), \d+,", int), A.grab(ED4, r"axhspan\(\d+, (\d+),", int)
-    need(P, f"with the full {lo}-{hi:,}-fold range as a grey band", ED4)
     allends = {f"chr{c}_{x}" for c in list(range(1, 23)) + ["X", "Y"] for x in "pq"}; nophr = sorted(allends - set(comm), key=chnum); left = sorted(allends - set(best), key=chnum)
     fact("2p, 5p and 8q are not among the signal-bearing arms of the 754-seed partition", {"chr2_p", "chr5_p", "chr8_q"} <= set(nophr), HET)
     fact("the ends left out of the plotted ends of ED4d (no partner on another chromosome) are 3p, 11q, 14q and 18q, as its legend says", left == ["chr3_p", "chr11_q", "chr14_q", "chr18_q"] and "(3p, 11q, 14q and 18q have no such partner)" in A.plain(A.PAPER), HET)

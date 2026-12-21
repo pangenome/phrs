@@ -11,7 +11,7 @@ histograms) plus the k=15 community assignments, and draws the panels:
   A  ECDF of substitution divergence by class, log x: allelic / paralog in-community /
      paralog out-of-community. Medians marked; fold-change vs allelic annotated.
   B  Fold-change of each class median against the allelic baseline (the "many X over
-     allelic" statement), with the ancient-duplication reference band (100-1000x).
+     allelic" statement).
   C  Per-community cohesion: median intra-community divergence divided by the same arms'
      out-of-community divergence, ordered, with pair counts.
   D  For each chromosome end, sorted, the divergence of its closest partner on a different chromosome.
@@ -146,28 +146,25 @@ def main():
     # ---- B: fold-change bars
     ax = cv.ax(XB, Y1, F, H1); cv.letter("b", XB - 30, Y1 - 9)
     labs = ["allelic", "paralog\nall\n(record)", "paralog\nin com-\nmunity\n(pair)", "paralog\nout of\ncom-\nmunity\n(pair)",
-            "tightest\npair", "ancient\ndup\nfamilies"]   # 5 pt, hyphenated: six labels share 130 pt
+            "tightest\npair"]   # 5 pt, hyphenated: five labels share 130 pt
     # record-level medians (exact) for allelic/all-paralog; pair-level medians for the
     # community split (labelled as such), which the aggregator does not accumulate per record
     vals = [1.0,
             median_of(inter_pt_rec) / base,
             median_of(intra_pt) / base,
             median_of(inter_pt) / base,
-            min(r["d_sub"] for r in pairs if r["d_sub"] == r["d_sub"]) / base,
-            100.0]
-    cols = [C_ALLELE, C_IN, C_IN, C_IN, "#2a9d8f", "#cccccc"]  # orange = paralog on a different chromosome, as panel a
+            min(r["d_sub"] for r in pairs if r["d_sub"] == r["d_sub"]) / base]
+    cols = [C_ALLELE, C_IN, C_IN, C_IN, "#2a9d8f"]  # orange = paralog on a different chromosome, as panel a
     bars = ax.bar(range(len(vals)), vals, color=cols, edgecolor="white")
-    bars[-1].set_hatch("///")
     ax.set_yscale("log")
     plain(ax.yaxis)
     ax.set_xticks(range(len(vals)))
     ax.set_xticklabels(labs, linespacing=1.0, fontsize=FS.SMALL)
-    ax.set_xlim(-0.6, 5.75)
+    ax.set_xlim(-0.6, 4.6)
     ax.set_ylabel("fold over\nallelic median", linespacing=1.0)  # two lines: one is longer than the 62 pt frame
     for i, v in enumerate(vals):
-        ax.text(i if v < 100 else 5.65, v * 1.12, f"{v:.1f}x" if v < 100 else "100-1000x", ha="center" if v < 100 else "right")  # band label inside the frame
-    ax.axhspan(100, 1000, color="#cccccc", alpha=0.35, zorder=0)
-    ax.set_ylim(0.3, 2500)
+        ax.text(i, v * 1.12, f"{v:.1f}x", ha="center")
+    ax.set_ylim(0.3, 20)
 
     # ---- C: per-community cohesion
     XC = 74.0                                   # c frame left: room for its row labels
