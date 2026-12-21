@@ -75,6 +75,20 @@ def run(A):
     A.exempt(P, "an older 3.6 kb repeat immediately adjacent to the tract", cited)
     A.exempt(P, "from 62.5% at 1p to 37.5% at 3p against a genome-wide 41.6%", cited)
 
+    # ---- Results and Methods: the 29 bp repeat unit of the TERRA promoter in the first 2 kb
+    PU = D + "terra_promoter_unit.tsv.xz"; UPY = C + "terra_promoter/unit29.py"; pu = A.tsv(PU)
+    ulen = len(A.grab(UPY, r'^U = "([ACGT]+)"')); mism = A.grab(C + "terra_promoter/make_table.py", r"^D = (\d+)", int)
+    fact("the promoter-unit table has one row per window of the final list", sorted(r["window"] for r in pu) == sorted(keep), PU)
+    withi = [r for r in pu if r["island_0_2kb"] == "1"]; hit = [r for r in withi if int(r["units_2kb"]) > 0]
+    fact("the island calls of the promoter-unit table equal those of the summary on arms other than chrY", sum(not re.search(r"_chrY_[pq]arm$", r["window"]) for r in withi) == sum(v[1] for v in isl.values()), PU + " + " + SUM)
+    A.need(G, P, f"{len(hit):,} of the {len(withi):,} flanks with a CpG island ({q(100 * len(hit) / len(withi), 1)}%) carry the {ulen} bp repeat of the TERRA promoter within the same {w} kb", PU)
+    NOPROM = {"chr8_q", "chr13_p", "chr14_p", "chr17_p", "chr21_p", "chr22_p", "chrX_p"}  # CHM13 ends without a TERRA promoter in Santagostino et al. 2025 (page 99)
+    chm = {re.search(r"_(chr\w+_[pq])arm$", r["window"]).group(1): int(r["units_2kb"]) for r in pu if r["window"].startswith("CHM13#0#")}; prom = [a_ for a_ in chm if a_ not in NOPROM]
+    fact("no CHM13 end without a reported promoter has the unit, and the shuffled unit has no match in any flank", NOPROM <= set(chm) and not any(chm[a_] for a_ in NOPROM) and not any(int(r["shuffled_units_2kb"]) for r in pu), PU)
+    A.need(G, P, f"non-overlapping matches of the {ulen} bp repeat unit of the Xq TERRA promoter (T2T-CHM13v2.0 chrX:{A.lit('154255311-154256622', cited)}", UPY)
+    A.need(G, P, f"with at most {mism} mismatches on either strand. In CHM13 this finds the repeat at {sum(chm[a_] > 0 for a_ in prom)} of the {len(prom)} ends with a reported TERRA promoter and at none of the {WORD[len(NOPROM)]} without", PU)
+    A.need(G, P, f"a shuffled unit has no match in the first {w} kb of any flank", PU)
+
     # ---- Results: genes annotated at the tip
     tss = [(r["arm"], r["gene"], int(r["tss_distance_bp"])) for r in A.tsv(TSS)]
     e2, e5 = {x[0] for x in tss if x[2] <= 1000 * T2}, {x[0] for x in tss if x[2] <= 1000 * T5}; ddx = [x for x in tss if x[1].startswith("DDX11L")]; inside = [x for x in tss if x[2] <= 1000 * T1]
