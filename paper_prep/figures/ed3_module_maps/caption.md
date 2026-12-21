@@ -7,7 +7,7 @@ Leiden community (C1-C15), and every block carries the label of its partner arm.
 46 arm ends receive enough inter-arm alignment to be tiled; the most frequent top partners are
 the acrocentric p-arms (chr14p, chr22p).
 
-**What the panel shows about architecture.** The shared modules are reassorted in order but
+**What the panel shows about architecture.** The shared modules vary in order but are
 consistent in orientation. Across 757 arm pairs and 9.5 Gbp of inter-arm alignment, 98.6% of
 matched base pairs lie in the same orientation relative to the telomere (P-P 97.8%, Q-Q 100.0%,
 P-Q 98.4%, with homolog-versus-homolog pairs excluded); the per-pair median is 100% and only
