@@ -42,6 +42,20 @@ def run(A):
     need(P, f"all-against-all alignment of the {nw} telomere-anchored windows", HET); need(L, f"all-against-all alignment of the {nw} telomere-anchored windows", HET)
     need(P, f"Paralogous copies are {W[round(pa / al)]} times more divergent overall (median {pct(pa)} against {pct(al)}", HET)
     need(L, f"Paralogous copies are {pct(pa)} divergent against {pct(al)} for allelic copies (medians)", HET)
+    # ---- false calls of the 2 kb bin scan on the no-exchange simulations (scripts/conversion/sim_scan_summary.sh)
+    SS, SD = D + "sim_scan_summary.tsv", D + "sim_scan_divergence.tsv"; ss = A.tsv(SS); sdv = [r for r in A.tsv(SD) if r["scenario"] == "uniform"]
+    tot = defaultdict(lambda: [0, 0]); reps = defaultdict(set)
+    for r in ss: k = (r["scenario"], r["paralog_target"]); tot[k][0] += int(r["converted_with_paralog_arm"]); tot[k][1] += int(r["scored_with_paralog_arm"]); reps[k].add(r["seed"])
+    real = tot[("data", "NA")]; nul = [v for k, v in tot.items() if k[0] == "uniform"]; nrep = {len(v) for k, v in reps.items() if k[0] == "uniform"}
+    fact("each no-exchange setting has the same number of replicates", len(nrep) == 1, SS); nrep = nrep.pop()
+    npair = {len({r["pair"] for r in sdv if (r["paralog_target"], r["seed"]) == k}) for k in {(r["paralog_target"], r["seed"]) for r in sdv}}
+    fact("every simulated replicate logs the same number of pairs of arms", len(npair) == 1, SD); npair = npair.pop()
+    fact("the scan script of the simulations is the script of the final scan (md5 in sim_scan_scripts.md5 equals the simscan log)", "7f38eefc264805c4df4ad160cd051f58" in A.raw(D + "sim_scan_scripts.md5"), D + "sim_scan_scripts.md5")
+    need(P, f"In simulated ends with no exchange, the scan calls {pct(min(c / s for c, s in nul))} to {pct(max(c / s for c, s in nul))} of the bins that have a paralogous arm converted, against {pct(real[0] / real[1])} in the data", SS)
+    al_, pa_ = [r["allelic_pct"] for r in sdv], [r["paralogous_pct"] for r in sdv]; al_, pa_ = sorted(al_, key=float), sorted(pa_, key=float); al_, pa_ = [al_[0], al_[-1]], [pa_[0], pa_[-1]]
+    from decimal import Decimal, ROUND_HALF_UP; h2 = lambda x: str(Decimal(x).quantize(Decimal("0.01"), ROUND_HALF_UP))  # logged with three decimals, rounded half up
+    nhap = A.grab("scripts/conversion/sim_scan_array.sbatch", r"; PAIRS=\d+; N=(\d+)$", int); fact("the simulation job uses as many pairs of arms as the logs", A.grab("scripts/conversion/sim_scan_array.sbatch", r"; PAIRS=(\d+); N=\d+$", int) == npair, "scripts/conversion/sim_scan_array.sbatch")
+    need(P, f"({nrep} replicates of {npair} pairs of arms with {nhap} haplotypes each, uniform mutation rate, allelic divergence {h2(al_[0])} to {h2(al_[1])}% and paralogous divergence {h2(pa_[0])} to {h2(pa_[1])}%)", SD + " + scripts/conversion/sim_scan_array.sbatch")
     need(P, f"homologous copies of an arm (allelic, median {pct(al)}) and copies on different chromosomes (paralogous, median {pct(pa)})", HET)
     need(P, f"for homologous copies of the same arm (allelic, median {pct(al_h)}), copies on the other arm of the same chromosome ({pct(intra_h)}) and copies on different chromosomes ({pct(pa_h)})", HET)
     mn = A.grab("scripts/ci/hprc_heterolog_divergence.py", r"if mx < (\d{4}):", int) / 1000

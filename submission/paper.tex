@@ -425,7 +425,7 @@ donor arm. In each individual all 23 HiFi reads across the segment carry it,
 ONT reads show the same pattern, and in both families the 1000 Genomes
 reads of the mother carry sequence specific to the segment and those of the father do not (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 36,637
 tracts, at 1,681 distinct positions, in which a haplotype is closer to another end than to its own
-arm, and 97\% of them are shared between individuals. They cover 12.2\% of the scored sequence in the acrocentric short arms, 6.9\% in C3, 5.2\% in C8
+arm, and 97\% of them are shared between individuals. In simulated ends with no exchange, the scan calls 0.04\% to 0.12\% of the bins that have a paralogous arm converted, against 10.05\% in the data. They cover 12.2\% of the scored sequence in the acrocentric short arms, 6.9\% in C3, 5.2\% in C8
 and 3.4\% in C11, and 0.07\% in C2, whose TUBB8 copies keep to their own ends. In 23 of the 30 tracts we sampled, at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5\% of tracts
 avoid regions flagged by assembly quality control. Conversion is visible only where the converted
 segment differs from the sequence it replaced, so exchange between near-identical copies escapes
@@ -967,7 +967,7 @@ divergence to the copies of some other arm, with at least 20 copies, is lower th
 divergence by at least 0.25\%. The scan follows the principle that sites at which a copy carries the
 allele of another locus rather than its own, clustered along the sequence, mark converted tracts
 \cite{Harpak2017}, but compares each haplotype with the other haplotypes of its own arm and of every
-other arm instead of with orthologs in other species. Runs of converted bins form tracts, and we kept tracts flanked on both
+other arm instead of with orthologs in other species. To measure false calls, we ran the scan on ends simulated as above without exchange (10 replicates of 10 pairs of arms with 40 haplotypes each, uniform mutation rate, allelic divergence 0.11 to 0.21\% and paralogous divergence 0.41 to 0.95\%) and aligned as the real data. Runs of converted bins form tracts, and we kept tracts flanked on both
 sides by bins that match the window's own arm. Tracts at overlapping distance from the telomere with
 the same donor arm in different individuals were merged into positions and counted as shared. We
 compared tracts with HMM-Flagger v1.2.1 calls of the HPRC release and inspected HiFi reads at 20
