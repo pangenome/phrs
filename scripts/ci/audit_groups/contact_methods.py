@@ -56,7 +56,7 @@ def run(A):
     A.fact(G, "HG002 and CHM13 HiC-Pro configurations have the same MIN_MAPQ and RM_MULTI", (mq, rm) == (cfg("CHM13", "MIN_MAPQ"), cfg("CHM13", "RM_MULTI")), D + "hicpro/*/config-hicpro.txt")
     A.fact(G, "Bowtie2 ran in local mode (--local in BOWTIE2_GLOBAL_OPTIONS) in both HiC-Pro configurations", all(g(D + f"hicpro/{x}/config-hicpro.txt", r"^BOWTIE2_GLOBAL_OPTIONS = .*(--local) ") == "--local" for x in ("HG002", "CHM13")), D + "hicpro/*/config-hicpro.txt")
     A.need(G, P, f"(HiC-Pro \\textttMIN\\_MAPQ {mq}, \\textttRM\\_MULTI {rm}, Bowtie2 local mode)", D + "hicpro/HG002/config-hicpro.txt")
-    pr = "scripts/hic/porec_mapq_rerun.sbatch"; mq1 = g(pr, r"parse2 default --min-mapq (\d+)\)", int); mq0 = g(pr, r'MQ_0="--min-mapq (\d+)"', int)
+    pr = "scripts/hic/porec_mapq_rerun.sbatch"; mq1 = g(pr, r"parse2 default --min-mapq (\d+)\)", int); mq0 = g(pr, r'MQS="\d+ (\d+)"', int)
     cmp_ = SC + "rerun_cifi.compare.txt"; cmpp = SN + "rerun_porec.compare.txt"
     A.fact(G, "the CiFi and Pore-C reruns with the parse2 default (--min-mapq 1) reproduce the paper's matrices pixel by pixel", g(cmp_, r"differing pixels (\d+);", int) == 0 == g(cmpp, r"differing pixels (\d+);", int), cmp_ + " + " + cmpp)
     A.need(G, P, f"(its default \\texttt-min-mapq {mq1}), and we also rebuilt both with multi-mapping monomers kept (\\texttt-min-mapq {mq0})", pr)

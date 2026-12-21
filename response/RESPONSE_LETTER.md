@@ -96,7 +96,7 @@ We built neighbour-joining trees of the copies of 24 gene families that have cop
 As a control, the same procedure on the adjacent 100 kb of unique sequence finds one copy per haplotype in each of the 124 family and arm combinations we could test (27 arms), and no copy on another arm except between the X and Y short arms of four pseudoautosomal families, whose flank is itself pseudoautosomal.
 Where exchange is known to occur, in the acrocentric short arms and in all seven pseudoautosomal families, copies from different arms interleave, so the test detects exchange where it is known.
 For the families the referee named, the D4Z4 copies interleave across ends, the TUBB8 copies form one clade per end, and in SEPTIN14 and OR4F only some ends form their own clade.
-Copies of each end also form their own clade in FAM87 and FRG2, and in IL9R and WASIR2 apart from their pseudoautosomal copies, which is the pattern of an old duplication without later exchange.
+Copies of each end also form their own clade in FAM87 and FRG2, and in IL9R and WASIR2 apart from their pseudoautosomal copies.
 No end forms its own clade in D4Z4, CIC, FAM138, OR4G, AGGF1, CLUH and WASHC1.
 A tree cannot date an exchange, but interleaved copies show that some copies at different ends share a more recent ancestor than copies at the same end.
 
