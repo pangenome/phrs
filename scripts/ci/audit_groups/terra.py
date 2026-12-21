@@ -88,6 +88,12 @@ def run(A):
     A.need(G, P, f"non-overlapping matches of the {ulen} bp repeat unit of the Xq TERRA promoter (T2T-CHM13v2.0 chrX:{A.lit('154255311-154256622', cited)}", UPY)
     A.need(G, P, f"with at most {mism} mismatches on either strand. In CHM13 this finds the repeat at {sum(chm[a_] > 0 for a_ in prom)} of the {len(prom)} ends with a reported TERRA promoter and at none of the {WORD[len(NOPROM)]} without", PU)
     A.need(G, P, f"a shuffled unit has no match in the first {w} kb of any flank", PU)
+    TPY = C + "terra_promoter/tandem29.py"; gap = A.grab(TPY, r"if h - prev <= K \+ (\d+):", int); MINF = int(A.lit("10", EX[4]))  # arms with fewer flanks are not compared
+    run = sorted(int(r["longest_tandem_run"]) for r in hit); at = lambda f_: run[int(f_ * len(run))]; perarm = {}
+    for r in hit: perarm.setdefault(re.search(r"_(chr\w+_[pq])arm$", r["window"]).group(1), []).append(r["longest_tandem_run"])
+    big = [v for v in perarm.values() if len(v) >= MINF]; fact("the array length varies on every arm with at least 10 flanks that carry the repeat", all(len(set(v)) > 1 for v in big), PU)
+    A.need(G, P, f"a tandem array of {q(st.median(run), 0)} units in the median flank (5th to 95th percentile {at(.05)} to {at(.95)}), and the array length varies between flanks of the same arm on all {len(big)} arms with at least {MINF} such flanks", PU)
+    A.need(G, P, f"the largest number of consecutive matches that start at most {ulen + gap} bp apart", TPY)
 
     # ---- Results: genes annotated at the tip
     tss = [(r["arm"], r["gene"], int(r["tss_distance_bp"])) for r in A.tsv(TSS)]
