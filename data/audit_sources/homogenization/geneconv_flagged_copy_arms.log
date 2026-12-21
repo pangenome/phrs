@@ -1,0 +1,8 @@
+[2026-12-21 08:46:46 CET] inputs: data/audit_sources/homogenization/ACRO_P_REPEAT_f8192_units.fa.xz (2040 copies, 2000 columns, per arm {'14p': 559, '15p': 393, '22p': 608, '13p': 189, '21p': 291}), data/audit_sources/homogenization/geneconv_acro_fragments.tsv, out data/audit_sources/homogenization/geneconv_flagged_copy_arms.tsv
+[2026-12-21 08:46:46 CET] 21p_HG00253_1_u139 fragment: 1991 copies compared on 5 arms
+[2026-12-21 08:46:47 CET] 21p_HG00253_1_u139 rest: 1874 copies compared on 5 arms
+[2026-12-21 08:46:47 CET] 14p_HG00609_1_u268 fragment: 1995 copies compared on 5 arms
+[2026-12-21 08:46:48 CET] 14p_HG00609_1_u268 rest: 1871 copies compared on 5 arms
+[2026-12-21 08:46:49 CET] 14p_HG02165_2_u858 fragment: 1874 copies compared on 5 arms
+[2026-12-21 08:46:49 CET] 14p_HG02165_2_u858 rest: 1991 copies compared on 5 arms
+[2026-12-21 08:46:49 CET] done

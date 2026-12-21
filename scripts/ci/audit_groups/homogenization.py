@@ -241,6 +241,17 @@ def run(A):
 
     nof = lambda n: "none" if n == 0 else W[n]
     need(P, f"detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(P, f"and {nof(nE['OR4F'])} in OR4F", D + "gc_*")
+    # copies that GENECONV flags in D4Z4 and in the acrocentric short-arm repeat: read support and arms of the fragment
+    rcp = {g_[0]: [c.split(":")[0] for c in g_[7].split(",") if c] for g_ in gs}; d4, ac = rcp["D4Z4_DUX4L_f8192_units"], rcp["ACRO_P_REPEAT_f8192_units"]
+    RS = A.tsv(D + "geneconv_copy_read_support.tsv"); rs_ = lambda fam, role, tech: [r for r in RS if r["family"] == fam and (r["role"] == "flagged") == (role == "flagged") and r["technology"] == tech]
+    fact("the read-support table holds the copies GENECONV flags in D4Z4 and in the acrocentric repeat", sorted(r["copy"] for r in rs_("D4Z4", "flagged", "ont")) == sorted(d4) and sorted(r["copy"] for r in rs_("ACRO_P_REPEAT", "flagged", "ont")) == sorted(ac), D + "geneconv_copy_read_support.tsv + " + D + "geneconv.summary.txt")
+    fact("the flagged D4Z4 copies are on one arm", {c.split("_")[0] for c in d4} == {"4q"}, D + "geneconv.summary.txt")
+    fact("no HiFi read spans a flagged D4Z4 copy", all(r["spanning_reads"] == "0" for r in rs_("D4Z4", "flagged", "hifi")), D + "geneconv_copy_read_support.tsv")
+    pct = lambda rr: [100 * int(r["discordant_columns"]) / int(r["columns"]) for r in rr]; of, oc = pct(rs_("D4Z4", "flagged", "ont")), pct(rs_("D4Z4", "control", "ont"))
+    need(P, f"In D4Z4, GENECONV flags {W[len(d4)]} copies on 4q. No HiFi read spans any of them, and the ONT reads disagree with the assembly at {min(of):.1f} to {max(of):.1f}% of their positions (median {st.median(oc):.1f}% in {W[len(oc)]} neighbouring copies)", D + "geneconv_copy_read_support.tsv + " + D + "geneconv.summary.txt")
+    FA_ = A.tsv(D + "geneconv_flagged_copy_arms.tsv"); own = {r["copy"]: int(r["identical_other_haplotypes"]) for r in FA_ if r["part"] == "fragment" and r["arm"] == r["own_arm"]}
+    fact("every flagged acrocentric copy has copies identical over its fragment on its own arm, in other haplotypes, and HiFi reads span it without a discordant column", sorted(own) == sorted(ac) and all(v > 0 for v in own.values()) and all(int(r["spanning_reads_mapq20"]) > 0 and r["discordant_columns"] == "0" for r in rs_("ACRO_P_REPEAT", "flagged", "hifi")), D + "geneconv_flagged_copy_arms.tsv + " + D + "geneconv_copy_read_support.tsv")
+    need(P, f"GENECONV also flags {W[len(ac)]} copies of the acrocentric short-arm repeat, but copies identical over the flagged fragment lie on the copy's own arm", D + "geneconv_flagged_copy_arms.tsv + " + D + "geneconv.summary.txt")
     need(L, f"GENECONV detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(L, f"and {nof(nE['OR4F'])} in OR4F.", D + "gc_*")
     k = A.grab("scripts/conversion/junction_kmers.py", r'add_argument\("--k", type=int, default=(\d+)\)', int); need(P, f"canonical {k}-mers specific to the converted segment", "scripts/conversion/junction_kmers.py")
     A.exempt(P, "1000 Genomes", E[1]); A.exempt(L, "1000 Genomes", E[1])
@@ -266,12 +277,15 @@ def run(A):
     # HiFi read support of sampled tracts and events (paper_prep/_brainstorming/final33_hifi, seed 20261124 on the final tracts)
     HS = "paper_prep/_brainstorming/final33_hifi/"; sc = A.raw(HS + "score.txt"); gs = re.findall(r"== (bins|sites)/(singleton|shared): (\d+) of (\d+) with 0 discordant", sc)
     nb = {(m, s): (int(k), int(n)) for m, s, k, n in gs}; kb_, nb_ = sum(v[0] for (m, s), v in nb.items() if m == "bins"), sum(v[1] for (m, s), v in nb.items() if m == "bins"); fact("all sampled tracts have no discordant read column", kb_ == nb_, HS + "score.txt")
+    MINR = A.grab("scripts/conversion/read_support_region.py", r"if len\(bases\) >= (\d+) and", int); MQ = A.grab("scripts/conversion/read_support_region.py", r'"--min-mapq", type=int, default=(\d+)', int)
+    sdep = {(m.group(1), m.group(2), int(m.group(3))): (int(m.group(4)), int(m.group(5))) for m in re.finditer(r"(bins|sites)/(singleton|shared) (\d+)\.tsv disc=(\d+) depth=(\d+)", sc)}
+    bcov = sum(d >= MINR and x == 0 for (m, s_, i), (x, d) in sdep.items() if m == "bins")
     tidx = {}
     for r in tr:
         m_ = re.match(r"^(.+):(\d+)-\d+_chr\w+$", r["target"]); tidx[(m_.group(1), r["arm"], int(r["start"]) + int(m_.group(2)) - 1, int(r["end"]) + int(m_.group(2)) - 1)] = int(r["n_other_individuals"])
     bs = {k_: [tidx.get((x[5], x[3], int(x[6]), int(x[7]))) for x in (l.split("\t") for l in A.raw(HS + f"sample.bins_{k_}.tsv").splitlines())] for k_ in ("singleton", "shared")}
     fact("the sampled tracts are tracts of the final scan, the one-individual ones without and the shared ones with another individual", all(v is not None for x in bs.values() for v in x) and all(v == 0 for v in bs["singleton"]) and all(v > 0 for v in bs["shared"]), HS + "sample.bins_*.tsv")
-    need(P, f"All {nb_} tracts we sampled are supported by HiFi reads, and {100 - fl * 100:.1f}% of tracts avoid regions flagged by assembly quality control", HS + "score.txt + " + D + "all.flagger.tsv")
+    need(P, f"In {bcov} of the {nb_} tracts we sampled, at least {W[MINR]} HiFi reads with mapping quality of at least {MQ} cover the tract and at no position do they disagree with the assembly, and {100 - fl * 100:.1f}% of tracts avoid regions flagged by assembly quality control", HS + "score.txt + " + D + "all.flagger.tsv")
     need(P, f"inspected HiFi reads at {nb[('bins', 'singleton')][1]} tracts found in one individual and {nb[('bins', 'shared')][1]} shared tracts", HS + "score.txt")
     # site-level scan (null.log, sites.sig.flagger_events.tsv, sites.sig.flagger.tsv)
     nl = D + "null.log"; runs, sig = A.grab(nl, r"runs (\d+), significant \(E_ge", int), A.grab(nl, r"significant \(E_ge <= [\d.]+ in their pair\) (\d+);", int)
@@ -358,12 +372,13 @@ def run(A):
     samp = [(kind, i + 1, win0.get((x[5], x[3], int(x[6]), int(x[7])))) for kind, rows_ in ss.items() for i, x in enumerate(rows_)]
     fact("each of the sampled events matches exactly one event of the table", all(c and len(c) == 1 for _, _, c in samp), HS + "sample.sites_*.tsv")
     clean_s = [(k_, i) for k_, i, c in samp if c[0] == "clean"]; flag_s = [(k_, i) for k_, i, c in samp if c[0] != "clean"]
-    fact("no discordant read column inside any sampled event outside Flagger calls", all(scores[x] == 0 for x in clean_s), HS + "score.txt")
+    ccov = [x for x in clean_s if sdep[("sites",) + x][1] >= MINR]; cok = [x for x in ccov if scores[x] == 0]; cbad = [scores[x] for x in ccov if scores[x] > 0]
+    fact("one covered event outside Flagger calls has discordant columns", len(cbad) == len(ccov) - len(cok) == 1, HS + "score.txt")
     dis = [scores[x] for x in flag_s if scores[x] > 0]; fact("one of the two events inside Flagger calls has discordant columns", len(dis) == 1 and len(flag_s) == 2, HS + "score.txt")
-    need(L, f"In a random sample of {len(samp)} significant events drawn before the Flagger filter ({len(ss['singleton'])} in one individual and {len(ss['shared'])} shared), HiFi reads support all {len(clean_s)} events outside Flagger calls, with no read column inside any of them disagreeing with the assembly",
+    need(L, f"In a random sample of {len(samp)} significant events drawn before the Flagger filter ({len(ss['singleton'])} in one individual and {len(ss['shared'])} shared), at least {W[MINR]} HiFi reads with mapping quality of at least {MQ} cover {len(ccov)} of the {len(clean_s)} events outside Flagger calls, and in {len(cok)} of them no position disagrees with the assembly ({cbad[0]} positions in the other)",
          HS + "score.txt + " + D + "sites.sig.flagger_events.tsv.xz")
     need(L, f"Of the {W[len(flag_s)]} events inside Flagger calls, one has {dis[0]} disagreeing columns and no read spanning it, and the Flagger filter removes both", HS + "score.txt")
-    need(L, f"HiFi reads support all {nb_} tracts we sampled ({nb[('bins', 'singleton')][1]} in one individual and {nb[('bins', 'shared')][1]} shared, final PHR set), and {100 - fl * 100:.1f}% of tracts avoid regions that assembly quality control flags", HS + "score.txt + " + D + "all.flagger.tsv")
+    need(L, f"In {bcov} of the {nb_} tracts we sampled ({nb[('bins', 'singleton')][1]} in one individual and {nb[('bins', 'shared')][1]} shared, final PHR set), at least {W[MINR]} HiFi reads with mapping quality of at least {MQ} cover the tract and at no position do they disagree with the assembly, and {100 - fl * 100:.1f}% of tracts avoid regions that assembly quality control flags", HS + "score.txt + " + D + "all.flagger.tsv")
     # planted tracts
     PL = "scripts/conversion/plant_eval2.tsv"; pl = [r for r in A.tsv(PL) if r["scan"] == "sites"]
     need(L, f"the base-level scan found {sum(int(r['found']) for r in pl)} of {len(pl)}", PL)

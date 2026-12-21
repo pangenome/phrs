@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--pad", type=int, default=3000)
     ap.add_argument("--flank", type=int, default=10000)
     ap.add_argument("--min-mapq", type=int, default=20)
+    ap.add_argument("--min-frac", type=float, default=0.2, help="a column is discordant when more than this share of >= 3 read bases differs from the assembly")
     a = ap.parse_args()
     fa = pysam.FastaFile(a.fasta)
     off = 0
@@ -37,7 +38,7 @@ def main():
         off = int(name.rsplit(":", 1)[1].split("-")[0]) - 1
     seq = fa.fetch(name)
     s0, e0 = a.start - a.pad, a.end + a.pad
-    log(f"interval {a.contig}:{a.start}-{a.end}, span test {s0}-{e0}, flanks {a.flank} bp, MAPQ >= {a.min_mapq}")
+    log(f"interval {a.contig}:{a.start}-{a.end}, span test {s0}-{e0}, flanks {a.flank} bp, MAPQ >= {a.min_mapq}, discordant above {a.min_frac}")
     for path in a.bam:
         bam = pysam.AlignmentFile(path)
         span = []
@@ -63,15 +64,22 @@ def main():
               + ",".join(str(s[3]) for s in sorted(q, key=lambda s: s[3])))
         for lab, lo, hi in (("left", a.start - a.flank, a.start), ("interval", a.start, a.end),
                             ("right", a.end, a.end + a.flank)):
-            dep, bad, n = [], 0, 0
+            dep, bad, n, qs = [], 0, 0, {}
             for col in bam.pileup(a.contig, max(0, lo), hi, truncate=True, min_mapping_quality=a.min_mapq,
                                   min_base_quality=0, stepper="nofilter"):
-                bases = [p.alignment.query_sequence[p.query_position] for p in col.pileups
-                         if not p.is_del and not p.is_refskip and p.query_position is not None]
+                bases = []
+                pl = [p for p in col.pileups if p.alignment.mapping_quality >= a.min_mapq]  # pysam ignores min_mapping_quality with stepper nofilter
+                for p in pl:
+                    if p.is_del or p.is_refskip or p.query_position is None:
+                        continue
+                    k = (p.alignment.query_name, p.alignment.flag, p.alignment.reference_start)
+                    if k not in qs:  # query_sequence is rebuilt at every access
+                        qs[k] = p.alignment.query_sequence
+                    bases.append(qs[k][p.query_position])
                 n += 1
-                dep.append(len(col.pileups))
+                dep.append(len(pl))
                 ref = seq[col.reference_pos - off].upper()
-                if len(bases) >= 3 and sum(b != ref for b in bases) / len(bases) > 0.2:
+                if len(bases) >= 3 and sum(b != ref for b in bases) / len(bases) > a.min_frac:
                     bad += 1
             dep.sort()
             print(f"{path}\tpileup_{lab}\t{lo}-{hi}\tmedian_depth\t{dep[len(dep) // 2] if dep else 0}\t"

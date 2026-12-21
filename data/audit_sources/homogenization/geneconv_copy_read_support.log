@@ -1,0 +1,137 @@
+[2026-12-20 21:30:01 CET] start: copies /tmp/claude-1000/s/774553570830/scratchpad/gc_reads/copies.tsv, windows /tmp/claude-1000/s/774553570830/scratchpad/gc_reads/windows.fa, out /tmp/claude-1000/s/774553570830/scratchpad/gc_reads/out3, work /tmp/tmp.t8jcXH1uhM
+[2026-12-20 21:30:02 CET] D4Z4 flagged 4q_HG03041_1_u3130 hifi HG03041#1#CM088713.1:192814889-192818193 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03041/hprc_r2/assembly_qc/read_alignments/hifi/HG03041.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:30:09 CET] 54 alignments fetched
+[2026-12-20 21:30:10] interval HG03041#1#CM088713.1:192814889-192818193, span test 192813889-192819193, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:30:11 CET] D4Z4 flagged 4q_HG03041_1_u3130 ont HG03041#1#CM088713.1:192814889-192818193 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03041/hprc_r2/assembly_qc/read_alignments/ont/HG03041.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:30:21 CET] 72 alignments fetched
+[2026-12-20 21:30:21] interval HG03041#1#CM088713.1:192814889-192818193, span test 192813889-192819193, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:30:40 CET] D4Z4 before 4q_HG03041_1_u3129 hifi HG03041#1#CM088713.1:192808269-192811577 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03041/hprc_r2/assembly_qc/read_alignments/hifi/HG03041.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:30:44 CET] 61 alignments fetched
+[2026-12-20 21:30:44] interval HG03041#1#CM088713.1:192808269-192811577, span test 192807269-192812577, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:30:45 CET] D4Z4 before 4q_HG03041_1_u3129 ont HG03041#1#CM088713.1:192808269-192811577 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03041/hprc_r2/assembly_qc/read_alignments/ont/HG03041.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:30:50 CET] 72 alignments fetched
+[2026-12-20 21:30:50] interval HG03041#1#CM088713.1:192808269-192811577, span test 192807269-192812577, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:31:10 CET] D4Z4 after 4q_HG03041_1_u3131 hifi HG03041#1#CM088713.1:192818188-192821496 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03041/hprc_r2/assembly_qc/read_alignments/hifi/HG03041.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:31:14 CET] 54 alignments fetched
+[2026-12-20 21:31:14] interval HG03041#1#CM088713.1:192818188-192821496, span test 192817188-192822496, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:31:15 CET] D4Z4 after 4q_HG03041_1_u3131 ont HG03041#1#CM088713.1:192818188-192821496 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03041/hprc_r2/assembly_qc/read_alignments/ont/HG03041.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:31:20 CET] 70 alignments fetched
+[2026-12-20 21:31:20] interval HG03041#1#CM088713.1:192818188-192821496, span test 192817188-192822496, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:31:41 CET] D4Z4 flagged 4q_HG00350_1_u420 hifi HG00350#1#JBIREL010000010.1:139937818-139941095 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00350/hprc_r2/assembly_qc/read_alignments/hifi/HG00350.hifi_minimap2_2.28.corrected.bam
+[2026-12-20 21:31:48 CET] 55 alignments fetched
+[2026-12-20 21:31:48] interval HG00350#1#JBIREL010000010.1:139937818-139941095, span test 139936818-139942095, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:31:49 CET] D4Z4 flagged 4q_HG00350_1_u420 ont HG00350#1#JBIREL010000010.1:139937818-139941095 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00350/hprc_r2/assembly_qc/read_alignments/ont/HG00350.R1041_minimap2_2.28.corrected.bam
+[2026-12-20 21:32:00 CET] 51 alignments fetched
+[2026-12-20 21:32:01] interval HG00350#1#JBIREL010000010.1:139937818-139941095, span test 139936818-139942095, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:32:16 CET] D4Z4 before 4q_HG00350_1_u419 hifi HG00350#1#JBIREL010000010.1:139924624-139927928 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00350/hprc_r2/assembly_qc/read_alignments/hifi/HG00350.hifi_minimap2_2.28.corrected.bam
+[2026-12-20 21:32:19 CET] 50 alignments fetched
+[2026-12-20 21:32:20] interval HG00350#1#JBIREL010000010.1:139924624-139927928, span test 139923624-139928928, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:32:21 CET] D4Z4 before 4q_HG00350_1_u419 ont HG00350#1#JBIREL010000010.1:139924624-139927928 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00350/hprc_r2/assembly_qc/read_alignments/ont/HG00350.R1041_minimap2_2.28.corrected.bam
+[2026-12-20 21:32:26 CET] 48 alignments fetched
+[2026-12-20 21:32:26] interval HG00350#1#JBIREL010000010.1:139924624-139927928, span test 139923624-139928928, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:32:33 CET] D4Z4 after 4q_HG00350_1_u421 hifi HG00350#1#JBIREL010000010.1:139950941-139954229 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00350/hprc_r2/assembly_qc/read_alignments/hifi/HG00350.hifi_minimap2_2.28.corrected.bam
+[2026-12-20 21:32:36 CET] 60 alignments fetched
+[2026-12-20 21:32:36] interval HG00350#1#JBIREL010000010.1:139950941-139954229, span test 139949941-139955229, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:32:37 CET] D4Z4 after 4q_HG00350_1_u421 ont HG00350#1#JBIREL010000010.1:139950941-139954229 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00350/hprc_r2/assembly_qc/read_alignments/ont/HG00350.R1041_minimap2_2.28.corrected.bam
+[2026-12-20 21:32:42 CET] 51 alignments fetched
+[2026-12-20 21:32:42] interval HG00350#1#JBIREL010000010.1:139950941-139954229, span test 139949941-139955229, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:32:50 CET] D4Z4 flagged 4q_HG03669_1_u3584 hifi HG03669#1#CM086732.1:189992277-189995506 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03669/hprc_r2/assembly_qc/read_alignments/hifi/HG03669.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:32:59 CET] 13 alignments fetched
+[2026-12-20 21:32:59] interval HG03669#1#CM086732.1:189992277-189995506, span test 189991277-189996506, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:32:59 CET] D4Z4 flagged 4q_HG03669_1_u3584 ont HG03669#1#CM086732.1:189992277-189995506 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03669/hprc_r2/assembly_qc/read_alignments/ont/HG03669.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:33:10 CET] 24 alignments fetched
+[2026-12-20 21:33:10] interval HG03669#1#CM086732.1:189992277-189995506, span test 189991277-189996506, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:33:14 CET] D4Z4 before 4q_HG03669_1_u3583 hifi HG03669#1#CM086732.1:189982456-189985766 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03669/hprc_r2/assembly_qc/read_alignments/hifi/HG03669.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:33:17 CET] 18 alignments fetched
+[2026-12-20 21:33:17] interval HG03669#1#CM086732.1:189982456-189985766, span test 189981456-189986766, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:33:18 CET] D4Z4 before 4q_HG03669_1_u3583 ont HG03669#1#CM086732.1:189982456-189985766 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03669/hprc_r2/assembly_qc/read_alignments/ont/HG03669.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:33:23 CET] 31 alignments fetched
+[2026-12-20 21:33:23] interval HG03669#1#CM086732.1:189982456-189985766, span test 189981456-189986766, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:33:31 CET] D4Z4 after 4q_HG03669_1_u3585 hifi HG03669#1#CM086732.1:190001992-190003425 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03669/hprc_r2/assembly_qc/read_alignments/hifi/HG03669.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:33:34 CET] 16 alignments fetched
+[2026-12-20 21:33:34] interval HG03669#1#CM086732.1:190001992-190003425, span test 190000992-190004425, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:33:35 CET] D4Z4 after 4q_HG03669_1_u3585 ont HG03669#1#CM086732.1:190001992-190003425 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG03669/hprc_r2/assembly_qc/read_alignments/ont/HG03669.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:33:40 CET] 25 alignments fetched
+[2026-12-20 21:33:40] interval HG03669#1#CM086732.1:190001992-190003425, span test 190000992-190004425, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:33:45 CET] D4Z4 flagged 4q_HG01074_2_u1014 hifi HG01074#2#JBHIHX010000046.1:139600000-139603254 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG01074/hprc_r2/assembly_qc/read_alignments/hifi/HG01074.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:33:53 CET] 63 alignments fetched
+[2026-12-20 21:33:53] interval HG01074#2#JBHIHX010000046.1:139600000-139603254, span test 139599000-139604254, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:33:54 CET] D4Z4 flagged 4q_HG01074_2_u1014 ont HG01074#2#JBHIHX010000046.1:139600000-139603254 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG01074/hprc_r2/assembly_qc/read_alignments/ont/HG01074.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:34:34 CET] 52 alignments fetched
+[2026-12-20 21:34:34] interval HG01074#2#JBHIHX010000046.1:139600000-139603254, span test 139599000-139604254, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:34:54 CET] D4Z4 before 4q_HG01074_2_u1013 hifi HG01074#2#JBHIHX010000046.1:139590114-139593414 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG01074/hprc_r2/assembly_qc/read_alignments/hifi/HG01074.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:34:57 CET] 73 alignments fetched
+[2026-12-20 21:34:58] interval HG01074#2#JBHIHX010000046.1:139590114-139593414, span test 139589114-139594414, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:35:00 CET] D4Z4 before 4q_HG01074_2_u1013 ont HG01074#2#JBHIHX010000046.1:139590114-139593414 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG01074/hprc_r2/assembly_qc/read_alignments/ont/HG01074.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:35:04 CET] 53 alignments fetched
+[2026-12-20 21:35:05] interval HG01074#2#JBHIHX010000046.1:139590114-139593414, span test 139589114-139594414, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:35:18 CET] D4Z4 after 4q_HG01074_2_u1015 hifi HG01074#2#JBHIHX010000046.1:139609841-139613143 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG01074/hprc_r2/assembly_qc/read_alignments/hifi/HG01074.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:35:22 CET] 49 alignments fetched
+[2026-12-20 21:35:22] interval HG01074#2#JBHIHX010000046.1:139609841-139613143, span test 139608841-139614143, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:35:23 CET] D4Z4 after 4q_HG01074_2_u1015 ont HG01074#2#JBHIHX010000046.1:139609841-139613143 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG01074/hprc_r2/assembly_qc/read_alignments/ont/HG01074.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:35:29 CET] 50 alignments fetched
+[2026-12-20 21:35:29] interval HG01074#2#JBHIHX010000046.1:139609841-139613143, span test 139608841-139614143, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:35:42 CET] D4Z4 flagged 4q_HG00280_1_u299 hifi HG00280#1#CM087148.1:191584981-191588231 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00280/hprc_r2/assembly_qc/read_alignments/hifi/HG00280.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:35:49 CET] 61 alignments fetched
+[2026-12-20 21:35:49] interval HG00280#1#CM087148.1:191584981-191588231, span test 191583981-191589231, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:35:50 CET] D4Z4 flagged 4q_HG00280_1_u299 ont HG00280#1#CM087148.1:191584981-191588231 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00280/hprc_r2/assembly_qc/read_alignments/ont/HG00280.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:36:01 CET] 52 alignments fetched
+[2026-12-20 21:36:02] interval HG00280#1#CM087148.1:191584981-191588231, span test 191583981-191589231, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:36:13 CET] D4Z4 before 4q_HG00280_1_u298 hifi HG00280#1#CM087148.1:191575093-191578398 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00280/hprc_r2/assembly_qc/read_alignments/hifi/HG00280.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:36:17 CET] 58 alignments fetched
+[2026-12-20 21:36:17] interval HG00280#1#CM087148.1:191575093-191578398, span test 191574093-191579398, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:36:18 CET] D4Z4 before 4q_HG00280_1_u298 ont HG00280#1#CM087148.1:191575093-191578398 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00280/hprc_r2/assembly_qc/read_alignments/ont/HG00280.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:36:30 CET] 54 alignments fetched
+[2026-12-20 21:36:30] interval HG00280#1#CM087148.1:191575093-191578398, span test 191574093-191579398, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:36:39 CET] D4Z4 after 4q_HG00280_1_u300 hifi HG00280#1#CM087148.1:191598068-191601373 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00280/hprc_r2/assembly_qc/read_alignments/hifi/HG00280.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:36:43 CET] 68 alignments fetched
+[2026-12-20 21:36:43] interval HG00280#1#CM087148.1:191598068-191601373, span test 191597068-191602373, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:36:44 CET] D4Z4 after 4q_HG00280_1_u300 ont HG00280#1#CM087148.1:191598068-191601373 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00280/hprc_r2/assembly_qc/read_alignments/ont/HG00280.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:36:48 CET] 52 alignments fetched
+[2026-12-20 21:36:48] interval HG00280#1#CM087148.1:191598068-191601373, span test 191597068-191602373, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:36:56 CET] ACRO_P_REPEAT flagged 21p_HG00253_1_u139 hifi HG00253#1#JBIREJ010000047.1:241073-243073 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00253/hprc_r2/assembly_qc/read_alignments/hifi/HG00253.hifi_minimap2_2.28.corrected.bam
+[2026-12-20 21:37:03 CET] 142 alignments fetched
+[2026-12-20 21:37:03] interval HG00253#1#JBIREJ010000047.1:241073-243073, span test 240073-244073, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:37:06 CET] ACRO_P_REPEAT flagged 21p_HG00253_1_u139 ont HG00253#1#JBIREJ010000047.1:241073-243073 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00253/hprc_r2/assembly_qc/read_alignments/ont/HG00253.R1041_minimap2_2.28.corrected.bam
+[2026-12-20 21:37:16 CET] 78 alignments fetched
+[2026-12-20 21:37:16] interval HG00253#1#JBIREJ010000047.1:241073-243073, span test 240073-244073, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:37:23 CET] ACRO_P_REPEAT after 21p_HG00253_1_u140 hifi HG00253#1#JBIREJ010000047.1:243121-245121 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00253/hprc_r2/assembly_qc/read_alignments/hifi/HG00253.hifi_minimap2_2.28.corrected.bam
+[2026-12-20 21:37:27 CET] 141 alignments fetched
+[2026-12-20 21:37:27] interval HG00253#1#JBIREJ010000047.1:243121-245121, span test 242121-246121, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:37:29 CET] ACRO_P_REPEAT after 21p_HG00253_1_u140 ont HG00253#1#JBIREJ010000047.1:243121-245121 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00253/hprc_r2/assembly_qc/read_alignments/ont/HG00253.R1041_minimap2_2.28.corrected.bam
+[2026-12-20 21:37:34 CET] 79 alignments fetched
+[2026-12-20 21:37:34] interval HG00253#1#JBIREJ010000047.1:243121-245121, span test 242121-246121, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:37:41 CET] ACRO_P_REPEAT flagged 14p_HG02165_2_u858 hifi HG02165#2#CM087465.1:263189-265188 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG02165/hprc_r2/assembly_qc/read_alignments/hifi/HG02165.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:37:49 CET] 100 alignments fetched
+[2026-12-20 21:37:49] interval HG02165#2#CM087465.1:263189-265188, span test 262189-266188, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:37:52 CET] ACRO_P_REPEAT flagged 14p_HG02165_2_u858 ont HG02165#2#CM087465.1:263189-265188 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG02165/hprc_r2/assembly_qc/read_alignments/ont/HG02165.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:38:02 CET] 80 alignments fetched
+[2026-12-20 21:38:02] interval HG02165#2#CM087465.1:263189-265188, span test 262189-266188, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:38:15 CET] ACRO_P_REPEAT before 14p_HG02165_2_u857 hifi HG02165#2#CM087465.1:260629-262629 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG02165/hprc_r2/assembly_qc/read_alignments/hifi/HG02165.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:38:19 CET] 101 alignments fetched
+[2026-12-20 21:38:19] interval HG02165#2#CM087465.1:260629-262629, span test 259629-263629, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:38:22 CET] ACRO_P_REPEAT before 14p_HG02165_2_u857 ont HG02165#2#CM087465.1:260629-262629 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG02165/hprc_r2/assembly_qc/read_alignments/ont/HG02165.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:38:27 CET] 80 alignments fetched
+[2026-12-20 21:38:27] interval HG02165#2#CM087465.1:260629-262629, span test 259629-263629, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:38:45 CET] HG00609 hifi: several files, keeping the _DC_ one of: submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/hifi/HG00609.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:38:46 CET] ACRO_P_REPEAT flagged 14p_HG00609_1_u268 hifi HG00609#1#JBHDRX010000061.1:265079-267079 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/hifi/HG00609.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:38:54 CET] 91 alignments fetched
+[2026-12-20 21:38:54] interval HG00609#1#JBHDRX010000061.1:265079-267079, span test 264079-268079, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:38:56 CET] ACRO_P_REPEAT flagged 14p_HG00609_1_u268 ont HG00609#1#JBHDRX010000061.1:265079-267079 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/ont/HG00609.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:39:06 CET] 81 alignments fetched
+[2026-12-20 21:39:06] interval HG00609#1#JBHDRX010000061.1:265079-267079, span test 264079-268079, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:39:14 CET] HG00609 hifi: several files, keeping the _DC_ one of: submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/hifi/HG00609.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:39:14 CET] ACRO_P_REPEAT before 14p_HG00609_1_u267 hifi HG00609#1#JBHDRX010000061.1:263287-265287 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/hifi/HG00609.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:39:18 CET] 90 alignments fetched
+[2026-12-20 21:39:18] interval HG00609#1#JBHDRX010000061.1:263287-265287, span test 262287-266287, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:39:20 CET] ACRO_P_REPEAT before 14p_HG00609_1_u267 ont HG00609#1#JBHDRX010000061.1:263287-265287 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/ont/HG00609.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:39:26 CET] 79 alignments fetched
+[2026-12-20 21:39:26] interval HG00609#1#JBHDRX010000061.1:263287-265287, span test 262287-266287, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:39:33 CET] HG00609 hifi: several files, keeping the _DC_ one of: submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/hifi/HG00609.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:39:33 CET] ACRO_P_REPEAT after 14p_HG00609_1_u269 hifi HG00609#1#JBHDRX010000061.1:268406-270240 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/hifi/HG00609.hifi_DC_minimap2_2.28.corrected.bam
+[2026-12-20 21:39:37 CET] 90 alignments fetched
+[2026-12-20 21:39:37] interval HG00609#1#JBHDRX010000061.1:268406-270240, span test 267406-271240, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:39:39 CET] ACRO_P_REPEAT after 14p_HG00609_1_u269 ont HG00609#1#JBHDRX010000061.1:268406-270240 from submissions/ca366a13-5bad-487b-8a57-97344e9aa0e4--HPRC_RELEASE_2_SUPPLEMENTARY_ASSEMBLY_QC/HG00609/hprc_r2/assembly_qc/read_alignments/ont/HG00609.R941_minimap2_2.28.corrected.bam
+[2026-12-20 21:39:43 CET] 78 alignments fetched
+[2026-12-20 21:39:43] interval HG00609#1#JBHDRX010000061.1:268406-270240, span test 267406-271240, flanks 10000 bp, MAPQ >= 20, discordant above 0.2
+[2026-12-20 21:39:50 CET] done

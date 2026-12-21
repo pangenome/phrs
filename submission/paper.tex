@@ -426,7 +426,7 @@ ONT reads show the same pattern, and in both families the 1000 Genomes
 reads of the mother carry sequence specific to the segment and those of the father do not (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 36,637
 tracts, at 1,681 distinct positions, in which a haplotype is closer to another end than to its own
 arm, and 97\% of them are shared between individuals. They cover 12.2\% of the scored sequence in the acrocentric short arms, 6.9\% in C3, 5.2\% in C8
-and 3.4\% in C11, and 0.07\% in C2, whose TUBB8 copies keep to their own ends. All 30 tracts we sampled are supported by HiFi reads, and 98.5\% of tracts
+and 3.4\% in C11, and 0.07\% in C2, whose TUBB8 copies keep to their own ends. In 23 of the 30 tracts we sampled, at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5\% of tracts
 avoid regions flagged by assembly quality control. Conversion is visible only where the converted
 segment differs from the sequence it replaced, so exchange between near-identical copies escapes
 detection \cite{Mansai2010} and these counts are a lower bound. The lower divergence of the terminal 10\,kb in the most divergent pairs of arms, the interleaved
@@ -953,12 +953,10 @@ on one arm only and were not drawn. As a control, the same procedure on the adja
 sequence finds one copy per haplotype in each of the 124 family and arm combinations we could test (27 arms, 19 or 20 haplotypes each), and no copy on another arm except between the X and Y short arms of four pseudoautosomal families, whose flank is itself pseudoautosomal.
 
 \emph{Gene conversion.} We ran GENECONV 1.81a \cite{Sawyer1989} (\texttt{/w123 /lp /es}) on the copy
-alignments of TUBB8, OR4F, SEPTIN14 and D4Z4 across all haplotypes in batches of 20 haplotypes, after
+alignments of TUBB8, OR4F, SEPTIN14, D4Z4 and the acrocentric short-arm repeat across all haplotypes in batches of 20 haplotypes, after
 removing copies with less than 90\% of columns or more than 2\% divergence from
 the consensus of their own arm. We counted a copy as converted when it appeared in at least three
-fragments between arms with simulated $p < 0.05$ divided by the number of batches, and we counted converted copies of one batch that carry the same fragments with the same partner copies as one event. The consensus
-sequences of the 4q and 10q D4Z4 units are indistinguishable, so conversion between them cannot be
-assigned this way. The TUBB8 alignment holds only 10p and 18p copies, so GENECONV can pair a 10p copy only with 18p copies, and we
+fragments between arms with simulated $p < 0.05$ divided by the number of batches, and we counted converted copies of one batch that carry the same fragments with the same partner copies as one event. In D4Z4, GENECONV flags five copies on 4q. No HiFi read spans any of them, and the ONT reads disagree with the assembly at 1.0 to 4.7\% of their positions (median 0.4\% in ten neighbouring copies), so we do not count them. GENECONV also flags three copies of the acrocentric short-arm repeat, but copies identical over the flagged fragment lie on the copy's own arm, so we do not count them either. The TUBB8 alignment holds only 10p and 18p copies, so GENECONV can pair a 10p copy only with 18p copies, and we
 looked for the arms that carry a converted block by aligning it with minimap2 2.30 to all 18,794 flanks. We checked
 candidates with the HPRC HiFi and ONT read alignments to the same assemblies and traced them in the
 1000 Genomes high-coverage reads of the parents with canonical 31-mers specific to the converted

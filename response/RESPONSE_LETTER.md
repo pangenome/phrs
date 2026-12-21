@@ -109,7 +109,7 @@ In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment c
 In both families the 1000 Genomes reads of the mother carry sequence specific to the segment and those of the father do not (HG01884: 48 of 48 specific 31-mers in the mother, 0 in the father, HG03239: 28 read pairs joining the block to its flank in the mother, 0 in the father).
 A scan of all windows in 2 kb bins finds 36,637 tracts at 1,681 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
 They cover 6.9% of the scored sequence in C3, 5.2% in C8, 3.4% in C11, 0.07% in C2 and 12.2% in the acrocentric short arms.
-HiFi reads support all 30 tracts we sampled (20 in one individual and 10 shared, final PHR set), and 98.5% of tracts avoid regions that assembly quality control flags.
+In 23 of the 30 tracts we sampled (20 in one individual and 10 shared, final PHR set), at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5% of tracts avoid regions that assembly quality control flags.
 
 *A base-level scan (letter only).*
 The 2 kb scan cannot see conversion tracts shorter than a bin, so we also ran the same test at base resolution, and we report it here rather than in the manuscript.
@@ -122,7 +122,7 @@ Second, 2.9% of these events overlapped an HMM-Flagger call of the HPRC release 
 Third, we realigned the copies of a random sample of events with minimap2 instead of wfmash and recomputed the sites with the same thresholds, and 46 of 49 events found in one individual and 22 of 30 shared events reappear (68 of 79, 86%, 95% confidence interval, CI, 77-92%).
 After these filters 7,184 events remain, with median length 456.5 bp and 4 donor-type sites.
 We find 1,507 of them in a single individual, 5,619 shared between individuals and 58 without an individual count at their locus, and 4,743 lie outside the 2 kb tracts.
-In a random sample of 30 significant events drawn before the Flagger filter (20 in one individual and 10 shared), HiFi reads support all 28 events outside Flagger calls, with no read column inside any of them disagreeing with the assembly.
+In a random sample of 30 significant events drawn before the Flagger filter (20 in one individual and 10 shared), at least three HiFi reads with mapping quality of at least 20 cover 27 of the 28 events outside Flagger calls, and in 26 of them no position disagrees with the assembly (2 positions in the other).
 Of the two events inside Flagger calls, one has 51 disagreeing columns and no read spanning it, and the Flagger filter removes both.
 With tracts of known size planted into real haplotypes, the base-level scan found 7 of 18, because it sees a conversion only where the donor differs from the replaced sequence at two or more sites, so these counts are a lower bound.
 For events shared by several individuals we cannot tell an old conversion from an ancestral state retained on some haplotypes without an outgroup, so we do not date them.

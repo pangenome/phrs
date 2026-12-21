@@ -1,8 +1,8 @@
 HG01884/hifi.region.bam	spanning_reads	15	MAPQ>=20	15	X_in_interval	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 HG01884/hifi.region.bam	pileup_left	32936-42936	median_depth	28	discordant_columns	0	columns	10000
 HG01884/hifi.region.bam	pileup_interval	42936-43069	median_depth	23	discordant_columns	0	columns	133
-HG01884/hifi.region.bam	pileup_right	43069-53069	median_depth	26	discordant_columns	0	columns	10000
+HG01884/hifi.region.bam	pileup_right	43069-53069	median_depth	16	discordant_columns	0	columns	10000
 HG01884/ont.region.bam	spanning_reads	18	MAPQ>=20	16	X_in_interval	0,0,1,1,1,2,2,2,2,3,3,3,4,4,4,8
-HG01884/ont.region.bam	pileup_left	32936-42936	median_depth	23	discordant_columns	13	columns	10000
-HG01884/ont.region.bam	pileup_interval	42936-43069	median_depth	20	discordant_columns	0	columns	133
-HG01884/ont.region.bam	pileup_right	43069-53069	median_depth	20	discordant_columns	33	columns	10000
+HG01884/ont.region.bam	pileup_left	32936-42936	median_depth	21	discordant_columns	10	columns	10000
+HG01884/ont.region.bam	pileup_interval	42936-43069	median_depth	18	discordant_columns	0	columns	133
+HG01884/ont.region.bam	pileup_right	43069-53069	median_depth	17	discordant_columns	27	columns	10000
