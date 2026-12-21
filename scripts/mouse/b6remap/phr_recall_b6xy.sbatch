@@ -17,8 +17,10 @@ set -euxo pipefail
 date; hostname
 D=/moosefs/guarracino/HPRCv2; S=$D/scripts; R=$D/PHR_III/mouse_T2T/b6remap; O=$R/phr_1Mb; FLANK=1000000
 SEQTK=/moosefs/guarracino/git/seqtk/seqtk; WFMASH=/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin/wfmash; IMPG=/gnu/store/p8prk9q2g3cp4331xh0gkylyk2zv0lvn-impg-0.4.1-1.f773342/bin/impg; CALLER=$D/PHR_III/flank5mb/check/mask/find-multichr-regions-incremental.py
-export PATH="/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin:/moosefs/guarracino/pggb_wfmash023/seqwish/bin:/moosefs/guarracino/pggb_wfmash023/smoothxg/bin:/moosefs/guarracino/tools_for_genotyping/GFAffix/target/release:/moosefs/guarracino/pggb_wfmash023/smoothxg/deps/odgi/bin:/moosefs/guarracino/pggb_wfmash023/pggb:/moosefs/guarracino/condatools/hicexplorer/3.7.4/bin:/home/guarracino/.guix-profile/bin:$PATH"  # samtools, bgzip, python3 (hicexplorer env) and Rscript (guix profile) as resolved in the PATH of job 1691805
-which samtools bgzip python3 Rscript pigz odgi pggb
+export PATH="/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin:/moosefs/guarracino/pggb_wfmash023/seqwish/bin:/moosefs/guarracino/pggb_wfmash023/smoothxg/bin:/gnu/store/4yjldswcvgyna7hzpiqdlr7q5ll50c4m-gfaffix-0.2.1/bin:/moosefs/guarracino/pggb_wfmash023/smoothxg/deps/odgi/bin:/moosefs/guarracino/pggb_wfmash023/pggb:/moosefs/guarracino/condatools/hicexplorer/3.7.4/bin:$PATH"  # samtools, bgzip, python3 from the hicexplorer envd in the PATH of job 1691805
+RP=/gnu/store/0hfxwjm2jip5i3ydmyy60w44cy466283-profile; r () { env R_LIBS_SITE=$RP/site-library R_LIBS_USER=/nonexistent $RP/bin/Rscript "$@"; }  # R of the human community calls
+r -e 'for (p in c("tidyverse", "cluster", "igraph", "optparse")) cat(p, format(packageVersion(p)), "\n")'
+which samtools bgzip python3 pigz odgi pggb wfmash seqwish smoothxg gfaffix; gfaffix --version  # 0.2.1, as in the final human graph; the build used in March was deleted on 2026-09-24
 [ ! -e $O ] || { echo "ERROR $O exists, never overwrite"; exit 1; }
 T=$O.part.$SLURM_JOB_ID; W=/scratch/guarracino/tmp/phrs/phrb6xy.$SLURM_JOB_ID; mkdir -p $W $T; trap 'rm -rf $W' EXIT
 log () { echo "$(date '+%F %T %Z') $*"; }
@@ -63,5 +65,5 @@ pggb -i $P.gz -a $W/T1.paf -o $PG -p 90 -v -D $W
 log "step 7: odgi similarity"; g=$(ls $PG/*.smooth.final.og | head -1); n=$(basename $g .og)
 odgi similarity -i $g -t 48 -P --all | pigz -9 > $PG/$n.similarity.tsv.gz; log "similarity rows $(zcat $PG/$n.similarity.tsv.gz | wc -l)"
 log "step 8: communities"; mkdir -p $T/similarity_1Mb
-Rscript $S/community/detect_communities.R --similarity $PG/$n.similarity.tsv.gz --organism mouse --level arm --output-prefix $T/similarity_1Mb/mouse
+r $S/community/detect_communities.R --similarity $PG/$n.similarity.tsv.gz --organism mouse --level arm --output-prefix $T/similarity_1Mb/mouse
 mv $T $O; log done
