@@ -1162,9 +1162,7 @@ We generated contact matrices at 5, 10, 20, 50 and 100 kb resolution.
 For the per-PHR-pair analyses (Fig.~\ref{fig:fig3}a, Extended Data
 Fig.~\ref{fig:ed3} and Fig.~\ref{fig:fig3}c) we summed the balanced contacts over
 the valid bin-pairs spanning the two PHR windows and divided by the number of
-valid bin-pairs, giving the mean contact per bin-pair. This normalization removes
-differences in contact opportunity caused by different numbers of valid bins, so
-pairs spanning more bins do not automatically have larger total contact.
+valid bin-pairs, giving the mean contact per bin-pair. After this normalization, contact still correlates with the number of valid bin-pairs (Spearman $\rho = -0.12$ to $+0.19$ in human and $-0.52$ to $+0.27$ in mouse at 20\,kb), so we also computed the correlation with similarity within quartiles of the number of bin-pairs, which changes it by at most 0.05 in human and gives $\rho = 0.54$ to 0.60 over the four mouse stages.
 
 We formed pairs within one genome, because a contact map holds only its own sample. In HG002 the
 77 PHR sequences on 41 arms give 2,926 pairs (77 times 76, halved), and removing the 96 pairs on the

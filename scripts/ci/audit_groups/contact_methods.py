@@ -260,5 +260,20 @@ def run(A):
                     (A.PAPER, "by the length of the PHR regions of the two arms"), (A.PAPER, "as the absolute difference between the two arms"), (A.PAPER, "spanning the two PHR windows"),
                     (A.PAPER, "the two HG002 copies of an end share the arm and are drawn together"), (A.PAPER, "for two arms we summed the contacts between each pair of their regions"), (A.PAPER, "the summed length of the regions of the two arms"),
                     (A.PAPER, "the smaller and the larger of the two ends' factors as lower and upper bounds")): A.exempt(d_, ph_, A.EXEMPT[4])  # a pair has two ends or arms, a diploid genome two copies of an end
+    # ---- dependence of normalized contact on the number of valid bin-pairs (hic_bins), and the similarity correlation within quartiles of it
+    BQ = {f"human {k}": f"data/final33/human_{k}_20000bp_seqlevel.tsv" for k in ("CHM13_hic", "HG002_hic", "HG002_porec", "HG002_cifi")}
+    BQ.update({f"mouse {s_}": f"data/mouse_{s_}_phr_20000bp_seqlevel.tsv" for s_ in ("leptotene", "zygotene", "pachytene", "diplotene")})
+    bq = {}
+    for k, path in BQ.items():
+        t = [r for r in A.tsv(path) if r["chr_a"] != r["chr_b"] and r["hic_contact_norm"] != ""]
+        c, b, j = (np.array([float(r[x]) for r in t]) for x in ("hic_contact_norm", "hic_bins", "jaccard"))
+        qs = np.array_split(np.argsort(b, kind="stable"), 4)  # quartiles of bin-pair count, ties kept in file order
+        bq[k] = (spearmanr(c, b)[0], spearmanr(c, j)[0], sum(len(q) * spearmanr(c[q], j[q])[0] for q in qs) / len(c), len(t))
+    A.log("normalized contact vs valid bin-pairs (rho bins, rho similarity, quartile-weighted rho similarity, pairs): " + "; ".join(f"{k} {v[0]:+.3f} {v[1]:.3f} {v[2]:.3f} {v[3]}" for k, v in bq.items()))
+    hu, mo = [v for k, v in bq.items() if k.startswith("human")], [v for k, v in bq.items() if k.startswith("mouse")]
+    sg = lambda x: f"{x:+.2f}"
+    kbq, = {int(re.search(r"_(\d+)bp_", x).group(1)) // 1000 for x in BQ.values()}  # bin size of all eight tables, from their file names
+    A.need(G, P, f"contact still correlates with the number of valid bin-pairs (Spearman ρ = {sg(min(v[0] for v in hu))} to {sg(max(v[0] for v in hu))} in human and {sg(min(v[0] for v in mo))} to {sg(max(v[0] for v in mo))} in mouse at {kbq} kb)", " + ".join(BQ.values()))
+    A.need(G, P, f"which changes it by at most {math.ceil(max(abs(v[2] - v[1]) for v in hu) * 100) / 100:.2f} in human and gives ρ = {min(v[2] for v in mo):.2f} to {max(v[2] for v in mo):.2f} over the {A.WORD[len(mo)]} mouse stages", " + ".join(BQ.values()))
     A.need(G, L, f"Contact propensity is the strongest of these covariates (rank correlation with contact {min(cp_.values()):+.2f} to {max(cp_.values()):+.2f})", ac + ".txt")
     A.need(G, L, f"we permute arm labels, rows and columns together ({ap:,} permutations)", "scripts/hic/armcov_partial.sbatch")
