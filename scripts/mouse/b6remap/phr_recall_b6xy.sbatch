@@ -10,7 +10,9 @@
 # paper's call on B6 + CAST) with the same tools and parameters, on B6.PanSN.fa chr1-19 (Keane) + mhaESC v1.1 ChrX, ChrY named B6#1#chrX, B6#1#chrY.
 # Step 4 uses the impg (0.4.1 f773342) and caller (md5 c9799c9a, = scripts/phr-detection/) of the final human PHR set, because the March impg
 # build (/moosefs/guarracino/git/impg/target/release) was deleted on 2026-09-24; mouse parameters unchanged (--min-count 1).
-# Other changes besides the input: no CAST, so one wfmash target set (B6#1#) in step 6 and an empty CAST telomere table in step 2.
+# Other changes besides the input: no CAST, so an empty CAST telomere table in step 2, and in step 5 each PHR sequence gets its own PanSN sample
+# prefix (B6.<end>#1#<end>:a-b, user 2026-12-21): wfmash -Y '#' skips mappings within one prefix, so with the single prefix B6#1# step 6 had
+# 0 mappings (March: B6 vs CAST only). The community script reads chromosome (first chr[0-9XYM]+) and arm (_parm/_qarm) from the same name.
 set -euxo pipefail
 date; hostname
 D=/moosefs/guarracino/HPRCv2; S=$D/scripts; R=$D/PHR_III/mouse_T2T/b6remap; O=$R/phr_1Mb; FLANK=1000000
@@ -51,11 +53,12 @@ python3 $CALLER --paf-list $T/all-vs-all.p95.paf.list -i $W/idx.impg --fai $T/mo
   --threads 48 --verbose --per-window-output $T/mouse.all-vs-all.p95.id95.len.per_window.tsv > $T/mouse.all-vs-all.p95.id95.len.tsv
 log "PHR regions $(awk -F'\t' 'NR>1 && $4!="."' $T/mouse.all-vs-all.p95.id95.len.tsv | wc -l) of $(( $(wc -l < $T/mouse.all-vs-all.p95.id95.len.tsv) - 1 )) ends"
 log "step 5: PHR sequences"; P=$T/mouse.telo_trimmed.p95.id95.fa
-sed 1d $T/mouse.all-vs-all.p95.id95.len.tsv | cut -f1,4,5 | awk '$2 != "."' | while read -r s a b; do samtools faidx $T/mouse_subtelo_1Mb_trimmed.fa.gz "${s}:$((a + 1))-${b}"; done > $P
+sed 1d $T/mouse.all-vs-all.p95.id95.len.tsv | cut -f1,4,5 | awk '$2 != "."' | while read -r s a b; do samtools faidx $T/mouse_subtelo_1Mb_trimmed.fa.gz "${s}:$((a + 1))-${b}"; done | sed -E 's/^>B6#1#([^:]+)/>B6.\1#1#\1/' > $P
+[ $(grep '^>' $P | cut -d'#' -f1 | sort -u | wc -l) -eq $(grep -c '^>' $P) ] || { echo 'ERROR PHR sequence prefixes not unique' >&2; exit 1; }; grep '^>' $P
 bgzip -@ 24 -l 9 -f $P; samtools faidx $P.gz; log "PHR sequences $(wc -l < $P.gz.fai)"
 log "step 6: pggb (-a -n 10 -p 90 -v)"; PG=$T/pggb_1Mb; mkdir -p $PG
-$WFMASH -p 90 -s 1000 -l 3000 -n 10 -k 15 -Y '#' -T 'B6#1#' --lower-triangular --hg-filter 1.0,0,99.9 -t 48 $P.gz 2> $W/wf6.err > $W/T1.paf; cat $W/wf6.err
-log "B6 mappings $(wc -l < $W/T1.paf)"; [ -s $W/T1.paf ]
+$WFMASH -p 90 -s 1000 -l 3000 -n 10 -k 15 -Y '#' -T 'B6.' --lower-triangular --hg-filter 1.0,0,99.9 -t 48 $P.gz 2> $W/wf6.err > $W/T1.paf; cat $W/wf6.err
+log "B6 end-to-end mappings $(wc -l < $W/T1.paf)"; [ -s $W/T1.paf ]
 pggb -i $P.gz -a $W/T1.paf -o $PG -p 90 -v -D $W
 log "step 7: odgi similarity"; g=$(ls $PG/*.smooth.final.og | head -1); n=$(basename $g .og)
 odgi similarity -i $g -t 48 -P --all | pigz -9 > $PG/$n.similarity.tsv.gz; log "similarity rows $(zcat $PG/$n.similarity.tsv.gz | wc -l)"

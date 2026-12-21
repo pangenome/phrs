@@ -15,11 +15,12 @@
 # node /scratch and only counts and the last lines reach the job log (the 2026-11-26 run wrote a 113 GB log on moosefs,
 # which kept only the first 28.9 GB).
 # The exit code of every stage of the main pipeline is logged.
-# usage: sbatch -c 96|48 porec_mapq_rerun.sbatch --assay porec|cifi --out DIR [--head-reads N]
+# --mapqs "T1 T2 ...": the parse2 --min-mapq branches (default "1 0"; 1 is the paper's call, its default); outputs go to OUT/mq<T>/.
+# usage: sbatch -c 96|48 porec_mapq_rerun.sbatch --assay porec|cifi --out DIR [--head-reads N] [--mapqs "1 0"]
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-HR=0
-while [ $# -gt 0 ]; do case $1 in --assay) AS=$2;; --out) O=$2;; --head-reads) HR=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
+HR=0; MQS="1 0"
+while [ $# -gt 0 ]; do case $1 in --assay) AS=$2;; --out) O=$2;; --head-reads) HR=$2;; --mapqs) MQS=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in AS O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
 export PATH=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin:$PATH
@@ -32,11 +33,12 @@ case $AS in
 esac
 FR=$H/fragments_$EZ.bed
 [ -e $O ] && { echo "ERROR $O exists"; exit 1; }
-mkdir -p $O/mq1 $O/mq0 /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/rerun_$AS.XXXX)
+for mq in $MQS; do mkdir -p $O/mq$mq; done; mkdir -p /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/rerun_$AS.XXXX)
 trap 'rc=$?; [ -z "$(jobs -p)" ] || kill $(jobs -p); rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
 log "host $(hostname); $N cores; assay $AS ($EZ, $PR); digest $DT, minimap2 $MT, sort $ST threads; head reads $HR; inputs $IN; $(df -h /scratch | tail -1)"
 log "tools: $(pore-c-py --version 2>&1 | tail -1); minimap2 $(minimap2 --version); pairtools $(pairtools --version 2>&1 | awk '{print $NF}'); $(samtools --version | head -1); cooler $(cooler --version 2>&1 | awk '{print $NF}')"
-MQ_1=""; MQ_0="--min-mapq 0"   # branch 1 = the paper's call (parse2 default --min-mapq 1)
+mqarg () { [ $1 = 1 ] && echo "" || echo "--min-mapq $1"; }   # branch 1 = the paper's call (parse2 default --min-mapq 1)
+echo " $MQS " | grep -q " 1 " || { echo "ERROR --mapqs must include 1 (the paper's call, checked against the paper matrix)"; exit 2; }
 i=0
 for f in $IN; do
   i=$((i + 1)); src=$f
@@ -47,20 +49,21 @@ for f in $IN; do
     log "input $i: first $HR reads of $f -> $src ($(stat -c %s $src) bytes)"
   fi
   pids=""
-  for mq in 1 0; do
-    mkfifo $W/ann$i.mq$mq; v=MQ_$mq
-    ( pairtools parse2 --single-end --readid-transform 'readID.split(":")[0]' --drop-sam --drop-seq --expand ${!v} \
+  for mq in $MQS; do
+    mkfifo $W/ann$i.mq$mq
+    ( pairtools parse2 --single-end --readid-transform 'readID.split(":")[0]' --drop-sam --drop-seq --expand $(mqarg $mq) \
           --output-stats $W/parse2_stats_$i.mq$mq.txt -c $CS - < $W/ann$i.mq$mq \
         | pairtools restrict -f $FR \
         | pairtools sort --nproc $ST --tmpdir $W -o $W/in$i.mq$mq.sorted.pairs.gz ) &
     pids="$pids $!"
   done
-  log "input $i: digest | fastq | minimap2 | annotate | tee into 2 parse2 branches (pids$pids)"
+  log "input $i: digest | fastq | minimap2 | annotate | tee into parse2 branches $MQS (pids$pids)"
+  last=${MQS##* }; teeto=""; for mq in $MQS; do [ $mq = $last ] || teeto="$teeto $W/ann$i.mq$mq"; done
   pore-c-py digest $src $EZ --threads $DT --max_monomers 250 --quiet 2> $W/digest.$i.err \
     | samtools fastq -T '*' \
     | minimap2 -ay -t $MT -x $PR --cap-kalloc 100m --cap-sw-mem 50m $REF - 2> $W/minimap2.$i.err \
     | pore-c-py annotate - $W/annotated_$i --monomers --stdout 2> $W/annotate.$i.err \
-    | tee $W/ann$i.mq1 > $W/ann$i.mq0 || { st="${PIPESTATUS[*]}"; log "input $i: main pipeline failed, exit codes digest fastq minimap2 annotate tee: $st"; for e in digest minimap2 annotate; do log "$e stderr, last lines:"; awk '!/has no modified bases/' $W/$e.$i.err | tail -20; done; exit 1; }
+    | tee $teeto > $W/ann$i.mq$last || { st="${PIPESTATUS[*]}"; log "input $i: main pipeline failed, exit codes digest fastq minimap2 annotate tee: $st"; for e in digest minimap2 annotate; do log "$e stderr, last lines:"; awk '!/has no modified bases/' $W/$e.$i.err | tail -20; done; exit 1; }
   log "input $i: main pipeline done, exit codes ${PIPESTATUS[*]}; digest warnings 'has no modified bases' $(grep -c 'has no modified bases' $W/digest.$i.err), other digest lines $(grep -vc 'has no modified bases' $W/digest.$i.err)"
   awk '!/has no modified bases/' $W/digest.$i.err | tail -20; tail -5 $W/minimap2.$i.err; tail -5 $W/annotate.$i.err
   for p in $pids; do wait $p || { log "input $i: a parse2 branch (pid $p) failed"; exit 1; }; done
@@ -73,10 +76,10 @@ for f in $IN; do
     cmp <(grep -v '^#' $W/paper.dedup.pairs) <(grep -v '^#' $W/test.dedup.pairs)
     log "test: paper chain and branch mq1 give identical pairs ($(grep -c '^[^#]' $W/paper.dedup.pairs))"
   fi
-  for mq in 1 0; do log "input $i branch mq$mq: $(zcat $W/in$i.mq$mq.sorted.pairs.gz | grep -c '^[^#]') sorted pairs; $(grep -E '^(total|total_mapped|total_dups)\s' $W/parse2_stats_$i.mq$mq.txt | tr '\n\t' '  ')"; done
+  for mq in $MQS; do log "input $i branch mq$mq: $(zcat $W/in$i.mq$mq.sorted.pairs.gz | grep -c '^[^#]') sorted pairs; $(grep -E '^(total|total_mapped|total_dups)\s' $W/parse2_stats_$i.mq$mq.txt | tr '\n\t' '  ')"; done
   rm -f $W/annotated_$i.* $W/head$i.*
 done
-for mq in 1 0; do
+for mq in $MQS; do
   if [ $AS = porec ]; then
     pairtools merge $W/in1.mq$mq.sorted.pairs.gz $W/in2.mq$mq.sorted.pairs.gz --nproc 16 --tmpdir $W | pairtools dedup --output $W/dedup.mq$mq.pairs
   else
