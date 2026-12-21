@@ -366,6 +366,8 @@ def run(A):
         need(d, f"In HG03239 the maternal 10p carries, in the first exon of TUBB8, {blk_txt}", TS + " + " + TA + " + " + TX)
     need(P, f"In each individual all {len(hh)} HiFi reads across the segment carry it", RH + " + " + RJ); need(L, f"In each individual all {len(hh)} PacBio high-fidelity (HiFi) reads across the segment carry it, and ONT reads show the same pattern", RH + " + " + RJ)
     need(L, f"(HG01884: {ks['HG01956']['kmers_seen']} of {ks['HG01956']['n_specific_kmers']} specific {k}-mers in the mother, {ks['HG01885']['kmers_seen']} in the father, HG03239: {kc['HG03238']['fragments_with_a_and_b']} read pairs joining the block to its flank in the mother, {kc['HG03237']['fragments_with_a_and_b']} in the father)", KS + " + " + KC)
+    need(P, f"(HG01884: {ks['HG01956']['kmers_seen']} of {ks['HG01956']['n_specific_kmers']} specific {k}-mers in the mother, {ks['HG01885']['kmers_seen']} in the father, HG03239: {kc['HG03238']['fragments_with_a_and_b']} read pairs joining the block to its 10p flank in the mother, {kc['HG03237']['fragments_with_a_and_b']} in the father)", KS + " + " + KC)
+    need(P, f"in {A.WORD[len(TRIO)]} families a converted segment passes from mother to child", KS + " + " + KC); need(P, f"the {A.WORD[len(TRIO)]} converted segments that the children inherited from their mothers", KS + " + " + KC)
 
     # minimap2 realignment of sampled events (paper_prep/_brainstorming/final33_realign, seed 20261127)
     RE = "paper_prep/_brainstorming/final33_realign/realign.events.tsv"; fl_ = {(r["target"], r["start"], r["end"]): r["flagger"] for r in ev}; rr = A.tsv(RE)
