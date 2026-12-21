@@ -556,7 +556,7 @@ Fig. 1b legend (saturation at 500 kb).
 Methods "Exclusions and flank extraction" (final flank set, 18,794 flanks).
 Methods "Alignment, implicit pangenome graph and PHR detection" (rule as coded, failed windows bridged inside a PHR, stopping-rule, scan-length and chromosome-count sensitivity).
 New Methods section "Alignment-free check of PHR calling".
-New Results section "The exchange junction is a copy-variable promoter of telomeric repeat-containing RNA".
+New Results section "The first two kilobases inside the telomere carry a copy-variable promoter of telomeric repeat-containing RNA".
 
 ### Major point 9
 
