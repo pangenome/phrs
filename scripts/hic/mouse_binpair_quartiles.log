@@ -1,0 +1,6 @@
+2026-12-21 13:38:38 CET start: permutations 10000, bootstrap 10000, seed 20261221
+2026-12-21 13:38:51 CET stage=leptotene pairs=1135 arms=27 arm_pairs=344 rho_pooled=0.4187 rho_quartiles=0.5996 perm_p=0.0001 null_max=0.4758 boot_lo=0.4699 boot_hi=0.6868 boot_used=10000 quartile_sizes=284,284,284,283 quartile_rhos=0.4651,0.6289,0.6920,0.6123
+2026-12-21 13:39:04 CET stage=zygotene pairs=1135 arms=27 arm_pairs=344 rho_pooled=0.6142 rho_quartiles=0.5364 perm_p=0.0001 null_max=0.3569 boot_lo=0.3956 boot_hi=0.6346 boot_used=9979 quartile_sizes=284,284,284,283 quartile_rhos=0.3992,0.7424,0.5206,0.4833
+2026-12-21 13:39:17 CET stage=pachytene pairs=1135 arms=27 arm_pairs=344 rho_pooled=0.5761 rho_quartiles=0.5862 perm_p=0.0001 null_max=0.5019 boot_lo=0.4675 boot_hi=0.6806 boot_used=9997 quartile_sizes=284,284,284,283 quartile_rhos=0.4621,0.8679,0.7359,0.2778
+2026-12-21 13:39:29 CET stage=diplotene pairs=1135 arms=27 arm_pairs=344 rho_pooled=0.2452 rho_quartiles=0.5783 perm_p=0.0001 null_max=0.5268 boot_lo=0.4346 boot_hi=0.6730 boot_used=10000 quartile_sizes=284,284,284,283 quartile_rhos=0.6155,0.3491,0.5634,0.7861
+2026-12-21 13:39:29 CET end
