@@ -565,8 +565,11 @@ It is worth being precise about what such a ratio is, because it is easy to read
 events and it is not one. In PAR1 a crossover is obligate in every male meiosis, and yet copies on X
 and Y coalesce about 200,000 generations ago, as deep as two alleles there (allelic divergence
 0.48\%), and copies on different acrocentric short arms about 504,000 generations ago (1.21\%), because
-exchange does not make a genealogy shallow, it makes both loci a single pool whose genealogy is as deep
-as that of the alleles. What the data constrain is therefore a ratio of genealogical
+copies on these arms behave as nearly one pool of alleles: in 10\,kb windows the most similar copy lies on
+the other arm in 49.6\% of cases in PAR1 and on another arm in 74.0\% on the acrocentric short arms (50.1\%
+and 79.4\% expected if the arm made no difference), against at most 6.3\% in the nine other communities of
+two or more arms outside the pseudoautosomal regions (35.7 to 77.7\% expected). In simulations, exchange
+between two loci lowers the depth between them towards the depth within each, which does not change. What the data constrain is therefore a ratio of genealogical
 depths, $R$, and not an interval between exchanges: the average block's common ancestor is 5.9 times
 older than that of two alleles, the sequence beyond 10\,kb of the telomere 6.3 times, the terminal 10\,kb 1.8
 times, and where mixing is complete $R = 1$ (Extended Data Table~\ref{tab:exchange_regimes}). Mixing relative to complete
@@ -937,6 +940,12 @@ and paralogous records join windows on different chromosomes. For each arm pair 
 weighted by aligned base pairs, over records with at least 2\,kb aligned (Extended Data
 Table~\ref{tab:community_tiers}), and Fig.~\ref{fig:fig4}b weights every aligned base pair. For
 Fig.~\ref{fig:fig4}c we counted mismatches and aligned bases in bins of distance from the telomere (2\,kb bins to 50\,kb, coarser beyond), in records whose query and target lie within 2\,kb of the same distance, divided paralogous by allelic divergence per pair of arms and bin (at least 100\,kb aligned in each), and plotted the median over pairs of arms. For Extended Data Fig.~\ref{fig:ed6} we summed the same counts per arm within and beyond 10\,kb, taking as paralogous the records between the arm and any arm of another chromosome. We simulated 20 pairs of arms with 20 haplotypes each (300\,kb, substitutions only) after one duplication without exchange, with a uniform mutation rate or with the rate raised near the telomere, in 100 replicates each, and aligned and counted them as the real data.
+
+\emph{One pool of alleles.} For every flank and for every 10\,kb bin from the telomere we compared the flank with every other
+flank of its community that had at least 5\,kb aligned in the bin (at least five flanks on the same arm and five on other
+arms). We took the share of other-arm flanks among the flanks with the lowest divergence, and as the expected value their
+share among all compared flanks, averaged over flanks and bins for each arm and then over arms. We also simulated the
+coalescence of 200,000 pairs of copies at two loci of equal size that exchange copies at a scaled rate $4Nm$ from 0.05 to 50.
 
 \emph{Duplicon trees.} We intersected the Liftoff gene annotation of each assembly with the windows and
 grouped genes into families by name, merging numbered paralogs and pseudogenes of one family. Of
