@@ -4,13 +4,13 @@
 #SBATCH -c 48
 #SBATCH --mem=120G
 #SBATCH -t 6:00:00
-#SBATCH --exclude=octopus05,octopus06,octopus07
+#SBATCH --exclude=octopus05,octopus06,octopus07,tux05
 #SBATCH -o /moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/logs/%x.%j.log
 # Known-answer test of the part scheme: the first 2,000,000 pairs of SRR12376885 mapped as one input (one part) and as two parts,
 # each through hicpro_part.sbatch steps and hicpro_merge.sbatch. Pass if the deduplicated contacts (chr1 pos1 chr2 pos2 strand1 strand2,
 # sorted) are identical. Runs the two schemes inside this job by calling the two scripts with bash (SLURM variables inherited).
 set -euxo pipefail
-R=/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap; T=$R/hicpro/chunktest; FQ=/moosefs/guarracino/HPRCv2/data/mouse_T2T/hic/SRR12376885
+R=/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap; T=$R/hicpro/chunktest.$SLURM_JOB_ID; FQ=/moosefs/guarracino/HPRCv2/data/mouse_T2T/hic/SRR12376885
 [ ! -e $T ] || { echo "ERROR $T exists"; exit 1; }; mkdir -p $T
 sed "s|O=\$R/hicpro/parts/\$S/p\$P|O=$T/parts/\$S/p\$P|" $R/scripts/hicpro_part.sbatch > $T/part.sh
 bash $T/part.sh one SRR12376885 1 1 2000000 ${FQ}_1.fastq.gz ${FQ}_2.fastq.gz

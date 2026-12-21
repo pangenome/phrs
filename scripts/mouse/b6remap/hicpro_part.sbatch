@@ -3,7 +3,8 @@
 #SBATCH -c 48
 #SBATCH --mem=180G
 #SBATCH -t 48:00:00
-#SBATCH --exclude=octopus05,octopus06,octopus07
+#SBATCH --exclude=octopus05,octopus06,octopus07,tux05
+# tux05 excluded: singularity cannot create loop devices there
 #SBATCH -o /moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/logs/%x.%j.log
 # HiC-Pro 3.0.0 mapping + proc_hic on one part of one Zuo 2021 run against the haploid B6 + mhaESC X/Y/M reference (index_b6xym), with the
 # paper's config (hicpro/config-hicpro.txt) except N_CPU, REFERENCE_GENOME, index and chrom.sizes. Part P of K takes read pairs
@@ -24,7 +25,10 @@ cut1() { set +o pipefail; zcat $1 | awk -v a=$((4*a)) -v b=$((4*b)) -v f=$3 'NR 
 cut1 $FQ1 $W/in/$S/${S}_p${P}_R1.fastq.gz $W/r1.lines & cut1 $FQ2 $W/in/$S/${S}_p${P}_R2.fastq.gz $W/r2.lines & wait
 l1=$(cat $W/r1.lines); l2=$(cat $W/r2.lines); echo "$(date) lines R1 $l1 R2 $l2, expected $((4*n))"
 [ "$l1" -eq $((4*n)) ] && [ "$l2" -eq $((4*n)) ] || { echo "ERROR record count"; exit 1; }
-[ "$($PIGZ -dc $W/in/$S/${S}_p${P}_R1.fastq.gz | head -1 | cut -d' ' -f1)" = "@$SRR.$((a+1))" ] || { echo "ERROR first read is not $SRR.$((a+1))"; exit 1; }
+# the FASTQ records are not in the order of the SRA read numbers (written in blocks), so parts are cut by position; fastq_pair_check.sbatch
+# proves for the whole run that both mates have the same order and that every read number occurs once. Here only the first pair is compared.
+n1=$(set +o pipefail; $PIGZ -dc $W/in/$S/${S}_p${P}_R1.fastq.gz 2>/dev/null | head -1 | cut -d' ' -f1); n2=$(set +o pipefail; $PIGZ -dc $W/in/$S/${S}_p${P}_R2.fastq.gz 2>/dev/null | head -1 | cut -d' ' -f1)
+echo "first read R1 $n1 R2 $n2"; [ -n "$n1" ] && [ "$n1" = "$n2" ] || { echo "ERROR mates differ"; exit 1; }
 cp $IDX/mouse_b6xym.*bt2 $W/index/; cp $IDX/chrom.sizes $W/
 sed -E "s|^N_CPU = .*|N_CPU = $SLURM_CPUS_PER_TASK|; s|^REFERENCE_GENOME = .*|REFERENCE_GENOME = mouse_b6xym|; s|^BOWTIE2_IDX_PATH = .*|BOWTIE2_IDX_PATH = /input/index|" \
   /moosefs/guarracino/HPRCv2/data/mouse_T2T/hic/hicpro/config-hicpro.txt > $W/config-hicpro.txt
