@@ -71,8 +71,7 @@ from misplaced reads. Mouse meiotic contact maps show the same preference, but
 there the shared sequence is mostly satellite DNA next to the centromere. In a three-generation telomere-to-telomere
 pedigree, whole-genome comparison recovers the obligate X-Y crossover in PAR1, the
 pseudoautosomal region shared by the X and Y chromosomes, during male meiosis, but
-finds no exchange between non-homologous ends outside the acrocentric short arms and
-the pseudoautosomal regions, and an assembly error at one paternal chromosome end mimics such an exchange. These results generalize known
+detects no other exchange between non-homologous chromosomes, and an assembly error at one paternal chromosome end mimics such an exchange. These results generalize known
 subtelomeric exchange systems into a near-ubiquitous architecture whose maintenance is
 recurrent, rather than detectable as individual events within a family.
 }
@@ -476,11 +475,12 @@ recent exchange between non-homologous ends can be detected within a single fami
 germline \cite{Bherer2017}, and the same procedure recovers PAR1 sharing between Xp and Yp, the
 obligate site of male sex-chromosome recombination.
 
-On the assemblies of all four individuals corrected with their own reads (Methods), from PAN011 (grandfather) to PAN027 (mother) the only runs between
-non-homologous chromosomes are PAR1 (138\,kb) and acrocentric short arms (20 runs, 348\,kb), and
-one thin run of 10\,kb between an acrocentric short arm and the interior of chr1 (Extended Data
-Fig.~\ref{fig:ed7}c). From PAN010 (grandmother) to PAN027 (8 runs, 190\,kb) and from PAN027 to PAN028 (granddaughter)
-(20 runs, 358\,kb) every run joins two acrocentric short arms.
+On the assemblies of all four individuals corrected with their own reads (Methods), the only exchange between
+non-homologous chromosomes from PAN011 (grandfather) to PAN027 (mother) is PAR1 (138\,kb in two runs, Extended Data
+Fig.~\ref{fig:ed7}c). From PAN010 (grandmother) to PAN027 and from PAN027 to PAN028 (granddaughter) we find none.
+An 18\,kb stretch of the chr21 ribosomal DNA (rDNA) array from PAN011 to PAN027 stays undecided (Methods).
+A second scan without a mapping filter finds the same. Tested with exchanges that we placed at random on the acrocentric short arms, it recovers 82\% of those of 20\,kb and 92\% of those of 40\,kb, but
+15\% of those of 10\,kb, and it cannot see into the assembly gaps that interrupt 30 of the 35 rDNA arrays compared (Methods).
 
 An assembly error can mimic an exchange between non-homologous ends. In both assembly releases the terminal 62\,kb of the chr9q haplotype 2 of PAN011
 is a reverse-complement copy of a segment of his own chr1p (all 61,899 canonical 21-mers of the last 62\,kb fall
@@ -493,21 +493,19 @@ reads alone, without any data from PAN027, and with all candidate ends compared 
 paternal chr9q matches the PAN011 chr9q at IMPG dice similarity (the fraction of the combined sequence of two paths that they share, Methods) 1.0000 across the 20\,kb tract, against 0.9918 for the released haplotype, and his chr3q is
 second at 0.9985.
 
-We conclude that this pedigree contains \textbf{no evidence of exchange between non-homologous ends
-outside the acrocentric short arms and the pseudoautosomal regions}. Within those two compartments such sharing
-is expected: PAR1 crosses over in every male meiosis, and the acrocentric short arms exchange sequence,
-including ribosomal DNA (rDNA) arrays, between non-homologous chromosomes \cite{Guarracino2023}. On the acrocentric short arms and in PAR1, copies on different arms
-are as similar as alleles (ratio 1.00 in both). The ratio is 1.25 in PAR2 and 2.9 to 27.2 in the nine other communities of two or more arms (Extended Data Table~\ref{tab:community_tiers}). Acrocentric-acrocentric sharing
-appears in both germlines, consistent with the rDNA exchange system \cite{Guarracino2023}.
-With no event outside these compartments in the three transmissions we examined, the pedigree
+We conclude that \textbf{PAR1 is the only exchange between non-homologous chromosomes that we detect in this pedigree}.
+PAR1 crosses over in every male meiosis. The acrocentric short arms also exchange sequence, including rDNA arrays, between
+non-homologous chromosomes \cite{Guarracino2023}, but we detect no such event in these three transmissions. On the acrocentric short arms and in PAR1, copies on different arms
+are as similar as alleles (ratio 1.00 in both). The ratio is 1.25 in PAR2 and 2.9 to 27.2 in the nine other communities of two or more arms (Extended Data Table~\ref{tab:community_tiers}).
+With no event outside PAR1 in the three transmissions we examined, the pedigree
 implies no rate of discrete exchange that would conflict with the four discrete 4q/10q transfers
 reported across human populations \cite{dux4_d4z4_fshd_lemmers2010worldwide}.
-Zero events in three transmissions give a Poisson 95\% upper bound of 1.0 event per transmission
+Zero events in three transmissions give a Poisson 95\% upper bound of 1.0 detectable event per transmission
 ($-\ln 0.05/3$), so three transmissions cannot constrain the rate more tightly than that.
 
 \subsection*{Discussion}
 
-Earlier work described human subtelomeres as mosaics of duplicated segments \cite{Linardopoulou2005} and showed that the acrocentric short arms form one recombining community \cite{Guarracino2023}. Across 465 assemblies we find that high-identity sharing extends to 41 of 48 arms and is organized into communities, in which the pseudoautosomal, acrocentric, 10p/18p and 4q/10q systems are local peaks within a broader continuum. The sharing reflects repeated exchange rather than independent duplication, because the pairs of arms that differ most in the interior are less divergent in their terminal 10\,kb, their copies interleave in gene trees and in two families a converted segment passes from mother to child. Within a single family the exchange is not visible, and three transmissions in one pedigree show none outside PAR1 and the acrocentric short arms. Ends that share more sequence are also in more frequent contact, in human somatic cells and in mouse meiotic prophase, where most of the shared sequence is satellite, an association that leaves open whether proximity causes exchange.
+Earlier work described human subtelomeres as mosaics of duplicated segments \cite{Linardopoulou2005} and showed that the acrocentric short arms form one recombining community \cite{Guarracino2023}. Across 465 assemblies we find that high-identity sharing extends to 41 of 48 arms and is organized into communities, in which the pseudoautosomal, acrocentric, 10p/18p and 4q/10q systems are local peaks within a broader continuum. The sharing reflects repeated exchange rather than independent duplication, because the pairs of arms that differ most in the interior are less divergent in their terminal 10\,kb, their copies interleave in gene trees and in two families a converted segment passes from mother to child. Within a single family the exchange is not visible, and three transmissions in one pedigree show none outside PAR1. Ends that share more sequence are also in more frequent contact, in human somatic cells and in mouse meiotic prophase, where most of the shared sequence is satellite, an association that leaves open whether proximity causes exchange.
 The shared sequence itself has a consistent internal architecture
 (Extended Data Fig.~\ref{fig:ed8}). Across the 46 CHM13 arm ends and
 9.5 Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, 98.6\% of matched base pairs
@@ -1305,14 +1303,9 @@ from the released one, the read alignments, the variant calls and the accepted r
 
 For each transmission (Extended Data Fig.~\ref{fig:ed7}c for the transmission from PAN011 to PAN027) we aligned one child haplotype
 (the query) against the combined two-haplotype assembly of the transmitting
-parent (the target) \cite{Cechova2025}, both corrected. We cut each query chromosome into equal
-pieces of at most 2\,Mb, because FastGA stopped the alignment chain short of some chromosome ends
-when the query was a whole chromosome, aligned the pieces in eight groups of whole chromosomes (four for the transmission from PAN010 (grandmother)) with
+parent (the target) \cite{Cechova2025}, both corrected. We aligned whole chromosomes, in eight groups (four for the transmission from PAN010 (grandmother)), with
 sweepga 0.1.1~\cite{sweepga} (commit 02e7ed0d, with its bundled FastGA, frequency threshold 32,
-many-to-many mappings, no scaffold jumps) and returned every alignment to chromosome coordinates.
-When sweepga's conversion to the pairwise mapping format (PAF) failed on a group, we reran the same FastGA call and converted its
-output with ALNtoPAF on one thread, which gave output identical to sweepga's on a group where both ran (180,184
-of 180,184 lines). We filtered to 18:18 mapping classes and summarized the
+many-to-many mappings, no scaffold jumps). We filtered to 10:10 mapping classes, ranked by identity, and summarized the
 query in non-overlapping 2 kb windows, excluding centromeric windows (the centromeric satellite block around the active higher-order repeat (HOR) array in the query's own cenSat annotation), windows
 without alignment support, and windows with inter-chromosomal alignment depth
 above 100. For each retained window we computed impg 0.4.1 (commit 3485adf) similarity and kept
@@ -1324,7 +1317,7 @@ so a window assigned to the non-homologous class has a negative margin.
 
 \emph{Why a margin alone cannot identify a donor here.} At subtelomeric ends the competing sequences are
 near-identical paralogs, so an exchange and a shared family member can both produce a non-homologous
-winner. Genome-wide, among the 2\,kb windows of each transmitted haplotype that align to any non-homologous chromosome of the transmitting parent and also match the homolog (186,264--192,217 per transmission), 0.30--0.48\% have a negative margin, as do 2.3--7.9\% of those within 500\,kb of a chromosome end.
+winner. Genome-wide, among the 2\,kb windows of each transmitted haplotype that align to any non-homologous chromosome of the transmitting parent and also match the homolog (172,441--179,216 per transmission), 0.66--1.17\% have a negative margin, as do 3.3--5.9\% of those within 500\,kb of a chromosome end.
 
 \emph{Competitive similarity test.} Because a call can be lost or created simply by which candidates reach
 the aligner, the competitive test offers all candidate ends simultaneously. We took the terminal 200\,kb of
@@ -1351,9 +1344,27 @@ We joined two
 neighbouring windows into one run only when their query and donor intervals were
 directly adjacent, touching end to end with no gap, on the same donor
 chromosome, haplotype and sequence. We did not bridge gaps or chain non-adjacent
-windows. We drew runs of at least 10 kb with mean identity at least 0.95, shown
-as the PAR1 (pink), acrocentric (dark grey) and same-chromosome (light grey) runs in
-Extended Data Fig.~\ref{fig:ed7}c.
+windows. We kept runs of at least 10 kb with mean identity at least 0.95.
+
+\emph{Comparison of every run with the inherited copy.} On the near-identical acrocentric short arms the alignments of the scan can miss
+the inherited copy, and another chromosome then wins the window. We therefore searched the sequence of every run on both
+parental copies of its own chromosome, letter by letter, and aligned it with minimap2 2.28 (preset asm5) to both copies of its own and of the other
+chromosome. The scan calls 137 runs (2,626\,kb): two in PAR1, 131 between acrocentric short arms and four others. Of the 135
+runs outside PAR1, 121 are identical to the parent's own chromosome over their whole length, and 11 differ from it at one or two
+bases and from the other chromosome at 24 to 368. Of the last three, one on chr13 (16\,kb) and one on chr22 (18\,kb) differ from the inherited
+copy at one place each, where 335 and 128\,bp are missing in the child (the first with two substitutions within 15\,bp). The third, on chr21 (18\,kb), lies in the rDNA array and is closer to the chr14 of PAN011 (30 differences
+against 107). The second scan supports an exchange there over 8\,kb, below its minimum of 10\,kb. The rDNA arrays of both copies of his chr21 contain an assembly gap, so the inherited
+copy can be missing from the assembly, and we leave this run undecided.
+
+\emph{Second scan without a mapping filter.} We aligned each transmitted haplotype to both haplotypes of the parent with minimap2 2.28
+(preset asm5) and took every stretch of at least 10\,kb whose 2\,kb windows (all, or with single exceptions) differ from the own
+chromosome at three or more bases or do not align to it completely. We aligned these stretches again, kept those with five or more differences from the own chromosome, cut them into 20\,kb pieces and
+aligned the pieces to the whole parent with up to 200 alignments each. We called an exchange where at least five consecutive windows differ from another chromosome at one
+base at most, and from both copies of the own chromosome at three or more or lack a copy there. This scan finds only PAR1 (66 and 42\,kb of its two runs), and
+Extended Data Fig.~\ref{fig:ed7}c shows the runs that both scans find. To measure its sensitivity we took stretches of the acrocentric
+short arms of each parent at random positions, put each in place of the matching stretch (aligned over at least 95\% of its length) of another acrocentric short arm
+of the child, at least 60\,kb from assembly gaps, and repeated the scan on the five acrocentric chromosomes. It finds 35 of 240 stretches of 10\,kb (15\%), 197 of 240 of 20\,kb (82\%) and 221 of 240 of
+40\,kb (92\%), and no run elsewhere on these chromosomes.
 
 \emph{Chromosome-copy assignment.} Haplotype-resolved assemblies separate the two
 copies of every chromosome but do not record which parent contributed each copy. For this
@@ -1362,37 +1373,17 @@ PAN027 from parental k-mers), and the released file names do not encode it. We t
 resolved, chromosome by chromosome, the copy inherited from the transmitting parent by
 identity to that parent's two haplotypes before comparison, and we assign a block of tens
 of kilobases to a non-homologous source only when the most similar sequence in the
-transmitting parent's genome lies on another chromosome (the exceptions being PAR1 and the
-acrocentric short arms). Transmissions are
+transmitting parent's genome lies on another chromosome. Transmissions are
 presented only where the donor genome is complete: both of PAN027's parents are sequenced,
 whereas PAN028's father is not, so her paternal copy is excluded from the analysis.
 
-\emph{Pedigree runs and Leiden communities.} We assigned each end of a drawn run to a chromosome arm by
-its position relative to the active centromeric HOR arrays of its own contig (release annotation), and
-each arm to its Leiden community. Of the 51 runs of the three transmissions (1,044\,kb), 50 join arms of
-the same community: the 48 runs between acrocentric short arms and
-the two PAR1 runs. The one exception joins the chr1q pericentromeric region of the paternal
-chr1 of PAN027 at 131.0\,Mb (10\,kb) to the chr22p of PAN011. The number of runs between acrocentric short arms
-depends on which alignments FastGA returns among these near-identical arms. In the 1,529 windows of
-the paternal chr21p of PAN027 between 4.59 and 7.68\,Mb the corrected scan finds the PAN011 chr21
-in every window (dice at least 0.9999 in 1,514), and no non-homologous match is closer. The same scan
-on the released assemblies, which are identical to the corrected ones in these windows of her chr21 and
-in the matching regions of the two PAN011 chr21 copies, finds
-his chr21 in 1,340 of these windows and calls 6 runs (102\,kb) from this arm to his chr13p.
+\emph{Permuted parent-child pairs.} To estimate how often the scan calls a run between non-homologous chromosomes when the transmitted homolog is absent, we repeated it with the same alignment, similarity and run parameters on the two parent-child pairs of this family that did not transmit the query copy: the paternal copy of PAN027 (mother) against PAN010 (grandmother), and her maternal copy against PAN011 (grandfather). Neither target holds a copy identical by descent with the query. The first pair gives 15 runs between non-acrocentric chromosomes (256\,kb) and the second 13 (178\,kb), against one (10\,kb, an inherited copy) in the three true transmissions. Runs between acrocentric short arms number 136 (2,634\,kb) and 136 (2,392\,kb), against 36 and 26 in the true paternal and maternal transmissions, and runs between an acrocentric short arm and another chromosome 2 (52\,kb) and 6 (76\,kb), against 2 (32\,kb) and none. The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 (25 runs, 432\,kb). The comparison with the own chromosome separates the two situations: outside PAR1 the other chromosome is closer in 129 of 153 runs of the first pair and 129 of 155 of the second, against 3 of 135 in the true transmissions. The first pair includes five runs from the chr1p of PAN027 to the chr5q of PAN010 (identity 0.906--0.997 to her chr1p and 0.999 to her chr5q), and one run of 16\,kb from chr9q to chr3q (0.9911 to her chr9q and 0.9932 to her chr3q). The scan therefore calls runs between non-homologous ends when the transmitted homolog is missing from the target, as at the misassembled chr9q of PAN011 in the released assembly.
 
-\emph{Permuted parent-child pairs.} To estimate how often the scan calls a run between non-homologous chromosomes when the transmitted homolog is absent, we repeated it with the same alignment, similarity and run parameters on the two parent-child pairs of this family that did not transmit the query copy: the paternal copy of PAN027 (mother) against PAN010 (grandmother), and her maternal copy against PAN011 (grandfather). Neither target holds a copy identical by descent with the query. The first pair gives 13 runs between non-acrocentric chromosomes (226\,kb) and the second 9 (134\,kb), against none outside PAR1 in the three true transmissions. Runs between acrocentric short arms number 187 (3,864\,kb) and 189 (3,344\,kb), against 20 and 8 in the true paternal and maternal transmissions, and runs from an acrocentric short arm to another chromosome number 5 (90\,kb) and 7 (90\,kb), against 1 (10\,kb) in the true paternal transmission. The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 (25 runs, 432\,kb). The first pair includes five runs from the chr1p of PAN027 to the chr5q of PAN010 (identity 0.928--0.996 to her chr1p and 0.999 to her chr5q), and one run of 16\,kb from chr9q to chr3q (0.9894 to her chr9q and 0.9922 to her chr3q). The scan therefore calls runs between non-homologous ends when the transmitted homolog is missing from the target, as at the misassembled chr9q of PAN011 in the released assembly.
-
-\emph{Assembly quality of the runs.} Besides the read-based correction of all four assemblies, we
-counted Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads) inside each
-run, on the transmitted haplotype and on the donor haplotype. Outside PAR1 the 49 runs carry no such
-k-mer on either side, against 19.0 and 23.4 expected from each haplotype's genome-wide rate. The two
-PAR1 runs carry 26 such k-mers in PAN027 and 91 in PAN011 (2.3 and 4.3 expected). None of the 102 run intervals (51 runs, transmitted and donor side) contains an N, and each is spanned end to end, with 5\,kb on each side, by at least 4 single ONT reads of its carrier at mapping quality 20 or more (75 also by single HiFi reads, 45 of them with 5\,kb on each side), counted on the winnowmap 2.03 alignments of each person's reads to version 1.3.1 after lifting the intervals with the release chain (no interval differs between the two versions).
-
-\emph{Support of the PAR1 and acrocentric runs.} PAR1 is an obligate exchange and serves as the positive
+\emph{PAR1 runs.} PAR1 is an obligate exchange and serves as the positive
 control. Across 138\,kb in two runs the paternal Xp of PAN027 (mother) matches the Yp of PAN011 (grandfather) at mean identity
-0.99960 and 0.99992, and his Xp at 0.901 and 0.877. The
-acrocentric runs recur across the short arms: the 11 transmitted acrocentric short arms with runs carry
-1 to 11 runs each, from 1 to 4 donor short arms. Every run, with its arms, communities, identities and
+0.99960 and 0.99992, and his Xp at 0.899 and 0.877. The two runs carry 26 Merqury error k-mers (assembly 21-mers absent from the person's Illumina reads)
+in PAN027 and 91 in PAN011, against 2.3 and 4.3 expected from each haplotype's genome-wide rate. None of their four intervals (transmitted and donor side) contains an N, and each is spanned end to end, with 5\,kb on each side, by at least 5 single ONT reads of its carrier at mapping quality 20 or more, counted on the winnowmap 2.03 alignments of each person's reads to version 1.3.1 after lifting the intervals with the release chain (no interval differs between the two versions).
+Every run of the scan, with its arms, its identities, the comparison with the inherited copy and its
 Merqury counts, is listed in \texttt{submission/supporting\_material/Fig5\_pedigree\_runs.tsv}.
 
 \subsection*{Data availability}
@@ -1571,15 +1562,14 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     \put(0.4,17.0){\textbf{\large\sffamily c}}\end{overpic}\\[3pt]
   {\fontsize{6}{7}\selectfont\sffamily\textbf{Match type}\quad
     \fivesw{b8bdc3}~same chromosome\quad
-    \fivesw{6f6f6f}~acrocentric\quad
     \fivesw{E7298A}~PAR1 (obligate)}
   \caption{\textbf{An assembly error in one paternal haplotype mimics an ectopic exchange.}
     \textbf{a}, The WashU three-generation pedigree: PAN011 (grandfather),
     PAN010 (grandmother), PAN027 (mother) and PAN028 (granddaughter), whose father is
     unsampled (grey square). \textbf{b}, Best-match identity in 2\,kb windows along the PAN027
     paternal chr9q subtelomere. Against the released assembly the match to the chr9q of PAN011 (grandfather)
-    haplotype 2 (grey) falls across the shaded 20\,kb tract while his best match on another chromosome (orange, ``other chr.'', the same on both assemblies) stays
-    near-identical, his chr3q (haplotype 2 in 7 and haplotype 1 in 3 of the 10 tract windows, chr19 in 7 windows outside the tract), the signature an exchange would leave. At this locus it comes from an assembly
+    haplotype 2 (grey) falls across the shaded 20\,kb tract while his best match on another chromosome (orange, ``other chr.'', drawn from the corrected assemblies) stays
+    near-identical, his chr3q (haplotype 2 in all ten tract windows, chr19 in 8 windows outside the tract), the signature an exchange would leave. At this locus it comes from an assembly
     error: the released terminus is a copy of his own chr1p (graph dice similarity, the shared fraction of the combined sequence content of two paths in the alignment graph, Methods, 0.9918 to the PAN027 sequence in
     the tract), so the closest remaining sequence wins by default. Against the corrected assembly his
     chr9q (blue) matches at 1.000 across the tract (dice 1.0000).
@@ -1587,13 +1577,10 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     with the two haplotypes of PAN011 (upper, lower), after we corrected the assemblies of
     all four individuals (Methods). The corrected PAN011 chr9q terminus comes from his own
     high-fidelity reads alone. Chromosomes are concatenated and scaled by length. Grey
-    ribbons are same-chromosome chains, dark grey ribbons join acrocentric short arms and
-    the pink ribbon marks PAR1 (138\,kb in two runs), which is obligate. On the corrected assemblies the
+    ribbons are same-chromosome chains and
+    the pink ribbon marks PAR1 (138\,kb in two runs), which is obligate and is the only exchange that both scans find (Methods). On the corrected assemblies the
     paternal chr9q of PAN027 matches the PAN011 chr9q at dice 1.0000 across the tract
-    and his chr3q comes second (0.9985). PAR1
-    is the only exchange outside the acrocentric short arms. One thin run joins interior
-    sequence to an acrocentric short arm: the PAN027 chr1 (131.02--131.03\,Mb, 10\,kb) to the
-    PAN011 chr22p. It does not lie at a chromosome end.}
+    and his chr3q comes second (0.9985).}
   \label{fig:ed7}
 \end{figure}
 

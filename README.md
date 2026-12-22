@@ -296,7 +296,7 @@ python3 scripts/popgen/genomewide_fst_hprcv2.py combine $P/popgen_final33/fst_hu
 
 ### 14. Pedigree
 
-- What it does: corrects the WashU pedigree assemblies (release v1.3.2), aligns parent and child chromosome ends directly in 2 kb windows, finds runs that match a non-homologous end and tests them against permuted parent-child pairs.
+- What it does: corrects the WashU pedigree assemblies (release v1.3.2), aligns whole chromosomes of parent and child in 2 kb windows, finds runs that match a non-homologous chromosome, compares each run with the inherited copy, repeats the scan without a mapping filter and tests both against permuted parent-child pairs.
 - Scripts: `scripts/pedigree/fig5_v131_check/run_v132.sh`, `scripts/pedigree/fig5_v131_check/make_v132_package.sh`, `scripts/pedigree/fig5_v131_check/p1/run_p1.sh` (step map in `scripts/pedigree/fig5_v131_check/p1/steps.tsv`, every submit line in `scripts/pedigree/fig5_v131_check/p1/submitted.tsv`).
 - Commands (the assemblies with `run_v132.sh ROOT CORES_1 CORES_2 CORES_3 CORES_4`, then):
 
@@ -307,8 +307,9 @@ bash run_p1.sh --submit v132
 
 - Input: the released WashU assemblies and the HiFi, ONT and Illumina reads of the four individuals.
 - Output: `release_v1.3.2/` under the pedigree working directory and the run tables (job 2994224, `figs_cluster.sbatch`).
-- Centromere mask in each assembly's own coordinates: `scripts/pedigree/fig5_v131_check/cenfix/` (`cen_mask.py`, `cenfix_submit.sh`, `cenfix_submit2.sh`, README there). It reruns the window filter and the similarity steps of the three transmissions, the released v1.3.1 paternal scan and the permuted parent-child pairs. The runs of the three transmissions are byte-identical to job 2994224. The paper's window counts, the permuted-pair counts and Extended Data Fig. 7c come from these runs (`cenfix/ed6/`).
-- Genome-wide identity-margin distribution (Methods, Response Fig. 2): `scripts/pedigree/fig5_v131_check/margins/margins.py` and `plot_margins.R`, run on the own-mask tables (output `scripts/pedigree/fig5_v131_check/cenfix/margins2/`).
+- Centromere mask in each assembly's own coordinates: `scripts/pedigree/fig5_v131_check/cenfix/` (`cen_mask.py`, README there).
+- Scan of the paper (whole chromosomes, 10:10 filter), comparison with the inherited copy, second scan, implanted exchanges and permuted pairs: `scripts/pedigree/fig5_v131_check/wholecmp/` (README there, every submit line in `submitted.tsv`).
+- Genome-wide identity-margin distribution (Methods, Response Fig. 2): `scripts/pedigree/fig5_v131_check/margins/margins.py` and `plot_margins.R`, output `scripts/pedigree/fig5_v131_check/wholecmp/margins/`.
 
 ### 15. Figures, Source Data and the manuscript
 

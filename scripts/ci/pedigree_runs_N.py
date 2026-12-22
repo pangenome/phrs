@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Count N and other non-ACGT bases in the query and donor interval of each of the 51 pedigree runs (Extended Data Fig. 6)
+"""Count N and other non-ACGT bases in the query and donor interval of each run in a pedigree run table
 and within 50 kb on each side, reading the bgzip v1.3.2 assemblies by random access (.fai + .gzi).
 Intervals come from data/audit_sources/pedigree/own_pedigree_runs.runs.tsv (copy given as RUNS).
 usage (octopus01): python3 pedigree_runs_N.py RUNS > pedigree_runs_N.tsv"""

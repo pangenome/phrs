@@ -1,0 +1,3 @@
+transmission	chrom	start	end	windows	donor_windows
+pat	chrX	16000	82000	33	chrY:33
+pat	chrX	108000	150000	21	chrY:21

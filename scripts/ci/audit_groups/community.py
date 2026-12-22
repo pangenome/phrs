@@ -194,13 +194,10 @@ def run(A):
     need(L, f"high-identity sharing extends to {n_arm} of {n_all} arms in {len(haps)} assemblies", CT)
     # ---- pedigree runs of Referee #1 minor point 8
     PR = "submission/supporting_material/Fig5_pedigree_runs.tsv"; pr = A.tsv(PR); par1 = sorted((r for r in pr if r["category"] == "PAR_XY"), key=lambda r: int(r["query"].split(":")[1].split("-")[0]))
-    iv = [tuple(int(x) for x in r["query"].split(":")[1].split("-")) for r in par1]; kbp = lambda r: int(r["bp"]) // 1000; tot_bp = sum(int(r["bp"]) for r in pr); od = [r for r in pr if r["category"] == "acro_other"]
+    iv = [tuple(int(x) for x in r["query"].split(":")[1].split("-")) for r in par1]; kbp = lambda r: int(r["bp"]) // 1000
     fact("each PAR1 run length is the width of its query interval", all(int(r["bp"]) == e - s for r, (s, e) in zip(par1, iv)) and len(par1) == 2, PR)
     need(L, f"PAR1 gives {W[len(par1)]} runs, {kbp(par1[0])} kb (chrX {iv[0][0]:,}-{iv[0][1]:,}) and {kbp(par1[1])} kb (chrX {iv[1][0]:,}-{iv[1][1]:,})", PR)
     need(L, f"The {sum(kbp(r) for r in par1)} kb is their sum", PR); need(L, f"PAR1, {sum(kbp(r) for r in par1)} kb in the text against {kbp(par1[0])} kb in the figure", PR)
-    q = od[0]["query"]; need(L, f"has one run of the same kind, {kbp(od[0])} kb from the chr1q pericentromeric region at {int(q.split(':')[1].split('-')[0]) / 1e6:.0f} Mb to chr22p", PR)
-    fact("one run joins a non-acrocentric arm to an acrocentric short arm, chr1q to chr22p", len(od) == 1 and (od[0]["query_arm"], od[0]["donor_arm"]) == ("chr1_q", "chr22_p"), PR)
-    need(L, f"It is the satellite-type call the referee anticipated, {len(od)} of the {len(pr)} runs and {kbp(od[0])} kb of {tot_bp // 1000:,} kb", PR)
     # ---- numbers that are not data
     A.exempt(N, "complete chromosome 4 assemblies", E[3]); A.exempt(L, "Science 349:aab3761", E[5]); A.exempt(L, "1000 Genomes Project Consortium 2015", E[5]); A.exempt(L, "~2.7 Mb (major point 8)", E[4])
     lay1 = r"\labelfig:fig2 \endfigure \beginfigure[h!] \centering \makebox[\linewidth][l]\hspace*22.1pt% \beginoverpic[scale=1,abs,unit=1pt]fig/MainFigures/Fig3a_human_scatter.pdf% \put(-6,127.8)\textbf\large\sffamily a\endoverpic\hspace9.3pt% \raisebox-9.59pt\beginoverpic[scale=1,abs,unit=1pt]fig/MainFigures/Fig3b_porec_community.pdf% \put(-6,149)\textbf\large\sffamily b\endoverpic\par \makebox[\linewidth][l]\hspace*22.1pt% \beginoverpic[scale=1,abs,unit=1pt]fig/MainFigures/Fig3c_mouse_zygotene.pdf% \put(-6,127.8)\textbf\large\sffamily c\endoverpic"

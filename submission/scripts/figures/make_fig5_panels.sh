@@ -14,16 +14,10 @@ trap 'rm -rf "$TMP"' EXIT
 # crop window (SVG user units): keep content y in [CROP_Y0, CROP_Y0+CROP_H]
 # and trim empty left margin (content/row-labels start at x~186) to give the
 # chromosomes more horizontal space when scaled to \linewidth.
-# Colour ONLY the runs we claim: the obligate PAR1 control and the single exchange
-# supported by the donor-heterozygosity test. Everything else (notably 1p/5q) is drawn
-# gray, because the class-winner rule also colours thin-margin runs that are
-# indistinguishable from standing polymorphism among the grandparents' haplotypes.
-ONLY_CATEGORIES="PAR_XY,chr9_chr3_candidate"
-
 CROP_Y0=75; CROP_H=565; CROP_X0=100; CROP_W=$((3600 - CROP_X0))  # 100, not 165: at 165 the middle row label is cut to "ELF.p"
 
-gen () {  # id  query_label  h1_label  h2_label  out_base  [data_prefix (default fig5_)]
-  local id="$1" q="$2" h1="$3" h2="$4" base="$5" dp="${6:-fig5_}"
+gen () {  # id  query_label  h1_label  h2_label  out_base  data_prefix  run_table
+  local id="$1" q="$2" h1="$3" h2="$4" base="$5" dp="$6" rt="$7"
   echo ">>> panel $base ($id)"
   FIG5_HIDE_LEGEND=1 python3 "$PLOTTER" \
     --comparison-id "$id" \
@@ -32,7 +26,7 @@ gen () {  # id  query_label  h1_label  h2_label  out_base  [data_prefix (default
     --target-fai "data/${dp}${id}.target.fa.fai" \
     --output-dir "$TMP" \
     --query-label "$q" --target-h1-label "$h1" --target-h2-label "$h2" \
-    --only-categories "${ONLY_CATEGORIES:-}" \
+    --only-categories "${ONLY_CATEGORIES:-}" --confirmed "$rt" \
     --panel-label ""
   local svg="$TMP/${id}.whole_genome_homologous_context_ribbon.svg"
   local cropped="$TMP/${base}.crop.svg"
@@ -63,18 +57,14 @@ PY
 }
 
 
-# Retired with the label correction: the maternal (PAN027mat_vs_PAN010) and KID
-# (PAN028mat_vs_PAN027) ribbon panels. The KID panel queried hap1, which is the
-# paternal copy on chr1,3,5,9 - see RESPONSE_CHANGELOG.md.
-# Extended Data Fig. 7C: the same comparison on the corrected v1.1 assemblies of all four individuals (G1 reassembly, father's
-# chr9q end from his own HiFi reads, SELF.m chr22q tip trim), query in 2 Mb pieces, N=18 mapping filter
-# (scripts/pedigree/fig5_v131_check: fig5_align_chunk.sbatch, fig5_similarity_s.sbatch; washu_v131/fig5_final/n18/pat).
-# Only PAR1 is coloured: no chr9q/chr3q or chr1p/chr5q run remains.
+# Extended Data Fig. 7C: the transmission PAN011 to PAN027 on the corrected assemblies v1.3.2, whole chromosomes, 10:10 mapping filter
+# (scripts/pedigree/fig5_v131_check/wholecmp). Of the called runs only those that the second scan without a mapping filter also finds
+# are drawn (column direct_scan of the run table): the two PAR1 runs.
 # CROP_X0 0 (was 100; at 165 the middle row label was cut to "ELF.p"): the two-line labels PAN011 / hap N (grandfather) then clear
 # the panel letter C that paper.tex puts at the top left
 # FIG5_CALLOUT_AT: the PAR1 label sits in the free area above chr10-12 with a leader to the run (above PAR1 it overlapped the
 # grey chrX ribbons, 2026-12-17)
 # FIG5_PT_PER_UNIT: text in pt on the page (paper.tex includes the panel at the 338.59 pt text width over 3600 units): track labels on
 # three lines at 6 pt, chromosome numbers at 5 pt (2026-12-18); CROP_Y0 0 and CROP_H 690 keep the raised numbers and the third label line
-CROP_X0=0 CROP_W=3600 CROP_Y0=0 CROP_H=690 FIG5_PT_PER_UNIT=0.0940522 ONLY_CATEGORIES="PAR_XY" FIG5_CALLOUT_AT="2650,185,end" gen PAN027pat_vs_PAN011_joint "PAN027|paternal|(mother)" "PAN011|hap 1|(grandfather)" "PAN011|hap 2|(grandfather)" ED7C_paternal_corrected "${ED7C_PREFIX:-fig5_v132_}"
+CROP_X0=0 CROP_W=3600 CROP_Y0=0 CROP_H=690 FIG5_PT_PER_UNIT=0.0940522 ONLY_CATEGORIES="PAR_XY" FIG5_CALLOUT_AT="2650,185,end" gen PAN027pat_vs_PAN011_joint "PAN027|paternal|(mother)" "PAN011|hap 1|(grandfather)" "PAN011|hap 2|(grandfather)" ED7C_paternal_corrected fig5_v132_ submission/supporting_material/Fig5_pedigree_runs.tsv
 echo "done: $OUT/ED7C_paternal_corrected.{pdf,png}"

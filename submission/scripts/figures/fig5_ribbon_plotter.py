@@ -1349,6 +1349,13 @@ def parse_args() -> argparse.Namespace:
         "the donor-heterozygosity test), because the class-winner rule colours any run where "
         "the paralogous match wins by even a thin margin, which includes standing polymorphism.",
     )
+    parser.add_argument(
+        "--confirmed",
+        type=Path,
+        default=None,
+        help="Run table with the columns query (SEQ:start-end) and direct_scan (submission/supporting_material/Fig5_pedigree_runs.tsv). "
+        "Only runs with direct_scan 1, found also by the second scan without a mapping filter, are drawn.",
+    )
     parser.add_argument("--query-label", default="PAN027 paternal")
     parser.add_argument("--target-h1-label", default="PAN011 h1")
     parser.add_argument("--target-h2-label", default="PAN011 h2")
@@ -1377,6 +1384,12 @@ def main() -> None:
     all_runs = group_runs(segments)
     validate_run_spans(all_runs, "interchrom all")
     runs = high_confidence_runs(all_runs)
+    if _args.confirmed:
+        with open(_args.confirmed) as handle:
+            table = {row["query"]: row["direct_scan"] for row in csv.DictReader(handle, delimiter="\t")}
+        called = len(runs)
+        runs = [run for run in runs if table[f"{run.query_seq}:{run.query_start}-{run.query_end}"] == "1"]
+        print(f"runs called {called}, drawn after --confirmed {_args.confirmed}: {len(runs)}")
     validate_run_spans(runs, "interchrom drawn")
     homolog_segments = read_homolog_segments(config.class_winners)
     all_homolog_runs = group_homolog_runs(homolog_segments)

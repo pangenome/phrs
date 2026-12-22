@@ -16,13 +16,13 @@ Run every script from the repo root. Each script logs its inputs and rows kept a
 | `Source_Data_ED4.xlsx` | ED4a-ED4d | `submission/scripts/source_data/make_source_data_ed4.py` |
 | `Source_Data_ED5.xlsx` | ED5 (tip order and arm of every copy, 25 trees), ED5_trees (per-tree counts and Newick topology) | `submission/scripts/source_data/make_source_data_ed7.py` |
 | `Source_Data_ED6.xlsx` | ED6 (one row per drawn arm: community, group in the figure, aligned bases, divergences and ratios within and beyond 10 kb) | `submission/scripts/source_data/make_source_data_ed5.py` |
-| `Source_Data_ED7.xlsx` | ED7b, the 2 kb windows of panel B (released and corrected assemblies), and ED7c, the 23 drawn non-homologous runs | `submission/scripts/make_pedigree_source_data.py` with the WashU v1.3.2 settings in its header (`PSD_REL`, `PSD_CORR`, `PSD_RUNS=data/PAN027pat_vs_PAN011_joint.v132.whole_genome_ribbon_runs.tsv`, `PSD_SHIFT=7731`, `PSD_CORR_SHIFT=67`), numbers stored as numbers since 2026-12-18 (on 2026-12-11 we renamed the file and sheets from ED7 to ED6 with identical cells, on 2026-12-19 from ED6 to ED7 with identical cells when we numbered the Extended Data figures in the order of first citation, and on 2026-12-11 we removed the ED7D sheets of the deleted candidate panel and the dot-plot file of the deleted pairwise-alignment figure) |
+| `Source_Data_ED7.xlsx` | ED7b, the 2 kb windows of panel b (released and corrected assemblies), and ED7c, the 40 runs from PAN011 to PAN027 with their comparison with the inherited copy (`direct_scan` 1 = drawn) | `submission/scripts/make_pedigree_source_data.py` |
 | `Source_Data_ED8.xlsx` | ED8 (one row per 25 kb tile of the 12 drawn ends, own community, partner arm, partner community, aligned bp, block and its label) | `submission/scripts/source_data/make_source_data_ed3.py` |
 
 The script file names keep the numbering before 2026-12-19, so `make_source_data_ed1.py` writes `Source_Data_ED3.xlsx`, `make_source_data_ed3.py` writes ED8, `make_source_data_ed5.py` writes ED6, `make_source_data_ed7.py` writes ED5 and `make_source_data_ed8.py` writes ED1.
 
 ED7a is the pedigree drawing and has no data. The gray same-chromosome chains of ED7c come from
-`data/fig5_v132_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz` (WashU v1.3.2, scan with each assembly's own centromere, `scripts/pedigree/fig5_v131_check/cenfix/`).
+`data/fig5_v132_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz` (WashU v1.3.2, whole chromosomes, 10:10 filter, `scripts/pedigree/fig5_v131_check/wholecmp/`).
 
 Inputs outside the repo are on `/moosefs` and are read with `--json`. We built the sheets on 2026-12-11 from local copies with these sha256 checksums (on 2026-12-18 we changed the spelling of labels in Fig1, Fig3, Fig4, ED5, ED6 and ED8 (numbering of 2026-12-19) and the C9 color in Fig2, values unchanged):
 

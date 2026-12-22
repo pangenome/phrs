@@ -2,16 +2,16 @@
 
 Covers the paper sections "Direct test for exchange between non-homologous ends", "Pedigree direct-alignment windows", the legend of Extended Data
 Fig. 7, and the letter sections "Referee #1 Major point 2" and "Referee #5 L229-230". Every value comes from a table of the final scan
-(own centromere masks, corrected assemblies v1.3.2, 754-seed partition), the release README, a script or a log.
+(whole chromosomes, 10:10 mapping filter, own centromere masks, corrected assemblies v1.3.2), the release README, a script or a log.
 Sources: data/audit_sources/pedigree/ (MANIFEST.tsv lists origin host, path and md5, scripts/ci/audit_groups/make_pedigree_sources.py derives the rest),
-scripts/pedigree/fig5_v131_check/cenfix/margins2/ (final margins), data/fig5_{v132,rel131}_*.class_winners*.tsv.gz (same md5 as the cluster files of the final scan).
+scripts/pedigree/fig5_v131_check/wholecmp/margins/ (final margins), data/fig5_{v132,rel131}_*.class_winners*.tsv.gz (same md5 as the cluster files of the final scan).
 The 21-mer and collinearity check and the minimap2 alignment of the 20 kb tract are derived by make_pedigree_sources.py from the v1.3.1 and v1.3.2 assemblies."""
 import collections, hashlib, io, lzma, math, re, statistics
 
 
 def run(A):
     P, L, G, E, W = A.PAPER, A.LETTER, "pedigree", A.EXEMPT, A.WORD
-    D, F = "data/audit_sources/pedigree/", "scripts/pedigree/fig5_v131_check/"; M = F + "cenfix/margins2/"
+    D, F = "data/audit_sources/pedigree/", "scripts/pedigree/fig5_v131_check/"; M = F + "wholecmp/margins/"
     both = lambda ph, src: [A.need(G, d, ph, src) for d in (P, L)]
     num = lambda s: int(str(s).replace(",", "").replace("_", ""))
     kb = lambda bp: f"{bp / 1000:,.0f}"
@@ -27,29 +27,29 @@ def run(A):
         for v in ("version 1.3.1", "version 1.3.2"): A.exempt(d, v, E[1])
         A.exempt(d, "haplotype 1", E[3]); A.exempt(d, "haplotype 2", E[3])
     A.exempt(L, "Response Figure 2", E[0])
-    for ph in ("What we did. 1.", "(Data availability). 2.", "0.95. 3."): A.exempt(L, ph, E[4])
+    for ph in ("What we did. 1.", "(Data availability). 2.", "mapping filter. 3."): A.exempt(L, ph, E[4])
 
     # ---- parameters of the scan, from the logs and scripts that ran it
     LOG = D + "v132_scan_log_heads.log"; SIM = F + "fig5_similarity_s.sbatch"; PLOT = "submission/scripts/figures/fig5_ribbon_plotter.py"
     sw, im = A.grab(LOG, r"^sweepga ([\d.]+)$"), A.grab(LOG, r"^impg ([\d.]+)$")
-    freq, piece, nmap = A.grab(LOG, r"frequency(\d+)\.piece", int), A.grab(LOG, r"piece(\d+)\.batches", int), A.grab(LOG, r"--num-mappings (\d+:\d+)")
+    freq, nmap = A.grab(LOG, r"frequency(\d+)\.piece", int), A.grab(LOG, r"--num-mappings (\d+:\d+)")
     BT = {t: A.grab(LOG, rf"cid={c} raw=\S*batches(\d+)", int) for t, c in (("pat", "PAN027pat_vs_PAN011_joint"), ("mat", "PAN027mat_vs_PAN010_joint"), ("kid", "PAN028mat_vs_PAN027_joint"))}
     A.fact(G, "the PAN011 to PAN027 and PAN027 to PAN028 alignments ran in the same number of groups, the PAN010 to PAN027 alignment in fewer", BT["pat"] == BT["kid"] > BT["mat"], LOG)
     win, maxd = A.grab(SIM, r"--window-size (\d+)", int), A.grab(SIM, r"--max-depth (\d+)", int)
     minbp, minid = A.grab(PLOT, r"run\.bp >= ([\d_]+) and run\.mean_inter_identity", num), A.grab(PLOT, r"run\.mean_inter_identity >= ([\d.]+) and run\.donor", float)
     hif, pb, mer = A.grab(F + "build_hifiasm.sh", r"--branch ([\d.]+)"), A.grab(F + "pb_dv.sh", r"parabricks_([\d.]+)-1\.sif"), A.grab(F + "short_meryl.sbatch", r"meryl count k=(\d+)", int)
     mq, dup = A.grab(F + "edit_mapq.sh", r"bases_q20 \(MAPQ >= (\d+)\)", int), A.grab(F + "edit_longdv.py", r"int\(q20\) < ([\d.]+) \* int\(a\)", float)
-    saved, run1 = A.grab(D + "chk_kid_g1.log", r"saved lines (\d+) md5", int), A.grab(D + "chk_kid_g1.log", r"run1 lines (\d+) md5", int)
-    A.fact(G, "the saved sweepga output and the rerun with ALNtoPAF have the same lines (only saved 0, only run1 0)", saved == run1 and A.grab(D + "chk_kid_g1.log", r"only saved (\d+), only run1 \d+", int) == A.grab(D + "chk_kid_g1.log", r"only saved \d+, only run1 (\d+)", int) == 0, D + "chk_kid_g1.log")
     src = f"{LOG}, {SIM}, {PLOT}, {F}pb_dv.sh, {F}build_hifiasm.sh, {F}edit_mapq.sh, {F}edit_longdv.py"
-    for ph in (f"We cut each query chromosome into equal pieces of at most {piece // 10 ** 6} Mb", f"in {W[BT['pat']]} groups of whole chromosomes ({W[BT['mat']]} for the transmission from PAN010 (grandmother)) with sweepga {sw}",
-               f"frequency threshold {freq}, many-to-many mappings", f"({saved:,} of {run1:,} lines)", f"We filtered to {nmap} mapping classes and summarized the query in non-overlapping {win // 1000} kb windows",
-               f"inter-chromosomal alignment depth above {maxd}", f"we computed impg {im}", f"We drew runs of at least {minbp // 1000} kb with mean identity at least {minid}", f"hifiasm {hif}, Flye", f"Parabricks {pb} DeepVariant"):
+    whole = A.grab(LOG, r"piece(\d+)\.batches", int); fai_ = [int(l.split("\t")[1]) for l in A.raw("data/fig5_v132_PAN027pat_vs_PAN011_joint.query.fa.fai").splitlines()]
+    A.fact(G, "the piece size of the alignment is longer than every query chromosome, so the queries are whole chromosomes", whole > max(fai_), LOG)
+    for ph in (f"We aligned whole chromosomes, in {W[BT['pat']]} groups ({W[BT['mat']]} for the transmission from PAN010 (grandmother)), with sweepga {sw}",
+               f"frequency threshold {freq}, many-to-many mappings", f"We filtered to {nmap} mapping classes, ranked by identity, and summarized the query in non-overlapping {win // 1000} kb windows",
+               f"inter-chromosomal alignment depth above {maxd}", f"we computed impg {im}", f"We kept runs of at least {minbp // 1000} kb with mean identity at least {minid}", f"hifiasm {hif}, Flye", f"Parabricks {pb} DeepVariant"):
         A.need(G, P, ph, src)
-    for ph in (f"We cut the query into {piece // 10 ** 6} Mb pieces", f"We filtered the alignments to {nmap} mappings and classified {win // 1000} kb windows", f"We drew runs of at least {minbp // 1000} kb at identity at least {minid}"): A.need(G, L, ph, src)
+    for ph in (f"We aligned whole chromosomes, filtered the alignments to {nmap} mappings, as in the submission, and classified {win // 1000} kb windows", f"We kept runs of at least {minbp // 1000} kb at identity at least {minid}"): A.need(G, L, ph, src)
     both(f"Where fewer than {100 * dup:.0f}% of the short-read bases at a site had mapping quality {mq} or more", src)
     A.need(G, P, f"assembly {mer}-mers absent from the individual's Illumina reads", F + "short_meryl.sbatch")
-    A.need(G, P, f"(assembly {mer}-mers absent from the person's Illumina reads) inside each run", F + "short_meryl.sbatch"); A.need(G, L, f"(assembly {mer}-mers absent from the person's Illumina reads) on both sides of each run", F + "short_meryl.sbatch")
+    A.need(G, P, f"Merqury error k-mers (assembly {mer}-mers absent from the person's Illumina reads)", F + "short_meryl.sbatch"); A.need(G, L, f"(assembly {mer}-mers absent from the person's Illumina reads) on both sides of the PAR1 runs", F + "short_meryl.sbatch")
 
     # ---- the release v1.3.2 (correction of the four assemblies)
     RD = D + "release_README.md"; ch = A.tsv(D + "release_changes.summary.tsv"); qv = A.tsv(D + "release_qv.tsv")
@@ -86,25 +86,19 @@ def run(A):
     A.need(G, P, f"Methods) {dco:.4f} across the", dsrc)
     A.fact(G, "every canonical k-mer of the segment falls within chr1p", dk["kmer_in_chr1p"] == dk["kmer_total"], DK)
     A.need(G, P, f"(all {dk['kmer_total']:,} canonical {dk['kmer_k']}-mers of the last {dk['kmer_block_bp'] / 1000:.0f} kb fall within chr1p, and {dk['kmer_anti_diagonal_kmers']:,} of them lie on one anti-diagonal", DK)
-    NS = "data/audit_sources/pedigree/pedigree_runs_N.tsv"; ns = A.tsv(NS); runs = A.tsv("data/audit_sources/pedigree/own_pedigree_runs.runs.tsv")
-    A.fact(G, "the N table holds the query and donor interval of every run", len(ns) == 2 * len(runs) and {(r["run_id"], r["region"]) for r in ns} == {(r["run_id"], r[k]) for r in runs for k in ("query", "donor")}, NS)
-    A.fact(G, "no interval holds an N or another non-ACGT base, and every interval was read in full", all(int(r["N_in"]) == 0 and int(r["nonACGTN_in"]) == 0 for r in ns) and all(int(r["len_read"]) == int(r["region"].rsplit("-", 1)[1]) - int(r["region"].rsplit(":", 1)[1].split("-")[0]) for r in ns), NS)
-    RS = "data/audit_sources/pedigree/runs_read_span.tsv"; rsp = A.tsv(RS); iv = {}
-    for r in rsp: iv.setdefault((r["run_id"], r["role"], r["region_v132"]), []).append(r)
+    NS = D + "pedigree_runs_N.tsv"; RS = D + "runs_read_span.tsv"; VC = D + "pedigree_runs_vcf.tsv"; pq = {r[k] for r in A.tsv(D + "own_pedigree_runs.runs.tsv") if r["category"] == "PAR_XY" for k in ("query", "donor")}
+    ns = [r for r in A.tsv(NS) if r["region"] in pq]; rsp = [r for r in A.tsv(RS) if r["region_v132"] in pq]; vc = [r for r in A.tsv(VC) if (r["run_id"], r["role"]) in {(x["run_id"], x["role"]) for x in rsp}]; iv = {}
+    for r in rsp: iv.setdefault(r["region_v132"], []).append(r)
+    A.fact(G, "the N, read-span and VCF tables hold the four intervals of the two PAR1 runs", {r["region"] for r in ns} == set(iv) == pq and len(vc) == len(pq), f"{NS}, {RS}, {VC}")
+    A.fact(G, "no PAR1 interval holds an N or another non-ACGT base, none has an N within 50 kb, and every interval was read in full", all(int(r[k]) == 0 for r in ns for k in ("N_in", "nonACGTN_in", "N_in_pm50kb")) and all(int(r["len_read"]) == int(r["region"].rsplit("-", 1)[1]) - int(r["region"].rsplit(":", 1)[1].split("-")[0]) for r in ns), NS)
+    A.fact(G, "no PAR1 interval differs between v1.3.1 and v1.3.2", all(int(r["bp_changed_v131_v132"]) == 0 for r in rsp) and all(int(r["vcf_records"]) == 0 for r in vc), f"{RS}, {VC}")
     bst = lambda v, k, t="": max([int(r[k]) for r in v if r["dataset"].startswith(t)] or [0]); mg = int(re.search(r"interval plus (\d) kb", (A.ROOT / "scripts/pedigree/fig5_v131_check/runspan/runs_read_span.py").read_text())[1])
     mq = int(re.search(r"also at MAPQ >= (\d+)", (A.ROOT / "scripts/pedigree/fig5_v131_check/runspan/runs_read_span.py").read_text())[1]); VER = A.EXEMPT[1]
     A.need(G, P, f"counted on the winnowmap {A.lit('2.03', VER)} alignments of each person's reads to version {A.lit('1.3.1', VER)} after lifting the intervals with the release chain", "scripts/pedigree/fig5_v131_check/runspan/runs_read_span.py")
     A.exempt(L, "no interval differs between versions 1.3.1 and 1.3.2", VER)
-    VC = "data/audit_sources/pedigree/pedigree_runs_vcf.tsv"; vc = A.tsv(VC)
-    A.fact(G, "the read-span table covers the same intervals as the N table, no interval has an insertion or deletion between v1.3.1 and v1.3.2 and none overlaps any release VCF record", set(k[2] for k in iv) == {r["region"] for r in ns} and len(iv) == len(ns) and all(int(r["bp_changed_v131_v132"]) == 0 for r in rsp) and len(vc) == len(iv) and all(int(r["vcf_records"]) == 0 for r in vc), RS + " + " + VC)
-    ont = [bst(v, "span5k_q20", "ont") for v in iv.values()]; nh = [k for k, v in iv.items() if bst(v, "span0_q20", "hifi") > 0]; nh5 = [k for k, v in iv.items() if bst(v, "span5k_q20", "hifi") > 0]; nhl = [int(v[0]["len"]) for k, v in iv.items() if bst(v, "span0_q20", "hifi") == 0]
-    A.fact(G, "the best data set of every interval is an ONT one", [bst(v, "span5k_q20") for v in iv.values()] == ont, RS)
-    A.need(G, L, f"Each of the {len(iv)} intervals is also spanned end to end, with {mg} kb on each side, by single ONT reads of the person who carries it at mapping quality {mq} or more (at least {min(ont)} reads per interval, median {statistics.median(ont):g} in the best data set), and {len(nh)} of them also by single HiFi reads ({len(nh5)} with {mg} kb on each side), which are too short for the others (median length of those intervals {statistics.median(nhl) / 1000:.0f} kb)", RS)
-    A.need(G, P, f"None of the {len(ns)} run intervals ({len(runs)} runs, transmitted and donor side) contains an N, and each is spanned end to end, with {mg} kb on each side, by at least {min(ont)} single ONT reads of its carrier at mapping quality {mq} or more ({len(nh)} also by single HiFi reads, {len(nh5)} of them with {mg} kb on each side)", RS + " + " + NS)
-    gap = [r for r in ns if int(r["N_in_pm50kb"]) > 0]; gc = {r["region"].split(":")[0] for r in gap}
-    A.fact(G, "the N within 50 kb belong to one gap shared by two donor intervals of PAN011 chr14 haplotype 2", gc == {"PAN011#2#chr14"} and {r["role"] for r in gap} == {"donor"} and len({r["N_in_pm50kb"] for r in gap}) == 1, NS)
-    A.need(G, L, f"All {len(runs)} runs of the final scan, on the transmitted and on the donor side, lie in sequence without any N ({len(ns)} intervals in the v1.3.2 assemblies)", NS)
-    A.need(G, L, f"Within {int(re.search(r'a-(\d+),b\+', (A.ROOT / 'scripts/ci/pedigree_runs_N.py').read_text())[1]) // 1000} kb of the runs, the only gap is one of {int(gap[0]['N_in_pm50kb']):,} N on chr14 haplotype {gap[0]['region'].split('#')[1]} of PAN011 (grandfather), next to the donor side of {A.WORD[len(gap)]} acrocentric runs ({' and '.join(r['run_id'] for r in gap)})", NS)
+    ont = [bst(v, "span5k_q20", "ont") for v in iv.values()]; nN = int(re.search(r'a-(\d+),b\+', (A.ROOT / 'scripts/ci/pedigree_runs_N.py').read_text())[1]) // 1000
+    A.need(G, P, f"None of their {W[len(iv)]} intervals (transmitted and donor side) contains an N, and each is spanned end to end, with {mg} kb on each side, by at least {min(ont)} single ONT reads of its carrier at mapping quality {mq} or more", f"{RS}, {NS}")
+    A.need(G, L, f"The {W[len(iv) // 2]} PAR1 runs, on the transmitted and on the donor side, lie in sequence without any N within {nN} kb. Each of these {W[len(iv)]} intervals is spanned end to end, with {mg} kb on each side, by at least {min(ont)} single ONT reads of the person who carries it at mapping quality {mq} or more", f"{RS}, {NS}")
     A.need(G, L, f"with all {dk['kmer_total']:,} canonical {dk['kmer_k']}-mers of the last {dk['kmer_block_bp'] / 1000:.0f} kb within chr1p and {dk['kmer_anti_diagonal_kmers']:,} of them on one anti-diagonal", DK)
     TF, TP = D + "tract_9q_flanks.tsv.xz", D + "tract_9q_pedigree.tsv"; tf = A.tsv(TF); tp = {r["target"].split(":")[0]: r for r in A.tsv(TP) if r["aligner"] == "asm5"}
     st = lambda r: "whole" if int(r["tract_bp_covered"]) >= 0.9 * 20000 else "none" if int(r["tract_bp_covered"]) < 0.1 * 20000 else "part"; ks = lambda r: "whole" if float(r["windows_present"]) >= 0.9 else "none" if float(r["windows_present"]) < 0.1 else "part"
@@ -137,53 +131,68 @@ def run(A):
     A.need(G, P, f"is the chr3q of PAN011 over a {(b - a) // 1000} kb tract", M + "margins_items.tsv")
     A.need(G, P, f"across the {(b - a) // 1000} kb tract, against {dor:.4f} for the released haplotype, and his chr3q is second at {dch3:.4f}", dsrc)
 
-    # ---- the 51 runs of the final scan
-    runs = A.tsv(D + "own_pedigree_runs.runs.tsv"); RS = D + "own_pedigree_runs.runs.tsv"; ST = D + "own_pedigree_runs.summary.tsv"
-    asg = {r["ChromArm"]: r["Community"] for r in A.tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")}
-    A.fact(G, "the community columns of the run table are the 754-seed partition (data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv)", all(asg[r["query_arm"]] == r["query_community"] and asg[r["donor_arm"]] == r["donor_community"] for r in runs), RS)
-    n = len(runs); bpall = sum(num(r["bp"]) for r in runs); k = sum(asg[r["query_arm"]] == asg[r["donor_arm"]] for r in runs)
-    A.fact(G, "the within-community column of the run table equals the recount from the partition", k == sum(int(r["within"]) for r in runs), RS)
-    cat = collections.defaultdict(lambda: [0, 0]); trn = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
-    for r in runs: cat[r["category"]][0] += 1; cat[r["category"]][1] += num(r["bp"]); trn[r["transmission"]][r["category"]][0] += 1; trn[r["transmission"]][r["category"]][1] += num(r["bp"])
-    A.fact(G, "the three transmissions are PAN011 to PAN027 (pat), PAN010 to PAN027 (mat) and PAN027 to PAN028 (kid)", {(t_, r["query"][:6], r["donor"][:6]) for r in runs for t_ in [r["transmission"]]} == {("pat", "PAN027", "PAN011"), ("mat", "PAN027", "PAN010"), ("kid", "PAN028", "PAN027")}, RS)
-    A.fact(G, "PAN011 to PAN027 has only PAR1, acrocentric and one acrocentric-to-interior run categories, the other two transmissions only acrocentric runs", set(trn["pat"]) == {"PAR_XY", "acro_acro", "acro_other"} and set(trn["mat"]) == set(trn["kid"]) == {"acro_acro"}, RS)
-    A.fact(G, "the run table has no run between non-acrocentric chromosomes outside PAR1", "other_nonacro" not in cat and not any(x.endswith("_candidate") for x in cat), RS)
-    pat, mat, kid = trn["pat"], trn["mat"], trn["kid"]; par = pat["PAR_XY"]; aa = cat["acro_acro"]; ao = cat["acro_other"]; sr = f"{RS}, {ST}"
-    exc = [r for r in runs if not int(r["within"])]; A.fact(G, "one run joins arms of different communities", len(exc) == 1, RS); ex = exc[0]; qx = re.search(r":(\d+)-(\d+)$", ex["query"]); xs, xe = int(qx.group(1)), int(qx.group(2))
-    A.fact(G, "that run joins the paternal chr1 of PAN027 (pericentromeric chr1q) to the chr22p of PAN011", ex["query"].startswith("PAN027#2#chr1:") and ex["donor_arm"] == "chr22_p" and ex["category"] == "acro_other", RS)
-    A.need(G, P, f"Of the {n} runs of the three transmissions ({kb(bpall)} kb), {k} join arms of the same community: the {aa[0]} runs between acrocentric short arms and the {W[par[0]]} PAR1 runs", sr)
-    A.need(G, L, f"{k} of the {n} runs join arms of the same Leiden community: the {aa[0]} runs between acrocentric short arms and the {W[par[0]]} PAR1 runs", sr)
-    A.fact(G, "the runs within one community are exactly the acrocentric and the PAR1 runs", {r["run_id"] + r["transmission"] for r in runs if int(r["within"])} == {r["run_id"] + r["transmission"] for r in runs if r["category"] in ("acro_acro", "PAR_XY")} and k == aa[0] + par[0], RS)
-    A.need(G, P, f"The {W[len(exc)]} exception joins the chr1q pericentromeric region of the paternal chr1 of PAN027 at {xs / 1e6:.1f} Mb ({kb(xe - xs)} kb)", sr)
-    A.need(G, P, f"are PAR1 ({kb(par[1])} kb) and acrocentric short arms ({pat['acro_acro'][0]} runs, {kb(pat['acro_acro'][1])} kb), and {W[pat['acro_other'][0]]} thin run of {kb(pat['acro_other'][1])} kb between an acrocentric short arm and the interior of chr1", sr)
-    A.need(G, P, f"From PAN010 (grandmother) to PAN027 ({mat['acro_acro'][0]} runs, {kb(mat['acro_acro'][1])} kb) and from PAN027 to PAN028 (granddaughter) ({kid['acro_acro'][0]} runs, {kb(kid['acro_acro'][1])} kb) every run joins two acrocentric short arms", sr)
-    A.need(G, L, f"the only runs between non-homologous chromosomes are PAR1 ({W[par[0]]} runs, {kb(par[1])} kb) and {pat['acro_acro'][0]} runs between acrocentric short arms ({kb(pat['acro_acro'][1])} kb)", sr)
-    A.need(G, L, f"There is also {W[pat['acro_other'][0]]} thin run of {kb(pat['acro_other'][1])} kb between chr22p and the interior of chr1", sr)
-    A.need(G, L, f"From PAN010 (grandmother) to PAN027 (mother), {mat['acro_acro'][0]} runs ({kb(mat['acro_acro'][1])} kb), all between acrocentric short arms", sr)
-    A.need(G, L, f"From PAN027 (mother) to PAN028 (granddaughter), {kid['acro_acro'][0]} runs, all between acrocentric short arms ({kb(kid['acro_acro'][1])} kb)", sr)
-    A.need(G, P, f"Across {kb(par[1])} kb in {W[par[0]]} runs the paternal Xp of PAN027 (mother)", sr)
-    pr = sorted((r for r in runs if r["category"] == "PAR_XY"), key=lambda r: r["run_id"])
-    A.need(G, P, f"at mean identity {float(pr[0]['mean_inter_identity']):.5f} and {float(pr[1]['mean_inter_identity']):.5f}, and his Xp at {float(pr[0]['mean_same_identity']):.3f} and {float(pr[1]['mean_same_identity']):.3f}", RS)
+    # ---- the runs of the scan, their comparison with the inherited copy, and the second scan without a mapping filter
+    RT = D + "own_pedigree_runs.runs.tsv"; FT = "submission/supporting_material/Fig5_pedigree_runs.tsv"; CK = D + "runs_direct_check.tsv"; CC = D + "runs_direct_check.controls.tsv"; DR = D + "direct_scan.runs.tsv"; DI = D + "direct_scan.implants.tsv"
+    runs = A.tsv(RT); ft = A.tsv(FT); ck = A.tsv(CK); n = len(runs); kb_ = lambda rs_: kb(sum(num(r["bp"]) for r in rs_)); TN = {"pat": "PAN011_to_PAN027", "mat": "PAN010_to_PAN027", "kid": "PAN027_to_PAN028"}
+    A.fact(G, "the published run table holds the runs of the scan with the comparison of runs_direct_check.py", [(TN[r["transmission"]], r["run_id"], r["query"], r["donor"], r["bp"]) for r in runs] == [(r["transmission"], r["run_id"], r["query"], r["donor"], r["bp"]) for r in ft] and sorted((TN[r["transmission"]], r["query_chrom"], r["query_start"], r["query_end"], r["verdict"], r["own_differences"]) for r in ck) == sorted((r["transmission"], *re.search(r"(chr\w+):(\d+)-(\d+)$", r["query"]).groups(), r["verdict"], r["own_differences"]) for r in ft), f"{FT}, {RT}, {CK}")
+    A.fact(G, "the three transmissions are PAN011 to PAN027 (pat), PAN010 to PAN027 (mat) and PAN027 to PAN028 (kid)", {(r["transmission"], r["query"][:6], r["donor"][:6]) for r in runs} == {("pat", "PAN027", "PAN011"), ("mat", "PAN027", "PAN010"), ("kid", "PAN028", "PAN027")}, RT)
+    par = [r for r in ft if r["category"] == "PAR_XY"]; out = [r for r in ft if r["category"] != "PAR_XY"]; aa = [r for r in out if r["category"] == "acro_acro"]; ex = [r for r in out if r["whole_run_exact"] == "1"]; near = [r for r in out if r["verdict"] == "inherited" and r["whole_run_exact"] == "0"]; oth = [r for r in out if r["verdict"] == "other"]
+    trk = lambda t, c: [r for r in ft if r["transmission"] == TN[t] and r["category"] == c]; inh = lambda rs_: all(r["verdict"] == "inherited" for r in rs_)
+    A.fact(G, "the PAR1 runs are in the transmission PAN011 to PAN027 and join Xp to Yp", {(r["transmission"], r["query_arm"], r["donor_arm"]) for r in par} == {(TN["pat"], "chrX_p", "chrY_p")}, FT)
+    A.fact(G, "the runs identical over their whole length have no difference to the own chromosome, the others that are inherited have one or two, and every run is in one class", all(int(r["own_differences"]) == 0 for r in ex) and {int(r["own_differences"]) for r in near} == {1, 2} and len(ex) + len(near) + len(oth) == len(out), FT)
+    dd = [int(r["donor_differences"]) for r in near]; sr = f"{FT}, {CK}"
+    A.need(G, P, f"The scan calls {n} runs ({kb_(ft)} kb): {W[len(par)]} in PAR1, {len(aa)} between acrocentric short arms and {W[len(out) - len(aa)]} others", sr)
+    A.need(G, P, f"Of the {len(out)} runs outside PAR1, {len(ex)} are identical to the parent's own chromosome over their whole length, and {len(near)} differ from it at one or two bases and from the other chromosome at {min(dd)} to {max(dd)}", sr)
+    A.need(G, L, f"The first scan calls {n} runs, {len(out)} of them outside PAR1. Of these, {len(ex)} are identical to the parent's own chromosome over their whole length, and {len(near)} differ from it at one or two bases and from the other chromosome at {min(dd)} to {max(dd)}", sr)
+    o_ = {r["query_arm"]: r for r in oth}; LR = D + "last_runs.tsv"; lr = A.tsv(LR); own_ = {r["chrom"]: r for r in lr if r["compared_with"] == "own"}; c21 = D + "direct_scan.chr21_windows.tsv"; RG = D + "rdna_gaps.tsv"; b_ = lambda c: kb(int(o_[c]["bp"])); d13, d22 = own_["chr13"], own_["chr22"]
+    A.fact(G, "the last three runs are on chr13, chr22 and chr21, and the table of their differences holds them", set(o_) == {"chr13_p", "chr22_p", "chr21_p"} and sorted({(r["run_id"], r["start"], r["end"]) for r in lr}) == sorted((r["run_id"], *re.search(r":(\d+)-(\d+)$", r["query"]).groups()) for r in oth), f"{FT}, {LR}")
+    wd13 = int(d13["last_place"]) - int(d13["first_place"]); A.fact(G, "the chr22 run differs from the inherited copy by one deletion only, the chr13 run by one deletion and two substitutions", (d22["places"], d22["mismatched"], d22["inserted"]) == ("1", "0", "0") and d22["differences"] == d22["deleted"] and (d13["places"], d13["mismatched"], d13["inserted"]) == ("3", "2", "0"), LR)
+    r21 = o_["chr21_p"]; A.fact(G, "the chr21 run is from PAN011 to PAN027 and its other chromosome is chr14", r21["transmission"] == TN["pat"] and r21["donor_arm"] == "chr14_p", FT)
+    w21 = A.tsv(c21); ok21 = [r["other_differences"] != "NA" and int(r["other_differences"]) <= 1 and (r["same_differences"] == "NA" or int(r["same_differences"]) >= 3) for r in w21]; lg = max(len(x) for x in "".join("1" if v else "0" for v in ok21).split("0")) * win // 1000
+    st21 = "".join("1" if v else "0" for v in ok21).index("1" * (lg * 1000 // win)); q21 = [int(x) for x in r21["query"].split(":")[1].split("-")]; A.fact(G, "the longest stretch that supports an exchange in the second scan overlaps the chr21 run", int(w21[st21]["start"]) < q21[1] and int(w21[st21]["start"]) + lg * 1000 > q21[0], c21)
+    g21 = [r for r in A.tsv(RG) if (r["sample"], r["chrom"]) == ("PAN011", "chr21")]; A.fact(G, "the rDNA arrays of both copies of the chr21 of PAN011 contain a gap", len(g21) == 2 and all(int(r["gaps"]) > 0 for r in g21), RG)
+    AN = D + "PAN027_chr21_paternal_rdna.tsv"; A.fact(G, "the chr21 run lies inside the rDNA array of PAN027", any(r["annotation"] == "rDNA" and int(r["start"]) <= q21[0] and q21[1] <= int(r["end"]) for r in A.tsv(AN)), AN)
+    A.need(G, P, f"Of the last {W[len(oth)]}, one on chr13 ({b_('chr13_p')} kb) and one on chr22 ({b_('chr22_p')} kb) differ from the inherited copy at one place each, where {d13['deleted']} and {d22['deleted']} bp are missing in the child (the first with {W[int(d13['mismatched'])]} substitutions within {wd13} bp). The third, on chr21 ({b_('chr21_p')} kb), lies in the rDNA array and is closer to the chr14 of PAN011 ({r21['donor_differences']} differences against {r21['own_differences']})", f"{LR}, {FT}")
+    A.need(G, P, f"The second scan supports an exchange there over {lg} kb, below its minimum of {A.grab(F + 'wholecmp/direct_tables.py', r'W, MINW = 2000, (\d+)', int) * win // 1000} kb", c21); A.need(G, P, f"An {b_('chr21_p')} kb stretch of the chr21 ribosomal DNA (rDNA) array from PAN011 to PAN027 stays undecided", FT)
+    A.need(G, L, f"Of the last {W[len(oth)]}, {W[2]} differ from the inherited copy at one place each, where {d13['deleted']} and {d22['deleted']} bp are missing in the child", LR); A.need(G, L, f"The third ({b_('chr21_p')} kb, from PAN011 (grandfather) to PAN027 (mother)) lies in the ribosomal DNA array of chr21 and is closer to his chr14 ({r21['donor_differences']} differences against {r21['own_differences']})", FT)
+    dr = A.tsv(DR); SCN, PRF, TAB, IMP = (F + "wholecmp/" + x for x in ("direct_scan.py", "direct_profile.py", "direct_tables.py", "implant.py"))
+    A.fact(G, "the second scan finds only two runs, chrX on chrY in PAN011 to PAN027, each inside one PAR1 run, and the column direct_scan marks the PAR1 runs only", len(dr) == 2 and all((r["transmission"], r["chrom"], r["donor_windows"].split(":")[0]) == ("pat", "chrX", "chrY") for r in dr) and all(any(int(x["query"].split(":")[1].split("-")[0]) <= int(r["start"]) and int(r["end"]) <= int(x["query"].split("-")[-1]) for x in par) for r in dr) and {r["query"] for r in ft if r["direct_scan"] == "1"} == {r["query"] for r in par}, f"{DR}, {FT}")
+    dl_ = [kb(int(r["end"]) - int(r["start"])) for r in dr]; mw = A.grab(TAB, r"W, MINW = 2000, (\d+)", int); mx, mn = A.grab(TAB, r"int\(o\) <= (\d+) and", int), A.grab(TAB, r"int\(s\) >= (\d+)\)", int); nal = A.grab(PRF, r'"-N","(\d+)"', int); far = A.grab(IMP, r"Implants stay >= (\d+) kb apart", int); mm2 = A.grab(F + "wholecmp/runs_direct_check.sbatch", r"minimap2-([\d.]+)/bin")
+    A.fact(G, "the rule of the second scan is one difference at most to the other chromosome and three at least to the own one", (mx, mn) == (1, 3) and A.grab(SCN, r"d is None or d>=(\d+)", int) == mn, f"{TAB}, {SCN}")
+    A.need(G, P, f"aligned it with minimap2 {mm2} (preset asm5) to both copies of its own and of the other chromosome", F + "wholecmp/runs_direct_check.sbatch")
+    A.fact(G, "the scan ranks the mappings of the filter by identity (sweepga --scoring ani)", set(re.findall(r"--scoring ([a-z-]+)", A.raw(D + "v132_scan_log_heads.log"))) == {"ani"}, D + "v132_scan_log_heads.log"); mind = A.grab(PRF, r'\["same_differences"\]\)>=(\d+)', int); pcs = A.grab(PRF, r"range\(s,e,(\d+)\)", int) // 1000
+    A.need(G, P, f"to both haplotypes of the parent with minimap2 {mm2} (preset asm5) and took every stretch of at least {mw * win // 1000} kb whose {win // 1000} kb windows", SCN); A.need(G, P, f"kept those with {W[mind]} or more differences from the own chromosome, cut them into {pcs} kb pieces and aligned the pieces to the whole parent with up to {nal} alignments each", PRF)
+    A.need(G, P, f"at least {W[mw]} consecutive windows differ from another chromosome at one base at most, and from both copies of the own chromosome at {W[mn]} or more", TAB); A.need(G, P, f"differ from the own chromosome at {W[mn]} or more bases or do not align to it completely", SCN)
+    A.need(G, P, f"This scan finds only PAR1 ({dl_[0]} and {dl_[1]} kb of its {W[len(par)]} runs)", DR)
+    im_ = [r for r in A.tsv(DI)]; il = {}
+    for r in im_: il.setdefault(int(r["length"]) // 1000, []).append(r)
+    A.fact(G, "no run of the implant test lies outside the implants, and every length has the same number of implants in each transmission", not any(r["donor"] == "none" for r in im_) and len({c for v in il.values() for c in collections.Counter(r["transmission"] for r in v).values()}) == 1, DI)
+    fd = {k_: (sum(int(r["found"]) for r in v), len(v)) for k_, v in il.items()}; pc0 = lambda k_: f"{100 * fd[k_][0] / fd[k_][1]:.0f}"; k1, k2, k3 = sorted(fd)
+    A.need(G, P, f"put each in place of the matching stretch (aligned over at least {round(100 * A.grab(IMP, r'>=(0\.\d+)\*L', float))}% of its length) of another acrocentric short arm of the child, at least {far} kb from assembly gaps, and repeated the scan on the {W[len(A.grab(IMP, r'AC=\[([^]]+)\]').split(','))]} acrocentric chromosomes. It finds {fd[k1][0]} of {fd[k1][1]} stretches of {k1} kb ({pc0(k1)}%), {fd[k2][0]} of {fd[k2][1]} of {k2} kb ({pc0(k2)}%) and {fd[k3][0]} of {fd[k3][1]} of {k3} kb ({pc0(k3)}%), and no run elsewhere on these chromosomes", f"{DI}, {IMP}")
+    rg = A.tsv(RG); ng = sum(int(r["N_bp"]) > 0 for r in rg); A.fact(G, "the gap table holds both copies of the five acrocentric short arms of the three transmitting parents and the scanned copy of PAN028", collections.Counter(r["sample"] for r in rg) == {"PAN010": 10, "PAN011": 10, "PAN027": 10, "PAN028": 5}, RG)
+    A.need(G, P, f"it recovers {pc0(k2)}% of those of {k2} kb and {pc0(k3)}% of those of {k3} kb, but {pc0(k1)}% of those of {k1} kb, and it cannot see into the assembly gaps that interrupt {ng} of the {len(rg)} rDNA arrays compared", f"{DI}, {RG}")
+    A.need(G, L, f"It finds {pc0(k2)}% of {k2} kb and {pc0(k3)}% of {k3} kb exchanges that we placed at random on the acrocentric short arms, and {pc0(k1)}% of {k1} kb exchanges. It cannot see into the assembly gaps that interrupt {ng} of the {len(rg)} ribosomal DNA arrays compared", f"{DI}, {RG}")
+    A.need(G, P, f"is PAR1 ({kb_(par)} kb in {W[len(par)]} runs, Extended Data", sr); A.need(G, P, f"Across {kb_(par)} kb in {W[len(par)]} runs the paternal Xp of PAN027 (mother)", sr)
+    A.need(G, L, f"the only exchange between non-homologous chromosomes is PAR1 ({W[len(par)]} runs, {kb_(par)} kb)", sr)
+    pr = sorted(par, key=lambda r: r["run_id"])
+    A.need(G, P, f"at mean identity {float(pr[0]['mean_inter_identity']):.5f} and {float(pr[1]['mean_inter_identity']):.5f}, and his Xp at {float(pr[0]['mean_same_identity']):.3f} and {float(pr[1]['mean_same_identity']):.3f}", FT)
     mr = {tuple(l.split("\t")[1:3]): l.split("\t")[3:5] for l in A.raw(D + "own_paper_numbers.tsv").splitlines() if l.startswith("merqury\t")}; MN = D + "own_paper_numbers.tsv"
-    A.fact(G, "outside PAR1 no Merqury error k-mer in the runs on either side", mr[("not_PAR1", "query")][0] == mr[("not_PAR1", "donor")][0] == "0", MN)
-    nout = n - par[0]
-    A.need(G, P, f"Outside PAR1 the {nout} runs carry no such k-mer on either side, against {mr[('not_PAR1', 'query')][1]} and {mr[('not_PAR1', 'donor')][1]} expected from each haplotype's genome-wide rate", MN)
-    A.need(G, L, f"The {nout} runs outside PAR1 carry {mr[('not_PAR1', 'query')][0]} such k-mers on either side, against {mr[('not_PAR1', 'query')][1]} and {mr[('not_PAR1', 'donor')][1]} expected from each haplotype's genome-wide rate", MN)
-    A.need(G, P, f"The {W[par[0]]} PAR1 runs carry {mr[('PAR1', 'query')][0]} such k-mers in PAN027 and {mr[('PAR1', 'donor')][0]} in PAN011 ({mr[('PAR1', 'query')][1]} and {mr[('PAR1', 'donor')][1]} expected)", MN)
-    A.need(G, L, f"The {W[par[0]]} PAR1 runs carry {mr[('PAR1', 'query')][0]} on the transmitted side and {mr[('PAR1', 'donor')][0]} on the donor side, against {mr[('PAR1', 'query')][1]} and {mr[('PAR1', 'donor')][1]} expected", MN)
-    A.need(G, L, f"For the {n} runs of the final scan we also counted", MN)
+    A.need(G, P, f"The {W[len(par)]} runs carry {mr[('PAR1', 'query')][0]} Merqury error k-mers", MN); A.need(G, P, f"in PAN027 and {mr[('PAR1', 'donor')][0]} in PAN011, against {mr[('PAR1', 'query')][1]} and {mr[('PAR1', 'donor')][1]} expected from each haplotype's genome-wide rate", MN)
+    A.need(G, L, f"They carry {mr[('PAR1', 'query')][0]} on the transmitted side and {mr[('PAR1', 'donor')][0]} on the donor side, against {mr[('PAR1', 'query')][1]} and {mr[('PAR1', 'donor')][1]} expected", MN)
+    ao3 = [r for r in out if r["category"] == "acro_other"]; A.fact(G, "the runs between an acrocentric short arm and another chromosome are identical to the own chromosome over their whole length", all(r["whole_run_exact"] == "1" for r in ao3), FT)
+    A.need(G, L, f"The corrected scan still calls {W[len(ao3)]} runs between an acrocentric short arm and another chromosome, and in all {W[len(ao3)]} the sequence is identical to the parent's own chromosome over the whole run", FT)
+    CS = D + "acro_other_censat.tsv"; cs = A.tsv(CS); lab = {(r["query_arm"], r["donor_arm"]): {x["annotation"] for x in cs if (x["transmission"], x["run_id"]) == (r["transmission"], r["run_id"])} for r in ao3}
+    A.fact(G, "each side of the three runs lies whole in one annotation record: beta satellite (chr1q-chr22p), human satellite 3 (chr1q-chr13p), centromeric transition (chr13p-chr4p)", lab == {("chr1_q", "chr22_p"): {"bSat"}, ("chr1_q", "chr13_p"): {"HSat3"}, ("chr13_p", "chr4_p"): {"ct"}} and len(cs) == 2 * len(ao3) and all(int(x["overlap_bp"]) == int(x["interval"].split("-")[1]) - int(x["interval"].split(":")[1].split("-")[0]) for x in cs), f"{CS}, {FT}")
+    A.need(G, L, f"{W[2].capitalize()} of them lie in satellite arrays on both sides (beta satellite between chr1q and chr22p, human satellite {A.lit('3', E[2])} between chr1q and chr13p)", CS)
+    A.need(G, L, f"The final scan still calls {len(aa)} such runs in the {W[3]} transmissions, but in all but {W[len(oth)]} the transmitted sequence is identical or closer to the parent's own chromosome", FT); A.fact(G, "the runs where the other chromosome is closer are all between acrocentric short arms", {r["category"] for r in oth} == {"acro_acro"}, FT)
     ACRO = {f"chr{c}_p" for c in (A.grab(M + "margins.log", r"acrocentric short arm = chr([\d/]+) window").split("/"))}
-    fl = collections.defaultdict(lambda: [0, set()])
-    for r in runs:
-        if r["query_arm"] in ACRO: x = fl[(r["transmission"], r["query_arm"])]; x[0] += 1; x[1].add(r["donor_arm"])
-    A.need(G, P, f"the {len(fl)} transmitted acrocentric short arms with runs carry {min(v[0] for v in fl.values())} to {max(v[0] for v in fl.values())} runs each, from {min(len(v[1]) for v in fl.values())} to {max(len(v[1]) for v in fl.values())} donor short arms", sr)
     sc = D + "final33_tiers.final.tsv"; tiers = A.tsv(sc); arms = lambda r: set(r["arms"].split(","))
     rt = [r for r in tiers if arms(r) == {f"chr{c}_p" for c in (13, 14, 15, 21, 22)} or arms(r) == {"chrX_p", "chrY_p"}]; A.fact(G, "two communities hold only the acrocentric short arms and only the PAR1 arms (chrXp, chrYp)", len(rt) == 2, sc)
     rs = {f"{float(r['ratio']):.2f}" for r in rt}; p2 = next(r for r in tiers if arms(r) == {"chrX_q", "chrY_q"}); ot = [float(r["ratio"]) for r in tiers if r not in rt and r is not p2]
     A.fact(G, "acrocentric short arms and PAR1 have the same ratio", len(rs) == 1, sc)
     A.need(G, P, f"On the acrocentric short arms and in PAR1, copies on different arms are as similar as alleles (ratio {rs.pop()} in both). The ratio is {float(p2['ratio']):.2f} in PAR2 and {min(ot):.1f} to {max(ot):.1f} in the {A.WORD[len(ot)]} other communities of two or more arms", sc)
-    alpha = 1 - 0.95; ub = -math.log(alpha) / len(trn); A.fact(G, "no event outside PAR1 and the acrocentric short arms in the three true transmissions", len(trn) == 3 and "other_nonacro" not in cat, RS)
-    A.need(G, P, f"give a Poisson {CI}% upper bound of {ub:.1f} event per transmission (-\\ln {alpha:.2f}/{len(trn)})", RS)
+    alpha = 1 - 0.95; ub = -math.log(alpha) / 3; ntr = len({r["transmission"] for r in ft}); A.fact(G, "no event outside PAR1 in the three true transmissions", ntr == 3 and all(r["chrom"] == "chrX" for r in dr), DR)
+    A.need(G, P, f"give a Poisson {CI}% upper bound of {ub:.1f} detectable event per transmission (-\\ln {alpha:.2f}/{ntr})", DR)
 
     # ---- margins (final scan on the corrected assemblies, original scan on v1.1, released v1.3.1)
     ms = A.tsv(M + "margins_summary.tsv"); MSS = M + "margins_summary.tsv"; row = lambda st_, t_, rg: next(r for r in ms if (r["state"], r["transmission"], r["region"]) == (st_, t_, rg)); TR = ("pat", "mat", "kid")
@@ -213,8 +222,8 @@ def run(A):
     A.need(G, L, f"The chr9q tract has {float(c132[0]['margin']):+.4f} ({ordn(pc(c132[0]), 1)} percentile) and the chr5q tracts of PAN027 {float(c132[1]['margin']):+.4f} and {float(c132[2]['margin']):+.4f} ({ordn(pc(c132[1]), 1)} and {ordn(pc(c132[2]), 1)} percentiles)", M + "margins_items.tsv")
     A.need(G, A.LETTER, f"(same-chromosome identity {float(c11[3]['mean_same_identity']):.3f})", M + "margins_items.tsv")
     r132 = [r for r in itm if r["state"] == "v132" and r["kind"].startswith("run_")]; kinds = collections.Counter(r["kind"] for r in r132)
-    A.fact(G, "the run items of the margin table are the 51 runs of the run table", len(r132) == n and kinds["run_acro_acro"] == aa[0] and kinds["run_PAR_XY"] == par[0] and kinds["run_acro_other"] == ao[0], M + "margins_items.tsv")
-    A.need(G, L, f"The {len(r132)} runs of the final scan have run margins from {min(float(r['margin']) for r in r132):.3f} to {max(float(r['margin']) for r in r132):.4f} and lie at or below the {ordn(max(map(pc, r132)), 2)} percentile of their transmission. {kinds['run_acro_acro']} join acrocentric short arms, {W[kinds['run_PAR_XY']]} are PAR1 and {W[kinds['run_acro_other']]} joins chr22p to the interior of chr1", M + "margins_items.tsv")
+    A.fact(G, "the run items of the margin table are the runs of the run table", len(r132) == n and kinds["run_acro_acro"] == len(aa) and kinds["run_PAR_XY"] == len(par), M + "margins_items.tsv")
+    A.need(G, L, f"The {len(r132)} runs of the final scan have run margins from {min(float(r['margin']) for r in r132):.3f} to {max(float(r['margin']) for r in r132):.4f} and lie at or below the {ordn(max(map(pc, r132)), 2)} percentile of their transmission, although {len(ex) + len(near)} of them are the inherited copy", M + "margins_items.tsv")
     TH = 0.01; A.fact(G, "the margin of each of the two chr5q candidates of PAN027 in the original scan is at most 1% in absolute value", all(abs(float(r["margin"])) <= TH for r in c11[1:3]), M + "margins_items.tsv")
     A.need(G, L, f"The margin was {pct(TH, 0)}% or less", M + "margins_items.tsv")
 
@@ -235,20 +244,6 @@ def run(A):
     A.fact(G, "both diagnostic alignments cover the whole tract and the log counts the same sites as the table", all(int(e) == qbp for e, _ in ids) and len(ids) == 2 and f"covered_by_both={qbp}\tquery_like_own={own}\tquery_like_donor={don}\tneither=0" in dl, D + "diag.chr5a.v11.log")
     A.need(G, L, f"It matches the tract of PAN027 (mother) at {own} diagnostic sites against {don} for chr1p", D + "diag.chr5a.v11.cols1-3.tsv"); A.need(G, L, f"At threshold {min(full)} the chr5q homolog reaches the last base of its contig at identity {idn:.4f}", fsrc)
 
-    # ---- chr21p example (corrected scan and released assemblies)
-    R21, DICE_MIN = (4_586_000, 7_680_000), 0.9999
-    def w21(path):
-        wd = collections.defaultdict(dict)
-        for r in A.tsv(path):
-            if r["chrom"] == "PAN027#2#chr21" and R21[0] <= int(r["start"]) < R21[1]: wd[int(r["start"])][r["winner_class"]] = r
-        return wd
-    cw, rw = w21("data/fig5_v132_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz"), w21("data/fig5_rel131_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
-    A.fact(G, "in every window of the corrected scan the same-chromosome match exists and no non-homologous match is closer", all("same_chrom" in v and not ("interchrom" in v and float(v["interchrom"]["estimated.identity"]) > float(v["same_chrom"]["estimated.identity"])) for v in cw.values()), "data/fig5_v132_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
-    nd = sum(float(v["same_chrom"]["dice.similarity"]) >= DICE_MIN for v in cw.values()); nr = sum("same_chrom" in v for v in rw.values())
-    rr = [r for r in itm if r["state"] == "rel131" and r["kind"].startswith("run_") and "chr21:" in r["interval"] and r["nonhomologous_chroms"] == "chr13" and R21[0] <= tr(r)[0] < R21[1]]
-    A.need(G, P, f"In the {len(cw):,} windows of the paternal chr21p of PAN027 between {R21[0] / 1e6:.2f} and {R21[1] / 1e6:.2f} Mb the corrected scan finds the PAN011 chr21 in every window (dice at least {DICE_MIN} in {nd:,})", "data/fig5_v132_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz")
-    A.need(G, P, f"finds his chr21 in {nr:,} of these windows and calls {len(rr)} runs ({kb(sum(tr(r)[1] - tr(r)[0] for r in rr))} kb) from this arm to his chr13p", f"data/fig5_rel131_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz, {M}margins_items.tsv")
-
     # ---- permuted parent-child pairs
     pp = {"first": A.tsv(D + "perm_pat_vs_PAN010.runs.tsv.xz"), "second": A.tsv(D + "perm_mat_vs_PAN011.runs.tsv.xz")}; PS = f"{D}perm_pat_vs_PAN010.runs.tsv.xz, {D}perm_mat_vs_PAN011.runs.tsv.xz"
     def cls(r):
@@ -258,12 +253,16 @@ def run(A):
     for w, rs_ in pp.items():
         for r in rs_: ps[w][cls(r)][0] += 1; ps[w][cls(r)][1] += num(r["bp"])
     A.fact(G, "the run category column agrees with the chromosome classes (acrocentric-acrocentric, acrocentric-other, other-other, PAR)", all(cls(r) == {"acro_acro": "aa", "acro_other": "ao", "PAR_XY": "PAR", "other_nonacro": "non", "chr9_chr3_candidate": "non", "chr21_chr4_candidate": "ao"}[r["category"]] for rs_ in pp.values() for r in rs_), PS)
-    f1, f2 = ps["first"], ps["second"]
-    A.need(G, P, f"The first pair gives {f1['non'][0]} runs between non-acrocentric chromosomes ({kb(f1['non'][1])} kb) and the second {f2['non'][0]} ({kb(f2['non'][1])} kb)", PS)
-    A.need(G, P, f"Runs between acrocentric short arms number {f1['aa'][0]} ({kb(f1['aa'][1])} kb) and {f2['aa'][0]} ({kb(f2['aa'][1])} kb), against {pat['acro_acro'][0]} and {mat['acro_acro'][0]} in the true paternal and maternal transmissions, and runs from an acrocentric short arm to another chromosome number {f1['ao'][0]} ({kb(f1['ao'][1])} kb) and {f2['ao'][0]} ({kb(f2['ao'][1])} kb), against {pat['acro_other'][0]} ({kb(pat['acro_other'][1])} kb) in the true paternal transmission", f"{PS}, {RS}")
+    f1, f2 = ps["first"], ps["second"]; tr_ = lambda t, c: (len(trk(t, c)), kb_(trk(t, c))); aaP, aaM, aoP = tr_("pat", "acro_acro"), tr_("mat", "acro_acro"), tr_("pat", "acro_other"); nonT = [r for r in ft if r["category"] == "other_nonacro"]
+    A.fact(G, "the only run between non-acrocentric chromosomes of the true transmissions is an inherited copy, and the true maternal transmission has no run between an acrocentric short arm and another chromosome", len(nonT) == 1 and inh(nonT) and tr_("mat", "acro_other")[0] == 0, FT)
+    A.need(G, P, f"The first pair gives {f1['non'][0]} runs between non-acrocentric chromosomes ({kb(f1['non'][1])} kb) and the second {f2['non'][0]} ({kb(f2['non'][1])} kb), against {W[len(nonT)]} ({kb_(nonT)} kb, an inherited copy) in the {W[ntr]} true transmissions", f"{PS}, {FT}")
+    A.need(G, P, f"Runs between acrocentric short arms number {f1['aa'][0]} ({kb(f1['aa'][1])} kb) and {f2['aa'][0]} ({kb(f2['aa'][1])} kb), against {aaP[0]} and {aaM[0]} in the true paternal and maternal transmissions, and runs between an acrocentric short arm and another chromosome {f1['ao'][0]} ({kb(f1['ao'][1])} kb) and {f2['ao'][0]} ({kb(f2['ao'][1])} kb), against {aoP[0]} ({aoP[1]} kb) and none", f"{PS}, {FT}")
+    cc = A.tsv(CC); pk = {w: [r for r in cc if r["transmission"] == t and r["category"] != "PAR_XY"] for w, t in (("first", "pat_vs_PAN010"), ("second", "mat_vs_PAN011"))}; po = {w: sum(r["verdict"] == "other" for r in v) for w, v in pk.items()}
+    A.fact(G, "the direct comparison holds every run of the two permuted pairs", all(sorted((r["query_chrom"], r["query_start"], r["query_end"]) for r in cc if r["transmission"] == t) == sorted((r["query_chrom"], r["query_start"], r["query_end"]) for r in pp[w]) for w, t in (("first", "pat_vs_PAN010"), ("second", "mat_vs_PAN011"))), f"{PS}, {CC}")
+    cmpr = f"the other chromosome is closer in {po['first']} of {len(pk['first'])} runs of the first pair and {po['second']} of {len(pk['second'])} of the second, against {len(oth)} of {len(out)} in the true transmissions"; both(cmpr, f"{CC}, {FT}")
     A.need(G, P, f"The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 ({f2['PAR'][0]} runs, {kb(f2['PAR'][1])} kb)", PS); A.need(G, L, f"The second pair also joins the PAR1 of PAN027 to the chrY of PAN011 ({f2['PAR'][0]} runs, {kb(f2['PAR'][1])} kb)", PS)
-    A.need(G, L, f"Runs between non-acrocentric chromosomes number {f1['non'][0]} ({kb(f1['non'][1])} kb) in the first pair and {f2['non'][0]} ({kb(f2['non'][1])} kb) in the second, against {cat.get('other_nonacro', [0])[0]} in each of the {W[len(trn)]} true transmissions outside PAR1", f"{PS}, {RS}")
-    A.need(G, L, f"Runs between acrocentric short arms number {f1['aa'][0]} and {f2['aa'][0]}, against {pat['acro_acro'][0]} and {mat['acro_acro'][0]} in the true paternal and maternal transmissions", f"{PS}, {RS}")
+    A.need(G, L, f"Runs between non-acrocentric chromosomes number {f1['non'][0]} ({kb(f1['non'][1])} kb) in the first pair and {f2['non'][0]} ({kb(f2['non'][1])} kb) in the second, against {W[len(nonT)]} ({kb_(nonT)} kb, an inherited copy) in the {W[ntr]} true transmissions", f"{PS}, {FT}")
+    A.need(G, L, f"Runs between acrocentric short arms number {f1['aa'][0]} and {f2['aa'][0]}, against {aaP[0]} and {aaM[0]} in the true paternal and maternal transmissions", f"{PS}, {FT}")
     c15 = [r for r in pp["first"] if r["query_chrom"] == "chr1" and r["target_chrom"] == "chr5"]; c93 = [r for r in pp["first"] if r["query_chrom"] == "chr9" and r["target_chrom"] == "chr3"]; A.fact(G, "the first pair has one chr9 to chr3 run", len(c93) == 1, PS)
     s15, i15 = [float(r["mean_same_identity"]) for r in c15], [float(r["mean_inter_identity"]) for r in c15]; A.fact(G, "the five chr1 to chr5 runs reach her chr5q at one identity to three decimals", len({f"{x:.3f}" for x in i15}) == 1, PS); r93 = c93[0]; q93 = int(r93["query_start"]), int(r93["query_end"])
     A.need(G, P, f"{W[len(c15)]} runs from the chr1p of PAN027 to the chr5q of PAN010 (identity {min(s15):.3f}-{max(s15):.3f} to her chr1p and {i15[0]:.3f} to her chr5q), and {W[len(c93)]} run of {kb(num(r93['bp']))} kb from chr9q to chr3q ({float(r93['mean_same_identity']):.4f} to her chr9q and {float(r93['mean_inter_identity']):.4f} to her chr3q)", PS)
@@ -279,7 +278,6 @@ def run(A):
     A.need(G, P, f"on the {W[len(pp)]} parent-child pairs of this family that did not transmit the query copy", PS); A.need(G, L, f"on the {W[len(pp)]} permuted pairs that this family allows", PS)
     A.need(G, L, f"joined to the assembly {gap:,} bp before its first difference from the released sequence, over a {kb(anch)} kb anchor identical to the assembly", f"{fx}, {F}g1_end_replace.py")
     ni = len(A.tsv("data/hprcv2.sample_superpopulation.tsv")); A.need(G, L, f"organized into communities across {ni} individuals", "data/hprcv2.sample_superpopulation.tsv")
-    A.need(G, L, f"({pat['acro_acro'][0]} runs and {kb(pat['acro_acro'][1])} kb from PAN011 (grandfather) to PAN027 (mother), {mat['acro_acro'][0]} runs and {kb(mat['acro_acro'][1])} kb from PAN010 (grandmother) to PAN027, {kid['acro_acro'][0]} runs and {kb(kid['acro_acro'][1])} kb from PAN027 to PAN028 (granddaughter))", sr)
 
     # ---- Extended Data Fig. 7 legend
     e7 = xl("submission/source_data/Source_Data_ED7.xlsx", "ED7b")[1:]; E7 = "submission/source_data/Source_Data_ED7.xlsx"
@@ -288,7 +286,7 @@ def run(A):
     A.fact(G, "the tract windows of the legend are the windows of the graph dice table and every interchromosomal winner there is a chr3 copy", len(tw7) == tw and h1 + h2 == len(inter) == tw and all("_chr3" in r[4] for r in inter), E7)
     n19 = len({r[1] for r in cor if r[3] == "interchrom" and "chr19" in r[4] and not inside(r[1])}); cm = [r[5] for r in cor if r[3] == "same_chrom" and inside(r[1])]
     A.need(G, P, f"Best-match identity in {win // 1000} kb windows along the PAN027 paternal chr9q subtelomere", E7)
-    A.need(G, P, f"falls across the shaded {tkb} kb tract", E7); A.need(G, P, f"in {h2} and haplotype {H1} in {h1} of the {tw} tract windows, chr19 in {n19} windows outside the tract", E7)
+    H2_ = 2 if h1 == 0 else 1; A.fact(G, "one haplotype of the chr3q of PAN011 wins every tract window", 0 in (h1, h2), E7)
+    A.need(G, P, f"falls across the shaded {tkb} kb tract", E7); A.need(G, P, f"his chr3q (haplotype {H2_} in all {W[tw]} tract windows, chr19 in {n19} windows outside the tract)", E7)
     A.need(G, P, f"Methods, {dor:.4f} to the PAN027 sequence in the tract", dsrc); A.need(G, P, f"matches at {sum(cm) / len(cm):.3f} across the tract (dice {dco:.4f})", f"{E7}, {dsrc}")
-    A.need(G, P, f"the pink ribbon marks PAR1 ({kb(par[1])} kb in {W[par[0]]} runs)", sr); A.need(G, P, f"matches the PAN011 chr9q at dice {dco:.4f} across the tract and his chr3q comes second ({dch3:.4f})", dsrc)
-    A.need(G, P, f"the PAN027 chr1 ({xs / 1e6:.2f}-{xe / 1e6:.2f} Mb, {kb(xe - xs)} kb) to the PAN011 chr22p", sr)
+    A.need(G, P, f"the pink ribbon marks PAR1 ({kb_(par)} kb in {W[len(par)]} runs)", sr); A.need(G, P, f"matches the PAN011 chr9q at dice {dco:.4f} across the tract and his chr3q comes second ({dch3:.4f})", dsrc)

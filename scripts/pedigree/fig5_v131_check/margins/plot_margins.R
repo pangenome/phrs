@@ -1,7 +1,8 @@
 #!/usr/bin/env Rscript
 # Genome-wide identity margins of the three true transmissions on the v1.3.2 assemblies (histogram of scored 2 kb windows,
-# x on asinh(margin / 0.001)), with the 51 runs of the scan and the two initial candidates marked. ED2 style.
-# usage: Rscript plot_margins.R DIR   (reads DIR/margins_hist.tsv and DIR/margins_items.tsv from margins.py, writes DIR/margins.{pdf,png})
+# x on asinh(margin / 0.001)), with the runs of the scan and the two initial candidates marked. ED2 style.
+# usage (repo root): Rscript plot_margins.R DIR   (reads DIR/margins_hist.tsv and DIR/margins_items.tsv from margins.py and the verdict of every run in
+# submission/supporting_material/Fig5_pedigree_runs.tsv, writes DIR/margins.{pdf,png})
 suppressMessages({library(ggplot2); library(data.table)})
 d <- commandArgs(TRUE)[1]; S <- 0.001; tr <- function(m) asinh(m / S)
 cat(format(Sys.time(), "[%FT%T%z]"), "start, dir", d, "\n")
@@ -11,7 +12,11 @@ h[, `:=`(x0 = tr(lo), x1 = tr(pmin(hi, 1)), panel = factor(lab[transmission], la
 it <- fread(file.path(d, "margins_items.tsv"))[!is.na(margin)]
 it[, panel := factor(lab[transmission], lab)]
 runs <- it[state == "v132" & grepl("^run_", kind)]
-runs[, type := fifelse(kind == "run_PAR_XY", "Run, PAR1", fifelse(kind == "run_acro_acro", "Run, acrocentric short arms", "Run, other"))]
+LV <- c(inherited = "Run, own chromosome identical or closer", PAR1 = "Run, PAR1", other = "Run, other chromosome closer")
+v <- fread("submission/supporting_material/Fig5_pedigree_runs.tsv")[, .(transmission = c(PAN011_to_PAN027 = "pat", PAN010_to_PAN027 = "mat", PAN027_to_PAN028 = "kid")[transmission], pos = sub(".*#", "", query), verdict)]
+runs[, pos := sub(".*#", "", interval)]  # the scan names every scanned copy of PAN028 #1, the run table names the haplotype it comes from
+runs <- merge(runs, v, by = c("transmission", "pos"), all = TRUE); stopifnot(!anyNA(runs$verdict), !anyNA(runs$margin))
+runs[, type := factor(LV[verdict], LV)]; print(runs[, .N, by = .(transmission, type)])
 # candidate tracts; the v1.3.2 kid row is only a same-distance position on the other (maternal) copy, so it is not drawn
 cand <- it[kind == "candidate" & grepl("chr9q|chr5q", item) & !(state == "v132" & transmission == "kid")]
 cand[, pair := fifelse(grepl("chr9q", item), "chr9q to chr3q", "chr5q to chr1p")]
@@ -30,7 +35,7 @@ p <- ggplot() +
   scale_y_log10(breaks = c(1, 10, 100, 1e3, 1e4, 1e5), labels = c("1", "10", "100", "1,000", "10,000", "100,000")) +
   scale_x_continuous(breaks = tr(br), labels = c("-0.1", "-0.01", "-0.001", "0", "0.001", "0.01", "0.1", "1")) +
   coord_cartesian(xlim = tr(c(-0.35, 1)), ylim = c(0.35, 10^6.55), expand = FALSE) +
-  scale_colour_manual(NULL, values = c("Run, acrocentric short arms" = "#6f6f6f", "Run, PAR1" = "#E7298A", "Run, other" = "#1F5EA8")) +
+  scale_colour_manual(NULL, values = setNames(c("#6f6f6f", "#E7298A", "#1F5EA8"), LV)) +
   scale_fill_manual(NULL, values = c("chr9q to chr3q" = "#D95F02", "chr5q to chr1p" = "#2E6FBB")) +
   scale_shape_manual(NULL, values = c("Submission scan" = 24, "v1.3.1 released" = 22, "v1.3.2" = 21)) +
   labs(x = "Identity margin (homolog minus best non-homologous parental sequence)", y = "2 kb windows") +

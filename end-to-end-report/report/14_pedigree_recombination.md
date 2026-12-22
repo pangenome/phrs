@@ -28,8 +28,7 @@
 > count by 73% (567 -> 155 tracts).
 >
 > **4. What replaces these findings.** No exchange between non-homologous ends is detectable in this
-> pedigree outside the **acrocentric short arms and the pseudoautosomal regions**, where sharing is
-> obligate: those are the only compartments in which non-homologous copies are as similar as alleles
+> pedigree outside **PAR1**. The acrocentric short arms and the pseudoautosomal regions are the only compartments in which non-homologous copies are as similar as alleles
 > (paralog/allelic ratio **1.00** for the acrocentric community and **0.99 / 1.43** for PAR1 / PAR2),
 > against 3.3-3.5 for the cohesive communities and 7-27 for the facultative remainder. Notably, the
 > father's chr3q terminus is a *closer* match to his daughter's chr9q (0.9915) than his own other chr9q

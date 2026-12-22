@@ -1,0 +1,377 @@
+transmission	run_id	category	query_chrom	query_start	query_end	donor_chrom	whole_run_exact	windows	windows_exact	own_exact_bp	own_seq	own_exact_start	own_differences	donor_differences	verdict
+mat_vs_PAN011	chr1_run0004	other_nonacro	chr1	12000	30000	chr8	0	9	0	0		0	998	63	other
+mat_vs_PAN011	chr1_run0010	other_nonacro	chr1	48000	72000	chr8	0	12	0	0		0	5024	5	other
+mat_vs_PAN011	chr1_run0012	other_nonacro	chr1	74000	96000	chr8	0	11	0	0		0	130	23	other
+mat_vs_PAN011	chr11_run0006	other_nonacro	chr11	18000	28000	chr8	0	5	0	0		0	479	42	other
+mat_vs_PAN011	chr13_run0033	acro_acro	chr13	598000	616000	chr14	0	9	0	0		0	435	199	other
+mat_vs_PAN011	chr13_run0038	acro_acro	chr13	974000	986000	chr22	0	6	3	4542	PAN011#joint#h1_chr13	926971	5	44	inherited
+mat_vs_PAN011	chr13_run0052	acro_acro	chr13	1022000	1034000	chr15	0	6	3	6409	PAN011#joint#h1_chr13	972971	4	17	inherited
+mat_vs_PAN011	chr13_run0089	acro_other	chr13	2246000	2256000	chr3	0	5	0	0		0	91	22	other
+mat_vs_PAN011	chr13_run0127	acro_acro	chr13	2634000	2646000	chr21	0	6	0	0		0	51	8	other
+mat_vs_PAN011	chr13_run0130	acro_acro	chr13	2662000	2684000	chr14	0	11	0	0		0	192	3	other
+mat_vs_PAN011	chr13_run0132	acro_acro	chr13	2686000	2706000	chr14	0	10	0	0		0	394	13	other
+mat_vs_PAN011	chr13_run0134	acro_acro	chr13	2708000	2764000	chr14	0	28	0	0		0	695	30	other
+mat_vs_PAN011	chr13_run0144	acro_acro	chr13	2800000	2812000	chr21	0	6	0	0		0	57	49	other
+mat_vs_PAN011	chr13_run0202	acro_acro	chr13	3586000	3600000	chr21	0	7	0	0		0	5402	1291	other
+mat_vs_PAN011	chr13_run0204	acro_acro	chr13	3606000	3616000	chr21	0	5	0	0		0	160	30	other
+mat_vs_PAN011	chr13_run0205	acro_acro	chr13	3618000	3628000	chr21	0	5	0	0		0	111	30	other
+mat_vs_PAN011	chr13_run0228	acro_acro	chr13	4130000	4142000	chr21	0	6	0	0		0	12000	54	other
+mat_vs_PAN011	chr13_run0292	acro_acro	chr13	5740000	5750000	chr14	0	5	0	0		0	228	115	other
+mat_vs_PAN011	chr13_run0293	acro_acro	chr13	5750000	5760000	chr14	0	5	0	0		0	160	81	other
+mat_vs_PAN011	chr13_run0330	acro_acro	chr13	6166000	6178000	chr21	0	6	0	0		0	55	35	other
+mat_vs_PAN011	chr13_run0339	acro_acro	chr13	6232000	6244000	chr21	0	6	0	0		0	48	30	other
+mat_vs_PAN011	chr13_run0347	acro_acro	chr13	6286000	6296000	chr21	0	5	0	0		0	102	15	other
+mat_vs_PAN011	chr13_run0351	acro_acro	chr13	6306000	6318000	chr21	0	6	0	0		0	40	7	other
+mat_vs_PAN011	chr13_run0353	acro_acro	chr13	6320000	6346000	chr21	0	13	0	0		0	452	68	other
+mat_vs_PAN011	chr13_run0416	acro_acro	chr13	6994000	7004000	chr21	0	5	0	0		0	56	21	other
+mat_vs_PAN011	chr13_run0422	acro_acro	chr13	7046000	7056000	chr21	0	5	0	0		0	23	2	other
+mat_vs_PAN011	chr13_run0424	acro_acro	chr13	7068000	7078000	chr21	0	5	0	0		0	18	4	other
+mat_vs_PAN011	chr13_run0427	acro_acro	chr13	7094000	7152000	chr21	0	29	0	0		0	283	27	other
+mat_vs_PAN011	chr13_run0431	acro_acro	chr13	7176000	7190000	chr21	0	7	0	0		0	14	1	other
+mat_vs_PAN011	chr13_run0436	acro_acro	chr13	7226000	7254000	chr21	0	14	0	0		0	2952	47	other
+mat_vs_PAN011	chr13_run0463	acro_acro	chr13	7550000	7560000	chr14	0	5	0	0		0	194	30	other
+mat_vs_PAN011	chr13_run0465	acro_acro	chr13	7562000	7572000	chr14	0	5	0	0		0	60	39	other
+mat_vs_PAN011	chr13_run0467	acro_acro	chr13	7576000	7588000	chr21	0	6	0	0		0	46	6	other
+mat_vs_PAN011	chr13_run0486	acro_acro	chr13	7780000	7794000	chr21	0	7	0	0		0	46	13	other
+mat_vs_PAN011	chr13_run0496	acro_acro	chr13	7838000	7898000	chr21	0	30	0	0		0	242	34	other
+mat_vs_PAN011	chr13_run0517	acro_acro	chr13	8024000	8036000	chr21	0	6	0	0		0	38	26	other
+mat_vs_PAN011	chr14_run0001	acro_acro	chr14	8000	44000	chr22	0	18	0	0		0	1938	1171	other
+mat_vs_PAN011	chr14_run0007	acro_acro	chr14	346000	374000	chr21	0	14	0	0		0	1053	38	other
+mat_vs_PAN011	chr14_run0012	acro_acro	chr14	396000	416000	chr22	0	10	0	0		0	189	34	other
+mat_vs_PAN011	chr14_run0049	acro_acro	chr14	996000	1012000	chr22	0	8	1	3404	PAN011#joint#h1_chr14	924272	58	112	inherited
+mat_vs_PAN011	chr14_run0125	acro_acro	chr14	2204000	2246000	chr21	0	21	0	0		0	352	51	other
+mat_vs_PAN011	chr14_run0164	acro_acro	chr14	2600000	2610000	chr15	0	5	0	0		0	235	71	other
+mat_vs_PAN011	chr14_run0167	acro_acro	chr14	2622000	2638000	chr13	0	8	0	0		0	218	64	other
+mat_vs_PAN011	chr14_run0173	acro_acro	chr14	2660000	2676000	chr13	0	8	0	0		0	151	31	other
+mat_vs_PAN011	chr14_run0181	acro_acro	chr14	2740000	2754000	chr22	0	7	0	0		0	5635	71	other
+mat_vs_PAN011	chr14_run0190	acro_acro	chr14	2832000	2844000	chr13	0	6	0	0		0	200	2	other
+mat_vs_PAN011	chr14_run0358	acro_acro	chr14	4138000	4148000	chr21	0	5	0	0		0	48	30	other
+mat_vs_PAN011	chr14_run0363	acro_acro	chr14	4164000	4176000	chr15	0	6	0	0		0	234	18	other
+mat_vs_PAN011	chr14_run0364	acro_acro	chr14	4176000	4192000	chr21	0	8	0	0		0	81	42	other
+mat_vs_PAN011	chr14_run0366	acro_acro	chr14	4204000	4214000	chr21	0	5	0	0		0	51	22	other
+mat_vs_PAN011	chr14_run0422	acro_acro	chr14	4998000	5010000	chr13	0	6	0	0		0	135	28	other
+mat_vs_PAN011	chr14_run0440	acro_acro	chr14	5060000	5070000	chr13	0	5	0	0		0	150	91	other
+mat_vs_PAN011	chr14_run0444	acro_acro	chr14	5090000	5104000	chr13	0	7	0	0		0	59	23	other
+mat_vs_PAN011	chr14_run0445	acro_acro	chr14	5104000	5122000	chr13	0	9	0	0		0	1711	625	other
+mat_vs_PAN011	chr14_run0469	acro_acro	chr14	5228000	5238000	chr22	0	5	0	0		0	75	10	other
+mat_vs_PAN011	chr14_run0475	acro_acro	chr14	5256000	5272000	chr22	0	8	0	0		0	27	14	other
+mat_vs_PAN011	chr14_run0478	acro_acro	chr14	5276000	5292000	chr21	0	8	0	0		0	3781	73	other
+mat_vs_PAN011	chr14_run0487	acro_acro	chr14	5312000	5326000	chr13	0	7	0	0		0	188	17	other
+mat_vs_PAN011	chr14_run0497	acro_acro	chr14	5350000	5360000	chr13	0	5	0	0		0	87	24	other
+mat_vs_PAN011	chr14_run0499	acro_acro	chr14	5362000	5376000	chr13	0	7	0	0		0	111	30	other
+mat_vs_PAN011	chr14_run0505	acro_acro	chr14	5390000	5410000	chr13	0	10	0	0		0	932	41	other
+mat_vs_PAN011	chr14_run0512	acro_acro	chr14	5440000	5450000	chr21	0	5	0	0		0	129	85	other
+mat_vs_PAN011	chr14_run0569	acro_acro	chr14	6006000	6018000	chr21	0	6	0	0		0	67	53	other
+mat_vs_PAN011	chr14_run0634	acro_acro	chr14	6678000	6690000	chr13	0	6	0	0		0	31	20	other
+mat_vs_PAN011	chr14_run0655	acro_acro	chr14	7348000	7358000	chr21	1	5	5	18394	PAN011#joint#h1_chr14	8937322	0	24	inherited
+mat_vs_PAN011	chr14_run0662	acro_acro	chr14	7900000	7928000	chr21	0	14	5	9620	PAN011#joint#h1_chr14	9510532	529	375	other
+mat_vs_PAN011	chr14_run0663	acro_acro	chr14	7930000	7942000	chr21	0	6	1	4107	PAN011#joint#h1_chr14	9524530	10	79	inherited
+mat_vs_PAN011	chr14_run0664	acro_acro	chr14	7942000	7958000	chr21	0	8	2	6541	PAN011#joint#h1_chr14	9530534	7	98	inherited
+mat_vs_PAN011	chr14_run0672	acro_acro	chr14	7998000	8008000	chr21	0	5	1	3507	PAN011#joint#h1_chr14	9586519	10	366	inherited
+mat_vs_PAN011	chr14_run0735	acro_acro	chr14	11864000	11874000	chr22	0	5	2	4592	PAN011#joint#h1_chr14	14354119	5	929	inherited
+mat_vs_PAN011	chr15_run0003	acro_acro	chr15	20000	54000	chr21	0	17	0	0		0	119	16	other
+mat_vs_PAN011	chr15_run0006	acro_acro	chr15	66000	78000	chr21	0	6	0	0		0	406	8	other
+mat_vs_PAN011	chr15_run0057	acro_acro	chr15	1002000	1016000	chr22	0	7	0	0		0	603	38	other
+mat_vs_PAN011	chr15_run0181	acro_acro	chr15	3552000	3574000	chr13	0	11	0	0		0	22000	1799	other
+mat_vs_PAN011	chr15_run0186	acro_acro	chr15	3590000	3610000	chr13	0	10	0	0		0	20000	2268	other
+mat_vs_PAN011	chr15_run0233	acro_acro	chr15	4580000	4590000	chr21	0	5	0	0		0	253	100	other
+mat_vs_PAN011	chr15_run0238	acro_acro	chr15	4616000	4634000	chr13	0	9	0	0		0	278	19	other
+mat_vs_PAN011	chr15_run0241	acro_acro	chr15	4642000	4654000	chr22	0	6	0	0		0	156	54	other
+mat_vs_PAN011	chr15_run0250	acro_acro	chr15	4680000	4692000	chr21	0	6	0	0		0	90	35	other
+mat_vs_PAN011	chr15_run0255	acro_acro	chr15	4732000	4742000	chr14	0	5	0	0		0	70	12	other
+mat_vs_PAN011	chr15_run0293	acro_acro	chr15	5258000	5270000	chr13	0	6	0	0		0	6914	22	other
+mat_vs_PAN011	chr15_run0308	acro_acro	chr15	5328000	5340000	chr13	0	6	0	0		0	38	19	other
+mat_vs_PAN011	chr15_run0358	acro_acro	chr15	5556000	5574000	chr14	0	9	0	0		0	63	64	inherited
+mat_vs_PAN011	chr15_run0376	acro_acro	chr15	5890000	5906000	chr22	0	8	0	0		0	319	49	other
+mat_vs_PAN011	chr15_run0441	acro_other	chr15	97994000	98006000	chr9	0	6	0	0		0	173	35	other
+mat_vs_PAN011	chr16_run0078	other_nonacro	chr16	91526000	91538000	chr7	0	6	0	0		0	67	48	other
+mat_vs_PAN011	chr2_run0005	other_nonacro	chr2	90988000	91000000	chr1	0	6	5	13487	PAN011#joint#h2_chr2	90981773	2	164	inherited
+mat_vs_PAN011	chr21_run0039	acro_acro	chr21	754000	766000	chr13	0	6	0	0		0	1598	24	other
+mat_vs_PAN011	chr21_run0041	acro_acro	chr21	784000	802000	chr13	0	9	0	0		0	2302	103	other
+mat_vs_PAN011	chr21_run0043	acro_acro	chr21	820000	840000	chr13	0	10	0	0		0	9490	144	other
+mat_vs_PAN011	chr21_run0101	acro_other	chr21	1430000	1448000	chr3	0	9	0	0		0	88	77	other
+mat_vs_PAN011	chr21_run0107	acro_other	chr21	1494000	1510000	chr3	0	8	0	0		0	157	1100	inherited
+mat_vs_PAN011	chr21_run0126	acro_acro	chr21	1764000	1780000	chr13	0	8	0	0		0	1196	17	other
+mat_vs_PAN011	chr21_run0175	acro_acro	chr21	2144000	2156000	chr22	0	6	0	0		0	1168	29	other
+mat_vs_PAN011	chr21_run0183	acro_acro	chr21	2186000	2200000	chr22	0	7	0	0		0	5971	143	other
+mat_vs_PAN011	chr21_run0210	acro_acro	chr21	2432000	2448000	chr22	0	8	5	15636	PAN011#joint#h1_chr21	3075290	6	33	inherited
+mat_vs_PAN011	chr21_run0216	acro_acro	chr21	2468000	2484000	chr22	0	8	6	13897	PAN011#joint#h1_chr21	3105290	7	32	inherited
+mat_vs_PAN011	chr21_run0218	acro_acro	chr21	2524000	2568000	chr14	0	22	17	16819	PAN011#joint#h1_chr21	3161284	5	137	inherited
+mat_vs_PAN011	chr21_run0229	acro_acro	chr21	3092000	3102000	chr14	0	5	0	0		0	31	30	other
+mat_vs_PAN011	chr21_run0233	acro_acro	chr21	3112000	3124000	chr14	0	6	0	0		0	64	68	inherited
+mat_vs_PAN011	chr21_run0254	acro_acro	chr21	3180000	3210000	chr14	0	15	0	0		0	1891	98	other
+mat_vs_PAN011	chr21_run0272	chr21_chr4_candidate	chr21	3510000	3520000	chr4	0	5	0	0		0	200	137	other
+mat_vs_PAN011	chr21_run0281	acro_acro	chr21	3576000	3620000	chr14	0	22	0	0		0	2863	160	other
+mat_vs_PAN011	chr21_run0294	acro_acro	chr21	4148000	4182000	chr14	0	17	0	0		0	1820	112	other
+mat_vs_PAN011	chr21_run0370	acro_acro	chr21	4962000	4978000	chr14	0	8	0	0		0	10672	107	other
+mat_vs_PAN011	chr21_run0371	acro_acro	chr21	5012000	5038000	chr14	0	13	0	0		0	22134	531	other
+mat_vs_PAN011	chr21_run0372	acro_acro	chr21	5038000	5084000	chr14	0	23	0	0		0	46000	591	other
+mat_vs_PAN011	chr21_run0373	acro_acro	chr21	5148000	5204000	chr14	0	28	0	0		0	1615	182	other
+mat_vs_PAN011	chr21_run0375	acro_acro	chr21	5206000	5216000	chr14	0	5	0	0		0	119	10	other
+mat_vs_PAN011	chr21_run0427	acro_acro	chr21	5700000	5714000	chr13	0	7	0	0		0	5134	13	other
+mat_vs_PAN011	chr21_run0428	acro_acro	chr21	5802000	5828000	chr13	0	13	0	0		0	1662	107	other
+mat_vs_PAN011	chr21_run0441	acro_acro	chr21	5890000	5906000	chr13	0	8	0	0		0	63	34	other
+mat_vs_PAN011	chr21_run0446	acro_acro	chr21	5946000	5960000	chr13	0	7	0	0		0	399	30	other
+mat_vs_PAN011	chr21_run0453	acro_acro	chr21	6382000	6392000	chr15	0	5	0	0		0	35	211	inherited
+mat_vs_PAN011	chr21_run0523	acro_acro	chr21	6972000	6990000	chr13	0	9	0	0		0	510	550	inherited
+mat_vs_PAN011	chr21_run0524	acro_acro	chr21	6990000	7004000	chr13	0	7	0	0		0	475	407	other
+mat_vs_PAN011	chr21_run0525	acro_acro	chr21	7004000	7016000	chr13	0	6	0	0		0	164	185	inherited
+mat_vs_PAN011	chr21_run0529	acro_acro	chr21	7024000	7034000	chr13	0	5	0	0		0	89	84	other
+mat_vs_PAN011	chr21_run0543	acro_acro	chr21	7114000	7124000	chr13	0	5	0	0		0	78	63	other
+mat_vs_PAN011	chr21_run0545	acro_acro	chr21	7134000	7146000	chr13	0	6	0	0		0	39	20	other
+mat_vs_PAN011	chr21_run0557	acro_acro	chr21	7218000	7228000	chr13	0	5	4	14316	PAN011#joint#h2_chr21	7013096	1	39	inherited
+mat_vs_PAN011	chr21_run0561	acro_acro	chr21	7238000	7256000	chr13	0	9	0	0		0	316	49	other
+mat_vs_PAN011	chr21_run0574	acro_acro	chr21	7342000	7352000	chr13	0	5	0	0		0	73	17	other
+mat_vs_PAN011	chr21_run0575	acro_acro	chr21	7356000	7368000	chr13	0	6	0	0		0	280	10	other
+mat_vs_PAN011	chr21_run0599	acro_acro	chr21	7476000	7486000	chr13	0	5	0	0		0	300	254	other
+mat_vs_PAN011	chr21_run0618	acro_acro	chr21	7554000	7564000	chr13	0	5	0	0		0	6024	3473	other
+mat_vs_PAN011	chr21_run0626	acro_acro	chr21	7618000	7638000	chr13	0	10	0	0		0	73	17	other
+mat_vs_PAN011	chr21_run0627	acro_acro	chr21	7644000	7658000	chr13	0	7	0	0		0	43	8	other
+mat_vs_PAN011	chr21_run0641	acro_acro	chr21	7738000	7750000	chr13	0	6	0	0		0	226	24	other
+mat_vs_PAN011	chr21_run0643	acro_acro	chr21	7756000	7766000	chr14	0	5	0	0		0	40	21	other
+mat_vs_PAN011	chr21_run0652	acro_acro	chr21	7854000	7876000	chr13	0	11	0	0		0	91	10	other
+mat_vs_PAN011	chr21_run0665	acro_acro	chr21	7986000	7996000	chr13	0	5	4	17966	PAN011#joint#h2_chr21	7663732	1	16	inherited
+mat_vs_PAN011	chr21_run0693	acro_acro	chr21	8860000	8882000	chr13	0	11	4	4391	PAN011#joint#h1_chr21	7550661	27	115	inherited
+mat_vs_PAN011	chr22_run0003	acro_acro	chr22	318000	346000	chr13	0	14	6	10074	PAN011#joint#h1_chr22	237357	72	88	inherited
+mat_vs_PAN011	chr22_run0015	acro_acro	chr22	400000	418000	chr14	0	9	0	0		0	66	201	inherited
+mat_vs_PAN011	chr22_run0030	acro_acro	chr22	678000	698000	chr13	0	10	0	0		0	502	74	other
+mat_vs_PAN011	chr22_run0055	acro_acro	chr22	1580000	1596000	chr14	0	8	0	0		0	283	4	other
+mat_vs_PAN011	chr22_run0105	acro_acro	chr22	3046000	3058000	chr13	0	6	0	0		0	560	70	other
+mat_vs_PAN011	chr22_run0108	acro_acro	chr22	3078000	3106000	chr13	0	14	0	0		0	162	34	other
+mat_vs_PAN011	chr22_run0110	acro_acro	chr22	3108000	3120000	chr13	0	6	0	0		0	64	32	other
+mat_vs_PAN011	chr22_run0147	acro_acro	chr22	3440000	3450000	chr13	0	5	0	0		0	50	39	other
+mat_vs_PAN011	chr22_run0149	acro_acro	chr22	3460000	3480000	chr13	0	10	1	2507	PAN011#joint#h1_chr22	3931094	205	214	inherited
+mat_vs_PAN011	chr22_run0152	acro_acro	chr22	3524000	3572000	chr13	0	24	0	0		0	18451	269	other
+mat_vs_PAN011	chr22_run0153	acro_acro	chr22	3578000	3592000	chr13	0	7	0	0		0	97	51	other
+mat_vs_PAN011	chr22_run0166	acro_acro	chr22	3826000	3866000	chr15	0	20	2	6209	PAN011#joint#h1_chr22	4271840	436	31	other
+mat_vs_PAN011	chr22_run0172	acro_acro	chr22	3890000	3912000	chr21	0	11	0	0		0	384	42	other
+mat_vs_PAN011	chr22_run0363	acro_other	chr22	7422000	7432000	chr1	0	5	4	10918	PAN011#joint#h1_chr22	9546368	1	154	inherited
+mat_vs_PAN011	chr22_run0416	acro_acro	chr22	10196000	10208000	chr14	0	6	5	9237	PAN011#joint#h2_chr22	10054463	3	32	inherited
+mat_vs_PAN011	chr3_run0035	other_nonacro	chr3	201380000	201390000	chr11	0	5	0	0		0	184	6	other
+mat_vs_PAN011	chr3_run0036	other_nonacro	chr3	201390000	201404000	chr19	0	7	0	0		0	99	2	other
+mat_vs_PAN011	chr4_run0040	other_nonacro	chr4	192362000	192372000	chr10	0	5	0	0		0	54	28	other
+mat_vs_PAN011	chr8_run0005	other_nonacro	chr8	16000	26000	chr5	0	5	0	0		0	36	21	other
+mat_vs_PAN011	chr8_run0016	other_nonacro	chr8	58000	74000	chr6	0	8	0	0		0	80	30	other
+mat_vs_PAN011	chr9_run0035	other_nonacro	chr9	128902000	128912000	chr5	0	5	0	0		0	1730	26	other
+mat_vs_PAN011	chr9_run0040	other_nonacro	chr9	128942000	128952000	chr5	0	5	0	0		0	402	21	other
+mat_vs_PAN011	chrX_run0003	PAR_XY	chrX	16000	30000	chrY	0	7	0	0		0	5676	1065	PAR1
+mat_vs_PAN011	chrX_run0004	PAR_XY	chrX	42000	56000	chrY	0	7	0	0		0	922	115	PAR1
+mat_vs_PAN011	chrX_run0024	PAR_XY	chrX	230000	242000	chrY	0	6	0	0		0	1117	55	PAR1
+mat_vs_PAN011	chrX_run0045	PAR_XY	chrX	392000	402000	chrY	0	5	0	0		0	616	665	PAR1
+mat_vs_PAN011	chrX_run0059	PAR_XY	chrX	520000	530000	chrY	0	5	0	0		0	317	16	PAR1
+mat_vs_PAN011	chrX_run0060	PAR_XY	chrX	532000	548000	chrY	0	8	0	0		0	722	1107	PAR1
+mat_vs_PAN011	chrX_run0072	PAR_XY	chrX	632000	644000	chrY	0	6	0	0		0	125	35	PAR1
+mat_vs_PAN011	chrX_run0074	PAR_XY	chrX	656000	666000	chrY	0	5	0	0		0	413	564	PAR1
+mat_vs_PAN011	chrX_run0081	PAR_XY	chrX	706000	746000	chrY	0	20	0	0		0	1482	73	PAR1
+mat_vs_PAN011	chrX_run0084	PAR_XY	chrX	758000	768000	chrY	0	5	0	0		0	1150	560	PAR1
+mat_vs_PAN011	chrX_run0095	PAR_XY	chrX	872000	882000	chrY	0	5	0	0		0	339	29	PAR1
+mat_vs_PAN011	chrX_run0097	PAR_XY	chrX	902000	918000	chrY	0	8	0	0		0	327	56	PAR1
+mat_vs_PAN011	chrX_run0099	PAR_XY	chrX	936000	946000	chrY	0	5	0	0		0	53	36	PAR1
+mat_vs_PAN011	chrX_run0105	PAR_XY	chrX	994000	1022000	chrY	0	14	0	0		0	13295	388	PAR1
+mat_vs_PAN011	chrX_run0118	PAR_XY	chrX	1104000	1116000	chrY	0	6	0	0		0	2705	163	PAR1
+mat_vs_PAN011	chrX_run0119	PAR_XY	chrX	1116000	1128000	chrY	0	6	0	0		0	6518	5	PAR1
+mat_vs_PAN011	chrX_run0126	PAR_XY	chrX	1172000	1182000	chrY	0	5	0	0		0	379	989	PAR1
+mat_vs_PAN011	chrX_run0147	PAR_XY	chrX	1362000	1402000	chrY	0	20	0	0		0	804	159	PAR1
+mat_vs_PAN011	chrX_run0162	PAR_XY	chrX	1520000	1530000	chrY	0	5	0	0		0	5584	5329	PAR1
+mat_vs_PAN011	chrX_run0166	PAR_XY	chrX	1560000	1574000	chrY	0	7	0	0		0	108	75	PAR1
+mat_vs_PAN011	chrX_run0179	PAR_XY	chrX	1670000	1684000	chrY	0	7	0	0		0	411	45	PAR1
+mat_vs_PAN011	chrX_run0211	PAR_XY	chrX	1910000	1934000	chrY	0	12	0	0		0	392	62	PAR1
+mat_vs_PAN011	chrX_run0229	PAR_XY	chrX	2120000	2150000	chrY	0	15	0	0		0	528	23	PAR1
+mat_vs_PAN011	chrX_run0232	PAR_XY	chrX	2198000	2208000	chrY	0	5	0	0		0	1113	63	PAR1
+mat_vs_PAN011	chrX_run0234	PAR_XY	chrX	2216000	2260000	chrY	0	22	0	0		0	581	48	PAR1
+pat_vs_PAN010	chr1_run0004	other_nonacro	chr1	8000	26000	chr5	0	9	0	0		0	628	28	other
+pat_vs_PAN010	chr1_run0010	other_nonacro	chr1	46000	56000	chr5	0	5	0	0		0	33	14	other
+pat_vs_PAN010	chr1_run0013	other_nonacro	chr1	68000	86000	chr5	0	9	0	0		0	440	25	other
+pat_vs_PAN010	chr1_run0014	other_nonacro	chr1	88000	102000	chr5	0	7	0	0		0	113	13	other
+pat_vs_PAN010	chr1_run0016	other_nonacro	chr1	116000	128000	chr5	0	6	0	0		0	94	10	other
+pat_vs_PAN010	chr11_run0009	other_nonacro	chr11	24000	34000	chr3	0	5	0	0		0	96	1	other
+pat_vs_PAN010	chr11_run0016	acro_other	chr11	68000	82000	chr15	0	7	0	0		0	1457	3034	inherited
+pat_vs_PAN010	chr13_run0038	acro_acro	chr13	522000	532000	chr14	0	5	0	0		0	713	84	other
+pat_vs_PAN010	chr13_run0071	acro_acro	chr13	1060000	1072000	chr15	0	6	0	0		0	88	65	other
+pat_vs_PAN010	chr13_run0085	acro_acro	chr13	1128000	1140000	chr21	0	6	0	0		0	4293	161	other
+pat_vs_PAN010	chr13_run0087	acro_acro	chr13	1142000	1160000	chr21	0	9	0	0		0	9287	74	other
+pat_vs_PAN010	chr13_run0091	acro_acro	chr13	1168000	1178000	chr14	0	5	0	0		0	121	29	other
+pat_vs_PAN010	chr13_run0157	acro_acro	chr13	1756000	1766000	chr21	0	5	0	0		0	241	13	other
+pat_vs_PAN010	chr13_run0193	acro_acro	chr13	1932000	1978000	chr21	0	23	0	0		0	575	71	other
+pat_vs_PAN010	chr13_run0199	acro_acro	chr13	1994000	2008000	chr14	0	7	0	0		0	43	19	other
+pat_vs_PAN010	chr13_run0201	acro_acro	chr13	2010000	2020000	chr21	0	5	0	0		0	63	12	other
+pat_vs_PAN010	chr13_run0205	acro_acro	chr13	2030000	2050000	chr14	0	10	0	0		0	143	53	other
+pat_vs_PAN010	chr13_run0225	acro_acro	chr13	2180000	2192000	chr15	0	6	0	0		0	219	59	other
+pat_vs_PAN010	chr13_run0248	acro_acro	chr13	2822000	2856000	chr14	0	17	0	0		0	421	9	other
+pat_vs_PAN010	chr13_run0249	acro_acro	chr13	2856000	2866000	chr15	0	5	0	0		0	39	3	other
+pat_vs_PAN010	chr13_run0282	acro_acro	chr13	4022000	4032000	chr14	0	5	0	0		0	112	75	other
+pat_vs_PAN010	chr13_run0288	acro_acro	chr13	4106000	4118000	chr14	0	6	0	0		0	964	102	other
+pat_vs_PAN010	chr13_run0290	acro_acro	chr13	4124000	4136000	chr14	0	6	0	0		0	376	37	other
+pat_vs_PAN010	chr13_run0310	acro_acro	chr13	4226000	4238000	chr15	0	6	0	0		0	42	25	other
+pat_vs_PAN010	chr13_run0311	acro_acro	chr13	4242000	4254000	chr15	0	6	0	0		0	65	18	other
+pat_vs_PAN010	chr13_run0313	acro_acro	chr13	4264000	4284000	chr15	0	10	0	0		0	284	26	other
+pat_vs_PAN010	chr13_run0315	acro_acro	chr13	4286000	4320000	chr15	0	17	0	0		0	873	27	other
+pat_vs_PAN010	chr13_run0322	acro_acro	chr13	4416000	4432000	chr21	0	8	0	0		0	16000	27	other
+pat_vs_PAN010	chr13_run0354	acro_other	chr13	4826000	4864000	chr4	0	19	1	2742	PAN010#joint#h2_chr13	5389033	78	305	inherited
+pat_vs_PAN010	chr13_run0365	acro_acro	chr13	5018000	5032000	chr21	0	7	0	0		0	214	182	other
+pat_vs_PAN010	chr13_run0371	acro_acro	chr13	5102000	5118000	chr21	0	8	0	0		0	19	4	other
+pat_vs_PAN010	chr13_run0386	acro_acro	chr13	5198000	5208000	chr21	0	5	0	0		0	85	26	other
+pat_vs_PAN010	chr13_run0388	acro_acro	chr13	5210000	5220000	chr21	0	5	0	0		0	122	25	other
+pat_vs_PAN010	chr13_run0399	acro_acro	chr13	5270000	5298000	chr21	0	14	0	0		0	9995	64	other
+pat_vs_PAN010	chr13_run0400	acro_acro	chr13	5306000	5328000	chr21	0	11	0	0		0	1665	42	other
+pat_vs_PAN010	chr13_run0418	acro_acro	chr13	5410000	5422000	chr21	0	6	0	0		0	336	35	other
+pat_vs_PAN010	chr13_run0432	acro_acro	chr13	5484000	5498000	chr14	0	7	0	0		0	38	13	other
+pat_vs_PAN010	chr13_run0434	acro_acro	chr13	5500000	5524000	chr14	0	12	0	0		0	146	27	other
+pat_vs_PAN010	chr13_run0436	acro_acro	chr13	5526000	5540000	chr14	0	7	0	0		0	114	11	other
+pat_vs_PAN010	chr13_run0438	acro_acro	chr13	5542000	5566000	chr14	0	12	0	0		0	127	45	other
+pat_vs_PAN010	chr13_run0475	acro_acro	chr13	6504000	6514000	chr14	0	5	3	13238	PAN010#joint#h2_chr13	6877903	3	53	inherited
+pat_vs_PAN010	chr13_run0486	acro_acro	chr13	6658000	6682000	chr21	0	12	0	0		0	314	65	other
+pat_vs_PAN010	chr13_run0492	acro_acro	chr13	6698000	6720000	chr21	0	11	0	0		0	164	12	other
+pat_vs_PAN010	chr13_run0523	acro_acro	chr13	7046000	7056000	chr21	0	5	0	0		0	30	10	other
+pat_vs_PAN010	chr13_run0554	acro_acro	chr13	7196000	7206000	chr21	0	5	0	0		0	42	7	other
+pat_vs_PAN010	chr13_run0556	acro_acro	chr13	7212000	7222000	chr21	0	5	0	0		0	97	5	other
+pat_vs_PAN010	chr13_run0573	acro_acro	chr13	7280000	7290000	chr21	0	5	0	0		0	25	4	other
+pat_vs_PAN010	chr13_run0575	acro_acro	chr13	7298000	7308000	chr21	0	5	0	0		0	25	9	other
+pat_vs_PAN010	chr13_run0585	acro_acro	chr13	7394000	7412000	chr21	0	9	1	2310	PAN010#joint#h1_chr13	8725170	104	175	inherited
+pat_vs_PAN010	chr13_run0614	acro_acro	chr13	8350000	8360000	chr21	0	5	0	0		0	31	25	other
+pat_vs_PAN010	chr14_run0039	acro_acro	chr14	936000	946000	chr13	0	5	0	0		0	17	19	inherited
+pat_vs_PAN010	chr14_run0053	acro_acro	chr14	1004000	1016000	chr15	0	6	0	0		0	1301	24	other
+pat_vs_PAN010	chr14_run0152	acro_acro	chr14	2204000	2216000	chr15	0	6	0	0		0	3968	5	other
+pat_vs_PAN010	chr14_run0157	acro_acro	chr14	2324000	2366000	chr13	0	21	0	0		0	639	26	other
+pat_vs_PAN010	chr14_run0159	acro_acro	chr14	2368000	2388000	chr13	0	10	0	0		0	526	3	other
+pat_vs_PAN010	chr14_run0163	acro_acro	chr14	2460000	2482000	chr15	0	11	0	0		0	8620	27	other
+pat_vs_PAN010	chr14_run0173	acro_acro	chr14	2516000	2530000	chr21	0	7	0	0		0	163	51	other
+pat_vs_PAN010	chr14_run0179	acro_acro	chr14	2554000	2570000	chr22	0	8	0	0		0	100	4	other
+pat_vs_PAN010	chr14_run0259	acro_acro	chr14	4376000	4410000	chr13	0	17	0	0		0	2885	193	other
+pat_vs_PAN010	chr14_run0286	acro_acro	chr14	4526000	4554000	chr21	0	14	0	0		0	1491	79	other
+pat_vs_PAN010	chr14_run0323	acro_acro	chr14	5280000	5290000	chr21	0	5	0	0		0	10000	52	other
+pat_vs_PAN010	chr14_run0341	acro_acro	chr14	6282000	6296000	chr21	0	7	0	0		0	14000	60	other
+pat_vs_PAN010	chr14_run0347	acro_acro	chr14	6554000	6564000	chr21	0	5	0	0		0	5964	121	other
+pat_vs_PAN010	chr14_run0348	acro_acro	chr14	6722000	6770000	chr21	0	24	0	0		0	1204	181	other
+pat_vs_PAN010	chr14_run0430	acro_acro	chr14	7634000	7644000	chr21	0	5	0	0		0	402	44	other
+pat_vs_PAN010	chr14_run0518	acro_acro	chr14	8406000	8418000	chr13	0	6	0	0		0	73	29	other
+pat_vs_PAN010	chr14_run0520	acro_acro	chr14	8420000	8430000	chr13	0	5	0	0		0	69	38	other
+pat_vs_PAN010	chr14_run0574	acro_acro	chr14	9896000	9906000	chr22	0	5	3	6233	PAN010#joint#h1_chr14	10975098	4	55	inherited
+pat_vs_PAN010	chr14_run0617	acro_acro	chr14	11096000	11112000	chr22	0	8	0	0		0	45	67	inherited
+pat_vs_PAN010	chr14_run0619	acro_acro	chr14	11126000	11138000	chr22	0	6	3	6554	PAN010#joint#h1_chr14	12238734	8	32	inherited
+pat_vs_PAN010	chr14_run0626	acro_acro	chr14	14432000	14444000	chr22	0	6	1	4592	PAN010#joint#h1_chr14	14620794	503	850	inherited
+pat_vs_PAN010	chr15_run0010	acro_acro	chr15	302000	318000	chr22	0	8	0	0		0	128	114	other
+pat_vs_PAN010	chr15_run0011	acro_acro	chr15	322000	332000	chr22	0	5	0	0		0	53	46	other
+pat_vs_PAN010	chr15_run0012	acro_acro	chr15	334000	350000	chr22	0	8	0	0		0	59	58	other
+pat_vs_PAN010	chr15_run0014	acro_acro	chr15	384000	394000	chr22	0	5	0	0		0	25	6	other
+pat_vs_PAN010	chr15_run0023	acro_acro	chr15	448000	476000	chr14	0	14	0	0		0	430	1127	inherited
+pat_vs_PAN010	chr15_run0033	acro_acro	chr15	3312000	3332000	chr21	0	10	0	0		0	2395	936	other
+pat_vs_PAN010	chr15_run0050	acro_acro	chr15	3400000	3418000	chr22	0	9	0	0		0	2137	9	other
+pat_vs_PAN010	chr15_run0064	acro_acro	chr15	5002000	5018000	chr21	0	8	0	0		0	4332	9805	inherited
+pat_vs_PAN010	chr15_run0083	acro_acro	chr15	5122000	5140000	chr22	0	9	0	0		0	9250	2057	other
+pat_vs_PAN010	chr15_run0124	acro_acro	chr15	5712000	5754000	chr22	0	21	0	0		0	4223	49	other
+pat_vs_PAN010	chr15_run0136	acro_acro	chr15	5796000	5846000	chr21	0	25	0	0		0	15087	55	other
+pat_vs_PAN010	chr15_run0170	acro_acro	chr15	6024000	6036000	chr14	0	6	0	0		0	643	144	other
+pat_vs_PAN010	chr15_run0183	acro_acro	chr15	6106000	6120000	chr21	0	7	0	0		0	7972	106	other
+pat_vs_PAN010	chr15_run0196	acro_acro	chr15	6220000	6234000	chr14	0	7	0	0		0	41	24	other
+pat_vs_PAN010	chr15_run0223	acro_acro	chr15	6348000	6362000	chr14	0	7	0	0		0	53	23	other
+pat_vs_PAN010	chr15_run0238	acro_acro	chr15	6712000	6736000	chr21	0	12	0	0		0	343	104	other
+pat_vs_PAN010	chr20_run0008	other_nonacro	chr20	46000	56000	chr16	0	5	0	0		0	68	27	other
+pat_vs_PAN010	chr21_run0002	acro_acro	chr21	12000	56000	chr15	0	22	0	0		0	274	25	other
+pat_vs_PAN010	chr21_run0003	acro_acro	chr21	58000	80000	chr15	0	11	0	0		0	421	13	other
+pat_vs_PAN010	chr21_run0004	acro_acro	chr21	272000	282000	chr15	0	5	0	0		0	1653	11	other
+pat_vs_PAN010	chr21_run0008	acro_acro	chr21	306000	336000	chr15	0	15	0	0		0	10044	27	other
+pat_vs_PAN010	chr21_run0013	acro_acro	chr21	374000	384000	chr15	0	5	0	0		0	46	15	other
+pat_vs_PAN010	chr21_run0022	acro_acro	chr21	406000	448000	chr14	0	21	0	0		0	57	54	other
+pat_vs_PAN010	chr21_run0023	acro_acro	chr21	476000	534000	chr14	0	29	0	0		0	312	331	inherited
+pat_vs_PAN010	chr21_run0061	acro_acro	chr21	1576000	1588000	chr14	0	6	0	0		0	642	88	other
+pat_vs_PAN010	chr21_run0078	acro_acro	chr21	2112000	2160000	chr13	0	24	0	0		0	980	254	other
+pat_vs_PAN010	chr21_run0088	acro_acro	chr21	2238000	2264000	chr15	0	13	0	0		0	1083	10	other
+pat_vs_PAN010	chr21_run0089	acro_acro	chr21	2282000	2292000	chr15	0	5	0	0		0	2552	4	other
+pat_vs_PAN010	chr21_run0090	acro_acro	chr21	2296000	2326000	chr15	0	15	0	0		0	10043	23	other
+pat_vs_PAN010	chr21_run0116	acro_acro	chr21	2656000	2670000	chr22	0	7	0	0		0	198	18	other
+pat_vs_PAN010	chr21_run0117	acro_acro	chr21	2676000	2730000	chr14	0	27	0	0		0	17546	39	other
+pat_vs_PAN010	chr21_run0119	acro_acro	chr21	2748000	2814000	chr14	0	33	0	0		0	2168	29	other
+pat_vs_PAN010	chr21_run0175	acro_acro	chr21	3128000	3138000	chr13	0	5	0	0		0	12	388	inherited
+pat_vs_PAN010	chr21_run0190	acro_acro	chr21	3276000	3314000	chr14	0	19	16	17557	PAN010#joint#h1_chr21	2523834	3	77	inherited
+pat_vs_PAN010	chr21_run0207	acro_acro	chr21	3380000	3390000	chr14	0	5	3	10128	PAN010#joint#h1_chr21	2646315	2	20	inherited
+pat_vs_PAN010	chr21_run0216	acro_acro	chr21	3414000	3424000	chr15	0	5	3	14599	PAN010#joint#h1_chr21	2680315	4	21	inherited
+pat_vs_PAN010	chr21_run0217	acro_acro	chr21	3424000	3442000	chr14	0	9	5	8859	PAN010#joint#h1_chr21	2690315	5	42	inherited
+pat_vs_PAN010	chr21_run0219	acro_acro	chr21	3446000	3458000	chr14	0	6	5	32891	PAN010#joint#h1_chr21	2716315	1	30	inherited
+pat_vs_PAN010	chr21_run0221	acro_acro	chr21	3460000	3478000	chr14	1	9	9	32891	PAN010#joint#h1_chr21	2726315	0	31	inherited
+pat_vs_PAN010	chr21_run0238	acro_acro	chr21	3812000	3834000	chr15	0	11	9	18959	PAN010#joint#h1_chr21	3063539	3	128	inherited
+pat_vs_PAN010	chr21_run0267	acro_acro	chr21	3934000	3958000	chr15	0	12	0	0		0	233	81	other
+pat_vs_PAN010	chr21_run0316	acro_acro	chr21	4732000	4764000	chr13	0	16	0	0		0	224	135	other
+pat_vs_PAN010	chr21_run0327	acro_acro	chr21	4822000	4832000	chr14	0	5	0	0		0	390	24	other
+pat_vs_PAN010	chr21_run0334	acro_acro	chr21	4916000	4934000	chr14	0	9	0	0		0	219	35	other
+pat_vs_PAN010	chr21_run0335	acro_acro	chr21	5032000	5042000	chr14	0	5	0	0		0	6	2	other
+pat_vs_PAN010	chr21_run0392	acro_acro	chr21	5444000	5456000	chr13	0	6	0	0		0	29	5	other
+pat_vs_PAN010	chr21_run0398	acro_acro	chr21	5478000	5488000	chr13	0	5	0	0		0	19	9	other
+pat_vs_PAN010	chr21_run0405	acro_acro	chr21	5522000	5538000	chr13	0	8	0	0		0	25	6	other
+pat_vs_PAN010	chr21_run0413	acro_acro	chr21	5666000	5690000	chr13	0	12	0	0		0	91	6	other
+pat_vs_PAN010	chr21_run0415	acro_acro	chr21	5696000	5718000	chr13	0	11	0	0		0	78	4	other
+pat_vs_PAN010	chr21_run0416	acro_acro	chr21	5720000	5740000	chr13	0	10	0	0		0	43	10	other
+pat_vs_PAN010	chr21_run0420	acro_acro	chr21	5830000	5854000	chr13	0	12	0	0		0	627	17	other
+pat_vs_PAN010	chr21_run0422	acro_acro	chr21	5864000	5884000	chr13	0	10	0	0		0	225	52	other
+pat_vs_PAN010	chr21_run0458	acro_acro	chr21	6114000	6136000	chr13	0	11	0	0		0	98	22	other
+pat_vs_PAN010	chr21_run0486	acro_acro	chr21	6318000	6328000	chr13	0	5	0	0		0	266	251	other
+pat_vs_PAN010	chr21_run0495	acro_acro	chr21	6370000	6404000	chr13	0	17	0	0		0	219	45	other
+pat_vs_PAN010	chr21_run0499	acro_acro	chr21	6418000	6450000	chr13	0	16	0	0		0	72	10	other
+pat_vs_PAN010	chr21_run0500	acro_acro	chr21	6454000	6472000	chr13	0	9	0	0		0	29	1	other
+pat_vs_PAN010	chr21_run0504	acro_acro	chr21	6480000	6504000	chr13	0	12	0	0		0	96	17	other
+pat_vs_PAN010	chr21_run0505	acro_acro	chr21	6506000	6518000	chr13	0	6	0	0		0	49	3	other
+pat_vs_PAN010	chr21_run0507	acro_acro	chr21	6530000	6546000	chr13	0	8	0	0		0	57	8	other
+pat_vs_PAN010	chr21_run0509	acro_acro	chr21	6548000	6568000	chr13	0	10	0	0		0	66	1	other
+pat_vs_PAN010	chr22_run0003	acro_acro	chr22	168000	178000	chr15	0	5	0	0		0	2965	34	other
+pat_vs_PAN010	chr22_run0020	acro_acro	chr22	328000	342000	chr14	0	7	0	0		0	174	119	other
+pat_vs_PAN010	chr22_run0023	acro_acro	chr22	378000	412000	chr15	0	17	0	0		0	90	170	inherited
+pat_vs_PAN010	chr22_run0058	acro_acro	chr22	750000	760000	chr15	0	5	0	0		0	32	90	inherited
+pat_vs_PAN010	chr22_run0086	acro_acro	chr22	2758000	2774000	chr14	0	8	0	0		0	58	45	other
+pat_vs_PAN010	chr22_run0145	acro_acro	chr22	3180000	3194000	chr13	0	7	0	0		0	210	40	other
+pat_vs_PAN010	chr22_run0149	acro_acro	chr22	3204000	3216000	chr13	0	6	0	0		0	219	103	other
+pat_vs_PAN010	chr22_run0160	acro_acro	chr22	3264000	3276000	chr21	0	6	0	0		0	231	48	other
+pat_vs_PAN010	chr22_run0171	acro_acro	chr22	3360000	3402000	chr14	0	21	0	0		0	429	37	other
+pat_vs_PAN010	chr22_run0180	acro_acro	chr22	3432000	3446000	chr21	0	7	0	0		0	41	21	other
+pat_vs_PAN010	chr22_run0264	acro_acro	chr22	4778000	4790000	chr21	0	6	0	0		0	132	55	other
+pat_vs_PAN010	chr22_run0363	acro_acro	chr22	12458000	12494000	chr14	0	18	15	18052	PAN010#joint#h2_chr22	13050634	3	103	inherited
+pat_vs_PAN010	chr6_run0031	other_nonacro	chr6	171894000	171910000	chr9	0	8	0	0		0	305	243	other
+pat_vs_PAN010	chr6_run0035	other_nonacro	chr6	171916000	171930000	chr5	0	7	0	0		0	76	21	other
+pat_vs_PAN010	chr6_run0037	other_nonacro	chr6	171932000	171964000	chr5	0	16	0	0		0	357	55	other
+pat_vs_PAN010	chr8_run0001	other_nonacro	chr8	10000	34000	chr1	0	12	0	0		0	2151	469	other
+pat_vs_PAN010	chr8_run0002	other_nonacro	chr8	38000	72000	chr1	0	17	0	0		0	1215	32	other
+pat_vs_PAN010	chr8_run0004	other_nonacro	chr8	74000	92000	chr1	0	9	0	0		0	147	18	other
+pat_vs_PAN010	chr9_run0010	other_nonacro	chr9	45136000	45146000	chr2	0	5	4	8755	PAN010#joint#h1_chr9	45293351	1	216	inherited
+pat_vs_PAN010	chr9_run0055	chr9_chr3_candidate	chr9	136198000	136214000	chr3	0	8	0	0		0	1624	1566	other
+rel131_pat	chr1_run0077	acro_other	chr1	131096000	131110000	chr22	1	7	7	734560	PAN011#joint#h2_chr1	131050604	0	939	inherited
+rel131_pat	chr13_run0074	acro_acro	chr13	4110000	4120000	chr22	1	5	5	32541	PAN011#joint#h2_chr13	4124138	0	48	inherited
+rel131_pat	chr13_run0104	acro_other	chr13	4846000	4864000	chr4	1	9	9	392755	PAN011#joint#h2_chr13	4860145	0	182	inherited
+rel131_pat	chr13_run0127	acro_acro	chr13	5122000	5134000	chr14	1	6	6	87164	PAN011#joint#h2_chr13	5136146	0	63	inherited
+rel131_pat	chr13_run0210	acro_acro	chr13	6170000	6186000	chr21	1	8	8	625891	PAN011#joint#h2_chr13	6184145	0	11	inherited
+rel131_pat	chr13_run0215	acro_acro	chr13	6264000	6282000	chr21	1	9	9	333384	PAN011#joint#h2_chr13	6278145	0	21	inherited
+rel131_pat	chr13_run0216	acro_acro	chr13	6284000	6300000	chr21	1	8	8	333384	PAN011#joint#h2_chr13	6298145	0	14	inherited
+rel131_pat	chr13_run0217	acro_acro	chr13	6304000	6314000	chr21	1	5	5	333384	PAN011#joint#h2_chr13	6318145	0	7	inherited
+rel131_pat	chr13_run0220	acro_acro	chr13	6322000	6338000	chr21	1	8	8	333384	PAN011#joint#h2_chr13	6336145	0	17	inherited
+rel131_pat	chr13_run0221	acro_acro	chr13	6340000	6358000	chr21	1	9	9	333384	PAN011#joint#h2_chr13	6354145	0	22	inherited
+rel131_pat	chr13_run0248	acro_acro	chr13	6700000	6720000	chr21	1	10	10	246065	PAN011#joint#h2_chr13	6714146	0	16	inherited
+rel131_pat	chr13_run0290	acro_acro	chr13	6960000	6972000	chr21	1	6	6	146093	PAN011#joint#h2_chr13	6974148	0	17	inherited
+rel131_pat	chr13_run0297	acro_acro	chr13	7004000	7016000	chr21	1	6	6	146093	PAN011#joint#h2_chr13	7018148	0	17	inherited
+rel131_pat	chr13_run0317	acro_acro	chr13	7178000	7202000	chr21	1	12	12	114331	PAN011#joint#h2_chr13	7192149	0	59	inherited
+rel131_pat	chr13_run0330	acro_acro	chr13	7260000	7276000	chr21	1	8	8	286733	PAN011#joint#h2_chr13	7274150	0	90	inherited
+rel131_pat	chr13_run0333	acro_acro	chr13	7288000	7302000	chr21	1	7	7	286733	PAN011#joint#h2_chr13	7302150	0	8	inherited
+rel131_pat	chr13_run0343	acro_acro	chr13	7332000	7348000	chr21	1	8	8	286733	PAN011#joint#h2_chr13	7346150	0	18	inherited
+rel131_pat	chr13_run0368	acro_acro	chr13	7944000	7954000	chr21	0	5	4	457878	PAN011#joint#h2_chr13	7958151	1	39	inherited
+rel131_pat	chr13_run0370	acro_acro	chr13	7956000	7968000	chr21	1	6	6	295126	PAN011#joint#h2_chr13	7970152	0	60	inherited
+rel131_pat	chr13_run0372	acro_acro	chr13	7984000	8000000	chr21	1	8	8	295126	PAN011#joint#h2_chr13	7998152	0	55	inherited
+rel131_pat	chr13_run0373	acro_acro	chr13	8296000	8326000	chr21	1	15	15	277470	PAN011#joint#h2_chr13	8310154	0	128	inherited
+rel131_pat	chr13_run0376	acro_acro	chr13	8342000	8358000	chr21	1	8	8	277470	PAN011#joint#h2_chr13	8356154	0	107	inherited
+rel131_pat	chr13_run0379	acro_acro	chr13	8362000	8382000	chr21	1	10	10	277470	PAN011#joint#h2_chr13	8376154	0	54	inherited
+rel131_pat	chr14_run0017	acro_acro	chr14	8624000	8652000	chr13	1	14	14	298087	PAN011#joint#h1_chr14	8538108	0	621	inherited
+rel131_pat	chr15_run0004	acro_acro	chr15	382000	394000	chr13	1	6	6	437637	PAN011#joint#h2_chr15	378999	0	11	inherited
+rel131_pat	chr15_run0008	acro_acro	chr15	400000	420000	chr13	1	10	10	437637	PAN011#joint#h2_chr15	396999	0	6	inherited
+rel131_pat	chr15_run0028	acro_other	chr15	5192000	5204000	chr3	1	6	6	453827	PAN011#joint#h2_chr15	5185325	0	160	inherited
+rel131_pat	chr21_run0012	acro_acro	chr21	3008000	3026000	chr14	0	9	0	0		0	107	30	other
+rel131_pat	chr22_run0024	acro_acro	chr22	294000	306000	chr14	1	6	6	244307	PAN011#joint#h2_chr22	307018	0	63	inherited
+rel131_pat	chr22_run0028	acro_acro	chr22	324000	344000	chr14	1	10	10	244307	PAN011#joint#h2_chr22	337018	0	70	inherited
+rel131_pat	chr22_run0030	acro_acro	chr22	398000	412000	chr14	1	7	7	272532	PAN011#joint#h2_chr22	411019	0	26	inherited
+rel131_pat	chr22_run0037	acro_acro	chr22	668000	682000	chr15	1	7	7	143952	PAN011#joint#h2_chr22	681009	0	9	inherited
+rel131_pat	chr22_run0039	acro_acro	chr22	684000	694000	chr15	1	5	5	143952	PAN011#joint#h2_chr22	697009	0	11	inherited
+rel131_pat	chr22_run0077	acro_acro	chr22	2752000	2786000	chr15	1	17	17	722220	PAN011#joint#h2_chr22	2762194	0	30	inherited
+rel131_pat	chr22_run0079	acro_acro	chr22	2788000	2806000	chr15	1	9	9	722220	PAN011#joint#h2_chr22	2798194	0	26	inherited
+rel131_pat	chr22_run0080	acro_acro	chr22	2808000	2822000	chr15	1	7	7	722220	PAN011#joint#h2_chr22	2818194	0	13	inherited
+rel131_pat	chr22_run0088	acro_acro	chr22	2840000	2860000	chr15	1	10	10	722220	PAN011#joint#h2_chr22	2850194	0	64	inherited
+rel131_pat	chr22_run0117	acro_acro	chr22	3196000	3206000	chr21	1	5	5	722220	PAN011#joint#h2_chr22	3206194	0	33	inherited
+rel131_pat	chr22_run0131	acro_acro	chr22	3246000	3256000	chr14	1	5	5	722220	PAN011#joint#h2_chr22	3256194	0	41	inherited
+rel131_pat	chr22_run0132	acro_acro	chr22	3256000	3268000	chr15	1	6	6	722220	PAN011#joint#h2_chr22	3266194	0	89	inherited
+rel131_pat	chr9_run0072	chr9_chr3_candidate	chr9	136186000	136196000	chr3	0	5	0	0		0	130	11	other
+rel131_pat	chrX_run0001	PAR_XY	chrX	14000	106000	chrY	0	46	0	0		0	57255	3	PAR1
+rel131_pat	chrX_run0002	PAR_XY	chrX	110000	156000	chrY	0	23	0	0		0	28983	111	PAR1

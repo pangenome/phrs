@@ -140,8 +140,8 @@ def run(A):
     # ---- Letter, Referee #1 Major point 3: Poisson bound and the exchange-depth ratio R
     ntrans = len(set(re.findall(r"whole_genome_ribbon_runs\.tsv:(\w+):", A.raw("scripts/pedigree/fig5_v131_check/p1/p1_post.sbatch"))))  # runs tables of the transmissions
     conf = A.lit(q(100 * CONF, 0), EX[4]); bound = q(-math.log(1 - CONF) / ntrans, 1)
-    A.need(G, L, f"{WORD[ntrans]} transmissions give a Poisson {conf}% upper bound of {bound} event per transmission (-ln {q(1 - CONF, 2)} / {ntrans})", "scripts/pedigree/fig5_v131_check/p1/p1_post.sbatch")
-    A.need(G, L, f"the Poisson {conf}% upper bound of {bound} event per transmission", "scripts/pedigree/fig5_v131_check/p1/p1_post.sbatch")
+    A.need(G, L, f"{WORD[ntrans]} transmissions give a Poisson {conf}% upper bound of {bound} detectable event per transmission (-ln {q(1 - CONF, 2)} / {ntrans})", "scripts/pedigree/fig5_v131_check/p1/p1_post.sbatch")
+    A.need(G, L, f"the Poisson {conf}% upper bound of {bound} detectable event per transmission", "scripts/pedigree/fig5_v131_check/p1/p1_post.sbatch")
     t = {r["community"]: r for r in A.tsv(D + "tiers.final.tsv")}; TT = D + "tiers.final.tsv"
     fact("the acrocentric short arms (C7) and PAR1 (C15) have a paralogous/allelic ratio of exactly 1", float(t["C7"]["ratio"]) == float(t["C15"]["ratio"]) == 1.0, D + "tiers.final.tsv")
     d_par1 = Decimal(t["C15"]["member_allelic_pct"]); gen = round(float(d_par1) / 100 / (2 * MU), -3)

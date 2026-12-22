@@ -1,0 +1,7 @@
+transmission	run_id	chrom	start	end	compared_with	copy	differences	places	mismatched	inserted	deleted	first_place	last_place
+PAN011_to_PAN027	chr21_run0012	chr21	3008000	3026000	own	h2_chr21	114	33	7	65	42	3008502	3025498
+PAN011_to_PAN027	chr21_run0012	chr21	3008000	3026000	other	h2_chr14	30	8	1	0	29	3010842	3020200
+PAN010_to_PAN027	chr22_run0009	chr22	360000	378000	own	h2_chr22	128	1	0	0	128	361598	361598
+PAN010_to_PAN027	chr22_run0009	chr22	360000	378000	other	h1_chr15	40	39	38	2	0	360001	377839
+PAN027_to_PAN028	chr13_run0006	chr13	7804000	7820000	own	h1_chr13	337	3	2	0	335	7808835	7808850
+PAN027_to_PAN028	chr13_run0006	chr13	7804000	7820000	other	h2_chr21	5	5	4	1	0	7809422	7814977

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Scoring of the N=18 mapping filter (step 5 of fig5_similarity_s.sbatch, sweepga --scoring) on the pedigree scan v1.3.2, with whole query
-# chromosomes and with 2 Mb pieces. The run behind the paper uses ani on 2 Mb pieces. Same steps otherwise: fig5_similarity_s.sbatch (N=18),
+# chromosomes and with 2 Mb pieces. The scan of the paper is N=10 MODES=whole with ani. Same steps otherwise: fig5_similarity_s.sbatch (N=18),
 # cenfix_sim.sbatch with each query's own centromere mask, p1_post.sbatch main. New roots v132/wholecmp/scoring/<SCORING>_<MODE>.
 # usage: [N=18] [MODES="whole piece"] bash wholecmp_scoring.sh SCORING...   (sweepga scorings: ani, length, length-ani, log-length-ani, matches)
 #   N = mappings kept per query and target in step 5 (N:N); roots <SCORING>_<MODE> for N=18, <SCORING>_n<N>_<MODE> otherwise

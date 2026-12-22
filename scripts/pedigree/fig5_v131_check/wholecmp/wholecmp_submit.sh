@@ -1,6 +1,6 @@
 #!/bin/bash
 # Pedigree scan v1.3.2 from alignments made with whole query chromosomes (v132/whole_{pat,kid,mat}, fig5_align_chunk.sbatch --piece 300000000)
-# instead of 2 Mb pieces. Same steps and scripts as the run behind the paper: fig5_similarity_s.sbatch (steps 5-7, N=18),
+# instead of 2 Mb pieces. Same steps and scripts as cenfix/: fig5_similarity_s.sbatch (steps 5-7, N=18, the paper uses N=10 from wholecmp_scoring.sh),
 # cenfix_sim.sbatch with each query's own centromere mask, p1_post.sbatch main. New root v132/wholecmp, nothing existing is written.
 # The released v1.3.1 paternal scan (n18_rel131) is linked unchanged.
 set -euxo pipefail

@@ -6,7 +6,7 @@ The cluster is only read, through ssh to stdout: nothing is written there. Seque
 Writes in data/audit_sources/pedigree/:
   derived_9q_checks.tsv    the 21-mer check of the released PAN011 chr9q haplotype 2 end against the chr1p end of haplotype 1, and the
                            minimap2 asm5 alignment of the 20 kb tract of PAN027 to the last 3 Mb of PAN011 chr9 haplotype 1 (v1.3.2)
-  v132_scan_log_heads.log  first lines of the three logs of the PAN011 to PAN027, PAN010 to PAN027 and PAN027 to PAN028 similarity runs (tool versions, FastGA frequency, pieces, groups, sweepga call)
+  v132_scan_log_heads.log  first lines of the three logs of the PAN011 to PAN027, PAN010 to PAN027 and PAN027 to PAN028 similarity runs (tool versions, FastGA frequency, groups, sweepga call)
   margin_axis_cut.tsv      windows below the margin axis cut of Response Figure 2 and the margin quantiles (linear interpolation, 6 decimals), per transmission, from the class winners of the final scan
 and appends their rows to MANIFEST.tsv."""
 import csv, gzip, hashlib, io, re, subprocess, sys, time
@@ -62,17 +62,17 @@ with open(OUT / "derived_9q_checks.tsv", "w") as f:
     f.write("check\tvalue\tdetail\n"); f.writelines(f"{a}\t{b}\t{c}\n" for a, b, c in rows)
 # windows below the margin axis cut of Response Figure 2
 cut = float(re.search(r"xlim = tr\(c\((-[\d.]+),", (ROOT / "scripts/pedigree/fig5_v131_check/margins/plot_margins.R").read_text()).group(1)); log(f"axis cut {cut} (plot_margins.R)")
-QL = [float(x) for x in re.search(r"quantiles \(([\d., ]+)\)", (ROOT / "scripts/pedigree/fig5_v131_check/cenfix/margins2/margins.log").read_text()).group(1).split(", ")]; log(f"quantile levels {QL} (margins.log, linear interpolation)")
+QL = [float(x) for x in re.search(r"quantiles \(([\d., ]+)\)", (ROOT / "scripts/pedigree/fig5_v131_check/wholecmp/margins/margins.log").read_text()).group(1).split(", ")]; log(f"quantile levels {QL} (margins.log, linear interpolation)")
 TR = {"pat": "PAN027pat_vs_PAN011_joint", "mat": "PAN027mat_vs_PAN010_joint", "kid": "PAN028mat_vs_PAN027_joint"}; res = []
 for t, c in TR.items():
-    src = f"{W}/v132/cenfix/own/n18/{t}/outputs/{c}.class_winners.impg_similarity.tsv.gz"; raw = ssh(f"cat {src}"); md5 = hashlib.md5(raw).hexdigest(); win = {}
+    src = f"{W}/v132/wholecmp/scoring/ani_n10_whole/own/n18/{t}/outputs/{c}.class_winners.impg_similarity.tsv.gz"; raw = ssh(f"cat {src}"); md5 = hashlib.md5(raw).hexdigest(); win = {}
     for r in csv.DictReader(io.TextIOWrapper(gzip.open(io.BytesIO(raw)), newline=""), delimiter="\t"):
         win.setdefault((r["chrom"], r["start"], r["end"]), {})[r["winner_class"]] = float(r["estimated.identity"])
     both = [d["same_chrom"] - d["interchrom"] for d in win.values() if "same_chrom" in d and "interchrom" in d]
     res.append((t, cut, len(win), len(both), sum(m < cut for m in both), src, md5, *np.quantile(both, QL).round(6))); log(f"{t}: windows {len(win)}, with both classes {len(both)}, margin < {cut}: {res[-1][4]} (source md5 {md5})")
 with open(OUT / "margin_axis_cut.tsv", "w") as f:
     f.write("transmission\tcut\twindows_scored\twindows_with_both_classes\twindows_below_cut\t" + "\t".join(f"q{x:g}" for x in QL) + "\n"); f.writelines("\t".join(map(str, r[:5] + r[7:])) + "\n" for r in res)
-LG = f"{W}/v132/logs"; names = ("sim_pat.2994208", "sim_mat.2994209", "sim_kid.2994210")
+LG = f"{W}/v132/wholecmp/scoring/ani_n10_whole/logs"; names = ("sim_pat.2995755", "sim_mat.2995757", "sim_kid.2995759")
 heads = "".join(f"== {n}\n" + ssh(f"head -n 4 {LG}/{n}.log | cut -c1-420; grep -m1 -a 'sweepga --num-mappings' {LG}/{n}.log | cut -c1-300").decode() for n in names); (OUT / "v132_scan_log_heads.log").write_text(heads)
 hmd5 = hashlib.md5(heads.encode()).hexdigest(); log(f"v132_scan_log_heads.log md5 {hmd5}")
 man = OUT / "MANIFEST.tsv"; have = man.read_text().split("\n"); sq = " ".join(f"octopus01:{x}" for x in (f"{A131}/PAN011_hap2.v1.3.1.raw.fa.gz", f"{A131}/PAN011_hap1.v1.3.1.raw.fa.gz", f"{A132}/PAN011#1.fa.gz", f"{A132}/PAN027#2.fa.gz"))

@@ -1,13 +1,14 @@
 # Supporting material
 
-`Fig5_pedigree_runs.tsv` lists the 51 drawn non-homologous runs of the three WashU transmissions
-(PAN011 grandfather to PAN027 mother, PAN010 grandmother to PAN027 mother, PAN027 mother to PAN028 granddaughter), scanned on the WashU assemblies v1.3.2
-that we corrected with each person's own long and short reads (Extended Data Fig. 7). It is written by
-`scripts/pedigree/fig5_v131_check/pedigree_run_stats.py` from the runs of `fig5_runs.sh`.
-Columns: transmission (PAN011_to_PAN027, PAN010_to_PAN027, PAN027_to_PAN028; the generator writes pat, mat and kid, which we renamed on 2026-12-18), run, category, query and donor intervals (0-based, end excluded, in the
-corrected assemblies), length, query and donor arm and Leiden community (754-seed partition), whether both arms share a
-community, mean same-chromosome and non-homologous identity, and Merqury error k-mers observed and
-expected in the query and donor intervals.
+`Fig5_pedigree_runs.tsv` lists the 137 runs that the pedigree scan calls between non-homologous chromosomes in the three WashU transmissions (PAN011 grandfather to PAN027 mother, PAN010 grandmother to PAN027 mother, PAN027 mother to PAN028 granddaughter), on the assemblies v1.3.2 that we corrected with each person's own long and short reads (Extended Data Fig. 7).
+`scripts/pedigree/fig5_v131_check/wholecmp/make_run_table.py` writes it.
+Columns:
+- transmission, run, category, query and donor intervals (0-based, end excluded, in the corrected assemblies), length, query and donor arm, mean identity to the own and to the other chromosome.
+- `whole_run_exact`: 1 if the parent's own chromosome holds the sequence of the whole run without a difference. `windows` and `windows_exact`: 2 kb windows of the run, and those that the own chromosome holds exactly. `own_exact_bp`: length of the exact match to the own chromosome that contains the run.
+- `own_differences`, `donor_differences`: bases that differ in the minimap2 alignment to the own and to the other chromosome.
+- `verdict`: `inherited` (own chromosome identical or closer), `other` (other chromosome closer) or `PAR1`.
+- `direct_scan`: 1 if the second scan, without a mapping filter, also finds the run. Extended Data Fig. 7c draws these.
+- Merqury error k-mers observed and expected in the query and donor intervals.
 
 ## Extended Data Figure 2 copy-number ontology tables
 

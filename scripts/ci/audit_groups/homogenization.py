@@ -291,7 +291,7 @@ def run(A):
         end_ = -1; npos[k_] = 0
         for _, s_, e_ in sorted(g_, key=lambda x: x[1:]): npos[k_] += s_ > end_; end_ = max(end_, e_)
     fact("the positions counted here are the positions of the scan", sum(npos.values()) == nloc, D + "all.tracts.tsv.xz")
-    parc = {c_ for g_ in pos.values() for c_, _, _ in g_ if c_ in {r["community"] for r in tr if r["arm"].startswith(("chrX", "chrY"))}}
+    parc = {r["community"] for r in tr if r["arm"].startswith(("chrX", "chrY"))}
     out_ = {k_: n_ for k_, n_ in npos.items() if pos[k_][0][0] not in parc | {acro_c}}; don_ = {}
     for a_, b_ in out_: don_.setdefault(a_, set()).add(b_)
     need(P, f"Outside the acrocentric short arms and the pseudoautosomal regions, {sum(n_ > 1 for n_ in out_.values())} of the {len(out_)} pairs of recipient and donor arm carry tracts at two or more positions (median {st.median(out_.values()):g}), and {sum(len(x) > 1 for x in don_.values())} of {len(don_)} recipient arms have two or more donor arms", D + "all.tracts.tsv.xz")

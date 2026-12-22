@@ -1,7 +1,7 @@
 # fig5_v131_check: the 9q/3q call in the pedigree figure and the PAN011 chr9q assembly
 
 Names: PAN011 (grandfather), PAN010 (grandmother), PAN027 (mother, `PAN027#2` is her paternal copy, from PAN011), PAN028 (granddaughter), as in `PEDIGREE_NAMING.md`.
-"Fig. 5" below is the pedigree figure of the first submission, which is Extended Data Fig. 6 in the revision.
+"Fig. 5" below is the pedigree figure of the first submission, which is Extended Data Fig. 7 in the revision.
 
 ## Revision (2026-12-18)
 
@@ -10,10 +10,11 @@ The sections after this one record the checks on release v1.1 that found the two
 | file | what it does |
 |---|---|
 | `run_v132.sh`, `make_v132_package.sh` | corrected assemblies of the four individuals and the v1.3.2 release package |
-| `p1/run_p1.sh` (step map `p1/steps.tsv`) | direct-alignment scan of the three transmissions on v1.3.2, runs and statistics |
-| `cenfix/` (README there) | the same scan with the centromere mask taken from each assembly's own cenSat annotation, the released v1.3.1 paternal scan and the permuted parent-child pairs; the runs of the three transmissions are byte-identical to `p1/`, and Extended Data Fig. 6c is `cenfix/ed6/ED7C_paternal_corrected.png` |
+| `p1/run_p1.sh` (step map `p1/steps.tsv`) | direct-alignment scan of the three transmissions on v1.3.2 in 2 Mb pieces, superseded by `wholecmp/` |
+| `cenfix/` (README there) | centromere mask of the scan, taken from each assembly's own cenSat annotation |
+| `wholecmp/` (README there) | the scan of the paper on whole chromosomes with the 10:10 filter, the comparison of every run with the inherited copy, the second scan without a mapping filter, the implanted exchanges, the released v1.3.1 paternal scan and the permuted parent-child pairs |
 | `check9q.sh` | chr9q end on v1.3.2: the PAN011 haplotype 2 end before and after correction, the PAN027 paternal tract on it, and the former copy of the PAN011 chr1p end |
-| `margins/margins.py`, `margins/plot_margins.R` | genome-wide identity-margin distribution (Methods, Response Figure 2); the paper numbers are in `cenfix/margins2/` |
+| `margins/margins.py`, `margins/plot_margins.R` | genome-wide identity-margin distribution (Methods, Response Figure 2); the paper numbers are in `wholecmp/margins/` |
 
 Coordinates are 1-based. "v1.1" and "v1.3.1" are the two WashU assembly releases; the Fig. 5 calls use v1.1.
 Data, BAMs and outputs are on octopus in `/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131` (below: `$D`).

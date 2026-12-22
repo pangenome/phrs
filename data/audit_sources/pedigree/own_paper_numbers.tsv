@@ -1,22 +1,25 @@
-PAR1_run	PAN027#2#chrX:10000-102000 PAN011#2#chrY:6746-98752 bp 92000 same 0.900587 inter 0.999598
-PAR1_run	PAN027#2#chrX:106000-152000 PAN011#2#chrY:102753-148756 bp 46000 same 0.877355 inter 0.999924
-acro_flank	kid	chr13_p	1
-acro_flank	kid	chr14_p	11
-acro_flank	kid	chr15_p	1
-acro_flank	kid	chr22_p	7
+PAR1_run	PAN027#2#chrX:10000-102000 PAN011#2#chrY:6746-98752 bp 92000 same 0.898592 inter 0.999598
+PAR1_run	PAN027#2#chrX:106000-152000 PAN011#2#chrY:102753-148756 bp 46000 same 0.877216 inter 0.999924
+acro_flank	kid	chr13_p	9
+acro_flank	kid	chr14_p	13
+acro_flank	kid	chr21_p	33
+acro_flank	kid	chr22_p	14
+acro_flank	mat	chr13_p	7
 acro_flank	mat	chr14_p	1
+acro_flank	mat	chr15_p	11
 acro_flank	mat	chr22_p	7
-acro_flank	pat	chr13_p	5
-acro_flank	pat	chr14_p	2
-acro_flank	pat	chr15_p	4
-acro_flank	pat	chr21_p	2
-acro_flank	pat	chr22_p	7
+acro_flank	pat	chr13_p	21
+acro_flank	pat	chr15_p	2
+acro_flank	pat	chr21_p	1
+acro_flank	pat	chr22_p	12
 merqury	PAR1	donor	91	4.3
 merqury	PAR1	query	26	2.3
-merqury	not_PAR1	donor	0	23.4
-merqury	not_PAR1	query	0	19.0
-runs	kid	acro_acro	20	358000
-runs	mat	acro_acro	8	190000
+merqury	not_PAR1	donor	31	58.9
+merqury	not_PAR1	query	0	55.7
+runs	kid	acro_acro	69	1464000
+runs	kid	acro_other	1	10000
+runs	kid	other_nonacro	1	10000
+runs	mat	acro_acro	26	400000
 runs	pat	PAR_XY	2	138000
-runs	pat	acro_acro	20	348000
-runs	pat	acro_other	1	10000
+runs	pat	acro_acro	36	572000
+runs	pat	acro_other	2	32000
