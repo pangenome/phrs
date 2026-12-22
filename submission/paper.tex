@@ -513,8 +513,8 @@ The shared sequence itself has a consistent internal architecture
 9.5 Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, 98.6\% of matched base pairs
 sit in the same orientation relative to the telomere (98.4\% for p--q pairs, whose coordinate
 systems run in opposite directions), yet the order in which those modules lie along the arm is
-not conserved: order concordance across shared partners is low (median Spearman $\rho$ 0.02 between communities and 0.21 within, one-sided Mann--Whitney $p = 0.02$, and $p = 0.04$ when we permute the community label only among pairs that share as many partner arms). What tracks community membership more strongly is the module repertoire
-(Jaccard 0.81 within versus 0.58 between communities, one-sided Mann--Whitney $p = 3\times10^{-8}$) and
+not conserved: order concordance across shared partners is low (median Spearman $\rho$ 0.02 between communities and 0.21 within, two-sided $p = 0.047$ when we permute the communities over the arms, and $p = 0.065$ when we compare only pairs that share as many partner arms). What tracks community membership more strongly is the module repertoire
+(Jaccard 0.81 within versus 0.58 between communities, same permutation, $p = 2\times10^{-5}$) and
 the length of the shared blocks (median 13.9 versus 9.9 kb). The inverted exceptions are few: the
 arm pairs that are net inverted are built from thousands of small blocks rather than one
 inverted segment. The 3.51 Mb of subtelomeric sequence mapped here
@@ -1096,7 +1096,7 @@ so is their grouping with 4p. The six arms that the 213-seed partition joins (3q
 $F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
 bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
-\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel, hypergeometric and Mann--Whitney tests are one-sided in the direction of the reported effect, except the comparison of tip-gene arms with the other arms and the correlation with telomere length, which are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
+\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel, hypergeometric and Mann--Whitney tests are one-sided in the direction of the reported effect, except the comparison of tip-gene arms with the other arms, the correlation with telomere length, and the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we permute the communities over the arms with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
 
 \subsection*{Contact controls: partial Mantel and matched duplications}
 
@@ -1116,7 +1116,7 @@ copy number (caliper 0.25, up to three controls per PHR pair, without replacemen
 similarity-contact correlation on the PHR pairs that found controls (100 of 357 in CHM13, 215 of 734 in
 HG002). Standardized mean differences against these PHR pairs were 0.06 or less in HG002 and 0.10 or less
 in CHM13. The CHM13 control loci are also the target of the enrichment control above. The contrast between PHR pairs and matched control pairs is
-reported per dataset with a bootstrap interval over pairs.
+reported per dataset with a bootstrap interval over loci.
 
 \subsection*{Alignment-free check of PHR calling}
 
@@ -1626,8 +1626,8 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     98.6\% of matched base pairs lie in the same orientation relative to the telomere (P--P
     97.8\%, Q--Q 100.0\%, P--Q 98.4\%, homolog-versus-homolog pairs excluded, per-pair median
     100\%, 7 of 757 pairs below 90\%), whereas order concordance across shared partners (the Spearman correlation between the positions of the partner modules along two arms that share at least four partner arms with at least 5\,kb each) is
-    low (median Spearman $\rho$ 0.21 within and 0.02 between communities, one-sided Mann--Whitney $p = 0.02$, and $p = 0.04$ when we permute the community label only among pairs that share as many partner arms). Community membership tracks the module
-    repertoire more strongly (Jaccard 0.81 within versus 0.58 between, one-sided Mann--Whitney $p = 3\times10^{-8}$) and
+    low (median Spearman $\rho$ 0.21 within and 0.02 between communities, two-sided $p = 0.047$ when we permute the communities over the arms, and $p = 0.065$ when we compare only pairs that share as many partner arms). Community membership tracks the module
+    repertoire more strongly (Jaccard 0.81 within versus 0.58 between, same permutation, $p = 2\times10^{-5}$) and
     shared block length (median 13.9 versus 9.9 kb).}
   \label{fig:ed8}
 \end{figure}

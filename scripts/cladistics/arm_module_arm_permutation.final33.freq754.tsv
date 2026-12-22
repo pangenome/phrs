@@ -1,0 +1,5 @@
+measure	pairs_compared	n_arms	n_pairs	n_within	n_perm	observed	permutation_mean	p_one_sided	p_two_sided	p_twice_one_sided
+order_rho	all	39	632	50	20000000	56.3805	0.0026	0.0367	0.0472	0.0735
+order_rho	same_n_partners	39	632	50	20000000	50.7019	0.0026	0.0465	0.0653	0.093
+repertoire_jaccard	all	39	632	50	20000000	146.1093	-0.0066	1.61e-05	1.61e-05	3.23e-05
+repertoire_jaccard	same_n_partners	39	632	50	20000000	81.4969	0.0032	4.9e-06	4.9e-06	9.8e-06

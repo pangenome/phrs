@@ -35,7 +35,7 @@ usage: python3 scripts/ci/audit_response_numbers.py [--uncovered] [--lint] [--pl
 exit 1 if a phrase is missing, a stated property is false, or --lint finds a typed number"""
 import ast, csv, gzip, hashlib, importlib.util, lzma, math, os, re, statistics as st, subprocess, sys, tempfile, time
 from pathlib import Path
-from scipy.stats import mannwhitneyu, pearsonr
+from scipy.stats import pearsonr
 
 ROOT = Path(__file__).resolve().parents[2]
 PAPER, LETTER = "submission/paper.tex", "response/RESPONSE_LETTER.md"
@@ -210,24 +210,25 @@ def module():
     gb, same, n = f"{sum(int(x['total_bp']) for x in o) / 1e9:.1f}", f"{pct(o):.1f}", len(o); pq = f"{pct(ty('P-Q', 'Q-P')):.1f}"
     fr = [float(x["same_fraction"]) for x in o]; TH = 0.9; low = sum(v < TH for v in fr)
     od = tsv(C + "order.final33.freq754.tsv"); v = lambda c, k: [float(r[c]) for r in od if r["community_relation"] == k]
-    med = lambda c: (f"{st.median(v(c, 'same')):.2f}", f"{st.median(v(c, 'diff')):.2f}", mannwhitneyu(v(c, "same"), v(c, "diff"), alternative="greater").pvalue)
-    rs, rd, rp = med("order_rho"); js, jd, jp = med("repertoire_jaccard"); osrc = C + "order.final33.freq754.tsv"
+    med = lambda c: (f"{st.median(v(c, 'same')):.2f}", f"{st.median(v(c, 'diff')):.2f}")
+    rs, rd = med("order_rho"); js, jd = med("repertoire_jaccard"); osrc = C + "order.final33.freq754.tsv"
     bk = tsv(C + "blocks.final33.freq754.tsv"); bs, bd = (f"{st.median(float(r['median_block']) for r in bk if r['relation'] == k) / 1e3:.1f}" for k in ("same", "diff")); bsrc = C + "blocks.final33.freq754.tsv"
     nt = len({r["arm"] for r in tsv(C + "tiling.final33.freq754.tsv")})
     need("module", PAPER, f"{gb} Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, {same}% of matched base pairs sit in the same orientation relative to the telomere ({pq}% for p-q pairs", src)
     need("module", PAPER, f"Across {n} arm pairs and {gb} Gb of inter-arm alignment {same}% of matched base pairs lie in the same orientation relative to the telomere (P-P {pct(ty('P-P')):.1f}%, Q-Q {pct(ty('Q-Q')):.1f}%, P-Q {pq}%, homolog-versus-homolog pairs excluded, per-pair median {100 * st.median(fr):.0f}%, {low} of {n} pairs below {100 * TH:.0f}%)", src)
     need("module", LETTER, f"Across {n} arm pairs and {gb} Gb of inter-arm alignment, {same}% of matched base pairs lie in the same orientation relative to the telomere", src)
-    so = tsv("scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv")[0]; ssrc = "scripts/cladistics/arm_module_order_stratified.final33.freq754.tsv"
-    fact("module", "the stratified permutation uses the medians of the order table", (f"{float(so['median_within']):.2f}", f"{float(so['median_between']):.2f}") == (rs, rd), ssrc)
-    fact("module", "the stratified test permutes the rank-sum statistic of the Mann-Whitney test over the same pairs", "Mann-Whitney rank sum" in (ROOT / "scripts/cladistics/arm_module_order_stratified.py").read_text() and int(so["n_pairs"]) == len(tsv(C + "order.final33.freq754.tsv")), ssrc)
+    ssrc = "scripts/cladistics/arm_module_arm_permutation.final33.freq754.tsv"; ap = {(r["measure"], r["pairs_compared"]): r for r in tsv(ssrc)}; p2 = lambda m, k: float(ap[m, k]["p_two_sided"])
+    fact("module", "the arm permutation ran on the pairs of the order table", all((int(r["n_pairs"]), int(r["n_within"])) == (len(od), len(v("order_rho", "same"))) for r in ap.values()), ssrc)
+    tst = {(r["measure"], r["pairs_compared"]): r for r in csv.DictReader(subprocess.run([sys.executable, str(ROOT / "scripts/cladistics/arm_module_arm_permutation.py"), str(ROOT / osrc), str(ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"), "200000", "7", "2"], capture_output=True, text=True, check=True).stdout.splitlines(), delimiter="\t")}
+    fact("module", "a rerun of the arm permutation with another seed and 200,000 permutations gives the same observed values and p within 0.003", all(tst[k]["observed"] == r["observed"] and abs(float(tst[k]["p_two_sided"]) - float(r["p_two_sided"])) < 0.003 for k, r in ap.items()), ssrc)
     mo = (ROOT / "scripts/cladistics/arm_module_order.py").read_text(); mins = int(re.search(r"if len\(shared\) < (\d+):", mo)[1]); minkb = float(re.search(r'"--min-kb", type=float, default=([\d.]+)', mo)[1])
     need("module", PAPER, f"that share at least {WORD[mins]} partner arms with at least {minkb:g} kb each)", "scripts/cladistics/arm_module_order.py"); exempt(PAPER, "partner modules along two arms that share", EXEMPT[4])
-    sp_ = f"and p = {float(so['p_one_sided_stratified']):.2f} when we permute the community label only among pairs that share as many partner arms)"
-    need("module", PAPER, f"(median Spearman ρ {rd} between communities and {rs} within, one-sided Mann-Whitney p = {rp:.2f}, {sp_}", osrc + " + " + ssrc)
-    for d in (PAPER, LETTER): need("module", d, f"(median Spearman ρ {rs} within and {rd} between communities, one-sided Mann-Whitney p = {rp:.2f}, {sp_}", osrc + " + " + ssrc)
-    need("module", PAPER, f"(Jaccard {js} within versus {jd} between communities, one-sided Mann-Whitney p = {sci(jp)}) and the length of the shared blocks (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
-    need("module", PAPER, f"(Jaccard {js} within versus {jd} between, one-sided Mann-Whitney p = {sci(jp)}) and shared block length (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
-    need("module", LETTER, f"(Jaccard {js} within against {jd} between communities, one-sided Mann-Whitney p = {sci(jp)}) and the length of the shared blocks (median {bs} against {bd} kb)", osrc + " + " + bsrc)
+    sp_ = f"two-sided p = {p2('order_rho', 'all'):.3f} when we permute the communities over the arms, and p = {p2('order_rho', 'same_n_partners'):.3f} when we compare only pairs that share as many partner arms)"; jp = p2("repertoire_jaccard", "all")
+    need("module", PAPER, f"(median Spearman ρ {rd} between communities and {rs} within, {sp_}", osrc + " + " + ssrc)
+    for d in (PAPER, LETTER): need("module", d, f"(median Spearman ρ {rs} within and {rd} between communities, {sp_}", osrc + " + " + ssrc)
+    need("module", PAPER, f"(Jaccard {js} within versus {jd} between communities, same permutation, p = {sci(jp)}) and the length of the shared blocks (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
+    need("module", PAPER, f"(Jaccard {js} within versus {jd} between, same permutation, p = {sci(jp)}) and shared block length (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
+    need("module", LETTER, f"(Jaccard {js} within against {jd} between communities, same permutation, p = {sci(jp)}) and the length of the shared blocks (median {bs} against {bd} kb)", osrc + " + " + bsrc)
     nchm = sum(r["seq"].startswith("CHM13#") for r in tsv("data/all-vs-all.1Mb.p95.id95.len.final33.tsv"))  # CHM13 flanks of the final call, the ends that arm_module_architecture.py reads
     need("module", PAPER, f"{nt} of the {nchm} CHM13 arm ends receive enough inter-arm alignment to be tiled", C + "tiling.final33.freq754.tsv")
 

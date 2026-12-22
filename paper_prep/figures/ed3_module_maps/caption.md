@@ -13,8 +13,8 @@ matched base pairs lie in the same orientation relative to the telomere (P-P 97.
 P-Q 98.4%, with homolog-versus-homolog pairs excluded); the per-pair median is 100% and only
 7 of 757 pairs fall below 90%. Order is not conserved: concordance across shared partners is
 negligible and does not improve within communities. What tracks community membership is the
-module repertoire (Jaccard 0.81 within versus 0.58 between communities, one-sided Mann-Whitney
-p = 3e-8) and the length of shared blocks (median 13.9 versus 9.9 kb).
+module repertoire (Jaccard 0.81 within versus 0.58 between communities, communities permuted over the arms, two-sided
+p = 2e-5) and the length of shared blocks (median 13.9 versus 9.9 kb).
 
 Sources: HPRCv2 all-vs-all telomeric flank alignments; `scripts/cladistics/arm_module_{tiling,
 order,blocks}.final33.freq754.tsv`, `arm_module_orientation.final33.tsv` (alignments without the 33 excluded flanks); `data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv`.

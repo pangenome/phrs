@@ -11,7 +11,6 @@ and arm_module_blocks.final33.freq754.tsv and printed for verification (they are
 Usage: python3 make_source_data_ed3.py [OUT_XLSX]
 """
 import csv, os, sys, datetime, statistics as st, openpyxl
-from scipy.stats import mannwhitneyu
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 OUT = sys.argv[1] if len(sys.argv) > 1 else f"{R}/submission/source_data/Source_Data_ED8.xlsx"
@@ -65,7 +64,7 @@ for tt, ks, cap in (("P-P", ("P-P",), 97.8), ("Q-Q", ("Q-Q",), 100.0), ("P-Q", (
 od = rd(ORD); sj = [float(r["repertoire_jaccard"]) for r in od if r["community_relation"] == "same"]
 dj = [float(r["repertoire_jaccard"]) for r in od if r["community_relation"] == "diff"]
 log(f"VERIFY repertoire Jaccard: within {st.median(sj):.2f} (caption 0.81), between {st.median(dj):.2f} (caption 0.58), "
-    f"one-sided Mann-Whitney p {mannwhitneyu(sj, dj, alternative='greater').pvalue:.1e} (caption 3e-8); pairs {len(sj)} within, {len(dj)} between")
+    f"pairs {len(sj)} within, {len(dj)} between; p: scripts/cladistics/arm_module_arm_permutation.py")
 b = rd(BLK)
 log(f"VERIFY median block length: within {st.median(float(r['median_block']) for r in b if r['relation'] == 'same')/1e3:.1f} kb (caption 13.9), "
     f"between {st.median(float(r['median_block']) for r in b if r['relation'] == 'diff')/1e3:.1f} kb (caption 9.9)")
