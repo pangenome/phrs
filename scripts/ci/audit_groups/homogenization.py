@@ -231,6 +231,10 @@ def run(A):
     par = sorted(f for f, x in drawn.items() if all(a.startswith(("chrX", "chrY")) for a in x["v"]["arms"])); onearm = sorted(set(fams) - set(drawn))
     fact("no end forms its own clade in any of the pseudoautosomal families", all(drawn[f]["own"] == 0 for f in par), DUP)
     fact("every end forms its own clade in FAM87, FRG2 and TUBB8", all(drawn[f]["own"] == drawn[f]["arms"] for f in ("FAM87", "FRG2", "TUBB8")), DUP)
+    bt = {(f, a): round(100 * l["boot_monophyly_frac"]) for f in drawn for a, l in drawn[f]["v"]["regimes"]["regime_f8192"]["strata"]["all_blocks"]["arm"]["labels"].items() if l["mono_point"] == 1}
+    frg = {v for (f, _), v in bt.items() if f == "FRG2"}; fact("both FRG2 clades return in the same share of bootstrap trees", len(frg) == 1, DUP); frg = frg.pop(); rest = min(v for (f, _), v in bt.items() if f != "FRG2")
+    DM = "scripts/cladistics/duplicon_monophyly.py"; need(P, f"FRG2 ({frg}% of bootstrap trees) and TUBB8", DUP); need(L, f"(FRG2 in {frg}% of bootstrap trees)", DUP)
+    need(P, f"In {A.grab(DM, r'^N_BOOT = (\d+)', int)} bootstrap trees (alignment blocks of {A.grab(DM, r'^BLOCK = (\d+)', int)} columns drawn with replacement), the clades of single arms return in at least {rest}% of the trees, except the two of FRG2 ({frg}%)", DUP + " + " + DM)
     fact("IL9R and WASIR2 form their own clades apart from their pseudoautosomal (X and Y) arms", all(drawn[f]["own"] == sum(not a.startswith(("chrX", "chrY")) for a in drawn[f]["v"]["arms"]) for f in ("IL9R", "WASIR2")), DUP)
     fact("no end forms its own clade in D4Z4, CIC, FAM138, OR4G, AGGF1, CLUH and WASHC1", all(drawn[f]["own"] == 0 for f in ("D4Z4_DUX4L", "CIC", "FAM138", "OR4G", "AGGF1", "CLUH", "WASHC1")), DUP)
     fact("only some ends form their own clade in WASH, DDX11L, SEPTIN14, OR4F and FAM157", all(0 < drawn[f]["own"] < drawn[f]["arms"] for f in ("WASH", "DDX11L", "SEPTIN14", "OR4F", "FAM157")), DUP)
