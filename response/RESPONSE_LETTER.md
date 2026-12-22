@@ -1221,7 +1221,7 @@ Repository README.
 | Word count of the main text (excluding abstract, Methods, references) in the covering letter | open, we will cut the main text at the end and give the number [TODO] |
 | Data availability and Code availability as two sections | done in the manuscript, the Code availability section still needs the Zenodo DOI |
 | Minimum dataset in a public repository (Zenodo, Figshare, Dryad) | open, the tables behind the figures are in the `data` directory of the GitHub repository and go to Zenodo with the code release [TODO] |
-| Statistics conform to Nature's guidelines | open, the paper gives each test with its n and its P value or interval, and a Statistics and reproducibility paragraph in Methods is still to be written [TODO] |
+| Statistics conform to Nature's guidelines | done, the paper gives each test with its n and its P value or interval, and a Statistics and reproducibility paragraph in Methods states which tests are one-sided or two-sided |
 | Code deposited in a DOI-minting repository and cited | open, Zenodo DOI to be supplied by the authors [TODO] |
 | Ethics statement in Methods | open, to be supplied by the authors [TODO] |
 | Extended Data as .jpg, .tif or .eps | done, 8 figures and 2 tables as .tif in `submission/fig/ExtendedDataFigures/tif/` (the tables made by `submission/scripts/figures/make_ed_tables_tif.sh`) |

@@ -1096,6 +1096,8 @@ so is their grouping with 4p. The six arms that the 213-seed partition joins (3q
 $F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
 bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
+\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel, hypergeometric and Mann--Whitney tests are one-sided in the direction of the reported effect, except the comparison of tip-gene arms with the other arms and the correlation with telomere length, which are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
+
 \subsection*{Contact controls: partial Mantel and matched duplications}
 
 We asked whether the similarity-contact association survives the properties that could produce it without
@@ -1468,7 +1470,8 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     (top) and its TUBB8B paralog amid tandem tubulin-related duplicons on 18p
     (bottom).
     \textbf{c}, Community C11 (1p, 5q, 6q and 8p, with 5q on top and 6q at the bottom), built on the OR4F
-    olfactory-receptor family and its pseudogenes.}
+    olfactory-receptor family and its pseudogenes. Views are from the UCSC Genome Browser
+    (\url{http://genome.ucsc.edu}) \cite{Casper2026UCSC}.}
   \label{fig:ed1}
 \end{figure}
 

@@ -276,4 +276,18 @@ def run(A):
     A.need(G, P, f"contact still correlates with the number of valid bin-pairs (Spearman ρ = {sg(min(v[0] for v in hu))} to {sg(max(v[0] for v in hu))} in human and {sg(min(v[0] for v in mo))} to {sg(max(v[0] for v in mo))} in mouse at {kbq} kb)", " + ".join(BQ.values()))
     A.need(G, P, f"which changes it by at most {math.ceil(max(abs(v[2] - v[1]) for v in hu) * 100) / 100:.2f} in human and gives ρ = {min(v[2] for v in mo):.2f} to {max(v[2] for v in mo):.2f} over the {A.WORD[len(mo)]} mouse stages", " + ".join(BQ.values()))
     A.need(G, L, f"Contact propensity is the strongest of these covariates (rank correlation with contact {min(cp_.values()):+.2f} to {max(cp_.values()):+.2f})", ac + ".txt")
+    # ---- Statistics and reproducibility paragraph: sidedness and P value formula as written in each script
+    for what, f_, rx in (("shared windows: one-sided, 1 + count", "scripts/ci/end_concentration_sd_null.py", r"\(1 \+ sum\(x >= obs for x in null\)\) / \(1 \+ a\.perm\)"),
+                         ("end profiles: one-sided circular shifts, 1 + count", "scripts/ci/end_profile_crosscorr.py", r"\(1 \+ sum\(v is not None and v >= r for v in null\)\) / n"),
+                         ("human Mantel: one-sided, arms permuted, 1 + count", "scripts/hic/bw_mantel_pairsets.py", r"\(1 \+ \(null >= rho\)\.sum\(\)\) / \(1 \+ nperm\)"),
+                         ("partial Mantel: one-sided, arms permuted, 1 + count", "scripts/hic/contact_controls_r3m3.py", r"\(1 \+ \(null\[:, k\] >= obs\[k\]\)\.sum\(\)\) / \(1 \+ a\.perm\)"),
+                         ("mouse pairs: one-sided, 1 + count", "scripts/hic/mouse_stage_profile_disambiguation.py", r"cnt \+= r >= obs\n    return dict\(rho=obs, p_perm=\(cnt \+ 1\) / \(perms \+ 1\)"),
+                         ("module order: one-sided, 1 + count", "scripts/cladistics/arm_module_order_stratified.py", r"ge \+= diff\(perm\) >= obs"),
+                         ("pedigree communities: one-sided, 1 + count", "scripts/pedigree/fig5_v131_check/pedigree_run_stats.py", r"\(ge \+ 1\) / 10001"),
+                         ("arm types: count over permutations", "scripts/cladistics/peerq3_arm_type_asymmetry.py", r"pPQ = sum\(1 for g in gperm if g\[2\] <= tot\[3\]\) / n"),
+                         ("telomere length: two-sided, 1 + count", "scripts/ci/telomere_length_by_end.py", r"abs\(spearman\(x, y2\)\) >= r0\n    return \(1 \+ hit\) / \(1 \+ n\)"),
+                         ("tip genes: two-sided", "scripts/ci/telomere_profile_arms.py", r'mannwhitneyu\(x, y, alternative="two-sided"\)'),
+                         ("Fisher: simulated tables", "scripts/popgen/fst_from_affinity.py", r"fisher\.test\(m, simulate\.p\.value = TRUE")):
+        A.fact(G, f"P value rule in the code, {what}", re.search(rx, (A.ROOT / f_).read_text()) is not None, f_)
+    for ph_ in ("The Fisher exact tests on 2×5 tables have no direction", "Permutation p values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations)"): A.exempt(P, ph_, A.EXEMPT[4])
     A.need(G, L, f"we permute arm labels, rows and columns together ({ap:,} permutations)", "scripts/hic/armcov_partial.sbatch")
