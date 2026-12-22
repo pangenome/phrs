@@ -16,3 +16,4 @@ windows 31183, at an end 502 (0.0161); shared (>= 1 other chromosome, >= 47 hapl
    class 0.5-0.75: windows 306, shared 26, at an end 17, shared at an end 8
    class 0.75-1.01: windows 1781, shared 591, at an end 106, shared at an end 77
    expected share of shared windows at an end 0.0498 (95% 0.0371-0.0631); observed 0.1485; enrichment 2.98x; one-sided p 0.0001 (10000 permutations)
+-- bootstrap over 24 chromosomes (100000 replicates): observed / expected share 1.987, 95% 1.457-2.873; leaving out one chromosome 1.861 (chr13) to 2.220 (chrY)

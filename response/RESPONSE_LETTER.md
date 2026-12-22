@@ -674,7 +674,7 @@ Fig. 1a region track (PHRs of this study, acrocentric short-arm PHRs as a separa
 We quantified it as the referee proposed.
 We call a 100 kb window shared when at least one chromosome other than its own is reached by at least 47 haplotypes (10%).
 The 1.6% of windows that lie within 1 Mb of a chromosome end (502 of 31,183 measured windows) hold 14.9% of the shared windows (120 of 808).
-We permuted the shared label 10,000 times among windows of the same inter-chromosomal segmental-duplication density class, and the expected share at the ends is 7.5% (95% interval 6.2-8.8%), so the observed share is 2.0 times the expected (p = 0.0001).
+We permuted the shared label 10,000 times among windows of the same inter-chromosomal segmental-duplication density class, and the expected share at the ends is 7.5%, so the observed share is 2.0 times the expected (95% interval 1.5-2.9 from a bootstrap over chromosomes).
 With density classes of any duplication the expected share is 5.0%.
 As the referee saw, most shared windows lie elsewhere: of the 688 beyond 1 Mb of a chromosome end, 353 lie on the acrocentric short arms outside the centromere (cytogenetic bands), another 173 in or within 2 Mb of a centromere, and 162 in the rest of the genome, 91 of them on chromosomes X and Y. Inter-chromosomal segmental duplications cover at least half of 516 of the 688.
 

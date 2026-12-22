@@ -120,6 +120,7 @@ def run(A):
     nw, nend, hmin, nsh, nshe = map(int, (nw, nend, hmin, nsh, nshe)); fend, fsh = float(fend), float(fsh)
     ex = re.findall(r"expected share of shared windows at an end ([\d.]+) \((\d+)% ([\d.]+)-([\d.]+)\); observed ([\d.]+); enrichment ([\d.]+)x; one-sided p ([\d.]+) \((\d+) permutations\)", sd)
     (e1, lvl, lo1, hi1, ob, enr, pv, nperm), (e2, *_) = ex[0], ex[1]
+    bs_n, bs_b, bs_r, bs_l, bs_lo, bs_hi = re.search(r"bootstrap over (\d+) chromosomes \((\d+) replicates\): observed / expected share ([\d.]+), (\d+)% ([\d.]+)-([\d.]+)", sd).groups(); fact("the bootstrap ratio is the enrichment of the permutation test, and its interval excludes 1", abs(float(bs_r) - float(enr)) < 0.01 and float(bs_lo) > 1, SD)
     nperm = int(nperm); edges = [float(x) for x in re.search(r"null within inter-chromosomal SD density classes \[([^\]]*)\]", sd).group(1).split(",")]
     endmb = float(g(SD, r'"--end-mb", type=float, default=([\d.]+)')); fact("the script defaults are the survey definitions: windows reached by this many haplotypes, same window size, same minimum window length", hmin == int(g(SD, r'"--min-haps", type=int, default=(\d+)')) and nw == NW and len(short) == int(re.search(r"dropped (\d+) windows", sd).group(1)), SD)
     fact("the windows within the end distance, the shared windows and those at an end add up", abs(nend / nw - fend) < 5e-5 and abs(nshe / nsh - fsh) < 5e-5 and abs(float(ob) - fsh) < 5e-5, SD)
@@ -225,7 +226,7 @@ def run(A):
     pct1 = rnd(100 * fr, 1)
     need(G, [P], f"We aligned {comma(NPAIR)} sampled ordered pairs ({pct1}% of all possible) from a {NS}-sequence whole-genome set comprising {NH} HPRCv2 haplotypes plus CHM13v2.0 and GRCh38", D + "survey_pairs_first25272.txt.xz")
     need(G, [P], f"for each non-overlapping {width // 1000} kb CHM13 window we queried the indexed alignments and followed up to {W[hops]} alignment hops", SB)
-    need(G, [P], f"The {rnd(100 * fend, 1)}% of {width // 1000} kb windows that lie within {endmb:g} Mb of a chromosome end hold {rnd(100 * fsh)}% of the windows that share sequence with another chromosome, {rnd(float(enr), 1)} times the share expected from their density of inter-chromosomal segmental duplications (permutation p = {pv}, Methods)", SD)
+    need(G, [P], f"The {rnd(100 * fend, 1)}% of {width // 1000} kb windows that lie within {endmb:g} Mb of a chromosome end hold {rnd(100 * fsh)}% of the windows that share sequence with another chromosome, {rnd(float(enr), 1)} times the share expected from their density of inter-chromosomal segmental duplications ({bs_l}% interval {rnd(float(bs_lo), 1)}-{rnd(float(bs_hi), 1)} from a bootstrap over chromosomes, Methods)", SD)
     need(G, [P], f"{same} of the {tested - nosh} ends that share sequence with another chromosome within {span:g} Mb of the telomere match it (correlation with the control profile against circular shifts, p < {alpha}, Methods), and the two exceptions reach {W[ns['6p']]} (6p) and {W[ns['3p']]} (3p) partner chromosomes", CC)
     need(G, [P], f"The other {nosh} ends share no sequence above this threshold, and the {W[len(free)]} arms without PHRs (below) share none in their terminal {FL // 1000} kb even at a single haplotype", CC)
     need(G, [P], f"Applying this approach to {NA_} near-complete assemblies, we identified {comma(NP)} PHRs on {len(ARMS)} of the {len(ALL)} chromosome arms", CALLS)
@@ -275,7 +276,7 @@ def run(A):
     need(G, [P], f"We left out the last window of {' and '.join(sorted(set(re.findall(r'(chr\d+):', sd)), key=lambda c: int(c[3:])))}, shorter than {tl // 1000} kb, which the survey cannot query with a {tl // 1000} kb minimum transitive length", SD)
     ed = lambda i: f"{min(edges[i], 1):g}"
     need(G, [P], f"we permuted the shared label {comma(nperm)} times among windows of the same inter-chromosomal segmental-duplication density class (CHM13v2.0 duplication annotation, partner on another chromosome, with covered fraction below {ed(1)}, {ed(1)}-{ed(2)}, {ed(2)}-{ed(3)}, {ed(3)}-{ed(4)}, {ed(4)}-{ed(5)} and {ed(5)}-{ed(6)})", SD)
-    need(G, [P], f"The expected share at the ends is {rnd(100 * float(e1), 1)}% ({lvl}% interval {rnd(100 * float(lo1), 1)}-{rnd(100 * float(hi1), 1)}%), and with classes of any duplication it is {rnd(100 * float(e2), 1)}%", SD)
+    need(G, [P], f"The expected share at the ends is {rnd(100 * float(e1), 1)}%, and with classes of any duplication it is {rnd(100 * float(e2), 1)}%. Because neighbouring windows are not independent, we resampled the {bs_n} chromosomes with replacement ({comma(int(bs_b))} replicates), which gives a {bs_l}% interval of {rnd(float(bs_lo), 1)} to {rnd(float(bs_hi), 1)} for the ratio of observed to expected share", SD)
     need(G, [P], f"reached by at least {hmin} haplotypes in each {width // 1000} kb window over the {span:g} Mb next to the telomere", CC)
     need(G, [P], f"for q ends we queried {qper[chroms[0]]} extra windows per chromosome", SURVQ)
     need(G, [P], f"by {A.lit(1, X[4])} to {nwin - 1} windows", CC)
@@ -323,7 +324,7 @@ def run(A):
     need(G, [L], f"We drew the centromeres of all {len(cen)} chromosomes", "data/chm13v2.0_cytobands_allchrs.bed")
     need(G, [L], f"We call a {width // 1000} kb window shared when at least one chromosome other than its own is reached by at least {hmin} haplotypes ({rnd(100 * hmin / NS)}%)", SD)
     need(G, [L], f"The {rnd(100 * fend, 1)}% of windows that lie within {endmb:g} Mb of a chromosome end ({nend} of {comma(nw)} measured windows) hold {rnd(100 * fsh, 1)}% of the shared windows ({nshe} of {nsh})", SD)
-    need(G, [L], f"We permuted the shared label {comma(nperm)} times among windows of the same inter-chromosomal segmental-duplication density class, and the expected share at the ends is {rnd(100 * float(e1), 1)}% ({lvl}% interval {rnd(100 * float(lo1), 1)}-{rnd(100 * float(hi1), 1)}%), so the observed share is {rnd(float(enr), 1)} times the expected (p = {pv})", SD)
+    need(G, [L], f"We permuted the shared label {comma(nperm)} times among windows of the same inter-chromosomal segmental-duplication density class, and the expected share at the ends is {rnd(100 * float(e1), 1)}%, so the observed share is {rnd(float(enr), 1)} times the expected ({bs_l}% interval {rnd(float(bs_lo), 1)}-{rnd(float(bs_hi), 1)} from a bootstrap over chromosomes)", SD)
     need(G, [L], f"With density classes of any duplication the expected share is {rnd(100 * float(e2), 1)}%", SD)
     need(G, [L], f"reached by at least {hmin} haplotypes in each {width // 1000} kb window over the {span:g} Mb next to the telomere, and we correlated it with the mean profile", CC)
     need(G, [L], f"by {A.lit(1, X[4])} to {nwin - 1} windows", CC)

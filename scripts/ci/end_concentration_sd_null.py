@@ -10,10 +10,14 @@ of the CHM13v2.0 SD annotation whose partner is on another chromosome (inter-chr
 separately, by any SD.
 Statistic: the share of shared windows that are at an end. Null: shared labels permuted among windows
 with the same SD density class (--classes edges), the number of shared windows per class kept fixed;
-one-sided p = (1 + permutations with a share >= observed) / (1 + permutations).
+one-sided p = (1 + permutations with a share >= observed) / (1 + permutations). This p and the permutation interval treat
+neighbouring windows as independent, which they are not, so the paper reports the interval below instead.
+Interval of the ratio observed / expected share: the chromosomes are drawn with replacement (--boot replicates), the shared rate
+of each inter-chromosomal SD density class and the expected number at the ends are recomputed from the drawn chromosomes.
 """
 import argparse, bisect, gzip, random, re, sys
 from collections import defaultdict
+import numpy as np
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--windows", default="data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz")
@@ -23,6 +27,7 @@ ap.add_argument("--end-mb", type=float, default=1.0)
 ap.add_argument("--min-window-bp", type=int, default=10000, help="windows shorter than this are not measured by the survey (impg needs --min-transitive-len 10000 bp) and are dropped")
 ap.add_argument("--classes", default="0,0.001,0.1,0.25,0.5,0.75,1.01")
 ap.add_argument("--perm", type=int, default=10000)
+ap.add_argument("--boot", type=int, default=100000)
 ap.add_argument("--seed", type=int, default=20261124)
 a = ap.parse_args()
 sd_all, sd_inter = defaultdict(list), defaultdict(list)
@@ -104,3 +109,13 @@ for key, lab in (("fi", "inter-chromosomal SD"), ("fa", "any SD")):
     print(f"   expected share of shared windows at an end {sum(null) / len(null):.4f} "
           f"(95% {null[int(0.025 * a.perm)]:.4f}-{null[int(0.975 * a.perm)]:.4f}); observed {obs:.4f}; "
           f"enrichment {obs / (sum(null) / len(null)):.2f}x; one-sided p {p:.2g} ({a.perm} permutations)")
+chroms = sorted({w["c"] for w in W}); M = np.zeros((4, len(chroms), len(edges) - 1))  # windows, shared, at an end, both: per chromosome and class
+for w in W:
+    M[:, chroms.index(w["c"]), cls(w["fi"])] += (1, w["shared"], w["end"], w["shared"] and w["end"])
+def ratio(m):  # observed / expected shared windows at the ends; m: 4 x ... x classes
+    n, sh, en, both = m
+    return both.sum(-1) / (np.divide(sh, n, out=np.zeros_like(sh), where=n > 0) * en).sum(-1)
+B = ratio(np.einsum("bc,qck->qbk", np.random.default_rng(a.seed).multinomial(len(chroms), np.ones(len(chroms)) / len(chroms), a.boot).astype(float), M))
+loo = [float(ratio(M.sum(1) - M[:, i])) for i in range(len(chroms))]
+print(f"-- bootstrap over {len(chroms)} chromosomes ({a.boot} replicates): observed / expected share {ratio(M.sum(1)):.3f}, 95% {np.percentile(B, 2.5):.3f}-{np.percentile(B, 97.5):.3f}; "
+      f"leaving out one chromosome {min(loo):.3f} ({chroms[loo.index(min(loo))]}) to {max(loo):.3f} ({chroms[loo.index(max(loo))]})")

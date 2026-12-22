@@ -277,8 +277,7 @@ def run(A):
     A.need(G, P, f"which changes it by at most {math.ceil(max(abs(v[2] - v[1]) for v in hu) * 100) / 100:.2f} in human and gives ρ = {min(v[2] for v in mo):.2f} to {max(v[2] for v in mo):.2f} over the {A.WORD[len(mo)]} mouse stages", " + ".join(BQ.values()))
     A.need(G, L, f"Contact propensity is the strongest of these covariates (rank correlation with contact {min(cp_.values()):+.2f} to {max(cp_.values()):+.2f})", ac + ".txt")
     # ---- Statistics and reproducibility paragraph: sidedness and P value formula as written in each script
-    for what, f_, rx in (("shared windows: one-sided, 1 + count", "scripts/ci/end_concentration_sd_null.py", r"\(1 \+ sum\(x >= obs for x in null\)\) / \(1 \+ a\.perm\)"),
-                         ("end profiles: one-sided circular shifts, 1 + count", "scripts/ci/end_profile_crosscorr.py", r"\(1 \+ sum\(v is not None and v >= r for v in null\)\) / n"),
+    for what, f_, rx in (("end profiles: one-sided circular shifts, 1 + count", "scripts/ci/end_profile_crosscorr.py", r"\(1 \+ sum\(v is not None and v >= r for v in null\)\) / n"),
                          ("human Mantel: one-sided, arms permuted, 1 + count", "scripts/hic/bw_mantel_pairsets.py", r"\(1 \+ \(null >= rho\)\.sum\(\)\) / \(1 \+ nperm\)"),
                          ("partial Mantel: one-sided, arms permuted, 1 + count", "scripts/hic/contact_controls_r3m3.py", r"\(1 \+ \(null\[:, k\] >= obs\[k\]\)\.sum\(\)\) / \(1 \+ a\.perm\)"),
                          ("mouse pairs: one-sided, 1 + count", "scripts/hic/mouse_stage_profile_disambiguation.py", r"cnt \+= r >= obs\n    return dict\(rho=obs, p_perm=\(cnt \+ 1\) / \(perms \+ 1\)"),
