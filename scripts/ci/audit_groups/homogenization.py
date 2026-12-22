@@ -3,7 +3,7 @@ duplicon copy trees, exchange regimes, gene-conversion scans and their checks (p
 Methods "Tests of homogenization", legends of Fig. 4, ED4, ED5, ED6 and the two Extended Data tables; letter: Referee #1 Major point 1).
 Sources are the final-set outputs of scripts/final33_reruns (copies in data/audit_sources/homogenization/, made by
 scripts/ci/audit_groups/make_homogenization_sources.py, with MANIFEST.tsv) and the committed checks in paper_prep/_brainstorming/final33_*."""
-import ast, json, math, re, statistics as st
+import ast, hashlib, json, math, re, statistics as st
 from collections import defaultdict
 
 
@@ -50,7 +50,7 @@ def run(A):
     fact("each no-exchange setting has the same number of replicates", len(nrep) == 1, SS); nrep = nrep.pop()
     npair = {len({r["pair"] for r in sdv if (r["paralog_target"], r["seed"]) == k}) for k in {(r["paralog_target"], r["seed"]) for r in sdv}}
     fact("every simulated replicate logs the same number of pairs of arms", len(npair) == 1, SD); npair = npair.pop()
-    fact("the scan script of the simulations is the script of the final scan (md5 in sim_scan_scripts.md5 equals the simscan log)", "7f38eefc264805c4df4ad160cd051f58" in A.raw(D + "sim_scan_scripts.md5"), D + "sim_scan_scripts.md5")
+    fact("the scan script of the simulations and of the final scan is the script of the repository (md5)", hashlib.md5((A.ROOT / "scripts/conversion/conversion_scan.py").read_bytes()).hexdigest() in A.raw(D + "sim_scan_scripts.md5"), D + "sim_scan_scripts.md5")
     need(P, f"In simulated ends with no exchange, the scan calls {pct(min(c / s for c, s in nul))} to {pct(max(c / s for c, s in nul))} of the bins that have a paralogous arm converted, against {pct(real[0] / real[1])} in the data", SS)
     al_, pa_ = [r["allelic_pct"] for r in sdv], [r["paralogous_pct"] for r in sdv]; al_, pa_ = sorted(al_, key=float), sorted(pa_, key=float); al_, pa_ = [al_[0], al_[-1]], [pa_[0], pa_[-1]]
     from decimal import Decimal, ROUND_HALF_UP; h2 = lambda x: str(Decimal(x).quantize(Decimal("0.01"), ROUND_HALF_UP))  # logged with three decimals, rounded half up

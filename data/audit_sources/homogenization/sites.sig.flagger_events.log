@@ -1,2 +1,2 @@
 232 BEDs; events 7420: {'clean': 7184, 'flagged': 211, 'no_bed': 25}
-clean events 7184: one individual 1507, shared 5619, outside 2 kb tracts 4743, embedded 5963, terminal 1163, median span 456.5 bp, median sites 4.0
+clean events 7184: one individual 1507, shared 5619, outside 2 kb tracts 4720, embedded 5963, terminal 1163, median span 456.5 bp, median sites 4.0

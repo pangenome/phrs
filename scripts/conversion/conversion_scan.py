@@ -24,6 +24,7 @@ the window edge or next to unscored bins are reported with embedded = 0.
 OUTPUT: <out>.bins.tsv (one row per scored bin) and <out>.tracts.tsv (one row per tract); the log on
 stderr gives inputs, parameters, record counts kept and dropped with the reason, and timings.
 """
+from fractions import Fraction
 import argparse, gzip, re, sys, time
 from collections import Counter, defaultdict
 
@@ -117,8 +118,16 @@ def scan(lines, binsize=2000, min_cov=0.75, min_alleles=20, min_arm_copies=20, m
         arms = [(med(v), y, len(v)) for y, v in by_arm.items() if len(v) >= min_arm_copies]
         if arms:
             row["d_arm_median"], row["paralog_arm"], row["n_arm"] = min(arms)
-        row["converted"] = int(row["scored"] and bool(arms) and
-                               row["d_allele_median"] - row["d_arm_median"] >= min_delta)
+        # exact comparison: a difference of exactly min_delta (5 mismatches in 2,000 bp) can fall below it in floating point
+        near = row["scored"] and bool(arms) and abs(row["d_allele_median"] - row["d_arm_median"] - min_delta) < 1e-9
+        if near:
+            exact = lambda arm: med(Fraction(x, a) for q, (a, x) in best[b].items() if a >= min_cov * size and arm_of(q)[1] == arm)
+            row["converted"] = int(exact(tarm) - exact(row["paralog_arm"]) >= Fraction(str(min_delta)))
+            stats["bins_near_threshold"] += 1
+            stats["bins_near_threshold_converted"] += row["converted"]
+        else:
+            row["converted"] = int(row["scored"] and bool(arms) and
+                                   row["d_allele_median"] - row["d_arm_median"] >= min_delta)
         bins.append(row)
     stats["bins_total"], stats["bins_scored"] = nb, sum(r["scored"] for r in bins)
     stats["bins_converted"] = sum(r["converted"] for r in bins)

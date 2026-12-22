@@ -107,9 +107,9 @@ In HG01884 the maternal 18p carries 10p-type sequence from its telomere to conti
 In HG03239 the maternal 10p carries, in the first exon of TUBB8, a 60 bp block of eight variants that none of the other 441 10p flanks carries, whereas 437 of the 449 16q flanks, 106 of the 353 4q flanks and 100 of the 438 18p flanks that cover the block carry it, so we cannot name the donor arm.
 In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment carry it, and ONT reads show the same pattern.
 In both families the 1000 Genomes reads of the mother carry sequence specific to the segment and those of the father do not (HG01884: 48 of 48 specific 31-mers in the mother, 0 in the father, HG03239: 28 read pairs joining the block to its flank in the mother, 0 in the father).
-A scan of all windows in 2 kb bins finds 36,637 tracts at 1,681 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
-They cover 6.9% of the scored sequence in C3, 5.2% in C8, 3.4% in C11, 0.07% in C2 and 12.2% in the acrocentric short arms.
-In 23 of the 30 tracts we sampled (20 in one individual and 10 shared, final PHR set), at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5% of tracts avoid regions that assembly quality control flags.
+A scan of all windows in 2 kb bins finds 37,127 tracts at 1,662 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
+They cover 7.0% of the scored sequence in C3, 5.3% in C8, 3.5% in C11, 0.07% in C2 and 12.6% in the acrocentric short arms.
+In 24 of the 30 tracts we sampled (20 in one individual and 10 shared, final PHR set), at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5% of tracts avoid regions that assembly quality control flags.
 
 *A base-level scan (letter only).*
 The 2 kb scan cannot see conversion tracts shorter than a bin, so we also ran the same test at base resolution, and we report it here rather than in the manuscript.
@@ -121,7 +121,7 @@ Of 69,974 runs, 31,998 pass, with at most 561 expected by chance (false discover
 Second, 2.9% of these events overlapped an HMM-Flagger call of the HPRC release against 0.68% of scored 2 kb bins, so we removed the 211 events that overlap a call and the 25 events of samples without Flagger calls.
 Third, we realigned the copies of a random sample of events with minimap2 instead of wfmash and recomputed the sites with the same thresholds, and 46 of 49 events found in one individual and 22 of 30 shared events reappear (68 of 79, 86%, 95% confidence interval, CI, 77-92%).
 After these filters 7,184 events remain, with median length 456.5 bp and 4 donor-type sites.
-We find 1,507 of them in a single individual, 5,619 shared between individuals and 58 without an individual count at their locus, and 4,743 lie outside the 2 kb tracts.
+We find 1,507 of them in a single individual, 5,619 shared between individuals and 58 without an individual count at their locus, and 4,720 lie outside the 2 kb tracts.
 In a random sample of 30 significant events drawn before the Flagger filter (20 in one individual and 10 shared), at least three HiFi reads with mapping quality of at least 20 cover 27 of the 28 events outside Flagger calls, and in 26 of them no position disagrees with the assembly (2 positions in the other).
 Of the two events inside Flagger calls, one has 51 disagreeing columns and no read spanning it, and the Flagger filter removes both.
 With tracts of known size planted into real haplotypes, the base-level scan found 7 of 18, because it sees a conversion only where the donor differs from the replaced sequence at two or more sites, so these counts are a lower bound.

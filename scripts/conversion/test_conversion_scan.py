@@ -91,4 +91,10 @@ lines = panel(plant=(4, 5))
 lines.append(rec("HG1#1#c:0-20000_chr4_qarm", "1000=", ts=8000, te=9000))  # shorter second record, same query
 _, _, bins, tr, _ = run(lines)
 ok &= check("split record keeps the longer one", bins[4]["n_alleles"] == 30 and len(tr) == 1, bins[4]["n_alleles"])
+# difference of exactly 0.25% (5 mismatches in 2,000 bp), all pairs of counts: called, and one mismatch less: not called
+def pair(k, d):
+    lines = [rec(f"HG{i}#1#c:0-{L}_chr4_qarm", cigar(mism_per_bin([k + d] * (L // B)))) for i in range(1, 21)]
+    return lines + [rec(f"HGp{i}#1#c:0-{L}_chr10_qarm", cigar(mism_per_bin([k] * (L // B)))) for i in range(1, 21)]
+hit = {d: sum(run(pair(k, d))[2][3]["converted"] for k in range(1, 196)) for d in (5, 4)}
+ok &= check("difference of exactly the threshold is called, below it is not", hit == {5: 195, 4: 0}, hit)
 sys.exit(0 if ok else 1)

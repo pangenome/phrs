@@ -206,18 +206,20 @@ python3 $R/scripts/telomere_length_by_end.py --telo-dir /moosefs/pangenomes/HPRC
 ### 9. Duplicon copy trees and gene conversion
 
 - What it does: finds copies of 30 duplicon families with FastGA, builds neighbour-joining trees and tests whether each arm forms its own clade, runs GENECONV on four families, and scans all windows in 2 kb bins and at site level for converted tracts.
-- Scripts: `scripts/final33_reruns/dup.sbatch` (runs `scripts/cladistics/duplicon_monophyly.py`), `scripts/final33_reruns/gcall_lambda.sh` (runs `scripts/conversion/geneconv_families.py` and `scripts/conversion/geneconv_summary.py`), `scripts/final33_reruns/conv.sbatch` (runs `scripts/conversion/conversion_scan.py` and `scripts/conversion/conversion_sites.py`), `scripts/final33_reruns/agg.sbatch` (runs `scripts/conversion/conversion_aggregate.py`, `scripts/conversion/conversion_flagger_overlap.py`, `scripts/conversion/conversion_sites_aggregate.py`, `scripts/conversion/sites_cluster_null.py`, `scripts/conversion/sites_flagger_events.py`), `scripts/final33_reruns/realign_final.sh`, `scripts/conversion/tract_read_support.sh`.
-- Commands (from `$R`, jobs 2991935, 2985172 and 2985176, GENECONV on lambda01):
+- Scripts: `scripts/final33_reruns/dup.sbatch` (runs `scripts/cladistics/duplicon_monophyly.py`), `scripts/final33_reruns/gcall_lambda.sh` (runs `scripts/conversion/geneconv_families.py` and `scripts/conversion/geneconv_summary.py`), `scripts/final33_reruns/conv.sbatch` (runs `scripts/conversion/conversion_scan.py` and `scripts/conversion/conversion_sites.py`, we use the site-level output), `scripts/final33_reruns/conv_exact.sbatch` (runs `scripts/conversion/conversion_scan.py` with the exact comparison at the 0.25% threshold), `scripts/final33_reruns/sim_exact.sbatch` (the same scan on simulated ends), `scripts/final33_reruns/agg.sbatch` (runs `scripts/conversion/conversion_aggregate.py`, `scripts/conversion/conversion_flagger_overlap.py`, `scripts/conversion/conversion_sites_aggregate.py`, `scripts/conversion/sites_cluster_null.py`, `scripts/conversion/sites_flagger_events.py`), `scripts/final33_reruns/realign_final.sh`, `scripts/conversion/tract_read_support.sh`.
+- Commands (from `$R`, jobs 2991935, 2985172, 2996073 to 2996077, 2996138 and 2996145, GENECONV on lambda01):
 
 ```
 sbatch --parsable --exclude=octopus07 -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/dup.final.%j.log scripts/dup.sbatch final /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final
 nice -n 10 bash gcall_lambda.sh final $R/gcall/final
 sbatch --parsable -D /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs --array=1-200%25 -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/conv.final.%A_%a.log scripts/conv.sbatch final /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/conversion
-sbatch --parsable -D /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs --dependency=afterok:2985172 -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/agg.final.%j.log scripts/agg.sbatch /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/conversion /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv
+sbatch --parsable --array=1-200 -o $R/conv_threshold_check/logs/%a.%A.log scripts/conv_exact.sbatch
+sbatch --parsable --array=1-40%6 -o $R/conv_threshold_check/logs/sim.%a.%A.log scripts/sim_exact.sbatch
+sbatch --parsable -o $R/conv_threshold_check/logs/agg.%j.log scripts/agg.sbatch $R/conv_threshold_check /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv
 ```
 
 - Input: the window FASTA and PAFs of steps 2 and 3, `$P/pggb_final33/remove33.txt`.
-- Output: `$R/dup_scipy/final/duplicon_monophyly_pangenome.json`, `$R/gcall/final/summary.txt`, `$R/final/conversion/agg/`.
+- Output: `$R/dup_scipy/final/duplicon_monophyly_pangenome.json`, `$R/gcall/final/summary.txt`, `$R/conv_threshold_check/agg/` (its `sites` is a link to `$R/final/conversion/sites`).
 - Sister-clade control on flank copies (124 family-arm combinations): `scripts/cladistics/flank_sister_control.sbatch` (runs `flank_sister_control.py`, output `scripts/cladistics/flank_sister_control.final.tsv`).
 
 ### 10. Gene-ontology enrichment and the matched-duplication control

@@ -27,7 +27,7 @@ for g in ("tubb8", "rest", "acro"):
 ORIGIN["geneconv.summary.txt"] = f"{R}/gcall/final/summary.txt"
 ORIGIN["hg03239_windows.fa"] = f"{P}/hprcv2.1Mb.telo_500kb_trimmed.fa.gz"  # md5 of the four windows read from it
 for f in ("all.log", "all.flagger.tsv", "all.tracts.tsv", "partition_conv.tsv", "null.log", "sites.sig.flagger.tsv", "sites.sig.flagger_events.log", "sites.sig.flagger_events.tsv"):
-    ORIGIN[f] = f"{R}/final/conversion/agg/{f}"
+    ORIGIN[f] = f"{R}/conv_threshold_check/agg/{f}"
 stage = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); rows = []
 md5 = lambda p: hashlib.md5(Path(p).read_bytes()).hexdigest()
 def put(name, data, origin, how):  # write bytes (xz when name ends in .xz), record in the manifest
