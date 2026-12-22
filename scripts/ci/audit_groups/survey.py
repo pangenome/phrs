@@ -12,7 +12,7 @@ Sources (data/audit_sources/survey/ unless a path is given, origins and md5 in M
   survey_sequences.txt.xz, survey_pairs_*.txt             sequences and sampled pairs of the whole-genome survey
   remove33.txt, paper_prep/_brainstorming/wrong_ends/*.tsv, chimera_contigs.tsv, telomere_blocks.tsv   the 33 excluded flanks
   survlen_records.tsv                                     alignment records of the chr3p and chr8q windows of the submitted Fig. 1a"""
-import collections, datetime, math, re, statistics as st, subprocess, sys, tempfile
+import collections, datetime, gzip, lzma, math, re, statistics as st, subprocess, sys, tempfile
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -92,6 +92,29 @@ def run(A):
     SD = "scripts/ci/end_concentration_sd_null.py"
     with tempfile.TemporaryDirectory() as t:
         Path(f"{t}/sd.bed").write_text(A.raw(D + "chm13v2.0_SD.cols1-4.bed.xz")); sd = script(A, SD, "--sd", f"{t}/sd.bed")
+    # where the shared windows away from the ends lie: acrocentric short arm (up to the acen bands), in or within 2 Mb of the acen bands, rest
+    WT, SDB = "data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz", "data/audit_sources/survey/chm13v2.0_SD.cols1-4.bed.xz"
+    cen, sdi, wl, end_of = {}, collections.defaultdict(list), [], collections.defaultdict(int)
+    for f in (l.split() for l in open(A.ROOT / CYT)):
+        if f[4] == "acen": x = cen.get(f[0], (10**9, 0)); cen[f[0]] = (min(x[0], int(f[1])), max(x[1], int(f[2])))
+    with lzma.open(A.ROOT / SDB, "rt") as fh:
+        for f in (l.split("\t") for l in fh):
+            if f[3].split(":")[0] != f[0]: sdi[f[0]].append((int(f[1]), int(f[2])))
+    with gzip.open(A.ROOT / WT, "rt") as fh:
+        next(fh)
+        for f in (l.rstrip("\n").split("\t") for l in fh):
+            c, s0, e0 = f[0].split("#")[-1], int(f[1]), int(f[2]); end_of[c] = max(end_of[c], e0)
+            if c != "chrM" and e0 - s0 >= 10000 and any(x.rsplit("-", 1)[0] not in (c, "chrUn") and int(x.rsplit("-", 1)[1]) >= 47 for x in (f[7].split(",") if len(f) > 7 and f[7] else [])): wl.append((c, s0, e0))
+    away = [w for w in wl if w[1] >= 10**6 and w[2] <= end_of[w[0]] - 10**6]; PC = 2; cl = collections.Counter(); xy = half = 0
+    for c, s0, e0 in away:
+        k = "acro" if c in ("chr13", "chr14", "chr15", "chr21", "chr22") and e0 <= cen[c][0] else "cen" if s0 < cen[c][1] + PC * 10**6 and e0 > cen[c][0] - PC * 10**6 else "rest"
+        cl[k] += 1; xy += k == "rest" and c in ("chrX", "chrY"); last = s0; cv = 0
+        for a, b in sorted((max(a, s0), min(b, e0)) for a, b in sdi[c] if a < e0 and b > s0):
+            a = max(a, last)
+            if b > a: cv += b - a; last = b
+        half += cv >= 0.5 * (e0 - s0)
+    fact("the shared windows and those within 1 Mb of an end are those of the null script", (len(wl), len(wl) - len(away)) == tuple(map(int, re.search(r"haplotypes\) (\d+); shared at an end (\d+)", sd).groups())), WT)
+    need(G, both, f"ost shared windows lie elsewhere: of the {len(away)} beyond {round(10**6 / 1e6)} Mb of a chromosome end, {cl['acro']} lie on the acrocentric short arms outside the centromere (cytogenetic bands), another {cl['cen']} in or within {PC} Mb of a centromere, and {cl['rest']} in the rest of the genome, {xy} of them on chromosomes X and Y. Inter-chromosomal segmental duplications cover at least half of {half} of the {len(away)}", f"{WT}, {CYT}, {SDB}")
     fact("the output of the null script equals the committed output", sd.strip() == A.raw("scripts/ci/end_concentration_sd_null.txt").strip(), "scripts/ci/end_concentration_sd_null.txt")
     nw, nend, fend, hmin, nsh, nshe, fsh = re.search(r"windows (\d+), at an end (\d+) \(([\d.]+)\); shared \(>= \d+ other chromosome, >= (\d+) haplotypes\) (\d+); shared at an end (\d+) = ([\d.]+)", sd).groups()
     nw, nend, hmin, nsh, nshe = map(int, (nw, nend, hmin, nsh, nshe)); fend, fsh = float(fend), float(fsh)
