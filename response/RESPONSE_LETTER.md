@@ -588,7 +588,7 @@ When we remove that family from the background as well, one term does (GO:004589
 *Matched non-subtelomeric duplications as target.*
 We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5.
 These control duplications carry 404 annotated copies from 146 families and support 288 terms, and only 21 of the 211 PHR terms are among them, 19 of the 21 through SEPTIN14 copies.
-SEPTIN14 copies in the control duplications carry spermatid development too (fold 4.5, within-family q = 0.023, not significant after the global Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome ends.
+SEPTIN14 copies alone carry the direct term spermatid development in both sets, 19 of the 189 annotated copies in PHRs and 8 of 404 in the control duplications (fold 4.5, within-family q = 0.023, not significant after the global Holm correction).
 The DUX4 terms are not enriched in the control duplications, which hold one DUX4 and three DUXA copies.
 As a check, the 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recover 210 of the 211 PHR terms among their 212.
 

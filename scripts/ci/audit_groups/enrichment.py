@@ -152,7 +152,16 @@ def run(A):
     need(G, P, f"stays significant after the global Holm correction down to {thr} copies, and every one of the {len(both)} haplotypes with both ends assembled carries at least {dmin} at 4q and 10q together (median {st.median(both):.0f})", zs)
     need(G, P, f"A recurrent WASH/DDX11 module spans {A.WORD[len(wash)]} communities ({', '.join(wash[:-1])} and {wash[-1]})", xs + " + data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv + data/chm13.phrs.final.bed")
     need(G, P, f"The direct GO term spermatid development is enriched {spf}-fold relative to the rest of the genome and is carried by {spa} SEPTIN14-associated PHR copies from a single family, at {nloc} loci on the subtelomeres of {len(ivs)} chromosomes", csrc + " + " + xs)
-    need(G, P, f"SEPTIN14 copies in the control duplications carry spermatid development too (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q={float(spe['SD_CTRL_bh_q']):.3f}, not significant after the global Holm correction)", csrc)
+    need(G, P, f"SEPTIN14 copies alone carry the direct term spermatid development in both sets, {spe['PHR_a']} of the {spe['PHR_K']} annotated copies in PHRs and {spe['SD_CTRL_a']} of {spe['SD_CTRL_K']} in the control duplications (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q={float(spe['SD_CTRL_bh_q']):.3f}, not significant after the global Holm correction)", csrc)
+    fact(G, "SEPTIN14 is the only family behind the direct term spermatid development in the PHRs and in the control duplications", all(spe[f"{x}_largest_family"] == "SEPTIN14" and spe[f"{x}_n_families"] == "1" and spe[f"{x}_largest_family_copies"] == spe[f"{x}_a"] for x in ("PHR", "SD_CTRL")), csrc)
+    bt = collections.Counter(); bp = collections.Counter(); kind = lambda b: "pseudogene" if "pseudogene" in b else "protein" if b == "protein_coding" else "noncoding" if b in ("lncRNA", "miRNA", "misc_RNA", "ncRNA", "snRNA", "snoRNA", "tRNA", "rRNA") else "other"
+    with gzip.open(A.ROOT / GFF, "rt") as fh:
+        for l in fh:
+            f = l.split("\t", 8)
+            if len(f) == 9 and f[2] == "gene":
+                k = kind(re.search(r"gene_biotype=([^;\n]+)", f[8])[1]); bt[k] += 1; bp[k] += any(a < int(f[4]) and int(f[3]) - 1 < b for a, b, _ in iv.get(f[0], []))
+    ngp, nga = sum(bp.values()), sum(bt.values()); fact(G, "the genes in PHRs are pseudogenes, non-coding RNAs or protein-coding genes only", bp["other"] == 0, GFF); p0 = lambda x, n: f"{100 * x / n:.0f}%"
+    need(G, P, f"of the {ngp} annotated genes that overlap the CHM13 PHRs, {bp['pseudogene']} ({p0(bp['pseudogene'], ngp)}) are pseudogenes, {bp['noncoding']} ({p0(bp['noncoding'], ngp)}) non-coding RNAs and {bp['protein']} ({p0(bp['protein'], ngp)}) protein-coding, against {p0(bt['pseudogene'], nga)} pseudogenes and {p0(bt['protein'], nga)} protein-coding among all {nga:,} genes", GFF)
     need(G, P, f"which hold {A.WORD[d4c]} DUX4 and {A.WORD[dac]} DUXA copies", csrc)
     need(G, P, f"are concentrated in communities {big[0]} and {big[1]} ({A.WORD[cc[big[0]]]} copies each), with additional copies in communities {', '.join(rest[:-1])} and {rest[-1]}", xs + " + data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv + data/chm13.phrs.final.bed")
     # ---- paper: Methods ----------------------------------------------------------------------------------------------------------------------------------------------------
@@ -208,7 +217,7 @@ def run(A):
     need(G, L, f"When we remove that family from the background as well, {A.WORD[len(sym)]} term does ({sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']}), and the Methods give both rules.", m9src)
     need(G, L, f"on {len(loci)} CHM13 segmental-duplication loci away from chromosome ends ({cls['interstitial']} interstitial, {cls['peri']} pericentromeric, {sd_mb:.1f} Mb)", SDP)
     need(G, L, f"These control duplications carry {ct['K']} annotated copies from {ct['target_families']} families and support {ct['supported']} terms, and only {sd['shared']} of the {sd['PHR_supported']} PHR terms are among them, {sd['shared_by_PHR_dominant_family']['SEPTIN14']} of the {sd['shared']} through SEPTIN14 copies", m9src)
-    need(G, L, f"SEPTIN14 copies in the control duplications carry spermatid development too (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q = {float(spe['SD_CTRL_bh_q']):.3f}, not significant after the global Holm correction)", csrc)
+    need(G, L, f"SEPTIN14 copies alone carry the direct term spermatid development in both sets, {spe['PHR_a']} of the {spe['PHR_K']} annotated copies in PHRs and {spe['SD_CTRL_a']} of {spe['SD_CTRL_K']} in the control duplications (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q = {float(spe['SD_CTRL_bh_q']):.3f}, not significant after the global Holm correction)", csrc)
     need(G, L, f"which hold {A.WORD[d4c]} DUX4 and {A.WORD[dac]} DUXA copies", csrc)
     need(G, L, f"the {n_sdphr} segmental-duplication loci that overlap PHRs, run as a target in the same way, recover {sdp['shared']} of the {sd['PHR_supported']} PHR terms among their {pv['supported']}", m9src)
     # ---- letter: major point 10 (numbers quoted from the cited publications) ---------------------------------------------------------------------------------------------------------

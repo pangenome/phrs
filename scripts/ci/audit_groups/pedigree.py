@@ -186,7 +186,9 @@ def run(A):
     A.need(G, P, f"the {len(fl)} transmitted acrocentric short arms with runs carry {min(v[0] for v in fl.values())} to {max(v[0] for v in fl.values())} runs each, from {min(len(v[1]) for v in fl.values())} to {max(len(v[1]) for v in fl.values())} donor short arms", sr)
     sc = D + "final33_tiers.final.tsv"; tiers = A.tsv(sc); arms = lambda r: set(r["arms"].split(","))
     rt = [r for r in tiers if arms(r) == {f"chr{c}_p" for c in (13, 14, 15, 21, 22)} or arms(r) == {"chrX_p", "chrY_p"}]; A.fact(G, "two communities hold only the acrocentric short arms and only the PAR1 arms (chrXp, chrYp)", len(rt) == 2, sc)
-    A.need(G, P, f"(ratio {float(rt[0]['ratio']):.2f} and {float(rt[1]['ratio']):.2f},", sc)
+    rs = {f"{float(r['ratio']):.2f}" for r in rt}; p2 = next(r for r in tiers if arms(r) == {"chrX_q", "chrY_q"}); ot = [float(r["ratio"]) for r in tiers if r not in rt and r is not p2]
+    A.fact(G, "acrocentric short arms and PAR1 have the same ratio", len(rs) == 1, sc)
+    A.need(G, P, f"On the acrocentric short arms and in PAR1, copies on different arms are as similar as alleles (ratio {rs.pop()} in both). The ratio is {float(p2['ratio']):.2f} in PAR2 and {min(ot):.1f} to {max(ot):.1f} in the {A.WORD[len(ot)]} other communities of two or more arms", sc)
     alpha = 1 - 0.95; ub = -math.log(alpha) / len(trn); A.fact(G, "no event outside PAR1 and the acrocentric short arms in the three true transmissions", len(trn) == 3 and "other_nonacro" not in cat, RS)
     A.need(G, P, f"give a Poisson {CI}% upper bound of {ub:.1f} event per transmission (-\\ln {alpha:.2f}/{len(trn)})", RS)
 

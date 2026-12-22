@@ -219,8 +219,7 @@ Community C2 (10p/18p) is anchored by a TUBB8-family duplicon, with TUBB8 on
 Community C11 (1p, 5q, 6q and 8p) is built on the OR4F olfactory-receptor family and its
 pseudogenes (Extended Data Fig.~\ref{fig:ed1}c).
 More broadly, the communities are marked by characteristic subtelomeric duplicons \cite{Ambrosini2007}
-rather than by community-specific protein-coding genes, and subtelomeric gene content is correspondingly dominated by pseudogenes and
-non-coding RNAs. Of the communities with three or more arms, two consist of a single arm type: the five acrocentric short arms of
+rather than by community-specific protein-coding genes, and of the 414 annotated genes that overlap the CHM13 PHRs, 225 (54\%) are pseudogenes, 160 (39\%) non-coding RNAs and 29 (7\%) protein-coding, against 29\% pseudogenes and 33\% protein-coding among all 61,312 genes. Of the communities with three or more arms, two consist of a single arm type: the five acrocentric short arms of
 C7 (10 p--p pairs) and the six q-arms of C6 (15 q--q pairs). Across all communities, 38 of 52
 within-community pairs (73\%) join two arms of the same type, against 400 of 820 (49\%) among all
 pairs of the 41 PHR-bearing arms (arm type permuted with community sizes fixed, $p = 0.003$).
@@ -276,10 +275,9 @@ is enriched 25-fold relative to the rest of the genome and is carried by 19
 SEPTIN14-associated PHR copies from a single family, at 10 loci on the
 subtelomeres of 10 chromosomes.
 Broader enriched terms include spermatogenesis, germ-cell development, gamete
-generation and sexual reproduction. SEPTIN14 copies in the control duplications carry
-spermatid development too (fold 4.5, within-family $q=0.023$, not significant after the global
-Holm correction), so this signal reflects the SEPTIN14 family more than its position at chromosome
-ends, whereas the DUX4 terms are not enriched in the control duplications, which hold one DUX4 and three DUXA copies.
+generation and sexual reproduction. SEPTIN14 copies alone carry the direct term spermatid development in both sets, 19 of the 189 annotated copies in PHRs and 8 of 404 in the
+control duplications (fold 4.5, within-family $q=0.023$, not significant after the global
+Holm correction), whereas the DUX4 terms are not enriched in the control duplications, which hold one DUX4 and three DUXA copies.
 These SEPTIN14-associated copies also contribute septin and
 cytokinesis functions and are concentrated in communities C3 and C8 (six copies each), with additional copies in
 communities C5, C11 and C12. Signalling functions associated with WBP1L/CXCL12 (C3 and C11) and ribosomal
@@ -499,11 +497,9 @@ second at 0.9985.
 We conclude that this pedigree contains \textbf{no evidence of exchange between non-homologous ends
 outside the acrocentric short arms and the pseudoautosomal regions}. Within those two compartments such sharing
 is expected: PAR1 crosses over in every male meiosis, and the acrocentric short arms exchange sequence,
-including ribosomal DNA (rDNA) arrays, between non-homologous chromosomes \cite{Guarracino2023}. They are accordingly the only regions in which non-homologous copies
-are as similar as alleles (ratio 1.00 and 1.00, Extended Data Table~\ref{tab:community_tiers}). Acrocentric-acrocentric sharing
-appears in both germlines, consistent with the rDNA exchange system \cite{Guarracino2023}. Everywhere
-else the sharing we detect is family-level similarity between blocks that have been exchanging on a
-timescale far longer than a pedigree can observe, not a discrete event.
+including ribosomal DNA (rDNA) arrays, between non-homologous chromosomes \cite{Guarracino2023}. On the acrocentric short arms and in PAR1, copies on different arms
+are as similar as alleles (ratio 1.00 in both). The ratio is 1.25 in PAR2 and 2.9 to 27.2 in the nine other communities of two or more arms (Extended Data Table~\ref{tab:community_tiers}). Acrocentric-acrocentric sharing
+appears in both germlines, consistent with the rDNA exchange system \cite{Guarracino2023}.
 With no event outside these compartments in the three transmissions we examined, the pedigree
 implies no rate of discrete exchange that would conflict with the four discrete 4q/10q transfers
 reported across human populations \cite{dux4_d4z4_fshd_lemmers2010worldwide}.
@@ -568,17 +564,15 @@ older than that of two alleles, the sequence beyond 10\,kb of the telomere 6.3 t
 times, and where mixing is complete $R = 1$ (Extended Data Table~\ref{tab:exchange_regimes}). Mixing relative to complete
 mixing follows as $1/(R-1)$, running from 1.25 in the terminal 10\,kb to 0.09 in the least cohesive community (C6, whereas C4 is a residual pairing, Extended Data Table~\ref{tab:community_tiers}). $R$ is
 the quantity we trust most: it is a ratio of two divergences measured identically in the same compartment, so
-the substitution rate cancels, whereas the absolute times inherit the uncertainty from GC-biased gene
-conversion in this GC-rich sequence and from the elevated paternal-germline rate.
+a substitution rate that both share cancels, whereas the absolute times scale with the rate we assume.
 
 We used copy-number-aware ontology enrichment as a descriptive way to
 summarize which annotated gene modules are disproportionately represented in
 the PHR compartment. Because duplicated copies are counted separately, these
 results describe annotation burden across physical gene copies rather than
-independent functional systems. Three of the six functional classes of Extended Data
-Fig.~\ref{fig:ed2} relate to chromosome inheritance across generations: sister-chromatid cohesion and
-chromosome organization (DDX11), germ-cell development (SEPTIN14) and genome reactivation after
-fertilization (DUX4). The other three, WASH endosomal actin, WBP1L/CXCL12 signalling and RPL23A ribosomal and nucleolar functions, do not. Earlier work proposed that the dispersal of multiple related copies across chromosome ends
+independent functional systems. The six functional classes of Extended Data
+Fig.~\ref{fig:ed2} are sister-chromatid cohesion and chromosome organization (DDX11), germ-cell development (SEPTIN14), genome activation after
+fertilization (DUX4), WASH endosomal actin, WBP1L/CXCL12 signalling, and RPL23A ribosomal and nucleolar functions. Earlier work proposed that the dispersal of multiple related copies across chromosome ends
 buffers against loss of any one copy, and that recurrent exchange both
 maintains similarity and generates new variants
 \cite{Linardopoulou2005,Ambrosini2007}. Our data do not test these functions. If they hold, PHRs provide both
@@ -1690,13 +1684,9 @@ alleles drawn from one population pool. $R=1$ is complete mixing, in which the t
 single pool. Its coalescence time equals that of two alleles at the same loci (about 200,000
 generations in PAR1 and 504,000 on the acrocentric short arms, from their allelic divergence of 0.48\%
 and 1.21\%) and is set by the population's genealogy rather than by the exchange rate, which is why exchanges cannot be counted as events separated by an interval. The
-last column is mixing relative to complete mixing,
-$1/(R-1)=4N_e m$, under coalescence with migration. The other times are $R$ times 62,500 generations,
+last column, $1/(R-1)$, is mixing relative to complete mixing. The other times are $R$ times 62,500 generations,
 the coalescence time of two alleles at the cohort median allelic divergence of 0.15\%. Times assume $1.2\times10^{-8}$ substitutions per
-base per generation and are upper bounds: GC-biased gene conversion in this GC-rich compartment, and the
-elevated paternal-germline rate, both raise the effective substitution rate and shorten the true times.
-$R$ is unaffected by that uncertainty because numerator and denominator are measured in the same
-sequence and the rate cancels. The rows within and beyond 10\,kb of the telomere are medians over pairs
+base per generation and scale inversely with that rate. A rate shared by numerator and denominator cancels in $R$. The rows within and beyond 10\,kb of the telomere are medians over pairs
 of arms (Fig.~\ref{fig:fig4}c). The average-block row is the length-weighted cohort value and is not on
 the same axis.}
 \label{tab:exchange_regimes}
