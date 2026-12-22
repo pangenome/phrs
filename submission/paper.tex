@@ -1095,7 +1095,7 @@ so is their grouping with 4p. The six arms that the 213-seed partition joins (3q
 $F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
 bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
-\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel, hypergeometric and Mann--Whitney tests are one-sided in the direction of the reported effect, except the comparison of tip-gene arms with the other arms and the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we permute the communities over the arms with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
+\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel and hypergeometric tests are one-sided in the direction of the reported effect, except the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we permute the communities over the arms with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Mann--Whitney tests of tip-gene arms against the other arms are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
 
 \subsection*{Contact controls: partial Mantel and matched duplications}
 
@@ -1189,7 +1189,7 @@ For the community-level contact analysis we classified each pair of arms on diff
 chromosome, that is the two copies of one arm and p with q, and 688 pairs in CHM13) as within-community or between-community using the arm-level Leiden
 ($k=15$) partition, and summarized the contrast as $B/W$, the mean contact of
 between-community pairs divided by the mean contact of within-community pairs
-(so $B/W<1$ indicates stronger within-community contact), with a one-sided Mann--Whitney test.
+(so $B/W<1$ indicates stronger within-community contact), with a one-sided permutation test that shuffles the communities over the arms with community sizes fixed (100,000 permutations), because pairs of arms share arms.
 As a comparison window of mostly unique sequence we repeated the calculation on
 the 100\,kb immediately centromere-ward of each PHR, outside the called PHR and
 over the same arm-pair set. We report both the $B/W$ contrast and the arm-level

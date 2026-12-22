@@ -96,6 +96,9 @@ def run(A):
     assign = A.tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"); k = len({r["Community"] for r in assign})
     A.need(G, P, f"(in HG002 each haplotype copy of an arm counts separately: {ph - sh:,} pairs after removing the {sh} pairs of the same chromosome, that is the two copies of one arm and p with q, and {pcc - sc} pairs in CHM13) as within-community or between-community using the arm-level Leiden (k={k}) partition", src + " + " + D + "final33/chm13_phr.bed + data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
     A.exempt(P, "B/W<1 indicates stronger within-community contact", CONV)
+    PT = "scripts/hic/bw_community_permutation.tsv"; pt = A.tsv(PT); np_ = {int(r["n_perm"]) for r in pt}
+    A.fact(G, "B/W permutation test: the same runs and B/W as the B/W table, one number of permutations, B/W below 1 and p below 0.001 in every run", len(np_) == 1 and {r["run"] for r in pt} == {r["run"] for r in bw} and all(abs(float(r["BW"]) - float(row(r["run"], "BW", "inter", "freq754")[0]["BW"])) < 1e-6 and float(r["BW"]) < 1 and float(r["p_BW"]) < 1e-3 for r in pt), PT)
+    A.need(G, P, f"with a one-sided permutation test that shuffles the communities over the arms with community sizes fixed ({np_.pop():,} permutations), because pairs of arms share arms", PT)
     flank = {(int(r["flank_end"]) - int(r["flank_start"])) // 1000 for gn in ("hg002", "chm13") for r in A.tsv(D + f"final33/{gn}_null.domains.tsv")}
     A.fact(G, "every end of both genomes has one flank length", len(flank) == 1, D + "final33/*_null.domains.tsv"); fl = flank.pop()
     fk = g(SIMRUN, r"--flanking-kb (\d+)", int); A.fact(G, "the flank control ran with --flanking-kb equal to the flank of the simulation domains", fk == fl, SIMRUN + " + " + D + "final33/hg002_null.domains.tsv")
@@ -283,6 +286,7 @@ def run(A):
                          ("mouse pairs: one-sided, 1 + count", "scripts/hic/mouse_stage_profile_disambiguation.py", r"cnt \+= r >= obs\n    return dict\(rho=obs, p_perm=\(cnt \+ 1\) / \(perms \+ 1\)"),
                          ("module order and repertoire: two-sided around the permutation mean, arms permuted, 1 + count", "scripts/cladistics/arm_module_arm_permutation.py", r"p2 = \(1 \+ \(abs\(T\[:, q\] - m\[q\]\) >= abs\(o\[q\] - m\[q\]\) - e\)\.sum\(\)\) / \(N \+ 1\)"),
                          ("arm types: count over permutations", "scripts/cladistics/peerq3_arm_type_asymmetry.py", r"pPQ = sum\(1 for g in gperm if g\[2\] <= tot\[3\]\) / n"),
+                         ("B/W: one-sided, communities permuted over arms, 1 + count", "scripts/hic/bw_community_permutation.py", r"p_BW=\(1 \+ hb\) / \(1 \+ n\)"),
                          ("tip genes: two-sided", "scripts/ci/telomere_profile_arms.py", r'mannwhitneyu\(x, y, alternative="two-sided"\)'),
                          ("Fisher: simulated tables", "scripts/popgen/fst_from_affinity.py", r"fisher\.test\(m, simulate\.p\.value = TRUE")):
         A.fact(G, f"P value rule in the code, {what}", re.search(rx, (A.ROOT / f_).read_text()) is not None, f_)

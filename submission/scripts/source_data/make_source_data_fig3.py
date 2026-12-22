@@ -9,7 +9,7 @@ out: submission/source_data/Source_Data_Fig3.xlsx
 """
 import datetime, os, re, sys
 import numpy as np, pandas as pd
-from scipy.stats import spearmanr, mannwhitneyu
+from scipy.stats import spearmanr
 
 def log(m): print(f"[{datetime.datetime.now().astimezone():%Y-%m-%d %H:%M:%S %Z}] {m}", flush=True)
 def check(ok, m):
@@ -21,6 +21,7 @@ PORE = "data/final33/human_HG002_porec_20000bp_seqlevel.tsv"
 MAT = "data/final33/hg002_porec_contact_matrix_20000bp.tsv"
 COMMS = "paper_prep/_brainstorming/community_freq754/arm.communities.freq754.paper_names.tsv"
 GLOBAL = "scripts/hic/bw_mantel_pairsets.tsv"
+PERM = "scripts/hic/bw_community_permutation.tsv"
 STAGES = ["leptotene", "zygotene", "pachytene", "diplotene"]
 CONTACT = "contact (mean ICE-balanced contact per 20 kb bin pair)"
 PLOTTED = "plotted y (contact, zero raised to floor; log10 axis)"
@@ -83,11 +84,11 @@ log(f"drawn order {arms[0]} ... {arms[-1]}; display floor for zero cells (5th pe
 iu = np.triu_indices(len(arms), 1); same = np.equal.outer(ocomm, ocomm)[iu]; v = mo.values[iu]
 ochr = [base[i].split("_")[0] for i in o]; inter = ~np.equal.outer(ochr, ochr)[iu]
 log(f"B/W uses pairs on different chromosomes: {int(inter.sum())} of {len(v)} pairs, {int((~inter).sum())} same-chromosome pairs dropped")
-w, bt = v[same & inter], v[~same & inter]; bw = bt.mean() / w.mean(); U, p = mannwhitneyu(w, bt, alternative="greater")
+w, bt = v[same & inter], v[~same & inter]; bw = bt.mean() / w.mean(); pm = pd.read_csv(PERM, sep="\t").query("run == 'HG002_porec_20000'").iloc[0]
 g = pd.read_csv(GLOBAL, sep="\t").query("run == 'HG002_porec_20000' and statistic == 'BW' and partition == 'freq754' and pairs == 'inter'").iloc[0]
 log(f"B/W: within {len(w)} pairs mean {w.mean():.10g} (file {int(g.n_within)}, {g.within_mean:.10g}); between {len(bt)} pairs mean {bt.mean():.10g} (file {int(g.n_between)}, {g.between_mean:.10g})")
-log(f"B/W recomputed {bw:.6f} -> {bw:.3f}; file {g.BW:.6f}; caption 0.093. Mann-Whitney U {U} p {p:.4g} (file U {g.U} p {g.p:.4g})")
-check(len(w) == g.n_within and len(bt) == g.n_between and np.isclose(bw, g.BW, rtol=1e-9) and round(bw, 3) == 0.093, "Fig3b B/W matches scripts/hic/bw_mantel_pairsets.tsv and caption")
+log(f"B/W recomputed {bw:.6f} -> {bw:.3f}; file {g.BW:.6f}; caption 0.093. permutation p {pm.p_BW:.3g} ({PERM})")
+check(len(w) == g.n_within and len(bt) == g.n_between and np.isclose(bw, g.BW, rtol=1e-9) and round(bw, 3) == 0.093 and np.isclose(bw, pm.BW, rtol=1e-5) and pm.pairs == len(w) + len(bt), "Fig3b B/W matches scripts/hic/bw_mantel_pairsets.tsv, scripts/hic/bw_community_permutation.tsv and caption")
 b_rows = [["arm-haplotype (rows top to bottom; columns left to right)", "arm-level community"] + arms]
 b_rows += [[h, c] + list(mo.loc[h]) for h, c in zip(arms, ocomm)]
 b_rows += [[], ["community", "first index (1-based, rows and columns)", "last index", "arm-haplotypes (count)", "members"]]
@@ -96,7 +97,7 @@ b_rows += [[], ["cell values: inter-chromosomal Pore-C contact at 20 kb, ICE-bal
            ["display floor for zero cells (5th percentile of positive values)", floor_b],
            ["within-community pairs on different chromosomes (count, upper triangle)", len(w)], ["within-community mean", w.mean()],
            ["between-community pairs on different chromosomes (count)", len(bt)], ["between-community mean", bt.mean()], ["B/W (between mean / within mean)", bw],
-           ["Mann-Whitney U (within > between, one-sided)", U], ["Mann-Whitney p", p]]
+           ["one-sided permutation p of B/W (communities shuffled over the arms, community sizes fixed, 100,000 permutations)", float(pm.p_BW)]]
 
 # Fig3c: zygotene scatter + per-stage trajectory
 st = {s: scatter(f"data/mouse_{s}_phr_20000bp_seqlevel.tsv") for s in STAGES}
