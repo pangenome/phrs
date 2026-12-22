@@ -1,5 +1,5 @@
 """Audit group `community`: pangenome graph of the PHRs, arm-level Leiden communities (754-seed partition), UPGMA and bootstrap controls,
-D4Z4 copy numbers, population structure of the PHRs, PCLAI coverage and the pedigree runs quoted in Referee #1 minor point 8.
+D4Z4 copy numbers, population structure of the PHRs and the pedigree runs quoted in Referee #1 minor point 8.
 Every value is computed from a table or a log of the final set (18,794 flanks, 15,641 PHRs, 754-seed partition, 231 individuals):
   graph, seeds, UPGMA, affinity, remove33  data/audit_sources/community/ (copied from /moosefs/guarracino/HPRCv2/PHR_III by make_community_sources.sh)
   calls, assignments, distance matrix      data/all-vs-all.1Mb.p95.id95.len.final33.tsv, data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv, data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv
@@ -177,17 +177,6 @@ def run(A):
     need(N, f"with a delete-one-block jackknife giving a {A.lit(CI, E[4])}% interval (estimate \\pm the {100 - (100 - CI) / 2:g}% quantile of Student's t, with the number of blocks minus one degrees of freedom, times the jackknife standard error)", "scripts/popgen/fst_all_blocks.py")
     fpar = {r["block"]: float(r["p_adjusted"]) for r in A.tsv(F + "freq754_231x.fisher.tsv") if r["block"].startswith("C15|")}
     need(L, f"The {W[len(parb)]} PAR1 blocks ({xy[0]} and {xy[1]}) do not pass that test (adjusted P {fpar['C15|chrX_parm']:.2f} and {fpar['C15|chrY_parm']:.2f}), and because {xy[0]} and {xy[1]} carry the same sequence the cross-arm label cannot separate them", F + "freq754_231x.fisher.tsv + " + AF)
-    # ---- PCLAI coverage of the flanks
-    PC = "scripts/popgen/pclai_flank_coverage.final.txt"; gp = lambda rx, cast=str: A.grab(PC, rx, cast); noarm = gp(r"arms without any call: (\d+) \[", int); nofl = gp(r"arms without any call: \d+ \[.*\] \((\d+) flanks\)", int)
-    lst = ast.literal_eval(gp(r"arms without any call: \d+ (\[.*\]) \(")); fact("the nine arms without a call are the acrocentric short arms, Xp, Xq, Yp and Yq", set(lst) == {f"chr{c}p" for c in (13, 14, 15, 21, 22)} | {"chrXp", "chrXq", "chrYp", "chrYq"} and len(lst) == noarm, PC)
-    n_all = len({armof(r) for r in ct}); other = gp(r"other (\d+) arms: ", int); fact("the other arms are the arms of the flanks without the nine", other == n_all - noarm, PC)
-    nfl = gp(r"other \d+ arms: (\d+) flanks", int); med = gp(r"other \d+ arms: \d+ flanks, covered fraction median ([\d.]+)", float); zero = gp(r"other \d+ arms: \d+ flanks, covered fraction median [\d.]+, 0 coverage (\d+)", int)
-    withc = gp(r"flanks with a call (\d+), lowest", int); lowc = gp(r"lowest confidence >= (\d+) in \d+ \(", int); lown = gp(r"lowest confidence >= \d+ in (\d+) \(", int); mxc = gp(r"lowest confidence min \d+ p1 \d+ median \d+ max (\d+)", int)
-    pa = {k: float(x) for k, x in re.findall(r"(chr\w+) ([\d.]+)", gp(r"per-arm median covered fraction: (.*)"))}; lo_a, hi_a = min(pa, key=pa.get), max(pa, key=pa.get); chm = gp(r"chm13_coord on the same arms: \d+ haplotype x CHM13-flank pairs; covered fraction median ([\d.]+)", float)
-    x127 = sum(r["seq"].split("#")[0] in ("CHM13", "HG00272") for r in ct); n_pclai = gp(r"asm_coord, all flanks: n (\d+);", int); fact("the flanks of CHM13 and HG00272 are the flanks the PCLAI table lacks", x127 == n_flank - n_pclai, PC)
-    need(N, f"They contain no call on the X, Y and acrocentric short-arm flanks ({nofl:,} of the {n_flank:,} flanks), and the {x127} flanks of CHM13 and HG00272, which have no PCLAI release, do not enter", f"{PC}, {CT}")
-    need(N, f"On the other {other} arms they cover a median of {100 * med:.0f}% of the {flen // 1000} kb flank (per-arm medians from {100 * pa[lo_a]:.0f}% on {lo_a.replace("chr", "")} to {100 * pa[hi_a]:.1f}%) and nothing on {zero} of {nfl:,} flanks, and the lowest window confidence in a flank is {lowc} or more (of {mxc:,}) in {100 * lown / withc:.0f}% of the flanks with a call", PC)
-    need(N, f"Projected onto CHM13, the calls of each haplotype cover a median of {100 * chm:.0f}% of the CHM13 flank on the same arms", PC)
     # ---- ED8 legend, ED1
     BIN = A.grab("scripts/cladistics/arm_module_architecture.py", r"^BIN = (\d+)", int); top12 = A.grab("paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R", r"\[1:min\((\d+),", int)
     TL = "scripts/cladistics/arm_module_tiling.final33.freq754.tsv"; fact("every bin of the tiling table is one bin wide", all(int(r["end"]) - int(r["start"]) == BIN for r in A.tsv(TL)), TL)
@@ -201,6 +190,7 @@ def run(A):
     single_c = sorted((c for c, s in comm.items() if len(s) == 1), key=lambda c: int(c[1:])); cc = collections.Counter(nc[n] for n in mainc)
     need(N, f"{', '.join(single_c[:-1])} and {single_c[-1]} ({', '.join(f'{cc[c]:,}' for c in single_c[:-1])} and {cc[single_c[-1]]:,} of {len(mainc):,} nodes) lie under larger communities", f"{LY}, {NC}")
     # ---- Referee #3 major point 1 and Referee #1 minor point 11
+    n_all = len({armof(r) for r in ct})
     need(L, f"high-identity sharing extends to {n_arm} of {n_all} arms in {len(haps)} assemblies", CT)
     # ---- pedigree runs of Referee #1 minor point 8
     PR = "submission/supporting_material/Fig5_pedigree_runs.tsv"; pr = A.tsv(PR); par1 = sorted((r for r in pr if r["category"] == "PAR_XY"), key=lambda r: int(r["query"].split(":")[1].split("-")[0]))

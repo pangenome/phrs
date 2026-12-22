@@ -108,7 +108,7 @@ In HG03239 the maternal 10p carries, in the first exon of TUBB8, a 60 bp block o
 In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment carry it, and ONT reads show the same pattern.
 In both families the 1000 Genomes reads of the mother carry sequence specific to the segment and those of the father do not (HG01884: 48 of 48 specific 31-mers in the mother, 0 in the father, HG03239: 28 read pairs joining the block to its flank in the mother, 0 in the father).
 A scan of all windows in 2 kb bins finds 37,127 tracts at 1,662 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
-They cover 7.0% of the scored sequence in C3, 5.3% in C8, 3.5% in C11, 0.07% in C2 and 12.6% in the acrocentric short arms.
+Converted bins cover 7.0% of the scored sequence in C3, 5.3% in C8, 3.5% in C11, 0.07% in C2 and 12.6% in the acrocentric short arms.
 In 24 of the 30 tracts we sampled (20 in one individual and 10 shared, final PHR set), at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5% of tracts avoid regions that assembly quality control flags.
 
 *A base-level scan (letter only).*

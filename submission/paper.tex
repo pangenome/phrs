@@ -422,7 +422,7 @@ donor arm. In each individual all 23 HiFi reads across the segment carry it,
 ONT reads show the same pattern, and in both families the 1000 Genomes
 reads of the mother carry the converted segment and those of the father do not (HG01884: 48 of 48 specific 31-mers in the mother, 0 in the father, HG03239: 28 read pairs joining the block to its 10p flank in the mother, 0 in the father) (Methods). Across all windows, a scan of the alignments in 2\,kb bins finds 37,127
 tracts, at 1,662 distinct positions, in which a haplotype is closer to another end than to its own
-arm, and 97\% of them are shared between individuals. In simulated ends with no exchange, the scan calls 0.05\% to 0.16\% of the bins that have a paralogous arm converted, against 10.21\% in the data. They cover 12.6\% of the scored sequence in the acrocentric short arms, 7.0\% in C3, 5.3\% in C8
+arm, and 97\% of them are shared between individuals. Outside the acrocentric short arms and the pseudoautosomal regions, 200 of the 290 pairs of recipient and donor arm carry tracts at two or more positions (median 3), and 26 of 28 recipient arms have two or more donor arms. In simulated ends with no exchange, the scan calls 0.05\% to 0.16\% of the bins that have a paralogous arm converted, against 10.21\% in the data. Converted bins cover 12.6\% of the scored sequence in the acrocentric short arms, 7.0\% in C3, 5.3\% in C8
 and 3.5\% in C11, and 0.07\% in C2, whose TUBB8 copies keep to their own ends. In 24 of the 30 tracts we sampled, at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5\% of tracts
 avoid regions flagged by assembly quality control. Conversion is visible only where the converted
 segment differs from the sequence it replaced, so exchange between near-identical copies escapes
@@ -957,7 +957,7 @@ segment and with read pairs joining the segment to its flanks. For the genome-wi
 alignments were cut into 2\,kb bins, and for every other haplotype we kept the record covering most of
 the bin (at least 75\%). A bin is converted when it has at least 20 allelic copies and the median
 divergence to the copies of some other arm, with at least 20 copies, is lower than the median allelic
-divergence by at least 0.25\%. The scan follows the principle that sites at which a copy carries the
+divergence by at least 0.25\%. For an even number of copies we take the upper of the two middle values, and when two alignments of a haplotype cover a bin equally we keep the first in the file. The scan follows the principle that sites at which a copy carries the
 allele of another locus rather than its own, clustered along the sequence, mark converted tracts
 \cite{Harpak2017}, but compares each haplotype with the other haplotypes of its own arm and of every
 other arm instead of with orthologs in other species. To measure false calls, we ran the scan on ends simulated as above without exchange (10 replicates of 10 pairs of arms with 40 haplotypes each, uniform mutation rate, allelic divergence 0.11 to 0.21\% and paralogous divergence 0.41 to 0.95\%) and aligned as the real data. Runs of converted bins form tracts, and we kept tracts flanked on both
@@ -1240,15 +1240,7 @@ the HPRCv2 Minigraph-Cactus CHM13 variant call format (VCF) file, kept the 35,39
 least two called haplotypes per superpopulation that are polymorphic in the 231 individuals,
 counted alleles per haplotype per superpopulation, and computed Hudson $F_{ST}$ as the ratio of
 averages \cite{subtel_popgen_bhatia2013}, with a delete-one-block jackknife over 582 blocks of
-5 Mb for the 95\% interval (\texttt{scripts/popgen/genomewide\_fst\_hprcv2.py}). We do not build the population comparison on local-ancestry-deconvolved genotypes. HPRC
-r2 provides local-ancestry calls (point cloud local ancestry inference, PCLAI) that are released in assembly, CHM13 and GRCh38
-coordinates. They contain no call on the X, Y and acrocentric short-arm flanks (1,600 of the 18,794
-flanks), and the 127 flanks of CHM13 and HG00272, which have no PCLAI release, do not enter. On the other 39 arms they cover a median of 89\% of the 500\,kb flank (per-arm medians from 41\% on 17p
-to 99.9\%) and nothing on 214 of 17,067 flanks, and the lowest window confidence in a flank is 885 or more
-(of 1,000) in 83\% of the flanks with a call. Projected onto CHM13, the calls of each haplotype cover a median of 89\% of the CHM13
-flank on the same arms. Ancestry is therefore resolvable over most of a flank but not on every end, and the pedigree individuals are not all covered (only
-PAN027 is present in the r2 release), so the comparison is reported at arm resolution with
-continental superpopulation labels and the standard Hudson estimator.
+5 Mb for the 95\% interval (\texttt{scripts/popgen/genomewide\_fst\_hprcv2.py}).
 
 \subsection*{Mouse pipeline}
 

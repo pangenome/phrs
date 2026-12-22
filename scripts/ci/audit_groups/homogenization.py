@@ -272,6 +272,8 @@ def run(A):
     mal, mac = A.grab(CS_, r'"--min-alleles", type=int, default=(\d+)', int), A.grab(CS_, r'"--min-arm-copies", type=int, default=(\d+)', int); dl = A.grab(CS_, r'"--min-delta", type=float, default=([\d.]+)', float)
     need(P, f"alignments were cut into {binw:g} kb bins, and for every other haplotype we kept the record covering most of the bin (at least {cov * 100:.0f}%)", CS_)
     need(P, f"A bin is converted when it has at least {mal} allelic copies and the median divergence to the copies of some other arm, with at least {mac} copies, is lower than the median allelic divergence by at least {dl * 100:g}%", CS_)
+    cs_ = A.raw(CS_); fact("the scan takes the upper of the two middle values and keeps the first of two records that cover a bin equally", "v = sorted(v)\n    return v[len(v) // 2]" in cs_ and "if a > best[b].get(q, (0, 0))[0]:" in cs_, CS_)
+    need(P, f"For an even number of copies we take the upper of the two middle values, and when two alignments of a haplotype cover a bin equally we keep the first in the file", CS_)
     mcop, hi_, lo_, msit = A.grab(SS, r'"--min-copies", type=int, default=(\d+)', int), A.grab(SS, r'"--hi", type=float, default=([\d.]+)', float), A.grab(SS, r'"--lo", type=float, default=([\d.]+)', float), A.grab(SS, r'"--min-sites", type=int, default=(\d+)', int)
     need(L, f"The {binw:g} kb scan cannot see conversion tracts shorter than a bin", CS_); need(L, f"using at least {mcop} copies of each", SS)
     need(L, f"where at least {hi_ * 100:.0f}% of the copies of another arm share the haplotype's base and at most {lo_ * 100:.0f}% of the copies of its own arm do, and a tract where at least {W[msit]} donor-type sites run", SS)
@@ -281,10 +283,22 @@ def run(A):
     tr = A.tsv(D + "all.tracts.tsv.xz"); fact("all.tracts.tsv holds the embedded tracts", len(tr) == nemb, D + "all.tracts.tsv.xz"); shared = sum(int(r["n_other_individuals"]) > 0 for r in tr)
     need(P, f"a scan of the alignments in {binw:g} kb bins finds {nemb:,} tracts, at {nloc:,} distinct positions, in which a haplotype is closer to another end than to its own arm, and {shared / len(tr) * 100:.0f}% of them are shared between individuals", lg + " + " + D + "all.tracts.tsv.xz")
     need(L, f"A scan of all windows in {binw:g} kb bins finds {nemb:,} tracts at {nloc:,} distinct positions in which a haplotype is closer to another end than to its own arm, and {shared / len(tr) * 100:.0f}% of them are shared between individuals", lg + " + " + D + "all.tracts.tsv.xz")
+    # pairs of recipient and donor arm outside the acrocentric short arms and the pseudoautosomal regions, tracts merged by overlapping distance from the telomere
+    pos = {}
+    for r in tr: pos.setdefault((r["arm"], r["paralog_arm"]), []).append((r["community"], int(r["d0"]), int(r["d1"])))
+    npos = {}
+    for k_, g_ in pos.items():
+        end_ = -1; npos[k_] = 0
+        for _, s_, e_ in sorted(g_, key=lambda x: x[1:]): npos[k_] += s_ > end_; end_ = max(end_, e_)
+    fact("the positions counted here are the positions of the scan", sum(npos.values()) == nloc, D + "all.tracts.tsv.xz")
+    parc = {c_ for g_ in pos.values() for c_, _, _ in g_ if c_ in {r["community"] for r in tr if r["arm"].startswith(("chrX", "chrY"))}}
+    out_ = {k_: n_ for k_, n_ in npos.items() if pos[k_][0][0] not in parc | {acro_c}}; don_ = {}
+    for a_, b_ in out_: don_.setdefault(a_, set()).add(b_)
+    need(P, f"Outside the acrocentric short arms and the pseudoautosomal regions, {sum(n_ > 1 for n_ in out_.values())} of the {len(out_)} pairs of recipient and donor arm carry tracts at two or more positions (median {st.median(out_.values()):g}), and {sum(len(x) > 1 for x in don_.values())} of {len(don_)} recipient arms have two or more donor arms", D + "all.tracts.tsv.xz")
     pc = [l.rstrip("\n").split("\t") for l in A.raw(D + "partition_conv.tsv").splitlines()]; pc = [x for x in pc if x[0].endswith("freq754.tsv")]; fact("partition_conv.tsv has one line for the 754-seed partition", len(pc) == 1, D + "partition_conv.tsv")
     fr = {m.group(1): float(m.group(2)) for x in pc[0][1:] for m in [re.match(r"(\w+) ([\d.]+) \(", x)]}
-    need(P, f"They cover {fr[acro_c] * 100:.1f}% of the scored sequence in the acrocentric short arms, {fr['C3'] * 100:.1f}% in C3, {fr['C8'] * 100:.1f}% in C8 and {fr['C11'] * 100:.1f}% in C11, and {fr['C2'] * 100:.2f}% in C2", D + "partition_conv.tsv")
-    need(L, f"They cover {fr['C3'] * 100:.1f}% of the scored sequence in C3, {fr['C8'] * 100:.1f}% in C8, {fr['C11'] * 100:.1f}% in C11, {fr['C2'] * 100:.2f}% in C2 and {fr[acro_c] * 100:.1f}% in the acrocentric short arms", D + "partition_conv.tsv")
+    need(P, f"Converted bins cover {fr[acro_c] * 100:.1f}% of the scored sequence in the acrocentric short arms, {fr['C3'] * 100:.1f}% in C3, {fr['C8'] * 100:.1f}% in C8 and {fr['C11'] * 100:.1f}% in C11, and {fr['C2'] * 100:.2f}% in C2", D + "partition_conv.tsv")
+    need(L, f"Converted bins cover {fr['C3'] * 100:.1f}% of the scored sequence in C3, {fr['C8'] * 100:.1f}% in C8, {fr['C11'] * 100:.1f}% in C11, {fr['C2'] * 100:.2f}% in C2 and {fr[acro_c] * 100:.1f}% in the acrocentric short arms", D + "partition_conv.tsv")
     fa = next(r for r in A.tsv(D + "all.flagger.tsv") if r["community"] == "ALL"); n1, n2 = int(fa["singleton_tracts"]), int(fa["shared_tracts"]); fl = (n1 * float(fa["singleton_flagged_frac"]) + n2 * float(fa["shared_flagged_frac"])) / (n1 + n2)
     # HiFi read support of sampled tracts and events (paper_prep/_brainstorming/final33_hifi, seed 20261124 on the final tracts)
     HS = "paper_prep/_brainstorming/final33_hifi/"; sc = A.raw(HS + "score.txt"); gs = re.findall(r"== (bins|sites)/(singleton|shared): (\d+) of (\d+) with 0 discordant", sc)
