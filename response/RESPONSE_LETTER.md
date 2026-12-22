@@ -182,8 +182,7 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
      There is also one thin run of 10 kb between chr22p and the interior of chr1.
    - From PAN010 (grandmother) to PAN027 (mother), 8 runs (190 kb), all between acrocentric short arms.
    - From PAN027 (mother) to PAN028 (granddaughter), 20 runs, all between acrocentric short arms (358 kb).
-   - 50 of the 51 runs join arms of the same Leiden community (0.980, Wilson 95% CI 0.897-0.997).
-     A null that permutes the donor arms and keeps the per-arm run counts expects 0.906 (95% interval 0.902-0.941, p = 0.0011).
+   - 50 of the 51 runs join arms of the same Leiden community: the 48 runs between acrocentric short arms and the two PAR1 runs.
    - The number of runs between acrocentric short arms depends on which alignments FastGA returns among these near-identical arms, and the Methods give one example on chr21p.
 
 *The three concerns.*

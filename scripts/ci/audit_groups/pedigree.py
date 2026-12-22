@@ -6,7 +6,7 @@ Fig. 7, and the letter sections "Referee #1 Major point 2" and "Referee #5 L229-
 Sources: data/audit_sources/pedigree/ (MANIFEST.tsv lists origin host, path and md5, scripts/ci/audit_groups/make_pedigree_sources.py derives the rest),
 scripts/pedigree/fig5_v131_check/cenfix/margins2/ (final margins), data/fig5_{v132,rel131}_*.class_winners*.tsv.gz (same md5 as the cluster files of the final scan).
 The 21-mer and collinearity check and the minimap2 alignment of the 20 kb tract are derived by make_pedigree_sources.py from the v1.3.1 and v1.3.2 assemblies."""
-import collections, hashlib, io, lzma, math, random, re, statistics
+import collections, hashlib, io, lzma, math, re, statistics
 
 
 def run(A):
@@ -138,16 +138,11 @@ def run(A):
     A.need(G, P, f"across the {(b - a) // 1000} kb tract, against {dor:.4f} for the released haplotype, and his chr3q is second at {dch3:.4f}", dsrc)
 
     # ---- the 51 runs of the final scan
-    runs = A.tsv(D + "own_pedigree_runs.runs.tsv"); RS = D + "own_pedigree_runs.runs.tsv"; ST = D + "own_pedigree_runs.summary.tsv"; STAT = F + "pedigree_run_stats.py"
+    runs = A.tsv(D + "own_pedigree_runs.runs.tsv"); RS = D + "own_pedigree_runs.runs.tsv"; ST = D + "own_pedigree_runs.summary.tsv"
     asg = {r["ChromArm"]: r["Community"] for r in A.tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")}
     A.fact(G, "the community columns of the run table are the 754-seed partition (data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv)", all(asg[r["query_arm"]] == r["query_community"] and asg[r["donor_arm"]] == r["donor_community"] for r in runs), RS)
     n = len(runs); bpall = sum(num(r["bp"]) for r in runs); k = sum(asg[r["query_arm"]] == asg[r["donor_arm"]] for r in runs)
     A.fact(G, "the within-community column of the run table equals the recount from the partition", k == sum(int(r["within"]) for r in runs), RS)
-    z, nperm, seed = A.grab(STAT, r"def wilson\(k, n, z=([\d.]+)\)", float), A.grab(STAT, r"for _ in range\((\d+)\):", int), A.grab(STAT, r"random\.seed\((\d+)\)", int)
-    i0, i1 = A.grab(STAT, r"\{null\[(\d+)\]:\.4f\}-", int), A.grab(STAT, r"-\{null\[(\d+)\]:\.4f\}", int); p_ = k / n; den = 1 + z * z / n; ctr = (p_ + z * z / (2 * n)) / den; hw = z * math.sqrt(p_ * (1 - p_) / n + z * z / (4 * n * n)) / den
-    random.seed(seed); qa = [asg[r["query_arm"]] for r in runs]; da = [asg[r["donor_arm"]] for r in runs]; null = []
-    for _ in range(nperm): random.shuffle(da); null.append(sum(x == y for x, y in zip(qa, da)) / n)
-    null.sort(); ge = sum(v >= p_ for v in null); pv = (ge + 1) / (nperm + 1); nm = sum(null) / nperm
     cat = collections.defaultdict(lambda: [0, 0]); trn = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0]))
     for r in runs: cat[r["category"]][0] += 1; cat[r["category"]][1] += num(r["bp"]); trn[r["transmission"]][r["category"]][0] += 1; trn[r["transmission"]][r["category"]][1] += num(r["bp"])
     A.fact(G, "the three transmissions are PAN011 to PAN027 (pat), PAN010 to PAN027 (mat) and PAN027 to PAN028 (kid)", {(t_, r["query"][:6], r["donor"][:6]) for r in runs for t_ in [r["transmission"]]} == {("pat", "PAN027", "PAN011"), ("mat", "PAN027", "PAN010"), ("kid", "PAN028", "PAN027")}, RS)
@@ -156,9 +151,9 @@ def run(A):
     pat, mat, kid = trn["pat"], trn["mat"], trn["kid"]; par = pat["PAR_XY"]; aa = cat["acro_acro"]; ao = cat["acro_other"]; sr = f"{RS}, {ST}"
     exc = [r for r in runs if not int(r["within"])]; A.fact(G, "one run joins arms of different communities", len(exc) == 1, RS); ex = exc[0]; qx = re.search(r":(\d+)-(\d+)$", ex["query"]); xs, xe = int(qx.group(1)), int(qx.group(2))
     A.fact(G, "that run joins the paternal chr1 of PAN027 (pericentromeric chr1q) to the chr22p of PAN011", ex["query"].startswith("PAN027#2#chr1:") and ex["donor_arm"] == "chr22_p" and ex["category"] == "acro_other", RS)
-    A.need(G, P, f"Of the {n} runs of the three transmissions ({kb(bpall)} kb), {k} join arms of the same community ({k / n:.3f}, Wilson {CI}% CI {ctr - hw:.3f}-{ctr + hw:.3f})", f"{sr}, {STAT}")
-    A.need(G, L, f"{k} of the {n} runs join arms of the same Leiden community ({k / n:.3f}, Wilson {CI}% CI {ctr - hw:.3f}-{ctr + hw:.3f})", f"{sr}, {STAT}")
-    A.need(G, P, f"the {aa[0]} runs between acrocentric short arms and the {W[par[0]]} PAR1 runs", sr)
+    A.need(G, P, f"Of the {n} runs of the three transmissions ({kb(bpall)} kb), {k} join arms of the same community: the {aa[0]} runs between acrocentric short arms and the {W[par[0]]} PAR1 runs", sr)
+    A.need(G, L, f"{k} of the {n} runs join arms of the same Leiden community: the {aa[0]} runs between acrocentric short arms and the {W[par[0]]} PAR1 runs", sr)
+    A.fact(G, "the runs within one community are exactly the acrocentric and the PAR1 runs", {r["run_id"] + r["transmission"] for r in runs if int(r["within"])} == {r["run_id"] + r["transmission"] for r in runs if r["category"] in ("acro_acro", "PAR_XY")} and k == aa[0] + par[0], RS)
     A.need(G, P, f"The {W[len(exc)]} exception joins the chr1q pericentromeric region of the paternal chr1 of PAN027 at {xs / 1e6:.1f} Mb ({kb(xe - xs)} kb)", sr)
     A.need(G, P, f"are PAR1 ({kb(par[1])} kb) and acrocentric short arms ({pat['acro_acro'][0]} runs, {kb(pat['acro_acro'][1])} kb), and {W[pat['acro_other'][0]]} thin run of {kb(pat['acro_other'][1])} kb between an acrocentric short arm and the interior of chr1", sr)
     A.need(G, P, f"From PAN010 (grandmother) to PAN027 ({mat['acro_acro'][0]} runs, {kb(mat['acro_acro'][1])} kb) and from PAN027 to PAN028 (granddaughter) ({kid['acro_acro'][0]} runs, {kb(kid['acro_acro'][1])} kb) every run joins two acrocentric short arms", sr)
@@ -166,8 +161,6 @@ def run(A):
     A.need(G, L, f"There is also {W[pat['acro_other'][0]]} thin run of {kb(pat['acro_other'][1])} kb between chr22p and the interior of chr1", sr)
     A.need(G, L, f"From PAN010 (grandmother) to PAN027 (mother), {mat['acro_acro'][0]} runs ({kb(mat['acro_acro'][1])} kb), all between acrocentric short arms", sr)
     A.need(G, L, f"From PAN027 (mother) to PAN028 (granddaughter), {kid['acro_acro'][0]} runs, all between acrocentric short arms ({kb(kid['acro_acro'][1])} kb)", sr)
-    A.need(G, P, f"The null fraction has mean {nm:.3f} ({CI}% interval {null[i0]:.3f}-{null[i1]:.3f}), and {ge} of the {nperm:,} permutations reach the observed fraction (p = {pv:.4f})", STAT)
-    A.need(G, L, f"expects {nm:.3f} ({CI}% interval {null[i0]:.3f}-{null[i1]:.3f}, p = {pv:.4f})", STAT); A.need(G, P, f"({nperm:,} permutations)", STAT)
     A.need(G, P, f"Across {kb(par[1])} kb in {W[par[0]]} runs the paternal Xp of PAN027 (mother)", sr)
     pr = sorted((r for r in runs if r["category"] == "PAR_XY"), key=lambda r: r["run_id"])
     A.need(G, P, f"at mean identity {float(pr[0]['mean_inter_identity']):.5f} and {float(pr[1]['mean_inter_identity']):.5f}, and his Xp at {float(pr[0]['mean_same_identity']):.3f} and {float(pr[1]['mean_same_identity']):.3f}", RS)
