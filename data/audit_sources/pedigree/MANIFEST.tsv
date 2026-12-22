@@ -24,3 +24,5 @@ pedigree_runs_N.tsv	octopus01:/tmp/pedigree_runs_N.tsv (python3 scripts/ci/pedig
 diag.chr5a.v11.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/logs/diag.chr5a.v11.2861793.log	3d9232bf456e92aac19b7acd9952ff45	copied
 runs_read_span.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/runspan/runs_read_span.tsv (job 2994654, scripts/pedigree/fig5_v131_check/runspan/runs_read_span.py)	89c2ab0b74026ec80853cf0a45740ced	copied
 pedigree_runs_vcf.tsv	data/pedigree_v1.3.2/*.v1.3.1_to_v1.3.2.vcf.gz + data/audit_sources/pedigree/runs_read_span.tsv	7282af84895cf9df690accd8052fdcb2	python3 scripts/ci/pedigree_runs_vcf.py (bcftools query CHROM POS0 END only)
+tract_9q_pedigree.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/tract_9q/pedigree.tsv	NA	copied (scripts/ci/tract_9q/tract_9q.sbatch, job 2995979)
+tract_9q_flanks.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/tract_9q/flanks.minimap2.tsv, flanks_9q_3q.kmers.tsv, all.asm20.paf.gz	NA	joined for the chr9q and chr3q ends (jobs 2995979 and 2996068); last two columns: distance to the telomere of the nearest N and of the far edge of the tract

@@ -6,7 +6,7 @@ Fig. 7, and the letter sections "Referee #1 Major point 2" and "Referee #5 L229-
 Sources: data/audit_sources/pedigree/ (MANIFEST.tsv lists origin host, path and md5, scripts/ci/audit_groups/make_pedigree_sources.py derives the rest),
 scripts/pedigree/fig5_v131_check/cenfix/margins2/ (final margins), data/fig5_{v132,rel131}_*.class_winners*.tsv.gz (same md5 as the cluster files of the final scan).
 The 21-mer and collinearity check and the minimap2 alignment of the 20 kb tract are derived by make_pedigree_sources.py from the v1.3.1 and v1.3.2 assemblies."""
-import collections, hashlib, io, math, random, re, statistics
+import collections, hashlib, io, lzma, math, random, re, statistics
 
 
 def run(A):
@@ -106,9 +106,18 @@ def run(A):
     A.need(G, L, f"All {len(runs)} runs of the final scan, on the transmitted and on the donor side, lie in sequence without any N ({len(ns)} intervals in the v1.3.2 assemblies)", NS)
     A.need(G, L, f"Within {int(re.search(r'a-(\d+),b\+', (A.ROOT / 'scripts/ci/pedigree_runs_N.py').read_text())[1]) // 1000} kb of the runs, the only gap is one of {int(gap[0]['N_in_pm50kb']):,} N on chr14 haplotype {gap[0]['region'].split('#')[1]} of PAN011 (grandfather), next to the donor side of {A.WORD[len(gap)]} acrocentric runs ({' and '.join(r['run_id'] for r in gap)})", NS)
     A.need(G, L, f"with all {dk['kmer_total']:,} canonical {dk['kmer_k']}-mers of the last {dk['kmer_block_bp'] / 1000:.0f} kb within chr1p and {dk['kmer_anti_diagonal_kmers']:,} of them on one anti-diagonal", DK)
-    A.need(G, L, f"The difference between chr3q and the homolog is {pct(dco - dch3)}% in graph dice", dsrc)
-    ed4 = [float(r[3]) for r in xl("submission/source_data/Source_Data_ED4.xlsx", "ED4d")[1:]]; med = statistics.median(ed4)
-    A.need(G, L, f"closest non-homologous partner is {pct(med)}% divergent", "submission/source_data/Source_Data_ED4.xlsx sheet ED4d (median over the chromosome ends)")
+    TF, TP = D + "tract_9q_flanks.tsv.xz", D + "tract_9q_pedigree.tsv"; tf = A.tsv(TF); tp = {r["target"].split(":")[0]: r for r in A.tsv(TP) if r["aligner"] == "asm5"}
+    st = lambda r: "whole" if int(r["tract_bp_covered"]) >= 0.9 * 20000 else "none" if int(r["tract_bp_covered"]) < 0.1 * 20000 else "part"; ks = lambda r: "whole" if float(r["windows_present"]) >= 0.9 else "none" if float(r["windows_present"]) < 0.1 else "part"
+    A.fact(G, "alignment and exact 31-mers put every chr9q and chr3q end in the same class (whole tract, part, none), and an end without the tract holds N only farther from the telomere than the tract lies in any end of the same arm", all(st(r) == ks(r) for r in tf) and all(int(r["nearest_N_to_telomere_bp"]) > max(int(x["tract_far_edge_to_telomere_bp"]) for x in tf if x["target"][-9:] == r["target"][-9:] and st(x) == "whole") for r in tf if int(r["N"]) and st(r) != "whole"), TF)
+    q9, q3 = ([r for r in tf if r["target"].endswith(f"_{c}_qarm")] for c in ("chr9", "chr3")); nw = lambda v: sum(st(r) == "whole" for r in v); byi = collections.defaultdict(list)
+    for r in q9: byi[r["target"].split("#")[0]].append(st(r))
+    with lzma.open(A.ROOT / "data/audit_sources/homogenization/keep18794.txt.xz", "rt") as fh: keep = [l.split()[0] for l in fh]
+    nas = len({"#".join(k.split("#")[:2]) for k in keep}); A.fact(G, "the table holds every chr9q and chr3q end of the final set", {r["target"] for r in tf} == {k for k in keep if k.endswith(("_chr9_qarm", "_chr3_qarm"))}, TF)
+    two = [sorted(v) for v in byi.values() if len(v) == 2]; ds = sorted(float(tp[f"PAN011#{h}#chr3"]["d_sub"]) for h in "12")
+    A.fact(G, "the tract is identical in PAN011#2 chr9q over its whole length and has no asm5 record in PAN011#1 chr9q", tp["PAN011#2#chr9"]["mismatches"] == "0" and tp["PAN011#2#chr9"]["tract_bp_covered"] == "20000" and tp["PAN011#1#chr9"]["records"] == "0", TP)
+    A.need(G, L, f"The two chr3q copies of PAN011 differ from the tract at {100 * ds[0]:.2f}% and {100 * ds[1]:.3f}% of aligned bases, and his chr9q at none", TP)
+    A.need(G, L, f"The whole tract is present in {nw(q9)} of {len(q9)} chr9q ends and in {nw(q3)} of {len(q3)} chr3q ends of the {nas} assemblies", TF)
+    A.need(G, L, f"Of the {len(two)} individuals with both chr9q ends, {two.count(['none', 'whole'])} have one copy with the whole tract and one without it, as PAN011 has", TF)
     A.need(G, L, f"matches the chr9q of PAN027 at {dch3:.4f}, while his other chr9q haplotype does not carry the sequence", dsrc)
     itm = A.tsv(M + "margins_items.tsv"); cand = lambda st, k: next(r for r in itm if r["state"] == st and r["kind"] == "candidate" and r["item"] == k)
     tr = lambda r: tuple(int(x) for x in re.search(r":(\d+)-(\d+)$", r["interval"]).groups()); t0, t1 = tr(cand("v132", "chr9q_tract")); tkb = (t1 - t0) // 1000

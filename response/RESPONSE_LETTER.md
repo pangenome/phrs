@@ -219,11 +219,13 @@ All three of the referee's concerns were correct.
 | chr9q haplotype 1 of PAN011 | no dice value (minimap2 gives no alignment of the 20 kb tract in the last 3 Mb of this haplotype with the asm5 preset, and one of 495 bp, 442 matching bases, with asm20) |
 
   The homolog wins.
-  The difference between chr3q and the homolog is 0.15% in graph dice.
-  That is inside the range we measure at chromosome ends generally, where the median end's closest non-homologous partner is 0.54% divergent (Extended Data Fig. 4d).
+  The two chr3q copies of PAN011 differ from the tract at 0.09% and 0.125% of aligned bases, and his chr9q at none.
 
   The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence.
-  A non-homologous end can carry a block that one homologous end lacks, and, as the referee says, standing paralogy with allelic variation produces this pattern without any exchange in the pedigree. Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
+  As the referee says, standing paralogy with allelic variation produces this pattern without any exchange in the pedigree, and we now measured how common it is.
+  The whole tract is present in 138 of 450 chr9q ends and in 428 of 435 chr3q ends of the 465 assemblies.
+  Of the 217 individuals with both chr9q ends, 93 have one copy with the whole tract and one without it, as PAN011 has.
+  Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
   The pedigree figure moved to Extended Data Fig. 7, as a worked example of an assembly error that mimics an exchange.
 - A genome-wide distribution of identity margins.
   We computed it for every 2 kb window of the three transmitted haplotypes that aligned to any non-homologous chromosome of the transmitting parent (193,134, 188,690 and 186,572 windows from PAN011 (grandfather) to PAN027 (mother), from PAN010 (grandmother) to PAN027, and from PAN027 to PAN028 (granddaughter), of which 192,217, 188,340 and 186,264 have a match on both sides).
