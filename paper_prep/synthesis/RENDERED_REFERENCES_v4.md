@@ -93,7 +93,7 @@ notes: |
 
 39. Logsdon, G. A., Ebert, P., Audano, P. A., Loftus, M., Porubsky, D., Ebler, J., et al. Complex genetic variation in nearly complete human genomes. *Nature* **644**, 430-441 (2025).  [bibkey: `logsdon2025hgsvc`]
 
-40. Mefford, H. C., Linardopoulou, E., Coil, D., van den Engh, G. & Trask, B. J. Comparative sequencing of a multicopy subtelomeric region containing olfactory receptor genes reveals multiple interactions between non-homologous chromosomes. *Human Molecular Genetics* **10**, 2527-2537 (2001).  [bibkey: `Mefford2001`]
+40. Mefford, H. C., Linardopoulou, E., Coil, D., van den Engh, G. & Trask, B. J. Comparative sequencing of a multicopy subtelomeric region containing olfactory receptor genes reveals multiple interactions between non-homologous chromosomes. *Human Molecular Genetics* **10**, 2363-2372 (2001).  [bibkey: `Mefford2001`]
 
 41. Mefford, H. C. & Trask, B. J. The complex structure and dynamic evolution of human subtelomeres. *Nature Reviews Genetics* **3**, 91-102 (2002).  [bibkey: `MeffordTrask2002`]
 
