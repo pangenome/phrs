@@ -6,7 +6,8 @@ tract (bin scan: <name>.plant.b<size>.tracts.tsv; site scan: <name>.plant.sites.
 planted interval with the plant's donor arm (bin scan: paralog_arm, site scan: donor_arm); we report the
 start and end offsets of the best-overlapping tract and whether it is embedded. Calls away from every plant
 are counted in the planted and in the control run (the unmodified window), so a plant that creates
-spurious calls elsewhere shows up as a difference.
+spurious calls elsewhere shows up as a difference. any_donor = a tract with any donor arm overlaps the plant,
+before = the control run already has a tract at the place of the plant.
 """
 import argparse, csv, glob, os, re, sys
 
@@ -37,14 +38,16 @@ def main():
             for p in plants:
                 s, e = int(p["new_start"]), int(p["new_end"])
                 hit = [t for t in tr if t[dcol] == donor and int(t[scol]) < e and int(t[ecol]) + (ecol == "last_site") > s]
+                over = [t for t in tr if int(t[scol]) < e and int(t[ecol]) + (ecol == "last_site") > s]
+                was = [t for t in ctrl or [] if int(t[scol]) < int(p["old_end"]) and int(t[ecol]) + (ecol == "last_site") > int(p["old_start"])]
                 b = max(hit, key=lambda t: min(e, int(t[ecol])) - max(s, int(t[scol])), default=None)
                 out.append(dict(window=os.path.basename(name), donor=donor, scan=lab, length=p["length"],
                                 subst=p["subst"], found=int(b is not None),
                                 start_offset=int(b[scol]) - s if b else "NA", end_offset=int(b[ecol]) - e if b else "NA",
                                 embedded=b["embedded"] if b else "NA", calls_off_plants=len(off),
-                                control_calls=len(ctrl) if ctrl is not None else "NA"))
+                                control_calls=len(ctrl) if ctrl is not None else "NA", any_donor=int(bool(over)), before=int(bool(was)) if ctrl is not None else "NA"))
     cols = ["window", "donor", "scan", "length", "subst", "found", "start_offset", "end_offset", "embedded",
-            "calls_off_plants", "control_calls"]
+            "calls_off_plants", "control_calls", "any_donor", "before"]
     with open(a.out, "w") as fh:
         fh.write("\t".join(cols) + "\n")
         for r in out:

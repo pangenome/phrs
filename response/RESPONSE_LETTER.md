@@ -107,7 +107,12 @@ In HG01884 the maternal 18p carries 10p-type sequence from its telomere to conti
 In HG03239 the maternal 10p carries, in the first exon of TUBB8, a 60 bp block of eight variants that none of the other 441 10p flanks carries, whereas 437 of the 449 16q flanks, 106 of the 353 4q flanks and 100 of the 438 18p flanks that cover the block carry it, so we cannot name the donor arm.
 In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment carry it, and ONT reads show the same pattern.
 In both families the 1000 Genomes reads of the mother carry sequence specific to the segment and those of the father do not (HG01884: 48 of 48 specific 31-mers in the mother, 0 in the father, HG03239: 28 read pairs joining the block to its flank in the mother, 0 in the father).
-A scan of all windows in 2 kb bins finds 37,127 tracts at 1,662 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of them are shared between individuals.
+A scan of all windows in 2 kb bins finds 37,127 tracts at 1,662 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of the tracts are shared between individuals.
+A single copy per arm, founded by one haplotype, can also make haplotypes closer to another arm.
+In neutral simulations of such copies, with the divergence measured at each position, the rule of the scan calls up to 9.3% of the bins that have a paralogous arm converted, against 11.5% in the data, outside the acrocentric short arms and the pseudoautosomal regions.
+A single copy, however, does this in one of the two arms only (in both in none of 183,710 simulated bins).
+In the data, outside the same arms, haplotypes of at least one arm are closer to the other arm in 4,709 pairs of matched 2 kb bins, and haplotypes of both arms are in 945 of them, from 146 pairs of arms.
+The copy tree of WASH agrees: it needs at least 22 transfers between arms, against 12 with one copy per arm.
 Converted bins cover 7.0% of the scored sequence in C3, 5.3% in C8, 3.5% in C11, 0.07% in C2 and 12.6% in the acrocentric short arms.
 In 24 of the 30 tracts we sampled (20 in one individual and 10 shared, final PHR set), at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5% of tracts avoid regions that assembly quality control flags.
 

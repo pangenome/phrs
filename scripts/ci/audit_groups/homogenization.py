@@ -7,6 +7,61 @@ import ast, hashlib, json, math, re, statistics as st
 from collections import defaultdict
 
 
+def one_founder(A, G, D, real):
+    """what one founding copy per arm predicts for the 2 kb scan (scripts/conversion/one_founder_tests.py), positions closer in both directions, and transfers in the copy trees"""
+    import re
+    need, fact, W, P, L = (lambda d, ph, src: A.need(G, d, ph, src)), (lambda what, ok, src: A.fact(G, what, ok, src)), A.WORD, A.PAPER, A.LETTER; S = "scripts/conversion/one_founder_tests.py"; special = A.grab(S, r"SPECIAL = \((.*?)\)", str).replace('"', "").split(", ")
+    H, V, T = D + "one_founder_share.tsv", D + "one_founder_pairs.tsv.xz", D + "copy_tree_transfers.tsv"; com = {r["ChromArm"].replace("_p", "_parm").replace("_q", "_qarm"): r["Community"] for r in A.tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")}
+    sh = [r for r in A.tsv(H) if r["community"] not in special]; n = sum(int(r["bins"]) for r in sh); obs = sum(int(r["converted"]) for r in sh) / n; every, half = (sum(int(r["bins"]) * float(r[f"predicted_percent_source_of_{k}"]) for r in sh) / n for k in ("every_copy", "half"))
+    fact("the positions of the prediction hold the converted bins of the final scan", abs(sum(int(r["converted"]) for r in A.tsv(H)) - real[0]) <= 0.001 * real[0], H)
+    ps = [r for r in A.tsv(V) if com[r["arm"]] not in special and com[r["other"]] not in special]; f, b = ([r[k] == "1" for r in ps] for k in ("arm_closer_to_other", "other_closer_to_arm")); some = sum(x or y for x, y in zip(f, b)); two = [r for r, x, y in zip(ps, f, b) if x and y]
+    sim, both = sum(int(r["simulated_bins"]) for r in ps), sum(int(r["simulated_both"]) for r in ps); fact("no simulated bin has haplotypes of both arms closer to the other arm", both == 0, V); np_ = len({(r["arm"], r["other"]) for r in two})
+    tr = next(r for r in A.tsv(T) if r["family"] == "WASH"); reps, reps2 = A.grab(S, r"sys.argv\[5:7\] or \((\d+),", int), A.grab(S, r"sys.argv\[5:7\] or \(\d+, (\d+)\)", int); fact("simulated bins per position", all(int(r["simulated_bins"]) == reps2 for r in ps), V)
+    TW = "scripts/conversion/two_way_scan.py"; BK = A.grab(TW, r"BIN = (\d+)", int) // 1000; TH = A.grab(TW, r">= (0\.\d+) - 1e-12", float)
+    for d, ph in ((P, "does this in one of the two arms only"), (L, "does this in one of the two arms only"), (P, "more recent than the ancestor of the two arms"), (P, "bins of two arms through their aligned copies")): A.exempt(d, ph, "definition or convention")
+    for d in (P, L):
+        need(d, f"the rule of the scan calls up to {every:.1f}% of the bins that have a paralogous arm converted, against {obs * 100:.1f}% in the data, outside the acrocentric short arms and the pseudoautosomal regions", H)
+        need(d, f"in both in none of {sim:,} simulated bins", V)
+        need(d, f"haplotypes of at least one arm are closer to the other arm in {some:,} pairs of matched {BK} kb bins, and haplotypes of both arms are in {len(two):,} of them, from {np_} pairs of arms", V)
+        need(d, f"The copy tree of WASH agrees: it needs at least {tr['fewest_transfers']} transfers between arms, against {tr['one_copy_per_arm']} with one copy per arm", T)
+    nh40 = A.grab(S, r"L, REPS, (\d+)\)", int); need(P, f"neutral genealogies of {BK} kb bins ({nh40} haplotypes, {reps:,} replicates for each arm and distance from the telomere)", S)
+    need(P, f"({half:.1f}% when it is the source of half)", H)
+    q = A.grab(S, r"def positions\(C, com, q=([\d.]+)\)", float); m = A.grab(S, r"v\[1\] >= max\((\d+), q", int); nh = A.grab(S, r'"pair", L, REPS2, (\d+)', int)
+    need(P, f"we matched the {BK} kb bins of", TW)
+    need(P, f"at least {W[m]} and at least {q * 100:g}% of its haplotypes are closer to the other arm by at least {TH * 100:g}%, and simulated {nh} haplotypes per arm for each of the {len(ps):,} pairs of bins ({reps2} replicates)", S + " + " + V)
+    UB = D + "unique_bins.tsv.xz"; ub = {(r["arm"], r["telomere_bin"]): r for r in A.tsv(UB)}; UK, UF = "unique90", (19, 20); ok = lambda r: all(UF[1] * int(u[UK]) >= UF[0] * int(u["windows"]) for u in (ub[r["arm"], r["telomere_bin"]], ub[r["other"], r["other_bin"]]))
+    fact("the uniqueness table holds all final windows", max(sum(int(r["windows"]) for r in ub.values() if r["telomere_bin"] == b) for b in ("10", "100")) == len(A.raw(D + "keep18794.txt.xz").split()), UB)
+    us = [r for r in ps if ok(r)]; ut = [r for r in us if r["arm_closer_to_other"] == "1" == r["other_closer_to_arm"]]; uo = sum(r["arm_closer_to_other"] == "1" or r["other_closer_to_arm"] == "1" for r in us)
+    need(P, f"where at least {UK[6:]}% of the {A.grab("scripts/conversion/unique_bins.py", r"K, BIN = (\d+),", int)}-mers of the bin occur once in the flank, in at least {100 * UF[0] // UF[1]}% of the flanks of both arms, haplotypes of at least one arm are closer to the other arm in {uo:,} pairs of bins, and haplotypes of both arms are in {len(ut)} of them, from {len({(r['arm'], r['other']) for r in ut})} pairs of arms", UB + " + " + V)
+    # tracts: runs kept, donor arms, planted segments
+    lg = D + "all.log"; na_, ne_ = A.grab(lg, r"windows, (\d+) tracts", int), A.grab(lg, r"tracts, (\d+) embedded", int); need(P, f"({ne_:,} of {na_:,} runs)", lg)
+    TD = D + "tract_donors.tsv.xz"; don = {(r["target"], r["start"]): r["arms"].split(",") for r in A.tsv(TD)}; tt = A.tsv(D + "all.tracts.tsv.xz"); fact("tract_donors has one row per tract", len(don) == len(tt) and all((t["target"], t["start"]) in don for t in tt), TD)
+    by = {}
+    for t in tt:
+        if t["community"] not in special: by.setdefault(t["arm"], []).append((don[t["target"], t["start"]], int(t["d0"]), int(t["d1"])))
+    loc = {}
+    for a, v in by.items():
+        left = v
+        while left:
+            c = {}
+            for x in left:
+                for y in x[0]: c[y] = c.get(y, 0) + 1
+            y = min(c, key=lambda k: (-c[k], k)); e = -1
+            for _, s0, s1 in sorted((x for x in left if y in x[0]), key=lambda x: x[1:]): loc[a, y] = loc.get((a, y), 0) + (s0 > e); e = max(e, s1)
+            left = [x for x in left if y not in x[0]]
+    need(P, f"{sum(x > 1 for x in loc.values())} of {len(loc)} pairs of recipient and donor arm still carry two or more positions", TD)
+    U = D + "planted_tracts.tsv"; pl = A.tsv(U); fr = [r for r in pl if r["before"] == "0"]; arm = lambda r: re.match(r"(chr\w+?_[pq]arm)_from_", r["window"]).group(1); out, ins = [r for r in fr if com[arm(r)] not in special], [r for r in fr if com[arm(r)] in special]
+    cnt = {k: sum(int(r["length"]) == 1000 * k for r in pl) for k in sorted({int(r["length"]) // 1000 for r in pl})}; last = max(cnt); fact("one planted segment has the largest size", cnt[last] == 1, U)
+    need(P, f"We planted {len(pl)} segments of another arm ({', '.join(f'{v} of {k} kb' for k, v in cnt.items() if k != last)} and one of {last} kb) into {len({r['window'] for r in pl})} flanks", U)
+    TK = "scripts/conversion/plant_final.tasks.tsv"; tk = [tuple(l.split()[:2]) for l in A.raw(TK).splitlines()]; pa = set(tk); rank = {}
+    for t in tt: rank[t["arm"], t["paralog_arm"]] = rank.get((t["arm"], t["paralog_arm"]), 0) + 1
+    top = sorted(rank, key=lambda k: -rank[k]); need(P, f"{W[len(tk) // len(pa)]} for each of {len(pa)} of the {max(top.index(x) for x in pa) + 1} pairs of arms with the most tracts", TK); fact("every planted pair of arms has the same number of flanks", all(tk.count(x) == len(tk) // len(pa) for x in pa), TK)
+    need(P, f"Each segment differs from the sequence it replaced at {min(float(f"{int(r['subst']) / int(r['length']):.3f}") for r in pl) * 100:.1f}% of the bases or more", U)
+    hit = lambda v, k="any_donor": sum(r[k] == "1" for r in v); by_len = [(k, [r for r in out if int(r["length"]) == 1000 * k]) for k in cnt if k != last]; fact("no segment of the largest size at a free place", sum(len(v) for _, v in by_len) == len(out), U)
+    need(P, f"At the {len(fr)} places without converted bins before planting, the scan finds converted bins at {hit(out)} of {len(out)} segments outside C7, C14 and C15 ({', '.join(f'{hit(v)} of {len(v)} of {k} kb' for k, v in by_len[:-1])} and {hit(by_len[-1][1])} of {len(by_len[-1][1])} of {by_len[-1][0]} kb, {hit(out, 'found')} with the planted donor arm), and at {hit(ins)} of {len(ins)} in them", U)
+    need(P, f"(for WASH, {tr['fewest_transfers_no_collapse']} without collapsing and {tr['fewest_transfers_collapsed_below_6']} after collapsing branches shorter than {W[A.grab('scripts/conversion/copy_tree_transfers.py', r'collapsed_below_([0-9]+)', int)]})", T)
+
+
 def run(A):
     G, D, P, L = "homogenization", "data/audit_sources/homogenization/", A.PAPER, A.LETTER
     W, E = A.WORD, A.EXEMPT
@@ -51,7 +106,8 @@ def run(A):
     npair = {len({r["pair"] for r in sdv if (r["paralog_target"], r["seed"]) == k}) for k in {(r["paralog_target"], r["seed"]) for r in sdv}}
     fact("every simulated replicate logs the same number of pairs of arms", len(npair) == 1, SD); npair = npair.pop()
     fact("the scan script of the simulations and of the final scan is the script of the repository (md5)", hashlib.md5((A.ROOT / "scripts/conversion/conversion_scan.py").read_bytes()).hexdigest() in A.raw(D + "sim_scan_scripts.md5"), D + "sim_scan_scripts.md5")
-    need(P, f"In simulated ends with no exchange, the scan calls {pct(min(c / s for c, s in nul))} to {pct(max(c / s for c, s in nul))} of the bins that have a paralogous arm converted, against {pct(real[0] / real[1])} in the data", SS)
+    need(P, f"the scan calls {pct(min(c / s for c, s in nul))} to {pct(max(c / s for c, s in nul))} of the bins that have a paralogous arm converted, against {pct(real[0] / real[1])} in the data", SS)
+    one_founder(A, G, D, real)
     al_, pa_ = [r["allelic_pct"] for r in sdv], [r["paralogous_pct"] for r in sdv]; al_, pa_ = sorted(al_, key=float), sorted(pa_, key=float); al_, pa_ = [al_[0], al_[-1]], [pa_[0], pa_[-1]]
     from decimal import Decimal, ROUND_HALF_UP; h2 = lambda x: str(Decimal(x).quantize(Decimal("0.01"), ROUND_HALF_UP))  # logged with three decimals, rounded half up
     nhap = A.grab("scripts/conversion/sim_scan_array.sbatch", r"; PAIRS=\d+; N=(\d+)$", int); fact("the simulation job uses as many pairs of arms as the logs", A.grab("scripts/conversion/sim_scan_array.sbatch", r"; PAIRS=(\d+); N=\d+$", int) == npair, "scripts/conversion/sim_scan_array.sbatch")
@@ -281,8 +337,8 @@ def run(A):
     lg = D + "all.log"; ntr, nloc = A.grab(lg, r"(\d+) windows, \d+ tracts, \d+ embedded", int), A.grab(lg, r"(\d+) loci, \d+ in one individual", int); nemb = A.grab(lg, r"windows, \d+ tracts, (\d+) embedded", int)
     fact("the scan covers the final windows", ntr == n_win, lg)
     tr = A.tsv(D + "all.tracts.tsv.xz"); fact("all.tracts.tsv holds the embedded tracts", len(tr) == nemb, D + "all.tracts.tsv.xz"); shared = sum(int(r["n_other_individuals"]) > 0 for r in tr)
-    need(P, f"a scan of the alignments in {binw:g} kb bins finds {nemb:,} tracts, at {nloc:,} distinct positions, in which a haplotype is closer to another end than to its own arm, and {shared / len(tr) * 100:.0f}% of them are shared between individuals", lg + " + " + D + "all.tracts.tsv.xz")
-    need(L, f"A scan of all windows in {binw:g} kb bins finds {nemb:,} tracts at {nloc:,} distinct positions in which a haplotype is closer to another end than to its own arm, and {shared / len(tr) * 100:.0f}% of them are shared between individuals", lg + " + " + D + "all.tracts.tsv.xz")
+    need(P, f"a scan of the alignments in {binw:g} kb bins finds {nemb:,} tracts, at {nloc:,} distinct positions, in which a haplotype is closer to another end than to its own arm, and {shared / len(tr) * 100:.0f}% of the tracts are shared between individuals", lg + " + " + D + "all.tracts.tsv.xz")
+    need(L, f"A scan of all windows in {binw:g} kb bins finds {nemb:,} tracts at {nloc:,} distinct positions in which a haplotype is closer to another end than to its own arm, and {shared / len(tr) * 100:.0f}% of the tracts are shared between individuals", lg + " + " + D + "all.tracts.tsv.xz")
     # pairs of recipient and donor arm outside the acrocentric short arms and the pseudoautosomal regions, tracts merged by overlapping distance from the telomere
     pos = {}
     for r in tr: pos.setdefault((r["arm"], r["paralog_arm"]), []).append((r["community"], int(r["d0"]), int(r["d1"])))
@@ -312,6 +368,8 @@ def run(A):
     bs = {k_: [tidx.get((x[5], x[3], int(x[6]), int(x[7]))) for x in (l.split("\t") for l in A.raw(HS + f"sample.bins_{k_}.tsv").splitlines())] for k_ in ("singleton", "shared")}
     fact("the sampled tracts are tracts of the final scan, the one-individual ones without and the shared ones with another individual", all(v is not None for x in bs.values() for v in x) and all(v == 0 for v in bs["singleton"]) and all(v > 0 for v in bs["shared"]), HS + "sample.bins_*.tsv")
     need(P, f"In {bcov} of the {nb_} tracts we sampled, at least {W[MINR]} HiFi reads with mapping quality of at least {MQ} cover the tract and at no position do they disagree with the assembly, and {100 - fl * 100:.1f}% of tracts avoid regions flagged by assembly quality control", HS + "score.txt + " + D + "all.flagger.tsv")
+    need(P, f"({fl * 100:.2f}% of tracts and {float(fa['bins_flagged_frac']) * 100:.2f}% of scored bins overlap a call)", D + "all.flagger.tsv")
+    mf = A.grab("scripts/conversion/read_support_region.py", r'"--min-frac", type=float, default=([\d.]+)', float); need(P, f"disagrees when more than {mf * 100:.0f}% of at least {W[MINR]} read bases differ from the assembly", "scripts/conversion/read_support_region.py")
     need(P, f"inspected HiFi reads at {nb[('bins', 'singleton')][1]} tracts found in one individual and {nb[('bins', 'shared')][1]} shared tracts", HS + "score.txt")
     # site-level scan (null.log, sites.sig.flagger_events.tsv, sites.sig.flagger.tsv)
     nl = D + "null.log"; runs, sig = A.grab(nl, r"runs (\d+), significant \(E_ge", int), A.grab(nl, r"significant \(E_ge <= [\d.]+ in their pair\) (\d+);", int)

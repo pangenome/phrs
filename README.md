@@ -218,6 +218,18 @@ sbatch --parsable --array=1-40%6 -o $R/conv_threshold_check/logs/sim.%a.%A.log s
 sbatch --parsable -o $R/conv_threshold_check/logs/agg.%j.log scripts/agg.sbatch $R/conv_threshold_check /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv
 ```
 
+- One founding copy per arm against repeated exchange: `scripts/conversion/two_way_scan.sbatch` (array of 200) and `scripts/conversion/unique_bins.sbatch` (array of 100) on the cluster, `scripts/conversion/sum_tables.py` sums their tables, and `scripts/conversion/one_founder_tests.py` runs the simulations of `scripts/conversion/one_founder_null.cpp` (about 5 minutes on 16 cores). `scripts/conversion/copy_tree_transfers.py` counts the transfers in the copy trees.
+- Other checks of the scan: `scripts/conversion/conversion_donor_arms.sbatch` (all arms that pass the threshold), `scripts/conversion/plant_final.sbatch` and `scripts/conversion/plant_exact.sbatch` (planted segments, scored by `scripts/conversion/plant_eval.py`).
+- The tables of both are in `data/audit_sources/homogenization/`, with their origin in `MANIFEST.tsv`.
+
+```
+sbatch --parsable --array=1-200 $R/conv_threshold_check/two_way_scan.sbatch
+sbatch --parsable --array=1-100 $R/conv_threshold_check/unique_bins.sbatch
+sbatch --parsable --array=1-200 $R/conv_threshold_check/conversion_donor_arms.sbatch
+g++ -O3 -o one_founder_null scripts/conversion/one_founder_null.cpp
+D=data/audit_sources/homogenization; python3 scripts/conversion/one_founder_tests.py $D/two_way_scan.tsv.xz data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv ./one_founder_null one_founder_
+```
+
 - Input: the window FASTA and PAFs of steps 2 and 3, `$P/pggb_final33/remove33.txt`.
 - Output: `$R/dup_scipy/final/duplicon_monophyly_pangenome.json`, `$R/gcall/final/summary.txt`, `$R/conv_threshold_check/agg/` (its `sites` is a link to `$R/final/conversion/sites`).
 - Sister-clade control on flank copies (124 family-arm combinations): `scripts/cladistics/flank_sister_control.sbatch` (runs `flank_sister_control.py`, output `scripts/cladistics/flank_sister_control.final.tsv`).
