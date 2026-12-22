@@ -11,7 +11,7 @@ Usage: python3 make_source_data_ed2.py [ED2_DIR] [OUT_XLSX]
 import csv, os, sys, datetime, collections, openpyxl
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
-D = sys.argv[1] if len(sys.argv) > 1 else f"{R}/paper_prep/_brainstorming/community_freq754/ed2"
+D = sys.argv[1] if len(sys.argv) > 1 else f"{R}/paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/heatmap"
 OUT = sys.argv[2] if len(sys.argv) > 2 else f"{R}/submission/source_data/Source_Data_ED2.xlsx"
 log = lambda m: print(f"[{datetime.datetime.now().isoformat(timespec='seconds')}] {m}", flush=True)
 CLASSES = ["DUX4_ZGA_TRANSCRIPTION_NUCLEAR_ENVELOPE_CELL_CYCLE", "WASH_ENDOSOMAL_ACTIN_EXOCYST", "DDX11_HELICASE_CHROMOSOME",
@@ -45,7 +45,7 @@ log(f"VERIFY ends: PHR-bearing {nsig} (caption 41), PHR-free {48 - nsig} (captio
 byc = collections.defaultdict(int)
 for o in order:
     byc[o["community"]] += int(cell[("SEPTIN14_SEPTIN_CYTOKINESIS", o["chrom_arm"])]["copy_burden"])
-log(f"VERIFY SEPTIN14 copies by community: {dict(sorted((k, v) for k, v in byc.items() if v))} (text: C3 and C8 six copies each, plus C5, C11, C12)")
+log(f"VERIFY SEPTIN14 copies by community: {dict(sorted((k, v) for k, v in byc.items() if v))} (text: C3 and C8 three copies each, plus C5, C11, C12)")
 for c in ("WBP1L_CXCL12_SIGNALING", "RPL23A_RIBOSOMAL_NUCLEOLAR"):
     cs = sorted({o["community"] for o in order if int(cell[(c, o["chrom_arm"])]["copy_burden"]) > 0})
     log(f"VERIFY {c} communities with copies: {cs} (text: WBP1L C3 and C11; RPL23A five communities)")

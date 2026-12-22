@@ -6,12 +6,12 @@
         "errors": [
           "v6_exact_contributor_checksum"
         ],
-        "final_phr_ledger_rows": 17625,
-        "final_phr_ledger_sha256": "920004c30174345162433f63da8ccc3ffaa86fd78f4562f28426b66eb74b32bd",
+        "final_phr_ledger_rows": 16510,
+        "final_phr_ledger_sha256": "64fc6bee13cc69731100651049dad8b543fff8a35ea78e0f77ed2b81cfe2c7e3",
         "status": "FAIL",
         "v6_copy_edges_sha256": "b6c03aed0066f40575da96dc1aa047088a637a8efd26d2dd84e1460cc2d1b0c0",
         "v6_copy_map_sha256": "b4e5eac770afce707774c7f324cfb9cbd6eb4d59200ef82898e853fc454afffb",
-        "v6_exact_contributors_sha256": "920004c30174345162433f63da8ccc3ffaa86fd78f4562f28426b66eb74b32bd",
+        "v6_exact_contributors_sha256": "64fc6bee13cc69731100651049dad8b543fff8a35ea78e0f77ed2b81cfe2c7e3",
         "v6_hypothesis_catalog_sha256": "9125a02140d9d2226c804095af89708556521b495f3fc9d4d2fd9a76c6725e47",
         "v6_hypothesis_count": 31235
       },
@@ -54,7 +54,7 @@
     },
     {
       "check": "eligible_universe_constant",
-      "evidence": 31966,
+      "evidence": 31893,
       "status": "PASS"
     },
     {
@@ -65,17 +65,17 @@
           "assignment": "midpoint",
           "background_definition": "EXACT_COMPLETE_NONPHR_SET_COMPLEMENT_NO_SAMPLING",
           "functional_source_ids_in_eligible_universe": "20225",
-          "nonphr_ontology_eligible_cn": "31777",
-          "ontology_eligible_cn": "31966",
-          "ontology_eligible_rows": "31966",
+          "nonphr_ontology_eligible_cn": "31720",
+          "ontology_eligible_cn": "31893",
+          "ontology_eligible_rows": "31893",
           "ontology_ineligible_cn": "29346",
-          "partition_sum_cn": "31966",
+          "partition_sum_cn": "31893",
           "phr_nonphr_intersection_cn": "0",
-          "phr_ontology_eligible_cn": "189",
+          "phr_ontology_eligible_cn": "173",
           "phr_ontology_ineligible_cn": "215",
-          "phr_raw_physical_copy_cn": "404",
-          "raw_physical_copy_cn": "61312",
-          "raw_physical_copy_rows": "61312",
+          "phr_raw_physical_copy_cn": "388",
+          "raw_physical_copy_cn": "61239",
+          "raw_physical_copy_rows": "61239",
           "schema_version": "chm13-physical-copy-ontology-v7.0",
           "status": "PASS"
         },
@@ -84,17 +84,17 @@
           "assignment": "overlap",
           "background_definition": "EXACT_COMPLETE_NONPHR_SET_COMPLEMENT_NO_SAMPLING",
           "functional_source_ids_in_eligible_universe": "20225",
-          "nonphr_ontology_eligible_cn": "31771",
-          "ontology_eligible_cn": "31966",
-          "ontology_eligible_rows": "31966",
+          "nonphr_ontology_eligible_cn": "31714",
+          "ontology_eligible_cn": "31893",
+          "ontology_eligible_rows": "31893",
           "ontology_ineligible_cn": "29346",
-          "partition_sum_cn": "31966",
+          "partition_sum_cn": "31893",
           "phr_nonphr_intersection_cn": "0",
-          "phr_ontology_eligible_cn": "195",
+          "phr_ontology_eligible_cn": "179",
           "phr_ontology_ineligible_cn": "219",
-          "phr_raw_physical_copy_cn": "414",
-          "raw_physical_copy_cn": "61312",
-          "raw_physical_copy_rows": "61312",
+          "phr_raw_physical_copy_cn": "398",
+          "raw_physical_copy_cn": "61239",
+          "raw_physical_copy_rows": "61239",
           "schema_version": "chm13-physical-copy-ontology-v7.0",
           "status": "PASS"
         }
@@ -109,7 +109,7 @@
     {
       "check": "exact_contributor_recount_matches_every_a_T",
       "evidence": {
-        "ledger_rows": 17625,
+        "ledger_rows": 16510,
         "term_assignment_rows": 62470
       },
       "status": "PASS"
@@ -244,23 +244,23 @@
       "check": "community_summary_post_inference_only",
       "evidence": {
         "hypothesis_source": "FROZEN_HYPOTHESES.tsv.gz",
-        "summary_rows": 2563
+        "summary_rows": 2326
       },
       "status": "PASS"
     },
     {
       "check": "post_inference_community_sums_match_supported_terms",
       "evidence": {
-        "community_rows": 2563,
-        "supported_term_rows": 421
+        "community_rows": 2326,
+        "supported_term_rows": 378
       },
       "status": "PASS"
     },
     {
       "check": "contributor_ledger_inherited_and_statused",
       "evidence": {
-        "final_phr_ledger_rows": 17625,
-        "rows": 17625
+        "final_phr_ledger_rows": 16510,
+        "rows": 16510
       },
       "final_phr_set_reevaluated": true,
       "status": "PASS"
@@ -269,7 +269,7 @@
   "checks_passed": 18,
   "checks_total": 18,
   "errors": [],
-  "final_phr_bed": "/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/in/chm13.phrs.final.bed",
+  "final_phr_bed": "/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/in_one_copy/chm13.phrs.final.bed",
   "manuscript_interpretation_boundary": "annotation-bearing CHM13 physical-copy burden only; not expression, activity, dosage, retained pseudogene function, or population prevalence",
   "primary_support_rule": "midpoint AND within_collection_BH<=0.05 AND global_Holm<=0.05",
   "schema_version": "chm13-physical-copy-ontology-v7.0",

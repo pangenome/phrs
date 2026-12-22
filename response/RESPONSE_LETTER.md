@@ -573,26 +573,26 @@ New Results section "The first two kilobases inside the telomere carry a copy-va
 
 **Response.**
 The referee's arithmetic is correct and we made all three changes.
-We report the counts on the final PHR set, whose CHM13 PHR on 8p grows from 10 to 30 kb and on 17p from 15 to 45 kb and takes in two more annotated copies (RPL23AP53 on 8p and SCGB1C2 on 17p), so 402, 187 and 209 become 404, 189 and 211.
-Of the 404 gene copies whose midpoints fall in a PHR, 215 carry no Gene Ontology (GO) or Reactome term and cannot enter the test, and over half of these are uncharacterized `LOC` loci.
-The 189 annotated copies derive from only 40 gene families, and eight families contribute 143 of them.
-124 of the 211 enriched terms draw every one of their copies from a single family.
-The 19 SEPTIN14-associated copies behind the 25-fold spermatid development term lie at 10 loci, one subtelomere on each of 10 chromosomes, so they are one family, as the referee says.
+We report the counts on the final PHR set, whose CHM13 PHR on 8p grows from 10 to 30 kb and on 17p from 15 to 45 kb and takes in two more annotated copies (RPL23AP53 on 8p and SCGB1C2 on 17p), and we now count once the genes that the annotation places twice on the same DNA (73 records in the genome, 16 of them in PHRs), so 402, 187 and 209 become 388, 173 and 189.
+Of the 388 gene copies whose midpoints fall in a PHR, 215 carry no Gene Ontology (GO) or Reactome term and cannot enter the test, and over half of these are uncharacterized `LOC` loci.
+The 173 annotated copies derive from only 40 gene families, and eight families contribute 127 of them.
+117 of the 189 enriched terms draw every one of their copies from a single family.
+The 19 SEPTIN14-associated records behind the spermatid development term lie at 10 loci, one subtelomere on each of 10 chromosomes, because the annotation places two records on the same DNA at nine of them.
+Counted once they are 10 copies of one family, as the referee says, and the enrichment is 15-fold.
 
 *Copies collapsed to families.*
 We repeated the test with one unit per gene family, the gene that supplies each copy's annotation, with the same hypergeometric test, Benjamini-Hochberg correction within each collection, Holm correction across the 31,235 tests and thresholds.
-The 189 annotated PHR copies collapse to 40 of 20,225 families, and a family counts for a term if one of its PHR copies carries it (in the background, one of its copies).
-None of the 211 terms survives (smallest within-collection q = 0.25, regulation of binding, 4 of the 40 PHR families), 79 keep a nominal p ≤ 0.05, and spermatid development drops to one family (p = 0.15).
-The result is the same when a PHR family counts a term carried by any of its copies in the genome, and with copies assigned by any overlap 1 of 210 terms survives (regulation of binding, 5 of 44 families, q = 0.020).
-When we instead remove only each term's largest contributing family from the PHR copies, none of the 211 terms stays significant either.
-When we remove that family from the background as well, one term does (GO:0045893, positive regulation of DNA-templated transcription, led by DUX4), and the Methods give both rules.
+The 173 annotated PHR copies collapse to 40 of 20,225 families, and a family counts for a term if one of its PHR copies carries it (in the background, one of its copies).
+None of the 189 terms survives (smallest within-collection q = 0.25, regulation of binding, 4 of the 40 PHR families), 70 keep a nominal p ≤ 0.05, and spermatid development drops to one family (p = 0.15).
+The result is the same when a PHR family counts a term carried by any of its copies in the genome, and with copies assigned by any overlap 1 of 189 terms survives (regulation of binding, 5 of 44 families, q = 0.020).
+When we instead remove only each term's largest contributing family from the PHR copies, one of the 189 terms stays significant (GO:0045893, positive regulation of DNA-templated transcription, led by DUX4), and the same one does when we remove that family from the background as well.
 
 *Matched non-subtelomeric duplications as target.*
 We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5.
-These control duplications carry 404 annotated copies from 146 families and support 288 terms, and only 21 of the 211 PHR terms are among them, 19 of the 21 through SEPTIN14 copies.
-SEPTIN14 copies alone carry the direct term spermatid development in both sets, 19 of the 189 annotated copies in PHRs and 8 of 404 in the control duplications (fold 4.5, within-family q = 0.023, not significant after the global Holm correction).
-The DUX4 terms are not enriched in the control duplications, which hold one DUX4 and three DUXA copies.
-As a check, the 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recover 210 of the 211 PHR terms among their 212.
+These control duplications carry 397 annotated copies from 146 families and support 284 terms, and only 4 of the 189 PHR terms are among them (endosomal transport, recycling endosome membrane, cell division and cytokinesis), each with a different leading family in the two sets.
+SEPTIN14 copies alone carry the direct term spermatid development in both sets, 10 of the 173 annotated copies in PHRs and 4 of 397 in the control duplications (fold 2.5, within-family q = 1).
+The DUX4 terms are not enriched in the control duplications either, which hold one DUX4 and three DUXA copies.
+As a check, the 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recover all 189 PHR terms among their 192.
 
 *The abstract.*
 The abstract now says that the gene copies come mostly from a few amplified gene families and that counting each family once leaves no gene-ontology term significantly enriched, and the Results state in the enrichment paragraph "The analysis therefore describes the abundance of a small number of amplified duplicon families, not a functional repertoire of the compartment".
@@ -1123,13 +1123,13 @@ The referee is right that the result depends on the assembly.
 Across the HPRC haplotypes, gene annotation transferred to each assembly places a median of 25 DUX4/DUX4L copies on 4q (range 2 to 82, 354 haplotypes) and 20 on 10q (range 1 to 77, 351 haplotypes).
 CHM13 carries 34 copies on each of 4q and 10q (33 and 32 inside the PHRs), above both medians.
 The zygotic genome activation terms rest on DUX4 copies alone, so their strength follows the array length of the reference, and an assembly with short arrays would carry the same terms on fewer copies.
-In CHM13, 65 of the 189 annotated PHR copies carry zygotic genome activation.
+In CHM13, 65 of the 173 annotated PHR copies carry zygotic genome activation.
 We now state this dependence in the Results.
 We did not run the enrichment per HPRC assembly, for the reason the referee gives.
 We recomputed the exact test of zygotic genome activation with fewer DUX4 copies in the PHR target and changed nothing else.
-The term stays significant after the global Holm correction down to 6 copies (fold 29.3, Holm 0.003) and fails at 5 (Holm 0.092).
+The term stays significant after the global Holm correction down to 5 copies (fold 28.1, Holm 0.049) and fails at 4 (Holm 1).
 All 274 haplotypes with both 4q and 10q assembled carry at least 15 DUX4 copies at the two ends together (median 46, maximum 122).
-We counted these copies over the 4q and 10q ends, not inside the PHRs. In CHM13, 65 of the 68 copies at these two ends lie inside the PHRs, and if most copies lie inside the PHRs in other haplotypes too, the term stays significant in each of them, with a fold enrichment that follows the array length (68.6 at 15 copies, 169.2 at 45, 218.6 for CHM13's 65 PHR copies).
+We counted these copies over the 4q and 10q ends, not inside the PHRs. In CHM13, 65 of the 68 copies at these two ends lie inside the PHRs, and if most copies lie inside the PHRs in other haplotypes too, the term stays significant in each of them, with a fold enrichment that follows the array length (77.4 at 15 copies, 186.6 at 45, 238.4 for CHM13's 65 PHR copies).
 The other families also vary, and the matched-duplication control shows that the enrichment as a whole describes which families are amplified at chromosome ends (Referee #1, major point 9).
 
 **Changes.**

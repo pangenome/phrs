@@ -2,7 +2,7 @@
 the family-collapsed test, the matched segmental-duplication control, DUX4/DUX4L copies per haplotype, the zygotic-genome-activation
 (ZGA) copy threshold and assembled telomere length per end (Referee #1 minor point 12).
 
-Sources (all of the final set: 38-interval CHM13 PHR BED data/chm13.phrs.final.bed, job 2973591, 18,794 flanks of call w500final33.f773342):
+Sources (all of the final set: 38-interval CHM13 PHR BED data/chm13.phrs.final.bed, job 2997034, 18,794 flanks of call w500final33.f773342):
   O  paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/  MAPPING_COVERAGE.tsv, SUMMARY.json, v7final.log, heatmap/, m9/ (same md5 as scripts/ci/m9_matched_sd_enrichment.*)
   F  scripts/ci/M9_FAMILY_COLLAPSED.{midpoint.tsv,summary.json}, m9_family_collapsed.log (family-collapsed test)
   Z  scripts/ci/zga_dux4_copy_threshold.final.txt and .py (ZGA test with fewer DUX4 copies)
@@ -14,14 +14,13 @@ import openpyxl
 O = "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/"; X = "data/audit_sources/enrichment/"; C = "scripts/ci/"
 V7 = "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v7/"; V6 = "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_v6/"; TR = "paper_prep/_brainstorming/chm13_copy_enrichment/TERM_REPORT.md"
 SDP = "paper_prep/_brainstorming/matched_sd_control/final33/chm13_msd_cen_c0.25.pairs.tsv"; DUX = "scripts/cladistics/dux4_copies_per_window.tsv"; XT = "scripts/cladistics/compare_d4z4_xiao2026.txt"
-zero = lambda n: "none" if n == 0 else n  # "leaves none of the 211 significant" is accepted only while the count is zero
 ordinal = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 long_date = lambda s: (lambda d: f"{d.day} {d.strftime('%B')} {d.year}")(datetime.date.fromisoformat(s))
 
 
 def run(A):
-    zt = (A.ROOT / "scripts/ci/zga_dux4_copy_threshold.py").read_text(); z = re.search(r"N0, K0, A0, C, H = (\d+), K_IN, (\d+), (\d+), (\d+)", zt)
-    A.need("enrichment", A.PAPER, f"with a smaller number of DUX4 copies in the PHR target in place of the {z[2]} of CHM13", "scripts/ci/zga_dux4_copy_threshold.py"); A.need("enrichment", A.PAPER, f"applied the global Holm correction over the {int(z[4]):,} tests", "scripts/ci/zga_dux4_copy_threshold.py")
+    zt = (A.ROOT / "scripts/ci/zga_dux4_copy_threshold.py").read_text(); z = re.search(r"N0, K0, A0, C, H = N_IN, K_IN, (\d+), (\d+), (\d+)", zt)
+    A.need("enrichment", A.PAPER, f"with a smaller number of DUX4 copies in the PHR target in place of the {z[1]} of CHM13", "scripts/ci/zga_dux4_copy_threshold.py"); A.need("enrichment", A.PAPER, f"applied the global Holm correction over the {int(z[3]):,} tests", "scripts/ci/zga_dux4_copy_threshold.py")
     A.fact("enrichment", "the comparison script with the read counts pairs values as the Methods say", "sorted order" in (A.ROOT / "scripts/cladistics/compare_d4z4_xiao2026.py").read_text() and "closest unused value" in (A.ROOT / "scripts/cladistics/compare_d4z4_xiao2026.py").read_text(), "scripts/cladistics/compare_d4z4_xiao2026.py")
     P, L, G, need, fact = A.PAPER, A.LETTER, "enrichment", A.need, A.fact
     # ---- counts of the V7 run on the final PHR set ------------------------------------------------------------------------------------------------------------------------
@@ -44,7 +43,14 @@ def run(A):
         for l in fh:
             f = l.split("\t")
             if len(f) > 8 and f[2] == "gene": a = dict(kv.split("=", 1) for kv in f[8].split(";") if "=" in kv); genes.append((f"CHM13v2.0|{f[0]}:{f[3]}-{f[4]}|{f[6]}|{a['ID']}", f[0], (int(f[3]) - 1 + int(f[4])) // 2, a.get("gene_name", a.get("gene", ""))))
-    A.log(f"{GFF}: {len(genes)} gene records")
+    lv = O + "v7final.log"; n_raw = len(genes); span = lambda c: (lambda ch, x: (ch, int(x.split("-")[0]) - 1, int(x.split("-")[1])))(*c.split("|")[1].split(":"))
+    drop = {a: (b, c) for a, b, c in re.findall(r"  dropped (\S+) kept (\S+) source (\S+)", A.raw(lv))}; half = lambda a, b: a[0] == b[0] and 2 * (min(a[2], b[2]) - max(a[1], b[1])) >= min(a[2] - a[1], b[2] - b[1])
+    A.log(f"{GFF}: {n_raw} gene records, {len(drop)} dropped as second records of one gene on the same DNA")
+    fact(G, "one copy per stretch of DNA: every dropped record is in the annotation, is not a kept one and overlaps the kept one by at least half of the shorter", set(drop) <= {g[0] for g in genes} and not set(drop) & {k for k, _ in drop.values()} and all(half(span(a), span(b)) for a, (b, _) in drop.items()), lv)
+    genes = [g for g in genes if g[0] not in drop]; dphr = [a for a in drop if any(s <= (span(a)[1] + span(a)[2]) // 2 < e for s, e, _ in iv.get(span(a)[0], []))]
+    ex = next(a for a in drop if a.endswith("|SEPTIN14P11")); need(G, P, f"for example SEPTIN14P11 and SEPTIN14P22 on opposite strands of {span(ex)[0]}:{span(ex)[1] + 1:,}-{span(ex)[2]:,}", lv)
+    fact(G, "the example pair has the same coordinates and opposite strands", drop[ex][0].split("|")[1] == ex.split("|")[1] and drop[ex][0].split("|")[2] != ex.split("|")[2] and "SEPTIN14P22" in drop[ex][0], lv)
+    need(G, P, f"overlap by at least half of the shorter one, which leaves {n_raw - len(drop):,} copies", lv)
     mid = [g for g in genes if any(s <= g[2] < e for s, e, _ in iv.get(g[1], []))]
     led = list(csv.DictReader(io.StringIO(A.raw(xs)), delimiter="\t")); own = {r["copy_id"]: r for r in led if r["v7_midpoint_partition"] == "PHR"}
     fact(G, "annotation recount: gene records and copies with a midpoint in the final BED equal MAPPING_COVERAGE, and the ledger copies are among them", (len(genes), len(mid), len(own)) == (n_gene, n_phr, n_elig) and set(own) <= {g[0] for g in mid}, xs)
@@ -71,10 +77,13 @@ def run(A):
             for s in "AB":
                 k = (r["chr" + s], int(r["start" + s]), int(r["end" + s]))
                 if k not in loci: loci[k] = r["class" + s]; cls[r["class" + s]] += 1
+    shr = [r for r in cmp if r["PHR_supported"] == r["SD_CTRL_supported"] == "1"]; shn = A.grab(P, r"PHR\s+terms\s+are\s+among\s+them\s+\(([^)]+)\)"); shn = " ".join(shn.split())
+    fact(G, "the terms shared with the control duplications are the ones named in the text, none with the same leading family, and they are as many as the summary says", {r["term_name"] for r in shr} == set(re.split(r", | and ", shn)) and len(shr) == sd["shared"] and sd["shared_same_largest_family"] == 0 and all(r["PHR_largest_family"] != r["SD_CTRL_largest_family"] for r in shr), csrc)
+    fact(G, "the one term that survives the removal of its largest family is the same under both rules", [r["term_id"] for r in cmp if r["PHR_survive_leaveout_m9"] == "1"] == [r["term_id"] for r in sym] and len(sym) == ph["leaveout_m9_survive"] == ph["leaveout_sym_survive"] == 1, csrc)
     sd_mb = sum(e - s for _, s, e in loci) / 1e6; n_sdphr = len({(r["chr" + s], r["start" + s], r["end" + s]) for r in A.tsv(SDP) if r["set"] == "PHR" for s in "AB"}); lg = O + "m9/m9sd.log"
     fact(G, "control loci: intervals, bases and classes of the pairs table equal the target logged by the M9 run, and so do the PHR-overlapping loci", (A.grab(lg, r"target SD_CTRL: (\d+) intervals", int), A.grab(lg, r"target SD_CTRL: \d+ intervals, (\d+) bp", int), A.grab(lg, r"target SD_PHR: (\d+) intervals", int)) == (len(loci), sum(e - s for _, s, e in loci), n_sdphr), lg)
     fact(G, "the spermatid copies in the control duplications are all SEPTIN14 copies and the global Holm P is above the threshold", spe["SD_CTRL_largest_family"] == "SEPTIN14" and spe["SD_CTRL_a"] == spe["SD_CTRL_largest_family_copies"] and float(spe["SD_CTRL_holm"]) > alpha, csrc)
-    fact(G, "no DUX4-dominated PHR term is supported in the control duplications", all(r["SD_CTRL_supported"] == "0" for r in cmp if r["PHR_supported"] == "1" and r["PHR_largest_family"] == "DUX4"), csrc)
+    fact(G, "no DUX4-dominated PHR term and no spermatid term is supported in the control duplications", all(r["SD_CTRL_supported"] == "0" for r in cmp if r["PHR_supported"] == "1" and r["PHR_largest_family"] == "DUX4") and spe["SD_CTRL_supported"] == "0", csrc)
     cop = lambda fam: {int(r["SD_CTRL_largest_family_copies"]) for r in cmp if r["SD_CTRL_largest_family"] == fam}; fact(G, "control duplications: one copy count for DUX4 and one for DUXA, as largest family of a term", len(cop("DUX4")) == len(cop("DUXA")) == 1, csrc); d4c, dac = cop("DUX4").pop(), cop("DUXA").pop()
     # ---- the terms of the PHR run ------------------------------------------------------------------------------------------------------------------------------------
     spf, spa = round(float(spe["PHR_fold"])), int(spe["PHR_a"]); sept = [r for r in led if r["term_id"] == "GO:0007286" and r["relation"] == "direct" and r["v7_midpoint_count_cell"] == "a_T"]
@@ -85,6 +94,7 @@ def run(A):
         for s, e in sorted(v):
             nloc += s >= end; end = max(end, e)
     fact(G, "the spermatid copies are the SEPTIN14 copies of the table, one row per copy", len(sept) == spa == len({r["copy_id"] for r in sept}) and {r["functional_source_symbol"] for r in sept} == {"SEPTIN14"}, xs)
+    spg = by("GO:0007283", "ancestor"); fact(G, "spermatogenesis is enriched through the same SEPTIN14 copies, and each of them lies on its own chromosome", spg["term_name"] == "spermatogenesis" and spg["PHR_supported"] == "1" and spg["PHR_a"] == spe["PHR_a"] and spg["PHR_largest_family"] == "SEPTIN14" and spg["PHR_n_families"] == "1" and spa == nloc == len(ivs), csrc)
     dux = [r for r in own.values() if r["functional_source_symbol"] == "DUX4"]; dux_chr = collections.Counter(r["seqid"] for r in dux)
     fact(G, "all ZGA copies of the PHRs are DUX4 copies", int(zga["PHR_a"]) == len(dux) and zga["PHR_largest_family"] == "DUX4" and zga["PHR_largest_family_copies"] == zga["PHR_a"], csrc)
     # community of the SEPTIN14 copies (754-seed partition, arm of the PHR that holds the copy midpoint)
@@ -104,7 +114,7 @@ def run(A):
     z = A.raw(C + "zga_dux4_copy_threshold.final.txt"); zs = C + "zga_dux4_copy_threshold.final.txt"; zl = lambda d, c: re.search(rf"^D {d}\tfold ([\d.]+)\tp \S+\tHolm ([\d.e+-]+)$", z, re.M).group(c)
     Ds = [int(x) for x in A.grab(C + "zga_dux4_copy_threshold.py", r"for a in \(([\d, ]+)\)").split(",")]; thr = A.grab(zs, r"smallest D with global Holm <= 0.05: (\d+)", int)
     fact(G, "ZGA log: the haplotype counts recomputed from the table and the final flanks equal its last line", re.search(r"haplotypes with both 4q and 10q flanks (\d+) of (\d+); 4q \+ 10q DUX4 copies median ([\d.]+), min (\d+), max (\d+); below \d+: (\d+)", z).groups() == (str(len(both)), str(len(hap)), f"{st.median(both):.1f}", str(min(both)), str(max(both)), "0"), zs)
-    fact(G, "ZGA log: D = number of DUX4 PHR copies and K = number of PHR copies of the run, and the fold of the table agrees", (A.grab(zs, r"check: CHM13 \(D = (\d+), K = \d+\)", int), A.grab(zs, r"check: CHM13 \(D = \d+, K = (\d+)\)", int)) == (len(dux), n_elig) and float(zl(len(dux), 1)) == round(float(zga["PHR_fold"]), 1), zs)
+    fact(G, "ZGA log: D = number of DUX4 PHR copies, K = number of PHR copies and N = number of copies of the run, and the fold of the table agrees", tuple(map(int, re.search(r"check: CHM13 \(D = (\d+), K = (\d+), N = (\d+)\)", z).groups())) == (len(dux), n_elig, n_univ) and float(zl(len(dux), 1)) == round(float(zga["PHR_fold"]), 1), zs)
     fact(G, "ZGA: the Holm P is above the threshold one copy below it and at or below it at the threshold, and every haplotype carries at least the threshold", float(zl(thr - 1, 2)) > alpha >= float(zl(thr, 2)) and min(both) >= thr, zs)
     dmed, dmin = max(d for d in Ds if d <= st.median(both)), min(both)
     # ---- Xiao et al.: the pairing of compare_d4z4_xiao2026.py, on the final flanks -------------------------------------------------------------------------------------------
@@ -125,9 +135,10 @@ def run(A):
     # ---- the final PHR set against the frozen release (letter, major point 9) -------------------------------------------------------------------------------------------------
     old = {(f[0], int(f[1])): int(f[2]) - int(f[1]) for f in (l.split("\t") for l in A.raw(X + "chm13.phrs.v7_37intervals.bed").splitlines())}
     new = {(f[0], int(f[1])): int(f[2]) - int(f[1]) for f in (l.split("\t") for l in A.raw("data/chm13.phrs.final.bed").splitlines())}
-    kb = lambda d, c: next(v for (ch, s), v in d.items() if ch == c and s < 1e7) // 1000; lv = O + "v7final.log"
+    kb = lambda d, c: next(v for (ch, s), v in d.items() if ch == c and s < 1e7) // 1000
     c0, c1, e0, e1, pgain = map(int, re.search(r"midpoint: PHR copies all (\d+) -> (\d+), eligible (\d+) -> (\d+); gained (\d+) ", A.raw(lv)).groups()); s0 = A.grab(V7 + "FINAL_V7_REPORT.md", r"supports \*\*(\d+) exact midpoint term rows", int)
-    fact(G, "the final run's copy counts are the MAPPING_COVERAGE counts, and the frozen release supported fewer terms", (c1, e1) == (n_phr, n_elig) and s0 < nsup, lv)
+    c0, e0 = c0 + len(dphr), e0 + len(dphr)  # the reviewed manuscript counted these records too
+    fact(G, "the final run's copy counts are the MAPPING_COVERAGE counts, and every PHR term is recovered by the duplications that overlap PHRs", (c1, e1) == (n_phr, n_elig) and sdp["shared"] == sd["PHR_supported"], lv)
     gained = {A.grab(lv, rf"midpoint gained CHM13v2.0\|{c}:[^|]*\|[+-]\|(\w+) eligible", str): int(c[3:]) for c in ("chr8", "chr17")}
     fact(G, "the frozen and the final PHR BED differ on 8p and 17p by a longer interval, and 8p and 17p are the arms of the two gained copies", all(new[k] > old[k] for k in old if k[0] in ("chr8", "chr17") and k[1] < 1e7) and pgain == len(gained), X + "chm13.phrs.v7_37intervals.bed")
     # ---- assembled telomere length per end (minor point 12) ----------------------------------------------------------------------------------------------------------------
@@ -144,22 +155,22 @@ def run(A):
     need(G, P, f"Of the {n_phr} gene copies whose midpoints fall in a PHR, {n_inel} carry no GO or Reactome term and cannot enter the test at all, over half of them uncharacterized \\textttLOC loci", s9)
     need(G, P, f"The result therefore rests on the {n_elig} annotated copies", srcc)
     need(G, P, f"Those {n_elig} copies derive from only {len(fams)} gene families, and the {A.WORD[len(eight)]} that are the largest contributor to at least one enriched term ({names}) contribute {n8}", xs + " + " + m9src)
-    need(G, P, f"{ph['single_family_terms']} of the {nsup} significantly enriched terms draw every one of their copies from a single family, and removing each term's largest contributing family from the PHR copies leaves {zero(ph['leaveout_m9_survive'])} of the {nsup} significant (removing it from the genome background as well leaves {A.WORD[len(sym)]}, {sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']})", m9src)
-    need(G, P, f"Counting each family once ({fm['K_target_families']} families with a PHR copy among the {fm['N_families']:,} annotated families, a family counted for a term if one of its PHR copies carries it) also leaves {zero(fm['supported'])} of the {fm['copy_supported']} significant (smallest within-collection q={float(fq['target_copies_bh_q']):.2f})", fsrc)
+    need(G, P, f"{ph['single_family_terms']} of the {nsup} significantly enriched terms draw every one of their copies from a single family, and removing each term's largest contributing family from the PHR copies leaves {A.WORD[ph['leaveout_m9_survive']]} of the {nsup} significant ({sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']}), whether or not we also remove it from the genome background", m9src)
+    need(G, P, f"Counting each family once ({fm['K_target_families']} families with a PHR copy among the {fm['N_families']:,} annotated families, a family counted for a term if one of its PHR copies carries it) leaves none of the {fm['copy_supported']} significant (smallest within-collection q={float(fq['target_copies_bh_q']):.2f})", fsrc)
     need(G, P, f"we repeated the test with {len(loci)} segmental duplications away from chromosome ends, matched to the PHR duplications on identity, length and copy number, as the target", SDP)
-    need(G, P, f"These control duplications carry {ct['K']} annotated copies and support {ct['supported']} terms, and only {sd['shared']} of the {sd['PHR_supported']} PHR terms are among them, {sd['shared_by_PHR_dominant_family']['SEPTIN14']} of the {sd['shared']} through SEPTIN14 copies", m9src)
+    need(G, P, f"These control duplications carry {ct['K']} annotated copies and support {ct['supported']} terms, and only {sd['shared']} of the {sd['PHR_supported']} PHR terms are among them ({shn}), each with a different leading family in the two sets", m9src)
     need(G, P, f"CHM13 carries {chm['chr4_qarm']} copies on each of 4q and 10q ({dux_chr['chr4']} and {dux_chr['chr10']} inside the PHRs", DUX + " + " + xs)
     need(G, P, f"above the haplotype medians of {st.median(arm4):.0f} and {st.median(arm10):.0f}, and an assembly with short arrays would carry the same terms on fewer copies", DUX)
     need(G, P, f"stays significant after the global Holm correction down to {thr} copies, and every one of the {len(both)} haplotypes with both ends assembled carries at least {dmin} at 4q and 10q together (median {st.median(both):.0f})", zs)
     need(G, P, f"A recurrent WASH/DDX11 module spans {A.WORD[len(wash)]} communities ({', '.join(wash[:-1])} and {wash[-1]})", xs + " + data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv + data/chm13.phrs.final.bed")
-    need(G, P, f"The direct GO term spermatid development is enriched {spf}-fold relative to the rest of the genome and is carried by {spa} SEPTIN14-associated PHR copies from a single family, at {nloc} loci on the subtelomeres of {len(ivs)} chromosomes", csrc + " + " + xs)
-    need(G, P, f"SEPTIN14 copies alone carry the direct term spermatid development in both sets, {spe['PHR_a']} of the {spe['PHR_K']} annotated copies in PHRs and {spe['SD_CTRL_a']} of {spe['SD_CTRL_K']} in the control duplications (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q={float(spe['SD_CTRL_bh_q']):.3f}, not significant after the global Holm correction)", csrc)
+    need(G, P, f"The direct GO term spermatid development is enriched {spf}-fold relative to the rest of the genome and is carried by {spa} SEPTIN14-associated PHR copies from a single family, one on each of {len(ivs)} chromosomes, and the broader term spermatogenesis is enriched through the same copies", csrc + " + " + xs)
+    need(G, P, f"SEPTIN14 copies alone carry the direct term spermatid development in both sets, {spe['PHR_a']} of the {spe['PHR_K']} annotated copies in PHRs and {spe['SD_CTRL_a']} of {spe['SD_CTRL_K']} in the control duplications (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q={float(spe['SD_CTRL_bh_q']):.3g})", csrc)
     fact(G, "SEPTIN14 is the only family behind the direct term spermatid development in the PHRs and in the control duplications", all(spe[f"{x}_largest_family"] == "SEPTIN14" and spe[f"{x}_n_families"] == "1" and spe[f"{x}_largest_family_copies"] == spe[f"{x}_a"] for x in ("PHR", "SD_CTRL")), csrc)
     bt = collections.Counter(); bp = collections.Counter(); kind = lambda b: "pseudogene" if "pseudogene" in b else "protein" if b == "protein_coding" else "noncoding" if b in ("lncRNA", "miRNA", "misc_RNA", "ncRNA", "snRNA", "snoRNA", "tRNA", "rRNA") else "other"
     with gzip.open(A.ROOT / GFF, "rt") as fh:
         for l in fh:
             f = l.split("\t", 8)
-            if len(f) == 9 and f[2] == "gene":
+            if len(f) == 9 and f[2] == "gene" and f"CHM13v2.0|{f[0]}:{f[3]}-{f[4]}|{f[6]}|" + re.search(r"(?:^|;)ID=([^;\n]+)", f[8])[1] not in drop:
                 k = kind(re.search(r"gene_biotype=([^;\n]+)", f[8])[1]); bt[k] += 1; bp[k] += any(a < int(f[4]) and int(f[3]) - 1 < b for a, b, _ in iv.get(f[0], []))
     ngp, nga = sum(bp.values()), sum(bt.values()); fact(G, "the genes in PHRs are pseudogenes, non-coding RNAs or protein-coding genes only", bp["other"] == 0, GFF); p0 = lambda x, n: f"{100 * x / n:.0f}%"
     need(G, P, f"of the {ngp} annotated genes that overlap the CHM13 PHRs, {bp['pseudogene']} ({p0(bp['pseudogene'], ngp)}) are pseudogenes, {bp['noncoding']} ({p0(bp['noncoding'], ngp)}) non-coding RNAs and {bp['protein']} ({p0(bp['protein'], ngp)}) protein-coding, against {p0(bt['pseudogene'], nga)} pseudogenes and {p0(bt['protein'], nga)} protein-coding among all {nga:,} genes", GFF)
@@ -169,7 +180,7 @@ def run(A):
     ig = lambda rx: A.grab(V6 + "INPUT_MANIFEST.tsv", rx); rl = A.grab(TR, r"Reactome version \d+ \((\d{4}-\d\d-\d\d);")
     g2go, gob, rel, gi = long_date(ig(r"ncbi_gene2go_human_(\d{4}-\d\d-\d\d)")), long_date(ig(r"go-basic_(\d{4}-\d\d-\d\d)")), ig(r"reactome_v(\d+)_ncbi"), long_date(ig(r"gene_info_(\d{4}-\d\d-\d\d)"))
     hm = O + "heatmap/functional_component_arm_matrix.tsv"; hr = A.tsv(hm); arms = {(r["chrom_arm"], r["community"]) for r in hr}; comm = {c for a, c in arms if c != "NO_SIGNAL_ARM"}; harm = len({a for a, c in arms if c != "NO_SIGNAL_ARM"})
-    need(G, P, f"v5.2 annotation ({n_gene:,} gene records)", srcc)
+    need(G, P, f"v5.2 annotation ({n_raw:,} gene records)", GFF)
     A.exempt(P, "so a gene present at 20 positions counted as 20 copies rather than one collapsed family entry", A.EXEMPT[4])
     need(G, P, f"{n_phr} gene copies have midpoints inside PHRs, and {n_elig} of them carry at least one usable term, the remaining {n_inel} having no GO or Reactome assignment ({loc_pct}% of those are uncharacterized \\textttLOC loci)", s9)
     need(G, P, f"K = {n_elig} was tested across {hyp:,} term-by-set combinations, with the copy-number-aware background described above, and {nsup} terms passed", srcc)
@@ -192,7 +203,7 @@ def run(A):
     need(G, P, f"back to the {len(comm)} arm communities and grouped related terms into the {A.WORD[len({r['class_id'] for r in hr})]} functional classes shown in Extended Data", hm)
     need(G, P, f"on a different target: {len(loci)} CHM13 segmental-duplication loci away from chromosome ends ({cls['interstitial']} interstitial, {cls['peri']} pericentromeric, {sd_mb:.1f} Mb)", SDP)
     need(G, P, f"giving K={ct['K']} copies from {ct['target_families']} families", m9src)
-    need(G, P, f"the {n_sdphr} segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered {sdp['shared']} of the {sd['PHR_supported']} PHR terms among their {pv['supported']}", m9src)
+    need(G, P, f"the {n_sdphr} segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered all {sdp['shared']} PHR terms among their {pv['supported']}", m9src)
     need(G, P, f"The {harm} PHR-bearing arms are grouped by arm-level PHR community C1-C{len(comm)}", hm)
     # ---- paper: DUX4 copies per haplotype (Results, community structure, and Extended Data legend: same source as the letter) -----------------------------------------------
     dx = lambda m: f"places a median of {st.median(arm4):.0f} DUX4/DUX4L copies{m} on 4q (range {min(arm4)} to {max(arm4)}, {len(arm4)} haplotypes) and {st.median(arm10):.0f} on 10q (range {min(arm10)} to {max(arm10)}, {len(arm10)} haplotypes)"
@@ -202,10 +213,10 @@ def run(A):
     need(G, P, f"For {n_arr} of these arrays, in {A.WORD[n_ind]} individuals whose complete arrays were also counted on spanning nanopore reads, the two counts agree within one unit in {n_in1}", XT)
     # ---- letter: major point 9 ---------------------------------------------------------------------------------------------------------------------------------------------
     gn = " and ".join(f"{n} on {a}p" for n, a in gained.items())
-    need(G, L, f"whose CHM13 PHR on 8p grows from {kb(old, 'chr8')} to {kb(new, 'chr8')} kb and on 17p from {kb(old, 'chr17')} to {kb(new, 'chr17')} kb and takes in {A.WORD[pgain]} more annotated copies ({gn}), so {c0}, {e0} and {s0} become {n_phr}, {n_elig} and {nsup}", O + "v7final.log + " + X + "chm13.phrs.v7_37intervals.bed + data/chm13.phrs.final.bed + " + V7 + "FINAL_V7_REPORT.md")
+    need(G, L, f"whose CHM13 PHR on 8p grows from {kb(old, 'chr8')} to {kb(new, 'chr8')} kb and on 17p from {kb(old, 'chr17')} to {kb(new, 'chr17')} kb and takes in {A.WORD[pgain]} more annotated copies ({gn}), and we now count once the genes that the annotation places twice on the same DNA ({len(drop)} records in the genome, {len(dphr)} of them in PHRs), so {c0}, {e0} and {s0} become {n_phr}, {n_elig} and {nsup}", O + "v7final.log + " + X + "chm13.phrs.v7_37intervals.bed + data/chm13.phrs.final.bed + " + V7 + "FINAL_V7_REPORT.md")
     need(G, L, f"Of the {n_phr} gene copies whose midpoints fall in a PHR, {n_inel} carry no Gene Ontology (GO) or Reactome term and cannot enter the test, and over half of these are uncharacterized `LOC` loci", s9)
     need(G, L, f"The {n_elig} annotated copies derive from only {len(fams)} gene families, and {A.WORD[len(eight)]} families contribute {n8} of them. {ph['single_family_terms']} of the {nsup} enriched terms draw every one of their copies from a single family", xs + " + " + m9src)
-    need(G, L, f"The {spa} SEPTIN14-associated copies behind the {spf}-fold spermatid development term lie at {nloc} loci, one subtelomere on each of {len(ivs)} chromosomes", csrc + " + " + xs)
+    sdrop = [a for a in dphr if drop[a][1] == "SEPTIN14"]; need(G, L, f"The {spa + len(sdrop)} SEPTIN14-associated records behind the spermatid development term lie at {nloc} loci, one subtelomere on each of {len(ivs)} chromosomes, because the annotation places two records on the same DNA at {A.WORD[len(sdrop)]} of them. Counted once they are {spa} copies of one family, as the referee says, and the enrichment is {spf}-fold", csrc + " + " + lv)
     need(G, L, f"Holm correction across the {hyp:,} tests and thresholds", C + "m9_family_collapsed.log")
     need(G, L, f"The {n_elig} annotated PHR copies collapse to {fm['K_target_families']} of {fm['N_families']:,} families", fsj)
     need(G, L, f"None of the {nsup} terms survives (smallest within-collection q = {float(fq['target_copies_bh_q']):.2f}, {fq['term_name']}, {fq['target_copies_a']} of the {fq['target_copies_K']} PHR families), {fm['nominal_p05_among_copy_supported']} keep a nominal p ≤ {alpha}, and spermatid development drops to {A.WORD[int(spf_row['target_copies_a'])]} family (p = {float(spf_row['target_copies_p']):.2f})", fsrc)
@@ -213,14 +224,13 @@ def run(A):
     fact(G, "the overlap rule: its term has the family counts of fo, and the any-copy rule supports no term", int(ok) == fo["K_target_families"] and fa["supported"] == 0, fsj)
     need(G, L, f"with copies assigned by any overlap {fo['supported']} of {fo['copy_supported']} terms survives ({fq['term_name']}, {oa} of {fo['K_target_families']} families, q = {oq:.3f})", fsj)
     fact(G, "the terms that stay significant under the symmetric leave-out are as many as the summary says", len(sym) == ph["leaveout_sym_survive"], csrc)
-    need(G, P, f"keep the genome background unchanged, {zero(ph['leaveout_m9_survive'])} of the {nsup} terms stays significant. When we remove that family from the background as well, {A.WORD[len(sym)]} term does ({sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']})", m9src)
-    need(G, L, f"When we instead remove only each term's largest contributing family from the PHR copies, {zero(ph['leaveout_m9_survive'])} of the {nsup} terms stays significant either.", m9src)
-    need(G, L, f"When we remove that family from the background as well, {A.WORD[len(sym)]} term does ({sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']}), and the Methods give both rules.", m9src)
+    need(G, P, f"When we remove each term's largest contributing family from the PHR copies, {A.WORD[len(sym)]} of the {nsup} terms stays significant ({sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']}), both when we keep the genome background unchanged and when we remove that family from the background as well", m9src)
+    need(G, L, f"When we instead remove only each term's largest contributing family from the PHR copies, {A.WORD[len(sym)]} of the {nsup} terms stays significant ({sym[0]['term_id']}, {sym[0]['term_name']}, led by {sym[0]['PHR_largest_family']}), and the same one does when we remove that family from the background as well.", m9src)
     need(G, L, f"on {len(loci)} CHM13 segmental-duplication loci away from chromosome ends ({cls['interstitial']} interstitial, {cls['peri']} pericentromeric, {sd_mb:.1f} Mb)", SDP)
-    need(G, L, f"These control duplications carry {ct['K']} annotated copies from {ct['target_families']} families and support {ct['supported']} terms, and only {sd['shared']} of the {sd['PHR_supported']} PHR terms are among them, {sd['shared_by_PHR_dominant_family']['SEPTIN14']} of the {sd['shared']} through SEPTIN14 copies", m9src)
-    need(G, L, f"SEPTIN14 copies alone carry the direct term spermatid development in both sets, {spe['PHR_a']} of the {spe['PHR_K']} annotated copies in PHRs and {spe['SD_CTRL_a']} of {spe['SD_CTRL_K']} in the control duplications (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q = {float(spe['SD_CTRL_bh_q']):.3f}, not significant after the global Holm correction)", csrc)
+    need(G, L, f"These control duplications carry {ct['K']} annotated copies from {ct['target_families']} families and support {ct['supported']} terms, and only {sd['shared']} of the {sd['PHR_supported']} PHR terms are among them ({shn}), each with a different leading family in the two sets", m9src)
+    need(G, L, f"SEPTIN14 copies alone carry the direct term spermatid development in both sets, {spe['PHR_a']} of the {spe['PHR_K']} annotated copies in PHRs and {spe['SD_CTRL_a']} of {spe['SD_CTRL_K']} in the control duplications (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q = {float(spe['SD_CTRL_bh_q']):.3g})", csrc)
     need(G, L, f"which hold {A.WORD[d4c]} DUX4 and {A.WORD[dac]} DUXA copies", csrc)
-    need(G, L, f"the {n_sdphr} segmental-duplication loci that overlap PHRs, run as a target in the same way, recover {sdp['shared']} of the {sd['PHR_supported']} PHR terms among their {pv['supported']}", m9src)
+    need(G, L, f"the {n_sdphr} segmental-duplication loci that overlap PHRs, run as a target in the same way, recover all {sdp['shared']} PHR terms among their {pv['supported']}", m9src)
     # ---- letter: major point 10 (numbers quoted from the cited publications) ---------------------------------------------------------------------------------------------------------
     for t in ("subterminal caps of a 32-bp satellite interspersed with hyperexpanded segmental duplications sit at 42 and 80 of 96 chromosome tips", "remain associated after the bouquet stage in 32% of pachytene cells", "reached most terminal knobs within 0.165 million years", "Across 117 vertebrate genomes"):
         A.exempt(L, t, A.EXEMPT[5])
@@ -243,11 +253,11 @@ def run(A):
     # ---- letter: Referee 5, L152-154 ---------------------------------------------------------------------------------------------------------------------------------------
     need(G, L, f"CHM13 carries {chm['chr4_qarm']} copies on each of 4q and 10q ({dux_chr['chr4']} and {dux_chr['chr10']} inside the PHRs), above both medians", DUX + " + " + xs)
     need(G, L, f"In CHM13, {zga['PHR_a']} of the {zga['PHR_K']} annotated PHR copies carry zygotic genome activation", csrc)
-    need(G, L, f"The term stays significant after the global Holm correction down to {thr} copies (fold {zl(thr, 1)}, Holm {float(zl(thr, 2)):.3f}) and fails at {thr - 1} (Holm {float(zl(thr - 1, 2)):.3f})", zs)
+    need(G, L, f"The term stays significant after the global Holm correction down to {thr} copies (fold {zl(thr, 1)}, Holm {float(zl(thr, 2)):.3f}) and fails at {thr - 1} (Holm {float(zl(thr - 1, 2)):.3g})", zs)
     need(G, L, f"All {len(both)} haplotypes with both 4q and 10q assembled carry at least {dmin} DUX4 copies at the two ends together (median {st.median(both):.0f}, maximum {max(both)})", zs)
     need(G, L, f"In CHM13, {dux_chr['chr4'] + dux_chr['chr10']} of the {int(chm['chr4_qarm']) + int(chm['chr10_qarm'])} copies at these two ends lie inside the PHRs", DUX + " + " + xs)
     rows = list(openpyxl.load_workbook(io.BytesIO((A.ROOT / "submission/source_data/Source_Data_ED2.xlsx").read_bytes()), read_only=True)["ED2"].iter_rows(values_only=True))
     srow = [r for r in rows if r[0] == "SEPTIN14_SEPTIN_CYTOKINESIS"]; ends = rows[0][3:]; nrow = sum(v for v in srow[0][3:] if isinstance(v, (int, float)))
-    fact(G, "the SEPTIN14 row of ED2 has one copy more than the SEPTIN14-term copies, at 20q", len(srow) == 1 and nrow == spa + 1 and srow[0][3 + list(ends).index("20q")] == 2, "submission/source_data/Source_Data_ED2.xlsx + " + csrc)
-    need(G, P, f"so the row holds {nrow} copies and the Results count the {spa} copies that carry these terms", "submission/source_data/Source_Data_ED2.xlsx + " + csrc)
+    fact(G, "the SEPTIN14 row of ED2 holds the SEPTIN14-term copies, one per end", len(srow) == 1 and nrow == spa and max(v for v in srow[0][3:] if isinstance(v, (int, float))) == 1 and len(ends) == 48, "submission/source_data/Source_Data_ED2.xlsx + " + csrc)
+    top3 = [k for k, _ in sorted(((k, v) for k, v in top.items()), key=lambda kv: -kv[1])[:3]]; need(G, P, f"amplified in many copies, such as {top3[0]}, {top3[1]} and {top3[2]}", m9src)
     need(G, L, f"with a fold enrichment that follows the array length ({zl(dmin, 1)} at {dmin} copies, {zl(dmed, 1)} at {dmed}, {zl(len(dux), 1)} for CHM13's {len(dux)} PHR copies)", zs)

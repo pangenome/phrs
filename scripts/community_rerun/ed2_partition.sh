@@ -2,7 +2,7 @@
 # ED2 (copy-number ontology heatmap) on the final PHR set with a given arm partition. The V7 inference (TERM_RESULTS,
 # EXACT_TERM_CONTRIBUTORS) does not use communities; we rerun only the community steps: v7.emit_community_summary,
 # build_community_attribution.py and make_functional_component_heatmap.R, in a copy of the repo layout.
-# usage: ed2_partition.sh V7FINAL_DIR (out.2973591/v7final) COMMUNITIES_TSV (arm<TAB>community) COMMUNITY_BLOCKS_TSV
+# usage: ed2_partition.sh V7FINAL_DIR (out.2997034/v7final) COMMUNITIES_TSV (arm<TAB>community) COMMUNITY_BLOCKS_TSV
 #        CHROM_SIZES OUT_DIR (new)
 set -euxo pipefail
 V7F=$(realpath $1); COMM=$(realpath $2); BLOCKS=$(realpath $3); CS=$(realpath $4); O=$5

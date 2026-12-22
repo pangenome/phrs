@@ -63,7 +63,7 @@ share duplicated sequence. Copies on different chromosomes are six times more di
 divergence relative to alleles falls toward the telomere (median ratio 6.3 beyond 10\,kb and 1.8 within 10\,kb).
 Where copies differ by 2\% or more in the interior, the terminal 10\,kb are less divergent in 181 of 187 pairs of arms, as
 expected if terminal sequence was copied between chromosomes after the interior was duplicated. Their annotated gene copies come mostly from a few gene families amplified
-in many copies, such as DUX4, SEPTIN14 and WBP1L, and counting each family once leaves no
+in many copies, such as DUX4, RPL23A and SEPTIN14, and counting each family once leaves no
 gene-ontology term significantly enriched.
 Human chromosome-contact maps show preferential proximity between subtelomeres
 with similar sequences, which remains after we subtract the contacts expected
@@ -217,7 +217,7 @@ Community C2 (10p/18p) is anchored by a TUBB8-family duplicon, with TUBB8 on
 Community C11 (1p, 5q, 6q and 8p) is built on the OR4F olfactory-receptor family and its
 pseudogenes (Extended Data Fig.~\ref{fig:ed1}c).
 More broadly, the communities are marked by characteristic subtelomeric duplicons \cite{Ambrosini2007},
-and few of their genes are protein-coding: of the 414 annotated genes that overlap the CHM13 PHRs, 225 (54\%) are pseudogenes, 160 (39\%) non-coding RNAs and 29 (7\%) protein-coding, against 29\% pseudogenes and 33\% protein-coding among all 61,312 genes. Of the communities with three or more arms, two consist of a single arm type: the five acrocentric short arms of
+and few of their genes are protein-coding: of the 398 annotated genes that overlap the CHM13 PHRs, 209 (53\%) are pseudogenes, 160 (40\%) non-coding RNAs and 29 (7\%) protein-coding, against 28\% pseudogenes and 33\% protein-coding among all 61,239 genes. Of the communities with three or more arms, two consist of a single arm type: the five acrocentric short arms of
 C7 (10 p--p pairs) and the six q-arms of C6 (15 q--q pairs). Across all communities, 38 of 52
 within-community pairs (73\%) join two arms of the same type, against 400 of 820 (49\%) among all
 pairs of the 41 PHR-bearing arms (arm type permuted with community sizes fixed, $p = 0.003$).
@@ -235,49 +235,46 @@ using a copy-number-aware comparison of Gene Ontology (GO)
 in CHM13 against all annotated gene copies elsewhere in the genome, with each
 duplicated copy counted separately rather than collapsed by gene name or family
 (Methods). Two features of the input bound what the comparison can say. Of the
-404 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term
+388 gene copies whose midpoints fall in a PHR, 215 carry no GO or Reactome term
 and cannot enter the test at all, over half of them uncharacterized \texttt{LOC}
-loci. The result therefore rests on the 189 annotated copies. Those 189 copies
-derive from only 40 gene families, and the eight that are the largest contributor to at least one enriched term (DUX4, SEPTIN14, WBP1L, RPL23A, DDX11, WASHC1, CIC and IL9R) contribute 143.
-The consequence is direct: 124 of the 211 significantly enriched terms draw every
+loci. The result therefore rests on the 173 annotated copies. Those 173 copies
+derive from only 40 gene families, and the eight that are the largest contributor to at least one enriched term (DUX4, RPL23A, SEPTIN14, DDX11, WASHC1, CIC, WBP1L and IL9R) contribute 127.
+The consequence is direct: 117 of the 189 significantly enriched terms draw every
 one of their copies from a single family, and removing each term's largest contributing family
-from the PHR copies leaves none of the 211 significant (removing it from the genome background as well leaves one, GO:0045893, positive regulation of DNA-templated transcription, led by DUX4). Counting each family once (40 families with a PHR copy among the
-20,225 annotated families, a family counted for a term if one of its PHR copies carries it) also leaves none
-of the 211 significant (smallest within-collection $q=0.25$). The analysis therefore describes the
+from the PHR copies leaves one of the 189 significant (GO:0045893, positive regulation of DNA-templated transcription, led by DUX4), whether or not we also remove it from the genome background. Counting each family once (40 families with a PHR copy among the
+20,225 annotated families, a family counted for a term if one of its PHR copies carries it) leaves none
+of the 189 significant (smallest within-collection $q=0.25$). The analysis therefore describes the
 abundance of a small number of amplified duplicon families, not a functional
 repertoire of the compartment.
 To ask whether these terms belong to chromosome ends or to duplicated sequence in general, we
 repeated the test with 155 segmental duplications away from chromosome ends, matched to the PHR
 duplications on identity, length and copy number, as the target (Methods). These control
-duplications carry 404 annotated copies and support 288 terms, and only 21 of the 211 PHR terms are
-among them, 19 of the 21 through SEPTIN14 copies.
+duplications carry 397 annotated copies and support 284 terms, and only 4 of the 189 PHR terms are
+among them (endosomal transport, recycling endosome membrane, cell division and cytokinesis), each with a different leading family in the two sets.
 
 The families carrying the strongest copy-number signal fall into several
 functional systems whose distributions differ across the PHR communities (Extended Data Fig.~\ref{fig:ed2}). The most
 community-restricted system is associated with DUX4: functions related to
 zygotic genome activation, transcriptional regulation, the nuclear envelope and
 the cell cycle are concentrated in the community C1 exchange network linking 4q and 10q.
-These terms rest on DUX4 copies alone, so their strength follows the array length of
+The zygotic genome activation terms rest on DUX4 copies alone, so their strength follows the array length of
 the reference assembly: CHM13 carries 34 copies on each of 4q and 10q (33 and 32 inside the PHRs, Extended Data Fig.~\ref{fig:ed2}), above the haplotype
 medians of 25 and 20, and an assembly with short arrays would carry the same terms on
 fewer copies. Recomputing the test with fewer DUX4 copies in PHRs, zygotic genome activation stays
-significant after the global Holm correction down to 6 copies, and every one of the 274 haplotypes
+significant after the global Holm correction down to 5 copies, and every one of the 274 haplotypes
 with both ends assembled carries at least 15 at 4q and 10q together (median 46).
 By contrast, functions involved in intracellular organization and chromosome
 dynamics are distributed across multiple communities. A recurrent WASH/DDX11
 module spans five communities (C3, C5, C9, C12 and C14), combining WASH-associated endosomal actin and
 exocyst activity with DDX11-associated helicase activity and sister-chromatid
 cohesion. A second distributed system is associated with male germ-cell
-development and sexual reproduction. The direct GO term spermatid development
-is enriched 25-fold relative to the rest of the genome and is carried by 19
-SEPTIN14-associated PHR copies from a single family, at 10 loci on the
-subtelomeres of 10 chromosomes.
-Broader enriched terms include spermatogenesis, germ-cell development, gamete
-generation and sexual reproduction. SEPTIN14 copies alone carry the direct term spermatid development in both sets, 19 of the 189 annotated copies in PHRs and 8 of 404 in the
-control duplications (fold 4.5, within-family $q=0.023$, not significant after the global
-Holm correction), whereas the DUX4 terms are not enriched in the control duplications, which hold one DUX4 and three DUXA copies.
+development. The direct GO term spermatid development
+is enriched 15-fold relative to the rest of the genome and is carried by 10
+SEPTIN14-associated PHR copies from a single family, one on each of 10 chromosomes, and the broader term
+spermatogenesis is enriched through the same copies. SEPTIN14 copies alone carry the direct term spermatid development in both sets, 10 of the 173 annotated copies in PHRs and 4 of 397 in the
+control duplications (fold 2.5, within-family $q=1$). The DUX4 terms are not enriched in the control duplications either, which hold one DUX4 and three DUXA copies.
 These SEPTIN14-associated copies also contribute septin and
-cytokinesis functions and are concentrated in communities C3 and C8 (six copies each), with additional copies in
+cytokinesis functions and are concentrated in communities C3 and C8 (three copies each), with additional copies in
 communities C5, C11 and C12. Signalling functions associated with WBP1L/CXCL12 (C3 and C11) and ribosomal
 and nucleolar functions associated with RPL23A (five communities) are also shared among
 otherwise distinct communities.
@@ -568,7 +565,7 @@ summarize which annotated gene modules are disproportionately represented in
 the PHR compartment. Because duplicated copies are counted separately, these
 results describe annotation burden across physical gene copies rather than
 independent functional systems. The six functional classes of Extended Data
-Fig.~\ref{fig:ed2} are sister-chromatid cohesion and chromosome organization (DDX11), germ-cell development (SEPTIN14), genome activation after
+Fig.~\ref{fig:ed2} are sister-chromatid cohesion and chromosome organization (DDX11), spermatid development (SEPTIN14), genome activation after
 fertilization (DUX4), WASH endosomal actin, WBP1L/CXCL12 signalling, and RPL23A ribosomal and nucleolar functions. Earlier work proposed that the dispersal of multiple related copies across chromosome ends
 buffers against loss of any one copy, and that recurrent exchange both
 maintains similarity and generates new variants
@@ -1001,7 +998,10 @@ community C7, the pseudoautosomal communities C14 and C15, and C6 (26 arms, 325 
 We counted gene copies from the CHM13v2.0 RefSeq/Liftoff v5.2 annotation
 (61,312 gene records), treating every genomic copy as a separate unit: copies
 sharing a gene name or family were kept distinct, so a gene present at 20
-positions counted as 20 copies rather than one collapsed family entry. Before
+positions counted as 20 copies rather than one collapsed family entry. The annotation
+places some genes twice on the same DNA, for example SEPTIN14P11 and SEPTIN14P22 on opposite strands
+of chr11:145,023--147,605. We counted two records once when they take their terms from the same gene and overlap by at
+least half of the shorter one, which leaves 61,239 copies. Before
 looking at any PHR coordinate, we decided which gene's annotation each copy was
 allowed to carry: a copy used its own annotation, or, if it had none of its own,
 inherited terms only through a single explicitly directed NCBI Gene ``related
@@ -1009,14 +1009,14 @@ functional gene'' link. Copies with ambiguous, type-only or unsupported evidence
 were left unannotated and contributed no terms. This kept the number of genomic
 copies separate from the source used to annotate them.
 
-The test universe is therefore smaller than the number of copies: 404 gene copies
-have midpoints inside PHRs, and 189 of them carry at least one usable term, the
+The test universe is therefore smaller than the number of copies: 388 gene copies
+have midpoints inside PHRs, and 173 of them carry at least one usable term, the
 remaining 215 having no GO or Reactome assignment (52\% of those are
-uncharacterized \texttt{LOC} loci). K = 189 was tested across 31{,}235
+uncharacterized \texttt{LOC} loci). K = 173 was tested across 31{,}235
 term-by-set combinations, with the copy-number-aware background described above,
-and 211 terms passed. Of those 211 terms, 124 draw every copy from a single gene family,
+and 189 terms passed. Of those 189 terms, 117 draw every copy from a single gene family,
 which is reported alongside each term so that family-driven results are not read
-as compartment-wide functional statements. When we remove each term's largest contributing family from the PHR copies and keep the genome background unchanged, none of the 211 terms stays significant. When we remove that family from the background as well, one term does (GO:0045893, positive regulation of DNA-templated transcription, led by DUX4). To count families instead of copies, we repeated the test
+as compartment-wide functional statements. When we remove each term's largest contributing family from the PHR copies, one of the 189 terms stays significant (GO:0045893, positive regulation of DNA-templated transcription, led by DUX4), both when we keep the genome background unchanged and when we remove that family from the background as well. To count families instead of copies, we repeated the test
 with the gene family (the gene that supplies each copy's annotation) as the unit: $N=20{,}225$ families
 with an annotated copy, $K=40$ families with a copy whose midpoint lies in a PHR, the complement as
 background, a family counted for a term if one of its PHR copies (in the background, one of its copies)
@@ -1034,9 +1034,9 @@ database, annotation-level and term combinations before splitting copies into
 PHR and non-PHR, so that no term was chosen after seeing its result.
 
 A copy entered the analysis if it carried at least one GO or Reactome
-assignment, giving a fixed universe of $N=31{,}966$ copies. We called a gene a
+assignment, giving a fixed universe of $N=31{,}893$ copies. We called a gene a
 PHR gene when its annotation midpoint fell inside a CHM13 PHR, which placed
-$K=189$ copies in PHRs and $31{,}777$ outside. A further 215 of the 404 copies
+$K=173$ copies in PHRs and $31{,}720$ outside. A further 215 of the 388 copies
 with midpoints in PHRs had no confident annotation, and we kept them as a
 coverage limitation. The rest of the genome was the background, with no
 sampling, permutation or spatial matching. For each term we compared the number
@@ -1065,9 +1065,9 @@ As a duplication control we ran the same test, with the same fixed hypotheses, u
 thresholds, on a different target: 155 CHM13 segmental-duplication loci away from chromosome ends (84
 interstitial, 71 pericentromeric, 25.4 Mb), the CHM13 control set of the contact analysis (Contact
 controls, below). Only the
-membership of copies in the target changed, giving $K=404$ copies from 146 families. As a check, the
-53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered 210 of
-the 211 PHR terms among their 212.
+membership of copies in the target changed, giving $K=397$ copies from 146 families. As a check, the
+53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered
+all 189 PHR terms among their 192.
 
 \emph{DUX4 copy number.} In each HPRC release 2 assembly we counted the genes named DUX4 or DUX4L followed by a number in the RefSeq Liftoff gene annotation of that assembly, inside its 4q and 10q windows. We compared these counts with the full D4Z4 units that Xiao et al.\ counted on spanning nanopore reads \cite{Xiao2026}, within the same array label (4q or 10q sequence), pairing the values in sorted order when both sides have as many values, and otherwise pairing each value of the shorter side with the closest unused value of the other. To ask whether the zygotic genome activation term depends on the array length of CHM13, we repeated its hypergeometric upper tail with a smaller number of DUX4 copies in the PHR target in place of the 65 of CHM13, changing the totals of the term and of the target by the same number and keeping all other copies, and applied the global Holm correction over the 31,235 tests.
 
@@ -1466,7 +1466,7 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     subtelomeric-similarity tree. The seven PHR-free arms are appended at right
     under a grey ``no PHR signal'' header and hold no copies. Cell values are gene-copy counts: duplicated copies are counted
     separately rather than collapsed by gene name or family, and the values are
-    not counts of redundant GO/Reactome terms. The SEPTIN14 row also counts SEPTIN14P20 on 20q, which carries none of the SEPTIN14 terms, so the row holds 20 copies and the Results count the 19 copies that carry these terms.
+    not counts of redundant GO/Reactome terms. 
     The six rows group the significantly enriched ontology terms into
     DUX4/ZGA (zygotic genome activation)/transcription/nuclear-envelope/cell-cycle,
     WASH/endosomal-actin/exocyst, DDX11/helicase/chromosome,

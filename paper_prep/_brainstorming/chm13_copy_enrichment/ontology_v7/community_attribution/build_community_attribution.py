@@ -95,7 +95,7 @@ CLASS_SPECS = (
     {
         "class_id": "SEPTIN14_SEPTIN_CYTOKINESIS",
         "display_label": "SEPTIN14 / septin / cytokinesis",
-        "source_symbols": ("SEPTIN14", "SEPTIN14P20"),
+        "source_symbols": ("SEPTIN14",),
         "representatives": (
             ("GO_CC", "direct", "GO:0031105"),
             ("GO_CC", "direct", "GO:0005940"),

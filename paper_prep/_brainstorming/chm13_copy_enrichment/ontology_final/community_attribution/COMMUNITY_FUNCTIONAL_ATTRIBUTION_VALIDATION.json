@@ -11,36 +11,36 @@
     {
       "check": "every_primary_term_community_burden_sums_to_a_T",
       "evidence": {
-        "primary_supported_terms": 211
+        "primary_supported_terms": 189
       },
       "status": "PASS"
     },
     {
       "check": "every_sensitivity_term_community_burden_sums_to_a_T",
       "evidence": {
-        "overlap_supported_terms": 210
+        "overlap_supported_terms": 189
       },
       "status": "PASS"
     },
     {
       "check": "exact_attribution_reconciles_to_upstream_v7_community_summary",
       "evidence": {
-        "regenerated_rows": 2563,
-        "upstream_rows": 2563
+        "regenerated_rows": 2211,
+        "upstream_rows": 2211
       },
       "status": "PASS"
     },
     {
       "check": "headline_contains_only_primary_supported_midpoint_rows",
       "evidence": {
-        "headline_rows": 1256
+        "headline_rows": 1076
       },
       "status": "PASS"
     },
     {
       "check": "overlap_rows_explicitly_labeled_sensitivity",
       "evidence": {
-        "sensitivity_rows": 1307
+        "sensitivity_rows": 1135
       },
       "status": "PASS"
     },
@@ -194,17 +194,17 @@
           "DDX11_HELICASE_CHROMOSOME": 10,
           "DUX4_ZGA_TRANSCRIPTION_NUCLEAR_ENVELOPE_CELL_CYCLE": 65,
           "RPL23A_RIBOSOMAL_NUCLEOLAR": 12,
-          "SEPTIN14_SEPTIN_CYTOKINESIS": 20,
+          "SEPTIN14_SEPTIN_CYTOKINESIS": 10,
           "WASH_ENDOSOMAL_ACTIN_EXOCYST": 10,
-          "WBP1L_CXCL12_SIGNALING": 14
+          "WBP1L_CXCL12_SIGNALING": 7
         },
         "class_totals": {
           "DDX11_HELICASE_CHROMOSOME": 10,
           "DUX4_ZGA_TRANSCRIPTION_NUCLEAR_ENVELOPE_CELL_CYCLE": 65,
           "RPL23A_RIBOSOMAL_NUCLEOLAR": 12,
-          "SEPTIN14_SEPTIN_CYTOKINESIS": 20,
+          "SEPTIN14_SEPTIN_CYTOKINESIS": 10,
           "WASH_ENDOSOMAL_ACTIN_EXOCYST": 10,
-          "WBP1L_CXCL12_SIGNALING": 14
+          "WBP1L_CXCL12_SIGNALING": 7
         }
       },
       "status": "PASS"
@@ -236,8 +236,8 @@
   "dominant_community_threshold": 0.5,
   "errors": [],
   "ontology_redundancy_warning": "Ontology contributor rows are redundant annotations, not independent biological systems; unique coordinate-copy burden is the nonredundant display unit.",
-  "overlap_sensitivity_supported_exact_terms": 210,
-  "primary_supported_exact_terms": 211,
+  "overlap_sensitivity_supported_exact_terms": 189,
+  "primary_supported_exact_terms": 189,
   "schema_version": "chm13-physical-copy-ontology-v7-community-attribution-v1.0",
   "statistical_boundary": "POST_INFERENCE_ATTRIBUTION_ONLY_NO_NEW_TESTS",
   "status": "PASS"

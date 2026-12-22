@@ -1,26 +1,26 @@
 {
   "K": {
-    "midpoint": 189,
-    "overlap": 195
+    "midpoint": 173,
+    "overlap": 179
   },
-  "N": 31966,
-  "ledger_rows": 17625,
+  "N": 31893,
+  "ledger_rows": 16510,
   "supported": {
-    "midpoint": 211,
-    "overlap": 210
+    "midpoint": 189,
+    "overlap": 189
   },
   "supported_by_collection": {
     "midpoint": {
-      "GO_BP": 122,
-      "GO_CC": 37,
-      "GO_MF": 45,
+      "GO_BP": 109,
+      "GO_CC": 35,
+      "GO_MF": 38,
       "Reactome": 7
     },
     "overlap": {
-      "GO_BP": 122,
-      "GO_CC": 38,
-      "GO_MF": 44,
-      "Reactome": 6
+      "GO_BP": 109,
+      "GO_CC": 35,
+      "GO_MF": 38,
+      "Reactome": 7
     }
   },
   "validation_passed": 18,

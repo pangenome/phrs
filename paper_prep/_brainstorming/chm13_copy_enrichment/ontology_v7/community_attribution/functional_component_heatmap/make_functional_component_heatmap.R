@@ -546,7 +546,7 @@ manifest <- data.table(
     "Two-page review PDF containing both heatmap orderings",
     "Long matrix behind the six display-class heatmaps",
     "Chromosome-end orderings and source notes",
-    "Full 209 exact supported-term by chromosome-end copy-count matrix",
+    "Full exact supported-term by chromosome-end copy-count matrix",
     "Audit showing how many exact terms share identical arm-copy patterns"
   )
 )

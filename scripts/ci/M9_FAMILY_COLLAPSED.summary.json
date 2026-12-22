@@ -4,8 +4,8 @@
   "K_target_families": 40,
   "supported": 0,
   "supported_among_copy_supported": 0,
-  "copy_supported": 211,
-  "nominal_p05_among_copy_supported": 79,
+  "copy_supported": 189,
+  "nominal_p05_among_copy_supported": 70,
   "bh05_among_copy_supported": 0,
   "supported_terms": [],
   "target_families": [
@@ -56,8 +56,8 @@
   "K_target_families": 40,
   "supported": 0,
   "supported_among_copy_supported": 0,
-  "copy_supported": 211,
-  "nominal_p05_among_copy_supported": 79,
+  "copy_supported": 189,
+  "nominal_p05_among_copy_supported": 70,
   "bh05_among_copy_supported": 0,
   "supported_terms": [],
   "target_families": [
@@ -108,8 +108,8 @@
   "K_target_families": 44,
   "supported": 1,
   "supported_among_copy_supported": 1,
-  "copy_supported": 210,
-  "nominal_p05_among_copy_supported": 85,
+  "copy_supported": 189,
+  "nominal_p05_among_copy_supported": 77,
   "bh05_among_copy_supported": 1,
   "supported_terms": [
    "GO_BP|ancestor|GO:0051098|regulation of binding|a=5/44|M=84/20225|p=1.05e-06|q=0.0201|holm=0.0327"
@@ -166,8 +166,8 @@
   "K_target_families": 44,
   "supported": 1,
   "supported_among_copy_supported": 1,
-  "copy_supported": 210,
-  "nominal_p05_among_copy_supported": 85,
+  "copy_supported": 189,
+  "nominal_p05_among_copy_supported": 77,
   "bh05_among_copy_supported": 1,
   "supported_terms": [
    "GO_BP|ancestor|GO:0051098|regulation of binding|a=5/44|M=84/20225|p=1.05e-06|q=0.0201|holm=0.0327"

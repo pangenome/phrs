@@ -226,15 +226,16 @@ sbatch --parsable -o $R/conv_threshold_check/logs/agg.%j.log scripts/agg.sbatch 
 
 - What it does: tests every GO and Reactome term for an excess of physical gene copies inside CHM13 PHRs, and repeats the test on 155 matched segmental-duplication loci.
 - Scripts: `scripts/ci/ontology_final_phr.sbatch`, `scripts/ci/ontology_final_phr.py`, `scripts/ci/m9_matched_sd_enrichment.py`.
-- Command (job 2973591):
+- Before the test, two records of one gene on the same DNA count once: `scripts/ci/one_copy_per_locus.py`.
+- Command (job 2997034):
 
 ```
-sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_final/logs/ontofin.%j.log $P/matched_sd/ontology_final/in/ontology_final_phr.sbatch $P/matched_sd/ontology_final/in $P/matched_sd/ontology_final chm13_msd_cen_c0.25.pairs.tsv
+sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_final/logs/ontofin.%j.log $P/matched_sd/ontology_final/in_one_copy/ontology_final_phr.sbatch $P/matched_sd/ontology_final/in_one_copy $P/matched_sd/ontology_final chm13_msd_cen_c0.25.pairs.tsv
 ```
 
 - Input: `data/chm13.phrs.final.bed`, `paper_prep/_brainstorming/matched_sd_control/final33/chm13_msd_cen_c0.25.pairs.tsv`.
-- Output: `$P/matched_sd/ontology_final/out.2973591/`, compact copies in `paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/`.
-- Enrichment with each gene family counted once (none of the 211 terms): `scripts/ci/m9_family_collapsed.sbatch` (runs `m9_family_collapsed.py`, log `scripts/ci/m9_family_collapsed.log`).
+- Output: `$P/matched_sd/ontology_final/out.2997034/`, compact copies in `paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/`.
+- Enrichment with each gene family counted once (none of the 189 terms): `scripts/ci/m9_family_collapsed.sbatch` (runs `m9_family_collapsed.py`, log `scripts/ci/m9_family_collapsed.log`).
 
 ### 11. Hi-C, Pore-C and CiFi contact tests and the read-placement simulation
 

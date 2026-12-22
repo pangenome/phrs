@@ -12,7 +12,7 @@
 # the final BED (M9_PHR_FROZEN=0, PHR target checked against step 1) and the final matched-SD pairs.
 # Staging as m9_matched_sd_enrichment.sbatch: the large V6 ledgers come from the moosefs mirror git history by blob id.
 # usage: sbatch ontology_final_phr.sbatch IN_DIR OUT_BASE PAIRS
-#   IN_DIR: ontology_final_phr.py m9_matched_sd_enrichment.py chm13.phrs.v7_37intervals.bed chm13.phrs.final.bed PAIRS
+#   IN_DIR: ontology_final_phr.py one_copy_per_locus.py m9_matched_sd_enrichment.py chm13.phrs.v7_37intervals.bed chm13.phrs.final.bed PAIRS
 #   v6/ v7/ ref/ data/ (as m9_matched_sd_enrichment.sbatch)
 set -euxo pipefail
 IN=$1; OUT_BASE=$2; PAIRS=$3

@@ -116,8 +116,8 @@ def build_supported_terms() -> list[dict[str, str]]:
         {(row["collection"], row["relation"], row["term_id"]) for row in supported}
     ) == n_sup
     assert all(row["K_phr_total"] == str(k_phr) for row in supported)
-    assert all(row["nonphr_total"] == str(31966 - k_phr) for row in supported)
-    assert all(row["N_eligible_total"] == "31966" for row in supported)
+    assert all(row["nonphr_total"] == str(int(row["N_eligible_total"]) - k_phr) for row in supported)
+    assert {row["N_eligible_total"] for row in supported} == {os.environ.get("ED2_N", "31966")}
     return supported
 
 

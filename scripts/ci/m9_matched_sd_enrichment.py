@@ -36,6 +36,8 @@ if fz["status"] != "PASS": die(f"V7 frozen-input validation failed: {fz['errors'
 log("V7 frozen-input validation PASS")
 
 copies = list(v7.read_rows(v7.COPY_MAP)); hyps = list(v7.read_rows(v7.HYPOTHESES))
+import one_copy_per_locus
+copies, kept_edges, hyps = one_copy_per_locus.apply(v7, copies, hyps, log)
 elig = [r for r in copies if int(r["closure_term_count"]) > 0]
 log(f"copy map rows {len(copies)}; ontology-eligible {len(elig)}; hypotheses {len(hyps)}")
 
@@ -93,7 +95,7 @@ results = {}
 for t, (mid, ovl) in mem.items():
     log(f"V7 inference start, target {t}")
     rows = [dict(r, phr_midpoint_cn=str(mid[r["copy_id"]]), phr_any_overlap_cn=str(ovl[r["copy_id"]])) for r in copies]
-    res, audit = v7.infer_term_results(rows, v7.read_rows(v7.COPY_EDGES), hyps)
+    res, audit = v7.infer_term_results(rows, kept_edges(), hyps)
     p = out / f"{t}.TERM_RESULTS.tsv.gz"; v7.write_rows(p, v7.TERM_FIELDS, res)
     results[t] = {a: [r for r in res if r["assignment"] == a] for a in ("midpoint", "overlap")}
     n = {a: sum(int(r["primary_support"] or r["sensitivity_support"]) for r in rs) for a, rs in results[t].items()}
@@ -120,7 +122,7 @@ G = collections.Counter(fam.values())
 tcopies = {cid for t in mem for a in (0, 1) for cid, v in mem[t][a].items() if v and cid in fam}
 cterms, mFT = collections.defaultdict(list), collections.Counter()
 log("edge pass for family dependence start")
-for e in v7.read_rows(v7.COPY_EDGES):
+for e in kept_edges():
     i = hidx[(v7.collection_for(e), e["relation"], e["term_id"])]
     mFT[(i, fam[e["copy_id"]])] += 1
     if e["copy_id"] in tcopies: cterms[e["copy_id"]].append(i)

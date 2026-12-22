@@ -5,28 +5,28 @@ chr10_p	community_order	3	10p	C2	Community order: C1-C15, tree order within each
 chr18_p	community_order	4	18p	C2	Community order: C1-C15, tree order within each community
 chr19_p	community_order	5	19p	C3	Community order: C1-C15, tree order within each community
 chr3_q	community_order	6	3q	C3	Community order: C1-C15, tree order within each community
-chr11_p	community_order	7	11p	C3	Community order: C1-C15, tree order within each community
-chr16_q	community_order	8	16q	C3	Community order: C1-C15, tree order within each community
-chr7_p	community_order	9	7p	C3	Community order: C1-C15, tree order within each community
-chr9_q	community_order	10	9q	C3	Community order: C1-C15, tree order within each community
-chr12_q	community_order	11	12q	C4	Community order: C1-C15, tree order within each community
-chr7_q	community_order	12	7q	C4	Community order: C1-C15, tree order within each community
-chr20_q	community_order	13	20q	C5	Community order: C1-C15, tree order within each community
-chr6_p	community_order	14	6p	C5	Community order: C1-C15, tree order within each community
-chr12_p	community_order	15	12p	C5	Community order: C1-C15, tree order within each community
-chr9_p	community_order	16	9p	C5	Community order: C1-C15, tree order within each community
-chr21_q	community_order	17	21q	C6	Community order: C1-C15, tree order within each community
-chr22_q	community_order	18	22q	C6	Community order: C1-C15, tree order within each community
-chr19_q	community_order	19	19q	C6	Community order: C1-C15, tree order within each community
-chr1_q	community_order	20	1q	C6	Community order: C1-C15, tree order within each community
-chr13_q	community_order	21	13q	C6	Community order: C1-C15, tree order within each community
-chr17_q	community_order	22	17q	C6	Community order: C1-C15, tree order within each community
-chr15_p	community_order	23	15p	C7	Community order: C1-C15, tree order within each community
-chr22_p	community_order	24	22p	C7	Community order: C1-C15, tree order within each community
-chr14_p	community_order	25	14p	C7	Community order: C1-C15, tree order within each community
-chr21_p	community_order	26	21p	C7	Community order: C1-C15, tree order within each community
-chr13_p	community_order	27	13p	C7	Community order: C1-C15, tree order within each community
-chr15_q	community_order	28	15q	C8	Community order: C1-C15, tree order within each community
+chr15_q	community_order	7	15q	C3	Community order: C1-C15, tree order within each community
+chr11_p	community_order	8	11p	C3	Community order: C1-C15, tree order within each community
+chr12_q	community_order	9	12q	C4	Community order: C1-C15, tree order within each community
+chr7_q	community_order	10	7q	C4	Community order: C1-C15, tree order within each community
+chr20_q	community_order	11	20q	C5	Community order: C1-C15, tree order within each community
+chr6_p	community_order	12	6p	C5	Community order: C1-C15, tree order within each community
+chr12_p	community_order	13	12p	C5	Community order: C1-C15, tree order within each community
+chr9_p	community_order	14	9p	C5	Community order: C1-C15, tree order within each community
+chr21_q	community_order	15	21q	C6	Community order: C1-C15, tree order within each community
+chr22_q	community_order	16	22q	C6	Community order: C1-C15, tree order within each community
+chr19_q	community_order	17	19q	C6	Community order: C1-C15, tree order within each community
+chr1_q	community_order	18	1q	C6	Community order: C1-C15, tree order within each community
+chr13_q	community_order	19	13q	C6	Community order: C1-C15, tree order within each community
+chr17_q	community_order	20	17q	C6	Community order: C1-C15, tree order within each community
+chr15_p	community_order	21	15p	C7	Community order: C1-C15, tree order within each community
+chr22_p	community_order	22	22p	C7	Community order: C1-C15, tree order within each community
+chr14_p	community_order	23	14p	C7	Community order: C1-C15, tree order within each community
+chr21_p	community_order	24	21p	C7	Community order: C1-C15, tree order within each community
+chr13_p	community_order	25	13p	C7	Community order: C1-C15, tree order within each community
+chr16_q	community_order	26	16q	C8	Community order: C1-C15, tree order within each community
+chr7_p	community_order	27	7p	C8	Community order: C1-C15, tree order within each community
+chr9_q	community_order	28	9q	C8	Community order: C1-C15, tree order within each community
 chr16_p	community_order	29	16p	C9	Community order: C1-C15, tree order within each community
 chr17_p	community_order	30	17p	C10	Community order: C1-C15, tree order within each community
 chr5_q	community_order	31	5q	C11	Community order: C1-C15, tree order within each community
@@ -50,11 +50,11 @@ chr18_q	community_order	48	18q	NO_SIGNAL_ARM	Community order: C1-C15, tree order
 chr17_p	nj_order	1	17p	C10	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
 chr19_p	nj_order	2	19p	C3	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
 chr3_q	nj_order	3	3q	C3	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
-chr15_q	nj_order	4	15q	C8	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
+chr15_q	nj_order	4	15q	C3	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
 chr11_p	nj_order	5	11p	C3	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
-chr16_q	nj_order	6	16q	C3	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
-chr7_p	nj_order	7	7p	C3	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
-chr9_q	nj_order	8	9q	C3	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
+chr16_q	nj_order	6	16q	C8	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
+chr7_p	nj_order	7	7p	C8	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
+chr9_q	nj_order	8	9q	C8	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
 chr5_q	nj_order	9	5q	C11	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
 chr6_q	nj_order	10	6q	C11	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick
 chr8_p	nj_order	11	8p	C11	NJ Newick tip order from paper_prep/figures/nj_tree_arms/nj_tree.newick

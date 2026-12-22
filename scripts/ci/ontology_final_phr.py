@@ -9,7 +9,8 @@ the V6 join rule (midpoint0 = (start0+end0)//2 in [s, e); any overlap s < end0 a
 contributor ledger (edges of copies with any overlap, fields as v6_engine.py) and run the unchanged V7 inference,
 contributor, mapping, cohort and community code.
 Regression first: OLD_BED must reproduce the frozen columns (0 rows differ), and the rebuilt ledger with OLD_BED
-must equal the V6 release ledger row for row.
+must equal the V6 release ledger row for row. After the regression, records of one gene on the same DNA count once
+(one_copy_per_locus.py) and the genome count of every hypothesis is taken over the kept copies.
 usage: ontology_final_phr.py V7_DIR COPY_SOURCE_EVIDENCE_TSV_GZ OLD_BED NEW_BED OUT_DIR"""
 import collections, hashlib, importlib.util, json, sys, time
 from pathlib import Path
@@ -81,7 +82,10 @@ nd = sum(x != {k: y[k] for k in fields} for x, y in zip(ref, reb)) if len(ref) =
 log(f"regression: rebuilt contributor ledger {len(reb)} rows vs V6 release {len(ref)}; differing rows {nd}")
 if nd != 0: die("rebuilt contributor ledger differs from the V6 release ledger")
 
-# final PHR set
+# one copy per stretch of DNA, then the final PHR set
+import one_copy_per_locus
+copies, kept_edges, hyps = one_copy_per_locus.apply(v7, copies, hyps, log); edges = list(kept_edges())
+om, oo = ({r["copy_id"]: d[r["copy_id"]] for r in copies} for d in (om, oo))
 nm, no = membership(bed(new_bed))
 elig = {r["copy_id"] for r in copies if int(r["closure_term_count"]) > 0}
 for name, o, n in (("midpoint", om, nm), ("overlap", oo, no)):

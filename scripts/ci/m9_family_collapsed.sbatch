@@ -29,7 +29,7 @@ for b in 640e4289b516674c1307135c4751317e3065b6ab:ontology_v6/GENOMEWIDE_SOURCE_
          e7983daa18437235f549698eea9fc8d33cfc9cf8:ontology_v6/results/release/RELEASE_SHA256.tsv; do
   git -C "$MIRROR" cat-file blob "${b%%:*}" > "$E/${b#*:}"
 done
-cp "$IN"/v6/* "$E/ontology_v6/"; cp "$IN"/v7/* "$E/ontology_v7/"; cp "$IN"/data/* "$W/repo/data/"; cp "$SCRIPT" "$REF" "$IN/chm13.phrs.final.bed" "$W/"
+cp "$IN"/v6/* "$E/ontology_v6/"; cp "$IN"/v7/* "$E/ontology_v7/"; cp "$IN"/data/* "$W/repo/data/"; cp "$SCRIPT" "$(dirname "$SCRIPT")/one_copy_per_locus.py" "$REF" "$IN/chm13.phrs.final.bed" "$W/"
 find "$W" -type f -exec sha256sum {} +
 echo "family-collapsed M9 start $(date '+%F %T %Z')"
 $PY "$W/$(basename $SCRIPT)" "$E/ontology_v7" "$W/chm13.phrs.final.bed" "$W/$(basename $REF)" "$W/out" 2> >(tee "$W/m9fam.log" >&2)

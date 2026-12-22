@@ -1,4 +1,4 @@
 file	origin	origin_md5	how
 final_flank_names.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/out/w500final33.f773342.calls.tsv	3d02045876edcb9d1115eda5a22af8f7	ssh octopus01 "cut -f1 calls.tsv" | xz -9e
-EXACT_TERM_CONTRIBUTORS.final.tsv.gz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2973591/v7final/EXACT_TERM_CONTRIBUTORS.tsv.gz	8d0a0920781986131c474d1a8c3770df	copied
+EXACT_TERM_CONTRIBUTORS.final.tsv.gz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2997034/v7final/EXACT_TERM_CONTRIBUTORS.tsv.gz	8f2d0023a90753413ca645327ef2d2ad	copied
 chm13.phrs.v7_37intervals.bed	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/in/chm13.phrs.v7_37intervals.bed	29809854c31ca6d31620e788c97f04de	copied

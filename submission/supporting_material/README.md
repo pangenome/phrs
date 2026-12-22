@@ -12,17 +12,18 @@ Columns:
 
 ## Extended Data Figure 2 copy-number ontology tables
 
-`ED_Fig2_supported_ontology_terms.tsv` contains exactly the 211 primary
+`ED_Fig2_supported_ontology_terms.tsv` contains exactly the 189 primary
 midpoint-supported exact V7 `(collection, relation, term_id)` rows of the run on the
-final PHR set (`data/chm13.phrs.final.bed`, job 2973591, `scripts/ci/ontology_final_phr.py`).
+final PHR set (`data/chm13.phrs.final.bed`, job 2997034, `scripts/ci/ontology_final_phr.py`).
 It is a field-preserving subset of that run's `TERM_RESULTS.tsv.gz`
-(`/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2973591/v7final/`,
+(`/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2997034/v7final/`,
 sha256 in `paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/LARGE_OUTPUTS_ON_MOOSEFS.sha256`),
 ordered by the frozen integer `hypothesis_index`. The table retains the exact
 physical-copy 2-by-2 counts, eligible-universe sizes, copy fractions, fold and
 odds-ratio summaries, exact upper-tail P value, within-collection BH q value,
 global Holm value, and support/background status. Each count is a
-coordinate-distinct CHM13 GFF3 physical copy; records are never collapsed by
+coordinate-distinct CHM13 GFF3 physical copy; two records of one gene on the same DNA count once
+(`scripts/ci/one_copy_per_locus.py`), and copies are never collapsed by
 gene name, functional source, family, locus family, duplicated segment,
 community, or ontology provenance.
 
@@ -37,12 +38,12 @@ Both tables are rebuilt deterministically from retained V7 and community
 attribution artifacts by running:
 
 ```bash
-ED2_V7_DIR=/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2973591/v7final \
-  ED2_HEATMAP_DIR=/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2973591/heatmap \
-  ED2_SUPPORTED=211 ED2_K=189 python3 submission/scripts/make_ed2_supporting_material.py
+ED2_V7_DIR=/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2997034/v7final \
+  ED2_HEATMAP_DIR=/moosefs/guarracino/HPRCv2/PHR_III/matched_sd/ontology_final/out.2997034/heatmap \
+  ED2_SUPPORTED=189 ED2_K=173 ED2_N=31893 python3 submission/scripts/make_ed2_supporting_material.py
 ```
 
-Without the four variables the script rebuilds the tables of the frozen V7 release on the 37-interval PHR BED (209 terms, K = 187).
+Without the five variables the script rebuilds the tables of the frozen V7 release on the 37-interval PHR BED (209 terms, K = 187).
 
 Stable repository paths:
 
