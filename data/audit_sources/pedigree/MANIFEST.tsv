@@ -35,3 +35,4 @@ PAN027_chr21_paternal_rdna.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedi
 acro_other_censat.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/annot_v132/*.polished.diploid.cenSat.bed and submission/supporting_material/Fig5_pedigree_runs.tsv	NA	scripts/pedigree/fig5_v131_check/wholecmp/acro_other_censat.py
 last_runs.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/wholecmp/direct/last_runs.tsv	cb40d5d0dbd72c6a3c42c61100a03438	copied (scripts/pedigree/fig5_v131_check/wholecmp/last_runs.sbatch)
 direct_scan.chr21_windows.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/wholecmp/direct/pat.windows.tsv	78c8a1239f84f259144c9841e3072ab6	rows PAN027#2#chr21 3,000,000-3,034,000
+tract_9q_all_arms.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/tract_9q/flanks.minimap2.tsv	NA	columns target, tract_bp_covered, matches, mismatches of all 18,794 ends (job 2995979)

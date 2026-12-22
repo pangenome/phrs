@@ -109,8 +109,11 @@ def run(A):
     nas = len({"#".join(k.split("#")[:2]) for k in keep}); A.fact(G, "the table holds every chr9q and chr3q end of the final set", {r["target"] for r in tf} == {k for k in keep if k.endswith(("_chr9_qarm", "_chr3_qarm"))}, TF)
     two = [sorted(v) for v in byi.values() if len(v) == 2]; ds = sorted(float(tp[f"PAN011#{h}#chr3"]["d_sub"]) for h in "12")
     A.fact(G, "the tract is identical in PAN011#2 chr9q over its whole length and has no asm5 record in PAN011#1 chr9q", tp["PAN011#2#chr9"]["mismatches"] == "0" and tp["PAN011#2#chr9"]["tract_bp_covered"] == "20000" and tp["PAN011#1#chr9"]["records"] == "0", TP)
-    A.need(G, L, f"The two chr3q copies of PAN011 differ from the tract at {100 * ds[0]:.2f}% and {100 * ds[1]:.3f}% of aligned bases, and his chr9q at none", TP)
-    A.need(G, L, f"The whole tract is present in {nw(q9)} of {len(q9)} chr9q ends and in {nw(q3)} of {len(q3)} chr3q ends of the {nas} assemblies", TF)
+    A.need(G, L, f"The two chr3q copies of PAN011 differ from the tract at {100 * ds[0]:.2f}% and {100 * ds[1]:.3f}% of aligned bases, and his corrected chr9q haplotype {H2} at none", TP)
+    TA = D + "tract_9q_all_arms.tsv.xz"; ta = A.tsv(TA); A.fact(G, "the table of all arms holds every end of the final set and gives the coverage of the chr9q and chr3q table", {r["target"] for r in ta} == set(keep) and {r["target"]: r["tract_bp_covered"] for r in tf}.items() <= {r["target"]: r["tract_bp_covered"] for r in ta}.items(), TA)
+    na, wa = (collections.Counter(re.search(r"_(chr\w+_[pq])arm$", r["target"])[1] for r in ta if c(r)) for c in (lambda r: True, lambda r: st(r) == "whole")); top = [a for a, _ in wa.most_common() if a not in ("chr3_q", "chr9_q") and 2 * wa[a] > na[a]]
+    A.fact(G, "the arms other than chr3q on which more than half of the ends hold the whole tract are chr19p, chr15q and chr11p", len(top) == 3, TA); oth = " and ".join(", ".join(f"{wa[a]} of {na[a]} {a.replace('_', '')}" for a in x) for x in (top[:-1], top[-1:])) + " ends"
+    A.need(G, L, f"The whole tract is present in {nw(q9)} of {len(q9)} chr9q ends and in {nw(q3)} of {len(q3)} chr3q ends of the {nas} assemblies, and also in {oth}", TF + " + " + TA)
     A.need(G, L, f"Of the {len(two)} individuals with both chr9q ends, {two.count(['none', 'whole'])} have one copy with the whole tract and one without it, as PAN011 has", TF)
     A.need(G, L, f"matches the chr9q of PAN027 at {dch3:.4f}, while his other chr9q haplotype does not carry the sequence", dsrc)
     itm = A.tsv(M + "margins_items.tsv"); cand = lambda st, k: next(r for r in itm if r["state"] == st and r["kind"] == "candidate" and r["item"] == k)

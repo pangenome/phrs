@@ -137,7 +137,7 @@ The resulting genome-wide map shows high-identity inter-chromosomal sharing enri
 chromosome ends (Fig.~\ref{fig:fig1}a). The 1.6\% of 100\,kb windows that lie within 1\,Mb of a
 chromosome end hold 15\% of the windows that share sequence with another chromosome, 2.0 times the
 share expected from their density of inter-chromosomal segmental duplications (95\% interval
-1.5--2.9 from a bootstrap over chromosomes, Methods). Most shared windows lie elsewhere: of the 688 beyond 1\,Mb of a chromosome end, 353 lie on the acrocentric short arms outside the centromere (cytogenetic bands), another 173 in or within 2\,Mb of a centromere, and 162 in the rest of the genome, 91 of them on chromosomes X and Y. Inter-chromosomal segmental duplications cover at least half of 516 of the 688. The acrocentric short
+1.5--2.9 from a bootstrap over chromosomes, Methods). Most shared windows lie elsewhere: of the 688 beyond 1\,Mb of a chromosome end, 353 lie on the acrocentric short arms outside the centromere (cytogenetic bands), another 173 in or within 2\,Mb of a centromere, and 162 in the rest of the genome, 88 of them in regions that chromosomes X and Y share (74 in the X-transposed region and 14 in PAR1). Inter-chromosomal segmental duplications cover at least half of 516 of the 688. The acrocentric short
 arms and pseudoautosomal regions appear as expected positive controls, and the other chromosome
 ends follow the same positional profile, with sharing highest in the windows next to the telomere
 and falling inward: 28 of the 30 ends that share sequence with another chromosome within 5\,Mb of
@@ -216,8 +216,8 @@ Community C2 (10p/18p) is anchored by a TUBB8-family duplicon, with TUBB8 on
 (Extended Data Fig.~\ref{fig:ed1}b) \cite{Linardopoulou2005}.
 Community C11 (1p, 5q, 6q and 8p) is built on the OR4F olfactory-receptor family and its
 pseudogenes (Extended Data Fig.~\ref{fig:ed1}c).
-More broadly, the communities are marked by characteristic subtelomeric duplicons \cite{Ambrosini2007}
-rather than by community-specific protein-coding genes, and of the 414 annotated genes that overlap the CHM13 PHRs, 225 (54\%) are pseudogenes, 160 (39\%) non-coding RNAs and 29 (7\%) protein-coding, against 29\% pseudogenes and 33\% protein-coding among all 61,312 genes. Of the communities with three or more arms, two consist of a single arm type: the five acrocentric short arms of
+More broadly, the communities are marked by characteristic subtelomeric duplicons \cite{Ambrosini2007},
+and few of their genes are protein-coding: of the 414 annotated genes that overlap the CHM13 PHRs, 225 (54\%) are pseudogenes, 160 (39\%) non-coding RNAs and 29 (7\%) protein-coding, against 29\% pseudogenes and 33\% protein-coding among all 61,312 genes. Of the communities with three or more arms, two consist of a single arm type: the five acrocentric short arms of
 C7 (10 p--p pairs) and the six q-arms of C6 (15 q--q pairs). Across all communities, 38 of 52
 within-community pairs (73\%) join two arms of the same type, against 400 of 820 (49\%) among all
 pairs of the 41 PHR-bearing arms (arm type permuted with community sizes fixed, $p = 0.003$).
@@ -530,8 +530,8 @@ and that shared sequence and shared function in turn promote co-localization. In
 meiosis similar ends are also in contact, but the sequence they share is mostly satellite DNA next to the centromere,
 and our human contact maps come from somatic cells, so we cannot place the association in
 human meiosis. The acrocentric short arms are the case where this model has
-the most support: their shared rDNA draws them to the nucleolus, and
-nucleolar contact drives the ectopic recombination that homogenizes them
+the most support: their shared rDNA brings them to the nucleolus, and
+this proximity has been proposed to favour the ectopic recombination that homogenizes them
 \cite{Guarracino2023}. Population-scale recombination maps built from haplotype-resolved assemblies
 point the same way: the recombination rates of the two copies of a fixed segmental duplication are
 correlated, also when the copies lie on different chromosomes \cite{Liu2026}.
@@ -552,14 +552,14 @@ events and it is not one. In PAR1 a crossover is obligate in every male meiosis,
 and Y coalesce about 200,000 generations ago, as deep as two alleles there (allelic divergence
 0.48\%), and copies on different acrocentric short arms about 504,000 generations ago (1.21\%), because
 copies on these arms behave as nearly one pool of alleles: in 10\,kb windows the most similar copy lies on
-the other arm in 49.6\% of cases in PAR1 and on another arm in 74.0\% on the acrocentric short arms (50.1\%
+the other arm in 49.6\% of cases in PAR1 and on another arm in 74.0\% on the acrocentric short arms (means over the arms, with 50.1\%
 and 79.4\% expected if the arm made no difference), against at most 6.3\% in the nine other communities of
 two or more arms outside the pseudoautosomal regions (35.7 to 77.7\% expected). In simulations, exchange
 between two loci lowers the depth between them towards the depth within each, which does not change. What the data constrain is therefore a ratio of genealogical
 depths, $R$, and not an interval between exchanges: the average block's common ancestor is 5.9 times
 older than that of two alleles, the sequence beyond 10\,kb of the telomere 6.3 times, the terminal 10\,kb 1.8
-times, and where mixing is complete $R = 1$ (Extended Data Table~\ref{tab:exchange_regimes}). Mixing relative to complete
-mixing follows as $1/(R-1)$, running from 1.25 in the terminal 10\,kb to 0.09 in the least cohesive community (C6, whereas C4 is a residual pairing, Extended Data Table~\ref{tab:community_tiers}). $R$ is
+times, and where mixing is complete $R = 1$ (Extended Data Table~\ref{tab:exchange_regimes}). In the simulated loci $1/(R-1)$
+is proportional to the scaled exchange rate, and here it runs from 1.25 in the terminal 10\,kb to 0.09 in the least cohesive community (C6, whereas C4 is a residual pairing, Extended Data Table~\ref{tab:community_tiers}). $R$ is
 the quantity we trust most: it is a ratio of two divergences measured identically in the same compartment, so
 a substitution rate that both share cancels, whereas the absolute times scale with the rate we assume.
 
@@ -579,7 +579,7 @@ organization.
 
 We find no evidence for a role of the genes at the tip. Whether an arm carries an annotated
 subtelomeric gene starting within 5\,kb of its telomere-proximal end in CHM13, most often a DDX11L pseudogene (9 of 15 genes), is not associated with
-how homogenized that arm is ($p = 0.63$), so we have no sign that the gene complement annotated alongside the shared repeat architecture shapes its homogenization.
+how homogenized that arm is ($p = 0.21$ within 10\,kb of the telomere and $p = 0.86$ beyond), so we have no sign that the gene complement annotated alongside the shared repeat architecture shapes its homogenization.
 Telomere length is also specific to each chromosome end and conserved across individuals
 \cite{Karimian2024}. The telomere tracts assembled next to our 18,794 windows reproduce two of the three shortest
 ends of that study, 12p and 17p ranking first and fourth of 39 ends without the acrocentric short
@@ -716,7 +716,7 @@ The authors declare no competing interests.
     (contacts between different sequences of the matrix balanced by iterative correction and eigenvector decomposition (ICE), normalized by PHR region length and scaled
     to the largest value, Methods, and the cells joining the maternal and paternal copies of one chromosome are shown,
     and the two copies of one arm give the largest value and 14 of the 20 largest cells). Within-community contacts
-    between arms on different chromosomes are enriched (HG002 Pore-C at 20 kb, $B/W = 0.093$, between/within, 2,830 pairs).
+    between arms on different chromosomes are enriched (HG002 Pore-C at 20 kb, $B/W = 0.093$, between/within, 2,830 pairs, one-sided $p = 1\times10^{-5}$ when we permute the communities over the arms).
     \textbf{c}, Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST telomere-to-telomere
     (T2T) assemblies, 20 kb contacts over 1 Mb flanks). Left, one dot per
     inter-chromosomal mouse PHR sequence pair, with zygotene contact
@@ -1093,7 +1093,7 @@ so is their grouping with 4p. The six arms that the 213-seed partition joins (3q
 $F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
 bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
-\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel and hypergeometric tests are one-sided in the direction of the reported effect, except the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we permute the communities over the arms with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Mann--Whitney tests of tip-gene arms against the other arms are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
+\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel and hypergeometric tests are one-sided in the direction of the reported effect, except the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we take the 632 pairs of arms that share at least four partner arms (39 arms, 50 pairs within a community), and the statistic is the mean rank of the pairs within minus the mean rank of the pairs between communities. When we compare only pairs that share as many partner arms, we first centre the ranks within each number of partner arms. We permute the communities over the arms 20,000,000 times with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Mann--Whitney tests of tip-gene arms against the other arms are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
 
 \subsection*{Contact controls: partial Mantel and matched duplications}
 
@@ -1166,7 +1166,7 @@ similarity tracks contact, not a p-value, because the pairs are not independent
 (the same subtelomere recurs in many pairs). For its uncertainty we resampled chromosome ends rather
 than pairs: each of 10,000 bootstrap replicates draws the arms with replacement and weights every pair
 by the product of the draw counts of its two arms (the two HG002 copies of an end share the arm and are
-drawn together), and we report the 2.5th and 97.5th percentiles of the weighted Spearman $\rho$.
+drawn together), and we report the 2.5th and 97.5th percentiles of the weighted correlation of the ranks of the observed pairs.
 The permutation used for the mouse data, which shuffles similarity only among PHR pairs of the same
 arm pair, does not apply here, because one genome gives at most four PHR pairs per arm pair (one in
 CHM13), so the variation in similarity lies between arm pairs, which the arm-level Mantel test permutes.
@@ -1661,7 +1661,7 @@ alleles drawn from one population pool. $R=1$ is complete mixing, in which the t
 single pool. Its coalescence time equals that of two alleles at the same loci (about 200,000
 generations in PAR1 and 504,000 on the acrocentric short arms, from their allelic divergence of 0.48\%
 and 1.21\%) and is set by the population's genealogy rather than by the exchange rate, which is why exchanges cannot be counted as events separated by an interval. The
-last column, $1/(R-1)$, is mixing relative to complete mixing. The other times are $R$ times 62,500 generations,
+last column, $1/(R-1)$, is proportional to the scaled exchange rate in simulations of two loci (Methods). The other times are $R$ times 62,500 generations,
 the coalescence time of two alleles at the cohort median allelic divergence of 0.15\%. Times assume $1.2\times10^{-8}$ substitutions per
 base per generation and scale inversely with that rate. A rate shared by numerator and denominator cancels in $R$. The rows within and beyond 10\,kb of the telomere are medians over pairs
 of arms (Fig.~\ref{fig:fig4}c). The average-block row is the length-weighted cohort value and is not on

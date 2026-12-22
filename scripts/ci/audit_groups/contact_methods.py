@@ -111,7 +111,7 @@ def run(A):
     pb = "scripts/hic/human_pair_dependency_test.py"; boots = g(pb, r"PERMS, BOOTS, SEED = \d+, (\d+), \d+", int); sm = "scripts/hic/mouse_stage_profile_disambiguation.py"
     lo, hi = g(sm, r"np\.percentile\(rhos, \[([\d.]+), [\d.]+\]\)", float), g(sm, r"np\.percentile\(rhos, \[[\d.]+, ([\d.]+)\]\)", float)
     A.need(G, P, f"each of {boots:,} bootstrap replicates draws the arms with replacement and weights every pair by the product of the draw counts of its two arms", pb + " + " + sm)
-    A.need(G, P, f"we report the {lo:g}th and {hi:g}th percentiles of the weighted Spearman ρ", sm)
+    A.need(G, P, f"we report the {lo:g}th and {hi:g}th percentiles of the weighted correlation of the ranks of the observed pairs", sm)
 
     # ---- read-level simulation
     sl = lambda job, rx: g(LOG, rf"^{job}\.\d+\t" + rx)

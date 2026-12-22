@@ -137,7 +137,7 @@ def run(A):
     need(L, f"We now report this, together with the arm-level Mantel ρ, which orders the two window types the other way (at {kb(RES50)} kb, {mv(h50):.3f} for PHR windows against {mv(f50):.3f} for flanks over {mn(h50)} arm pairs in HG002, {mv(c50):.3f} against {mv(fc50):.3f} over {mn(c50)} in CHM13).", BWT)
     need(L, f"The B/W of Fig. {F3b} ({sub:.3f} submitted, {bwv(pr):.3f} on the final PHR set without the pairs on the same chromosome) comes from a different assay, HG002 Pore-C at {kb(RES20)} kb", srcsub)
     # Fig. 3b legend
-    need(P, f"Within-community contacts between arms on different chromosomes are enriched (HG002 Pore-C at {kb(RES20)} kb, B/W = {bwv(pr):.3f}, between/within, {nb(pr):,} pairs).", BWT)
+    need(P, f"Within-community contacts between arms on different chromosomes are enriched (HG002 Pore-C at {kb(RES20)} kb, B/W = {bwv(pr):.3f}, between/within, {nb(pr):,} pairs, one-sided p = {A.sci(float(next(r["p_BW"] for r in A.tsv("scripts/hic/bw_community_permutation.tsv") if r["run"] == pr)))} when we permute the communities over the arms).", BWT + " + scripts/hic/bw_community_permutation.tsv")
     need(P, f"in the same HG002 Pore-C map at {kb(RES20)} kb (log scale", src_sq); need(P, f"HG002 Pore-C contact matrix at {kb(RES20)} kb, ordered by arm-level community", src_sq)
     # mouse panel of the Fig. 3 legend
     mres = A.grab("submission/scripts/figures/make_fig4c_mouse_zygotene.R", r'RES <- "(\d+)bp"', int); mfl = A.grab("submission/scripts/figures/make_fig4c_mouse_zygotene.R", r"(\d+) Mb flank\.", int)

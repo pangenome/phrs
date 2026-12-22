@@ -229,6 +229,7 @@ def module():
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between communities, same permutation, p = {sci(jp)}) and the length of the shared blocks (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between, same permutation, p = {sci(jp)}) and shared block length (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", LETTER, f"(Jaccard {js} within against {jd} between communities, same permutation, p = {sci(jp)}) and the length of the shared blocks (median {bs} against {bd} kb)", osrc + " + " + bsrc)
+    r0 = ap["order_rho", "all"]; need("module", PAPER, f"we take the {r0['n_pairs']} pairs of arms that share at least {WORD[mins]} partner arms ({r0['n_arms']} arms, {r0['n_within']} pairs within a community)", ssrc); need("module", PAPER, f"We permute the communities over the arms {int(r0['n_perm']):,} times with community sizes fixed", ssrc)
     nchm = sum(r["seq"].startswith("CHM13#") for r in tsv("data/all-vs-all.1Mb.p95.id95.len.final33.tsv"))  # CHM13 flanks of the final call, the ends that arm_module_architecture.py reads
     need("module", PAPER, f"{nt} of the {nchm} CHM13 arm ends receive enough inter-arm alignment to be tiled", C + "tiling.final33.freq754.tsv")
 

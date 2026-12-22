@@ -105,16 +105,17 @@ def run(A):
         for f in (l.rstrip("\n").split("\t") for l in fh):
             c, s0, e0 = f[0].split("#")[-1], int(f[1]), int(f[2]); end_of[c] = max(end_of[c], e0)
             if c != "chrM" and e0 - s0 >= 10000 and any(x.rsplit("-", 1)[0] not in (c, "chrUn") and int(x.rsplit("-", 1)[1]) >= 47 for x in (f[7].split(",") if len(f) > 7 and f[7] else [])): wl.append((c, s0, e0))
-    away = [w for w in wl if w[1] >= 10**6 and w[2] <= end_of[w[0]] - 10**6]; PC = 2; cl = collections.Counter(); xy = half = 0
+    away = [w for w in wl if w[1] >= 10**6 and w[2] <= end_of[w[0]] - 10**6]; PC = 2; cl = collections.Counter(); xy = collections.Counter(); half = 0; XYR = [(f[0], int(f[1]), int(f[2]), f[3]) for f in (l.split() for l in A.raw("data/chm13-annotations.bed").splitlines()) if f[3].startswith(("PAR", "XTR"))]
     for c, s0, e0 in away:
         k = "acro" if c in ("chr13", "chr14", "chr15", "chr21", "chr22") and e0 <= cen[c][0] else "cen" if s0 < cen[c][1] + PC * 10**6 and e0 > cen[c][0] - PC * 10**6 else "rest"
-        cl[k] += 1; xy += k == "rest" and c in ("chrX", "chrY"); last = s0; cv = 0
+        cl[k] += 1; last = s0; cv = 0
+        for n in {x[3][:3] for x in XYR if k == "rest" and x[0] == c and s0 < x[2] and e0 > x[1]}: xy[n] += 1
         for a, b in sorted((max(a, s0), min(b, e0)) for a, b in sdi[c] if a < e0 and b > s0):
             a = max(a, last)
             if b > a: cv += b - a; last = b
         half += cv >= 0.5 * (e0 - s0)
     fact("the shared windows and those within 1 Mb of an end are those of the null script", (len(wl), len(wl) - len(away)) == tuple(map(int, re.search(r"haplotypes\) (\d+); shared at an end (\d+)", sd).groups())), WT)
-    need(G, both, f"ost shared windows lie elsewhere: of the {len(away)} beyond {round(10**6 / 1e6)} Mb of a chromosome end, {cl['acro']} lie on the acrocentric short arms outside the centromere (cytogenetic bands), another {cl['cen']} in or within {PC} Mb of a centromere, and {cl['rest']} in the rest of the genome, {xy} of them on chromosomes X and Y. Inter-chromosomal segmental duplications cover at least half of {half} of the {len(away)}", f"{WT}, {CYT}, {SDB}")
+    need(G, both, f"ost shared windows lie elsewhere: of the {len(away)} beyond {round(10**6 / 1e6)} Mb of a chromosome end, {cl['acro']} lie on the acrocentric short arms outside the centromere (cytogenetic bands), another {cl['cen']} in or within {PC} Mb of a centromere, and {cl['rest']} in the rest of the genome, {sum(xy.values())} of them in regions that chromosomes X and Y share ({xy['XTR']} in the X-transposed region and {xy['PAR']} in PAR1). Inter-chromosomal segmental duplications cover at least half of {half} of the {len(away)}", f"{WT}, {CYT}, {SDB}")
     fact("the output of the null script equals the committed output", sd.strip() == A.raw("scripts/ci/end_concentration_sd_null.txt").strip(), "scripts/ci/end_concentration_sd_null.txt")
     nw, nend, fend, hmin, nsh, nshe, fsh = re.search(r"windows (\d+), at an end (\d+) \(([\d.]+)\); shared \(>= \d+ other chromosome, >= (\d+) haplotypes\) (\d+); shared at an end (\d+) = ([\d.]+)", sd).groups()
     nw, nend, hmin, nsh, nshe = map(int, (nw, nend, hmin, nsh, nshe)); fend, fsh = float(fend), float(fsh)

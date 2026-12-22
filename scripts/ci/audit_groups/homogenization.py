@@ -418,7 +418,7 @@ def run(A):
 
     # ---- numbers that are not data: conventions, layout, quoted values
     for ph in ("(vertical line, 1.0, copies as similar as alleles)", "A value of 1.0 indicates no internal cohesion", "and 1.0 means non-homologous copies are as similar as alleles",
-               "The dotted line marks a ratio of 1,", "R=1 is complete mixing", "The last column, 1/(R-1), is mixing relative to complete mixing"):
+               "The dotted line marks a ratio of 1,", "R=1 is complete mixing", "The last column, 1/(R-1), is proportional to the scaled exchange rate in simulations of two loci (Methods)"):
         A.exempt(P, ph, E[4])
     A.exempt(P, "Regime & R & T (generations) & 1/(R-1) \\\\", E[4])
     # layout of the LaTeX figure environments that follow the legends (panel-letter positions and widths of overpic), not data

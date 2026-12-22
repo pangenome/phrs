@@ -224,11 +224,11 @@ All three of the referee's concerns were correct.
 | chr9q haplotype 1 of PAN011 | no dice value (minimap2 gives no alignment of the 20 kb tract in the last 3 Mb of this haplotype with the asm5 preset, and one of 495 bp, 442 matching bases, with asm20) |
 
   The homolog wins.
-  The two chr3q copies of PAN011 differ from the tract at 0.09% and 0.125% of aligned bases, and his chr9q at none.
+  The two chr3q copies of PAN011 differ from the tract at 0.09% and 0.125% of aligned bases, and his corrected chr9q haplotype 2 at none.
 
   The chr3q of PAN011 matches the chr9q of PAN027 at 0.9985, while his other chr9q haplotype does not carry the sequence.
   As the referee says, standing paralogy with allelic variation produces this pattern without any exchange in the pedigree, and we now measured how common it is.
-  The whole tract is present in 138 of 450 chr9q ends and in 428 of 435 chr3q ends of the 465 assemblies.
+  The whole tract is present in 138 of 450 chr9q ends and in 428 of 435 chr3q ends of the 465 assemblies, and also in 420 of 433 chr19p, 398 of 449 chr15q and 272 of 447 chr11p ends.
   Of the 217 individuals with both chr9q ends, 93 have one copy with the whole tract and one without it, as PAN011 has.
   Fig. 4d now shows copy trees of four duplicon families, where copies of different ends interleave in three and stay apart in TUBB8.
   The pedigree figure moved to Extended Data Fig. 7, as a worked example of an assembly error that mimics an exchange.
@@ -294,7 +294,7 @@ The population data constrain exchange better, as a ratio of genealogical depths
 - In PAR1 a crossover is obligate in every male meiosis, yet copies on X and Y still coalesce about 200,000 generations ago, as deep as two alleles there (allelic divergence 0.48%), because exchange makes the two loci a single pool.
 - R is 1.00 where mixing is complete (acrocentric short arms, PAR1).
   It is 1.80 within 10 kb of the telomere, 5.93 for the average block and 12.3 in the least cohesive community (C6), and C4 at 27.2 is a residual pairing of two arms, not a cohesive group.
-- Mixing relative to complete mixing, 1/(R-1), therefore runs from 1.25 down to 0.088.
+- In simulations of two loci 1/(R-1) is proportional to the scaled exchange rate, and here it runs from 1.25 down to 0.088.
 
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", last paragraph (no conflict with Lemmers et al. 2010).
@@ -678,7 +678,7 @@ We call a 100 kb window shared when at least one chromosome other than its own i
 The 1.6% of windows that lie within 1 Mb of a chromosome end (502 of 31,183 measured windows) hold 14.9% of the shared windows (120 of 808).
 We permuted the shared label 10,000 times among windows of the same inter-chromosomal segmental-duplication density class, and the expected share at the ends is 7.5%, so the observed share is 2.0 times the expected (95% interval 1.5-2.9 from a bootstrap over chromosomes).
 With density classes of any duplication the expected share is 5.0%.
-As the referee saw, most shared windows lie elsewhere: of the 688 beyond 1 Mb of a chromosome end, 353 lie on the acrocentric short arms outside the centromere (cytogenetic bands), another 173 in or within 2 Mb of a centromere, and 162 in the rest of the genome, 91 of them on chromosomes X and Y. Inter-chromosomal segmental duplications cover at least half of 516 of the 688.
+As the referee saw, most shared windows lie elsewhere: of the 688 beyond 1 Mb of a chromosome end, 353 lie on the acrocentric short arms outside the centromere (cytogenetic bands), another 173 in or within 2 Mb of a centromere, and 162 in the rest of the genome, 88 of them in regions that chromosomes X and Y share (74 in the X-transposed region and 14 in PAR1). Inter-chromosomal segmental duplications cover at least half of 516 of the 688.
 
 **Changes.**
 Results "A whole-genome survey reveals subtelomeric sharing", first paragraph.
