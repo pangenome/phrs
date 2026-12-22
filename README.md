@@ -329,3 +329,7 @@ cd submission && make
 
 - Input: `data/`, `data/final33/` and the cluster outputs of steps 4 to 14.
 - Output: `submission/fig/`, `submission/source_data/`, `submission/paper.pdf`.
+
+## License
+
+The code of this repository is released under the MIT License (`LICENSE`). Files from other authors keep their own license, for example the Springer Nature class `submission/jnl.cls` and the figure described in `slides/v2-review-zoom/_revision_assets/v9/leiden_figure_slide/LICENSE.md`.
