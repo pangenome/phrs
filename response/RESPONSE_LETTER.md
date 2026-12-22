@@ -129,12 +129,13 @@ After these filters 7,184 events remain, with median length 456.5 bp and 4 donor
 We find 1,507 of them in a single individual, 5,619 shared between individuals and 58 without an individual count at their locus, and 4,720 lie outside the 2 kb tracts.
 In a random sample of 30 significant events drawn before the Flagger filter (20 in one individual and 10 shared), at least three HiFi reads with mapping quality of at least 20 cover 27 of the 28 events outside Flagger calls, and in 26 of them no position disagrees with the assembly (2 positions in the other).
 Of the two events inside Flagger calls, one has 51 disagreeing columns and no read spanning it, and the Flagger filter removes both.
-With tracts of known size planted into real haplotypes, the base-level scan found 7 of 18, because it sees a conversion only where the donor differs from the replaced sequence at two or more sites, so these counts are a lower bound.
+With tracts of known size planted into real haplotypes, the base-level scan found 7 of 18, because it sees a conversion only where the donor differs from the replaced sequence at two or more sites.
+A single copy per arm can also leave runs of donor-type sites, so these counts are not a rate of exchange.
 For events shared by several individuals we cannot tell an old conversion from an ancestral state retained on some haplotypes without an outgroup, so we do not date them.
 
 *What the tests do not show.*
 The three tests show repeated exchange between non-homologous ends, but they do not give a rate of events or date them.
-They also show that exchange is not uniform, because TUBB8, FAM87 and FRG2 copies keep to their own ends.
+They also show that exchange is not uniform, because in the trees the TUBB8, FAM87 and FRG2 copies of each end form their own clade.
 We kept "concerted" in the title because we now test it (minor point 13).
 
 **Changes.**
