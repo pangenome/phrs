@@ -398,9 +398,9 @@ def run(A):
     need(L, f"the base-level scan found {sum(int(r['found']) for r in pl)} of {len(pl)}", PL)
 
     # ---- telomere length
-    tl = D + "telomere_length_by_end.log"; nt_ = A.grab(tl, r"adjacent telomere interval: (\d+);", int); nn = A.grab(tl, r"without: (\d+)", int); perm = A.grab("scripts/ci/telomere_length_by_end.py", r"def perm_p\(x, y, n=(\d+)", int)
+    tl = D + "telomere_length_by_end.log"; nt_ = A.grab(tl, r"adjacent telomere interval: (\d+);", int); nn = A.grab(tl, r"without: (\d+)", int)
     fact("every final window has an adjacent telomere interval", nt_ == n_win and nn == 0, tl)
-    need(P, f"called next to each of the {nt_:,} windows (all windows have one)", tl); need(P, f"(Spearman, {perm:,} permutations)", "scripts/ci/telomere_length_by_end.py")
+    need(P, f"called next to each of the {nt_:,} windows (all windows have one)", tl)
 
     # ---- numbers that are not data: conventions, layout, quoted values
     for ph in ("(vertical line, 1.0, copies as similar as alleles)", "A value of 1.0 indicates no internal cohesion", "and 1.0 means non-homologous copies are as similar as alleles",

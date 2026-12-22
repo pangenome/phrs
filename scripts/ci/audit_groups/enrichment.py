@@ -132,11 +132,12 @@ def run(A):
     fact(G, "the frozen and the final PHR BED differ on 8p and 17p by a longer interval, and 8p and 17p are the arms of the two gained copies", all(new[k] > old[k] for k in old if k[0] in ("chr8", "chr17") and k[1] < 1e7) and pgain == len(gained), X + "chm13.phrs.v7_37intervals.bed")
     # ---- assembled telomere length per end (minor point 12) ----------------------------------------------------------------------------------------------------------------
     T = C + "telomere_length_by_end.txt"; tt = A.tsv(C + "telomere_length_by_end.tsv"); tg = lambda rx, c=str: A.grab(T, rx, c); sp_ = r"Spearman\(median telomere length, closest-paralog/allelic ratio\) = ([\d.]+), permutation p = ([\d.]+)"
-    n35, r35, p35 = tg(r"without acrocentric p, X and Y: (\d+) arms", int), tg(rf"without acrocentric p, X and Y: \d+ arms; {sp_}", float), tg(rf"without acrocentric p, X and Y: \d+ arms; Spearman.*permutation p = ([\d.]+)", float)
+    n35, r35 = tg(r"without acrocentric p, X and Y: (\d+) arms", int), tg(rf"without acrocentric p, X and Y: \d+ arms; {sp_}", float)
+    TBS = "scripts/ci/telomere_length_community_bootstrap.txt"; bl, blo, bhi = re.search(r"^without acrocentric p, X and Y: \d+ ends in .*?, (\d+)% ([-\d.]+) to ([-\d.]+) \(", (A.ROOT / TBS).read_text(), re.M).groups(); ci35 = f"{bl}% interval {float(blo):.2f} to {float(bhi):.2f} from a bootstrap over communities"
     r44 = tg(rf"all arms with a ratio: \d+ arms; {sp_}", float); n39 = tg(r"ranks among (\d+) arms", int); rk = {m.group(1): int(m.group(2)) for m in re.finditer(r"(chr\d+_[pq]) (\d+)", tg(r"(ranks among .*)$"))}; lo = [rk[a] for a in ("chr4_q", "chr12_q", "chr3_p")]
     acro = lambda a: a in ("chr13_p", "chr14_p", "chr15_p", "chr21_p", "chr22_p") or a.startswith(("chrX", "chrY"))
     fact(G, "the telomere table has the 39 ends without acrocentric short arms and sex chromosomes, and 12p is the shortest of them", sum(not acro(r["arm"]) for r in tt) == n39 and min((r for r in tt if not acro(r["arm"])), key=lambda r: int(r["median_telomere_bp"]))["arm"] == "chr12_p" and rk["chr12_p"] == 1, C + "telomere_length_by_end.tsv")
-    fact(G, "the correlation of telomere length with the exchange ratio is weak and positive, without and with the excluded ends", 0 < r44 < r35 < 0.5, T)
+    fact(G, "the interval of the correlation of telomere length with the exchange ratio includes 0", float(blo) < 0 < float(bhi), TBS)
 
     # ---- paper: Results, Functional enrichment ------------------------------------------------------------------------------------------------------------------------
     s9 = srcc + " + " + xs
@@ -235,9 +236,9 @@ def run(A):
     # ---- letter: minor point 12 --------------------------------------------------------------------------------------------------------------------------------------------
     need(G, L, f"For {n_arr} arrays in {A.WORD[n_ind]} individuals whose complete arrays Xiao et al. also counted on spanning nanopore reads, the two counts agree within one unit in {n_in1}", XT)
     need(G, L, f"The telomere tracts assembled next to our {n_flank:,} windows reproduce two of the three shortest ends of that study, with 12p and 17p ranking {A.ORD[rk['chr12_p']]} and {A.ORD[rk['chr17_p']]} of {n39} ends without the acrocentric short arms and the sex chromosomes and 20q {A.ORD[rk['chr20_q']]}, but not its longest, with 4q, 12q and 3p ranking {ordinal(min(lo))} to {ordinal(max(lo))}", T + " + " + X + "final_flank_names.tsv.xz")
-    need(G, L, f"(Spearman ρ = {r35:.2f} over {n35} ends, permutation p = {p35:.2f}, and ρ = {r44:.2f} when we include the acrocentric short arms and the sex chromosomes)", T)
+    need(G, L, f"(Spearman ρ = {r35:.2f} over {n35} ends, {ci35}, and ρ = {r44:.2f} when we include the acrocentric short arms and the sex chromosomes)", T)
     need(G, P, f"The telomere tracts assembled next to our {n_flank:,} windows reproduce two of the three shortest ends of that study, 12p and 17p ranking {A.ORD[rk['chr12_p']]} and {A.ORD[rk['chr17_p']]} of {n39} ends without the acrocentric short arms and the sex chromosomes and 20q {A.ORD[rk['chr20_q']]}, but not its longest, with 4q, 12q and 3p ranking {ordinal(min(lo))} to {ordinal(max(lo))}", T + " + " + X + "final_flank_names.tsv.xz")
-    need(G, P, f"(Spearman ρ = {r35:.2f} over {n35} such ends, permutation p = {p35:.2f}, longer telomeres at less homogenized ends, and ρ = {r44:.2f} when the acrocentric and sex-chromosome ends are included)", T)
+    need(G, P, f"(Spearman ρ = {r35:.2f} over {n35} such ends, {ci35}, and ρ = {r44:.2f} when the acrocentric and sex-chromosome ends are included)", T)
     need(G, L, f"In CHM13 the control set has {len(loci)} loci ({cls['interstitial']} interstitial, {cls['peri']} pericentromeric)", SDP)
     # ---- letter: Referee 5, L152-154 ---------------------------------------------------------------------------------------------------------------------------------------
     need(G, L, f"CHM13 carries {chm['chr4_qarm']} copies on each of 4q and 10q ({dux_chr['chr4']} and {dux_chr['chr10']} inside the PHRs), above both medians", DUX + " + " + xs)

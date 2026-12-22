@@ -200,6 +200,7 @@ python3 $R/scripts/telomere_length_by_end.py --telo-dir /moosefs/pangenomes/HPRC
 
 - Input: the 18,794 PAFs of step 3.
 - Output: `$R/final/divergence/hprc_het.json`, `$R/final/divergence/telomere_end_curves.json`, `$R/report/tiers.final.tsv`, `$R/final/telo/telomere_length_by_end.tsv`.
+- Interval of the telomere-length correlation, with whole communities resampled: `python3 scripts/ci/telomere_length_community_bootstrap.py scripts/ci/telomere_length_by_end.tsv hprc_het.json > scripts/ci/telomere_length_community_bootstrap.txt` (`hprc_het.json` is `data/audit_sources/homogenization/hprc_het.json.xz` decompressed).
 - Promoter of telomeric repeat-containing RNA at chromosome tips: `scripts/ci/terra_tip.sbatch` (runs `scripts/ci/terra_tip_composition.py`, summary `scripts/ci/terra_tip_summary.py`, outputs `scripts/ci/terra_tip_summary.tsv` and `scripts/ci/terra_tip_tss.tsv`) and `scripts/ci/terra_alignability.py`.
 
 ### 9. Duplicon copy trees and gene conversion

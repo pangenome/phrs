@@ -283,7 +283,6 @@ def run(A):
                          ("mouse pairs: one-sided, 1 + count", "scripts/hic/mouse_stage_profile_disambiguation.py", r"cnt \+= r >= obs\n    return dict\(rho=obs, p_perm=\(cnt \+ 1\) / \(perms \+ 1\)"),
                          ("module order and repertoire: two-sided around the permutation mean, arms permuted, 1 + count", "scripts/cladistics/arm_module_arm_permutation.py", r"p2 = \(1 \+ \(abs\(T\[:, q\] - m\[q\]\) >= abs\(o\[q\] - m\[q\]\) - e\)\.sum\(\)\) / \(N \+ 1\)"),
                          ("arm types: count over permutations", "scripts/cladistics/peerq3_arm_type_asymmetry.py", r"pPQ = sum\(1 for g in gperm if g\[2\] <= tot\[3\]\) / n"),
-                         ("telomere length: two-sided, 1 + count", "scripts/ci/telomere_length_by_end.py", r"abs\(spearman\(x, y2\)\) >= r0\n    return \(1 \+ hit\) / \(1 \+ n\)"),
                          ("tip genes: two-sided", "scripts/ci/telomere_profile_arms.py", r'mannwhitneyu\(x, y, alternative="two-sided"\)'),
                          ("Fisher: simulated tables", "scripts/popgen/fst_from_affinity.py", r"fisher\.test\(m, simulate\.p\.value = TRUE")):
         A.fact(G, f"P value rule in the code, {what}", re.search(rx, (A.ROOT / f_).read_text()) is not None, f_)

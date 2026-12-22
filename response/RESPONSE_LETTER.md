@@ -794,7 +794,7 @@ The read-level analysis of Xiao et al. further resolves the 4qA, 4qB, 10qA and 1
 *Karimian et al. 2024.*
 The telomere tracts assembled next to our 18,794 windows reproduce two of the three shortest ends of that study, with 12p and 17p ranking first and fourth of 39 ends without the acrocentric short arms and the sex chromosomes and 20q tenth, but not its longest, with 4q, 12q and 3p ranking 23rd to 32nd.
 Our telomeres come from lymphoblastoid cell lines, whose telomere lengths do not represent those of primary tissue (Lucas et al. 2026), rather than from blood, and we did not test whether this explains the difference.
-Median telomere length per end correlates weakly with how homogenized the end is (Spearman ρ = 0.34 over 35 ends, permutation p = 0.04, and ρ = 0.01 when we include the acrocentric short arms and the sex chromosomes).
+Median telomere length per end shows no significant correlation with how homogenized the end is (Spearman ρ = 0.34 over 35 ends, 95% interval -0.03 to 0.62 from a bootstrap over communities, and ρ = 0.01 when we include the acrocentric short arms and the sex chromosomes).
 
 **Changes.**
 Results "Community structure of subtelomeric sharing", C1 paragraph, and Extended Data Fig. 1 legend (DUX4/DUX4L copies per haplotype).
