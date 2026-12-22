@@ -19,7 +19,7 @@ def run(A):
     rt, rb = q(al["ratio_median_within_10kb"], 1), q(al["ratio_median_beyond_10kb"], 1)
     A.need(G, P, f"divergence relative to alleles falls toward the telomere (median ratio {rb} beyond {cut} kb and {rt} within {cut} kb)", BOTH)
     A.need(G, P, f"Where copies differ by {c2}% or more in the interior, the terminal {cut} kb are less divergent in {hi['paralogous_lower_within']} of {hi['arm_pairs']} pairs of arms", BOTH)
-    A.need(G, P, f"The lower divergence of the terminal {cut} kb in the most divergent pairs of arms", BOTH); A.need(G, P, f"are less divergent in their terminal {cut} kb, their copies interleave", BOTH)
+    A.need(G, P, f"The lower divergence of the terminal {cut} kb in the most divergent pairs of arms", BOTH); A.need(G, P, f"are less divergent in their terminal {cut} kb, haplotypes of both arms of a pair can be closer to the other arm, their copies interleave", BOTH)
     A.need(G, P, f"the paralogous/allelic ratio is lower within {cut} kb of the telomere than beyond in {al['ratio_lower_within']} of the {al['arm_pairs']} pairs of arms with at least {minkb} kb aligned in both zones (median {rt} within and {rb} beyond", BOTH)
     A.need(G, P, f"paralogs are {rt}-fold more diverged than alleles within {cut} kb of the telomere, against {rb}-fold beyond", BOTH)
     arms = tab(ARMS); t, r = [float(x["allelic_pct_within_10kb"]) for x in arms], [float(x["allelic_pct_beyond_10kb"]) for x in arms]
