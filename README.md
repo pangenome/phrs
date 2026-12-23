@@ -333,7 +333,7 @@ bash run_p1.sh --submit v132
 ```
 Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv
 Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.final33.og.lay.tsv.gz --node-comm data/fig2a_node_community.final33.freq754.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.final33.tsv --rotate 332
-Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.bed data/all-vs-all.1Mb.p95.id95.len.final33.tsv data/chm13.chrom.sizes
+Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.final.bed data/all-vs-all.1Mb.p95.id95.len.final33.tsv data/chm13.chrom.sizes
 DATA_DIR=data/final33 Rscript submission/scripts/figures/make_fig4a_human_scatter.R
 cd paper_prep/figures/fig5_concerted && python3 figure_fig5_concerted.py
 python3 submission/scripts/source_data/make_source_data_fig1.py

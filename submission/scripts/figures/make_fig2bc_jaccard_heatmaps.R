@@ -26,7 +26,7 @@ leiden_path <- if (length(args) >= 2) args[[2]] else
 architecture_path <- if (length(args) >= 3) args[[3]] else
   file.path(repo_root, "paper_prep/figures/fig1/architecture_per_arm.tsv")
 chm13_bed_path <- if (length(args) >= 4) args[[4]] else
-  file.path(repo_root, "data/chm13.phrs.bed")
+  file.path(repo_root, "data/chm13.phrs.final.bed")
 projected_path <- if (length(args) >= 5) args[[5]] else
   file.path(repo_root, "data/all-vs-all.1Mb.p95.id95.len.tsv")
 chrom_sizes_path <- if (length(args) >= 6) args[[6]] else
@@ -333,8 +333,8 @@ audit$community_mapping_status <- ifelse(audit$has_arm_community_assignment,
                                          "assigned to arm-level Leiden community",
                                          "no arm-level Leiden community assignment")
 audit$chm13_phr_bed_status <- ifelse(audit$has_called_chm13_phr_bed_interval,
-                                     "called interval present in chm13.phrs.bed",
-                                     "no called interval row in chm13.phrs.bed")
+                                     "called interval present in chm13.phrs.final.bed",
+                                     "no called interval row in chm13.phrs.final.bed")
 audit$projected_chm13_status <- ifelse(
   audit$projected_chm13_rows == 0,
   "no CHM13#0 row in projected all-vs-all table",
@@ -398,7 +398,7 @@ source_audit <- data.frame(
              "This is UPGMA average linkage, not an NJ tree.",
              "Community labels are arm-level Leiden C1-C15 labels; no sequence-level community IDs are used.",
              "Architecture categories do not determine heatmap order.",
-             "BED rows do not include arm labels; p/q is inferred from CHM13 chromosome midpoint using chrom.sizes when available.",
+             "The arm (p or q) is inferred from the CHM13 chromosome midpoint using chrom.sizes when available.",
              "Projected rows are included only to avoid implying that every community-assigned arm has a repo-root CHM13 BED call.",
              "Prior v3 output is not copied; this script regenerates both v5 views.",
              "If a community were absent from the matrix it would be absent here; observed set is all C1-C15.",
