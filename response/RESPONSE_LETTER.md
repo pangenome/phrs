@@ -1110,6 +1110,7 @@ We thank the referee and answer each point below.
 The submitted text did not separate two steps, and we rewrote it.
 We use the 100 kb windows only for the genome-wide survey of Fig. 1a.
 We call PHRs in a separate, complete all-against-all alignment of the 500 kb telomere-anchored flanks, in 5 kb windows walked inward from each telomere, so the PHR call is already ten times finer than the 50 kb windows the referee suggests.
+Windows of 10, 20 and 50 kb give 15,645, 15,645 and 15,646 PHRs, against 15,641 with 5 kb, and windows of 2.5 kb, with alignments of at least 1.5 kb instead of 3 kb, give 15,801.
 The stopping rule, the scan length and the number of chromosomes per window change the number of PHRs as follows.
 Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, limiting the scan to 25 to 400 kb gives 15,641, and requiring 3, 6 or 15 chromosomes per window gives 14,343, 13,372 and 10,010 PHRs.
 An alignment-free call with the same 5 kb windows finds a PHR in all 15,641 flanks of the alignment call and in 413 more (Referee #3, major point 6).
