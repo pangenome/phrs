@@ -9,6 +9,8 @@ sat1110_flank5mb_lengths.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/fla
 telo_500kb_trimmed.fai.cols1-2.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/hprcv2.1Mb.telo_500kb_trimmed.fa.gz.fai	24ab1726f029a98c94a001b7849c3310	cut -f1,2, xz -9e
 remove33.txt	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/remove33.txt	08372f24ec64fc6637f8fcd3d602187d	copied
 HG002_hic_fastq_list.txt	octopus01:/moosefs/guarracino/HPRCv2/data/HiC/HG002	directory	ls of the directory (one file name per line)
+HG002_hic_001.mpairstat	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/hicpro_output/hic_results/stats/001/001.mpairstat	00aa752687b16e9380e234a2d02c78fb	copied
+HG002_hic_used.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic/logs/wprof_hg002.2889801.log	log	R1 file names and read counts of the four pairs whose sum is Total_pairs_processed of HG002_hic_001.mpairstat
 seqtk_version.txt	octopus01:/moosefs/guarracino/git/seqtk/seqtk	601a2b2b58f12ccd84e05cca17646fa6	first 3 lines of the usage message of the binary (md5 is of the binary)
 fig1atl10c.2972807.extract.txt	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/logs/fig1atl10c.2972807.log	afb378558aec0e7b773f24b6fc49e98c	grep of the lines 'TL=10000', the impg query command, 'min-transitive-len 10000' and the impg version
 phr500final33.2927016.extract.txt	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/check/logs/phr500final33.2927016.log	e7b7ccc04cff0dcb74a4cf8c4a0b3c4b	grep of the caller command line, the calls summary line and the paf-dir line

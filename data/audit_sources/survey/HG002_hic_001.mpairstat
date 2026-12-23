@@ -1,0 +1,15 @@
+## merge_statfiles.py
+## dir= bowtie_results/bwt2/001/
+## pattern= *.pairstat
+## Merging 1 files
+## Use /output/hicpro_output/bowtie_results/bwt2/001/001_HG002.bwt2pairs.pairstat as template
+Total_pairs_processed	658550965	100.0
+Unmapped_pairs	1629612	0.247
+Low_qual_pairs	0	0.0
+Unique_paired_alignments	52698721	8.002
+Multiple_pairs_alignments	582137992	88.397
+Pairs_with_singleton	22084640	3.354
+Low_qual_singleton	0	0.0
+Unique_singleton_alignments	0	0.0
+Multiple_singleton_alignments	0	0.0
+Reported_pairs	634836713	96.399

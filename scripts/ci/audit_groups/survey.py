@@ -308,7 +308,9 @@ def run(A):
     need(G, [P], f"The release labels {sum(lv[k] == 'scaffold' for k in ex33 if k in lv) + cl.count('scaffold')} of the {NX} as telomere-to-telomere scaffolds and none as gapless", "scripts/phr-detection/flank_joins_read_check.tsv, data/audit_sources/survey/hprc_t2t/")
     need(G, [P], f"This left {comma(N)} flanks for the all-against-all alignment and PHR calling", CALLS)
     # =============================== paper: Data availability
-    nfq = len(A.raw(D + "HG002_hic_fastq_list.txt").split()); need(G, [P], f"({nfq} FASTQ files under", D + "HG002_hic_fastq_list.txt"); A.exempt(P, "658a-4248-b2b8", X[1])
+    nfq = len(A.raw(D + "HG002_hic_fastq_list.txt").split()); use = A.tsv(D + "HG002_hic_used.tsv"); tot = int(next(l.split("\t")[1] for l in A.raw(D + "HG002_hic_001.mpairstat").splitlines() if l.startswith("Total_pairs_processed"))); names = set(A.raw(D + "HG002_hic_fastq_list.txt").split())
+    fact("the four FASTQ pairs of the HG002 Hi-C map hold every pair HiC-Pro processed and are in the release", sum(int(r["read_pairs"]) for r in use) == tot and all(f"{r['fastq_pair']}_R{m}_001.fastq.gz" in names for r in use for m in (1, 2)), D + "HG002_hic_used.tsv, HG002_hic_001.mpairstat, HG002_hic_fastq_list.txt")
+    need(G, [P], f"Of its {nfq} FASTQ files", D + "HG002_hic_fastq_list.txt"); need(G, [P], f"we used {2 * len(use)}, the two lanes of", D + "HG002_hic_used.tsv"); need(G, [P], f"({comma(tot)} read pairs). CHM13", D + "HG002_hic_001.mpairstat"); A.exempt(P, "658a-4248-b2b8", X[1])
 
     # =============================== letter
     need(G, [L], f"We excluded {NX} chromosome ends with assembly errors at the telomere join (in {NIN} of them no Oxford Nanopore Technologies, ONT, read crosses the join)", WE + "wrong_ends.tsv")
