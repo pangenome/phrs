@@ -1,7 +1,7 @@
 # submission/scripts/figures: main-figure generators
 
 Reproduces every manuscript figure. Most generators read inputs already in the repo (`data/`,
-base R). The Fig. 4, ED4 and ED5 generators read JSON outputs on `/moosefs` (ED5 in its row below, the others in the script headers: `FIG5_INPUT_DIR`, `--json`), the ED6 generator reads `data/audit_sources/terra/telomere_profile_arms.tsv` (written by `scripts/ci/telomere_profile_arms.py`), and write `figure_*.{pdf,png}` next to the script, which we then copy to the file named in the table. Run from the repo root unless noted, then rebuild:
+base R). The Fig. 4, ED4 and ED5 generators read two JSON files that are compressed in `data/audit_sources/homogenization/` (commands below), the ED6 generator reads `data/audit_sources/terra/telomere_profile_arms.tsv` (written by `scripts/ci/telomere_profile_arms.py`), and write `figure_*.{pdf,png}` next to the script, which we then copy to the file named in the table. Run from the repo root unless noted, then rebuild:
 `( cd submission && make )`.
 
 All figures share one style at print size, set in `fig_style.R` (R) and `fig_style.py` (Python): axis titles 7 pt, tick labels, legends and text 6 pt, dense labels 4-5 pt, horizontal tick labels. `( cd submission && bash scripts/figures/make_ed_tif.sh )` writes the Extended Data TIFFs, with a dpi per figure that keeps at least the former pixel width (values in its header). `( cd submission && bash scripts/figures/make_ed_tables_tif.sh )` writes the two Extended Data Tables as `ED_Table1.tif` and `ED_Table2.tif` (600 dpi, title and table body only), cut from `paper.tex` at run time. Each PDF is drawn at its size on the page and `paper.tex` includes it at scale 1 (`overpic [scale=1,abs,unit=1pt]` or a width equal to the PDF width), with panel letters placed in pt. Fig. 1a, Fig. 1b and Fig. 2b are drawn larger (their scripts multiply the font sizes by `PG`) and included at the text width, where their fonts have the same sizes.
@@ -28,9 +28,9 @@ Every figure is computed by a script except ED1 (UCSC browser screenshots).
 | ED2 | `ED_Fig2_copy_number_ontology_heatmap.pdf` | `scripts/community_rerun/ed2_partition.sh V7FINAL_DIR COMMUNITIES_TSV COMMUNITY_BLOCKS_TSV CHROM_SIZES OUT_DIR` (arguments described in its header; runs `make_functional_component_heatmap.R` with a partition) |
 | ED3 | `ED_Fig3_human_contacts.pdf` | `make_ed1_human_contacts.R` (here) |
 | ED4 | `ED_Fig4_paralog_allelic_scope.pdf` | `paper_prep/figures/ed5_paralog_allelic/figure_ed5_paralog_allelic.py` (`ED5_K15` for the partition) |
-| ED5 | `ED_Fig5_duplicon_trees.pdf` | `python3 scripts/cladistics/plot_duplicon_trees.py --json /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final/duplicon_monophyly_pangenome.json scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT --out submission/fig/ExtendedDataFigures/ED_Fig5_duplicon_trees` |
+| ED5 | `ED_Fig5_duplicon_trees.pdf` | `scripts/cladistics/plot_duplicon_trees.py` (command below) |
 | ED6 | `ED_Fig6_telomere_profile.pdf` | `paper_prep/figures/ed6_telomere_profile/figure_ed6_telomere_profile.py` |
-| ED7 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R` (panel a) and `bash submission/scripts/figures/make_fig5_panels.sh` (panels b and c, on the class winners `data/fig5_rel131_*` and `data/fig5_v132_*` of the whole-chromosome 10:10 scan and on `submission/supporting_material/Fig5_pedigree_runs.tsv`) |
+| ED7 | `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png` | `make_fig5_pedigree.R` (panel a), `make_fig5_zoom.R` (panel b, command below, on the class winners `data/fig5_rel131_*` and `data/fig5_v132_*` of the whole-chromosome 10:10 scan) and `bash submission/scripts/figures/make_fig5_panels.sh` (panel c, on the class winners `data/fig5_v132_*` and on `submission/supporting_material/Fig5_pedigree_runs.tsv`) |
 | ED8 | `ED_Fig8_module_maps.pdf` | `paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R` (tables from `scripts/cladistics/arm_module_*.py`) |
 
 `paper.tex` includes vectors (`.pdf`) for every computed panel except Fig. 2A and ED7C (`ED7C_paternal_corrected.png`)
@@ -47,6 +47,13 @@ DATA_DIR=data/final33 Rscript submission/scripts/figures/make_fig4a_human_scatte
 DATA_DIR=data/final33 Rscript submission/scripts/figures/make_ed1_human_contacts.R     # ED3    3-panel replicate on the final graph: CHM13 Hi-C 0.738/688, HG002 Hi-C 0.618/2830, HG002 CiFi 0.198/2757 (20 kbp); without DATA_DIR it uses the March tables in data/
 FIG4B_MATRIX=data/final33/hg002_porec_contact_matrix_20000bp.tsv FIG4B_COMMS=paper_prep/_brainstorming/community_freq754/arm.communities.freq754.paper_names.tsv FIG4B_GLOBAL=paper_prep/_brainstorming/community_freq754/hg002_porec_global_test_20000bp.freq754.tsv Rscript submission/scripts/figures/make_fig4b_porec_community.R    # Fig. 3B  Pore-C contact matrix ordered by community, final PHR set, 754-seed partition. The figure draws all 2,926 cells (B/W 0.052 over all pairs, FIG4B_GLOBAL). The caption B/W 0.093 is over the 2,830 pairs on different chromosomes (scripts/hic/bw_mantel_pairsets.tsv, row HG002_porec_20000 BW freq754 inter). A rerun on 2026-12-11 gives a PNG identical to the submitted one.
 Rscript submission/scripts/figures/make_fig4c_mouse_zygotene.R     # Fig. 3C  mouse 20kb per-pair: zygo rho=0.614 n=1135; trajectory lepto/zygo/pachy/diplo 0.419/0.614/0.576/0.245 (needs the 4 mouse_*_phr_20000bp_seqlevel.tsv)
+# inputs of Fig. 4, ED4 and ED5 in a temporary folder
+D=$(mktemp -d); for f in hprc_het duplicon_monophyly_pangenome; do xz -dc data/audit_sources/homogenization/$f.json.xz > $D/$f.json; done; cp data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv $D/
+(cd paper_prep/figures/fig5_concerted && FIG5_INPUT_DIR=$D python3 figure_fig5_concerted.py)   # Fig. 4, also writes submission/source_data/Source_Data_Fig4.xlsx
+(cd paper_prep/figures/ed5_paralog_allelic && ED5_K15=$D/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv python3 figure_ed5_paralog_allelic.py --json $D/hprc_het.json)   # ED4
+python3 scripts/cladistics/plot_duplicon_trees.py --json $D/duplicon_monophyly_pangenome.json scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT --out submission/fig/ExtendedDataFigures/ED_Fig5_duplicon_trees   # ED5
+# ED7 panel b: released (v1.3.1) and corrected (v1.3.2) assemblies, drawn in v1.3.1 coordinates
+W=PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz; FIG5_ZOOM_REL=data/fig5_rel131_$W FIG5_ZOOM_CORR=data/fig5_v132_$W FIG5_ZOOM_SHIFT=7731 FIG5_ZOOM_CORR_SHIFT=67 Rscript submission/scripts/figures/make_fig5_zoom.R
 ```
 
 These resolve `data/` and `submission/fig/` from their own path (override with
