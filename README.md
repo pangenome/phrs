@@ -14,7 +14,7 @@ This is a research repository, not a software package. Most analyses read large 
 | --- | --- |
 | `submission/` | the manuscript: `paper.tex` (single file), `bibliography.bib`, `fig/` (main and Extended Data figures), `compile.sh` |
 | `paper_prep/figures/<figure>/` | one directory per figure: the script that draws it, `sources.tsv` (inputs), `caption.md` and the rendered PDF/PNG |
-| `data/` | figure and analysis inputs: PHR calls per flank, CHM13 PHR intervals, similarity matrix, community assignments, per-pair similarity and contact tables, CHM13 gene annotation |
+| `data/` | figure and analysis inputs: PHR calls per flank, CHM13 PHR intervals (`data/chm13.phrs.final.bed`), similarity matrix, community assignments, per-pair similarity and contact tables, CHM13 gene annotation |
 | `scripts/phr-detection/` | contig classification and the PHR caller (`find-multichr-regions-incremental.py`) |
 | `scripts/phr_flank5mb/` | PHR calls on 5 Mb flanks (extraction and all-vs-one alignment jobs) |
 | `scripts/cladistics/` | duplicon copy trees (`duplicon_monophyly.py`, `plot_duplicon_trees.py`), pangenome gene families, enrichment controls |
