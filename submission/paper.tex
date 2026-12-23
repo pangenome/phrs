@@ -457,7 +457,7 @@ transcription start site within 2\,kb of the tract and 14 of 46 within 5\,kb. Th
 supplies 9 of the 15 genes, at 1.7--2.5\,kb, and LINC01986 (750\,bp, 3p) and LINC02684 (859\,bp, 11q)
 are the only genes inside 1\,kb. The 11 tip-gene
 arms with a measurable ratio have a median paralogous/allelic divergence ratio of 5.02 against 6.06
-for the 29 other arms beyond 10\,kb of the telomere (Mann--Whitney $p = 0.86$), and of 1.71 against 2.18 within 10\,kb ($p = 0.21$). We detect no association between a gene at the tip and how homogenized an arm is, but the ratio of the two medians beyond 10\,kb, 0.83, has a 95\% bootstrap interval of 0.55 to 1.83.
+for the 29 other arms beyond 10\,kb of the telomere (Mann--Whitney $p = 0.86$), and of 1.71 against 2.18 within 10\,kb ($p = 0.21$). We detect no association between a gene at the tip and how homogenized an arm is, but the ratio of the two medians (tip-gene arms over other arms) beyond 10\,kb, 0.83, has a 95\% bootstrap interval of 0.55 to 1.83.
 
 Per arm, the paralogous/allelic ratio is lower within 10\,kb of the telomere than beyond in 35 of the 42 arms with a ratio (Extended Data Fig.~\ref{fig:ed6}). Beyond 10\,kb it is close to 1 in the acrocentric short arms (C7, median 0.94) and in PAR1 (C15, 0.98), and higher in every other community.
 
@@ -572,7 +572,7 @@ organization.
 
 We find no evidence for a role of the genes at the tip. Whether an arm carries an annotated
 subtelomeric gene starting within 5\,kb of its telomere-proximal end in CHM13, most often a DDX11L pseudogene (9 of 15 genes), is not associated with
-how homogenized that arm is ($p = 0.21$ within 10\,kb of the telomere and $p = 0.86$ beyond), so we have no sign that the gene complement annotated alongside the shared repeat architecture shapes its homogenization.
+how homogenized that arm is ($p = 0.21$ within 10\,kb of the telomere and $p = 0.86$ beyond), so we have no sign that the gene complement annotated alongside the shared repeat architecture shapes its homogenization, but the interval of the ratio between the two groups of arms (0.55 to 1.83 beyond 10\,kb) does not exclude an effect.
 Telomere length is also specific to each chromosome end and conserved across individuals
 \cite{Karimian2024}. The telomere tracts assembled next to our 18,794 windows reproduce two of the three shortest
 ends of that study, 12p and 17p ranking first and fourth of 39 ends without the acrocentric short
@@ -668,7 +668,7 @@ The authors declare no competing interests.
   \caption{\textbf{Pangenome similarity structure and communities.}
     \textbf{a}, 2D layout of the all-subtelomere PHR (pseudo-homolog region) graph (main connected
     component), each node coloured by the arm-level community of the PHR paths
-    crossing it (same community palette as in b). Of the ten nearest nodes of a node, 78\% belong to the same community on average, against 16\% expected from the sizes of the communities. C9, C10 and C13 (2,468, 2,911 and 4,691 of 364,706 nodes) lie under larger communities. The CHM13 SHOX node lies in a separate PAR1 component, so the PAR1 label marks a C15 node of the main component.
+    crossing it (same community palette as in b). Of the ten nodes nearest to a node in the layout, 78\% belong to the same community on average, against 16\% expected from the sizes of the communities. C6, C9, C10 and C13 (15,469, 2,468, 2,911 and 4,691 of 364,706 nodes) lie under other communities and together cover 0.3\% of the coloured area. The CHM13 SHOX node lies in a separate PAR1 component, so the PAR1 label marks a C15 node of the main component.
     \textbf{b}, Arm-level Jaccard similarity heatmap ($41 \times 41$) from the graph of the PHR set, shown
     twice. \emph{Left}, ordered by an average-linkage dendrogram that
     places arms with similar PHR sequence content adjacent (p-arms red,
@@ -842,7 +842,7 @@ of 2 leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs). On the 18,794 f
 raising the identity from 95\% to 97\% or 99\% gives 15,613 and 13,824 PHRs (15,641 at 95\%) on 41 and
 40 arms, the 99\% call losing the 445 PHRs of 7q. Requiring 10 alignments per chromosome instead of 5
 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10\,kb
-on 5p, shared with 11p. The alignments hold no record below 95\% identity. Windows of 10, 20 and 50\,kb give 15,645, 15,645 and 15,646 PHRs, and windows of 2.5\,kb, with alignments of at least 1.5\,kb instead of 3\,kb, give 15,801, the scan always stopping after four failed windows. The median PHR length goes from 102.5\,kb with the smallest windows to 150\,kb with the largest (105\,kb in the final call). All four sizes add one arm, 5p, on three flanks (first window, shared with 8p) or, at 2.5\,kb, on 159 flanks (first 7.5\,kb in 158 of them, shared with 19q in 157).
+on 5p, shared with 11p. The alignments hold no record below 95\% identity. Windows of 10, 20 and 50\,kb give 15,645, 15,645 and 15,646 PHRs, and windows of 2.5\,kb, run with a minimum output length of 1.5\,kb because 3\,kb is longer than the window, give 15,801, the scan always stopping after four failed windows (10\,kb with the smallest windows, 200\,kb with the largest). The median PHR length goes from 102.5\,kb with the smallest windows to 150\,kb with the largest (105\,kb in the final call). All four sizes add one arm, 5p, on three flanks (first window, shared with 8p) or, at 2.5\,kb, on 159 flanks (first 7.5\,kb in 158 of them, shared with 19q in 157).
 We also masked repeats after the alignment, with the RepeatMasker annotation of each assembly: an
 alignment counts only if it keeps 3\,kb of unmasked sequence, and a window with less than 3\,kb of
 unmasked sequence is skipped. Masking satellites, including TAR1, and interstitial telomeric repeats
@@ -882,14 +882,14 @@ each of the seven arms from 5\,kb, at 97\% in 40 of 40 from 20\,kb, and at 95\% 
 \subsection*{The terminal CpG island, GC content and annotatability}
 
 We characterized the sequence immediately inside each telomere on the same telomere-first 500\,kb
-flanks used for PHR calling, cut into 2\,kb bins measured from the junction. Each bin was scored for
+flanks used for PHR calling, in the first 2\,kb from the junction and in ten intervals between 2 and 50\,kb. Each interval was scored for
 GC content and for CpG observed/expected (the count of CpG dinucleotides divided by the count
-expected from the bin's own G and C frequencies), and a CpG island was called where observed/expected
-exceeded 0.6 and GC exceeded 55\% simultaneously. CpG observed/expected between 2 and 50\,kb from the telomere in these
-windows is 0.20--0.26 in the 2\,kb and wider bins, so the threshold lies more than twice above ordinary sequence. To establish that
+expected from the interval's own G and C frequencies), and a CpG island was called where observed/expected
+exceeded 0.6 and GC exceeded 55\% simultaneously. The median CpG observed/expected of these
+windows is 0.20--0.26 in the ten intervals between 2 and 50\,kb, so the threshold lies more than twice above ordinary sequence. To establish that
 the tip windows are subtelomeric rather than telomeric we counted (TTAGGG)+(CCCTAA) units per kb in
-the same bins. Statistics were taken over
-all 18,794 windows, and the island prevalence over all windows of arms other
+the same intervals. Statistics were taken over
+all 18,794 windows, except that CpG observed/expected has no value in the 15 windows without a C or without a G in the first 2\,kb and that one window is entirely N at 48--50\,kb, and the island prevalence over all windows of arms other
 than chrY. We counted non-overlapping matches of the 29\,bp repeat unit of the Xq TERRA promoter
 (T2T-CHM13v2.0 chrX:154255311--154256622 \cite{Santagostino2025}) with at most 7 mismatches on either
 strand. In CHM13 this finds the repeat at 38 of the 39 ends with a reported TERRA promoter and at none
@@ -901,7 +901,7 @@ strand) and measured from the telomere-proximal end of each of the 46 CHM13 wind
 tip-gene arm when its CHM13 end has an annotated start site within 5\,kb, and we compared the per-arm
 paralogous/allelic ratio of Extended Data Fig.~\ref{fig:ed6}, within and beyond 10\,kb of the telomere,
 between tip-gene arms and the other arms (two-sided Mann--Whitney test, chrY arms excluded because
-CHM13 has no Y).
+CHM13 has no Y). The interval of the ratio of the two medians is the percentile interval of 100,000 bootstrap samples of the arms within each group.
 
 \subsection*{Tests of homogenization}
 
@@ -971,7 +971,7 @@ input to pggb v0.7.4 (commit 498c5d7, with wfmash v0.23.0, seqwish v0.7.11, smoo
 \cite{Garrison2024pggb,pangenome_graphs_odgi_GuarracinoHeumos2022,andreace2023pangenome,heumos2024nfcore}.
 We computed a 2D layout of the main connected component with odgi and rendered it
 in R (Fig.~\ref{fig:fig2}a), each node coloured by the dominant arm-level Leiden
-community of the PHR paths crossing it. The arm-level distance matrix is the mean
+community of the PHR paths crossing it. For each node we counted how many of its ten nearest nodes in the layout (distance between node midpoints) carry the same community, and the expected share is the sum of the squared shares of the communities. The arm-level distance matrix is the mean
 pairwise Jaccard distance between PHR sequences within each arm pair. From it, arm-level
 communities were inferred with the Leiden algorithm (R, igraph) after converting distances to graph weights
 (the exponential of minus the distance divided by the median distance) and scanning Leiden resolution from
