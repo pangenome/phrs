@@ -137,7 +137,7 @@ def run(A):
     A.fact(G, "every variant call has the 18,794 flanks of the final set", all({r["seq"] for r in c} == flanks and len(c) == nfl for c in vc.values()), vsrc)
     nv = {v: sum(plen(r) > 0 for r in c) for v, c in vc.items()}
     A.need(G, Lt, f"Raising the identity from {pg(minid)}% to {pg(var['id097'])}% or {pg(var['id099'])}% gives {nv['id097']:,} and {nv['id099']:,} PHRs, and requiring {var['cnt10']} or {var['cnt3']} alignments per chromosome instead of {mincnt} gives {nv['cnt10']:,} and {nv['cnt3']:,} PHRs (Methods).", vs + " + " + vsrc)
-    A.need(G, Lt, f"The alignments hold no record below {wf_p}% identity, and the {kb(window)} kb window is fixed in the stored alignment index.", "scripts/community/flank5mb_wfmash_split.sbatch + " + caller)
+    A.need(G, Lt, f"The alignments hold no record below {wf_p}% identity.", "scripts/community/flank5mb_wfmash_split.sbatch + " + caller)
 
     # ================= alignment-free check (paper Methods, letter k-mer paragraph)
     msA = [r for r in ms if r["in_final"] == "1"]; A.log(f"phr_checks: mash screen rows {len(ms)}, kept {len(msA)} (in_final), dropped {len(ms) - len(msA)} (the excluded ends)"); A.fact(G, "the mash screen rows with in_final are the 18,794 final flanks", {r["flank"] for r in msA} == flanks and len(msA) == nfl, D + "mscreen.flanks.tsv.xz")
@@ -175,7 +175,7 @@ def run(A):
     KC = "scripts/phr-detection/kmer_arm/kmer_phr_call.py"; kchr = A.grab(KC, r"ok = len\(big\) >= (\d+)", int); kmin = A.grab(kc_ctl, r"\$RD/call [\d.]+ \d+ paper(\d+) ", int)
     A.fact(G, "in the k-mer call the own chromosome counts among the chromosomes that pass a window and is dropped from the partners", "part[fl][i] = big - {ch}" in A.raw(KC), KC)
     A.need(G, P, f"A window passed when at least {W[kchr]} chromosomes, its own counting as one, each had at least {W[kmin]} such flanks, and the scan from the telomere stopped after {W[stop]} consecutive failed windows, as in the alignment call.", KC + " + " + kc_ctl)
-    A.need(G, Lt, f"We sketched every {kb(kw)} kb window of every flank with mash and counted another flank as sharing the window when one of its windows lay within a mash distance of {kd}, with the same window and stopping rules.", ks)
+    A.need(G, Lt, f"We sketched every {kb(kw)} kb window of every flank with mash and counted another flank as sharing the window when one of its windows lay within a mash distance of {kd}, with the same window and stopping rules.", ks); A.need(G, Lt, f"This call replaces the aligner with k-mer distances and keeps the window, the numbers of chromosomes and flanks, the identity level (mash distance {kd}) and the stopping rule.", ks)
     kcs = D + "kmer_call.tsv.xz"; A.fact(G, "the k-mer call table has the final flanks and the final PHR lengths", {r["flank"] for r in kc} == flanks and all(int(r["paper_len"]) == plen(F[r["flank"]]) for r in kc), kcs)
     ml, pl = (lambda r: int(r["mash_len"])), (lambda r: int(r["paper_len"])); kboth = [r for r in kc if ml(r) > 0 and pl(r) > 0]; kmo = [r for r in kc if ml(r) > 0 and pl(r) == 0]; kpo = [r for r in kc if ml(r) == 0 and pl(r) > 0]; JAC = 0.8  # Jaccard index of the partner chromosomes that the paper reports
     A.fact(G, "no PHR of the alignment call is missing in the k-mer call and the k-mer PHRs share the telomere end of the PHRs", not kpo and all(int(r["mash_start"]) == 0 for r in kc if ml(r) > 0), kcs)

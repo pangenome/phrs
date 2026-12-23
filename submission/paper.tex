@@ -183,8 +183,8 @@ Leiden community detection~\cite{leiden_traag2019}, which groups a similarity
 network into clusters with stronger within-cluster than between-cluster
 connectivity, partitions the 41 PHR-bearing arms into 15 arm-level communities
 (Fig.~\ref{fig:fig2}b, right).
-The communities recover every previously described case of inter-chromosomal
-subtelomere homology: the two pseudoautosomal pairs Xp/Yp and Xq/Yq
+The communities recover the known cases of inter-chromosomal
+subtelomere homology that we looked for: the two pseudoautosomal pairs Xp/Yp and Xq/Yq
 \cite{Rouyer1986,sexchrompars_bellott2024}, the five acrocentric short arms
 \cite{acrocentric_Altemose2022}, the 10p/18p pair first reported by Linardopoulou
 and colleagues \cite{Linardopoulou2005}, and the 4q/10q D4Z4 pair
@@ -298,7 +298,7 @@ Hudson fixation index ($F_{ST}$) between African (AFR) and each non-African supe
 16 arm/community blocks in which the label can be tested (15 for AMR and EAS), gives 0.08--0.09 (block-jackknife 95\% confidence interval, CI, $-0.02$ to $+0.20$),
 against genome-wide values of 0.11--0.15 that we computed with the same
 estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals. Within non-Africa the
-values are 0.00--0.01, against 0.03--0.10 genome-wide. Every AFR interval includes both zero and the genome-wide value, and over 15 combinations of label threshold and minimum number of sequences per label the AFR estimates run from 0.05 to 0.22 (Methods), so this statistic cannot tell whether the compartment is differentiated like the rest of the genome. All five superpopulations carry PHRs on the same 41 arms, with the same median PHR
+values are 0.00--0.01, against 0.03--0.10 genome-wide. Every AFR interval includes both zero and the genome-wide value, and over 15 combinations of label threshold and minimum number of sequences per label the AFR estimates run from 0.05 to 0.22 (Methods), so for the AFR pairs this statistic cannot tell whether the compartment is differentiated like the rest of the genome. For the non-African pairs the interval lies below the genome-wide value in three of six pairs, and in 30 of the 90 comparisons over the same combinations. All five superpopulations carry PHRs on the same 41 arms, with the same median PHR
 length of 105\,kb and 82.9--83.5\% of flanks carrying a PHR (Supplementary Table~1), and each
 community holds the same share of the PHRs of every superpopulation within 1.2 percentage points
 (Supplementary Table~2).
@@ -345,8 +345,7 @@ content of each end (as pair sums and as absolute differences), arm type, median
 chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.685 in
 CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to
 0.262 in HG002 CiFi, remaining significant throughout ($p<10^{-4}$, Methods). Contact propensity is the
-strongest of these covariates (rank correlation with contact $+0.26$ to $+0.52$) and the largest single
-reason the controlled value is lower. Against non-telomeric segmental duplications matched to the PHR
+strongest of these covariates (rank correlation with contact $+0.26$ to $+0.52$). Against non-telomeric segmental duplications matched to the PHR
 pairs on identity, length and copy number, with standardized mean differences of 0.10 or less, PHRs exceed the
 controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
 intervals excluding zero, but not in HG002 Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($+0.048$ and
@@ -429,8 +428,8 @@ ends, rather than to duplications that have since diverged independently.
 \subsection*{The first two kilobases inside the telomere carry a copy-variable promoter of telomeric repeat-containing RNA}
 
 The first two kilobases inside the telomere are not ordinary subtelomeric sequence. We observe a
-CpG island there (median CpG observed/expected 0.90, GC 64.7\%), against 0.25 and 41.6\% at
-2--5\,kb and 0.22 and 40.5\% at 5--10\,kb. The window is not telomere: it carries a median of 3.5
+CpG island there (median CpG observed/expected 0.92, GC 64.1\%), against 0.23 and 41.1\% at
+2--5\,kb and 0.22 and 40.4\% at 5--10\,kb. The window is not telomere: it carries a median of 3.5
 (TTAGGG)/(CCCTAA) units per kb, where a genuine repeat array runs 150--170. The island is present
 at 77\% of windows on arms without an annotated tip gene and 94\% of windows on arms with one, so it
 is not a by-product of gene annotation.
@@ -456,10 +455,9 @@ a genome-wide 41.6\% \cite{Riethman2004}.
 The genes annotated at the tip are a separate and weaker matter. Seven of 46 ends have an annotated
 transcription start site within 2\,kb of the tract and 14 of 46 within 5\,kb. The DDX11L family
 supplies 9 of the 15 genes, at 1.7--2.5\,kb, and LINC01986 (750\,bp, 3p) and LINC02684 (859\,bp, 11q)
-are the only genes inside 1\,kb. Their presence does not explain the exchange regime: the 11 tip-gene
+are the only genes inside 1\,kb. The 11 tip-gene
 arms with a measurable ratio have a median paralogous/allelic divergence ratio of 5.02 against 6.06
-for the 29 other arms beyond 10\,kb of the telomere (Mann--Whitney $p = 0.86$), and of 1.71 against 2.18 within 10\,kb ($p = 0.21$). Whatever sets how homogenized an arm is, it is not
-which gene happens to be annotated at its end.
+for the 29 other arms beyond 10\,kb of the telomere (Mann--Whitney $p = 0.86$), and of 1.71 against 2.18 within 10\,kb ($p = 0.21$). We detect no association between a gene at the tip and how homogenized an arm is, but the ratio of the two medians beyond 10\,kb, 0.83, has a 95\% bootstrap interval of 0.55 to 1.83.
 
 Per arm, the paralogous/allelic ratio is lower within 10\,kb of the telomere than beyond in 35 of the 42 arms with a ratio (Extended Data Fig.~\ref{fig:ed6}). Beyond 10\,kb it is close to 1 in the acrocentric short arms (C7, median 0.94) and in PAR1 (C15, 0.98), and higher in every other community.
 
@@ -512,9 +510,7 @@ not conserved: order concordance across shared partners is low (median Spearman 
 (Jaccard 0.81 within versus 0.58 between communities, same permutation, $p = 2\times10^{-5}$) and
 the length of the shared blocks (median 13.9 versus 9.9 kb). The inverted exceptions are few: the
 arm pairs that are net inverted are built from thousands of small blocks rather than one
-inverted segment. The 3.51 Mb of subtelomeric sequence mapped here
-traces the routes along which chromosome-end sequence has repeatedly been copied,
-exchanged and homogenized \cite{Dover1982,concerted_evolution_nahr_Hastings2009}.
+inverted segment.
 
 This compartment is also internally organized. Of the communities with three or more arms, only two are built from a single arm
 type: the acrocentric short arms of C7, which carry the ribosomal DNA arrays, and the six q-arms of
@@ -672,8 +668,7 @@ The authors declare no competing interests.
   \caption{\textbf{Pangenome similarity structure and communities.}
     \textbf{a}, 2D layout of the all-subtelomere PHR (pseudo-homolog region) graph (main connected
     component), each node coloured by the arm-level community of the PHR paths
-    crossing it (same community palette as in b), and the communities occupy
-    distinct regions of the layout. C9, C10 and C13 (2,468, 2,911 and 4,691 of 364,706 nodes) lie under larger communities. The CHM13 SHOX node lies in a separate PAR1 component, so the PAR1 label marks a C15 node of the main component.
+    crossing it (same community palette as in b). Of the ten nearest nodes of a node, 78\% belong to the same community on average, against 16\% expected from the sizes of the communities. C9, C10 and C13 (2,468, 2,911 and 4,691 of 364,706 nodes) lie under larger communities. The CHM13 SHOX node lies in a separate PAR1 component, so the PAR1 label marks a C15 node of the main component.
     \textbf{b}, Arm-level Jaccard similarity heatmap ($41 \times 41$) from the graph of the PHR set, shown
     twice. \emph{Left}, ordered by an average-linkage dendrogram that
     places arms with similar PHR sequence content adjacent (p-arms red,
@@ -847,8 +842,7 @@ of 2 leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs). On the 18,794 f
 raising the identity from 95\% to 97\% or 99\% gives 15,613 and 13,824 PHRs (15,641 at 95\%) on 41 and
 40 arms, the 99\% call losing the 445 PHRs of 7q. Requiring 10 alignments per chromosome instead of 5
 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10\,kb
-on 5p, shared with 11p. The alignments hold no record below 95\% identity, and the 5\,kb window is fixed
-in the stored alignment index.
+on 5p, shared with 11p. The alignments hold no record below 95\% identity. Windows of 10, 20 and 50\,kb give 15,645, 15,645 and 15,646 PHRs, and windows of 2.5\,kb, with alignments of at least 1.5\,kb instead of 3\,kb, give 15,801, the scan always stopping after four failed windows. The median PHR length goes from 102.5\,kb with the smallest windows to 150\,kb with the largest (105\,kb in the final call). All four sizes add one arm, 5p, on three flanks (first window, shared with 8p) or, at 2.5\,kb, on 159 flanks (first 7.5\,kb in 158 of them, shared with 19q in 157).
 We also masked repeats after the alignment, with the RepeatMasker annotation of each assembly: an
 alignment counts only if it keeps 3\,kb of unmasked sequence, and a window with less than 3\,kb of
 unmasked sequence is skipped. Masking satellites, including TAR1, and interstitial telomeric repeats
@@ -891,13 +885,11 @@ We characterized the sequence immediately inside each telomere on the same telom
 flanks used for PHR calling, cut into 2\,kb bins measured from the junction. Each bin was scored for
 GC content and for CpG observed/expected (the count of CpG dinucleotides divided by the count
 expected from the bin's own G and C frequencies), and a CpG island was called where observed/expected
-exceeded 0.6 and GC exceeded 55\% simultaneously. Both thresholds were fixed before the distance
-profile was inspected, and CpG observed/expected between 2 and 50\,kb from the telomere in these
-windows is 0.18--0.27 in the 2\,kb and wider bins, so the threshold lies more than twice above ordinary sequence. To establish that
+exceeded 0.6 and GC exceeded 55\% simultaneously. CpG observed/expected between 2 and 50\,kb from the telomere in these
+windows is 0.20--0.26 in the 2\,kb and wider bins, so the threshold lies more than twice above ordinary sequence. To establish that
 the tip windows are subtelomeric rather than telomeric we counted (TTAGGG)+(CCCTAA) units per kb in
 the same bins. Statistics were taken over
-30 or 40 telomere-anchored windows drawn at random from the 18,794 windows (30 for CpG observed/expected
-and GC, 40 for telomeric repeat content), and the island prevalence over all windows of arms other
+all 18,794 windows, and the island prevalence over all windows of arms other
 than chrY. We counted non-overlapping matches of the 29\,bp repeat unit of the Xq TERRA promoter
 (T2T-CHM13v2.0 chrX:154255311--154256622 \cite{Santagostino2025}) with at most 7 mismatches on either
 strand. In CHM13 this finds the repeat at 38 of the 39 ends with a reported TERRA promoter and at none
@@ -1468,10 +1460,10 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     Columns are chromosome ends. The 41 PHR-bearing arms are grouped by
     arm-level PHR community C1--C15 and ordered within each community by the
     subtelomeric-similarity tree. The seven PHR-free arms are appended at right
-    under a grey ``no PHR signal'' header and hold no copies. Cell values are gene-copy counts: duplicated copies are counted
+    under a grey ``no PHR signal'' header and hold no copies. CHM13 has no PHR on 6p, Yp and Yq, so these columns are empty too. Cell values are gene-copy counts: duplicated copies are counted
     separately rather than collapsed by gene name or family, and the values are
     not counts of redundant GO/Reactome terms. 
-    The six rows group the significantly enriched ontology terms into
+    The six rows group 178 of the 189 significantly enriched ontology terms (the other 11 come from CIC and IL9R) into
     DUX4/ZGA (zygotic genome activation)/transcription/nuclear-envelope/cell-cycle,
     WASH/endosomal-actin/exocyst, DDX11/helicase/chromosome,
     SEPTIN14/septin/cytokinesis, WBP1L/CXCL12 signalling and

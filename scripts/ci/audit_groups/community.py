@@ -189,6 +189,8 @@ def run(A):
     mainc = max(cn.values(), key=len); fact("the layout has the nodes of the odgi stats and the main component has the sizes of the longest component", sum(map(len, cn.values())) == nodes == len(nc) and len(mainc) > 0, f"{LY}, {NC}")
     single_c = sorted((c for c, s in comm.items() if len(s) == 1), key=lambda c: int(c[1:])); cc = collections.Counter(nc[n] for n in mainc)
     need(N, f"{', '.join(single_c[:-1])} and {single_c[-1]} ({', '.join(f'{cc[c]:,}' for c in single_c[:-1])} and {cc[single_c[-1]]:,} of {len(mainc):,} nodes) lie under larger communities", f"{LY}, {NC}")
+    LN = S + "fig2a_layout_neighbours.tsv"; ln = {r["community"]: r for r in A.tsv(LN)}; al = ln.pop("all"); fact("the neighbour table has the nodes of every community in the main component", {c: int(r["nodes"]) for c, r in ln.items()} == dict(cc) and int(al["nodes"]) == len(mainc), f"{LN}, {LY}, {NC}")
+    need(N, f"Of the {W[int(al['neighbours'])]} nearest nodes of a node, {100 * float(al['same_community']):.0f}% belong to the same community on average, against {100 * float(al['expected_from_sizes']):.0f}% expected from the sizes of the communities", LN)
     # ---- Referee #3 major point 1 and Referee #1 minor point 11
     n_all = len({armof(r) for r in ct})
     need(L, f"high-identity sharing extends to {n_arm} of {n_all} arms in {len(haps)} assemblies", CT)

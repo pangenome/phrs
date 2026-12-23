@@ -23,7 +23,6 @@ def run(A):
     TAG = "final"  # the rows of the summary table that belong to the final set (the other tag is the submitted set, 18,827 windows)
     FLANK = A.grab(SBATCH, r"\$2 != (\d+)", int) // 1000                                  # flank length (kb) checked by the sbatch
     OE, GC = A.grab(COMPY, r"int\(oe > ([\d.]+) and gc > [\d.]+\)", float), A.grab(COMPY, r"int\(oe > [\d.]+ and gc > ([\d.]+)\)", float)  # island thresholds
-    N30, N40 = A.grab(SUMPY, r"rng\.sample\(names, (\d+)\)", int), A.grab(SUMPY, r"Random\(seed\)\.sample\(names, (\d+)\)", int)  # sampled windows
     T2, T5, T1 = (A.grab(SUMPY, rx, int) // 1000 for rx in (r"if r\[3\] <= (\d+)\}", r"if 0 <= d <= (\d+):", r"if r\[3\] <= (\d+)\]"))  # TSS distance cut-offs (kb)
     BEYOND = A.grab(SUMPY, r'b\["from_kb"\] >= (\d+)', int)                              # the tip-gene test uses the bins from this distance (kb)
     ABIN = A.grab(ALNPY, r"dt // (\d+) \* \d+", int) // 1000                              # width (kb) of the alignability bins
@@ -48,19 +47,17 @@ def run(A):
     ivs = sorted({k[1] for k in comp}, key=lambda s: tuple(map(int, s.split("-")))); span = lambda iv: tuple(map(int, iv.split("-")))
     cur = A.tsv(D + "ed5_arm_curves.tsv.xz"); byarm = {}
     for r in cur: byarm.setdefault(r["arm"], []).append((float(r["from_kb"]), float(r["to_kb"]), float(r["ratio"])))
-    s30, s40 = f"sample{N30}", f"sample{N40}"
     fact = lambda what, ok, src=SUM: A.fact(G, what, ok, src)
     fact("the composition table of the final set has one row set per window of the final list (18,794 windows)", comp[("all", ivs[0], "gc")][0] == nwin)
-    fact("the sampled windows are 30 for CpG and GC and 40 for telomeric repeats, as the Methods state", (comp[(s30, ivs[0], "gc")][0], comp[(s40, ivs[0], "gc")][0]) == (N30, N40))
 
     # ---- Results: the island at 0-2 kb
     first = ivs[0]; w = span(first)[1] - span(first)[0]; a, b = (2, 5), (5, 10)  # the two comparison bins of the sentence
     iv = lambda t: f"{t[0]}-{t[1]}"
-    oe0, gc0 = q(med(s30, first, "cpg_oe"), 2), pct(med(s30, first, "gc"), 1)
-    fact("the 0-2 kb bin passes both island thresholds and the 2-5 and 5-10 kb bins pass neither", float(med(s30, first, "cpg_oe")) > OE and float(med(s30, first, "gc")) > GC and all(float(med(s30, iv(t), "cpg_oe")) < OE and float(med(s30, iv(t), "gc")) < GC for t in (a, b)))
-    A.need(G, P, f"We observe a CpG island there (median CpG observed/expected {oe0}, GC {gc0}%), against {q(med(s30, iv(a), 'cpg_oe'), 2)} and {pct(med(s30, iv(a), 'gc'), 1)}% at {a[0]}-{a[1]} kb and {q(med(s30, iv(b), 'cpg_oe'), 2)} and {pct(med(s30, iv(b), 'gc'), 1)}% at {b[0]}-{b[1]} kb", SUM)
+    oe0, gc0 = q(med("all", first, "cpg_oe"), 2), pct(med("all", first, "gc"), 1)
+    fact("the 0-2 kb bin passes both island thresholds and the 2-5 and 5-10 kb bins pass neither", float(med("all", first, "cpg_oe")) > OE and float(med("all", first, "gc")) > GC and all(float(med("all", iv(t), "cpg_oe")) < OE and float(med("all", iv(t), "gc")) < GC for t in (a, b)))
+    A.need(G, P, f"We observe a CpG island there (median CpG observed/expected {oe0}, GC {gc0}%), against {q(med("all", iv(a), 'cpg_oe'), 2)} and {pct(med("all", iv(a), 'gc'), 1)}% at {a[0]}-{a[1]} kb and {q(med("all", iv(b), 'cpg_oe'), 2)} and {pct(med("all", iv(b), 'gc'), 1)}% at {b[0]}-{b[1]} kb", SUM)
     unit = A.grab(COMPY, r'TEL = re\.compile\(r"(\w+)\|\w+"\)')
-    A.need(G, P, f"it carries a median of {q(med(s40, first, 'telo_units_per_kb'), 1)} (TTAGGG)/(CCCTAA) units per kb, where a genuine repeat array runs", SUM)
+    A.need(G, P, f"it carries a median of {q(med("all", first, 'telo_units_per_kb'), 1)} (TTAGGG)/(CCCTAA) units per kb, where a genuine repeat array runs", SUM)
     fact("a pure (TTAGGG)n array has 1000/6 = 166.7 units per kb, inside the 150-170 of the text", 150 <= 1000 / len(unit) <= 170)
     A.exempt(P, "where a genuine repeat array runs 150-170", EX[4])
     A.need(G, P, f"The island is present at {q(100 * isl['no_tip'][1] / isl['no_tip'][0], 0)}% of windows on arms without an annotated tip gene and {q(100 * isl['tip'][1] / isl['tip'][0], 0)}% of windows on arms with one", SUM)
@@ -109,7 +106,9 @@ def run(A):
     AR = D + "telomere_profile_arms"; ARPY = "scripts/ci/telomere_profile_arms.py"; CUT = A.grab(ARPY, r"^CUT = (\d+)", int); MINBP = A.grab(ARPY, r'"--min-bp", type=int, default=(\d+)', int)
     tg = {r["zone_kb"]: r for r in A.tsv(AR + ".tipgene.tsv")}; tw, tb = tg[f"0-{CUT}"], tg[f"{CUT}-500"]; f2 = lambda v: f"{float(v):.2f}"
     fact("the per-arm test has the same tip-gene and other arms in both zones", (tw["tip_arms"], tw["other_arms"]) == (tb["tip_arms"], tb["other_arms"]), AR + ".tipgene.tsv")
-    A.need(G, P, f"the {tb['tip_arms']} tip-gene arms with a measurable ratio have a median paralogous/allelic divergence ratio of {f2(tb['median_tip'])} against {f2(tb['median_other'])} for the {tb['other_arms']} other arms beyond {CUT} kb of the telomere (Mann-Whitney p = {f2(tb['mann_whitney_p'])}), and of {f2(tw['median_tip'])} against {f2(tw['median_other'])} within {CUT} kb (p = {f2(tw['mann_whitney_p'])})", AR + ".tipgene.tsv")
+    A.need(G, P, f"The {tb['tip_arms']} tip-gene arms with a measurable ratio have a median paralogous/allelic divergence ratio of {f2(tb['median_tip'])} against {f2(tb['median_other'])} for the {tb['other_arms']} other arms beyond {CUT} kb of the telomere (Mann-Whitney p = {f2(tb['mann_whitney_p'])}), and of {f2(tw['median_tip'])} against {f2(tw['median_other'])} within {CUT} kb (p = {f2(tw['mann_whitney_p'])})", AR + ".tipgene.tsv")
+    A.need(G, P, f"We detect no association between a gene at the tip and how homogenized an arm is, but the ratio of the two medians beyond {CUT} kb, {f2(tb['ratio_of_medians'])}, has a {A.lit(95, A.EXEMPT[4])}% bootstrap interval of {f2(tb['ratio_ci95_low'])} to {f2(tb['ratio_ci95_high'])}", AR + ".tipgene.tsv")
+    fact("neither tip-gene test is significant at 0.05 and the interval of the ratio of medians includes 1 in both zones", all(float(r["mann_whitney_p"]) > 0.05 and float(r["ratio_ci95_low"]) < 1 < float(r["ratio_ci95_high"]) for r in (tw, tb)), AR + ".tipgene.tsv")
 
     # ---- Results: alignability and the excluded zone
     al = [r for r in A.tsv(ALN) if r["set"] == TAG and r["rule"] == "target"]; near = [r for r in al if r["bin_kb"] == f"{NEAR}-{NEAR + ABIN}"]; far = [r for r in al if r["bin_kb"] == f">={FAR}"]
@@ -130,10 +129,10 @@ def run(A):
     # ---- Methods: the terminal CpG island, GC content and annotatability
     A.need(G, P, f"on the same telomere-first {FLANK} kb flanks used for PHR calling, cut into {w} kb bins measured from the junction", SBATCH)
     A.need(G, P, f"exceeded {OE} and GC exceeded {q(100 * GC, 0)}% simultaneously", COMPY)
-    far_iv = [t for t in map(span, ivs) if t[0] >= span(ivs[1])[0]]; oes = [float(med(s30, f"{t[0]}-{t[1]}", "cpg_oe")) for t in far_iv]
+    far_iv = [t for t in map(span, ivs) if t[0] >= span(ivs[1])[0]]; oes = [float(med("all", f"{t[0]}-{t[1]}", "cpg_oe")) for t in far_iv]
     fact("the island threshold lies more than twice above the highest median of the bins at 2 kb and beyond", OE > 2 * max(oes))
     A.need(G, P, f"CpG observed/expected between {min(t[0] for t in far_iv)} and {max(t[1] for t in far_iv)} kb from the telomere in these windows is {q(min(oes), 2)}-{q(max(oes), 2)} in the {w} kb and wider bins, so the threshold lies more than twice above ordinary sequence", SUM)
-    A.need(G, P, f"Statistics were taken over {N30} or {N40} telomere-anchored windows drawn at random from the {nwin:,} windows ({N30} for CpG observed/expected and GC, {N40} for telomeric repeat content)", SUM + " + " + D + "keep18794.txt.xz")
+    A.need(G, P, f"Statistics were taken over all {nwin:,} windows, and the island prevalence over all windows of arms other than chrY", SUM + " + " + D + "keep18794.txt.xz")
     A.need(G, P, f"measured from the telomere-proximal end of each of the {nchm} CHM13 windows", D + "keep18794.txt.xz")
     A.need(G, P, f"has an annotated start site within {T5} kb, and we compared the per-arm paralogous/allelic ratio of Extended Data Fig.", SUMPY)
 

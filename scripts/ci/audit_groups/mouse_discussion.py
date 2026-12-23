@@ -145,9 +145,6 @@ def run(A):
     for ph in (f"Across {len(asm)} assemblies we find that high-identity sharing extends to {len(asg)} of {len(arm_all)} arms", f"the {len(asm)}-assembly HPRCv2 panel"): need(G, P, ph, ksrc + " + data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
     o = A.tsv("scripts/cladistics/arm_module_orientation.final33.tsv"); gb = sum(int(x["total_bp"]) for x in o) / 1e9
     need(G, P, f"Across the {n46} CHM13 arm ends and {gb:.1f} Gb of inter-arm alignment", ksrc + " + scripts/cladistics/arm_module_orientation.final33.tsv")
-    bed = [l.split() for l in A.raw("data/chm13.phrs.final.bed").splitlines()]; par = {"chrX_p", "chrX_q", "chrY_p", "chrY_q"}  # acrocentric short arms and pseudoautosomal-region ends are excluded
-    kept = [r for r in bed if r[3] not in ACRO | par]; A.log(f"CHM13 PHRs: {len(bed)}, kept {len(kept)} outside the acrocentric short arms and the pseudoautosomal-region ends, dropped {len(bed) - len(kept)}")
-    need(G, P, f"The {sum(int(r[2]) - int(r[1]) for r in kept) / 1e6:.2f} Mb of subtelomeric sequence mapped here", "data/chm13.phrs.final.bed")
     dv = {r["key"]: r["value"] for r in A.tsv(DS + "divergence_summary.final33.tsv")}; dsrc = DS + "divergence_summary.final33.tsv"
     MU = A.grab("scripts/ci/hprc_heterolog_divergence.py", r"^MU = ([\d.e-]+)", float); A.fact(G, "the substitution rate of the divergence script is the one stored with the final run", abs(MU - float(dv["mu"])) < 1e-12, dsrc)
     Rav = float(dv["paralog_inter_chrom.d_sub_median_record"]) / float(dv["allelic_between_indiv.d_sub_median_record"])

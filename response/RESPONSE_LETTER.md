@@ -7,7 +7,7 @@ Dear Dr. Trenkmann,
 We thank you and the five referees for their review.
 You asked us to bring out the novelty and the advance over the literature and to give more mechanistic insight.
 We answer the first in the response to Referee #3, major point 1. For the second, we added tests that separate repeated exchange from independent duplication (Referee #1, major point 1), and we state that whether 3D proximity causes exchange remains open.
-The referees found real defects. We corrected them, and where we did not change the analysis as asked (the 5 kb window of the call, the comparison of meiotic stages) we say why.
+The referees found real defects. We corrected them, and where we did not change the analysis as asked (the comparison of meiotic stages) we say why.
 We retracted both pedigree exchange candidates, because one came from an assembly error and the other from an alignment artefact in the transmission to PAN027 (mother) and from a comparison with the paternal copy of PAN028 (granddaughter) in the transmission to her.
 We added the tests of concerted evolution that Referee #1 asked for, and they now form a Results section of their own.
 We tested the contact analyses against simulated placement errors, Hi-C reads with MAPQ ≥ 2, covariates and matched segmental duplications, and we reduced the contact claims to what these controls support.
@@ -515,8 +515,8 @@ We restricted "walking inward from each telomere until inter-chromosomal similar
 *Parameters and their sensitivity.*
 We justify each parameter of the call by measuring how much the result depends on it.
 Stopping after one, two or three failed windows instead of four gives 15,600, 15,638 and 15,641 PHRs, and limiting the inward scan to 25 to 400 kb gives 15,641, all on the same 41 arms.
-Raising the identity from 95% to 97% or 99% gives 15,613 and 13,824 PHRs, and requiring 10 or 3 alignments per chromosome instead of 5 gives 15,638 and 15,654 PHRs (Methods). The alignments hold no record below 95% identity, and the 5 kb window is fixed in the stored alignment index.
-We therefore also repeated the PHR call without alignments, which uses none of these parameters.
+Raising the identity from 95% to 97% or 99% gives 15,613 and 13,824 PHRs, and requiring 10 or 3 alignments per chromosome instead of 5 gives 15,638 and 15,654 PHRs (Methods). The alignments hold no record below 95% identity. Windows of 10, 20 and 50 kb give 15,645, 15,645 and 15,646 PHRs, and windows of 2.5 kb, with alignments of at least 1.5 kb instead of 3 kb, give 15,801, the scan always stopping after four failed windows. The median PHR length goes from 102.5 kb with the smallest windows to 150 kb with the largest (105 kb in the final call). All four sizes add one arm, 5p, on three flanks (first window, shared with 8p) or, at 2.5 kb, on 159 flanks (first 7.5 kb in 158 of them, shared with 19q in 157).
+We also repeated the PHR call without alignments. This call replaces the aligner with k-mer distances and keeps the window, the numbers of chromosomes and flanks, the identity level (mash distance 0.05) and the stopping rule.
 We sketched every 5 kb window of every flank with mash and counted another flank as sharing the window when one of its windows lay within a mash distance of 0.05, with the same window and stopping rules.
 Of the 18,794 flanks, both calls find a PHR in 15,641, the k-mer call alone in 413 and the alignment call alone in none.
 The k-mer PHRs lie on the same 41 arms, plus 5 to 10 kb next to the telomere on 371 chr8q flanks, whose telomeric windows match flanks of chr9, chr16 and chr3, and 10 kb on one chr5p flank.
@@ -781,7 +781,8 @@ The referee's premise is supported: duplications are more often stratified betwe
 Hudson F_ST between Africans (AFR) and each non-African superpopulation, computed on a cross-arm label of each PHR sequence over the 16 arm/community blocks in which the label can be tested, is 0.08 to 0.09 (block-jackknife 95% CI -0.02 to +0.20), against genome-wide values of 0.11 to 0.15 that we computed with the same estimator from 35.4 million biallelic autosomal single-nucleotide variants (SNVs) of the same 231 individuals in the HPRC v2 Minigraph-Cactus variant call format (VCF) file.
 Within non-Africa the subtelomeric values are 0.00 to 0.01, against 0.03 to 0.10 genome-wide.
 Both sides use the same 231 individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input.
-Every AFR interval includes both zero and the genome-wide value, and over 15 combinations of label threshold and minimum number of sequences per label the AFR estimates run from 0.05 to 0.22, so this statistic cannot tell whether subtelomeric sharing is differentiated like the rest of the genome.
+Every AFR interval includes both zero and the genome-wide value, and over 15 combinations of label threshold and minimum number of sequences per label the AFR estimates run from 0.05 to 0.22, so for the AFR pairs this statistic cannot tell whether subtelomeric sharing is differentiated like the rest of the genome.
+For the non-African pairs the interval lies below the genome-wide value in three of six pairs, and in 30 of the 90 comparisons over the same combinations.
 Across the 16 blocks the AFR-versus-non-African values span -0.01 to +0.31: the five blocks in which the cross-arm label differs between superpopulations (Fisher test, adjusted P < 0.05, Methods) give 0.14 to 0.17 together and the other 11 give 0.00 to 0.03. The two PAR1 blocks (Xp and Yp) do not pass that test (adjusted P 0.64 and 0.26), and because Xp and Yp carry the same sequence the cross-arm label cannot separate them.
 In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table 1).
 Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs, Supplementary Table 2).
@@ -926,7 +927,7 @@ We now interpret contact at a PHR window as an aggregate over its near-identical
 *Covariates.*
 In one partial Mantel test, over the 803 pairs of arms on different chromosomes in each HG002 dataset and 652 in CHM13 Hi-C, we controlled simultaneously for A/B compartment, Alu and L1 content of each end, arm type, median PHR length, chromosome size and each arm's general contact propensity. A/B compartment, Alu, L1 and chromosome size enter as the pair sum and the absolute difference, median PHR length and contact propensity as the sum, and arm type as whether both arms are p or both q and as the number of acrocentric short arms and of X or Y arms in the pair.
 The correlation falls from 0.748 to 0.685 in CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to 0.262 in HG002 CiFi, and it stays significant throughout (p < 10^-4).
-Contact propensity is the strongest of these covariates (rank correlation with contact +0.26 to +0.52) and the largest single reason the controlled value is lower.
+Contact propensity is the strongest of these covariates (rank correlation with contact +0.26 to +0.52).
 Every PHR starts at the telomere, so telomere position is fixed by design, and median PHR length enters as a covariate.
 We also compared PHR pairs with matched non-telomeric segmental duplications, and PHR pairs exceed the controls in Pore-C and CiFi but not in Hi-C (Referee #1, major point 5).
 
@@ -1005,10 +1006,11 @@ We tested each threshold that the stored alignments let us vary, and we repeated
   The alignments hold no record below 95% identity, so we cannot lower it.
 - Five alignments per chromosome.
   Requiring 10 alignments instead of 5 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10 kb on 5p, shared with 11p.
-- The 5 kb window is fixed in the stored alignment index, and we did not vary it.
+- Window of 5 kb.
+  Windows of 10, 20 and 50 kb give 15,645, 15,645 and 15,646 PHRs, and windows of 2.5 kb, with alignments of at least 1.5 kb instead of 3 kb, give 15,801, the scan always stopping after four failed windows. The median PHR length goes from 102.5 kb with the smallest windows to 150 kb with the largest (105 kb in the final call). All four sizes add one arm, 5p, on three flanks (first window, shared with 8p) or, at 2.5 kb, on 159 flanks (first 7.5 kb in 158 of them, shared with 19q in 157).
   We repeated the call with mash distances on 5 kb windows, without alignments, and both calls find a PHR in 15,641 flanks, the k-mer call alone in 413 and the alignment call alone in none, on the same 41 arms plus 5 to 10 kb next to the telomere on 371 chr8q flanks and 10 kb on one chr5p flank.
 
-The arm count therefore stays at 41 under every threshold we varied except three, the number of chromosomes required per window (37 to 40 arms when we require three or more, 48 when we require one), a 99% identity (40 arms, 7q lost) and three alignments per chromosome (42 arms, 13 PHRs of 10 kb on 5p).
+The arm count therefore stays at 41 under every threshold we varied except four, the number of chromosomes required per window (37 to 40 arms when we require three or more, 48 when we require one), a 99% identity (40 arms, 7q lost), three alignments per chromosome (42 arms, 13 PHRs of 10 kb on 5p) and the window size (42 arms with each of the four other sizes, 5p added).
 
 **Changes.**
 Methods "Alignment, implicit pangenome graph and PHR detection" (sensitivity).

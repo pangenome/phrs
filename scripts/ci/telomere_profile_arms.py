@@ -12,11 +12,12 @@ Outputs: OUT.tsv (one row per arm), OUT.community.tsv (median per community and 
 usage: telomere_profile_arms.py TABLE.tsv.xz ASSIGNMENTS.tsv TIP_SUMMARY.tsv OUT [--min-bp 100000] [--offsets lt50,50_499,500_1999]"""
 import argparse, csv, lzma, statistics as st, sys, time
 from collections import defaultdict
+import numpy as np
 from scipy.stats import mannwhitneyu
 ap = argparse.ArgumentParser(); [ap.add_argument(x) for x in ("table", "assignments", "tip", "out")]; ap.add_argument("--min-bp", type=int, default=100000); ap.add_argument("--offsets", default="lt50,50_499,500_1999", help="offset classes counted (lt50, 50_499, 500_1999, ge2000)"); a = ap.parse_args()
 log = lambda s: print(f"[{time.strftime('%F %T %Z')}] {s}", file=sys.stderr, flush=True)
 log(f"input {a.table}, assignments {a.assignments}, tip summary {a.tip}, out {a.out}, min aligned bases per arm, class and zone {a.min_bp}, offset classes {a.offsets}")
-CUT = 10; ZONES = (f"0-{CUT}", f"{CUT}-500")
+CUT = 10; BOOT = 100000; ZONES = (f"0-{CUT}", f"{CUT}-500")
 M = [f"match_off_{o}" for o in a.offsets.split(",")]; X = [f"mismatch_off_{o}" for o in a.offsets.split(",")]
 cnt, n = defaultdict(lambda: [0, 0]), 0
 for r in csv.DictReader(lzma.open(a.table, "rt"), delimiter="\t"):
@@ -51,9 +52,10 @@ with open(a.out + ".community.tsv", "w") as f:
 tip = next(l for l in open(a.tip) if l.startswith("tss_within_2kb_ends")).rstrip("\n").split("\t"); tip = set(tip[tip.index("tip_arms") + 1].split(","))
 log(f"tip-gene arms: {len(tip)}")
 with open(a.out + ".tipgene.tsv", "w") as f:
-    f.write("zone_kb\ttip_arms\tmedian_tip\tother_arms\tmedian_other\tmann_whitney_p\n")
+    f.write("zone_kb\ttip_arms\tmedian_tip\tother_arms\tmedian_other\tmann_whitney_p\tratio_of_medians\tratio_ci95_low\tratio_ci95_high\n"); rng = np.random.default_rng(1)
     for z in ZONES:
         x = [v for k, v in val[z].items() if k in tip and not k.startswith("chrY")]; y = [v for k, v in val[z].items() if k not in tip and not k.startswith("chrY")]
         p = mannwhitneyu(x, y, alternative="two-sided").pvalue
-        f.write(f"{z}\t{len(x)}\t{st.median(x):.4f}\t{len(y)}\t{st.median(y):.4f}\t{p:.4f}\n"); log(f"tip-gene test zone {z}: {len(x)} tip arms median {st.median(x):.2f}, {len(y)} other arms median {st.median(y):.2f}, p {p:.3f}")
+        b = np.percentile(np.median(rng.choice(x, (BOOT, len(x))), axis=1) / np.median(rng.choice(y, (BOOT, len(y))), axis=1), (2.5, 97.5))  # arms resampled within each group
+        f.write(f"{z}\t{len(x)}\t{st.median(x):.4f}\t{len(y)}\t{st.median(y):.4f}\t{p:.4f}\t{st.median(x) / st.median(y):.4f}\t{b[0]:.4f}\t{b[1]:.4f}\n"); log(f"tip-gene test zone {z}: {len(x)} tip arms median {st.median(x):.2f}, {len(y)} other arms median {st.median(y):.2f}, p {p:.3f}")
 log("done")
