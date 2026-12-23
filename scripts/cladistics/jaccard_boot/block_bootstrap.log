@@ -1,0 +1,2 @@
+block 10000 bp: 565 blocks, replicate 0 against the paper's arm matrix: max |difference| 3.49e-08, 1000 replicates
+block 100000 bp: 57 blocks, replicate 0 against the paper's arm matrix: max |difference| 3.49e-08, 1000 replicates

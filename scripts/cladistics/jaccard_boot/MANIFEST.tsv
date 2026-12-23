@@ -1,2 +1,4 @@
 file	md5	note
 octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/jaccard_boot/arm_boot.tsv.gz	d8d3d13fb140f59bea656102f094bd79	1,001 arm matrices (rep 0 = observed, equals communities/arm.dist_matrix.tsv to 1.33e-15), job 2994585
+lambda01:/scratch/guarracino/tmp/phrs/blockboot/b10000.tsv.gz	b558f27e0d92d3a223c50e30921f4750	1,001 arm matrices with weighted blocks of 10 kb (rep 0 = observed), jaccard_block_boot.py, input of block_10kb.clade_support.tsv and block_10kb.leiden.replicates.tsv.gz
+lambda01:/scratch/guarracino/tmp/phrs/blockboot/b100000.tsv.gz	46b1ac82f685f42192e8ccfbd5e962da	1,001 arm matrices with weighted blocks of 100 kb (rep 0 = observed), jaccard_block_boot.py, input of block_100kb.clade_support.tsv and block_100kb.leiden.replicates.tsv.gz

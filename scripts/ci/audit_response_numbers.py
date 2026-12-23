@@ -248,6 +248,21 @@ def clade():
     need("clade", PAPER, f"{WORD[n - 1].capitalize()} of the {WORD[n]} communities with two or more arms are recovered in at least {fl}% of replicates by both methods, C6 in all of them", src)
     need("clade", PAPER, f"{low[0][1]} ({arms}) is recovered in {worst['support_nj_pct']}% of neighbour-joining trees and in {worst['support_upgma_pct']}% of UPGMA trees", src)
     need("clade", LETTER, f"{n - 1} of the {n} communities with two or more arms are recovered in at least {fl}% of replicates", src)
+    J = "scripts/cladistics/jaccard_boot/"; bs, bl = J + "block_{}kb.clade_support.tsv", J + "block_{}kb.leiden.replicates.tsv.gz"; KB = [int(x) for x in grab(J + "jaccard_block_boot.py", r"sizes in kb (\d+ \d+)").split()]; G5 = [a for a in c["C6"]["arms"].split() if a != "17_q"]; jk = next(r for r in tsv(src) if r["clade"].endswith("-seed)")); cj = jk["arms"].split(); n2 = re.search(r"(\d+)-seed", jk["clade"])[1]
+    sp = {b: {r["clade"]: [float(r["support_nj_pct"]), float(r["support_upgma_pct"])] for r in tsv(bs.format(b))} for b in KB}; top = ["C1", "C2", "C4", "C7", "C14", "C15"]; mid = ["C5", "C6", "C11"]; rest = ["C8", "C3", "C12"]
+    v = lambda cs, bb: sorted(x for b in bb for k in cs for x in sp[b][k]); r1 = lambda cs, bb: f"{v(cs, bb)[0]:.1f} to {v(cs, bb)[-1]:.1f}"; fact("clade", "the block bootstrap names every community with two or more arms once", sorted(top + mid + rest) == sorted(c), bs)
+    SEEDS = "data/audit_sources/community/arm-leiden.seeds.tsv.xz"; sq = [len({q[a] for a in cj}) == 1 for q in ({a.replace("chr", "").replace("arm", ""): i for i, g in enumerate(r["partition"].split(" | ")) for a in g.split("+")} for r in tsv(SEEDS))]; lr, wh = {}, {}
+    for b in KB:
+        rows = [r for r in tsv(bl.format(b)) if r["rep"] != "0"]; q = [{a.replace("chr", ""): i for i, g in enumerate(r["partition"].split(" | ")) for a in g.split("+")} for r in rows]; f5 = [len({x[a] for a in G5}) == 1 for x in q]
+        wh[b] = {a: 100 * st.mean(sum(x[a] == x[o] for o in G5 + ["17_q"] if o != a) >= 3 for x in q) for a in G5 + ["17_q"]}
+        lr[b] = (len({r["rep"] for r in rows}), len({r["seed"] for r in rows}), 100 * st.mean(len({x[a] for a in cj}) == 1 for x in q), 100 * st.mean(f5), 100 * st.mean(k and x["17_q"] != x[G5[0]] for k, x in zip(f5, q)))
+    nb = {b: grab(J + "block_bootstrap.log", rf"block {b}000 bp: (\d+) blocks") for b in KB}; b1, b2 = KB; nr, ns = lr[b1][:2]; fact("clade", "both block sizes have the same replicates and seeds", lr[b1][:2] == lr[b2][:2], bl)
+    need("clade", PAPER, f"into blocks of {b1} kb ({nb[b1]} blocks) or {b2} kb ({nb[b2]} blocks), gave every block a random weight (exponential distribution, mean {grab(J + 'jaccard_block_boot.py', r'[.]exponential[(]([0-9]+), nb[)]')}) in each of {nr:,} replicates", J + "block_bootstrap.log")
+    need("clade", PAPER, f"{', '.join(top[:-1])} and {top[-1]} are recovered in at least {v(top, KB)[0]:.1f}% of the trees", bs); need("clade", PAPER, f"{', '.join(mid[:-1])} and {mid[-1]} are recovered in {r1(mid, [b1])}% of the trees with {b1} kb blocks and in {r1(mid, [b2])}% with {b2} kb blocks, {rest[0]} in {r1(rest[:1], KB)}% over both block sizes, {rest[1]} in {r1(rest[1:2], KB)}% and {rest[2]} in {r1(rest[2:], KB)}%", bs)
+    need("clade", PAPER, f"with Leiden ({WORD[ns]} seeds each), the {WORD[len(cj)]} arms that the {n2}-seed partition joins fall in one community in {lr[b1][2]:.1f}% of the runs with {b1} kb blocks and in {lr[b2][2]:.1f}% with {b2} kb blocks, against {100 * st.mean(sq):.1f}% of the {len(sq):,} seeds on the full data", f"{bl}, {SEEDS}")
+    fact("clade", "17q is the arm that leaves C6: without it the other five stay together, and no other arm is as often outside", all(min(o[a] for a in G5) > o["17_q"] for o in wh.values()), bl)
+    x1, x2 = sp[b1]["C6"], sp[b2]["C6"]; fact("clade", "C6 has the same rounded support in both trees with 100 kb blocks", f"{x2[0]:.0f}" == f"{x2[1]:.0f}", bs)
+    need("clade", LETTER, f"C6 is recovered in {min(x1):.0f} to {max(x1):.0f}% of the trees with {b1} kb blocks and in {x2[0]:.0f}% with {b2} kb blocks. In the Leiden runs of this test the other {WORD[len(G5)]} arms of C6 stay together in {lr[b1][3]:.1f}% and {lr[b2][3]:.1f}% of the runs, and 17q leaves them in {lr[b1][4]:.0f}% and {lr[b2][4]:.0f}%", f"{bs}, {bl}")
 
 
 def armtype():

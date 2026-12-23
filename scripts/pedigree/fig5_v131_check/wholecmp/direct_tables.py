@@ -4,6 +4,7 @@ Rule: at least 5 windows of 2 kb in a row, each with at most 1 difference to ano
 chromosome (or without a full alignment to them). usage: direct_tables.py OUT_DIR
 Out: direct_scan.runs.tsv      runs of the three transmissions
      direct_scan.implants.tsv  the implanted exchanges (implant.py, direct_implant.sbatch) and whether a run overlaps them, runs elsewhere as chrom rows with donor "none"
+     direct_scan.implants_ends.tsv  the same for the exchanges between the last 500 kb of the other autosomal arms (ENDS=1 IDIR=implants_ends)
      direct_scan.unjudged.tsv  kb of the profiled windows without a full alignment to any parental chromosome, by content (N, sequence) and place"""
 import collections, csv, glob, importlib.util as u, os, sys
 V = "/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/wholecmp/"; D = V + "direct/"; OUT = sys.argv[1]; W, MINW = 2000, 5
@@ -27,15 +28,16 @@ with open(f"{OUT}/direct_scan.runs.tsv", "w") as f:
     for t in ("pat", "mat", "kid"):
         R = runs(f"{D}{t}.windows.tsv"); print(t, "runs", R)
         for r in R: print(t, *r, sep="\t", file=f)
-S = collections.defaultdict(lambda: [0, 0, 0])
-with open(f"{OUT}/direct_scan.implants.tsv", "w") as f:
-    print("transmission", "length", "chrom", "start", "end", "donor", "differences_replaced", "found", sep="\t", file=f)
-    for p in sorted(glob.glob(D + "implants/*.truth.tsv")):
-        t, L = os.path.basename(p).split(".")[:2]; T = list(csv.DictReader(open(p), delimiter="\t")); R = runs(p.replace("truth", "windows"))
-        for x in T: h = int(any(hit(r, x) for r in R)); S[int(L)][0] += 1; S[int(L)][1] += h; print(t, L, x["chrom"], x["start"], x["end"], x["donor"], x["differences_replaced"], h, sep="\t", file=f)
-        for r in R:
-            if not any(hit(r, x) for x in T): S[int(L)][2] += 1; print(t, L, *r[:3], "none", "NA", "NA", sep="\t", file=f)
-print("implants, found, runs elsewhere", {L: (*z, f"{100 * z[1] / z[0]:.1f}%") for L, z in sorted(S.items())})
+for I in ("implants", "implants_ends"):
+    S = collections.defaultdict(lambda: [0, 0, 0])
+    with open(f"{OUT}/direct_scan.{I}.tsv", "w") as f:
+        print("transmission", "length", "chrom", "start", "end", "donor", "differences_replaced", "found", sep="\t", file=f)
+        for p in sorted(glob.glob(f"{D}{I}/*.truth.tsv")):
+            t, L = os.path.basename(p).split(".")[:2]; T = list(csv.DictReader(open(p), delimiter="\t")); R = runs(p.replace("truth", "windows"))
+            for x in T: h = int(any(hit(r, x) for r in R)); S[int(L)][0] += 1; S[int(L)][1] += h; print(t, L, x["chrom"], x["start"], x["end"], x["donor"], x["differences_replaced"], h, sep="\t", file=f)
+            for r in R:
+                if not any(hit(r, x) for x in T): S[int(L)][2] += 1; print(t, L, *r[:3], "none", "NA", "NA", sep="\t", file=f)
+    print(I, "implants, found, runs elsewhere", {L: (*z, f"{100 * z[1] / z[0]:.1f}%") for L, z in sorted(S.items())})
 with open(f"{OUT}/direct_scan.unjudged.tsv", "w") as f:
     print("transmission", "place", "content", "kb", sep="\t", file=f)
     for t in ("pat", "mat", "kid"):

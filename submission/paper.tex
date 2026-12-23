@@ -1085,6 +1085,7 @@ recovered in 99.9\% of neighbour-joining trees and in 2.3\% of UPGMA trees, and 
 the UPGMA tree of the full data. The five acrocentric short arms are recovered in every replicate, and
 so is their grouping with 4p. The six arms that the 213-seed partition joins (3q, 7p, 9q, 11p, 16q,
 19p) are recovered in 0.1\% and 5.6\% of replicates.
+This bootstrap does not show how much a community rests on a few parts of the graph, so we also resampled the graph. We cut it along its node order into blocks of 10\,kb (565 blocks) or 100\,kb (57 blocks), gave every block a random weight (exponential distribution, mean 1) in each of 1,000 replicates, and recomputed all Jaccard distances with the node lengths multiplied by these weights. C1, C2, C4, C7, C14 and C15 are recovered in at least 99.5\% of the trees. C5, C6 and C11 are recovered in 90.1 to 96.5\% of the trees with 10\,kb blocks and in 78.6 to 82.4\% with 100\,kb blocks, C8 in 51.7 to 68.5\% over both block sizes, C3 in 39.0 to 52.1\% and C12 in 27.5 to 40.9\%. When we cluster the same replicates with Leiden (three seeds each), the six arms that the 213-seed partition joins fall in one community in 46.3\% of the runs with 10\,kb blocks and in 37.5\% with 100\,kb blocks, against 24.6\% of the 1,000 seeds on the full data.
 $F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
 bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
@@ -1360,6 +1361,7 @@ Extended Data Fig.~\ref{fig:ed7}c shows the runs that both scans find. To measur
 short arms of each parent at random positions, put each in place of the matching stretch (aligned over at least 95\% of its length) of another acrocentric short arm
 of the child, at least 60\,kb from assembly gaps, and repeated the scan on the five acrocentric chromosomes. It finds 35 of 240 stretches of 10\,kb (15\%), 197 of 240 of 20\,kb (82\%) and 221 of 240 of
 40\,kb (92\%), and no run elsewhere on these chromosomes.
+The same test between the last 500\,kb of the other autosomal arms (29 of these 39 arms received a stretch) finds 26 of 160 stretches of 10\,kb (16\%), 107 of 129 of 20\,kb (83\%) and 80 of 87 of 40\,kb (92\%), and no run elsewhere on the 22 autosomes.
 
 \emph{Chromosome-copy assignment.} Haplotype-resolved assemblies separate the two
 copies of every chromosome but do not record which parent contributed each copy. For this

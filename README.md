@@ -185,6 +185,13 @@ cd scripts/cladistics/jaccard_boot; Rscript jaccard_boot_trees.R arm_boot.tsv.gz
 
 - Input: the odgi similarity table, `$P/pggb_final33/communities/arm.dist_matrix.tsv`.
 - Output: `arm_boot.tsv.gz` (1,001 matrices), `scripts/cladistics/jaccard_boot/clade_support.tsv`.
+- Bootstrap over the graph: `scripts/cladistics/jaccard_boot/jaccard_block_boot.py` gives random weights to blocks of the graph (10 kb and 100 kb, 4 GPUs of lambda01), then the same trees and the Leiden clustering of every replicate. Output: `scripts/cladistics/jaccard_boot/block_{10,100}kb.clade_support.tsv` and `block_{10,100}kb.leiden.replicates.tsv.gz`.
+
+```
+python3 jaccard_block_boot.py $P/pggb_final33/pggb/*.final.gfa $P/pggb_final33/communities/arm.dist_matrix.tsv 10000 1000 4 b10000.tsv.gz
+Rscript jaccard_boot_trees.R b10000.tsv.gz /home/guarracino/git/phrs/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv block_10kb.clade_support.tsv
+Rscript jaccard_boot_leiden.R b10000.tsv.gz /home/guarracino/git/phrs/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv 3 14 block_10kb.leiden
+```
 
 ### 8. Allelic and paralogous divergence, exchange regimes, telomere length
 

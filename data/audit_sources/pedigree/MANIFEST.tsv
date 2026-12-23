@@ -36,3 +36,4 @@ acro_other_censat.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/was
 last_runs.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/wholecmp/direct/last_runs.tsv	cb40d5d0dbd72c6a3c42c61100a03438	copied (scripts/pedigree/fig5_v131_check/wholecmp/last_runs.sbatch)
 direct_scan.chr21_windows.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/wholecmp/direct/pat.windows.tsv	78c8a1239f84f259144c9841e3072ab6	rows PAN027#2#chr21 3,000,000-3,034,000
 tract_9q_all_arms.tsv.xz	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/tract_9q/flanks.minimap2.tsv	NA	columns target, tract_bp_covered, matches, mismatches of all 18,794 ends (job 2995979)
+direct_scan.implants_ends.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/v132/wholecmp/direct/implants_ends/	NA	made by scripts/pedigree/fig5_v131_check/wholecmp/direct_tables.py from the truth and windows tables of jobs 2998502-2998510
