@@ -1027,9 +1027,9 @@ New Methods section "Alignment-free check of PHR calling".
 We now call the Jaccard measure "pangenome similarity" and "shared sequence", and we added two positional analyses.
 The first is the positional profile test of Fig. 1a (major point 2).
 The second measures order and orientation of the shared modules along the chromosome ends (Extended Data Fig. 8).
-Across 757 arm pairs and 9.5 Gb of inter-arm alignment, 98.6% of matched base pairs lie in the same orientation relative to the telomere, whereas order concordance across shared partners is low (median Spearman ρ 0.21 within and 0.02 between communities, two-sided p = 0.047 when we permute the communities over the arms, and p = 0.065 when we compare only pairs that share as many partner arms).
-Community membership tracks the module repertoire (Jaccard 0.81 within against 0.58 between communities, same permutation, p = 2 × 10^-5) and the length of the shared blocks (median 13.9 against 9.9 kb), rather than their arrangement.
-The referee's distinction therefore holds in the data, and the communities share sequence content in a consistent orientation, not a conserved order.
+Across 756 arm pairs and 9.7 Gb of inter-arm alignment, 98.7% of matched base pairs lie in the same orientation relative to the telomere, and order concordance across shared partners is higher within communities than between them (median Spearman ρ 0.77 within and 0.29 between communities, two-sided p = 1 × 10^-5 when we permute the communities over the arms, and p = 1 × 10^-5 when we compare only pairs that share as many partner arms).
+Community membership also tracks the module repertoire (Jaccard 0.75 within against 0.57 between communities, same permutation, p = 4 × 10^-5) and the length of the shared blocks (median 14.6 against 10.0 kb).
+Arms of one community therefore share sequence content in a consistent orientation and mostly in a similar order, which we cannot assess in C6 (median ρ 0.14), where the median PHR of an arm is only 10 to 45 kb long.
 We replaced "similar subtelomeric PHR profiles" in the Fig. 2b legend by "similar PHR sequence content".
 
 **Changes.**

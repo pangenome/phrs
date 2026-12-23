@@ -33,7 +33,7 @@ Groups and sources (final set: 18,794 flanks, 15,641 PHRs, 754-seed partition):
 
 usage: python3 scripts/ci/audit_response_numbers.py [--uncovered] [--lint] [--plain [DOC ...]]
 exit 1 if a phrase is missing, a stated property is false, or --lint finds a typed number"""
-import ast, csv, gzip, hashlib, importlib.util, lzma, math, os, re, statistics as st, subprocess, sys, tempfile, time
+import ast, collections, csv, gzip, hashlib, importlib.util, lzma, math, os, re, statistics as st, subprocess, sys, tempfile, time
 from pathlib import Path
 from scipy.stats import pearsonr
 
@@ -225,16 +225,19 @@ def module():
     tst = {(r["measure"], r["pairs_compared"]): r for r in csv.DictReader(subprocess.run([sys.executable, str(ROOT / "scripts/cladistics/arm_module_arm_permutation.py"), str(ROOT / osrc), str(ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"), "200000", "7", "2"], capture_output=True, text=True, check=True).stdout.splitlines(), delimiter="\t")}
     fact("module", "a rerun of the arm permutation with another seed and 200,000 permutations gives the same observed values and p within 0.003", all(tst[k]["observed"] == r["observed"] and abs(float(tst[k]["p_two_sided"]) - float(r["p_two_sided"])) < 0.003 for k, r in ap.items()), ssrc)
     mo = (ROOT / "scripts/cladistics/arm_module_order.py").read_text(); mins = int(re.search(r"if len\(shared\) < (\d+):", mo)[1]); minkb = float(re.search(r'"--min-kb", type=float, default=([\d.]+)', mo)[1])
-    need("module", PAPER, f"that share at least {WORD[mins]} partner arms with at least {minkb:g} kb each)", "scripts/cladistics/arm_module_order.py"); exempt(PAPER, "partner modules along two arms that share", EXEMPT[4])
-    sp_ = f"two-sided p = {p2('order_rho', 'all'):.3f} when we permute the communities over the arms, and p = {p2('order_rho', 'same_n_partners'):.3f} when we compare only pairs that share as many partner arms)"; jp = p2("repertoire_jaccard", "all")
-    need("module", PAPER, f"(median Spearman ρ {rd} between communities and {rs} within, {sp_}", osrc + " + " + ssrc)
+    need("module", PAPER, f"that share at least {WORD[mins]} partner arms with at least {minkb:g} kb each)", "scripts/cladistics/arm_module_order.py"); exempt(PAPER, "from the telomere along two arms that share", EXEMPT[4])
+    sp_ = f"two-sided p = {sci(p2('order_rho', 'all'))} when we permute the communities over the arms, and p = {sci(p2('order_rho', 'same_n_partners'))} when we compare only pairs that share as many partner arms)"; jp = p2("repertoire_jaccard", "all")
+    com = {r["ChromArm"]: r["Community"] for r in tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")}; rc = lambda k: f"{st.median(float(r['order_rho']) for r in od if com[r['arm1']] == com[r['arm2']] == k):.2f}"
+    pl_ = collections.defaultdict(list); [pl_[re.search(r"_(chr\w+_[pq])arm$", r["seq"])[1]].append(int(r["region_end"]) - int(r["region_start"])) for r in tsv("data/all-vs-all.1Mb.p95.id95.len.final33.tsv") if r["region_start"] != "."]; m6 = sorted(st.median(pl_[k]) / 1e3 for k in com if com[k] == "C6"); lsrc = osrc + " + data/all-vs-all.1Mb.p95.id95.len.final33.tsv"
+    need("module", PAPER, f"In C7 they also lie in a similar order (median ρ {rc('C7')}), which we cannot assess in C6 ({rc('C6')}), where the median PHR of an arm is only {m6[0]:.0f} to {m6[-1]:.0f} kb long", lsrc); need("module", LETTER, f"which we cannot assess in C6 (median ρ {rc('C6')}), where the median PHR of an arm is only {m6[0]:.0f} to {m6[-1]:.0f} kb long", lsrc)
+    inv = {frozenset((x["target_arm"], x["query_arm"])) for x in o if float(x["same_fraction"]) < 0.5}; fact("module", "the net inverted pairs are 8p with 1p, 8p with 2q and 5p with 2q", inv == {frozenset(x) for x in (("chr8_p", "chr1_p"), ("chr8_p", "chr2_q"), ("chr5_p", "chr2_q"))}, src)
     for d in (PAPER, LETTER): need("module", d, f"(median Spearman ρ {rs} within and {rd} between communities, {sp_}", osrc + " + " + ssrc)
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between communities, same permutation, p = {sci(jp)}) and the length of the shared blocks (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", PAPER, f"(Jaccard {js} within versus {jd} between, same permutation, p = {sci(jp)}) and shared block length (median {bs} versus {bd} kb)", osrc + " + " + bsrc)
     need("module", LETTER, f"(Jaccard {js} within against {jd} between communities, same permutation, p = {sci(jp)}) and the length of the shared blocks (median {bs} against {bd} kb)", osrc + " + " + bsrc)
     r0 = ap["order_rho", "all"]; need("module", PAPER, f"we take the {r0['n_pairs']} pairs of arms that share at least {WORD[mins]} partner arms ({r0['n_arms']} arms, {r0['n_within']} pairs within a community)", ssrc); need("module", PAPER, f"We permute the communities over the arms {int(r0['n_perm']):,} times with community sizes fixed", ssrc)
     nchm = sum(r["seq"].startswith("CHM13#") for r in tsv("data/all-vs-all.1Mb.p95.id95.len.final33.tsv"))  # CHM13 flanks of the final call, the ends that arm_module_architecture.py reads
-    need("module", PAPER, f"{nt} of the {nchm} CHM13 arm ends receive enough inter-arm alignment to be tiled", C + "tiling.final33.freq754.tsv")
+    need("module", PAPER, f"{nt} of the {nchm} CHM13 arm ends have at least one bin with a partner", C + "tiling.final33.freq754.tsv")
 
 
 def clade():

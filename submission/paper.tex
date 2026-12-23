@@ -503,19 +503,18 @@ Zero events in three transmissions give a Poisson 95\% upper bound of 1.0 detect
 Earlier work described human subtelomeres as mosaics of duplicated segments \cite{Linardopoulou2005} and showed that the acrocentric short arms form one recombining community \cite{Guarracino2023}. Across 465 assemblies we find that high-identity sharing extends to 41 of 48 arms and is organized into communities, in which the pseudoautosomal, acrocentric, 10p/18p and 4q/10q systems are local peaks within a broader continuum. The sharing reflects repeated exchange rather than independent duplication, because haplotypes of both arms of a pair can be closer to the other arm, their copies interleave in gene trees and in two families a converted segment passes from mother to child. Within a single family the exchange is not visible, and three transmissions in one pedigree show none outside PAR1. Ends that share more sequence are also in more frequent contact, in human somatic cells and in mouse meiotic prophase, where most of the shared sequence is satellite, an association that leaves open whether proximity causes exchange.
 The shared sequence itself has a consistent internal architecture
 (Extended Data Fig.~\ref{fig:ed8}). Across the 46 CHM13 arm ends and
-9.5 Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, 98.6\% of matched base pairs
+9.7 Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, 98.7\% of matched base pairs
 sit in the same orientation relative to the telomere (98.4\% for p--q pairs, whose coordinate
-systems run in opposite directions), yet the order in which those modules lie along the arm is
-not conserved: order concordance across shared partners is low (median Spearman $\rho$ 0.02 between communities and 0.21 within, two-sided $p = 0.047$ when we permute the communities over the arms, and $p = 0.065$ when we compare only pairs that share as many partner arms). What tracks community membership more strongly is the module repertoire
-(Jaccard 0.81 within versus 0.58 between communities, same permutation, $p = 2\times10^{-5}$) and
-the length of the shared blocks (median 13.9 versus 9.9 kb). The inverted exceptions are few: the
-arm pairs that are net inverted are built from thousands of small blocks rather than one
-inverted segment.
+systems run in opposite directions). Within a community the modules also lie in a similar order
+from the telomere: order concordance across shared partners is higher within communities than between them (median Spearman $\rho$ 0.77 within and 0.29 between communities, two-sided $p = 1\times10^{-5}$ when we permute the communities over the arms, and $p = 1\times10^{-5}$ when we compare only pairs that share as many partner arms). Community membership also tracks the module repertoire
+(Jaccard 0.75 within versus 0.57 between communities, same permutation, $p = 4\times10^{-5}$) and
+the length of the shared blocks (median 14.6 versus 10.0 kb). The net inverted
+exceptions are few: 8p with 1p and with 2q, and 5p with 2q.
 
 This compartment is also internally organized. Of the communities with three or more arms, only two are built from a single arm
 type: the acrocentric short arms of C7, which carry the ribosomal DNA arrays, and the six q-arms of
 C6, a softly bounded neighbourhood whose basis is not yet clear. Their shared modules are
-orientation-consistent relative to the telomere, while their order varies between arms
+orientation-consistent relative to the telomere. In C7 they also lie in a similar order (median $\rho$ 0.99), which we cannot assess in C6 (0.14), where the median PHR of an arm is only 10 to 45\,kb long
 (Extended Data Fig.~\ref{fig:ed8}). One model consistent with this pattern, which our data do not
 test, is that telomere clustering at the meiotic nuclear envelope brings similar ends into a shared
 compartment, where proximity favours ectopic recombination that keeps those sequences homogenized,
@@ -1089,7 +1088,7 @@ so is their grouping with 4p. The six arms that the 213-seed partition joins (3q
 $F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
 bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
 
-\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel and hypergeometric tests are one-sided in the direction of the reported effect, except the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we take the 632 pairs of arms that share at least four partner arms (39 arms, 50 pairs within a community), and the statistic is the mean rank of the pairs within minus the mean rank of the pairs between communities. When we compare only pairs that share as many partner arms, we first centre the ranks within each number of partner arms. We permute the communities over the arms 20,000,000 times with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Mann--Whitney tests of tip-gene arms against the other arms are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
+\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel and hypergeometric tests are one-sided in the direction of the reported effect, except the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we take the 632 pairs of arms that share at least four partner arms (40 arms, 50 pairs within a community), and the statistic is the mean rank of the pairs within minus the mean rank of the pairs between communities. When we compare only pairs that share as many partner arms, we first centre the ranks within each number of partner arms. We permute the communities over the arms 20,000,000 times with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Mann--Whitney tests of tip-gene arms against the other arms are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
 
 \subsection*{Contact controls: partial Mantel and matched duplications}
 
@@ -1590,16 +1589,16 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
     the HPRCv2 all-vs-all flank alignments. Fill colour is that partner's arm-level Leiden
     community (C1--C15), and every block carries the label of its partner arm. Rows are the 12
     ends with the most labelled bins, with their own community in parentheses (p arms in red, q arms in blue), and grey marks bins without
-    a partner. 26 of the
-    46 CHM13 arm ends receive enough inter-arm alignment to be tiled, and the most frequent top partners
-    are the acrocentric p-arms. The panel makes the architecture visible: modules vary in
-    order but are consistent in orientation. Across 757 arm pairs and 9.5 Gb of inter-arm alignment
-    98.6\% of matched base pairs lie in the same orientation relative to the telomere (P--P
-    97.8\%, Q--Q 100.0\%, P--Q 98.4\%, homolog-versus-homolog pairs excluded, per-pair median
-    100\%, 7 of 757 pairs below 90\%), whereas order concordance across shared partners (the Spearman correlation between the positions of the partner modules along two arms that share at least four partner arms with at least 5\,kb each) is
-    low (median Spearman $\rho$ 0.21 within and 0.02 between communities, two-sided $p = 0.047$ when we permute the communities over the arms, and $p = 0.065$ when we compare only pairs that share as many partner arms). Community membership tracks the module
-    repertoire more strongly (Jaccard 0.81 within versus 0.58 between, same permutation, $p = 2\times10^{-5}$) and
-    shared block length (median 13.9 versus 9.9 kb).}
+    a partner. 39 of the
+    46 CHM13 arm ends have at least one bin with a partner, and the most frequent top partners
+    are the acrocentric p-arms. The shared modules are consistent in
+    orientation and, within communities, similar in order. Across 756 arm pairs and 9.7 Gb of inter-arm alignment
+    98.7\% of matched base pairs lie in the same orientation relative to the telomere (P--P
+    97.9\%, Q--Q 100.0\%, P--Q 98.4\%, homolog-versus-homolog pairs excluded, per-pair median
+    100\%, 7 of 756 pairs below 90\%), and order concordance across shared partners (the Spearman correlation between the distances of the partner modules from the telomere along two arms that share at least four partner arms with at least 5\,kb each) is
+    higher within communities than between them (median Spearman $\rho$ 0.77 within and 0.29 between communities, two-sided $p = 1\times10^{-5}$ when we permute the communities over the arms, and $p = 1\times10^{-5}$ when we compare only pairs that share as many partner arms). Community membership also tracks the module
+    repertoire (Jaccard 0.75 within versus 0.57 between, same permutation, $p = 4\times10^{-5}$) and
+    shared block length (median 14.6 versus 10.0 kb).}
   \label{fig:ed8}
 \end{figure}
 

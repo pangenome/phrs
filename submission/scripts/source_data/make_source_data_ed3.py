@@ -53,18 +53,18 @@ os.makedirs(os.path.dirname(OUT), exist_ok=True); wb.save(OUT)
 log(f"wrote {OUT}: sheet ED8, {n} tiles in {nblk} blocks on 12 ends, every block labelled")
 
 # verification against the caption
-log(f"VERIFY tiled ends: {len(nb)} (caption 26 of 46)")
+log(f"VERIFY tiled ends: {len(nb)} (caption 39 of 46)")
 o = rd(ORI); S = sum(int(r["same_bp"]) for r in o); T = sum(int(r["total_bp"]) for r in o)
 fr = [float(r["same_fraction"]) for r in o]
-log(f"VERIFY orientation: {len(o)} arm pairs (caption 757), {T/1e9:.1f} Gbp (caption 9.5), same {100*S/T:.1f}% (caption 98.6%), "
+log(f"VERIFY orientation: {len(o)} arm pairs (caption 756), {T/1e9:.1f} Gbp (caption 9.7), same {100*S/T:.1f}% (caption 98.7%), "
     f"per-pair median {100*st.median(fr):.0f}% (caption 100%), pairs below 90% {sum(x < 0.9 for x in fr)} (caption 7)")
-for tt, ks, cap in (("P-P", ("P-P",), 97.8), ("Q-Q", ("Q-Q",), 100.0), ("P-Q", ("P-Q", "Q-P"), 98.4)):
+for tt, ks, cap in (("P-P", ("P-P",), 97.9), ("Q-Q", ("Q-Q",), 100.0), ("P-Q", ("P-Q", "Q-P"), 98.4)):
     d = [r for r in o if r["type"] in ks]
     log(f"VERIFY orientation {tt}: same {100*sum(int(r['same_bp']) for r in d)/sum(int(r['total_bp']) for r in d):.1f}% (caption {cap}%)")
 od = rd(ORD); sj = [float(r["repertoire_jaccard"]) for r in od if r["community_relation"] == "same"]
 dj = [float(r["repertoire_jaccard"]) for r in od if r["community_relation"] == "diff"]
-log(f"VERIFY repertoire Jaccard: within {st.median(sj):.2f} (caption 0.81), between {st.median(dj):.2f} (caption 0.58), "
+log(f"VERIFY repertoire Jaccard: within {st.median(sj):.2f} (caption 0.75), between {st.median(dj):.2f} (caption 0.57), "
     f"pairs {len(sj)} within, {len(dj)} between; p: scripts/cladistics/arm_module_arm_permutation.py")
 b = rd(BLK)
-log(f"VERIFY median block length: within {st.median(float(r['median_block']) for r in b if r['relation'] == 'same')/1e3:.1f} kb (caption 13.9), "
-    f"between {st.median(float(r['median_block']) for r in b if r['relation'] == 'diff')/1e3:.1f} kb (caption 9.9)")
+log(f"VERIFY median block length: within {st.median(float(r['median_block']) for r in b if r['relation'] == 'same')/1e3:.1f} kb (caption 14.6), "
+    f"between {st.median(float(r['median_block']) for r in b if r['relation'] == 'diff')/1e3:.1f} kb (caption 10.0)")

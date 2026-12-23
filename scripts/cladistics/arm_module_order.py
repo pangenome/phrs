@@ -6,14 +6,14 @@ arm_module_orientation.py). The remaining question is ORDER: when two arm ends s
 same partner arms, do those partners sit at the same rank along both arms?
 
 Metric. For every ordered pair (X = query arm, P = partner arm) take the bp-weighted mean
-midpoint of X's alignments to P, as a fraction of the 500 kb flank. For a pair of arms
+midpoint of X's alignments to P, as a fraction of the 500 kb flank measured from the telomere. For a pair of arms
 (X1, X2) sharing >= 4 partners (each with >= 5 kb), compute the Spearman correlation across
 shared partners between the two arms' partner midpoints. A pair of arms with the same module
 order scores near +1; a rearranged pair scores near 0 or negative. Repertoire overlap
 (Jaccard of partner sets) is reported alongside so order and content can be told apart.
 
 Data: HPRCv2 all-vs-all alignments of the telomeric 500 kb flanks
-(/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95).
+(/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/xpF/pafset_allF001).
 
 Usage: python3 scripts/cladistics/arm_module_order.py [--min-kb 5]
 Writes scripts/cladistics/arm_module_order.tsv and prints the same-community vs
@@ -24,7 +24,7 @@ import argparse, collections, glob, gzip, itertools, json, os, re, statistics as
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95"))
+PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/xpF/pafset_allF001"))
 ASSIGN = Path(os.environ.get("MODULE_ASSIGN", ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))
 SUF = os.environ.get("MODULE_SUFFIX", "")  # output name suffix, e.g. ".freq754"
 OUT = ROOT / f"scripts/cladistics/arm_module_order{SUF}.tsv"
@@ -82,6 +82,8 @@ def main():
                 if L <= 0:
                     continue
                 mid = (qs + qe) / 2.0 / float(c[1])
+                if x.endswith("_q"):
+                    mid = 1 - mid                 # flanks are stored in chromosome coordinates: the telomere of a q arm is at the end
                 e = agg[(x, partner)]
                 e[0] += L * mid
                 e[1] += L

@@ -2,9 +2,9 @@
 """Full architectural pattern of subtelomeric modules.
 
 Three measurements, all from the HPRCv2 all-vs-all flank alignments
-(/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95, one PAF per CHM13 500 kb arm end):
+(/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/xpF/pafset_allF001, one PAF per CHM13 500 kb arm end):
 
-1. TILING - every arm end cut into 25 kb bins; each bin labelled with the partner arm that
+1. TILING - every arm end cut into 25 kb bins from the telomere; each bin labelled with the partner arm that
    contributes the most aligned base pairs to it, aggregated across all sampled individuals.
    This is the "module map" of an arm end.
 2. BLOCK SIZE - length distribution of the individual shared blocks, compared for partner
@@ -21,7 +21,7 @@ import collections, csv, glob, gzip, os, re, statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95"))
+PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/xpF/pafset_allF001"))
 ASSIGN = Path(os.environ.get("MODULE_ASSIGN", ROOT / "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv"))
 SUF = os.environ.get("MODULE_SUFFIX", "")  # output name suffix, e.g. ".freq754"
 NAMERE = re.compile(r"_(chr[0-9XY]+_[pq])arm")
@@ -48,6 +48,8 @@ def main():
                     continue
                 X = qm.group(1)
                 ts, te = int(c[7]), int(c[8])
+                if P.endswith("_q"):
+                    ts, te = plen - te, plen - ts  # flanks are stored in chromosome coordinates: the telomere of a q arm is at the end
                 L = int(c[3]) - int(c[2])
                 if L <= 0:
                     continue
@@ -61,9 +63,10 @@ def main():
     with open(ROOT / f"scripts/cladistics/arm_module_tiling{SUF}.tsv", "w") as fh:
         fh.write("arm\tbin\tstart\tend\tpartner_arm\tpartner_community\tbp\n")
         for (P, b), cnt in sorted(bins.items()):
-            partner, bp = cnt.most_common(1)[0]
-            if partner == P:
+            others = collections.Counter({x: v for x, v in cnt.items() if x != P})  # the homologs of the end are not partners
+            if not others:
                 continue
+            partner, bp = others.most_common(1)[0]
             fh.write(f"{P}\t{b}\t{b*BIN}\t{(b+1)*BIN}\t{partner}\t{comm.get(partner,'NA')}\t{bp:.0f}\n")
     # 2. block sizes: same-community vs different-community partners
     rows = []

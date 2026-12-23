@@ -56,7 +56,7 @@ p <- ggplot(blk) +
         axis.text.y = element_text(size = 6, colour = ylab_col),
         axis.text.x = element_text(size = 6),
         axis.title.x = element_text(size = 7, margin = margin(t = 2.5)),
-        legend.position = "bottom", legend.key.size = unit(6, "pt"), legend.box.spacing = unit(2, "pt"),
+        legend.position = "bottom", legend.key.size = unit(6, "pt"), legend.key.spacing.x = unit(1.5, "pt"), legend.box.spacing = unit(2, "pt"),
         legend.margin = margin(0, 0, 0, 0), legend.title = element_text(size = 6),
         legend.text = element_text(size = 6, margin = margin(l = 1.5)), plot.margin = margin(3, 6, 2, 3)) +
   guides(fill = guide_legend(nrow = 1, label.position = "right"))

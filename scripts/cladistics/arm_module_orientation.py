@@ -6,7 +6,7 @@ ends do not match end-to-end and their ORDER along the arm differs. Is their
 ORIENTATION relative to the telomere also scrambled, or consistently the same?
 
 Data: HPRCv2 all-vs-all alignments of the telomeric 500 kb flanks
-(/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95, one PAF per CHM13 flank). Each
+(/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/xpF/pafset_allF001, one PAF per CHM13 flank). Each
 file holds every sampled flank aligned against that flank, so the 46 CHM13 files cover
 all arm ends at once.
 
@@ -28,7 +28,7 @@ import argparse, collections, glob, gzip, os, re, statistics as st
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/all-vs-all.1Mb.p95"))
+PAF_DIR = Path(os.environ.get("MODULE_PAF_DIR", "/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/xpF/pafset_allF001"))
 OUT = ROOT / f"scripts/cladistics/arm_module_orientation{os.environ.get('MODULE_SUFFIX', '')}.tsv"  # suffix e.g. '.final33'
 NAMERE = re.compile(r"_(chr[0-9XY]+_[pq])arm")
 
