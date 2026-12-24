@@ -203,15 +203,15 @@ def run(A):
     for lo_, hi_ in ((6, 10), (20, 100), (200, 500)):
         per = [st.median(v) for v in ([x[2] for x in rr if x[2] and x[0] >= lo_ and x[1] <= hi_] for rr in arms.values()) if v]; regs[(lo_, hi_)] = round(st.median(per), 2)
     Ravg = round(pa / al, 2); cohes = max((c for c in tier if c != far), key=R)
-    TCUT = A.grab("scripts/ci/telomere_profile_arm_pairs.py", r'\["0-(\d+)"\] if hi <= ', int); Tm = lambda r: f"{round(r * T0):,}"; inv = lambda r, f=".2f": f"{1 / (r - 1):{f}}"
+    TCUT = A.grab("scripts/ci/telomere_profile_arm_pairs.py", r'\["0-(\d+)"\] if hi <= ', int); Tm = lambda r: f"{round(r * T0):,}"
     rows = [("Average block (length-weighted)", None)]; TB = "data/audit_sources/terra/telomere_profile_arm_pairs.both.tsv"; tb = next(r for r in A.tsv(TB) if r["paralogous_divergence_beyond_10kb"] == "all")
     for nm, col in (("Within", "ratio_median_within_10kb"), ("Beyond", "ratio_median_beyond_10kb")):
-        r = round(float(tb[col]), 2); need(P, f"{nm} {TCUT} kb of the telomere & {r:.2f} & {Tm(r)} & {inv(r)} \\\\", TB)
+        r = round(float(tb[col]), 2); need(P, f"{nm} {TCUT} kb of the telomere & {r:.2f} & {Tm(r)} \\\\", TB)
     need(P, f"The rows within and beyond {TCUT} kb of the telomere are medians over pairs of arms", TB)
     for nm, k in rows:
         r = Ravg if k is None else regs[k]; lab = nm if k is None else f"{nm} ({k[0]}-{k[1]} kb)"
-        need(P, f"{lab} & {r:.2f} & {Tm(r)} & {inv(r)} \\\\", CS)
-    need(P, f"Least cohesive community ({cohes}) & {R(cohes):.2f} & {Tm(R(cohes))} & {inv(R(cohes), '.3f')} \\\\", TS)
+        need(P, f"{lab} & {r:.2f} & {Tm(r)} \\\\", CS)
+    need(P, f"Least cohesive community ({cohes}) & {R(cohes):.2f} & {Tm(R(cohes))} \\\\", TS)
     need(P, f"Complete mixing (acrocentric short arms, PAR1) & {R(acro_c):.2f} & as alleles", TS)
     fact("complete-mixing rows: the acrocentric short arms and PAR1 have the same ratio", R(acro_c) == R(par1_c), TS)
     a1, a2 = tier[par1_c]["allelic"] / 100, tier[acro_c]["allelic"] / 100
@@ -254,7 +254,7 @@ def run(A):
     f4 = ["ACRO_P_REPEAT"] + re.findall(r'"(\w+)"', re.search(r'ACRO_P_REPEAT"\)\] \+ \[.*?for f in \(([^)]+)\)', A.raw(FIG4), re.S).group(1)); o4 = {f: arow if f == "ACRO_P_REPEAT" else info[f] for f in f4}
     mix, apart = [f for f in f4 if o4[f]["own"] < o4[f]["arms"]], [f for f in f4 if o4[f]["own"] == o4[f]["arms"]]; fact("of the families of panel d, TUBB8 is the only one whose ends all form their own clade", apart == ["TUBB8"], FIG4 + " + " + DUP + " + " + ACRO)
     need(P, f"Copy trees of {W[len(f4)]} duplicon families (neighbour-joining topology", FIG4 + " + " + DUP + " + " + ACRO); need(L, f"Fig. 4d now shows copy trees of {W[len(f4)]} duplicon families, where copies of different ends interleave in {W[len(mix)]} and stay apart in {apart[0]}", FIG4 + " + " + DUP + " + " + ACRO)
-    A.exempt(L, "because exchange makes the two loci a single pool", E[4]); A.exempt(P, "R=1 is complete mixing, in which the two loci behave as a single pool", E[4]); A.exempt(P, "the recombination rates of the two copies of a fixed segmental duplication are correlated", E[5])
+    A.exempt(L, "because exchange makes the two loci a single pool", E[4]); A.exempt(P, "R=1 is complete mixing, in which the two loci behave as a single pool", E[4]); A.exempt(P, "the recombination rates of the two copies of a fixed segmental duplication are modestly correlated", E[5])
     fact("the acrocentric short-arm repeat sampling avoids the 33 removed ends", not any(tuple(h.split("#")) + (a,) in
          {tuple(re.match(r"([^#]+)#([^#]+)#.*_(chr[0-9XY]+_[pq]arm)$", l).groups()) for l in A.raw(D + "remove33.txt").split()} for a, hs in ac["sampling"]["haplotypes"].items() for h in hs), ACRO)
     PF = D + "pgfam_families.tsv"; pf = A.tsv(PF); nfam = sum(int(r["arms_final_windows"]) >= 2 for r in pf); oldf = {r["family"] for r in A.tsv(D + "families.stem.tsv")}
@@ -311,7 +311,7 @@ def run(A):
     pa = sorted(partners, key=lambda a: (int(a[:-1]), a[-1])); pl = ", ".join(pa[:-1]) + " and " + pa[-1]
     for d in (P, L): need(d, f"The SEPTIN14 event comprises fragments of {min(lens)} to {max(lens):,} bp, within {u / 1000:.1f} kb, that {W[len({r['copy'] for r in spn})]} copies on 2q share with copies on {pl}, and each fragment contains an AluSz or AluSq2 element", SPN + " + " + D + "septin14_repeatmasker_rows.tsv")
 
-    nof = lambda n: "none" if n == 0 else W[n]
+    nof = lambda n: "none" if n == 0 else W[n]; fact("GENECONV ran on the five families that the text names", {g_.split("_f8192")[0] for g_ in nbat} == {"TUBB8_TUBB8B", "OR4F", "SEPTIN14", "D4Z4_DUX4L", "ACRO_P_REPEAT"}, D + "gc_*.summary.tsv")
     need(P, f"detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(P, f"and {nof(nE['OR4F'])} in OR4F", D + "gc_*")
     # copies that GENECONV flags in D4Z4 and in the acrocentric short-arm repeat: read support and arms of the fragment
     rcp = {g_[0]: [c.split(":")[0] for c in g_[7].split(",") if c] for g_ in gs}; d4, ac = rcp["D4Z4_DUX4L_f8192_units"], rcp["ACRO_P_REPEAT_f8192_units"]
@@ -323,8 +323,8 @@ def run(A):
     need(P, f"In D4Z4, GENECONV flags {W[len(d4)]} copies on 4q. No HiFi read spans any of them, and the ONT reads disagree with the assembly at {min(of):.1f} to {max(of):.1f}% of their positions (median {st.median(oc):.1f}% in {W[len(oc)]} neighbouring copies)", D + "geneconv_copy_read_support.tsv + " + D + "geneconv.summary.txt")
     FA_ = A.tsv(D + "geneconv_flagged_copy_arms.tsv"); own = {r["copy"]: int(r["identical_other_haplotypes"]) for r in FA_ if r["part"] == "fragment" and r["arm"] == r["own_arm"]}
     fact("every flagged acrocentric copy has copies identical over its fragment on its own arm, in other haplotypes, and HiFi reads span it without a discordant column", sorted(own) == sorted(ac) and all(v > 0 for v in own.values()) and all(int(r["spanning_reads_mapq20"]) > 0 and r["discordant_columns"] == "0" for r in rs_("ACRO_P_REPEAT", "flagged", "hifi")), D + "geneconv_flagged_copy_arms.tsv + " + D + "geneconv_copy_read_support.tsv")
-    need(P, f"GENECONV also flags {W[len(ac)]} copies of the acrocentric short-arm repeat, but copies identical over the flagged fragment lie on the copy's own arm", D + "geneconv_flagged_copy_arms.tsv + " + D + "geneconv.summary.txt")
-    need(L, f"GENECONV detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(L, f"and {nof(nE['OR4F'])} in OR4F.", D + "gc_*")
+    need(P, f"GENECONV also flags {W[len(ac)]} copies of the acrocentric short-arm repeat, but copies identical over the flagged fragment also lie on the copy's own arm", D + "geneconv_flagged_copy_arms.tsv + " + D + "geneconv.summary.txt")
+    need(L, f"GENECONV detects {W[nE['TUBB8']]} events among TUBB8 copies, {W[nE['SEPTIN14']]} in SEPTIN14", D + "gc_*.fragments.cross_arm.tsv + gc_*.summary.tsv + scripts/conversion/geneconv_summary.py"); need(L, f"and {nof(nE['OR4F'])} in OR4F, and we discard its calls in the other {W[5 - 3]}", D + "gc_*")
     k = A.grab("scripts/conversion/junction_kmers.py", r'add_argument\("--k", type=int, default=(\d+)\)', int); need(P, f"canonical {k}-mers specific to the converted segment", "scripts/conversion/junction_kmers.py")
     A.exempt(P, "1000 Genomes", E[1]); A.exempt(L, "1000 Genomes", E[1])
     # genome-wide scans of 2 kb bins and of single sites
@@ -357,8 +357,11 @@ def run(A):
     need(P, f"Outside the acrocentric short arms and the pseudoautosomal regions, {sum(n_ > 1 for n_ in out_.values())} of the {len(out_)} pairs of recipient and donor arm carry tracts at two or more positions (median {st.median(out_.values()):g}), and {sum(len(x) > 1 for x in don_.values())} of {len(don_)} recipient arms have two or more donor arms", D + "all.tracts.tsv.xz")
     pc = [l.rstrip("\n").split("\t") for l in A.raw(D + "partition_conv.tsv").splitlines()]; pc = [x for x in pc if x[0].endswith("freq754.tsv")]; fact("partition_conv.tsv has one line for the 754-seed partition", len(pc) == 1, D + "partition_conv.tsv")
     fr = {m.group(1): float(m.group(2)) for x in pc[0][1:] for m in [re.match(r"(\w+) ([\d.]+) \(", x)]}
-    need(P, f"Converted bins cover {fr[acro_c] * 100:.1f}% of the scored sequence in the acrocentric short arms, {fr['C3'] * 100:.1f}% in C3, {fr['C8'] * 100:.1f}% in C8, {fr['C11'] * 100:.1f}% in C11 and {fr['C2'] * 100:.2f}% in C2. ", D + "partition_conv.tsv")
-    need(L, f"Converted bins cover {fr['C3'] * 100:.1f}% of the scored sequence in C3, {fr['C8'] * 100:.1f}% in C8, {fr['C11'] * 100:.1f}% in C11, {fr['C2'] * 100:.2f}% in C2 and {fr[acro_c] * 100:.1f}% in the acrocentric short arms", D + "partition_conv.tsv")
+    OFS = D + "one_founder_share.tsv"; os_ = defaultdict(lambda: [0, 0.0, 0.0])  # community: bins with a paralogous arm, converted bins, converted bins that one copy per arm gives at most
+    for r in (x for x in A.tsv(OFS) if x["community"] != "none"): v_ = os_[r["community"]]; v_[0] += int(r["bins"]); v_[1] += float(r["converted"]); v_[2] += int(r["bins"]) * float(r["predicted_percent_source_of_every_copy"]) / 100
+    ob = {c: 100 * v[1] / v[0] for c, v in os_.items()}; ep = {c: 100 * v[2] / v[0] for c, v in os_.items()}; cs = sorted(ob, key=lambda c: int(c[1:])); up = [c for c in cs if ob[c] > ep[c]]; dn = [c for c in cs if c not in up]
+    ex_ = {c: 100 * (ob[c] / ep[c] - 1) for c in up}; big_, sm_ = [c for c in up if ex_[c] >= 10], [c for c in up if ex_[c] < 10]; hi_ = max(up, key=lambda c: ob[c]); smv = {f"{ex_[c]:.0f}" for c in sm_}; fact("every community has a converted share and the share of one copy per arm, and the two small excesses round to the same percentage", len(cs) == 15 and len(sm_) == 2 and len(smv) == 1, OFS)
+    need(L, f"By community, each against its own maximum from the same simulations, the converted share is {min(ex_[c] for c in big_):.0f} to {max(ex_[c] for c in big_):.0f}% higher in {', '.join(big_[:-1])} and {big_[-1]} ({ob[hi_]:.1f}% against {ep[hi_]:.1f}% in {hi_}), {smv.pop()}% higher in {sm_[0]} and {sm_[1]}, and lower in the other {W[len(dn)]} ({ob['C2']:.2f}% against {ep['C2']:.2f}% in C2, {ob[acro_c]:.1f}% against {ep[acro_c]:.1f}% in the acrocentric short arms)", OFS)
     fa = next(r for r in A.tsv(D + "all.flagger.tsv") if r["community"] == "ALL"); n1, n2 = int(fa["singleton_tracts"]), int(fa["shared_tracts"]); fl = (n1 * float(fa["singleton_flagged_frac"]) + n2 * float(fa["shared_flagged_frac"])) / (n1 + n2)
     # HiFi read support of sampled tracts and events (paper_prep/_brainstorming/final33_hifi, seed 20261124 on the final tracts)
     HS = "paper_prep/_brainstorming/final33_hifi/"; sc = A.raw(HS + "score.txt"); gs = re.findall(r"== (bins|sites)/(singleton|shared): (\d+) of (\d+) with 0 discordant", sc)
@@ -438,7 +441,9 @@ def run(A):
     for d in (P, L):
         need(d, f"In HG01884 the maternal 18p carries 10p-type sequence from its telomere to contig position {l10:,} ({(l10 - tel + 1) / 1000:.0f} kb) and 18p-type sequence from position {f18:,}, so the junction lies in the last coding exon of TUBB8B", DG + " + " + JA)
         need(d, f"In HG03239 the maternal 10p carries, in the first exon of TUBB8, {blk_txt}", TS + " + " + TA + " + " + TX)
-    need(P, f"In each individual all {len(hh)} HiFi reads across the segment carry it", RH + " + " + RJ); need(L, f"In each individual all {len(hh)} PacBio high-fidelity (HiFi) reads across the segment carry it, and ONT reads show the same pattern", RH + " + " + RJ)
+    q20 = [sum(int(r["mapq"]) >= 20 for r in v) for v in (hj, hh)]; fact("all HiFi reads across the HG01884 junction have mapping quality of at least 20", q20[0] == len(hj), RJ); mq = f"(with mapping quality of at least {A.lit('20', E[4])} for all {q20[0]} in HG01884 and for {W[q20[1]]} in HG03239)"
+    oj = [r for r in rj if r["platform"] == "ont"]; nj = sum(int(r["left_10p"]) > int(r["left_18p"]) and int(r["right_18p"]) > int(r["right_10p"]) for r in oj); nh = sum(2 * sum(a == b for a, b in zip(r["alleles_at_9_sites"][:len(blk)], hh[0]["alleles_at_9_sites"])) > len(blk) for r in oh); ot = f"as do, at the majority of its sites, {nj} of {len(oj)} ONT reads in HG01884 and {nh} of {len(oh)} in HG03239"
+    need(P, f"In each individual all {len(hh)} HiFi reads across the segment carry it {mq}, {ot}", RH + " + " + RJ); need(L, f"In each individual all {len(hh)} PacBio high-fidelity (HiFi) reads across the segment carry it {mq}, {ot}", RH + " + " + RJ)
     need(L, f"(HG01884: {ks['HG01956']['kmers_seen']} of {ks['HG01956']['n_specific_kmers']} specific {k}-mers in the mother, {ks['HG01885']['kmers_seen']} in the father, HG03239: {kc['HG03238']['fragments_with_a_and_b']} read pairs joining the block to its flank in the mother, {kc['HG03237']['fragments_with_a_and_b']} in the father)", KS + " + " + KC)
     need(P, f"(HG01884: {ks['HG01956']['kmers_seen']} of {ks['HG01956']['n_specific_kmers']} specific {k}-mers in the mother, {ks['HG01885']['kmers_seen']} in the father, HG03239: {kc['HG03238']['fragments_with_a_and_b']} read pairs joining the block to its 10p flank in the mother, {kc['HG03237']['fragments_with_a_and_b']} in the father)", KS + " + " + KC)
     need(P, f"in {A.WORD[len(TRIO)]} families a converted segment passes from mother to child", KS + " + " + KC); need(P, f"the {A.WORD[len(TRIO)]} converted segments that the children inherited from their mothers", KS + " + " + KC)
@@ -470,8 +475,11 @@ def run(A):
     need(L, f"Of the {W[len(flag_s)]} events inside Flagger calls, one has {dis[0]} disagreeing columns and no read spanning it, and the Flagger filter removes both", HS + "score.txt")
     need(L, f"In {bcov} of the {nb_} tracts we sampled ({nb[('bins', 'singleton')][1]} in one individual and {nb[('bins', 'shared')][1]} shared, final PHR set), at least {W[MINR]} HiFi reads with mapping quality of at least {MQ} cover the tract and at no position do they disagree with the assembly, and {100 - fl * 100:.1f}% of tracts avoid regions that assembly quality control flags", HS + "score.txt + " + D + "all.flagger.tsv")
     # planted tracts
-    PL = "scripts/conversion/plant_eval2.tsv"; pl = [r for r in A.tsv(PL) if r["scan"] == "sites"]
-    need(L, f"the base-level scan found {sum(int(r['found']) for r in pl)} of {len(pl)}", PL)
+    PL, PW = D + "planted_sites.tsv", D + "planted_sites.positions.tsv"; pl = A.tsv(PL); pw = {r["window"]: int(r["positions_separating_the_two_arms"]) for r in A.tsv(PW)}; K15 = {r["ChromArm"].replace("_p", "_parm").replace("_q", "_qarm"): r["Community"] for r in A.tsv("data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")}
+    cw = lambda w: K15[re.match(r"(chr\w+?_[pq]arm)_from_", w)[1]]; kk = lambda r: (r["window"], r["donor"], r["length"], r["subst"]); fact("the base-level scan ran on the planted segments of the 2 kb scan", sorted(map(kk, pl)) == sorted(map(kk, A.tsv(D + "planted_tracts.tsv"))), PL)
+    blind = sorted({cw(w) for w, n in pw.items() if n == 0}, key=lambda c: int(c[1:])); fact("in the flanks of these two communities no position separates the arms, and in every other flank some do", all((n == 0) == (cw(w) in blind) for w, n in pw.items()) and len(blind) == 2 and set(pw) == {r["window"] for r in pl}, PW)
+    fre = [r for r in pl if r["before"] == "0"]; ou, in_ = [r for r in fre if cw(r["window"]) not in blind], [r for r in fre if cw(r["window"]) in blind]; hit_ = lambda v, k="any_donor": sum(r[k] == "1" for r in v); bl_ = lambda k: [r for r in ou if int(r["length"]) == 1000 * k]; fact("the three lengths hold every free segment outside the two communities, and none is found inside them", sum(len(bl_(k)) for k in (2, 10, 25)) == len(ou) and hit_(in_) == 0, PL)
+    need(L, f"We ran the base-level scan, before the {A.lit('three', E[4])} controls above, on the {len(pw)} flanks with {len(pl)} planted segments of another arm (Methods). Outside {blind[0]} and {blind[1]} it finds a tract at {hit_(ou)} of the {len(ou)} segments planted where it found none before planting ({hit_(bl_(2))} of {len(bl_(2))} of {A.lit('2', E[4])} kb, {hit_(bl_(10))} of {len(bl_(10))} of {A.lit('10', E[4])} kb and {hit_(bl_(25))} of {len(bl_(25))} of {A.lit('25', E[4])} kb), {hit_(ou, 'found')} of them with the planted donor arm. In {blind[0]} and {blind[1]} it finds none of {len(in_)}, because in these flanks no position separates the copies of the two arms by the rule of the scan", PL + " + " + PW)
 
     # ---- telomere length
     tl = D + "telomere_length_by_end.log"; nt_ = A.grab(tl, r"adjacent telomere interval: (\d+);", int); nn = A.grab(tl, r"without: (\d+)", int)
@@ -480,9 +488,8 @@ def run(A):
 
     # ---- numbers that are not data: conventions, layout, quoted values
     for ph in ("(vertical line, 1.0, copies as similar as alleles)", "A value of 1.0 indicates no internal cohesion", "and 1.0 means non-homologous copies are as similar as alleles",
-               "The dotted line marks a ratio of 1,", "R=1 is complete mixing", "The last column, 1/(R-1), is proportional to the scaled exchange rate in simulations of two loci (Methods)"):
+               "The dotted line marks a ratio of 1,", "R=1 is complete mixing"):
         A.exempt(P, ph, E[4])
-    A.exempt(P, "Regime & R & T (generations) & 1/(R-1) \\\\", E[4])
     # layout of the LaTeX figure environments that follow the legends (panel-letter positions and widths of overpic), not data
     for ph in ("\\includegraphics[scale=1]fig/ExtendedDataFigures/ED_Fig6_telomere_profile.pdf",
                "\\fivesw[1]\\textcolor[HTML]#1\\rule[-0.2ex]2.2ex1.9ex% \\makebox[\\linewidth][l]% \\beginoverpic[width=135pt]fig/MainFigures/Fig5A_pedigree.pdf% \\put(1,60.7)\\textbf\\large\\sffamily a\\endoverpic\\hfill "

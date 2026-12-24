@@ -37,7 +37,7 @@ Figure numbers in our responses refer to the revised manuscript, and the quoted 
 - We tested the mouse stages with pair-level inference, clustered standard errors and a permutation null that keeps the arm-pair structure.
   The shared mouse sequence is mostly satellite, so we removed the stage comparison from the paper and state that completing this analysis will require Pore-C contact maps of mouse meiosis.
 - We showed that the gene-copy enrichment rests on a few amplified families, ran it against matched non-telomeric segmental duplications, and rewrote the abstract and Results to describe copy abundance of these families and not a functional repertoire.
-- We redid the PHR call on a final flank set, repeated it on 5 Mb flanks, varied the stopping rule, the scan length and the number of chromosomes per window, and repeated it without alignments using k-mers.
+- We redid the PHR call on a final flank set, repeated it on 5 Mb flanks, varied the stopping rule and the number of chromosomes per window, and repeated it without alignments using k-mers.
 - We quantified the two claims that rested on Fig. 1a by eye, the concentration of sharing at chromosome ends against a segmental-duplication density null and the shared positional profile against circular shifts.
 - We separated sequence sharing, exchange and proximity in the Introduction and Discussion, added the comparative frame (great apes, common bean, yeasts, Plasmodium, vertebrates), and related the communities to the D4Z4 characterization of Xiao et al. 2026 and the end-specific telomere lengths of Karimian et al. 2024.
 - We added a population comparison (Hudson fixation index, F_ST, against genome-wide values from the same individuals), the cell type of every contact dataset, and the repository README the referees asked for.
@@ -101,19 +101,19 @@ No end forms its own clade in D4Z4, CIC, FAM138, OR4G, AGGF1, CLUH and WASHC1.
 A tree cannot date an exchange, but interleaved copies show that some copies at different ends share a more recent ancestor than copies at the same end.
 
 *Gene conversion.*
-On the copy alignments of the duplicon families, GENECONV detects two events among TUBB8 copies, one in SEPTIN14 and none in OR4F.
+On the copy alignments of TUBB8, OR4F, SEPTIN14, D4Z4 and the acrocentric short-arm repeat, GENECONV detects two events among TUBB8 copies, one in SEPTIN14 and none in OR4F, and we discard its calls in the other two (Methods).
 The SEPTIN14 event comprises fragments of 426 to 1,209 bp, within 1.5 kb, that two copies on 2q share with copies on 1p, 3q, 7p and 9q, and each fragment contains an AluSz or AluSq2 element.
 In HG01884 the maternal 18p carries 10p-type sequence from its telomere to contig position 42,937 (38 kb) and 18p-type sequence from position 43,069, so the junction lies in the last coding exon of TUBB8B.
 In HG03239 the maternal 10p carries, in the first exon of TUBB8, a 60 bp block of eight variants that none of the other 441 10p flanks carries, whereas 437 of the 449 16q flanks, 106 of the 353 4q flanks and 100 of the 438 18p flanks that cover the block carry it, so we cannot name the donor arm.
-In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment carry it, and ONT reads show the same pattern.
+In each individual all 23 PacBio high-fidelity (HiFi) reads across the segment carry it (with mapping quality of at least 20 for all 23 in HG01884 and for four in HG03239), as do, at the majority of its sites, 19 of 20 ONT reads in HG01884 and 35 of 36 in HG03239.
 In both families the 1000 Genomes reads of the mother carry sequence specific to the segment and those of the father do not (HG01884: 48 of 48 specific 31-mers in the mother, 0 in the father, HG03239: 28 read pairs joining the block to its flank in the mother, 0 in the father).
 A scan of all windows in 2 kb bins finds 37,127 tracts at 1,662 distinct positions in which a haplotype is closer to another end than to its own arm, and 97% of the tracts are shared between individuals.
 A single copy per arm, founded by one haplotype, can also make haplotypes closer to another arm.
 In neutral simulations of such copies, with the divergence measured at each position, the rule of the scan calls up to 9.3% of the bins that have a paralogous arm converted, against 11.5% in the data, outside the acrocentric short arms and the pseudoautosomal regions.
+By community, each against its own maximum from the same simulations, the converted share is 18 to 75% higher in C1, C3, C5, C8, C9 and C11 (18.7% against 15.4% in C3), 3% higher in C12 and C13, and lower in the other seven (0.39% against 0.41% in C2, 12.7% against 55.9% in the acrocentric short arms).
 A single copy, however, does this in one of the two arms only (in both in none of 183,710 simulated bins).
 In the data, outside the same arms, haplotypes of at least one arm are closer to the other arm in 4,709 pairs of matched 2 kb bins, and haplotypes of both arms are in 945 of them, from 146 pairs of arms.
 The copy tree of WASH agrees: it needs at least 22 transfers between arms, against 12 with one copy per arm.
-Converted bins cover 7.0% of the scored sequence in C3, 5.3% in C8, 3.5% in C11, 0.07% in C2 and 12.6% in the acrocentric short arms.
 In 24 of the 30 tracts we sampled (20 in one individual and 10 shared, final PHR set), at least three HiFi reads with mapping quality of at least 20 cover the tract and at no position do they disagree with the assembly, and 98.5% of tracts avoid regions that assembly quality control flags.
 
 *A base-level scan (letter only).*
@@ -129,7 +129,7 @@ After these filters 7,184 events remain, with median length 456.5 bp and 4 donor
 We find 1,507 of them in a single individual, 5,619 shared between individuals and 58 without an individual count at their locus, and 4,720 lie outside the 2 kb tracts.
 In a random sample of 30 significant events drawn before the Flagger filter (20 in one individual and 10 shared), at least three HiFi reads with mapping quality of at least 20 cover 27 of the 28 events outside Flagger calls, and in 26 of them no position disagrees with the assembly (2 positions in the other).
 Of the two events inside Flagger calls, one has 51 disagreeing columns and no read spanning it, and the Flagger filter removes both.
-With tracts of known size planted into real haplotypes, the base-level scan found 7 of 18, because it sees a conversion only where the donor differs from the replaced sequence at two or more sites.
+We ran the base-level scan, before the three controls above, on the 200 flanks with 488 planted segments of another arm (Methods). Outside C7 and C15 it finds a tract at 191 of the 261 segments planted where it found none before planting (39 of 65 of 2 kb, 62 of 90 of 10 kb and 90 of 106 of 25 kb), 120 of them with the planted donor arm. In C7 and C15 it finds none of 204, because in these flanks no position separates the copies of the two arms by the rule of the scan.
 A single copy per arm can also leave runs of donor-type sites, so these counts are not a rate of exchange.
 For events shared by several individuals we cannot tell an old conversion from an ancestral state retained on some haplotypes without an outgroup, so we do not date them.
 
@@ -221,7 +221,8 @@ All three of the referee's concerns were correct.
 - Comparison against both parental haplotypes.
   Every scan now aligns the transmitted haplotype to both haplotypes of the transmitting parent.
   At the former candidate we went further, because the set of candidates that reaches the aligner can create or remove a call.
-  - We offered every competing paternal end at once, in one all-against-all alignment, with a seed-frequency threshold high enough to filter nothing.
+  - We offered six ends of the grandfather and the released chr9q at once, in one all-against-all alignment, with a seed-frequency threshold high enough to filter nothing.
+    We also aligned the paternal chr9q with each of his 92 chromosome ends separately: the corrected chr9q haplotype 2 (1.0000) and his two copies of chr3q (0.9985 and 0.9984) rank first, 17 others reach at most 0.9921, and 72 do not align over the tract.
   - We scored each candidate with the graph dice similarity of IMPG (implicit pangenome graph) over the 20 kb tract (Methods).
 
 | candidate (corrected assemblies, plus the released chr9q) | graph dice to the paternal chr9q of PAN027 (mother), across the tract |
@@ -302,7 +303,6 @@ The population data constrain exchange better, as a ratio of genealogical depths
 - In PAR1 a crossover is obligate in every male meiosis, yet copies on X and Y still coalesce about 200,000 generations ago, as deep as two alleles there (allelic divergence 0.48%), because exchange makes the two loci a single pool.
 - R is 1.00 where mixing is complete (acrocentric short arms, PAR1).
   It is 1.80 within 10 kb of the telomere, 5.93 for the average block and 12.3 in the least cohesive community (C6), and C4 at 27.2 is a residual pairing of two arms, not a cohesive group.
-- In simulations of two loci 1/(R-1) is proportional to the scaled exchange rate, and here it runs from 1.25 down to 0.088.
 
 **Changes.**
 Results "Direct test for exchange between non-homologous ends", last paragraph (no conflict with Lemmers et al. 2010).
@@ -500,11 +500,13 @@ We also found that the default wfmash minimizer frequency filter dropped the DXY
 When we reran wfmash with `-F 0.01` on the 419 X and Y p-arm targets, Xp PHRs shorter than 50 kb went from 22 to 1, and only Xp and Yp PHRs changed.
 Response Figure 1 shows one Xp flank, HG03139#2, where the array spans 18 to 80 kb from the telomere: with the default filter 0 to 16 X and Y p flanks align in each 5 kb window from 20 to 65 kb and the PHR stops at 20 kb, against 215 to 317 flanks and a PHR of 500 kb with `-F 0.01` (response/figures/Response_Fig1_xp_filter.pdf). Across the 419 targets 26 PHRs change, 25 longer and 1 shorter (65 to 60 kb).
 We excluded the 33 ends and reran wfmash with `-F 0.01` on all targets, and we redid the PHR call and the analyses downstream of it on this final set of 18,794 flanks and 15,641 PHRs.
+With this setting on all targets, 400 PHRs on 22 other arms also change length (229 shorter and 171 longer, median change 5 kb shorter, 142 of them on 7q), and the number of PHRs on each arm stays the same.
 
 *Right-censoring and 5 Mb flanks.*
 We repeated the alignment and the PHR call on 5 Mb flanks with the same caller and parameters, on the final set of 18,794 flanks.
 Of the 1,110 PHRs that reached 500 kb (of 15,641), 718 are on the acrocentric short arms (median 3.56 to 5.0 Mb per arm, 480 reach the end of the flank) and 388 on Xp and Yp (median 2.44 Mb, the PAR1 boundary).
 The other four end between 500 and 615 kb.
+In the 231 individuals whose ONT reads are aligned to their own assemblies (all but HG002), 203 of the 703 PHRs that reach 500 kb on the acrocentric short arms and 23 of the 386 on Xp and Yp cross a place beyond 500 kb that no ONT read spans with 5 kb on each side. Without them the median is 4.4 instead of 4.2 Mb on the acrocentric short arms and stays at 2.44 Mb on Xp and Yp.
 Within 500 kb the PHR length is identical in 96.6% of flanks (18,161 of 18,794), the 41 arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at 100 kb.
 The 101 Yq PHRs grow from 330-335 kb (PAR2) to 425-440 kb, because the satellite next to PAR2 (beta satellite, HSat3 and a composite satellite in the CHM13 annotation) matches sequence that the acrocentric short arms carry 2-5 Mb from their telomere, outside their 500 kb flanks, so all 2,012 added 5 kb windows are shared with acrocentric short arms and none with chrX.
 The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
@@ -514,7 +516,7 @@ We restricted "walking inward from each telomere until inter-chromosomal similar
 
 *Parameters and their sensitivity.*
 We justify each parameter of the call by measuring how much the result depends on it.
-Stopping after one, two or three failed windows instead of four gives 15,600, 15,638 and 15,641 PHRs, and limiting the inward scan to 25 to 400 kb gives 15,641, all on the same 41 arms.
+Stopping after one, two or three failed windows instead of four gives 15,600, 15,638 and 15,641 PHRs, all on the same 41 arms.
 Raising the identity from 95% to 97% or 99% gives 15,613 and 13,824 PHRs, and requiring 10 or 3 alignments per chromosome instead of 5 gives 15,638 and 15,654 PHRs (Methods). The alignments hold no record below 95% identity. Windows of 10, 20 and 50 kb give 15,645, 15,645 and 15,646 PHRs, and windows of 2.5 kb, run with a minimum output length of 1.5 kb because 3 kb is longer than the window, give 15,801, the scan always stopping after four failed windows (10 kb with the smallest windows, 200 kb with the largest). The median PHR length goes from 102.5 kb with the smallest windows to 150 kb with the largest (105 kb in the final call). All four sizes add one arm, 5p, on three flanks (first window, shared with 8p) or, at 2.5 kb, on 159 flanks (first 7.5 kb in 158 of them, shared with 19q in 157).
 We also repeated the PHR call without alignments. This call replaces the aligner with k-mer distances and keeps the window, the numbers of chromosomes and flanks, the identity level (mash distance 0.05) and the stopping rule.
 We sketched every 5 kb window of every flank with mash and counted another flank as sharing the window when one of its windows lay within a mash distance of 0.05.
@@ -534,7 +536,7 @@ At 99% identity the call finds the insert in 39 or 40 of 40 haplotypes on every 
 The controls behave the same way: at 97 and 99% the 4p and 12p PHRs extend over 20 and 50 kb inserts in 40 of 40 haplotypes.
 On 17p the PHR extends in at most 35 of 40, because in the other 5 haplotypes the call from the 40 spiked flanks alone truncates the natural PHR (from 50 to 80 kb to 5 to 25 kb in the same call on the unmodified flanks), so the insert lies out of reach.
 The spiked calls use the alignments of the 40 spiked flanks only, without the records in which these flanks are queries of other ends, so they are a lower bound of the full call.
-The seven arms without PHRs therefore do not lack sharing for want of power: on each of them the call would detect sharing of 20 kb or more at 97% identity, and of 5 kb or more at 99% (Supplementary Table 3).
+On each of the seven arms without PHRs the call therefore detects inserts of 16q sequence of 20 kb or more at 97% identity, and of 5 kb or more at 99% (Supplementary Table 3). Of the seven, only 5p gains PHRs when we change the window size or the number of alignments per chromosome (Methods).
 
 *Recovered fractions of the known systems.*
 At 5 Mb the Xp and Yp PHRs end at a median of 2.44 Mb, the PAR1 boundary, so the call recovers PAR1 once the flank is long enough.
@@ -558,15 +560,16 @@ We repeated the call with repeats masked after the alignment, using the RepeatMa
 Masking satellites (including TAR1) and interstitial telomeric repeats gives 15,620 PHRs (15,641 unmasked) on the same 41 arms, with a median length of 100 kb (105 kb unmasked).
 Masking transposable elements as well gives 13,946 PHRs on 40 arms, with a median length of 115 kb, and the median PHR keeps 95.8% of its unmasked length.
 Of the 1,696 PHRs lost (one chr14p flank also gains a PHR, so 15,641 - 1,696 + 1 = 13,946), 1,628 lie on four ends, 12q (449, all of its PHRs), 13q (446), 7q (423) and 1q (310). Transposable elements cover a median of 61 to 74% of these PHRs (49% of the PHRs that remain), 1,270 of the 1,696 lost PHRs keep no 5 kb window with 3 kb of unmasked sequence, and the other 426 keep a median of one such window, which does not pass. On these ends the masked call therefore has almost nothing left to test.
-With mash distances, the arm-level communities of the masked PHRs agree with the 15 communities of the paper as well as those of the unmasked PHRs do: the adjusted Rand index is 0.81 unmasked, 0.81 with satellites and interstitial telomeric repeats masked and 0.79 with transposable elements also masked (40 arms, 12q has no PHR left), and the arm-level distances correlate with those of the paper at Spearman 0.89, 0.87 and 0.91.
-We rebuilt the pggb graph and the communities on both masked PHR sets. With satellites and interstitial telomeric repeats masked, UPGMA gives the same 14 clusters, and arm-level Leiden gives our 15 communities exactly (adjusted Rand index 1.00). With transposable elements also masked, Leiden gives 17 communities on 40 arms (adjusted Rand index 0.84): C1, C3, C7, C8, C11, C12, C14, C15 and the single-arm communities of 16p, 17p and 4p are unchanged, 13q joins 10p and 18p, 17q separates from the other C6 arms, 9p separates from C5, and 7q stands alone because 12q has no PHR left.
+When windows with less than 3 kb of unmasked sequence count as failed instead of being skipped, the two masks give 15,604 PHRs on 41 arms and 11,002 on 39 (none on 7q and 12q), with median lengths of 100 and 20 kb.
+With mash distances, the arm-level communities of the masked PHRs obtained by skipping windows agree with the 15 communities of the paper as well as those of the unmasked PHRs do: the adjusted Rand index is 0.81 unmasked, 0.81 with satellites and interstitial telomeric repeats masked and 0.79 with transposable elements also masked (40 arms, 12q has no PHR left), and the arm-level distances correlate with those of the paper at Spearman 0.89, 0.87 and 0.91.
+We rebuilt the pggb graph and the communities on the same two masked PHR sets. With satellites and interstitial telomeric repeats masked, UPGMA gives the same 14 clusters, and arm-level Leiden gives our 15 communities exactly (adjusted Rand index 1.00). With transposable elements also masked, Leiden gives 17 communities on 40 arms (adjusted Rand index 0.84): C1, C3, C7, C8, C11, C12, C14, C15 and the single-arm communities of 16p, 17p and 4p are unchanged, 13q joins 10p and 18p, 17q separates from the other C6 arms, 9p separates from C5, and 7q stands alone because 12q has no PHR left.
 
 **Changes.**
 Results "A whole-genome survey reveals subtelomeric sharing", second paragraph (PHR rule as coded, 5 Mb sentence).
 Methods "Alignment, implicit pangenome graph and PHR detection" (identity 97% and 99%, 3 and 10 alignments, repeat-masked calls and their graph communities, recovered fractions of PAR2, 4q/10q and 10p/18p, comparison with the Ambrosini duplicon annotation, per-arm detection power).
 Fig. 1b legend (saturation at 500 kb).
 Methods "Exclusions and flank extraction" (final flank set, 18,794 flanks).
-Methods "Alignment, implicit pangenome graph and PHR detection" (rule as coded, failed windows bridged inside a PHR, stopping-rule, scan-length and chromosome-count sensitivity).
+Methods "Alignment, implicit pangenome graph and PHR detection" (rule as coded, failed windows bridged inside a PHR, stopping-rule and chromosome-count sensitivity).
 New Methods section "Alignment-free check of PHR calling".
 New Results section "The first two kilobases inside the telomere carry a copy-variable promoter of telomeric repeat-containing RNA".
 
@@ -585,6 +588,7 @@ We report the counts on the final PHR set, whose CHM13 PHR on 8p grows from 10 t
 Of the 388 gene copies whose midpoints fall in a PHR, 215 carry no Gene Ontology (GO) or Reactome term and cannot enter the test, and over half of these are uncharacterized `LOC` loci.
 The 173 annotated copies derive from only 40 gene families, and eight families contribute 127 of them.
 117 of the 189 enriched terms draw every one of their copies from a single family.
+For 152 of the 173 annotated copies (151 pseudogenes and one long non-coding RNA) the terms are those of the functional gene that NCBI Gene relates to the copy, so they describe its family and not what the copy does.
 The 19 SEPTIN14-associated records behind the spermatid development term lie at 10 loci, one subtelomere on each of 10 chromosomes, because the annotation places two records on the same DNA at nine of them.
 Counted once they are 10 copies of one family, as the referee says, and the enrichment is 15-fold.
 
@@ -596,7 +600,7 @@ The result is the same when a PHR family counts a term carried by any of its cop
 When we instead remove only each term's largest contributing family from the PHR copies, one of the 189 terms stays significant (GO:0045893, positive regulation of DNA-templated transcription, led by DUX4), and the same one does when we remove that family from the background as well.
 
 *Matched non-subtelomeric duplications as target.*
-We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5.
+We repeated the test, with the same fixed hypotheses, universe and thresholds, on 155 CHM13 segmental-duplication loci away from chromosome ends (84 interstitial, 71 pericentromeric, 25.4 Mb), the same set as the CHM13 contact control of major point 5, in which 100 of the 357 PHR duplication pairs have a match.
 These control duplications carry 397 annotated copies from 146 families and support 284 terms, and only 4 of the 189 PHR terms are among them (endosomal transport, recycling endosome membrane, cell division and cytokinesis), each with a different leading family in the two sets.
 SEPTIN14 copies alone carry the direct term spermatid development in both sets, 10 of the 173 annotated copies in PHRs and 4 of 397 in the control duplications (fold 2.5, within-family q = 1).
 The DUX4 terms are not enriched in the control duplications either, which hold one DUX4 and three DUXA copies.
@@ -783,7 +787,7 @@ Within non-Africa the subtelomeric values are 0.00 to 0.01, against 0.03 to 0.10
 Both sides use the same 231 individuals: HG00272 is not in the HPRC v2 graph, so we excluded it and CHM13 from the subtelomeric analysis at input.
 Every AFR interval includes both zero and the genome-wide value, and over 15 combinations of label threshold and minimum number of sequences per label the AFR estimates run from 0.05 to 0.22, so for the AFR pairs this statistic cannot tell whether subtelomeric sharing is differentiated like the rest of the genome.
 For the non-African pairs the interval lies below the genome-wide value in three of six pairs, and in 30 of the 90 comparisons over the same combinations.
-Across the 16 blocks the AFR-versus-non-African values span -0.01 to +0.31: the five blocks in which the cross-arm label differs between superpopulations (Fisher test, adjusted P < 0.05, Methods) give 0.14 to 0.17 together and the other 11 give 0.00 to 0.03. The two PAR1 blocks (Xp and Yp) do not pass that test (adjusted P 0.64 and 0.26), and because Xp and Yp carry the same sequence the cross-arm label cannot separate them.
+Across the 16 blocks the AFR-versus-non-African values span -0.01 to +0.31, and the cross-arm label differs between superpopulations in five of them (Fisher test, adjusted P < 0.05, Methods). The two PAR1 blocks (Xp and Yp) do not pass that test (adjusted P 0.64 and 0.26), and because Xp and Yp carry the same sequence the cross-arm label cannot separate them.
 In the descriptive summary of the final PHR set, all five superpopulations carry PHRs on the same 41 arms, with the same median PHR length of 105 kb and 82.9 to 83.5% of flanks carrying a PHR (Supplementary Table 1).
 Each community holds the same share of the PHRs of every superpopulation, within 1.2 percentage points (largest range in C7, the acrocentric short arms, 4.4% of AMR PHRs to 5.6% of EUR PHRs, Supplementary Table 2).
 
@@ -896,8 +900,9 @@ Discussion, first paragraph and the paragraph on what initiates the loop.
 We defined the pattern and tested it as the referee proposed.
 For each chromosome end we took the number of other chromosomes reached by at least 47 haplotypes in each 100 kb window over the 5 Mb next to the telomere, and we correlated it with the mean profile of the acrocentric short arms and the two X pseudoautosomal ends.
 For each end the null is the correlation after circularly shifting its own profile by 1 to 49 windows, which keeps its autocorrelation and breaks its alignment to the telomere.
-Of the 30 other chromosome ends that share sequence with another chromosome within 5 Mb of the telomere, 28 match the control profile, with sharing highest in the windows next to the telomere and falling inward (p < 0.05), and the two exceptions reach one (6p) and four (3p) partner chromosomes.
-The other 9 ends share no sequence above this threshold.
+Of the 30 other chromosome ends that share sequence with another chromosome within 5 Mb of the telomere, 28 match the control profile, with sharing in the windows next to the telomere (p < 0.05), and the two exceptions reach one (6p) and four (3p) partner chromosomes.
+Twelve of the 28 (4p, 10p, 12p, 16p, 17p, 20p, 1q, 2q, 17q, 19q, 21q and 22q) share sequence only in the first 100 kb, so for these ends the match shows where the sharing lies and not how it falls inward.
+The remaining 9 ends share no sequence above this threshold.
 With a partner counted at 1, 5 or 24 haplotypes instead of 47, the profile matches 31, 30 and 28 of the 39 ends.
 The Results now state the profile and these counts instead of "the same pattern recurs at most other chromosome ends".
 
@@ -996,7 +1001,7 @@ We tested each threshold that the stored alignments let us vary, and we repeated
 - Four consecutive failed windows.
   Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, all on the same 41 arms.
 - The 500 kb flank.
-  Limiting the inward scan to 25 to 400 kb gives 15,641 PHRs on the same 41 arms, and extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on three other arms (1p, 4q and Xq) that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
+  Extending the flank to 5 Mb carries PHRs past 500 kb only on the acrocentric short arms, on Xp and Yp and on three other arms (1p, 4q and Xq) that stop by 615 kb, with the same 41 arms (Referee #1, major point 8).
 - At least two chromosomes.
   Requiring 3, 6 or 15 chromosomes per window leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs).
   Requiring one chromosome, which the flank's own chromosome satisfies, gives a PHR on 18,793 flanks and on all 48 arms (letter only, not in the paper).
@@ -1027,9 +1032,10 @@ New Methods section "Alignment-free check of PHR calling".
 We now call the Jaccard measure "pangenome similarity" and "shared sequence", and we added two positional analyses.
 The first is the positional profile test of Fig. 1a (major point 2).
 The second measures order and orientation of the shared modules along the chromosome ends (Extended Data Fig. 8).
-Across 756 arm pairs and 9.7 Gb of inter-arm alignment, 98.7% of matched base pairs lie in the same orientation relative to the telomere, and order concordance across shared partners is higher within communities than between them (median Spearman ρ 0.77 within and 0.29 between communities, two-sided p = 1 × 10^-5 when we permute the communities over the arms, and p = 1 × 10^-5 when we compare only pairs that share as many partner arms).
+Across 490 pairs of arms (756 combinations of a CHM13 end and a partner arm) and 9.7 Gb of inter-arm alignment, 98.7% of matched base pairs lie in the same orientation relative to the telomere, and order concordance across shared partners is higher within communities than between them (median Spearman ρ 0.77 within and 0.29 between communities, two-sided p = 1 × 10^-5 when we permute the communities over the arms, and p = 1 × 10^-5 when we compare only pairs that share as many partner arms).
 Community membership also tracks the module repertoire (Jaccard 0.75 within against 0.57 between communities, same permutation, p = 4 × 10^-5) and the length of the shared blocks (median 14.6 against 10.0 kb).
-Arms of one community therefore share sequence content in a consistent orientation and mostly in a similar order, which we cannot assess in C6 (median ρ 0.14), where the median PHR of an arm is only 10 to 45 kb long.
+These differences describe communities defined from the similarity of the arms (of the 42 pairs of arms with a similarity of at least 0.35, 40 lie within a community) and are not an independent test of them.
+Arms of one community share sequence content in a consistent orientation and mostly in a similar order, which we cannot assess in C6 (median ρ 0.14), where the median PHR of an arm is only 10 to 45 kb long.
 We replaced "similar subtelomeric PHR profiles" in the Fig. 2b legend by "similar PHR sequence content".
 
 **Changes.**
@@ -1111,8 +1117,8 @@ The submitted text did not separate two steps, and we rewrote it.
 We use the 100 kb windows only for the genome-wide survey of Fig. 1a.
 We call PHRs in a separate, complete all-against-all alignment of the 500 kb telomere-anchored flanks, in 5 kb windows walked inward from each telomere, so the PHR call is already ten times finer than the 50 kb windows the referee suggests.
 Windows of 10, 20 and 50 kb give 15,645, 15,645 and 15,646 PHRs, against 15,641 with 5 kb, and windows of 2.5 kb, run with a minimum output length of 1.5 kb because 3 kb is longer than the window, give 15,801.
-The stopping rule, the scan length and the number of chromosomes per window change the number of PHRs as follows.
-Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, limiting the scan to 25 to 400 kb gives 15,641, and requiring 3, 6 or 15 chromosomes per window gives 14,343, 13,372 and 10,010 PHRs.
+The stopping rule and the number of chromosomes per window change the number of PHRs as follows.
+Stopping after one, two or three failed windows gives 15,600, 15,638 and 15,641 PHRs, and requiring 3, 6 or 15 chromosomes per window gives 14,343, 13,372 and 10,010 PHRs.
 An alignment-free call with the same 5 kb windows finds a PHR in all 15,641 flanks of the alignment call and in 413 more (Referee #3, major point 6).
 
 **Changes.**

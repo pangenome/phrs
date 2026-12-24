@@ -29,8 +29,8 @@ else
   python3 -c 'import sys; [print(sys.argv[2] + "/" + sys.argv[3] + l.strip().translate(str.maketrans(":@#-", "____")) + ".paf.gz") for l in open(sys.argv[1]) if l.strip()]' ${PT:-$KEEP} $PD "$PFX" > $W/sel.txt
   while read f; do [ -s $f ] || { echo "ERROR missing PAF $f"; exit 1; }; done < $W/sel.txt
   mkdir $W/cnt; export KEEP BGZ W
-  xargs -P $N -I{} bash -c 'set -eo pipefail; b=$(basename {}); zcat {} | awk -F"\t" -v c=$W/cnt/$b "NR == FNR {k[\$1]; next} {n++} (\$1 in k) {m++; print} END {print m + 0, n + 0 > c}" $KEEP - | $BGZ > $W/paf/$b' < $W/sel.txt
-  log "kept $(wc -l < $W/sel.txt) target PAFs, records with a query in $KEEP: $(cat $W/cnt/* | awk '{m += $1; n += $2} END {print m " of " n}') (counted while filtering)"
+  xargs -P $N -I{} bash -c 'set -eo pipefail; b=$(basename {}); zcat {} | awk -F"\t" -v c=$W/cnt/$b "BEGIN {lo = 1} NR == FNR {k[\$1]; next} {n++} (\$1 in k) {m++; for (i = 13; i <= NF; i++) if (substr(\$i, 1, 5) == \"gi:f:\") {g = substr(\$i, 6) + 0; t++; if (g < 0.95) b++; if (g < lo) lo = g} print} END {print m + 0, n + 0, t + 0, b + 0, lo > c}" $KEEP - | $BGZ > $W/paf/$b' < $W/sel.txt
+  log "kept $(wc -l < $W/sel.txt) target PAFs, records with a query in $KEEP: $(find $W/cnt -type f -print0 | xargs -0 cat | awk 'BEGIN {lo = 1} {m += $1; n += $2; t += $3; b += $4; if ($5 < lo) lo = $5} END {print m " of " n ", with a gap-compressed identity (gi) " t ", below 0.95 " b ", lowest " lo}') (counted while filtering)"
 fi
 log "copied $(ls $W/paf | wc -l) PAFs, $(du -sh $W/paf | cut -f1), $(( $(date +%s) - t0 )) s"
 find $W/paf -name "*.paf.gz" | sort > $W/paf.list

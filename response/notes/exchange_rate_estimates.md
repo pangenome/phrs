@@ -29,7 +29,7 @@ complete mixing; larger $R$ means a barrier to mixing.
 | far interior, 200-500 kb | 6.63 | 414,375 | 8.29 | 0.18 |
 | weakest blocks (ratio 44) | 44.0 | 2,750,000 | 55.0 | 0.023 |
 
-Data table: `submission/supporting_material/ED_exchange_regimes_table.tsv`; paste-ready LaTeX:
+Data table: Extended Data Table 2 of `submission/paper.tex`; paste-ready LaTeX:
 `response/patches/ED_table_exchange_regimes.tex`.
 
 ## The model-consistent rate column

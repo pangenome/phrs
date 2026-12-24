@@ -4,7 +4,7 @@
 #SBATCH --mem=64G
 #SBATCH -t 12:00:00
 #SBATCH --exclude=octopus05,octopus06,octopus11
-# Fig. 5d candidate competition on the final corrected v1.1 assemblies (g1_finals.tsv), every candidate end offered at once.
+# Fig. 5d candidate competition on the final corrected v1.1 assemblies (g1_finals.tsv).
 # usage: sbatch fig5d_competition.sbatch OUT_DIR [FINALS_TSV VERSION RELEASED_DIR TRACT_START TRACT_END]
 #   (run from the washu_v131 dir; OUT_DIR new, on moosefs; work on node scratch). Defaults: scripts_tmp/g1_finals.tsv v11 norm_v11
 #   136168000 136188000. The tract is given on PAN027#2#chr9 of RELEASED_DIR and taken at the same distance from its end.
@@ -12,6 +12,8 @@
 #   SELFp_chr9q (PAN027#2#chr9, the daughter's paternal chr9q), DAD_chr9h2_CORR (final), DAD_chr9h2_ORIG (released norm_v11),
 #   DAD_chr9h1, DAD_chr3h2, DAD_chr19h2 (q), DAD_chr1h1, DAD_chr2p_CONTROL (h1, p): the names of the 2026-11-18 run
 #   (paper_prep/figures/fig5_concerted/candidate_similarity_9q.tsv), whose candidate FASTA is not on disk.
+# ALL_ENDS=1 in the environment adds every other end of PAN011 (both haplotypes, p and q, DAD_chrNhH_p/q). PAIRS=1 aligns SELFp_chr9q with one
+#   candidate at a time with FastGA and ALNtoPAF, the two programs that sweepga runs (sweepga stops in ALNtoPAF on all ends together and on 6q of haplotype 1); only alignments of SELFp_chr9q enter the similarity in either case.
 # Steps: sweepga all-vs-all (many:many, no scaffold jumps, FastGA frequency 5000 so that no candidate is filtered out);
 #   impg similarity --gfa-engine poa on 2 kb windows of SELFp_chr9q (as fig5_similarity_s.sbatch); per window and candidate the
 #   best dice.similarity and its estimated.identity (block identity in poa mode); means inside and outside the tract.
@@ -44,13 +46,29 @@ end () {  # FASTA CONTIG NAME p|q -> the 200 kb end as a FASTA record named NAME
   end $DAD/PAN011#2.fa.gz 'PAN011#2#chr19' DAD_chr19h2 q
   end $DAD/PAN011#1.fa.gz 'PAN011#1#chr1' DAD_chr1h1 p
   end $DAD/PAN011#1.fa.gz 'PAN011#1#chr2' DAD_chr2p_CONTROL p; } > $W/candidates.fa
+N=8
+if [ "${ALL_ENDS:-0}" = 1 ]; then
+  for h in 1 2; do for c in $(cut -f1 "$DAD/PAN011#$h.fa.gz.fai" | grep -E '#chr([0-9]+|X|Y)$'); do for a in p q; do
+    n=DAD_${c##*#}h${h}
+    case "$n $a" in "DAD_chr9h2 q"|"DAD_chr9h1 q"|"DAD_chr3h2 q"|"DAD_chr19h2 q"|"DAD_chr1h1 p"|"DAD_chr2h1 p") continue;; esac
+    end "$DAD/PAN011#$h.fa.gz" "$c" ${n}_$a $a >> $W/candidates.fa; N=$((N + 1))
+  done; done; done
+fi
 $S faidx $W/candidates.fa; cat $W/candidates.fa.fai
-[ $(wc -l < $W/candidates.fa.fai) -eq 8 ] && [ $(awk -v e=$E '$2 != e' $W/candidates.fa.fai | wc -l) -eq 0 ] || { echo "ERROR not 8 candidates of $E bp"; exit 1; }
+[ $(wc -l < $W/candidates.fa.fai) -eq $N ] && [ $(awk -v e=$E '$2 != e' $W/candidates.fa.fai | wc -l) -eq 0 ] || { echo "ERROR not $N candidates of $E bp"; exit 1; }
 LS=$(awk '$1 == "PAN027#2#chr9" {print $2}' $REL/PAN027#2.fa.gz.fai); TA=$((TS - (LS - E))); TB=$((TE - (LS - E)))
 [ $TA -ge 0 ] && [ $TB -le $E ] || { echo "ERROR tract $TA-$TB outside the segment"; exit 1; }
 log "released SELF.p chr9 length $LS; tract on SELFp_chr9q: $TA-$TB"
 cd $W
-log "sweepga all-vs-all"; $SWEEPGA --fastga --fastga-frequency 5000 --num-mappings many:many --scaffold-jump 0 --temp-dir $W --output-file cand.paf candidates.fa
+if [ "${PAIRS:-0}" = 1 ]; then
+  log "FastGA and ALNtoPAF, SELFp_chr9q with one candidate at a time"
+  for n in $(cut -f1 candidates.fa.fai | grep -v '^SELFp_chr9q$'); do
+    mkdir pair; $S faidx candidates.fa SELFp_chr9q $n > pair/x.fa; (cd pair; FastGA -1:x -T8 -f5000 x.fa x.fa > x.log 2>&1 && ALNtoPAF -x -T8 x.1aln > x.paf 2>> x.log) || { echo "ERROR FastGA or ALNtoPAF on $n"; cat pair/x.log; exit 1; }
+    awk -F'\t' '$1 != $6' pair/x.paf >> cand.paf; log "pair $n: $(wc -l < pair/x.paf) alignments"; rm -r pair
+  done
+else
+  log "sweepga all-vs-all"; $SWEEPGA --fastga --fastga-frequency 5000 --num-mappings many:many --scaffold-jump 0 --temp-dir $W --output-file cand.paf candidates.fa
+fi
 log "PAF lines $(wc -l < cand.paf)"; $BGZ -c cand.paf > cand.paf.gz
 awk -v e=$E 'BEGIN {OFS = "\t"; for (a = 0; a < e; a += 2000) print "SELFp_chr9q", a, a + 2000}' > win.bed
 log "impg similarity poa, windows $(wc -l < win.bed)"

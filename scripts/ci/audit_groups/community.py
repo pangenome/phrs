@@ -177,6 +177,11 @@ def run(A):
     need(N, f"with a delete-one-block jackknife giving a {A.lit(CI, E[4])}% interval (estimate \\pm the {100 - (100 - CI) / 2:g}% quantile of Student's t, with the number of blocks minus one degrees of freedom, times the jackknife standard error)", "scripts/popgen/fst_all_blocks.py")
     fpar = {r["block"]: float(r["p_adjusted"]) for r in A.tsv(F + "freq754_231x.fisher.tsv") if r["block"].startswith("C15|")}
     need(L, f"The {W[len(parb)]} PAR1 blocks ({xy[0]} and {xy[1]}) do not pass that test (adjusted P {fpar['C15|chrX_parm']:.2f} and {fpar['C15|chrY_parm']:.2f}), and because {xy[0]} and {xy[1]} carry the same sequence the cross-arm label cannot separate them", F + "freq754_231x.fisher.tsv + " + AF)
+    # ---- OR4F copies of C11, and what a community adds to the similarity that defines it
+    FS = "data/audit_sources/homogenization/families.stem.tsv"; of = [a.replace("_parm", "_p").replace("_qarm", "_q") for a in next(r for r in A.tsv(FS) if r["family"] == "OR4F")["arms"].split(",")]; oth_ = [a for a in of if asg[a] != "C11"]; oc = sorted({asg[a] for a in oth_}, key=lambda c: int(c[1:]))
+    fact("every arm of C11 has OR4F copies", comm["C11"] <= set(of) and len(comm["C11"]) == 4, FS); need(N, f"Across the assemblies, community C11 (1p, 5q, 6q and 8p) has genes or pseudogenes of the OR4F olfactory-receptor family on all {W[len(comm['C11'])]} arms", FS + " + " + AS); need(N, f"as have {W[len(oth_)]} arms of {', '.join(oc[:-1])} and {oc[-1]}", FS + " + " + AS)
+    AD = "data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv"; dm_ = {r[""]: r for r in A.tsv(AD)}; hs = [asg[a] == asg[b] for i, a in enumerate(sorted(asg)) for b in sorted(asg)[i + 1:] if 1 - float(dm_[a][b]) >= 0.35]
+    for d_ in (N, L): need(d_, f"(of the {len(hs)} pairs of arms with a similarity of at least {A.lit('0.35', E[4])}, {sum(hs)} lie within a community)", AD + " + " + AS)
     # ---- ED8 legend, ED1
     BIN = A.grab("scripts/cladistics/arm_module_architecture.py", r"^BIN = (\d+)", int); top12 = A.grab("paper_prep/figures/ed3_module_maps/figure_ed3_module_maps.R", r"\[1:min\((\d+),", int)
     TL = "scripts/cladistics/arm_module_tiling.final33.freq754.tsv"; fact("every bin of the tiling table is one bin wide", all(int(r["end"]) - int(r["start"]) == BIN for r in A.tsv(TL)), TL)

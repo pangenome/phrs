@@ -78,8 +78,8 @@ def run(A):
     Q = (3, 6, 15); q = [next(x for x in ch if x[0] == c) for c in Q]  # chromosome counts quoted in the text
     s0, s1, s2 = st_
     stop_txt = f"Stopping after {W[s0[0]]}, {W[s1[0]]} or {W[s2[0]]} failed windows gives {comma(s0[1])}, {comma(s1[1])} and {comma(s2[1])} PHRs"
-    need([P], f"{stop_txt}, and limiting the inward scan to {fl[0][0] // 1000}-{fl[-1][0] // 1000} kb gives {comma(fl[0][1])}, all on the same {len(ARMS)} arms", SENS)
-    need([L], f"{stop_txt}, all on the same {len(ARMS)} arms", SENS); need([L], f"Limiting the inward scan to {fl[0][0] // 1000} to {fl[-1][0] // 1000} kb gives {comma(fl[0][1])} PHRs on the same {len(ARMS)} arms", SENS)
+    need([P], f"{stop_txt}, all on the same {len(ARMS)} arms", SENS)
+    need([L], f"{stop_txt}, all on the same {len(ARMS)} arms", SENS)
     chs = f"{Q[0]}, {Q[1]} or {Q[2]} chromosomes per window"; res = f"leaves {q[0][2]}, {q[1][2]} and {q[2][2]} arms ({comma(q[0][1])}, {comma(q[1][1])} and {comma(q[2][1])} PHRs)"
     need([P], f"Requiring {chs} instead of {chrs} {res}", SENS); need([L], f"Requiring {chs} {res}", SENS); need([L], f"At least {W[chrs]} chromosomes.", LOG)
     need([L], f"The {mx // 1000} kb flank.", LOG); need([L], f"{W[stop].capitalize()} consecutive failed windows.", LOG)
@@ -126,7 +126,7 @@ def run(A):
     om = max(max(L5[a]) for a in oth) // 1000
     need([P], f"on the {fb // 10 ** 6} Mb next to each telomere (the whole contig for {short} shorter ends) leaves the PHR length within the first {mx // 1000} kb unchanged for {comma(same)} of the {comma(N)} flanks ({100 * same / N:.1f}%), on the same {len(a5)} arms", D + "full5mb.vs_w500final33.tsv.xz")
     need([P], f"carries PHRs past {mx // 1000} kb only on the acrocentric short arms, on Xp and Yp and on {W[len(oth)]} other arms ({names(oth)}), which stop by {om} kb", D + "full5mb.vs_w500final33.tsv.xz")
-    need([L], f"extending the flank to {fb // 10 ** 6} Mb carries PHRs past {mx // 1000} kb only on the acrocentric short arms, on Xp and Yp and on {W[len(oth)]} other arms ({names(oth)}) that stop by {om} kb, with the same {len(a5)} arms", D + "full5mb.vs_w500final33.tsv.xz")
+    need([L], f"Extending the flank to {fb // 10 ** 6} Mb carries PHRs past {mx // 1000} kb only on the acrocentric short arms, on Xp and Yp and on {W[len(oth)]} other arms ({names(oth)}) that stop by {om} kb, with the same {len(a5)} arms", D + "full5mb.vs_w500final33.tsv.xz")
     yq = [r for r in fm if r["arm"] == "chrYq"]; yp, y5 = [int(r["len_paper"]) for r in yq], [int(r["len_5mb"]) for r in yq]; fact("5 Mb call: every Yq PHR grows", all(b > a for a, b in zip(yp, y5)), D + "full5mb.vs_w500final33.tsv.xz")
     A.exempt(P, "human satellite 3 (HSat3)", X[1])
     # alignments of one Yq flank (HG002 haplotype 1) against the acrocentric short arms, in the stretch that the 5 Mb call added

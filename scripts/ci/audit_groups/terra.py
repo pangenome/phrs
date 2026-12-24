@@ -33,7 +33,7 @@ def run(A):
     MU = A.grab("scripts/ci/hprc_heterolog_divergence.py", r"MU = ([\d.e-]+)", float)      # substitutions per base per generation
     CONF = 0.95  # confidence level of the Poisson bound (convention)
 
-    one = A.lit("1", EX[4])  # the value 1 of a ratio (no difference) and of the formula 1/(R-1)
+    one = A.lit("1", EX[4])  # the value 1 of a ratio (no difference)
     # ---- tables of the final run
     comp, isl, tipline, mwu = {}, {}, None, None
     for l in A.raw(SUM).splitlines():
@@ -70,7 +70,6 @@ def run(A):
     A.exempt(P, "within 1-2 kb of the TTAGGG tract", cited)
     A.exempt(P, "In T2T-CHM13v2.0, 39 of 46 subtelomeres carry a TERRA promoter", cited)
     A.exempt(P, "an older 3.6 kb repeat immediately adjacent to the tract", cited)
-    A.exempt(P, "from 62.5% at 1p to 37.5% at 3p against a genome-wide 41.6%", cited)
 
     # ---- Results and Methods: the 29 bp repeat unit of the TERRA promoter in the first 2 kb
     PU = D + "terra_promoter_unit.tsv.xz"; UPY = C + "terra_promoter/unit29.py"; pu = A.tsv(PU)
@@ -157,4 +156,3 @@ def run(A):
     weak = max(t, key=lambda c_: float(t[c_]["ratio"])); least = max((c_ for c_ in t if c_ != weak), key=lambda c_: float(t[c_]["ratio"]))
     fact("the community with the largest ratio is C4, which has two arms, and the next is C6", (weak, least, len(t[weak]["arms"].split(","))) == ("C4", "C6", 2), D + "tiers.final.tsv")
     A.need(G, L, f"It is {q(r_end, 2)} within {CUT} kb of the telomere, {q(r_avg, 2)} for the average block and {q(float(t[least]['ratio']), 1)} in the least cohesive community ({least}), and {weak} at {q(float(t[weak]['ratio']), 1)} is a residual pairing of {WORD[len(t[weak]['arms'].split(','))]} arms, not a cohesive group", TT + " + " + D + "ed5_arm_curves.tsv.xz + " + D + "numbers.final.tsv")
-    A.need(G, L, f"In simulations of {A.lit('two', EX[4])} loci {one}/(R-{one}) is proportional to the scaled exchange rate, and here it runs from {q(1 / (r_end - 1), 2)} down to {q(1 / (float(t[least]['ratio']) - 1), 3)}", TT + " + " + D + "ed5_arm_curves.tsv.xz")
