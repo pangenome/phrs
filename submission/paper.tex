@@ -803,7 +803,7 @@ to chrX PAR1 across a 100 bp gap of Ns, and the chr3q flank of HG03521 haplotype
 of HG02922 haplotype 1, which continue across a 100 bp gap of Ns, after 7 and 10 kb of telomeric
 repeat, into acrocentric short-arm sequence. The release labels 26 of the 33 as telomere-to-telomere
 scaffolds and none as gapless telomere-to-telomere contigs. This left 18,794 flanks for the
-all-against-all alignment and PHR calling.
+all-against-all alignment and PHR calling. In the 231 individuals whose ONT reads are aligned to their own assemblies (all but HG002), 130 of the retained flanks hold a place that no ONT read spans with 5\,kb on each side, 73 of them at a run of Ns. Without these 130 flanks the call gives 15,547 PHRs on the same 41 arms, and three other PHRs change, by 5\,kb.
 
 \subsection*{Alignment, implicit pangenome graph and PHR detection}
 
@@ -830,7 +830,7 @@ of 2 leaves 40, 38 and 37 arms (14,343, 13,372 and 10,010 PHRs). On the 18,794 f
 raising the identity from 95\% to 97\% or 99\% gives 15,613 and 13,824 PHRs (15,641 at 95\%) on 41 and
 40 arms, the 99\% call losing the 445 PHRs of 7q. Requiring 10 alignments per chromosome instead of 5
 gives 15,638 PHRs on the same 41 arms, and requiring 3 gives 15,654, the 13 additional PHRs being 10\,kb
-on 5p, shared with 11p. The alignments hold no record below 95\% identity. Windows of 10, 20 and 50\,kb give 15,645, 15,645 and 15,646 PHRs, and windows of 2.5\,kb, run with a minimum output length of 1.5\,kb because 3\,kb is longer than the window, give 15,801, the scan always stopping after four failed windows (10\,kb with the smallest windows, 200\,kb with the largest). The median PHR length goes from 102.5\,kb with the smallest windows to 150\,kb with the largest (105\,kb in the final call). All four sizes add one arm, 5p, on three flanks (first window, shared with 8p) or, at 2.5\,kb, on 159 flanks (first 7.5\,kb in 158 of them, shared with 19q in 157).
+on 5p, shared with 11p. Lowering the identity to 90\% in the call, on the same alignments, which start from mappings of at least 95\% estimated identity, gives 15,919 PHRs on 43 arms: no PHR is lost, 2,442 become longer (by 5\,kb in the median) and the 278 gained are 5 to 25\,kb long, on 5p (212), 2p (64), 1p and 7q. Windows of 10, 20 and 50\,kb give 15,645, 15,645 and 15,646 PHRs, and windows of 2.5\,kb, run with a minimum output length of 1.5\,kb because 3\,kb is longer than the window, give 15,801, the scan always stopping after four failed windows (10\,kb with the smallest windows, 200\,kb with the largest). The median PHR length goes from 102.5\,kb with the smallest windows to 150\,kb with the largest (105\,kb in the final call). All four sizes add one arm, 5p, on three flanks (first window, shared with 8p) or, at 2.5\,kb, on 159 flanks (first 7.5\,kb in 158 of them, shared with 19q in 157).
 We also masked repeats after the alignment, with the RepeatMasker annotation of each assembly: an
 alignment counts only if it keeps 3\,kb of unmasked sequence, and a window with less than 3\,kb of
 unmasked sequence is skipped. Masking satellites, including TAR1, and interstitial telomeric repeats
