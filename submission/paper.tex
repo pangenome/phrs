@@ -736,7 +736,7 @@ to chrX PAR1 across a 100 bp gap of Ns, and the chr3q flank of HG03521 haplotype
 of HG02922 haplotype 1, which continue across a 100 bp gap of Ns, after 7 and 10 kb of telomeric
 repeat, into acrocentric short-arm sequence. The release labels 26 of the 33 as telomere-to-telomere
 scaffolds and none as gapless telomere-to-telomere contigs. This left 18,794 flanks for the
-all-against-all alignment and PHR calling. In the 231 individuals whose ONT reads are aligned to their own assemblies (all but HG002), 130 of the retained flanks hold a place that no ONT read spans with 5\,kb on each side, 73 of them at a run of Ns. Without these 130 flanks the call gives 15,547 PHRs on the same 41 arms, and three other PHRs change, by 5\,kb.
+all-against-all alignment and PHR calling. In the 231 individuals whose ONT reads are aligned to their own assemblies (all but HG002), 130 of the retained flanks hold a place that no ONT read spans with 5\,kb on each side, 73 of them at a run of Ns. Without these 130 flanks the call gives 15,547 PHRs on the same 41 arms, and three other PHRs change, by 5\,kb. We also searched the whole contigs of the 465 assemblies for telomeric arrays of at least 1\,kb next to a run of Ns. In 11 retained flanks such an array lies 0.57 to 10.6\,Mb from the contig end and no read crosses the join, so these flanks can belong to another arm than the one we assign. Ten are on acrocentric short arms and one on 14q. Without these 11 flanks the call gives 15,631 PHRs, no other PHR changes, and the arm-level communities, recomputed from the similarities of the same graph without these flanks, are the same.
 
 \subsection*{Alignment, implicit pangenome graph and PHR detection}
 
@@ -1057,7 +1057,7 @@ k-mer-only PHRs were 5--15\,kb long.
 \subsection*{Hi-C, Pore-C and CiFi pipeline}
 
 All human contact maps come from somatic cells, none from germ cells. The HG002 Hi-C
-and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the HG002 Pore-C data from HG002 (the release does not name the cell source), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete
+and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the HG002 Pore-C data from HG002 (the release does not name the cell source, but 3.6 and 3.9 per thousand of the reads in its two files map to the Epstein--Barr virus with a mapping quality of at least 20, against 1.0 in the CiFi reads and 0.0003 in the CHM13 Hi-C reads, and the virus lacks the same 11.8\,kb in Pore-C and CiFi), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete
 hydatidiform mole \cite{Nurk2022}. The Hi-C reads of HG00658, NA19036, HG02148 and HG02559 come from B lymphocytes (BioSamples SAMN37797096, SAMN41021642, SAMN17861663 and SAMN17861239). The mouse contact maps come from spermatocytes at successive
 meiotic stages \cite{Zuo2021}.
 We reprocessed Hi-C, Pore-C and CiFi from raw reads against the corresponding T2T reference (CHM13v2.0 or the matched HPRCv2 haplotype).

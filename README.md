@@ -104,6 +104,7 @@ grep -vxFf $W/remove5.txt $C/keep18799.txt > $W/keep18794.txt; cat $C/remove28.t
 
 - Input: `$P/hprcv2.1Mb.telo_500kb_trimmed.fa.gz` (18,827 flanks).
 - Output: `$P/pggb_final33/keep18794.txt` and `$P/pggb_final33/remove33.txt`.
+- Retained flanks outside an internal telomeric array (11): `scripts/phr-detection/internal_telomeres.py` on all assemblies (`internal_telomeres.sbatch`), reads at the joins with `scripts/phr-detection/join_read_check.py`, communities without them with `scripts/community_rerun/graph_communities_without.sbatch`. Tables: `data/audit_sources/phr_checks/internal_telomeres.tsv`, `internal_telomeres.reads.tsv`, `calls.no11.tsv.xz` and `pggbcomm.no11.*`.
 
 ### 3. All-against-all alignment of the 500 kb flanks
 
@@ -275,6 +276,7 @@ sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_fina
 | Density by similarity (Fig. 3b) | `contact_certain_ratio.py table`, then `ratio`, `leave`, `known`, and `contact_permutation_check.py` | `data/audit_sources/contact3d/ratio/`, `logs/` |
 | Largest share of true contacts, its assumption and the blind spot of the model | `contact_true_ceiling.sbatch` (`contact_replaced_distance.py`, `contact_true_places.py`, `contact_true_ceiling.py`, `contact_model_blind.py`) | `data/audit_sources/contact3d/ceiling/` |
 | Next to the PHRs (Fig. 3c) | `neighbour_contacts.py windows`, `hic_contact_reads.sbatch` with `DOMAINS` and `OTHER_CHROMOSOMES=1`, `neighbour_contacts.sbatch` with `genome_fast.sh` (`genome_seeds.cpp`), `neighbour_contacts.py arms`, `contact_certain_ratio.py ratio` | `realdist/neighbours/`, `data/audit_sources/contact3d/nb/` |
+| Epstein-Barr virus in the reads | `virus_reads.sbatch` | `data/audit_sources/contact3d/virus_reads.tsv` |
 | Matched duplications | `matched_sd_select.py`, `contact_control_loci.py`, `contact_control_split.sbatch`, `contact_monomers.sbatch`, `contact_certain_loci.py` | `$P/matched_sd/final33/`, `data/audit_sources/contact3d/loci/` |
 
 - Commands of the last step of Fig. 3b (tables of the four maps in `T`, then the ratio for all ends (0), without the acrocentric short arms (1) and also without X and Y (2), with 3 and with 9 extra edits and 9,999 permutations):

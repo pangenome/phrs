@@ -479,6 +479,10 @@ Response Figure 1 shows one Xp flank, HG03139#2, where the array spans 18 to 80 
 We excluded the 33 ends and reran wfmash with `-F 0.01` on all targets, and we redid the PHR call and the analyses downstream of it on this final set of 18,794 flanks and 15,641 PHRs.
 With this setting on all targets, 400 PHRs on 22 other arms also change length (229 shorter and 171 longer, median change 5 kb shorter, 142 of them on 7q), and the number of PHRs on each arm stays the same.
 In the 231 individuals whose ONT reads are aligned to their own assemblies (all but HG002), 130 of the retained flanks hold a place that no ONT read spans with 5 kb on each side, 73 of them at a run of Ns. Without these 130 flanks the call gives 15,547 PHRs on the same 41 arms, and three other PHRs change, by 5 kb.
+We also searched the whole contigs of the 465 assemblies for telomeric arrays of at least 1 kb next to a run of Ns.
+In 11 retained flanks such an array lies 0.57 to 10.6 Mb from the contig end and no read crosses the join, so these flanks can belong to another arm than the one we assign.
+Ten are on acrocentric short arms and one on 14q.
+Without these 11 flanks the call gives 15,631 PHRs, no other PHR changes, and the arm-level communities, recomputed from the similarities of the same graph without these flanks, are the same.
 
 *Right-censoring and 5 Mb flanks.*
 We repeated the alignment and the PHR call on 5 Mb flanks with the same caller and parameters, on the final set of 18,794 flanks.
@@ -1120,7 +1124,7 @@ Results "Functional enrichment within subtelomeric PHRs", DUX4 paragraph.
 **Response.**
 We now state the source of every contact dataset, and its cell type where the release or the BioSample record names it, in the first lines of the Methods section on the contact pipeline.
 All human contact maps come from somatic cells, none from germ cells.
-The HG002 Hi-C and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the HG002 Pore-C data from HG002 (the release does not name the cell source), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete hydatidiform mole.
+The HG002 Hi-C and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the HG002 Pore-C data from HG002 (the release does not name the cell source, but 3.6 and 3.9 per thousand of the reads in its two files map to the Epstein–Barr virus with a mapping quality of at least 20, against 1.0 in the CiFi reads and 0.0003 in the CHM13 Hi-C reads, and the virus lacks the same 11.8 kb in Pore-C and CiFi), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete hydatidiform mole.
 The Hi-C reads of HG00658, NA19036, HG02148 and HG02559, which we added for the test next to the PHRs, come from B lymphocytes.
 The mouse reads come from spermatocytes at successive meiotic stages, and we now show that they cannot test contact between chromosome ends (Referee #1, major point 6).
 The Data availability section gives the accession of each dataset.

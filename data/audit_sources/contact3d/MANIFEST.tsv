@@ -54,3 +54,4 @@ ratio/main.tsv	ISAAC cluster, job folder fin4	8b268cdaf201b125abb869ef7fc3cfd2	c
 ratio/more.tsv	ISAAC cluster, job folder fin2	c416fe2279ed07041dfa870ed0bafef1	copied
 ratio/nbknown.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/nbp7/known.{0,1,2}.tsv	-	the three tables one after the other
 unique_bins_random.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/twin/unique_bins_random.v3.tsv	da22f2a5983286b63fd6a376f517eeff	copied
+virus_reads.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/virus/{porec1,porec2,cifi,chm13hic}.tsv	d94735c19bb62aad12f7b8a948cc349b ba42ba365331611b30ef1b87c7a0654a 6cd3291b69dd1e658916caf5aff55f17 447e809759f275ba1395fe3b88a7a7a4	the four tables one after the other (jobs 3002424 to 3002427, scripts/hic/virus_reads.sbatch on the two HG002 Pore-C FASTQ files, the HG002 CiFi BAM and the R1 reads of CHM13 Hi-C)
