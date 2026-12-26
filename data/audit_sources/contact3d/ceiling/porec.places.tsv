@@ -1,0 +1,13 @@
+map	pairs_of_arms	places	beyond_kb	observed_pct	other_reads_same_ends_pct	ratio	low	high	explained_contacts_pct	ratio_explained	low_explained	high_explained
+porec	with shared sequence	7195	5	92.5173	95.4183	0.9696	0.9556	0.9836	82.8345	1.1079	1.0649	1.1509
+porec	with shared sequence	7195	10	88.5986	91.9879	0.9632	0.9455	0.9808	73.1679	1.1948	1.1243	1.2653
+porec	with shared sequence	7195	20	79.0259	83.0723	0.9513	0.9218	0.9807	59.6381	1.2895	1.1916	1.3873
+porec	with shared sequence	7195	50	59.8806	62.8966	0.9520	0.9101	0.9940	35.1151	1.6442	1.3725	1.9158
+porec	most similar quarter	3925	5	90.5961	94.8880	0.9548	0.9363	0.9732	84.0368	1.0702	1.0246	1.1158
+porec	most similar quarter	3925	10	87.2685	91.6749	0.9519	0.9298	0.9741	74.3413	1.1621	1.0878	1.2365
+porec	most similar quarter	3925	20	78.2118	82.3936	0.9492	0.9188	0.9797	60.2940	1.2706	1.1938	1.3474
+porec	most similar quarter	3925	50	59.9537	61.7074	0.9716	0.9200	1.0232	34.3046	1.6681	1.4010	1.9352
+porec	most similar quarter without acrocentric short arms	3674	5	90.0839	94.6439	0.9518	0.9316	0.9720	83.8517	1.0663	1.0179	1.1147
+porec	most similar quarter without acrocentric short arms	3674	10	86.5713	91.3002	0.9482	0.9246	0.9718	73.8319	1.1605	1.0807	1.2404
+porec	most similar quarter without acrocentric short arms	3674	20	77.0283	81.6029	0.9439	0.9103	0.9776	59.3287	1.2708	1.1873	1.3543
+porec	most similar quarter without acrocentric short arms	3674	50	57.6313	59.9202	0.9618	0.9047	1.0189	32.6381	1.6837	1.3819	1.9856

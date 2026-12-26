@@ -35,7 +35,7 @@ body () {  # LABEL DPI NAME
   pdftoppm -r $2 -tiff -tiffcompression lzw -singlefile $T/$1.pdf $OUT/$3
   echo "$(date '+%F %T') $1 -> $OUT/$3.tif $(identify -format '%wx%h px %x' $OUT/$3.tif) $(du -h $OUT/$3.tif | cut -f1)"
 }
-body ed3 955 ED_Fig3_human_contacts
+body ed3 955 ED_Fig3_mapping_quality
 body ed4 680 ED_Fig4_paralog_allelic_scope
 body ed6 822 ED_Fig6_telomere_profile
 body ed7 770 ED_Fig7_pedigree

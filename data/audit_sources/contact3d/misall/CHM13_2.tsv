@@ -1,0 +1,11 @@
+file	true_window	arms	reads	other_chromosome	other_arm_end	other_arm_phr
+CHM13_2	flank	X and Y	23190	443	3	3
+CHM13_2	flank	acrocentric short arms	58476	12716	1897	1453
+CHM13_2	flank	all	438549	19189	2684	2164
+CHM13_2	flank	other arms	356883	6030	784	708
+CHM13_2	other	all	50963	50963	1742	772
+CHM13_2	other	other arms	50963	50963	1742	772
+CHM13_2	phr	X and Y	97029	2311	856	854
+CHM13_2	phr	acrocentric short arms	293517	92356	62485	61165
+CHM13_2	phr	all	786554	251855	206919	204252
+CHM13_2	phr	other arms	396008	157188	143578	142233

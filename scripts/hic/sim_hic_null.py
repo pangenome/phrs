@@ -17,6 +17,10 @@ subcommands
            writes OUT.regions.txt (samtools regions of the extended domains) and OUT.domains.tsv
   simulate DOMAINS_TSV EXTENDED_FA OUT_PREFIX [--pairs-per-kb 8] [--read-len 250] [--err 0.002] [--min-s 1000]
            [--max-s 500000] [--seed 20261126] [--profile PROFILES_TSV_GZ]   writes OUT_R1.fastq.gz, OUT_R2.fastq.gz
+           [--depth TSV]        end and factor: pairs per kb of that end times the factor (a map with the depth of the real one)
+           [--dist TSV]         distances of the real pairs (pair_distances.cpp: lo, hi, count): s is drawn from them instead of P(s) ~ 1/s
+           [--trans N TSV]      known answer: N more pairs with one read in the PHR window of end_a and one in that of end_b, the two
+                                ends drawn with probability proportional to the third column (end_a, end_b, weight)
   evaluate DOMAINS_TSV ALL_VALID_PAIRS OUT_PREFIX [--tol 600]  (HiC-Pro reports a 5' end, up to read length plus
            soft clips away from the leftmost position)
            writes OUT.reads.tsv (per read: true end and window, assigned end and window, correct within TOL bp) and
@@ -33,6 +37,7 @@ s = sp.add_parser("simulate"); s.add_argument("domains"); s.add_argument("fa"); 
 s.add_argument("--pairs-per-kb", type=float, default=8); s.add_argument("--read-len", type=int, default=250)
 s.add_argument("--err", type=float, default=0.002); s.add_argument("--min-s", type=int, default=1000)
 s.add_argument("--max-s", type=int, default=500000); s.add_argument("--seed", type=int, default=20261126)
+s.add_argument("--depth"); s.add_argument("--dist"); s.add_argument("--trans", nargs=2)
 s.add_argument("--profile", help="real-read profiles (read_profile.py hic); replaces --read-len, --err and the F qualities")
 e = sp.add_parser("evaluate"); e.add_argument("domains"); e.add_argument("avp"); e.add_argument("out")
 e.add_argument("--tol", type=int, default=600)
@@ -90,38 +95,57 @@ elif a.cmd == "simulate":
     log(f"simulate: {len(D)} ends, {len(seqs)} sequences, {a.pairs_per_kb} pairs per kb of end domain, read length {L},"
         f" error {'from profiles' if P else a.err}, s in [{a.min_s}, {a.max_s}] with P(s) ~ 1/s, seed {a.seed}")
     n, drop = 0, collections.Counter()
+    F = dict(l.split("\t") for l in open(a.depth).read().splitlines()) if a.depth else {}
+    if a.depth: log(f"depth factors {a.depth}: {len(F)} ends, range {min(map(float, F.values()))}-{max(map(float, F.values()))}")
+    if a.dist:
+        T = np.array([l.split("\t")[:3] for l in open(a.dist).read().splitlines()[1:]], dtype=float); T = T[T[:, 2] > 0]; cw = np.cumsum(T[:, 2]) / T[:, 2].sum()
+        log(f"distances {a.dist}: {len(T)} classes, {int(T[:, 2].sum())} real pairs, below 1 kb {T[T[:, 1] <= 1000, 2].sum() / T[:, 2].sum():.3f}, below 10 kb {T[T[:, 1] <= 10000, 2].sum() / T[:, 2].sum():.3f}")
+        def draw(): i = min(int(np.searchsorted(cw, rng.random())), len(T) - 1); return int(rng.integers(int(T[i, 0]), int(T[i, 1])))
+    else: draw = lambda: int(round(math.exp(rng.uniform(math.log(a.min_s), math.log(a.max_s)))))
+    def emit(loci):  # writes the pair whose reads start at the two (end, sequence, position); False when it is dropped
+        global n
+        pr = [P[k][int(rng.integers(len(P[k])))] for k in (1, 2)] if P else [(L, "F" * L, 0, 0, None)] * 2
+        rr = []
+        for (d, sq, p), q in zip(loci, pr):
+            off = d["ext_start"]; t = sq[p - off:p - off + q[0]]; st = "+" if rng.random() < 0.5 else "-"
+            if st == "-": t = t.translate(comp)[::-1]
+            rr.append((p, st, t))
+        if any("N" in t for _, _, t in rr): drop["N in read"] += 1; return False
+        out = []
+        for i, ((p, st, t), (Li, q, c5, c3, mm)) in enumerate(zip(rr, pr)):
+            b = np.frombuffer(t.encode(), dtype=np.uint8).copy()
+            if P:
+                pj, sj = rr[1 - i][0], rr[1 - i][1]; sq, off = loci[1 - i][1], loci[1 - i][0]["ext_start"]; seg = sq[pj - off:pj - off + c3]
+                if c3: b[Li - c3:] = np.frombuffer((seg.translate(comp)[::-1] if sj == "+" else seg).encode(), dtype=np.uint8)
+                if c5: b[:c5] = B[rng.integers(0, 4, c5)]
+                m = np.zeros(Li, dtype=bool); m[mm] = True
+            else: m = rng.random(L) < a.err
+            if m.any(): b[m] = B[(np.searchsorted(B, b[m]) + rng.integers(1, 4, m.sum())) % 4]  # a different base
+            out.append((b.tobytes().decode(), q))
+        if any("N" in r_ for r_, _ in out): drop["N in the partner sequence of a 3' clip"] += 1; return False
+        rn = f"s{n}:{loci[0][0]['chrom']}:{rr[0][0] + 1}:{rr[0][1]}:{loci[1][0]['chrom']}:{rr[1][0] + 1}:{rr[1][1]}"
+        for (r_, q), o in zip(out, (o1, o2)): o.write(f"@{rn}\n{r_}\n+\n{q}\n")
+        n += 1; return True
     with gzip.open(a.out + "_R1.fastq.gz", "wt", compresslevel=1) as o1, gzip.open(a.out + "_R2.fastq.gz", "wt", compresslevel=1) as o2:
         for d in D:
-            sq = seqs[f"{d['chrom']}:{d['ext_start'] + 1}-{d['ext_end']}"]; off = d["ext_start"]
+            sq = seqs[f"{d['chrom']}:{d['ext_start'] + 1}-{d['ext_end']}"]
             if len(sq) != d["ext_end"] - d["ext_start"]: sys.exit(f"FATAL length of {d['end']}")
             lo, hi = min(d["phr_start"], d["flank_start"]), max(d["phr_end"], d["flank_end"])
-            want = int(round((hi - lo) / 1000 * a.pairs_per_kb)); made = 0
+            want = int(round((hi - lo) / 1000 * a.pairs_per_kb * float(F[d["end"]] if F else 1))); made = 0
             while made < want:
-                x = int(rng.integers(lo, hi - L)); sd = int(round(math.exp(rng.uniform(math.log(a.min_s), math.log(a.max_s)))))
+                x = int(rng.integers(lo, hi - L)); sd = draw()
                 y = x + sd if rng.random() < 0.5 else x - sd
                 if y < d["ext_start"] or y + L > d["ext_end"]: drop["partner outside extended domain"] += 1; continue
-                pr = [P[k][int(rng.integers(len(P[k])))] for k in (1, 2)] if P else [(L, "F" * L, 0, 0, None)] * 2
-                rr = []
-                for p, q in zip((x, y), pr):
-                    t = sq[p - off:p - off + q[0]]; st = "+" if rng.random() < 0.5 else "-"
-                    if st == "-": t = t.translate(comp)[::-1]
-                    rr.append((p, st, t))
-                if any("N" in t for _, _, t in rr): drop["N in read"] += 1; continue
-                out = []
-                for i, ((p, st, t), (Li, q, c5, c3, mm)) in enumerate(zip(rr, pr)):
-                    b = np.frombuffer(t.encode(), dtype=np.uint8).copy()
-                    if P:
-                        pj, sj = rr[1 - i][0], rr[1 - i][1]; seg = sq[pj - off:pj - off + c3]
-                        if c3: b[Li - c3:] = np.frombuffer((seg.translate(comp)[::-1] if sj == "+" else seg).encode(), dtype=np.uint8)
-                        if c5: b[:c5] = B[rng.integers(0, 4, c5)]
-                        m = np.zeros(Li, dtype=bool); m[mm] = True
-                    else: m = rng.random(L) < a.err
-                    if m.any(): b[m] = B[(np.searchsorted(B, b[m]) + rng.integers(1, 4, m.sum())) % 4]  # a different base
-                    out.append((b.tobytes().decode(), q))
-                if any("N" in r_ for r_, _ in out): drop["N in the partner sequence of a 3' clip"] += 1; continue
-                rn = f"s{n}:{d['chrom']}:{rr[0][0] + 1}:{rr[0][1]}:{d['chrom']}:{rr[1][0] + 1}:{rr[1][1]}"
-                for (r_, q), o in zip(out, (o1, o2)): o.write(f"@{rn}\n{r_}\n+\n{q}\n")
-                n += 1; made += 1
+                if emit(((d, sq, x), (d, sq, y))): made += 1
+        if a.trans:
+            E = {d["end"]: d for d in D}; T = [l.split("\t") for l in open(a.trans[1]).read().splitlines()]; w = np.array([float(t[2]) for t in T]); w /= w.sum(); made = 0
+            for j in rng.choice(len(T), size=2 * int(a.trans[0]), p=w):
+                if made == int(a.trans[0]): break
+                g = [E[t] for t in T[j][:2]]
+                if any(d["phr_end"] - d["phr_start"] <= L for d in g): drop["trans: PHR shorter than a read"] += 1; continue
+                made += emit([(d, seqs[f"{d['chrom']}:{d['ext_start'] + 1}-{d['ext_end']}"], int(rng.integers(d["phr_start"], d["phr_end"] - L))) for d in g])
+            log(f"trans: {made} of {a.trans[0]} pairs between the PHR windows of two ends, drawn from {len(T)} pairs of ends in {a.trans[1]}")
+            if made < int(a.trans[0]): sys.exit("FATAL too few trans pairs")
     log(f"simulate: wrote {n} read pairs to {a.out}_R1/_R2.fastq.gz; dropped draws {dict(drop)}")
 
 else:

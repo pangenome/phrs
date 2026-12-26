@@ -209,6 +209,6 @@ def run(A):
     need(L, f"The {sum(kbp(r) for r in par1)} kb is their sum", PR); need(L, f"PAR1, {sum(kbp(r) for r in par1)} kb in the text against {kbp(par1[0])} kb in the figure", PR)
     # ---- numbers that are not data
     A.exempt(N, "complete chromosome 4 assemblies", E[3]); A.exempt(L, "Science 349:aab3761", E[5]); A.exempt(L, "1000 Genomes Project Consortium 2015", E[5]); A.exempt(L, "~2.7 Mb (major point 8)", E[4])
-    lay1 = r"\labelfig:fig2 \endfigure \beginfigure[h!] \centering \makebox[\linewidth][l]\hspace*22.1pt% \beginoverpic[scale=1,abs,unit=1pt]fig/MainFigures/Fig3a_human_scatter.pdf% \put(-6,127.8)\textbf\large\sffamily a\endoverpic\hspace9.3pt% \raisebox-9.59pt\beginoverpic[scale=1,abs,unit=1pt]fig/MainFigures/Fig3b_porec_community.pdf% \put(-6,149)\textbf\large\sffamily b\endoverpic\par \makebox[\linewidth][l]\hspace*22.1pt% \beginoverpic[scale=1,abs,unit=1pt]fig/MainFigures/Fig3c_mouse_zygotene.pdf% \put(-6,127.8)\textbf\large\sffamily c\endoverpic"
+    lay1 = r"\beginoverpic[scale=1,abs,unit=1pt]"
     lay2 = r"\labelfig:ed3 \endfigure \clearpage \beginfigure[htb!] \centering \beginoverpic[scale=1,abs,unit=1pt]fig/ExtendedDataFigures/ED_Fig4_paralog_allelic_scope.pdf% \put(0,255)\textbf\large\sffamily a\put(175,255)\textbf\large\sffamily b\put(0,139)\textbf\large\sffamily c\put(0,70)\textbf\large\sffamily d\endoverpic"
     for t in (lay1, lay2): A.exempt(N, t, E[0])

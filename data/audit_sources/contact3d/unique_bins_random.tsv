@@ -1,0 +1,17 @@
+map	bins	draws	arms	pairs	rho_median	rho_p2.5	rho_p97.5	draws_at_or_below_unique	raw_contacts_median
+CHM13_HiC	unique	1	14	88	0.082				165
+CHM13_HiC	all bins of the same ends	1	14	88	0.810				33596
+CHM13_HiC	random, as many bins as unique	1000	13	76	0.599	0.353	0.761	1	1486
+CHM13_HiC	random, as many bins and contacts as unique	1000	12	64	0.520	0.278	0.708	0	165
+HG002_HiC	unique	1	16	117	0.294				394
+HG002_HiC	all bins of the same ends	1	16	117	0.795				33832
+HG002_HiC	random, as many bins as unique	1000	15	103	0.522	0.353	0.670	4	2658
+HG002_HiC	random, as many bins and contacts as unique	1000	15	103	0.436	0.224	0.617	79	395
+HG002_PoreC	unique	1	10	43	0.073				36
+HG002_PoreC	all bins of the same ends	1	16	117	0.500				969
+HG002_PoreC	random, as many bins as unique	1000	14	89	0.207	0.001	0.388	115	69
+HG002_PoreC	random, as many bins and contacts as unique	1000	13	76	0.177	-0.060	0.390	182	36
+HG002_CiFi	unique	1	4	5	0.112				5
+HG002_CiFi	all bins of the same ends	1	16	117	0.327				118
+HG002_CiFi	random, as many bins as unique	951	6	14	0.192	-0.447	0.845	358	8
+HG002_CiFi	random, as many bins and contacts as unique	926	5	9	0.184	-0.500	1.000	389	5

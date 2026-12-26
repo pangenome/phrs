@@ -1,0 +1,4 @@
+1 Mb ends p: 21 ends, 20.72 Mb, satellite 18.49 Mb (89.26%), any repeat 95.2% | GSAT_MM 79.17%, SYNREP_MM 31.26%, class Simple_repeat 3.80%, class LTR 1.11%, class LINE 0.58%, class SINE 0.36%, class Unknown 0.03%
+1 Mb ends q: 21 ends, 20.68 Mb, satellite 0.05 Mb (0.25%), any repeat 43.5% | class LINE 18.96%, class LTR 13.37%, class SINE 6.82%, class Simple_repeat 2.32%, class DNA 0.72%, class Unknown 0.46%, class Low_complexity 0.38%
+PHRs p: 20 ends, 16.53 Mb, satellite 15.61 Mb (94.42%), any repeat 95.5% | GSAT_MM 81.78%, SYNREP_MM 39.18%, class LTR 0.48%, class LINE 0.20%, class SINE 0.19%, class Simple_repeat 0.14%, class Unknown 0.04%
+PHRs q: 7 ends, 2.10 Mb, satellite 0.03 Mb (1.56%), any repeat 14.5% | class Simple_repeat 3.72%, class LTR 3.37%, class LINE 2.50%, class SINE 1.63%, IMPB_01 1.27%, class Unknown 1.09%, class Low_complexity 0.50%

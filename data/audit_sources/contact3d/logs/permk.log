@@ -1,0 +1,9 @@
+[2026-12-25T02:56:02-05:00] clr0822 48 CPUs phr.sh tab_final 3 2 192 199 1,1.5 0,.3,.5
+# permk.py tab_final data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv 3 2 192 199 1,1.5 0,.3,.5 ['porec', 'cifi', 'hg002hic', 'chm13'] effective reads [3521, 681, 2402, 739]
+ratio 1, SD of the arms 0: median 1.00, standard error of the log (jackknife, median) 0.164, real spread 0.104 | permutation p <= 0.05 in 0.016, <= 0.01 in 0.000 | interval without 1 in 0.000, above 1 in 0.000, holds the truth in 1.000 of 192 draws, 199 permutations [169 s]
+ratio 1, SD of the arms 0.3: median 1.07, standard error of the log (jackknife, median) 0.197, real spread 0.170 | permutation p <= 0.05 in 0.245, <= 0.01 in 0.099 | interval without 1 in 0.042, above 1 in 0.042, holds the truth in 0.958 of 192 draws, 199 permutations [155 s]
+ratio 1, SD of the arms 0.5: median 1.23, standard error of the log (jackknife, median) 0.254, real spread 0.249 | permutation p <= 0.05 in 0.417, <= 0.01 in 0.307 | interval without 1 in 0.109, above 1 in 0.099, holds the truth in 0.891 of 192 draws, 199 permutations [181 s]
+ratio 1.5, SD of the arms 0: median 1.50, standard error of the log (jackknife, median) 0.158, real spread 0.095 | permutation p <= 0.05 in 0.958, <= 0.01 in 0.865 | interval without 1 in 0.734, above 1 in 0.734, holds the truth in 1.000 of 192 draws, 199 permutations [143 s]
+ratio 1.5, SD of the arms 0.3: median 1.58, standard error of the log (jackknife, median) 0.199, real spread 0.156 | permutation p <= 0.05 in 0.943, <= 0.01 in 0.844 | interval without 1 in 0.604, above 1 in 0.604, holds the truth in 0.974 of 192 draws, 199 permutations [139 s]
+ratio 1.5, SD of the arms 0.5: median 1.77, standard error of the log (jackknife, median) 0.251, real spread 0.246 | permutation p <= 0.05 in 0.948, <= 0.01 in 0.880 | interval without 1 in 0.615, above 1 in 0.615, holds the truth in 0.896 of 192 draws, 199 permutations [164 s]
+exit status 0

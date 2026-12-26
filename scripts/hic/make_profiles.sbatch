@@ -10,12 +10,14 @@
 # porec: every K-th read of each file, digested and mapped with the paper's chain (pore-c-py digest NlaIII
 #      --max_monomers 250 | samtools fastq -T '*' | minimap2 -ay -x map-ont --cap-kalloc 100m --cap-sw-mem 50m
 #      HG002.fa.gz); read_profile.py porec.
+# cifi: as porec, reads from BAM files, digested with DpnII and mapped with -x map-hifi.
 # Also writes OUT.real_rates.tsv (the rates of the sampled real reads, as hic_error_rate / porec_error_rate compute them)
 # and OUT.position.tsv (mismatch or error rate per aligned base by tenth of each file).
-# usage: sbatch make_profiles.sbatch --assay hic|porec --sample HG002|CHM13 --files "F1 F2 ..." --every K --out TSV_GZ
+# With --domains TSV (porec, cifi) also OUT.monomers.tsv.gz: end, region (PHR, flank, other), length, aligned bases and MAPQ of every primary monomer mapped in the extended domain of an end.
+# usage: sbatch make_profiles.sbatch --assay hic|porec|cifi --sample HG002|CHM13 --files "F1 F2 ..." --every K --out TSV_GZ [--domains TSV]
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-while [ $# -gt 0 ]; do case $1 in --assay) AS=$2;; --sample) SM=$2;; --files) FS=$2;; --every) K=$2;; --out) O=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
+while [ $# -gt 0 ]; do case $1 in --assay) AS=$2;; --sample) SM=$2;; --files) FS=$2;; --every) K=$2;; --out) O=$2;; --domains) DM=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in AS SM FS K O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
 log () { echo "[$(date -Is)] $*"; }
 E=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin; Q=${SIMQ:-/moosefs/guarracino/HPRCv2/PHR_III/simhic}; H=/moosefs/guarracino/HPRCv2/PHR_III/HiC/$SM
@@ -53,12 +55,13 @@ with open(sys.argv[2], "w") as o:
             o.write(f"{m}\t{fi}\t{t + 1}\t{len(w)}\t{sum(x[1] for x in w) / sum(x[2] for x in w):.5f}\t{sum(x[3] for x in w) / sum(x[4] for x in w):.5f}\n")
 PY
 else
-  export PATH=$E:$PATH; : > $W/in.fq; i=0
-  for f in $FS; do i=$((i + 1)); zcat $f | awk -v k=$K -v f=$i 'NR % 4 == 1 {r++; keep = (r % k == 0)} keep {print (NR % 4 == 1 ? "@f" f "_" r : $0)} END {print "file " f ": " r " reads, kept " int(r / k) > "/dev/stderr"}' >> $W/in.fq; done
+  export PATH=$E:$PATH; : > $W/in.fq; i=0; case $AS in porec) EZ=NlaIII; PR=map-ont;; cifi) EZ=DpnII; PR=map-hifi;; *) echo "ERROR assay $AS"; exit 2;; esac
+  for f in $FS; do i=$((i + 1)); case $f in *.bam) samtools fastq -@ 4 $f;; *) zcat $f;; esac | awk -v k=$K -v f=$i 'NR % 4 == 1 {r++; keep = (r % k == 0)} keep {print (NR % 4 == 1 ? "@f" f "_" r : $0)} END {print "file " f ": " r " reads, kept " int(r / k) > "/dev/stderr"}' >> $W/in.fq; done
   log "$(( $(wc -l < $W/in.fq) / 4 )) reads"
-  pore-c-py digest $W/in.fq NlaIII --threads 4 --max_monomers 250 | samtools fastq -T '*' \
-    | minimap2 -ay -t $N -x map-ont --cap-kalloc 100m --cap-sw-mem 50m $H/HG002.fa.gz - 2> $W/mm2.log | samtools view -b -o $W/m.bam -
+  pore-c-py digest $W/in.fq $EZ --threads 4 --max_monomers 250 | samtools fastq -T '*' \
+    | minimap2 -ay -t $N -x $PR --cap-kalloc 100m --cap-sw-mem 50m $H/HG002.fa.gz - 2> $W/mm2.log | samtools view -b -o $W/m.bam -
   python3 $Q/read_profile.py porec $W/m.bam $W/p.tsv.gz
+  [ -z "${DM:-}" ] || python3 $Q/monomer_table.py $W/m.bam $DM ${O%.tsv.gz}.monomers.tsv.gz
   printf "set\tmin_mapq\tmonomers\tmapped\tfrac_mapped\taligned_bases\tdivergence\tnm_per_base\tsoftclip_per_base\n" > $W/rr.tsv
   for q in 30 0; do samtools view -F 0x900 $W/m.bam | awk -v t=real -v q=$q 'BEGIN{OFS="\t"} {n++; if ($3 == "*" || $5 < q) next; r++; m=0; s=0; c=$6
       while (match(c, /[0-9]+[MIDNSHP=X]/)) {x=substr(c, RSTART, RLENGTH-1); op=substr(c, RSTART+RLENGTH-1, 1); if (op=="M") m+=x; if (op=="S") s+=x; c=substr(c, RSTART+RLENGTH)}

@@ -1,0 +1,37 @@
+slurmstepd: error: couldn't chdir to `/export2/local/home/guarracino': No such file or directory: going to /tmp instead
+slurmstepd: error: couldn't chdir to `/export2/local/home/guarracino': No such file or directory: going to /tmp instead
++ P=/moosefs/guarracino/HPRCv2/PHR_III
++ H=/moosefs/guarracino/HPRCv2/PHR_III/HiC
++ X=/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33
++ Q=/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/uniqbins5
++ O=/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/ubin
++ PY=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
++ D=/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade/arm_dist_matrix.tsv
++ date
+Fri Dec 25 08:53:41 UTC 2026
++ hostname
+octopus07
++ /moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3 -B /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/ubin/ubin.py /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade/arm_dist_matrix.tsv HG002_HiC /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/hicpro_output/cool/HG002.mcool /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/uniqbins5/hg002.t0.05.bins.tsv /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/uniqbins5/hg002.t0.05.HG002_HiC.regions.tsv /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/HG002_1/eval.reads.tsv /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/HG002_2/eval.reads.tsv
+map	source	bins	rho	raw_contacts	arms	pairs
+HG002_HiC	real	unique	0.294	394	16	117
+HG002_HiC	real	all bins of the same ends	0.795	33832	16	117
+/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/HG002_1/eval.reads.tsv 1293676 pairs, reads without a mate 0
+HG002_HiC	simulated without contacts, HG002_1	unique	0.273	196	14	88
+HG002_HiC	simulated without contacts, HG002_1	all bins of the same ends	0.854	32825	16	117
+/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/HG002_2/eval.reads.tsv 1293667 pairs, reads without a mate 0
+HG002_HiC	simulated without contacts, HG002_2	unique	0.209	221	15	102
+HG002_HiC	simulated without contacts, HG002_2	all bins of the same ends	0.853	32856	16	117
++ /moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3 -B /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/ubin/ubin.py /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade/arm_dist_matrix.tsv CHM13_HiC /moosefs/guarracino/HPRCv2/PHR_III/HiC/CHM13/hicpro_output/cool/CHM13.mcool /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/uniqbins5/chm13.t0.05.bins.tsv /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/uniqbins5/chm13.t0.05.CHM13_HiC.regions.tsv /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/CHM13_1/eval.reads.tsv /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/CHM13_2/eval.reads.tsv
+map	source	bins	rho	raw_contacts	arms	pairs
+CHM13_HiC	real	unique	0.082	165	14	88
+CHM13_HiC	real	all bins of the same ends	0.810	33596	14	88
+/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/CHM13_1/eval.reads.tsv 638014 pairs, reads without a mate 0
+CHM13_HiC	simulated without contacts, CHM13_1	unique	0.327	95	12	64
+CHM13_HiC	simulated without contacts, CHM13_1	all bins of the same ends	0.861	19635	14	88
+/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/CHM13_2/eval.reads.tsv 638033 pairs, reads without a mate 0
+CHM13_HiC	simulated without contacts, CHM13_2	unique	0.378	91	11	54
+CHM13_HiC	simulated without contacts, CHM13_2	all bins of the same ends	0.875	19628	13	76
++ date
+Fri Dec 25 08:54:18 UTC 2026
++ echo done
+done

@@ -1,0 +1,11 @@
+file	true_window	arms	reads	other_chromosome	other_arm_end	other_arm_phr
+HG002_2	flank	X and Y	47513	10578	6485	2071
+HG002_2	flank	acrocentric short arms	118268	38182	21439	9526
+HG002_2	flank	all	901818	60483	31649	15247
+HG002_2	flank	other arms	736037	11723	3725	3650
+HG002_2	other	all	64512	64512	11812	4644
+HG002_2	other	other arms	64512	64512	11812	4644
+HG002_2	phr	X and Y	194401	71149	68383	66456
+HG002_2	phr	acrocentric short arms	591032	265099	205872	196363
+HG002_2	phr	all	1621004	670389	594210	580246
+HG002_2	phr	other arms	835571	334141	319955	317427

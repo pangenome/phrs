@@ -1,0 +1,4 @@
+HG002_1.tsv pairs 2830 | rho 0.81285 | pairs with misplaced reads 1069 with similarity 0: 11 of 630 | misplaced pairs that are not in the table 20 | mean rate by Jaccard 0, to .05, to .2, to .5, above: 0.0001% 0.0200% 0.6321% 1.2482% 5.4675%
+HG002_2.tsv pairs 2830 | rho 0.81952 | pairs with misplaced reads 1059 with similarity 0: 4 of 630 | misplaced pairs that are not in the table 21 | mean rate by Jaccard 0, to .05, to .2, to .5, above: 0.0000% 0.0195% 0.6274% 1.2519% 5.4727%
+CHM13_1.tsv pairs 688 | rho 0.83473 | pairs with misplaced reads 285 with similarity 0: 2 of 150 | misplaced pairs that are not in the table 4 | mean rate by Jaccard 0, to .05, to .2, to .5, above: 0.0000% 0.0449% 1.5214% 3.6852% 8.1847%
+CHM13_2.tsv pairs 688 | rho 0.83676 | pairs with misplaced reads 297 with similarity 0: 1 of 150 | misplaced pairs that are not in the table 4 | mean rate by Jaccard 0, to .05, to .2, to .5, above: 0.0000% 0.0465% 1.5508% 3.6028% 8.1475%

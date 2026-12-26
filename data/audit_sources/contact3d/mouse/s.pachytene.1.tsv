@@ -1,0 +1,6 @@
+map	contacts_kind	contacts	both_on_the_satellite	same_strand_of_the_satellite	within_1_kb_of_cut_sites	within_1_kb,_not_both_on_the_satellite	same_direction,_within_1_kb,_not_both_on_the_satellite
+pachytene_rep1	all	601753	485405	561	27811	18876	1259
+pachytene_rep1	one chromosome explains it	601487	485158	561	27802	18868	1256
+pachytene_rep1	certain	240	225	0	8	7	2
+pachytene_rep1	own edits > 10	26	22	0	1	1	1
+pachytene_rep1	certain, 9 extra edits	4	0	0	4	4	2

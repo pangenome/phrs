@@ -1,0 +1,9 @@
+map	kind	contacts	reads	same_pct	se
+hg002hic	certain	2402	2402	49.21	1.02
+hg002hic	one chromosome explains it	325200	325200	18.17	0.07
+chm13	certain	739	739	46.82	1.84
+chm13	one chromosome explains it	203759	203759	27.74	0.1
+porec	certain	24805	4817	50.29	0.68
+porec	one chromosome explains it	1093804	142565	84.16	0.09
+cifi	certain	3740	865	51.71	1.38
+cifi	one chromosome explains it	85414	17367	74.89	0.26

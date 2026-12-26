@@ -1,0 +1,13 @@
+map	pairs_of_arms	places	beyond_kb	observed_pct	other_reads_same_ends_pct	ratio	low	high	explained_contacts_pct	ratio_explained	low_explained	high_explained
+chm13	with shared sequence	277	5	87.8378	89.9775	0.9762	0.9225	1.0299	80.8156	1.1055	1.0194	1.1915
+chm13	with shared sequence	277	10	82.4324	86.9369	0.9482	0.8845	1.0118	71.1174	1.1580	1.0341	1.2818
+chm13	with shared sequence	277	20	75.0000	82.0946	0.9136	0.8394	0.9877	57.4219	1.2805	1.1135	1.4476
+chm13	with shared sequence	277	50	61.4865	62.9505	0.9767	0.8853	1.0681	34.6304	1.6561	1.3248	1.9875
+chm13	most similar quarter	142	5	82.6087	88.2246	0.9363	0.8641	1.0086	83.6477	1.0187	0.9105	1.1269
+chm13	most similar quarter	142	10	76.0870	85.5072	0.8898	0.7984	0.9812	74.6547	1.0188	0.8714	1.1662
+chm13	most similar quarter	142	20	69.5652	78.0797	0.8910	0.7944	0.9875	61.1992	1.1047	0.9601	1.2493
+chm13	most similar quarter	142	50	55.4348	58.1522	0.9533	0.7705	1.1360	37.6544	1.3840	1.1153	1.6527
+chm13	most similar quarter without acrocentric short arms	108	5	73.7705	82.2404	0.8970	0.7898	1.0042	83.1291	0.9690	0.8476	1.0904
+chm13	most similar quarter without acrocentric short arms	108	10	63.9344	78.1421	0.8182	0.7016	0.9347	72.8137	0.9410	0.7851	1.0969
+chm13	most similar quarter without acrocentric short arms	108	20	57.3770	69.1257	0.8300	0.6950	0.9651	57.2641	1.0510	0.8797	1.2224
+chm13	most similar quarter without acrocentric short arms	108	50	45.9016	52.1858	0.8796	0.6270	1.1322	30.7271	1.4766	1.0826	1.8705

@@ -1,0 +1,13 @@
+map	pairs_of_arms	places	beyond_kb	observed_pct	other_reads_same_ends_pct	ratio	low	high	explained_contacts_pct	ratio_explained	low_explained	high_explained
+hg002hic	with shared sequence	769	5	90.9871	92.5608	0.9830	0.9375	1.0285	79.3816	1.0845	1.0368	1.1321
+hg002hic	with shared sequence	769	10	83.6910	87.1245	0.9606	0.9084	1.0128	68.4845	1.1564	1.0895	1.2232
+hg002hic	with shared sequence	769	20	76.3948	75.7511	1.0085	0.9283	1.0887	54.2391	1.3018	1.1876	1.4161
+hg002hic	with shared sequence	769	50	57.9399	57.9399	1.0000	0.8896	1.1104	32.0860	1.5968	1.3288	1.8649
+hg002hic	most similar quarter	330	5	87.9630	92.2840	0.9532	0.8910	1.0154	80.1397	1.0436	0.9772	1.1101
+hg002hic	most similar quarter	330	10	83.3333	87.6543	0.9507	0.8676	1.0338	68.1111	1.1434	1.0419	1.2449
+hg002hic	most similar quarter	330	20	76.8519	75.0000	1.0247	0.9239	1.1255	52.1928	1.3238	1.1880	1.4595
+hg002hic	most similar quarter	330	50	52.7778	54.7840	0.9634	0.7698	1.1569	27.2865	1.8213	1.4939	2.1487
+hg002hic	most similar quarter without acrocentric short arms	309	5	87.5000	91.9872	0.9512	0.8861	1.0163	79.6884	1.0356	0.9641	1.1071
+hg002hic	most similar quarter without acrocentric short arms	309	10	82.6923	87.1795	0.9485	0.8613	1.0357	67.1741	1.1370	1.0267	1.2472
+hg002hic	most similar quarter without acrocentric short arms	309	20	75.9615	74.0385	1.0260	0.9200	1.1319	50.6629	1.3223	1.1726	1.4720
+hg002hic	most similar quarter without acrocentric short arms	309	50	50.9615	53.0449	0.9607	0.7515	1.1699	25.0593	1.8467	1.4621	2.2313

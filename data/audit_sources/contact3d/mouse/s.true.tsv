@@ -1,0 +1,6 @@
+map	contacts_kind	contacts	both_on_the_satellite	same_strand_of_the_satellite	within_1_kb_of_cut_sites	within_1_kb,_not_both_on_the_satellite	same_direction,_within_1_kb,_not_both_on_the_satellite
+mousetrue72	all	6416	1624	794	435	430	210
+mousetrue72	one chromosome explains it	5193	1587	776	156	151	69
+mousetrue72	own edits > 10	22	1	0	4	4	1
+mousetrue72	certain	1201	36	18	275	275	140
+mousetrue72	certain, 9 extra edits	600	0	0	160	160	78

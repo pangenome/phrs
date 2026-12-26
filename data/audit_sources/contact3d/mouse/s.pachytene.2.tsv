@@ -1,0 +1,6 @@
+map	contacts_kind	contacts	both_on_the_satellite	same_strand_of_the_satellite	within_1_kb_of_cut_sites	within_1_kb,_not_both_on_the_satellite	same_direction,_within_1_kb,_not_both_on_the_satellite
+pachytene_rep2	all	956607	815213	2207	30835	21622	1356
+pachytene_rep2	one chromosome explains it	954642	813349	2198	30798	21597	1344
+pachytene_rep2	certain	1805	1728	8	27	16	7
+pachytene_rep2	own edits > 10	160	136	1	10	9	5
+pachytene_rep2	certain, 9 extra edits	29	13	0	5	5	3

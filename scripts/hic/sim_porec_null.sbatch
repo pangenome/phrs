@@ -9,27 +9,28 @@
 # --monomers --stdout | pairtools parse2 --single-end --readid-transform 'readID.split(":")[0]' --drop-sam --drop-seq
 # --expand | pairtools restrict -f FRAGMENTS | pairtools sort | pairtools dedup | cooler cload pairs (5 kb) + zoomify
 # --balance. parse2 runs twice on the same annotated alignments: with its default --min-mapq 1 (as in the paper) and
-# with --min-mapq 0. Tools from the rebuilt paper env (condatools/porec/1.0-rebuilt). Work in node /scratch.
+# with --min-mapq 0 (other thresholds: MAPQS="1 2 5" in the environment). Tools from the rebuilt paper env (condatools/porec/1.0-rebuilt). Work in node /scratch.
 # usage: sbatch sim_porec_null.sbatch --enzyme NlaIII|DpnII --preset map-ont|map-hifi --site CATG|GATC --domains TSV [--profile PROFILE_TSV_GZ]
-#        --fasta EXT_FA_GZ --sim PY --reads-per-kb N --errors "SUB INS DEL" --out DIR
+#        --fasta EXT_FA_GZ --sim PY --reads-per-kb N --errors "SUB INS DEL" --out DIR [--extra 'OPTIONS'] (more options of sim_porec_null.py simulate: --seed, --depth, --trans)
 set -euxo pipefail
 trap 'echo "exit status $? at line ${LINENO}"' EXIT
-while [ $# -gt 0 ]; do case $1 in --enzyme) EZ=$2;; --preset) PR=$2;; --site) SITE=$2;; --domains) DOM=$2;; --fasta) FA=$2;; --sim) SIM=$2;; --reads-per-kb) RK=$2;; --errors) ER=$2;; --out) O=$2;; --profile) PF=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
+while [ $# -gt 0 ]; do case $1 in --enzyme) EZ=$2;; --preset) PR=$2;; --site) SITE=$2;; --domains) DOM=$2;; --fasta) FA=$2;; --sim) SIM=$2;; --reads-per-kb) RK=$2;; --errors) ER=$2;; --out) O=$2;; --profile) PF=$2;; --extra) EX=$2;; *) echo "ERROR unknown argument $1"; exit 2;; esac; shift 2; done
 for v in EZ PR SITE DOM FA SIM RK ER O; do [ -n "${!v:-}" ] || { echo "ERROR missing $v"; exit 2; }; done
-PF=${PF:-}
+PF=${PF:-}; EX=${EX:-}
 log () { echo "[$(date -Is)] $*"; }
 export PATH=/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin:$PATH
 H=/moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002; REF=$H/HG002.fa.gz; CS=$H/chrom.sizes; FR=$H/fragments_$EZ.bed
 N=${SLURM_CPUS_PER_TASK:-48}; read SUB INS DEL <<< "$ER"
 mkdir -p $O /scratch/$USER/tmp/phrs; W=$(mktemp -d /scratch/$USER/tmp/phrs/simporec.XXXX); trap 'rc=$?; rm -rf $W; echo "exit status $rc at line ${LINENO}"' EXIT
 log "host $(hostname); $N cores; $EZ $PR site $SITE; errors sub $SUB ins $INS del $DEL; $RK reads per kb; $(pore-c-py --version 2>&1 | tail -1); $(minimap2 --version); pairtools $(pairtools --version 2>&1 | awk '{print $NF}'); $(samtools --version | head -1)"
-python3 $SIM simulate $DOM $FA $FR $SITE $W/sim --reads-per-kb $RK --sub $SUB --ins $INS --dele $DEL ${PF:+--profile $PF}
+python3 $SIM simulate $DOM $FA $SITE $W/sim --reads-per-kb $RK --sub $SUB --ins $INS --dele $DEL ${PF:+--profile $PF} $EX
 pore-c-py digest $W/sim.fastq.gz $EZ --threads $((N / 3)) --max_monomers 250 \
   | samtools fastq -T '*' \
   | minimap2 -ay -t $((N * 2 / 3)) -x $PR --cap-kalloc 100m --cap-sw-mem 50m $REF - \
   | pore-c-py annotate - $W/annotated --monomers --stdout > $W/annotated.stdout
 log "annotated alignments: $(stat -c %s $W/annotated.stdout) bytes; first bytes $(head -c 4 $W/annotated.stdout | od -c | head -1)"
-for mq in 1 0; do
+python3 $(dirname $SIM)/monomer_table.py $W/annotated.stdout $DOM $O/monomers.tsv.gz
+for mq in ${MAPQS:-1 0}; do
   pairtools parse2 --single-end --readid-transform 'readID.split(":")[0]' --drop-sam --drop-seq --expand --min-mapq $mq \
       --output-stats $W/parse2_stats.mq$mq.txt -c $CS $W/annotated.stdout \
     | pairtools restrict -f $FR \

@@ -146,7 +146,7 @@ Four main figures and eight Extended Data figures (since 2026-12-10, numbered in
 |--------|--------------------------|-------------|
 | **Fig 1** | `Fig1a_genomewide.pdf`, `Fig1b_lengths.pdf` | 3, 4 |
 | **Fig 2** | `Fig2a_pggb_layout.png` (top), `Fig2bc_jaccard.pdf` (tree + community, below) | 6, 10, 12 |
-| **Fig 3** | `Fig3a_human_scatter.pdf` (HG002) + `Fig3b_porec_community.pdf`; `Fig3c_mouse_zygotene.pdf` | 20, 21, 22 |
+| **Fig 3** | `Fig3_contacts.pdf` | |
 | **Fig 4** | `Fig4_concerted_evolution.pdf` | |
 | **ED 1-8** | `ExtendedDataFigures/ED_FigN_*.pdf`, ED7 pedigree panels `Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png`, ED1 browser panels `ED1{a,b,c}_C*.png` | ED1: 14, 15, 16; ED7: 24 |
 
@@ -154,8 +154,8 @@ Four main figures and eight Extended Data figures (since 2026-12-10, numbered in
 > the ED1 browser panels are PNGs, every other panel is a vector PDF.
 
 Population differentiation ($F_{\mathrm{ST}}$ by superpopulation) and the copy-number-aware gene-ontology enrichment (ED2) are in Results and Methods. The other reviewer-era analyses without a figure are cut (see below). The valid figure
-labels are `fig:fig1`–`fig:fig4` and `fig:ed1`–`fig:ed8`; the mouse meiosis result is
-Fig. 3C (`scripts/figures/README.md` lists every figure and its generator).
+labels are `fig:fig1`–`fig:fig4` and `fig:ed1`–`fig:ed8` (`scripts/figures/README.md`
+lists every figure and its generator).
 
 ## Bibliography
 

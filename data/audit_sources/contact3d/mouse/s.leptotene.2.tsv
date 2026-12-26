@@ -1,0 +1,6 @@
+map	contacts_kind	contacts	both_on_the_satellite	same_strand_of_the_satellite	within_1_kb_of_cut_sites	within_1_kb,_not_both_on_the_satellite	same_direction,_within_1_kb,_not_both_on_the_satellite
+leptotene_rep2	all	730410	561262	182	30383	22614	535
+leptotene_rep2	one chromosome explains it	730359	561221	182	30377	22608	532
+leptotene_rep2	certain	49	39	0	6	6	3
+leptotene_rep2	certain, 9 extra edits	3	0	0	3	3	2
+leptotene_rep2	own edits > 10	2	2	0	0	0	0

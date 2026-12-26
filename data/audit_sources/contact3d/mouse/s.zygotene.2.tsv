@@ -1,0 +1,6 @@
+map	contacts_kind	contacts	both_on_the_satellite	same_strand_of_the_satellite	within_1_kb_of_cut_sites	within_1_kb,_not_both_on_the_satellite	same_direction,_within_1_kb,_not_both_on_the_satellite
+zygotene_rep2	all	1269380	1032504	564	36786	22585	660
+zygotene_rep2	one chromosome explains it	1269227	1032364	564	36783	22583	659
+zygotene_rep2	certain	142	130	0	3	2	1
+zygotene_rep2	certain, 9 extra edits	1	0	0	1	1	0
+zygotene_rep2	own edits > 10	11	10	0	0	0	0

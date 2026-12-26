@@ -28,7 +28,6 @@ Groups and sources (final set: 18,794 flanks, 15,641 PHRs, 754-seed partition):
   module   scripts/cladistics/arm_module_{orientation.final33,order.final33.freq754,blocks.final33.freq754,tiling.final33.freq754}.tsv
   clade    scripts/cladistics/jaccard_boot/clade_support.tsv
   armtype  scripts/cladistics/peerq3_arm_type_asymmetry.py, run here on data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv
-  mouse    scripts/mouse/satmask/{mantel_all_summary,mantel_unmasked_on_satpairs,sharing_pair_ranks}.tsv
   release  record counts of data/pedigree_v1.3.2/*.vcf.gz from their indexes (bcftools index -n)
 
 usage: python3 scripts/ci/audit_response_numbers.py [--uncovered] [--lint] [--plain [DOC ...]]
@@ -279,29 +278,6 @@ def armtype():
     for d in (PAPER, LETTER): need("armtype", d, f"({int(nperm):,} permutations", s)
 
 
-def mouse():
-    M = "scripts/mouse/satmask/"; r = tsv(M + "mantel_all_summary.tsv"); src = M + "mantel_all_summary.tsv"; ST = ("leptotene", "zygotene", "pachytene", "diplotene")
-    g = lambda v, res=None: [x for x in r if x["variant"].startswith(v) and x["pairs"] == "all" and res in (None, int(x["res_kb"]))]
-    four = lambda rows, c="rho": "{}, {}, {} and {}".format(*(f"{float({x['stage']: x for x in rows}[s][c]):.2f}" for s in ST))
-    RES = 20; pb = lambda rows: f"10^{round(math.log10(max(float(x['p_perm']) for x in rows)))}"  # resolution of the main text, bound on p as a power of ten
-    kb = sorted({int(x["res_kb"]) for x in r}); th = sorted({int(x["variant"][-3:]) for x in r if x["variant"].startswith("both")}); fact("mouse", "two resolutions and three satellite thresholds", (len(kb), len(th)) == (2, 3), src)
-    nm = g("nomask", RES); n = {x["n_arm_pairs"] for x in nm}.pop(); nperm = {round(1 / float(x["p_perm"])) - 1 for x in nm}.pop()
-    fact("mouse", "all four arm-level p values are at most 10^-4", all(float(x["p_perm"]) <= 1e-4 for x in nm), src)
-    need("mouse", PAPER, f"arm-level Mantel test ({n} arm pairs, {nperm:,} row-and-column permutations, ρ = {four(nm)} from leptotene to diplotene, all p ≤ {pb(nm)})", src)
-    b = g("both"); rr = lambda rows, c, fmt: (fmt.format(min(float(x[c]) for x in rows)), fmt.format(max(float(x[c]) for x in rows))); br, bp = rr(b, "rho", "{:.2f}"), rr(b, "p_perm", "{:.2g}")
-    need("mouse", PAPER, f"(ρ = {br[0]}-{br[1]}, p = {bp[0]}-{bp[1]} over the four stages, {kb[0]} and {kb[1]} kb and three satellite thresholds)", src)
-    need("mouse", LETTER, f"(rho {br[0]} to {br[1]}, p {bp[0]} to {bp[1]} over the four stages, {kb[0]} and {kb[1]} kb, and contact bins dropped at {th[0]}%, {th[1]}% or {th[2]}% satellite)", src)
-    so = g("sat", RES); sr = rr(so, "rho", "{:.2f}"); fact("mouse", "satellite bins dropped, original PHRs, 20 kb: all p at most 10^-4", all(float(x["p_perm"]) <= 1e-4 for x in so), src)
-    need("mouse", PAPER, f"(ρ = {sr[0]}-{sr[1]} at {RES} kb, all p ≤ {pb(so)})", src); need("mouse", LETTER, f"(rho {sr[0]} to {sr[1]} at {RES} kb, all p ≤ {pb(so)})", src)
-    u = tsv(M + "mantel_unmasked_on_satpairs.tsv"); nu = {x["n_arm_pairs"] for x in u}.pop()
-    need("mouse", LETTER, f"On the {nu} arm pairs that keep contact after we drop the bins that are at least half satellite, the association is {four(u, 'rho_unmasked')} (leptotene to diplotene) with all contact bins and {four(u, 'rho_sat_dropped')} without the bins that are at least half satellite", M + "mantel_unmasked_on_satpairs.tsv")
-    k = [x for x in tsv(M + "sharing_pair_ranks.tsv") if int(x["res_kb"]) == RES and x["stage"] in ("leptotene", "pachytene")]; ksrc = M + "sharing_pair_ranks.tsv"
-    ranks = lambda *th: {tuple(sorted(int(x["rank"]) for x in k if x["stage"] == s and f"sat{t}_" in x["contact_dir"])) for t in th for s in ("leptotene", "pachytene")}
-    lo, hi = ranks(f"{th[0]:03d}", f"{th[1]:03d}"), ranks(f"{th[2]:03d}"); fact("mouse", "one set of ranks at 25% and 50% satellite, and one at 90%, at both stages", len(lo) == len(hi) == 1, ksrc)
-    words = lambda t: "{}, {} and {}".format(*(ORD[i] for i in t)); nk = {x["n_arm_pairs"] for x in k}.pop(); lo, hi = sorted(lo)[0], sorted(hi)[0]
-    for d in (PAPER, LETTER): need("mouse", d, f"these three pairs rank {words(lo)} in contact among {nk} arm pairs at {RES} kb at leptotene and pachytene ({words(hi)} at {th[2]}%)", ksrc)
-
-
 def release():
     v = sorted((ROOT / "data/pedigree_v1.3.2").glob("*.vcf.gz")); n = sum(int(subprocess.run(["bcftools", "index", "-n", str(x)], capture_output=True, text=True, check=True).stdout) for x in v)
     src = "data/pedigree_v1.3.2/*.vcf.gz (indexes)"; log(f"source {src}: {len(v)} files, {n} records")
@@ -312,7 +288,7 @@ def release():
 
 if __name__ == "__main__":
     log("start"); TEXT = {d: plain(d) for d in (PAPER, LETTER)}
-    for group in (fst, module, clade, armtype, mouse, release): group()
+    for group in (fst, module, clade, armtype, release): group()
     only = os.environ.get("AUDIT_GROUPS")  # comma-separated group file names, to run a subset
     gf = [f for f in sorted((ROOT / "scripts/ci/audit_groups").glob("*.py")) if not f.name.startswith("make_") and (not only or f.stem in only.split(","))]  # make_*.py derive source tables, they are not groups
     for f in gf:

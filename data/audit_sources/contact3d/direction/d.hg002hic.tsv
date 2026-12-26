@@ -1,0 +1,79 @@
+map	arms	similarity	contacts_kind	contacts	same_direction_pct	reads	mean_over_reads_pct	standard_error
+hg002hic	all arms	any	certain	2402	49.21	2402	49.21	1.02
+hg002hic	all arms	any	certain, 9 extra edits	1398	49.93	1398	49.93	1.34
+hg002hic	all arms	any	mates overlap	161130	0.13	161130	0.13	0.01
+hg002hic	all arms	any	one chromosome explains it	325200	18.17	325200	18.17	0.07
+hg002hic	all arms	any	own edits > 10	899	49.17	899	49.17	1.67
+hg002hic	all arms	group: Xp-Yp and Xq-Yq	mates overlap	19288	0.11	19288	0.11	0.02
+hg002hic	all arms	group: Xp-Yp and Xq-Yq	one chromosome explains it	37615	17.42	37615	17.42	0.20
+hg002hic	all arms	group: Xp-Yp and Xq-Yq	own edits > 10	3	33.33	3	33.33	27.22
+hg002hic	all arms	group: one arm left out or one X or Y arm, lower	certain	1073	49.58	1073	49.58	1.53
+hg002hic	all arms	group: one arm left out or one X or Y arm, lower	certain, 9 extra edits	783	50.32	783	50.32	1.79
+hg002hic	all arms	group: one arm left out or one X or Y arm, lower	mates overlap	77	1.30	77	1.30	1.29
+hg002hic	all arms	group: one arm left out or one X or Y arm, lower	one chromosome explains it	707	40.17	707	40.17	1.84
+hg002hic	all arms	group: one arm left out or one X or Y arm, lower	own edits > 10	349	54.44	349	54.44	2.67
+hg002hic	all arms	group: one arm left out or one X or Y arm, most similar quarter	certain	5	40.00	5	40.00	21.91
+hg002hic	all arms	group: one arm left out or one X or Y arm, most similar quarter	certain, 9 extra edits	1	0.00	1	0.00	0.00
+hg002hic	all arms	group: one arm left out or one X or Y arm, most similar quarter	mates overlap	2866	0.00	2866	0.00	0.00
+hg002hic	all arms	group: one arm left out or one X or Y arm, most similar quarter	one chromosome explains it	5840	17.65	5840	17.65	0.50
+hg002hic	all arms	group: one arm left out or one X or Y arm, most similar quarter	own edits > 10	3	66.67	3	66.67	27.22
+hg002hic	all arms	group: one arm left out or one X or Y arm, third quarter	certain	98	55.10	98	55.10	5.02
+hg002hic	all arms	group: one arm left out or one X or Y arm, third quarter	certain, 9 extra edits	65	55.38	65	55.38	6.17
+hg002hic	all arms	group: one arm left out or one X or Y arm, third quarter	mates overlap	2592	0.04	2592	0.04	0.04
+hg002hic	all arms	group: one arm left out or one X or Y arm, third quarter	one chromosome explains it	5393	19.17	5393	19.17	0.54
+hg002hic	all arms	group: one arm left out or one X or Y arm, third quarter	own edits > 10	42	42.86	42	42.86	7.64
+hg002hic	all arms	group: other arms, lower	certain	340	45.29	340	45.29	2.70
+hg002hic	all arms	group: other arms, lower	certain, 9 extra edits	192	45.31	192	45.31	3.59
+hg002hic	all arms	group: other arms, lower	mates overlap	35	2.86	35	2.86	2.82
+hg002hic	all arms	group: other arms, lower	one chromosome explains it	308	41.56	308	41.56	2.81
+hg002hic	all arms	group: other arms, lower	own edits > 10	102	38.24	102	38.24	4.81
+hg002hic	all arms	group: other arms, most similar quarter	certain	494	50.40	494	50.40	2.25
+hg002hic	all arms	group: other arms, most similar quarter	certain, 9 extra edits	200	51.00	200	51.00	3.53
+hg002hic	all arms	group: other arms, most similar quarter	mates overlap	76888	0.24	76888	0.24	0.02
+hg002hic	all arms	group: other arms, most similar quarter	one chromosome explains it	159674	18.32	159674	18.32	0.10
+hg002hic	all arms	group: other arms, most similar quarter	own edits > 10	185	44.32	185	44.32	3.65
+hg002hic	all arms	group: other arms, third quarter	certain	358	46.93	358	46.93	2.64
+hg002hic	all arms	group: other arms, third quarter	certain, 9 extra edits	156	50.00	156	50.00	4.00
+hg002hic	all arms	group: other arms, third quarter	mates overlap	2670	0.00	2670	0.00	0.00
+hg002hic	all arms	group: other arms, third quarter	one chromosome explains it	6317	21.31	6317	21.31	0.52
+hg002hic	all arms	group: other arms, third quarter	own edits > 10	128	53.12	128	53.12	4.41
+hg002hic	all arms	group: two arms left out	certain	34	67.65	34	67.65	8.02
+hg002hic	all arms	group: two arms left out	certain, 9 extra edits	1	100.00	1	100.00	0.00
+hg002hic	all arms	group: two arms left out	mates overlap	56714	0.00	56714	0.00	0.00
+hg002hic	all arms	group: two arms left out	one chromosome explains it	109346	17.79	109346	17.79	0.12
+hg002hic	all arms	group: two arms left out	own edits > 10	87	48.28	87	48.28	5.36
+hg002hic	all arms	lower	certain	1413	48.55	1413	48.55	1.33
+hg002hic	all arms	lower	certain, 9 extra edits	975	49.33	975	49.33	1.60
+hg002hic	all arms	lower	mates overlap	112	1.79	112	1.79	1.25
+hg002hic	all arms	lower	one chromosome explains it	1015	40.59	1015	40.59	1.54
+hg002hic	all arms	lower	own edits > 10	451	50.78	451	50.78	2.35
+hg002hic	all arms	most similar quarter	certain	533	51.41	533	51.41	2.16
+hg002hic	all arms	most similar quarter	certain, 9 extra edits	202	50.99	202	50.99	3.52
+hg002hic	all arms	most similar quarter	mates overlap	155756	0.13	155756	0.13	0.01
+hg002hic	all arms	most similar quarter	one chromosome explains it	312475	18.01	312475	18.01	0.07
+hg002hic	all arms	most similar quarter	own edits > 10	278	45.68	278	45.68	2.99
+hg002hic	all arms	third quarter	certain	456	48.68	456	48.68	2.34
+hg002hic	all arms	third quarter	certain, 9 extra edits	221	51.58	221	51.58	3.36
+hg002hic	all arms	third quarter	mates overlap	5262	0.02	5262	0.02	0.02
+hg002hic	all arms	third quarter	one chromosome explains it	11710	20.32	11710	20.32	0.37
+hg002hic	all arms	third quarter	own edits > 10	170	50.59	170	50.59	3.83
+hg002hic	without the arms left out	any	certain	1652	48.97	1652	48.97	1.23
+hg002hic	without the arms left out	any	certain, 9 extra edits	916	50.33	916	50.33	1.65
+hg002hic	without the arms left out	any	mates overlap	99852	0.20	99852	0.20	0.01
+hg002hic	without the arms left out	any	one chromosome explains it	206100	18.31	206100	18.31	0.09
+hg002hic	without the arms left out	any	own edits > 10	567	48.15	567	48.15	2.10
+hg002hic	without the arms left out	lower	certain	735	48.44	735	48.44	1.84
+hg002hic	without the arms left out	lower	certain, 9 extra edits	504	49.80	504	49.80	2.23
+hg002hic	without the arms left out	lower	mates overlap	62	1.61	62	1.61	1.60
+hg002hic	without the arms left out	lower	one chromosome explains it	553	39.60	553	39.60	2.08
+hg002hic	without the arms left out	lower	own edits > 10	231	49.78	231	49.78	3.29
+hg002hic	without the arms left out	most similar quarter	certain	494	50.40	494	50.40	2.25
+hg002hic	without the arms left out	most similar quarter	certain, 9 extra edits	200	51.00	200	51.00	3.53
+hg002hic	without the arms left out	most similar quarter	mates overlap	96176	0.21	96176	0.21	0.01
+hg002hic	without the arms left out	most similar quarter	one chromosome explains it	197289	18.15	197289	18.15	0.09
+hg002hic	without the arms left out	most similar quarter	own edits > 10	188	44.15	188	44.15	3.62
+hg002hic	without the arms left out	third quarter	certain	423	48.23	423	48.23	2.43
+hg002hic	without the arms left out	third quarter	certain, 9 extra edits	212	50.94	212	50.94	3.43
+hg002hic	without the arms left out	third quarter	mates overlap	3614	0.00	3614	0.00	0.00
+hg002hic	without the arms left out	third quarter	one chromosome explains it	8258	20.62	8258	20.62	0.45
+hg002hic	without the arms left out	third quarter	own edits > 10	148	50.68	148	50.68	4.11

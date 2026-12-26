@@ -8,11 +8,11 @@ Run every script from the repo root. Each script logs its inputs and rows kept a
 |---|---|---|
 | `Source_Data_Fig1.xlsx` | Fig1a (31,185 CHM13 100 kb windows with partner counts, the region track and the three inset matrices), Fig1b (PHR length bins per arm) | `submission/scripts/source_data/make_source_data_fig1.py` |
 | `Source_Data_Fig2.xlsx` (25.2 MB, not in git, rebuild with the script) | Fig2a (one row per graph node: both end coordinates as drawn, community, color), Fig2b (similarity matrix in tree and community order, dendrogram, community bands) | `submission/scripts/source_data/make_source_data_fig2.py` |
-| `Source_Data_Fig3.xlsx` | Fig3a (2,830 HG002 Pore-C PHR pairs), Fig3b (77 x 77 matrix in drawn order, community blocks), Fig3c (1,135 zygotene pairs), Fig3c_trajectory | `submission/scripts/source_data/make_source_data_fig3.py` |
+| `Source_Data_Fig3.xlsx` | Fig3a (contacts with the same direction, 4 maps x 2 kinds of contacts), Fig3b and Fig3c (contact density ratios with their 95% intervals, 15 rows each) | `submission/scripts/source_data/make_source_data_fig3.py` |
 | `Source_Data_Fig4.xlsx` | Fig4a (community ratios), Fig4b (cumulative divergence), Fig4c (ratio per pair of arms and bin), Fig4c_median, Fig4c_community (community medians over pairs of arms), Fig4d (tip order and arm of every copy in the four trees) | `paper_prep/figures/fig5_concerted/figure_fig5_concerted.py` |
 | `Source_Data_ED1.xlsx` | ED1a-c (browser window, PHR interval, partner chromosomes and UCSC position of each screenshot) | `submission/scripts/source_data/make_source_data_ed8.py` |
 | `Source_Data_ED2.xlsx` | ED2 (6 functional classes x 48 chromosome ends in drawn order, community row) | `submission/scripts/source_data/make_source_data_ed2.py` |
-| `Source_Data_ED3.xlsx` | ED3a (CHM13 Hi-C, 688 pairs), ED3b (HG002 Hi-C, 2,830), ED3c (HG002 CiFi, 2,757) | `submission/scripts/source_data/make_source_data_ed1.py` |
+| `Source_Data_ED3.xlsx` | ED3a-ED3d (one map each: Mantel rho at 50 kb of the real map and of three maps without contacts between chromosomes at 6 mapping-quality thresholds) | `submission/scripts/source_data/make_source_data_ed1.py` |
 | `Source_Data_ED4.xlsx` | ED4a-ED4d | `submission/scripts/source_data/make_source_data_ed4.py` |
 | `Source_Data_ED5.xlsx` | ED5 (tip order and arm of every copy, 25 trees), ED5_trees (per-tree counts and Newick topology) | `submission/scripts/source_data/make_source_data_ed7.py` |
 | `Source_Data_ED6.xlsx` | ED6 (one row per drawn arm: community, group in the figure, aligned bases, divergences and ratios within and beyond 10 kb) | `submission/scripts/source_data/make_source_data_ed5.py` |

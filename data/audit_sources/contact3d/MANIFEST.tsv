@@ -1,0 +1,56 @@
+file	origin	origin_md5	how
+ceiling/blind.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/redist/cleanout/blind.tsv	9fa849a929794919ae867bc19308d72a	copied
+ceiling/ceiling.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/redist/cleanout/ceiling.tsv	dc60ed0cdd96dad5a0ee50b56c3eed2a	copied
+ceiling/chm13.places.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/redist/cleanout/chm13.places.tsv	3471853a840b2c0ce78a09657b827756	copied
+ceiling/cifi.places.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/redist/cleanout/cifi.places.tsv	e187bdfdba58d6d5bb9e84ef485460dc	copied
+ceiling/hg002hic.places.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/redist/cleanout/hg002hic.places.tsv	663fe7e4c321f8360cf7afb286991ca1	copied
+ceiling/porec.places.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/redist/cleanout/porec.places.tsv	a384603aaf4fb3bb5fd6f8c59a749ee2	copied
+direction/d.chm13.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/fin3/out/dir.chm13.tsv	5598771356d734fa1d1ec5f745dbb165	copied
+direction/d.cifi.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/fin3/out/dir.cifi.tsv	2dc43ddfc602f140253f1e55b02297ae	copied
+direction/d.hg002hic.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/fin3/out/dir.hg002hic.tsv	ed6e98039f80e72198055d31c986f65c	copied
+direction/d.porec.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/fin3/out/dir.porec.tsv	ee3571fc4c7fe4483be7ebbe633df124	copied
+hic_pairs.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/HiC/{HG00658,NA19036,HG02148,HG02559}/hicpro_output/hic_results/stats	-	Total_pairs_processed of every genome
+loci/chm13hic.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/loci4/out/chm13hic.tsv	d7536e667fddcbe48af7478573dfdd1f	copied
+loci/cifi.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/loci4/out/cifi.tsv	75f88eb1a9639a74807399ccd2946339	copied
+loci/hg002hic.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/loci4/out/hg002hic.tsv	3b925b4628b665c579cfe0698e203a71	copied
+loci/porec.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/loci4/out/porec.tsv	1ccd6f0be5270c2e50ce99db63fbd175	copied
+logs/compartments.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/covown/logs/rs_cov4_*.log	-	lines 'left out' and 'own compartment' (compartments_by_chromosome.py, fill_compartments.py)
+logs/hicpca.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/covown/logs/rs_covl_HG002.3001082.log	-	lines of the comparison with hicPCA
+logs/mis.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/{HG002,CHM13}_{1,2}/eval.misassign.tsv	-	last line of misplaced_reads_similarity.py for every simulation
+logs/more.6852158.log	ISAAC cluster, job folder fin2, log of job 6852158	-	copied without the folder names of the cluster
+logs/nbknown.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/nbp7/logs/rs_nbp7_k{0.3001158,1.3001159,2.3001160}.log	-	command and 'planted' lines
+logs/neighbours.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/logs/{rs_nb25_*,rs_nb24_table.3001011}.log	-	one line of counts per genome
+logs/permk.log	ISAAC cluster, job folder permk, log of job 6854512	-	copied without the folder names of the cluster
+logs/porec_copies.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/cpck/logs/3000831.log	-	lines of the copies that stay
+logs/tab.3000507.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/fin3/logs/tab.3000507.log	2492126a3bbbf703bc830371188d8aac	copied
+logs/ubin.log	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/ubin/logs/rs_ubin.3001057.log	5c113995fa02fa5a95e7fbc783bb20a2	copied
+mapq.txt	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/twin/logs/tm_*.log	-	RESULT lines of the logs of mapq_sweep/twin_mapq.sbatch
+misall/CHM13_1.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/misall/CHM13_1.tsv	c5f5f1783bcfd145d2e2b905ca4b2476	copied
+misall/CHM13_2.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/misall/CHM13_2.tsv	9f3ded6b925bec9928e4556ca6da878e	copied
+misall/HG002_1.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/misall/HG002_1.tsv	9c39df33513ca590a6e026af8d7f2025	copied
+misall/HG002_2.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/misall/HG002_2.tsv	5535b85d644c994a27cb34b75ee91f27	copied
+mouse/kind.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/mkind/logs/3000380.log	-	lines 'kind' of all and of the certain contacts, contact_direction.py satellite
+mouse/mouse_null.domains.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/mouse/mouse_null.domains.tsv	8f0ea81565c29461a31ad183ea953d6a	copied
+mouse/repeats.txt	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap, RepeatMasker output of the flanks	-	satellite share of the PHRs by arm
+mouse/s.diplotene.1.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.diplotene.1.tsv	fa6d225188d20586543c8cf9badaaad6	copied
+mouse/s.diplotene.2.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.diplotene.2.tsv	8bd676255c8a04a6dec5a9f95e3fe76d	copied
+mouse/s.leptotene.1.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.leptotene.1.tsv	860f4bedecc4f977935711f7ce7782ca	copied
+mouse/s.leptotene.2.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.leptotene.2.tsv	66cb7c83739e165b8715de36e12e06bc	copied
+mouse/s.pachytene.1.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.pachytene.1.tsv	af354b87f09583bfc929b23c32dfca3e	copied
+mouse/s.pachytene.2.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.pachytene.2.tsv	22d6127a74cff87428d820177042ca35	copied
+mouse/s.true.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.true.tsv	7595d8e59076aa17bd313bb8faef5b55	copied
+mouse/s.zygotene.1.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.zygotene.1.tsv	e86ca4aafdf7ac4328d07231154e2f3f	copied
+mouse/s.zygotene.2.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/direction/s.zygotene.2.tsv	cabc977ce013162651683586639a518d	copied
+mouse/satellite_unit.txt	argument of contact_direction.py satellite	94d59daa403aa4b0283add66f142f37f	copied
+nb/0.100.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/nbp7/nbp.CHM13,HG002,HG00658,NA19036,HG02148,HG02559.0.100000.places.tsv.gz.tsv	f947e454157da4f92fcc3a8f0c7d1e32	copied
+nb/100.600.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/nbp7/nbp.CHM13,HG002,HG00658,NA19036,HG02148,HG02559.100000.600000.places.tsv.gz.tsv	7dd0b2cf329246c98cee9ac4b7e894ef	copied
+nb/600.1000.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/nbp7/nbp.CHM13,HG002,HG00658,NA19036,HG02148,HG02559.600000.1000000.places.tsv.gz.tsv	e3f5c8774953419b3a529513141a8eec	copied
+ratio/extra.tsv	ISAAC cluster, job folder fin4	21ab722c0483fb17e6869767954db6e4	copied
+ratio/inter.tsv	ISAAC cluster, job folder inter	b2d6ca1961cc9a524ccddb9faa5df3f1	copied
+ratio/known.tsv	ISAAC cluster, job folder fin (known.tsv) and kn0	-	the two tables one after the other
+ratio/known0.tsv	ISAAC cluster, job folder kn0	c9c5b0f796ee8d77424a5b9a572f0da8	copied
+ratio/leave.tsv	ISAAC cluster, job folder fin	1f0075e87192bf52331083c8ca30c0d1	copied
+ratio/main.tsv	ISAAC cluster, job folder fin4	8b268cdaf201b125abb869ef7fc3cfd2	copied
+ratio/more.tsv	ISAAC cluster, job folder fin2	c416fe2279ed07041dfa870ed0bafef1	copied
+ratio/nbknown.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/certain/review/nbp7/known.{0,1,2}.tsv	-	the three tables one after the other
+unique_bins_random.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/twin/unique_bins_random.v3.tsv	da22f2a5983286b63fd6a376f517eeff	copied

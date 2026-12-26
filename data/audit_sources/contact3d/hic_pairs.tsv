@@ -1,0 +1,5 @@
+genome	read_pairs	source
+HG00658	659909551	HiC/HG00658/hicpro_output/logs/001/001_R1_bowtie2.log, reads of mate 1 (the same number in 001_R2_bowtie2.log)
+NA19036	554891199	HiC/NA19036/hicpro_output/hic_results/stats, Total_pairs_processed
+HG02148	748210314	HiC/HG02148/hicpro_output/hic_results/stats, Total_pairs_processed
+HG02559	578553620	HiC/HG02559/hicpro_output/hic_results/stats, Total_pairs_processed

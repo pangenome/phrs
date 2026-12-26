@@ -1,0 +1,74 @@
+map	arms	similarity	contacts_kind	contacts	same_direction_pct	reads	mean_over_reads_pct	standard_error
+chm13	all arms	any	certain	739	46.82	739	46.82	1.84
+chm13	all arms	any	certain, 9 extra edits	391	48.59	391	48.59	2.53
+chm13	all arms	any	mates overlap	16624	0.07	16624	0.07	0.02
+chm13	all arms	any	one chromosome explains it	203759	27.74	203759	27.74	0.10
+chm13	all arms	any	own edits > 10	122	37.70	122	37.70	4.39
+chm13	all arms	group: one arm left out or one X or Y arm, lower	certain	287	45.30	287	45.30	2.94
+chm13	all arms	group: one arm left out or one X or Y arm, lower	certain, 9 extra edits	179	46.37	179	46.37	3.73
+chm13	all arms	group: one arm left out or one X or Y arm, lower	mates overlap	16	6.25	16	6.25	6.05
+chm13	all arms	group: one arm left out or one X or Y arm, lower	one chromosome explains it	385	30.39	385	30.39	2.34
+chm13	all arms	group: one arm left out or one X or Y arm, lower	own edits > 10	40	40.00	40	40.00	7.75
+chm13	all arms	group: one arm left out or one X or Y arm, most similar quarter	certain	1	0.00	1	0.00	0.00
+chm13	all arms	group: one arm left out or one X or Y arm, most similar quarter	mates overlap	380	0.00	380	0.00	0.00
+chm13	all arms	group: one arm left out or one X or Y arm, most similar quarter	one chromosome explains it	5973	26.77	5973	26.77	0.57
+chm13	all arms	group: one arm left out or one X or Y arm, third quarter	certain	33	30.30	33	30.30	8.00
+chm13	all arms	group: one arm left out or one X or Y arm, third quarter	certain, 9 extra edits	20	35.00	20	35.00	10.67
+chm13	all arms	group: one arm left out or one X or Y arm, third quarter	mates overlap	154	0.00	154	0.00	0.00
+chm13	all arms	group: one arm left out or one X or Y arm, third quarter	one chromosome explains it	2578	24.24	2578	24.24	0.84
+chm13	all arms	group: one arm left out or one X or Y arm, third quarter	own edits > 10	7	42.86	7	42.86	18.70
+chm13	all arms	group: other arms, lower	certain	99	47.47	99	47.47	5.02
+chm13	all arms	group: other arms, lower	certain, 9 extra edits	51	49.02	51	49.02	7.00
+chm13	all arms	group: other arms, lower	mates overlap	2	0.00	2	0.00	0.00
+chm13	all arms	group: other arms, lower	one chromosome explains it	374	40.91	374	40.91	2.54
+chm13	all arms	group: other arms, lower	own edits > 10	25	56.00	25	56.00	9.93
+chm13	all arms	group: other arms, most similar quarter	certain	179	51.40	179	51.40	3.74
+chm13	all arms	group: other arms, most similar quarter	certain, 9 extra edits	87	57.47	87	57.47	5.30
+chm13	all arms	group: other arms, most similar quarter	mates overlap	11139	0.07	11139	0.07	0.03
+chm13	all arms	group: other arms, most similar quarter	one chromosome explains it	134857	28.20	134857	28.20	0.12
+chm13	all arms	group: other arms, most similar quarter	own edits > 10	26	30.77	26	30.77	9.05
+chm13	all arms	group: other arms, third quarter	certain	102	49.02	102	49.02	4.95
+chm13	all arms	group: other arms, third quarter	certain, 9 extra edits	51	47.06	51	47.06	6.99
+chm13	all arms	group: other arms, third quarter	mates overlap	862	0.23	862	0.23	0.16
+chm13	all arms	group: other arms, third quarter	one chromosome explains it	7301	26.53	7301	26.53	0.52
+chm13	all arms	group: other arms, third quarter	own edits > 10	14	21.43	14	21.43	10.97
+chm13	all arms	group: two arms left out	certain	38	44.74	38	44.74	8.07
+chm13	all arms	group: two arms left out	certain, 9 extra edits	3	33.33	3	33.33	27.22
+chm13	all arms	group: two arms left out	mates overlap	4071	0.00	4071	0.00	0.00
+chm13	all arms	group: two arms left out	one chromosome explains it	52291	26.89	52291	26.89	0.19
+chm13	all arms	group: two arms left out	own edits > 10	10	20.00	10	20.00	12.65
+chm13	all arms	lower	certain	386	45.85	386	45.85	2.54
+chm13	all arms	lower	certain, 9 extra edits	230	46.96	230	46.96	3.29
+chm13	all arms	lower	mates overlap	18	5.56	18	5.56	5.40
+chm13	all arms	lower	one chromosome explains it	759	35.57	759	35.57	1.74
+chm13	all arms	lower	own edits > 10	65	46.15	65	46.15	6.18
+chm13	all arms	most similar quarter	certain	218	50.00	218	50.00	3.39
+chm13	all arms	most similar quarter	certain, 9 extra edits	90	56.67	90	56.67	5.22
+chm13	all arms	most similar quarter	mates overlap	15590	0.05	15590	0.05	0.02
+chm13	all arms	most similar quarter	one chromosome explains it	193121	27.80	193121	27.80	0.10
+chm13	all arms	most similar quarter	own edits > 10	36	27.78	36	27.78	7.47
+chm13	all arms	third quarter	certain	135	44.44	135	44.44	4.28
+chm13	all arms	third quarter	certain, 9 extra edits	71	43.66	71	43.66	5.89
+chm13	all arms	third quarter	mates overlap	1016	0.20	1016	0.20	0.14
+chm13	all arms	third quarter	one chromosome explains it	9879	25.93	9879	25.93	0.44
+chm13	all arms	third quarter	own edits > 10	21	28.57	21	28.57	9.86
+chm13	without the arms left out	any	certain	516	49.42	516	49.42	2.20
+chm13	without the arms left out	any	certain, 9 extra edits	300	50.67	300	50.67	2.89
+chm13	without the arms left out	any	mates overlap	12147	0.09	12147	0.09	0.03
+chm13	without the arms left out	any	one chromosome explains it	145110	28.08	145110	28.08	0.12
+chm13	without the arms left out	any	own edits > 10	87	37.93	87	37.93	5.20
+chm13	without the arms left out	lower	certain	210	49.05	210	49.05	3.45
+chm13	without the arms left out	lower	certain, 9 extra edits	143	49.65	143	49.65	4.18
+chm13	without the arms left out	lower	mates overlap	7	14.29	7	14.29	13.23
+chm13	without the arms left out	lower	one chromosome explains it	497	37.22	497	37.22	2.17
+chm13	without the arms left out	lower	own edits > 10	42	47.62	42	47.62	7.71
+chm13	without the arms left out	most similar quarter	certain	179	51.40	179	51.40	3.74
+chm13	without the arms left out	most similar quarter	certain, 9 extra edits	87	57.47	87	57.47	5.30
+chm13	without the arms left out	most similar quarter	mates overlap	11139	0.07	11139	0.07	0.03
+chm13	without the arms left out	most similar quarter	one chromosome explains it	134857	28.20	134857	28.20	0.12
+chm13	without the arms left out	most similar quarter	own edits > 10	26	30.77	26	30.77	9.05
+chm13	without the arms left out	third quarter	certain	127	47.24	127	47.24	4.43
+chm13	without the arms left out	third quarter	certain, 9 extra edits	70	44.29	70	44.29	5.94
+chm13	without the arms left out	third quarter	mates overlap	1001	0.20	1001	0.20	0.14
+chm13	without the arms left out	third quarter	one chromosome explains it	9756	26.03	9756	26.03	0.44
+chm13	without the arms left out	third quarter	own edits > 10	19	26.32	19	26.32	10.10

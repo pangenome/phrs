@@ -65,10 +65,8 @@ Where copies differ by 2\% or more in the interior, the terminal 10\,kb are less
 expected if terminal sequence was copied between chromosomes after the interior was duplicated. Their annotated gene copies come mostly from a few gene families amplified
 in many copies, such as DUX4, RPL23A and SEPTIN14, and counting each family once leaves no
 gene-ontology term significantly enriched.
-Human chromosome-contact maps show preferential proximity between subtelomeres
-with similar sequences, which remains after we subtract the contacts expected
-from misplaced reads. Mouse meiotic contact maps show the same preference, but
-there the shared sequence is mostly satellite DNA next to the centromere. In a three-generation telomere-to-telomere
+In human chromosome-contact maps, most contacts between these regions on different chromosome arms are misplaced reads, because similar ends cannot be told apart.
+Contacts whose two pieces do not fit together on any one chromosome are 3.0 times denser between the most similar quarter of the pairs of arms than between the less similar half (95\% interval 1.65 to 5.31), but without the acrocentric short arms and the sex chromosomes we cannot demonstrate an excess (1.5 times, 0.96 to 2.38). In a three-generation telomere-to-telomere
 pedigree, whole-genome comparison recovers the obligate X-Y crossover in PAR1, the
 pseudoautosomal region shared by the X and Y chromosomes, during male meiosis, but
 detects no other exchange between non-homologous chromosomes, and an assembly error at one paternal chromosome end mimics such an exchange. These results generalize known
@@ -303,76 +301,37 @@ superpopulations in five of them (Fisher test, adjusted $P<0.05$, Methods). The 
 cross-arm affinity of every PAR1 sequence lies within 0.90--1.12 and the cross-arm label at 1.0
 does not separate them.
 
-\subsection*{Subtelomere similarity mirrors physical proximity}
+\subsection*{Contacts between similar subtelomeres}
 
-To explore the three-dimensional configuration of these regions, we measured inter-chromosomal contact at PHR coordinates in Hi-C, Pore-C and CiFi maps, three chromosome conformation capture assays sequenced with Illumina short reads, with Oxford Nanopore Technologies (ONT) long reads and with PacBio high-fidelity (HiFi) reads, respectively. These assays quantify contact frequency between genomic regions as a proxy for nuclear proximity. Across all of them, contact between subtelomeres increases with their PHR sequence similarity.
-We measured this per inter-chromosomal PHR pair within a single genome in
-HG002 Pore-C (Fig.~\ref{fig:fig3}a, pointwise
-Spearman $\rho = 0.376$, $n = 2{,}830$, 95\% interval 0.25--0.50 from a bootstrap over chromosome ends), with contact also rising with similarity in
-CHM13 Hi-C, HG002 Hi-C and HG002 CiFi ($\rho = 0.738$, 0.618 and 0.198, intervals 0.59--0.85, 0.46--0.76
-and 0.10--0.30, Extended Data Fig.~\ref{fig:ed3}).
-Because near-identical PHRs on non-homologous chromosomes cannot be told apart by
-read mapping, we interpret contact at a PHR window as an aggregate over its
-near-identical copies rather than reads uniquely assigned to a single PHR.
-The 100\,kb immediately centromere-ward of each PHR lies outside it, and in our simulation of misplaced reads (Methods) 67.5\% of this flank sequence in HG002 and 70.7\% in CHM13 is uniquely mappable (81.1\% in both outside the acrocentric short arms and the sex chromosomes, none on the acrocentric short arms), against 4.5\% and 13.9\% of the PHR sequence, so the flank is mostly unique sequence, and we compare it with the PHR windows. Two statistics on the same arms order the two
-window types oppositely. In HG002 Hi-C, over the 2,830 pairs of arm copies on different chromosomes, the binary contrast $B/W$ (between/within, the mean contact of between-community arm pairs divided by that of within-community arm pairs) is 0.0563 in PHR windows and
-0.0173 in the flanks at 50\,kb, and 0.0575 against 0.0142 at 20\,kb, which places
-the unique-sequence flanks above the PHR windows (lower $B/W$, stronger within-community contact), whereas the arm-level Mantel $\rho$
-between sequence similarity and contact does the opposite at 50\,kb, 0.655 against 0.524 in
-HG002 Hi-C (803 pairs of arms on different chromosomes) and 0.673 against 0.533 in CHM13 Hi-C (688 pairs) ($p<10^{-4}$). Relative to the flanks, the PHR windows raise between-community contact more than within-community contact (6.8-fold against 2.1-fold in HG002 Hi-C at 50\,kb, 2.3-fold against 1.8-fold in CHM13), so $B/W$ rises, although the PHR windows add 11 to 17 times more contact within communities than between them. On the Mantel $\rho$ the PHR windows exceed the flanks in
-both genomes at each of the three resolutions tested, and the gap widens as bins get
-finer (10\,kb: 0.709 against 0.383 in HG002, 0.737 against 0.319 in CHM13).
-Misplaced reads could create this pattern on their own, because a read from one PHR is most likely to be placed on the PHRs most similar to it.
-To measure this, we simulated reads whose two ends come from the same chromosome end, so that every contact between two ends is a mapping error, and we processed them with the same pipelines and with error profiles sampled from the real reads (Methods).
-In HG002 Hi-C, the rate at which reads from one PHR were placed on another followed the sequence similarity of the two PHRs (Spearman $\rho=0.775$ over 2,830 pairs).
-The simulated matrices alone gave an arm-level Mantel $\rho$ of 0.746 to 0.811 in Hi-C and 0.660 in Pore-C at 50\,kb, as high as the observed values, so a rank statistic cannot separate placement errors from proximity and the flank comparison above does not exclude them.
-Scaled to the depth of each dataset, placement errors explain up to 55.8\% of the contacts between PHRs in HG002 Hi-C, up to 86.1\% in CHM13 Hi-C, 8.6\% to 78.8\% in Pore-C and 3.0\% to 7.5\% in CiFi.
-After we subtracted the upper bound of the expected errors from each matrix, the arm-level Mantel $\rho$ stayed significant in every assay ($p<10^{-4}$, 10,000 permutations): 0.490 at 50\,kb and 0.569 at 20\,kb in HG002 Hi-C, 0.467 and 0.657 in CHM13 Hi-C, 0.477 and 0.471 in Pore-C, 0.542 and 0.658 in Pore-C with multi-mapping reads kept, and 0.423 and 0.500 in CiFi with multi-mapping reads kept.
-Hi-C restricted to pairs with mapping quality (MAPQ) $\geq2$ on both reads gave $\rho=0.492$ in HG002 and 0.503 in CHM13 at 50\,kb ($p<10^{-4}$).
-Restricted to the 50\,kb bins that the simulation marks as uniquely mappable, which keep 4.5\% of the PHR sequence in HG002 and 13.9\% in CHM13, the association remains in HG002 Hi-C ($\rho=0.294$, 117 arm pairs, $p=0.0003$) but not in CHM13 Hi-C (0.082, $p=0.16$) or HG002 Pore-C (0.073, $p=0.33$), and CiFi keeps contacts on too few arms for a test (Methods).
-We attribute to placement errors most of the difference between HG002 Hi-C and HG002 Pore-C before the correction (arm-level Mantel $\rho$ 0.655 against 0.485 over all 820 arm pairs at 50\,kb, the pair set of the corrected values), because our Hi-C matrices keep multi-mapping reads and place each at random among its equally good positions, whereas our Pore-C matrices keep only uniquely mapped monomers (Methods).
-After the correction the two assays give 0.490 and 0.477, so the correction removes 92\% of the difference.
+We asked whether chromosome ends with similar PHRs are also close in the nucleus, with four human contact maps: Hi-C of CHM13 and HG002, sequenced with short reads, and Pore-C and CiFi of HG002, sequenced with Oxford Nanopore and with PacBio reads \cite{Ulahannan2019,hic3d_cifi2025}.
+These methods cut the DNA in the nucleus and join (ligate) pieces that lie close together, and a read with two joined pieces is a contact.
+In all four maps contact between two arms rises with the similarity of their PHRs (Mantel $\rho$, the rank correlation over the pairs of arms, 0.31 to 0.74, Extended Data Fig.~\ref{fig:ed3}).
+Misplaced reads give the same pattern, because a read from one PHR also fits the similar PHRs of other chromosomes, and one uncut piece of DNA whose two sides are placed on two ends looks like a contact.
+We measured these errors on the reads themselves.
+An edit is a base that differs, is missing or is extra between a read and the genome.
+We say that a chromosome explains a contact when it holds both pieces with at most two more edits than the two ends where we had placed them.
+Two ligated pieces have the same direction relative to their telomeres in half of the cases, whereas the two sides of one uncut piece never have the same direction in Hi-C and always have it in Pore-C and CiFi.
+Of the contacts between PHRs of two arms that one chromosome explains, 18.2\% in HG002 Hi-C, 27.7\% in CHM13 Hi-C, 84.2\% in Pore-C and 74.9\% in CiFi have the same direction (Fig.~\ref{fig:fig3}a), so at least 63\%, 44\%, 68\% and 49\% of them are uncut pieces (Methods).
+Most contacts between PHRs of two arms are false.
+Even if all contacts whose two pieces lie more than 50 kb apart on the chromosome end that explains both were true, true contacts would make at most 27\% (HG002 Hi-C), 38\% (CHM13 Hi-C), 37\% (Pore-C) and 42\% (CiFi) of all (Methods).
+Reads that we simulated without any contact between chromosomes and mapped in the same way give a correlation as high as the real map in both Hi-C maps (0.77 to 0.78 against 0.73 and 0.74) and in Pore-C (0.59 to 0.62 against 0.48), and a lower one in CiFi (0.18 to 0.21 against 0.31, Extended Data Fig.~\ref{fig:ed3}).
 
-The association also survives controls for the properties that could produce it without any exchange.
-In one partial Mantel test over the 803 pairs of arms on different chromosomes in HG002 and 652 in CHM13 (37 arms, because 13q has no contact with any other arm in CHM13 Hi-C at 50\,kb and cannot enter the contact-propensity covariate, and with 13q, 688 pairs, the simple Mantel $\rho$ is 0.673), controlling simultaneously for A/B compartment, Alu and L1
-content of each end (as pair sums and as absolute differences), arm type, median PHR length,
-chromosome size and each arm's general contact propensity, the correlation falls from 0.748 to 0.685 in
-CHM13 Hi-C, from 0.655 to 0.617 in HG002 Hi-C, from 0.483 to 0.369 in HG002 Pore-C and from 0.302 to
-0.262 in HG002 CiFi, remaining significant throughout ($p<10^{-4}$, Methods). Contact propensity is the
-strongest of these covariates (rank correlation with contact $+0.26$ to $+0.52$). Against non-telomeric segmental duplications matched to the PHR
-pairs on identity, length and copy number, with standardized mean differences of 0.10 or less, PHRs exceed the
-controls by $+0.227$ and $+0.235$ in Pore-C at 20 and 50\,kb and by $+0.154$ and $+0.131$ in CiFi, with
-intervals excluding zero, but not in HG002 Hi-C ($+0.022$ and $+0.049$) nor in CHM13 Hi-C ($+0.048$ and
-$-0.044$), where the intervals span zero. The flank comparison above uses the arm-level Mantel
-$\rho$ rather than this pairwise statistic, so it does not place the flanks on the same scale. We therefore
-describe sequence-contact concordance as a gradient in Pore-C and CiFi, strongest for PHR sequence and
-weaker for matched non-telomeric duplications, which in Hi-C do not differ from the PHRs, rather than
-as a property exclusive to PHR sequence.
-A Pore-C contact matrix \cite{Ulahannan2019} ordered by arm-level community shows
-the same community block structure (Fig.~\ref{fig:fig3}b), with inter-chromosomal contacts
-of the matrix balanced by iterative correction and eigenvector decomposition (ICE) \cite{hic3d_imakaev2012} normalized by the length of the PHR
-regions of the two arms (Methods).
-The same within-community enrichment holds in the HG002 CiFi contact map
-\cite{hic3d_cifi2025}.
-We compared stage-resolved Hi-C from inbred C57BL/6 (B6) spermatocytes mapped to a combined B6
-and CAST/EiJ (CAST, \emph{Mus musculus castaneus}) telomere-to-telomere (T2T) reference \cite{Francis2025,Zuo2021}. Subtelomeric sequence similarity predicts
-contact between non-homologous mouse chromosome ends in each of the four stages of prophase I
-(Spearman $\rho = 0.25$ to 0.61 over 1{,}135 inter-chromosomal PHR pairs, $p \leq 1.5 \times
-10^{-3}$ against a permutation null that keeps the between-arm-pair structure,
-Fig.~\ref{fig:fig3}c).
-In mouse, however, this shared sequence is satellite: the p-arm flanks are 95.9\% satellite (36.95 of
-38.54\,Mb, mostly major and minor satellite, against 0.14\% on q-arms), because the
-centromere of a telocentric chromosome sits next to its p-arm telomere. Satellite carries most
-of the shared sequence: when we mask it before calling, 12 PHRs on 9 arms remain instead of 49 on
-27, and only three arm pairs still share sequence (Jaccard 0.63 for chr7p--chrXq,
-0.06 for chr11q--chr7p and 0.08 for chr11q--chrXq). With contact bins at least 25\% or 50\% satellite removed, these three pairs rank first, second and tenth in contact among
-35 arm pairs at 20\,kb at leptotene and pachytene (first, second and seventh at 90\%), and the arm-level association persists
-($\rho = 0.31$--0.47, $p = 0.0003$--0.037 over the four stages, 20 and 50\,kb and three
-satellite thresholds). Removing only the satellite-rich contact bins while keeping the original
-PHRs also leaves the association positive ($\rho = 0.40$--0.81 at 20\,kb, all
-$p \leq 10^{-4}$). Similar non-satellite subtelomeres are therefore among the most contacting
-ends, but three arm pairs are too few to say more.
-Completing this analysis will require Pore-C contact maps of mouse meiosis.
+We therefore kept only the contacts that no single chromosome explains.
+These are 2.2\% of all contacts between PHRs of two arms in Pore-C, 4.1\% in CiFi, 0.7\% in HG002 Hi-C and 0.4\% in CHM13 Hi-C, and their direction is that of ligations (46.8 to 51.7\% the same, Fig.~\ref{fig:fig3}a).
+Similar ends also hide true contacts from this rule, so we compared the observed contacts with those expected from simulated true contacts between all pairs of PHRs, in a model that gives every pair of arms a density (contacts per pair of 5-kb windows) from one effect per arm, the distance from the telomere and covariates (Methods).
+The contacts that no single chromosome explains between the quarter of the pairs of arms with the most similar PHRs are 3.0 times denser than between the less similar half (95\% interval 1.65 to 5.31, four maps together, Fig.~\ref{fig:fig3}b).
+Part of this excess comes from the kind of arm (acrocentric short arm, arm of X or Y, or other arm), because the median ratio is 1.5 and not 1 when we permute the similarities only among arms of the same kind.
+Without the acrocentric short arms the ratio is 2.0 (1.05 to 3.77), and also without the X and Y chromosomes 1.5 (0.96 to 2.38).
+In this last set only one of the four maps has an interval above 1, Pore-C (1.6, 1.04 to 2.62), and it includes 1 when we ask for at least nine extra edits in place of three (1.4, 0.67 to 3.10).
+With only the contacts in which each piece fits its own arm better than every other arm and chromosome, the three ratios are 1.8 (0.97 to 3.19), 1.2 (0.73 to 2.05) and 1.0 (0.67 to 1.40).
+Next to the PHRs (100 to 600 kb from them), Hi-C read pairs of six genomes in which each mate needs at least three more edits on every other chromosome than at its own place give ratios of 1.1 (0.82 to 1.55) for all ends, 1.1 (0.82 to 1.54) without the acrocentric short arms and 1.1 (0.81 to 1.51) also without X and Y (Fig.~\ref{fig:fig3}c).
+All three intervals include 1, so next to the PHRs we do not demonstrate an excess for any set of ends.
+So these maps do not demonstrate that similar ends other than the acrocentric short arms and the sex chromosomes meet more often.
+The contacts are also not demonstrably denser between arms of one community (1.8 times, 0.91 to 3.75), and a test of single PHRs against matched segmental duplications far from the telomeres cannot decide whether the two differ (Methods).
+
+We could not ask the same question in meiosis.
+In Hi-C maps of mouse spermatocytes \cite{Zuo2021}, 80.4\% of the read pairs between PHRs of two chromosomes have both mates on minor satellite, a sequence at the centromere side of mouse chromosomes that the restriction enzyme of this experiment does not cut, and 99.9\% of them have the opposite directions of an uncut piece.
+Over four stages of meiotic prophase only 67 contacts can be ligations that no single chromosome explains, too few for a test.
 
 \subsection*{Non-homologous ends are homogenized, most strongly near the telomere}
 
@@ -491,7 +450,7 @@ Zero events in three transmissions give a Poisson 95\% upper bound of 1.0 detect
 
 \subsection*{Discussion}
 
-Earlier work described human subtelomeres as mosaics of duplicated segments \cite{Linardopoulou2005} and showed that the acrocentric short arms form one recombining community \cite{Guarracino2023}. Across 465 assemblies we find that high-identity sharing extends to 41 of 48 arms and is organized into communities, in which the pseudoautosomal, acrocentric, 10p/18p and 4q/10q systems are local peaks within a broader continuum. The sharing reflects repeated exchange rather than independent duplication, because haplotypes of both arms of a pair can be closer to the other arm, their copies interleave in gene trees and in two families a converted segment passes from mother to child. Within a single family the exchange is not visible, and three transmissions in one pedigree show none outside PAR1. Ends that share more sequence are also in more frequent contact, in human somatic cells and in mouse meiotic prophase, where most of the shared sequence is satellite, an association that leaves open whether proximity causes exchange.
+Earlier work described human subtelomeres as mosaics of duplicated segments \cite{Linardopoulou2005} and showed that the acrocentric short arms form one recombining community \cite{Guarracino2023}. Across 465 assemblies we find that high-identity sharing extends to 41 of 48 arms and is organized into communities, in which the pseudoautosomal, acrocentric, 10p/18p and 4q/10q systems are local peaks within a broader continuum. The sharing reflects repeated exchange rather than independent duplication, because haplotypes of both arms of a pair can be closer to the other arm, their copies interleave in gene trees and in two families a converted segment passes from mother to child. Within a single family the exchange is not visible, and three transmissions in one pedigree show none outside PAR1. In the human maps the contacts between ends that share more sequence are denser when we take all ends together, but we cannot demonstrate it without the acrocentric short arms and the sex chromosomes, nor when we keep only the contacts in which each piece fits its own arm best, so whether proximity causes exchange stays open.
 The shared sequence itself has a consistent internal architecture
 (Extended Data Fig.~\ref{fig:ed8}). Across the 46 CHM13 arm ends and
 9.7 Gb of inter-arm alignment in the HPRCv2 all-vs-all maps, 98.7\% of matched base pairs
@@ -509,10 +468,8 @@ orientation-consistent relative to the telomere. In C7 they also lie in a simila
 (Extended Data Fig.~\ref{fig:ed8}). One model consistent with this pattern, which our data do not
 test, is that telomere clustering at the meiotic nuclear envelope brings similar ends into a shared
 compartment, where proximity favours ectopic recombination that keeps those sequences homogenized,
-and that shared sequence and shared function in turn promote co-localization. In mouse
-meiosis similar ends are also in contact, but the sequence they share is mostly satellite DNA next to the centromere,
-and our human contact maps come from somatic cells, so we cannot place the association in
-human meiosis. The acrocentric short arms are the case where this model has
+and that shared sequence and shared function in turn promote co-localization. Our human contact maps come from somatic cells, and the mouse meiotic maps cannot resolve contacts between the satellite sequences at the centromere side of mouse chromosomes, so we do not know whether similar ends meet in
+meiosis. The acrocentric short arms are the case where this model has
 the most support: their shared rDNA brings them to the nucleolus, and
 this proximity has been proposed to favour the ectopic recombination that homogenizes them
 \cite{Guarracino2023}. In population-scale recombination maps built from haplotype-resolved assemblies, the
@@ -587,13 +544,13 @@ that cluster at the nuclear periphery \cite{FreitasJunior2000}, and most of this
 during mitosis \cite{Claessens2014}. Across 117 vertebrate genomes, segmental duplications near the
 chromosome ends of birds and mammals are biased toward copies on other chromosomes, the reverse of the
 genome-wide pattern \cite{Aqil2026}. These systems differ in what they exchange, satellites or gene
-families, and in when, at meiosis or at mitosis. Where nuclear organization has been examined, the ends
+families, and in when, at meiosis or at mitosis. In the three of these systems where nuclear organization has been examined, the ends
 that share sequence also meet, in peripheral clusters in \emph{Plasmodium} and in meiotic associations of
 non-homologous ends in chimpanzee and common bean \cite{FreitasJunior2000,Hirai2019,Richard2013}. The human
-compartment we describe is one instance of this widespread arrangement, resolved here across complete
+compartment we describe is one instance of this widespread exchange, resolved here across complete
 haplotypes from a population.
 
-Which of sequence similarity, shared function and physical proximity comes first remains unresolved: an association between similarity and contact does not show which came first, and we did not test whether ends that share functions are in contact more often. The current evidence has gaps: human contact maps are somatic rather than meiotic, and the meiotic-stage data come only from mouse. Three kinds of data would address these questions: germline-stage contact maps and larger multigenerational pedigrees with complete, haplotype-resolved telomere-to-telomere assemblies \cite{Cechova2025}, together with orthogonal assays such as FISH \cite{Trask1991}. By applying reference-free pangenome methods to the 465-assembly HPRCv2 panel, we convert relationships inferred from cytogenetics decades ago into a population-scale view of concerted evolution in human subtelomeres.
+Which of sequence similarity, shared function and physical proximity comes first remains unresolved: an association between similarity and contact does not show which came first, and we did not test whether ends that share functions are in contact more often. The current evidence has gaps: human contact maps are somatic rather than meiotic, and the meiotic maps of mouse cannot resolve the satellite sequence at the centromere side of its chromosomes. Three kinds of data would address these questions: germline-stage contact maps and larger multigenerational pedigrees with complete, haplotype-resolved telomere-to-telomere assemblies \cite{Cechova2025}, together with orthogonal assays such as FISH \cite{Trask1991}. By applying reference-free pangenome methods to the 465-assembly HPRCv2 panel, we convert relationships inferred from cytogenetics decades ago into a population-scale view of concerted evolution in human subtelomeres.
 
 \subsection*{Acknowledgements}
 
@@ -669,42 +626,18 @@ The authors declare no competing interests.
 
 \begin{figure}[h!]
   \centering
-  % Panels are drawn at print size (scale 1; 1 pt in each PDF = 1 pt on the page) with
-  % submission/scripts/figures/fig_style.R: plot squares 111 pt, ticks 6 pt, axis titles 7 pt.
-  % Fig3c (294.4 pt wide) starts 22.1 pt from the left; Fig3a (151.4 pt) starts there too, so the two
-  % scatter squares (34.4 pt into each PDF) are aligned; Fig3b starts 9.3 pt after Fig3a, so its
-  % matrix square (17.5 pt into Fig3b) sits above the stage frame of Fig3c (177.4 pt into Fig3c),
-  % and is lowered 9.59 pt, so its square bottom (29.2 pt above the Fig3b bottom) is level with the
-  % Fig3a square bottom (19.6 pt). Panel letters in pt from the image bottom-left (overpic abs).
-  \makebox[\linewidth][l]{\hspace*{22.1pt}%
-  \begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig3a_human_scatter.pdf}%
-    \put(-6,127.8){\textbf{\large\sffamily a}}\end{overpic}\hspace{9.3pt}%
-  \raisebox{-9.59pt}{\begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig3b_porec_community.pdf}%
-    \put(-6,149){\textbf{\large\sffamily b}}\end{overpic}}}\par
-  \makebox[\linewidth][l]{\hspace*{22.1pt}%
-  \begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig3c_mouse_zygotene.pdf}%
-    \put(-6,127.8){\textbf{\large\sffamily c}}\end{overpic}}
-  \caption{\textbf{Sequence similarity tracks three-dimensional proximity.}
-    \textbf{a}, Each dot is one inter-chromosomal pair of HG002
-    pseudo-homolog regions (PHRs). \emph{x}, their Jaccard sequence similarity in
-    the pangenome graph. \emph{y}, their length-normalized 3D contact at the
-    PHRs' exact coordinates in the same HG002 Pore-C map at 20 kb (log scale, zero-contact
-    pairs at the axis floor, and the line is a linear fit). The 2,830 dots are all pairs of the 77 HG002 PHR
-    sequences on 41 arms (2,926 pairs) minus the 96 pairs on the same chromosome, with no filter
-    on similarity, so the 630 pairs that share no graph node sit on the vertical axis at
-    Jaccard 0.
-    \textbf{b}, HG002 Pore-C contact matrix at 20 kb, ordered by arm-level community
-    (contacts between different sequences of the matrix balanced by iterative correction and eigenvector decomposition (ICE), normalized by PHR region length and scaled
-    to the largest value, Methods, and the cells joining the maternal and paternal copies of one chromosome are shown,
-    and the two copies of one arm give the largest value and 14 of the 20 largest cells). Within-community contacts
-    between arms on different chromosomes are enriched (HG002 Pore-C at 20 kb, $B/W = 0.093$, between/within, 2,830 pairs, one-sided $p = 1\times10^{-5}$ when we permute the communities over the arms).
-    \textbf{c}, Mouse meiotic Hi-C (PHRs established de novo from B6 and CAST telomere-to-telomere
-    (T2T) assemblies, 20 kb contacts over 1 Mb flanks). Left, one dot per
-    inter-chromosomal mouse PHR sequence pair, with zygotene contact
-    (per-bin-pair length-normalized as in a, log) versus PHR Jaccard similarity
-    (line, linear fit). Right, the per-PHR-pair Spearman statistic at leptotene, zygotene,
-    pachytene and diplotene, above a scheme of the four stages. Most of the shared mouse
-    sequence is satellite DNA next to the centromere (Results).}
+  % Drawn at print size (scale 1, 1 pt in the PDF = 1 pt on the page) with
+  % submission/scripts/figures/fig_style.R: ticks 6 pt, axis titles 7 pt. Panel letters in pt from the bottom-left.
+  \begin{overpic}[scale=1,abs,unit=1pt]{fig/MainFigures/Fig3_contacts.pdf}%
+    \put(4,274){\textbf{\large\sffamily a}}\put(166,274){\textbf{\large\sffamily b}}\put(4,128){\textbf{\large\sffamily c}}\end{overpic}
+  \caption{\textbf{Contacts between subtelomeres with similar sequence.}
+    \textbf{a}, Share of the contacts between pseudo-homolog regions (PHRs) of two chromosome arms whose two pieces of DNA have the same direction relative to their telomeres, in four contact maps.
+    Open circles, contacts that one chromosome explains. Filled circles, contacts that no single chromosome explains.
+    Ligations have the same direction in half of the cases (dashed line), the two sides of one uncut piece never (Hi-C) or always (Pore-C and CiFi).
+    \textbf{b}, Density of the contacts that no single chromosome explains between the quarter of the pairs of arms with the most similar PHRs, divided by the density between the less similar half (Methods), for all chromosome ends (circles), without the acrocentric short arms (squares) and also without the X and Y chromosomes (triangles).
+    In b the four maps hold 2,402 (HG002 Hi-C), 739 (CHM13 Hi-C), 4,810 (Pore-C) and 859 (CiFi) reads with such contacts.
+    \textbf{c}, The same ratio by distance from the PHR: contacts inside the PHRs as in b (four maps), those in which each piece fits its own arm better than every other arm and chromosome (inside, unambiguous arm), and contacts of Hi-C reads with one place in the genome next to the PHRs (six genomes).
+    Bars, 95\% intervals (a, 1.96 standard errors, b and c, jackknife over the arms).}
   \label{fig:fig3}
 \end{figure}
 
@@ -1047,8 +980,8 @@ into the six functional classes shown in Extended Data Fig.~\ref{fig:ed2}.
 
 As a duplication control we ran the same test, with the same fixed hypotheses, universe and
 thresholds, on a different target: 155 CHM13 segmental-duplication loci away from chromosome ends (84
-interstitial, 71 pericentromeric, 25.4 Mb), the CHM13 control set of the contact analysis (Contact
-controls, below). Only the
+interstitial, 71 pericentromeric, 25.4 Mb), the CHM13 control loci that we matched for the contact analysis (Matched
+duplications, below). Only the
 membership of copies in the target changed, giving $K=397$ copies from 146 families. As a check, the
 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recovered
 all 189 PHR terms among their 192.
@@ -1075,30 +1008,25 @@ the UPGMA tree of the full data. The five acrocentric short arms are recovered i
 so is their grouping with 4p. The six arms that the 213-seed partition joins (3q, 7p, 9q, 11p, 16q,
 19p) are recovered in 0.1\% and 5.6\% of replicates.
 This bootstrap does not show how much a community rests on a few parts of the graph, so we also resampled the graph. We cut it along its node order into blocks of 10\,kb (565 blocks) or 100\,kb (57 blocks), gave every block a random weight (exponential distribution, mean 1) in each of 1,000 replicates, and recomputed all Jaccard distances with the node lengths multiplied by these weights. C1, C2, C4, C7, C14 and C15 are recovered in at least 99.5\% of the trees. C5, C6 and C11 are recovered in 90.1 to 96.5\% of the trees with 10\,kb blocks and in 78.6 to 82.4\% with 100\,kb blocks, C8 in 51.7 to 68.5\% over both block sizes, C3 in 39.0 to 52.1\% and C12 in 27.5 to 40.9\%. When we cluster the same replicates with Leiden (three seeds each), the six arms that the 213-seed partition joins fall in one community in 46.3\% of the runs with 10\,kb blocks and in 37.5\% with 100\,kb blocks, against 24.6\% of the 1,000 seeds on the full data.
-$F_{ST}$ carries a block-jackknife 95\% interval, per-pair Spearman $\rho$ values carry intervals from a
-bootstrap over chromosome ends, and Mantel tests carry permutation $p$ values.
+$F_{ST}$ carries a block-jackknife 95\% interval, and contact densities of pairs of arms carry intervals from a jackknife over chromosome arms and, for Fig.~\ref{fig:fig3}b, permutation $p$ values.
 
-\emph{Statistics and reproducibility.} Permutation, circular-shift, Mantel and hypergeometric tests are one-sided in the direction of the reported effect, except the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we take the 632 pairs of arms that share at least four partner arms (40 arms, 50 pairs within a community), and the statistic is the mean rank of the pairs within minus the mean rank of the pairs between communities. When we compare only pairs that share as many partner arms, we first centre the ranks within each number of partner arms. We permute the communities over the arms 20,000,000 times with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Mann--Whitney tests of tip-gene arms against the other arms are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
+\emph{Statistics and reproducibility.} Permutation, circular-shift and hypergeometric tests are one-sided in the direction of the reported effect, except the comparisons of contact density and the comparisons of block order and block repertoire within and between communities, which are two-sided. In the last two we take the 632 pairs of arms that share at least four partner arms (40 arms, 50 pairs within a community), and the statistic is the mean rank of the pairs within minus the mean rank of the pairs between communities. When we compare only pairs that share as many partner arms, we first centre the ranks within each number of partner arms. We permute the communities over the arms 20,000,000 times with community sizes fixed, because pairs of arms share arms, and we count the permutations that lie at least as far from the permutation mean as the observed value. The Mann--Whitney tests of tip-gene arms against the other arms are two-sided. The Fisher exact tests on $2\times5$ tables have no direction. Permutation $p$ values that we computed are (1 + the number of permutations at least as extreme as the observed value) / (1 + the number of permutations), except in the test of arm types, where we divide the count by the number of permutations.
 
-\subsection*{Contact controls: partial Mantel and matched duplications}
-
-We asked whether the similarity-contact association survives the properties that could produce it without
-exchange. For each contact dataset we assembled the arm-pair matrix of sequence similarity, of contact, and
-of covariates per pair. A/B compartment (mean first eigenvector per arm) and Alu and L1 content of the terminal 500 kb
-(RepeatMasker, pooled across twelve individuals because the HG002 annotation could not be used for L1) enter as the pair sum and as the absolute difference between the
-two arms, chromosome size (log) as the sum and the absolute difference, and median PHR length (log) and contact propensity (each arm's total contact with all
-other arms, log-transformed) as the sum. Arm type enters as whether both arms are p or both q, and as the number of acrocentric short arms and of X or Y arms in the pair. We report the simple Mantel and the partial Mantel obtained by regressing
-both axes on the covariates and correlating the residuals, with 10,000 label permutations, on 803 pairs
-of 41 arms in each HG002 dataset and 652 pairs of 37 arms in CHM13 Hi-C (arms with contacts).
+\subsection*{Matched duplications}
 
 For the duplication control we drew pairs of segmental duplications from the same genome (CHM13 calls made with SEDEF \cite{Numanagic2018sedef,Vollger2022sd}, HG002 calls of the HG002 v1.1 release, file \texttt{hg002v1.1.SDs.013025.bed}), with
 both loci at least 1 Mb from chromosome ends and outside acrocentric short arms (interstitial and
 pericentromeric), matched to the PHR pairs by caliper matching on identity, alignment length and family
-copy number (caliper 0.25, up to three controls per PHR pair, without replacement), and computed the same
-similarity-contact correlation on the PHR pairs that found controls (100 of 357 in CHM13, 215 of 734 in
-HG002). Standardized mean differences against these PHR pairs were 0.06 or less in HG002 and 0.10 or less
-in CHM13. The CHM13 control loci are also the target of the enrichment control above. The contrast between PHR pairs and matched control pairs is
-reported per dataset with a bootstrap interval over loci.
+copy number (caliper 0.25, up to three controls per PHR pair, without replacement).
+The PHR pairs that found controls are 100 of 357 in CHM13 and 215 of 734 in HG002, and the standardized mean differences against them are 0.06 or less in HG002 and 0.10 or less in CHM13.
+The 155 CHM13 control loci are also the target of the enrichment control above.
+We took the loci of 5 kb or more (40 PHR loci and 111 control loci in CHM13, 80 and 252 in HG002), selected the contacts between loci of one set that no single chromosome explains, as for the PHRs, and estimated the share of true contacts that the rule recognizes for every pair of loci from the simulated reads of the two loci (we split the reads of each locus into two random halves, compared all pairs of reads within a half and took the mean of the two shares).
+We left out the pairs of loci with a share below 10\%.
+The density is the number of reads per pair of 5-kb bins divided by this share.
+For each set we fitted the ratio of the density of the pairs of loci with a graph similarity (Jaccard) above 0.05 to that of the other pairs, with one effect per locus, without covariates or classes of distance, and a 95\% interval from 20,000 bootstrap draws of the loci.
+The ratio is 1.1 (0.83 to 1.47) for the PHR loci and 1.1 (0.94 to 1.23) for the control loci in HG002 Hi-C, 1.9 (0.83 to 3.79) and 1.1 (0.91 to 1.42) in CHM13 Hi-C, 1.2 (0.99 to 1.40) and 1.1 (1.03 to 1.15) in Pore-C, and 1.4 (0.96 to 1.97) and 1.1 (0.84 to 1.32) in CiFi.
+The PHR ratio divided by the control ratio is 1.0 (0.74 to 1.41), 1.7 (0.72 to 3.43), 1.1 (0.90 to 1.30) and 1.3 (0.85 to 2.00).
+The intervals of the PHR loci alone include 1 in all four maps, so this test cannot decide whether PHRs differ from other duplications.
 
 \subsection*{Alignment-free check of PHR calling}
 
@@ -1130,87 +1058,115 @@ k-mer-only PHRs were 5--15\,kb long.
 
 All human contact maps come from somatic cells, none from germ cells. The HG002 Hi-C
 and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the HG002 Pore-C data from HG002 (the release does not name the cell source), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete
-hydatidiform mole \cite{Nurk2022}. The mouse contact maps come from spermatocytes at successive
+hydatidiform mole \cite{Nurk2022}. The Hi-C reads of HG00658, NA19036, HG02148 and HG02559 come from B lymphocytes (BioSamples SAMN37797096, SAMN41021642, SAMN17861663 and SAMN17861239). The mouse contact maps come from spermatocytes at successive
 meiotic stages \cite{Zuo2021}.
 We reprocessed Hi-C, Pore-C and CiFi from raw reads against the corresponding T2T reference (CHM13v2.0 or the matched HPRCv2 haplotype).
 We processed Pore-C (NlaIII) and CiFi (DpnII) with pore-c-py 2.1.5, minimap2 2.30 and pairtools 1.1.3, and Hi-C with HiC-Pro 3.0.0 and Bowtie2 2.3.5.1, binning contacts with cooler 0.10.4 and samtools 1.23 under Python 3.12.12 (numpy 1.26.4, pandas 3.0.0, scipy 1.17.0).
 For Hi-C we kept multi-mapping reads (HiC-Pro \texttt{MIN\_MAPQ} 0, \texttt{RM\_MULTI} 0, Bowtie2 local mode), so a read that maps equally well to several paralogous ends is placed at one of them at random, and contact inside PHRs is an aggregate over these near-identical ends.
-For Pore-C and CiFi, \texttt{pairtools parse2} kept only uniquely mapped monomers (its default \texttt{--min-mapq 1}), and we also rebuilt both with multi-mapping monomers kept (\texttt{--min-mapq 0}).
-We generated contact matrices at 5, 10, 20, 50 and 100 kb resolution.
-For the per-PHR-pair analyses (Fig.~\ref{fig:fig3}a, Extended Data
-Fig.~\ref{fig:ed3} and Fig.~\ref{fig:fig3}c) we summed the balanced contacts over
-the valid bin-pairs spanning the two PHR windows and divided by the number of
-valid bin-pairs, giving the mean contact per bin-pair. After this normalization, contact still correlates with the number of valid bin-pairs (Spearman $\rho = -0.12$ to $+0.19$ in human and $-0.52$ to $+0.27$ in mouse at 20\,kb), so we also computed the correlation with similarity within quartiles of the number of bin-pairs, which changes it by at most 0.05 in human and gives $\rho = 0.54$ to 0.60 over the four mouse stages.
+For Pore-C and CiFi, \texttt{pairtools parse2} kept only uniquely mapped monomers (its default \texttt{--min-mapq 1}), and we also rebuilt both with multi-mapping monomers kept (\texttt{--min-mapq 0}) to set the depth of the simulated reads at every end.
+We generated contact matrices at 50 kb resolution and balanced them genome-wide by
+iterative correction with cooler, ignoring the main diagonal and the two next to it
+(\texttt{--ignore-diags 2}) \cite{hic3d_imakaev2012}.
+For each pair of PHRs of two arms we divided the summed balanced contacts by the summed length of the two PHRs, counted two PHRs on one sequence as zero, and averaged these values over the pairs (in HG002 over the maternal and paternal copies).
+The arm-level Mantel $\rho$ is the Spearman correlation of these values with the mean graph similarity (Jaccard) of the two arms over the assemblies, over all pairs of arms with a PHR in the genome of the map (820 for the 41 arms of HG002, 703 for the 38 arms of CHM13), including the two arms of one chromosome, although we counted the contacts within one sequence as zero.
+For these correlations we kept the contacts with a mapping quality of at least 1 on both sides and balanced the two Hi-C maps with \texttt{--mad-max 0}, which keeps a weight for every PHR.
 
-We formed pairs within one genome, because a contact map holds only its own sample. In HG002 the
-77 PHR sequences on 41 arms give 2,926 pairs (77 times 76, halved), and removing the 96 pairs on the
-same chromosome leaves the 2,830 pairs of Fig.~\ref{fig:fig3}a.
+\subsection*{Contacts that no single chromosome explains}
 
-We report each Spearman correlation as a descriptive measure of how strongly
-similarity tracks contact, not a p-value, because the pairs are not independent
-(the same subtelomere recurs in many pairs). For its uncertainty we resampled chromosome ends rather
-than pairs: each of 10,000 bootstrap replicates draws the arms with replacement and weights every pair
-by the product of the draw counts of its two arms (the two HG002 copies of an end share the arm and are
-drawn together), and we report the 2.5th and 97.5th percentiles of the weighted correlation of the ranks of the observed pairs.
-The permutation used for the mouse data, which shuffles similarity only among PHR pairs of the same
-arm pair, does not apply here, because one genome gives at most four PHR pairs per arm pair (one in
-CHM13), so the variation in similarity lies between arm pairs, which the arm-level Mantel test permutes.
+For Hi-C we took the valid pairs of HiC-Pro with both mates in PHRs of different arms and mapped their reads again with Bowtie2 in local mode, and for Pore-C and CiFi we took every read with two or more monomers in PHRs of different arms, all at any mapping quality.
+We ran HiC-Pro without restriction fragments, so it dropped only unmapped and duplicate pairs, and the second mapping gave every mate the place of HiC-Pro.
+A contact is a pair of mates or a pair of monomers.
+For each contact we searched both pieces (the aligned part of a Hi-C mate, the whole monomer in Pore-C and CiFi) on both strands, in every chromosome end with edlib 1.3.9 \cite{Sosic2017edlib} and in every sequence of the genome assembly with our own program (smallest edit distance).
+The extra edits of a contact on a chromosome are the edits of the two pieces there minus their smallest edits in the chromosome ends where they were aligned, where a negative difference counts as zero.
+We kept a contact when no chromosome holds both pieces with fewer than three extra edits and when neither piece has more than ten edits in its own end.
+We repeated the directions, the ratios inside and next to the PHRs, the matched duplications and the mouse counts with nine extra edits.
+In HG002 and in the four other diploid genomes (next to the PHRs, below) the maternal and the paternal copy of an autosome, with the contigs assigned to it but not placed, count as one chromosome.
+A Hi-C pair whose two mates share 30 bases in opposite directions is one piece of DNA, so we count it among the contacts that one chromosome explains (50\% of them in HG002 Hi-C and 8\% in CHM13 Hi-C).
+Among the contacts that no single chromosome explains we removed the copies of a molecule: a read is a copy of an earlier one when both hold the same contact and at least 80\% of the pieces of both reads are the same (two mates share the 20 bases that start 0, 20 or 40 bases from the start of their alignment, two monomers differ in length by at most 5 bases plus 3\% and share one of their three 21-mers with the lowest CRC32 checksum).
+This removed 12.4\% of the pairs with such a contact in HG002 Hi-C and 5.8\% in CHM13 Hi-C, and 0.9\% and 1.7\% of the reads in Pore-C and CiFi.
 
-Every contact matrix (HG002 and CHM13 Hi-C, HG002 Pore-C and CiFi) was balanced genome-wide by
-iterative correction (ICE) with cooler, ignoring the main diagonal and the two next to it
-(\texttt{--ignore-diags 2}) \cite{hic3d_imakaev2012}. We built arm-level
-matrices from the balanced values: for two arms we summed the contacts between each pair of their
-regions that lie on different sequences of the assembly (in HG002 the maternal and paternal copies of a
-chromosome are different sequences),
-averaged these sums over the region pairs, divided the average by the summed length of the regions of
-the two arms, set the diagonal to zero and divided every value by the largest one. We applied no
-observed/expected normalization. The $B/W$ values, the within/between tests, the Mantel tests and the
-community-ordered matrices all use these arm-level matrices.
+As a test on the real reads we compared the directions of the two pieces, each relative to the telomere of the end where it was placed.
+If a share $u$ of the contacts are uncut pieces and the other contacts have the same direction in half of the cases, the same direction is found in $(1-u)/2$ of the Hi-C contacts and in $(1+u)/2$ of the Pore-C and CiFi contacts, which gives the shares of uncut pieces in Results.
+This holds where the shared sequence has the same orientation relative to the telomere on both arms, as 98.7\% of the matched base pairs between arms have (Extended Data Fig.~\ref{fig:ed8}).
+For Pore-C and CiFi we averaged over reads.
 
-For the community-level contact analysis we classified each pair of arms on different chromosomes
-(in HG002 each haplotype copy of an arm counts separately: 2,830 pairs after removing the 96 pairs of the same
-chromosome, that is the two copies of one arm and p with q, and 688 pairs in CHM13) as within-community or between-community using the arm-level Leiden
-($k=15$) partition, and summarized the contrast as $B/W$, the mean contact of
-between-community pairs divided by the mean contact of within-community pairs
-(so $B/W<1$ indicates stronger within-community contact), with a one-sided permutation test that shuffles the communities over the arms with community sizes fixed (100,000 permutations), because pairs of arms share arms.
-As a comparison window of mostly unique sequence we repeated the calculation on
-the 100\,kb immediately centromere-ward of each PHR, outside the called PHR and
-over the same arm-pair set. We report both the $B/W$ contrast and the arm-level
-Mantel $\rho$ for the control, because they answer different questions and, for
-this comparison, rank the two window types oppositely: $B/W$ is a ratio of two
-class means, and $\rho$ is a rank correlation over all arm pairs. In HG002 Hi-C at 50\,kb, $B/W$ is 0.0563 for
-PHR windows and 0.0173 for the flanks (2,830 haplotype-copy pairs) while $\rho$ is 0.655 and 0.524 (803 arm pairs). In CHM13
-Hi-C the same comparison gives 0.0687 against 0.0542 and 0.673 against 0.533 (688 arm pairs).
-At 10, 20 and 50\,kb, the Mantel $\rho$ is 0.709, 0.650 and 0.655 for the PHR windows against 0.383, 0.447 and 0.524 for the flanks in HG002 Hi-C, and 0.737, 0.739 and 0.673 against 0.319, 0.443 and 0.533 in CHM13 Hi-C.
+\subsection*{Density of contacts between similar arms}
 
-\subsection*{Read-level simulation of placement errors}
+Similar ends hide true contacts from the rule above and move others to a similar arm, so the expected number of contacts comes from simulated true contacts.
+We simulated contacts between pairs of PHRs of different arms drawn with equal probability, mapped and searched them like the real reads (in CiFi a random 25,000 of them), and kept the pair of arms where they were placed (on average 12.0 contacts per pair of PHRs in HG002 Hi-C, 33.8 in CHM13 Hi-C, 16.9 in Pore-C and 8.7 in CiFi).
+The expected number for a pair of arms is the sum, over the simulated contacts that were kept and placed there, of the number of 5-kb bin pairs of their true pair of PHRs, times the density of their true pair of arms, times the density of the class of their two distances from the telomere (21 classes, limits at 10, 25, 50, 100 and 200 kb).
+The density of a pair of arms is the exponential of one effect per arm, plus covariates (both p or both q, and the absolute differences in log chromosome size, A/B compartment and Alu and L1 content), plus a class of similarity.
+The compartment is the mean first eigenvector of the Hi-C map of the genome at 100 kb over the PHR and the next 600 kb (hicPCA, HiCExplorer 3.7.4 \cite{hic3d_wolff2018}, with the sign that correlates positively with the GC content of the bins of the chromosome), and the Alu and L1 content is the median over the terminal 500 kb of the arm in 12 other individuals (RepeatMasker).
+The classes of similarity are three: the pairs without shared sequence together with the less similar half of the pairs with shared sequence, the third quarter of the pairs with shared sequence, and their most similar quarter (192 of 801 pairs in HG002, 165 of 688 in CHM13).
+The two arms of one chromosome are not among the pairs, nor are Xp with Yp and Xq with Yq, because X and Y are homologs at their pseudoautosomal ends.
+We fitted the observed numbers with a Poisson likelihood and a small ridge penalty (0.01) on the arm effects and covariates, where arm effects, covariates and distances belong to each map and the effect of the similarity class is common to the maps.
+We estimated the densities of the distance classes in a separate step, from the observed contacts in each class of placed distances and the simulated contacts that link placed and true distances, and we alternated the two steps until the effects of the similarity classes changed by less than 0.0002 (0.001 in the jackknife, 0.002 in that of the maps that we drew, below).
+A read with $n$ monomers in PHRs gives $n(n-1)/2$ contacts, and each counts $2/(n(n-1))$, so a read weighs at most as one contact.
+To leave out groups of arms we fitted the contacts placed between the other arms, and we took the few contacts expected from true pairs with an arm that we left out (0.2 to 1.9\%) from a fit of all arms in which the pairs with none, one and two such arms have their own level and similarity classes.
+For the share of true contacts of a map we divided the true contacts that the fit of all arms expects between two arms, recognized by the rule or not, by all contacts placed between two arms (weighted in the same way and less the share of copies).
+It is 2.2\% in HG002 Hi-C, 0.9\% in CHM13 Hi-C, 7.0\% in Pore-C and 5.5\% in CiFi.
+This share is an estimate of the model and not a measurement, because the rule recognizes almost no true contacts between nearly identical ends (fewer than 2\% of the simulated ones in 10 pairs of arms in HG002 Hi-C, 5 in CHM13 Hi-C, 15 in Pore-C and 3 in CiFi), so the model does not see an excess there.
+When we drew maps of HG002 Hi-C with 1,000 times the density between these pairs of arms, 43.6\% of the contacts were true and the model gave 2.6\%.
+The 95\% interval of a ratio of densities comes from a jackknife over the arms (Student's $t$ on the logarithm of the ratio).
+9,999 permutations of the arms, each the same for the four maps, within the acrocentric short arms, within the arms of X and Y and within the other arms, with the distance classes of a fit without similarity, give two-sided $p$ values of 0.0008, 0.0003 and 0.0046 for the three ratios in Fig.~\ref{fig:fig3}b (four maps together).
+With them we test whether contact is unrelated to similarity among the arms of each of these three kinds, and not the size of the ratio.
+They keep the kind of every arm, so for all ends the permuted ratios have a median of 1.5 (95\% of them from 1.0 to 2.3), against 1.0 in the two other sets.
+Without the acrocentric short arms, X and Y, on maps that we drew with a ratio of 1 and with an own effect of similarity at every arm (standard deviation 0.3 or 0.5 of the log ratio, which give standard errors of 0.20 and 0.25 against 0.22 in the real maps), 199 permutations gave $p\leq0.05$ in 24\% and 42\% of 192 draws, and the interval left out 1 in 4\% and 11\%.
+We therefore judge the ratios by their intervals.
+On maps that we drew from the simulated contacts with a ratio of 1, 1.5, 2 and 3 (its square root for the third quarter of the pairs), with as many contacts as the effective number of reads of the real maps (the squared sum of the read weights divided by the sum of their squares, 3,521 in Pore-C, 681 in CiFi, 2,402 in HG002 Hi-C and 739 in CHM13 Hi-C), the median estimates were 1.04, 1.56, 2.08 and 3.09 for all ends, 1.00, 1.50, 1.97 and 2.89 without the acrocentric short arms and 1.00, 1.48, 1.99 and 2.87 also without X and Y (96 draws each), and 1.12, 1.70, 2.24 and 3.23, 1.07, 1.61, 2.12 and 3.12 and 1.07, 1.63, 2.13 and 3.20 with an own effect of similarity at every arm (standard deviation 0.3).
+With a standard deviation of 0.5 the medians in the last set were 1.23 for a ratio of 1 and 1.77 for a ratio of 1.5 (192 draws each).
+In the last of the three sets, a true ratio of 1.5 gives an interval above 1 in 61 to 73\% of the draws (with and without an own effect of every arm), and a ratio of 2 in 100\%.
+With nine extra edits the three ratios are 2.5 (1.15 to 5.65), 1.9 (0.80 to 4.54) and 1.3 (0.64 to 2.54).
+We repeated the fit with the contacts whose two pieces each have at least one more edit on every other arm and chromosome than in their own end, and with the pairs of arms of one community against all other pairs.
+Two further sets of contacts give the same three ratios within 2\%: without 63 more copies of molecules that we found in Pore-C by aligning whole reads with edlib (lengths that differ by at most 5\% of the longer read plus 20 bases, and at most 8\% edits relative to the shorter one), and without the contacts in which a piece fits as well inside another chromosome.
 
-For each chromosome end we defined an end domain (the PHR window plus its 100\,kb centromere-ward flank) and simulated reads with no contact between ends.
-For Hi-C, the first read of each pair started uniformly in the end domain and the second lay at a distance between 1 and 500\,kb drawn with probability inversely proportional to the distance, toward the telomere or the centromere at random, at 40 read pairs per kb of end domain (863,800 pairs over 77 HG002 ends, 425,600 over 38 CHM13 ends).
-For Pore-C and CiFi, each read held two monomers plus a Poisson number with mean 2 (at most 20 monomers), each the NlaIII or DpnII restriction fragment at a position drawn in the same way, joined by the restriction site, at 20 reads per kb of end domain.
-We ran two error models.
-In the first, Hi-C reads (250\,bp in HG002, 150\,bp in CHM13, as the real reads) carried 0.2\% substitutions, Pore-C reads 0.5\% substitutions, 0.25\% insertions and 0.25\% deletions, and CiFi reads one tenth of these rates.
-In the second, each simulated Hi-C read took the length, base qualities and mismatch positions of a random real read of the same mate, with random bases over its 5$'$ soft clip and the sequence of the partner locus over its 3$'$ soft clip, and each Pore-C read took the substitution, insertion and deletion rates of a random real read and each monomer the soft-clipped fractions of a random real monomer.
-We sampled the real reads at regular intervals along every input file (every 3,000th Hi-C read in HG002, every 1,500th in CHM13, every 2,000th Pore-C read), because the first reads of a file carry more errors than the rest.
-Mapped with the same options, the second model matched the real reads in mismatches per aligned base (HG002 Hi-C read 1: 1.17\% simulated, 1.15\% real) and in the fraction of pairs passing MAPQ $\geq1$ and $\geq2$ (58.5\% and 7.2\% simulated, 54.7\% and 7.5\% real).
-We processed the simulated reads with the pipelines above and counted the contacts placed in the PHR of another end.
-The corrected values in the Results use the second model, except CiFi, for which only the first model was run.
-From the same simulation we also marked, at 50\,kb, the bins that received at least 20 simulated reads, whose simulated reads return to their own chromosome in at least 95\% of cases and that receive at most 5\% of their reads from another chromosome. These bins cover 4.5\% of the PHR sequence in HG002 (0.62 of 13.90\,Mb, 16 arms) and 13.9\% in CHM13 (0.95 of 6.84\,Mb, 14 arms), and no acrocentric short arm keeps one. The same rule gives the uniquely mappable share of the 100\,kb flank sequence quoted in the Results. We rebuilt the arm-level contact matrices from these bins only, with code that reproduces the matrices of all bins exactly when given all bins. Over pairs of arms on different chromosomes, the arm-level Mantel $\rho$ is 0.294 in HG002 Hi-C (16 arms, 117 pairs, $p = 3\times10^{-4}$) against 0.786 with all bins of the same arms, 0.082 in CHM13 Hi-C (14 arms, 88 pairs, $p = 0.16$) against 0.810, and 0.073 in HG002 Pore-C (10 arms with contacts, 43 pairs, $p = 0.33$) against 0.458 with all bins of the 16 HG002 arms. CiFi keeps contacts on 4 arms, too few for a test.
-The simulation code is in the repository: \texttt{scripts/hic/sim\_hic\_null.py} (Hi-C), \texttt{scripts/hic/sim\_porec\_null.py} (Pore-C and CiFi), \texttt{scripts/hic/sim\_hic\_rates.py} (placement rates by mapping quality) and \texttt{scripts/hic/simrerun/run\_simchain.sh}, which runs the whole chain.
+The largest share of true contacts in Results comes from distances and not from this model.
+The two pieces of a false contact belong to one chromosome and mostly lie close to each other on it, whereas the two pieces of a true contact come from independent places.
+We took the contacts that one chromosome end explains with at most two extra edits, placed both pieces on that end and measured the smallest distance between their equally good places.
+We left out the contacts in which a piece has more than 60 edits in its own end (40,516 in Pore-C, 150 in CiFi, 51 in HG002 Hi-C and none in CHM13 Hi-C).
+We counted all contacts with the pieces more than 50 kb apart as true, although some of them are pieces of one chromosome, and added the true contacts whose pieces lie closer.
+For this we divided the share of contacts beyond 50 kb by the same share for pieces of up to five other reads with the same ends, and divided the result by its value in simulated maps of only true contacts (0.73 in HG002 Hi-C, 0.97 in CHM13 Hi-C, 0.89 in Pore-C and 0.95 in CiFi).
+The contacts that no single chromosome end explains all count as true.
+With every contact counted once, the largest share is 27.0\% in HG002 Hi-C (95\% interval 22.8 to 31.2), 38.3\% in CHM13 Hi-C (31.5 to 45.0), 37.2\% in Pore-C (32.6 to 41.9) and 42.1\% in CiFi (36.6 to 47.5, jackknife over the arms).
+With a limit of 10 kb in place of 50 kb it is 38.6\%, 44.0\%, 42.2\% and 50.4\%, and when every read counts once it is 29.1\% in Pore-C and 37.5\% in CiFi (50 kb).
+This calculation assumes that the two pieces of a true contact lie at independent places of the two ends.
+We tested this on the contacts that no single chromosome explains between the most similar quarter of the pairs of arms, with each piece also placed on the end of the other one.
+The share beyond 50 kb is 0.94 to 0.97 times that of pieces of other reads between the same two ends (all four 95\% intervals include 1), and 1.38 to 1.82 times that of pieces of different reads in the contacts that this end explains, so these true contacts are spread more widely than the calculation assumes.
+If this also holds for the true contacts that the rule does not recognize, the largest share is too high and not too low.
 
-\subsection*{Depth calibration and subtraction of expected errors}
+\subsection*{Contacts next to the pseudo-homolog regions}
 
-For each end we computed a scale factor, the ratio of real to simulated raw cis contacts inside its PHR window at 5\,kb.
-For a pair of ends, the expected false contacts are the simulated contacts multiplied by a scale factor, and we took the smaller and the larger of the two ends' factors as lower and upper bounds.
-The share of the contacts between PHRs that placement errors explain is the sum of the lower or upper bounds over all pairs of ends on different chromosomes divided by the sum of the observed raw contacts between their PHR windows (\texttt{scripts/hic/calibrate\_artefact.py}).
-We subtracted the upper bound from each raw matrix pixel by pixel at the resolution of each statistic (50 and 20\,kb), set negative pixels to zero, balanced the matrix as for the original one and recomputed the arm-level Mantel test.
-As controls, the subtraction applied to a simulated matrix in place of a real one left no contact between ends, and without subtraction the procedure reproduced the original tables exactly.
+In six genomes with Hi-C reads (CHM13, HG002, HG00658, NA19036, HG02148 and HG02559) we took the sequence from the inner edge of every PHR of the genome to 1 Mb from it, mapped the reads to the assembly of the same genome as above, and took the read pairs with their two mates in these windows on two chromosomes (976,345).
+We searched both mates in the whole genome as in the previous sections and kept the contacts in which each mate has at least three more edits on every other chromosome than at its own place (448,479), with the limits on own edits, overlapping mates and copies given above.
+Such a contact cannot come from a misplaced read, so we used no simulated contacts here.
+Arms differ in how much of these windows occurs once in the genome, and the effect of each arm absorbs this difference.
+The expected number for a pair of arms is its density (arm effects, covariates and similarity class as above).
+For the four added genomes we computed the eigenvector with the functions of hicPCA one chromosome at a time, which gives the values of hicPCA on all 46 chromosomes of HG002.
+In these genomes eight PHRs lie on contigs shorter than 10 Mb, too short for a compartment, and an arm without a value took the median of the other genomes.
+We fitted the six genomes together, separately for contacts with both mates up to 100 kb, 100 to 600 kb and 600 to 1,000 kb from the PHR.
+On maps that we drew for 100 to 600 kb with a ratio of 1 and 1.5 and the numbers of contacts of the real maps (96 draws each), the interval lies above 1 in 0\% and 100\% of the draws, and in 7\% and 95\% with an own effect of similarity at every arm (standard deviation 0.3 of the log ratio).
 
-\subsection*{Hi-C with MAPQ $\geq2$ reads}
+\subsection*{Read-level simulation}
 
-From the HiC-Pro valid pairs we kept the pairs with MAPQ $\geq1$ or $\geq2$ on both reads and built the matrices as above.
-In our simulation of misplaced reads, 0.08\% to 1.8\% of the reads kept at MAPQ $\geq2$ lie in the PHR of another arm, against 15.6\% to 22.2\% without the filter.
-Because the default \texttt{cooler balance} filter masks low-coverage bins, which in CHM13 at MAPQ $\geq2$ removed the bins of 19 of 38 PHR windows, we balanced the CHM13 matrices with \texttt{--mad-max 0}, which kept all 38.
+We simulated reads from the assembly of the genome of each map, for every chromosome end (its PHR and the 100 kb next to it).
+In Hi-C pairs the two mates lie at the distances of the real pairs around the chromosome ends.
+Pore-C and CiFi reads hold two monomers plus a Poisson number with mean 2 (at most 20), restriction fragments of the enzyme at distances that give the distances of the real contacts.
+Each simulated read took the length, the base qualities and the mismatches (Hi-C) or the substitution, insertion and deletion rates (Pore-C, CiFi) of a random real read, and we drew the restriction fragments so that the monomers have the lengths of the real ones.
+A Hi-C read also took the soft-clipped lengths of its real read, filled with random bases at the 5$'$ end and with the sequence at the place of the other mate at the 3$'$ end.
+A monomer took the soft-clipped fractions of a random real monomer, filled with random bases.
+We sampled the real reads at regular intervals along the input files, because the first reads of a file carry more errors than the rest.
+We mapped them with the programs and options of the real reads.
+
+To see which correlation misplaced reads alone create, we simulated reads without any contact between chromosomes, with the depth of the real map at every end, kept the pairs with a mapping quality of at least 1, 2, 5, 10, 20 and 30 on both sides, put them in the place of the contacts of the chromosome ends in the real matrix of the same threshold, and computed the arm-level Mantel $\rho$ as for the real matrix, three times with independent reads (Extended Data Fig.~\ref{fig:ed3}).
+With the real contacts in their own place the procedure returns the value of the real matrix.
+In the simulated Hi-C reads 41.4\% of the reads of HG002 PHRs and 32.0 to 32.2\% of those of CHM13 PHRs are placed on another chromosome, and the rate between two PHRs (the share of the reads of one that is placed on the other, mean of the two directions) follows their Jaccard similarity (Spearman $\rho$ 0.81 and 0.82 in two simulations of HG002 and 0.83 and 0.84 in two of CHM13).
+For the expected number of contacts (Density of contacts between similar arms, above) we simulated true contacts, one piece in each of two PHRs.
+We also restricted the correlation to uniquely mappable sequence, the 50-kb bins with at least 20 simulated reads, of which at least 95\% return to their own chromosome, and with at most 5\% of the placed reads from another chromosome.
+These bins hold 4.5\% of the PHR sequence of HG002 and 13.9\% of that of CHM13.
+Over the pairs of arms on different chromosomes, with all Hi-C reads, $\rho$ is 0.29 in HG002 and 0.08 in CHM13, and two simulations without any contact between chromosomes, with the balancing weights of the real map, give 0.21 and 0.27 in HG002 and 0.33 and 0.38 in CHM13, so this restriction does not separate proximity from misplaced reads.
+Pore-C and CiFi have 36 and 5 contacts between these bins, too few for a test.
+
+The code is in \texttt{scripts/hic}: \texttt{sim\_hic\_null.py} (Hi-C), \texttt{sim\_porec\_null.py} (Pore-C and CiFi), \texttt{sim\_hic\_placement.py} and \texttt{misplaced\_reads\_similarity.py} (places of the simulated reads), \texttt{unique\_bins\_contacts.py} and \texttt{unique\_bins\_free.py} (uniquely mappable bins), \texttt{hic\_contact\_reads.py} and \texttt{contact\_reads.py} (reads between PHRs), \texttt{contact\_read\_check.py}, \texttt{contact\_genome\_check.py}, \texttt{genome\_edits.cpp}, \texttt{genome\_seeds.cpp} and \texttt{genome\_fast.sh} (search of the reads), \texttt{contact\_copies.py} and \texttt{contact\_copies\_whole\_reads.py} (copies), \texttt{contact\_direction.py} (directions), \texttt{arm\_covariates.py}, \texttt{genome\_domains.py}, \texttt{compartments\_by\_chromosome.py} and \texttt{fill\_compartments.py} (covariates), \texttt{contact\_certain\_ratio.py} (densities), \texttt{contact\_permutation\_check.py} (permutations against intervals), \texttt{contact\_replaced\_distance.py}, \texttt{contact\_true\_ceiling.py} and \texttt{contact\_true\_places.py} (largest share of true contacts), \texttt{contact\_model\_blind.py} (limit of the model), \texttt{contact\_control\_loci.py}, \texttt{contact\_monomers.py} and \texttt{contact\_certain\_loci.py} (matched duplications), \texttt{neighbour\_contacts.py} (next to the PHRs) and \texttt{mapq\_sweep/twin\_mapq.sbatch} with \texttt{splice\_twin.py} (Extended Data Fig.~\ref{fig:ed3}).
 
 \subsection*{Population differentiation}
 
@@ -1225,41 +1181,17 @@ counted alleles per haplotype per superpopulation, and computed Hudson $F_{ST}$ 
 averages \cite{subtel_popgen_bhatia2013}, with a delete-one-block jackknife over 582 blocks of
 5 Mb for the 95\% interval (\texttt{scripts/popgen/genomewide\_fst\_hprcv2.py}).
 
-\subsection*{Mouse pipeline}
+\subsection*{Mouse}
 
-We repeated the entire pipeline on a non-human mammal, using the B6 and CAST T2T
-assemblies \cite{Francis2025}. We extracted telomere-anchored flanks and called PHRs de novo over 1 Mb flanks. The stage-resolved
-meiotic Hi-C is from inbred C57BL/6 (B6) spermatocytes \cite{Zuo2021}. Because
-these mice are inbred and homozygous, the reads are single-haplotype and are not
-phased into parental haplotypes, and we mapped them to the combined B6+CAST T2T
-reference, keeping multi-mapping reads exactly as in the human pipeline. For each meiotic
-prophase stage we computed the Spearman correlation between length-normalized contact and
-PHR Jaccard similarity over the 1{,}135 inter-chromosomal PHR pairs (1 Mb flanks, 20 kb
-windows). Mouse chromosomes are telocentric, so their p-arm flanks are the centromere-side ends: the PHRs
-lie on the centromere-side ends of all 19 autosomes and chrX and on the q-arm ends of chr8, chr9,
-chr10, chr11, chr17, chr19 and chrX. The pairs share chromosome ends, so we kept pair resolution and handled the
-dependence in the inference. The correlation is the slope of an ordinary least-squares
-regression of rank-standardized contact on rank-standardized similarity, and its variance is the
-two-way cluster-robust estimate \cite{Cameron2011multiway} over the two arms of each pair,
-with the arm pair as the intersection term (27 arms, 344 arm pairs). The null is a
-permutation that shuffles the similarity of each PHR pair only among PHR pairs of the same
-arm pair (10,000 permutations), so arm identity, distance to the telomere, the number of
-pairs per arm pair and every contact value stay fixed. We also resampled the 27 chromosome ends
-(10,000 bootstrap replicates), which gives 95\% intervals of 0.25--0.58, 0.44--0.75, 0.41--0.70 and
-0.09--0.37 for $\rho = 0.42$, 0.61, 0.58 and 0.25 from leptotene to diplotene (two-way cluster-robust
-intervals 0.37--0.47, 0.57--0.66, 0.53--0.62 and 0.19--0.30), with permutation $p \leq 10^{-4}$ at the
-first three stages and $p = 1.5\times10^{-3}$ at diplotene. We also averaged contact over the PHR
-pairs of each arm pair and computed an arm-level Mantel test (344 arm pairs, 10,000
-row-and-column permutations, $\rho = 0.40$, 0.58, 0.63 and 0.33 from leptotene to diplotene,
-all $p \leq 10^{-4}$), which the satellite tests below repeat.
-To test the satellite confound we annotated the 78 mouse flanks with RepeatMasker 4.2.4 and the
-Dfam 4.0 library (\texttt{-species "Mus musculus"}) and took every Satellite-class interval as
-satellite. We masked these intervals with N and repeated the PHR call, graph and arm distance
-matrix on the masked flanks, and we recomputed the contact tables after dropping every contact
-bin at least 25\%, 50\% or 90\% satellite, on the original and on the masked PHRs. Before the
-masked runs we reproduced the published distance matrix and all eight contact tables exactly
-and the published arm-level Mantel values to the fourth decimal
-(\texttt{scripts/mouse/satmask/}).
+We called PHRs on the terminal 1 Mb of the chromosomes of a haploid mouse reference, chromosomes 1 to 19 of the C57BL/6J (B6) T2T assembly \cite{Francis2025} and X and Y of the mhaESC v1.1 and mT2T-Y v1.0 T2T assemblies \cite{mouse_mhaesc_liu2024,mouse_t2ty_li2026}, with the window, identity and length parameters of the human call, but one alignment from each of two chromosomes instead of five (27 ends with a PHR).
+RepeatMasker 4.2.4 with Dfam 4.0 finds satellite in 94.4\% of the PHR sequence of the p arms (16.53 Mb), the centromere side of these telocentric chromosomes, and in 1.6\% of that of the q arms.
+We mapped the Hi-C reads of B6 spermatocytes at leptotene, zygotene, pachytene and diplotene (two replicates each) \cite{Zuo2021} to this reference with the options of the human Hi-C maps.
+We called a mate satellite when at least 15\% of its 11-mers occur on one strand of a tandem repeat of the 120-bp unit of the mouse minor satellite, and more than five times as many as on the other strand.
+The unit is \texttt{GGAAAATGAT AAAAACCACA CTGTAGAACA TATTAGATGA GTGAGTTACA CTGAAAAACA CATTCGTTGG AAACGGGATT TGTAGAACAG TGTATATCAA TGAGTTACAA TGAGAAACAT}.
+Of 6,272,911 read pairs between PHRs of two chromosomes, 5,045,957 have both mates on minor satellite, and 5,428 of these have their mates on the same strand of the unit, where ligations give half.
+The enzyme of this experiment cuts at GATC, and the 120-bp unit has no GATC.
+A read pair can be a ligation when the distances from the two mates, in reading direction, to the next GATC add up to 1 kb or less, and when its mates are not both on minor satellite.
+Of the 2,712 contacts that no single chromosome explains (three or more extra edits, copies and overlapping mates not removed), 67 can be ligations, and 35 of them have the same direction relative to the telomeres.
 
 \subsection*{Pedigree direct-alignment windows}
 
@@ -1377,20 +1309,20 @@ Merqury counts, is listed in \texttt{submission/supporting\_material/Fig5\_pedig
 HPRCv2 sequencing data and assemblies can be downloaded from
 \url{https://github.com/human-pangenomics/hprc_intermediate_assembly/tree/main/data_tables}.
 No new human genomic data were generated in this study. The tables underlying the figures, namely the
-per-flank PHR calls, the arm-level similarity matrix, the community assignments and the per-pair
-similarity and contact values, are in the \texttt{data} directory of the code repository below.
+per-flank PHR calls, the arm-level similarity matrix, the community assignments and the values of Fig.~\ref{fig:fig3} and
+Extended Data Fig.~\ref{fig:ed3}, are in the \texttt{data} directory of the code repository below.
 
 The chromosome-contact and annotation datasets we reanalysed are public. HG002 Hi-C is from the HPRC
 release listed in the HPRC data table \texttt{data\_hic\_pre\_release.index.csv}. Of its 18 FASTQ files (under
 \url{s3://human-pangenomics/working/HPRC_PLUS/HG002/raw_data/hic/}) we used 8, the two lanes of \texttt{HiC\_1\_NovaSeq\_1} and \texttt{HiC\_1\_NovaSeq\_2} (658,550,965 read pairs). CHM13 Hi-C is the T2T Arima
-release (\url{s3://human-pangenomics/T2T/CHM13/arima/}) \cite{Nurk2022}, and the CHM13v2.0
+release (\url{s3://human-pangenomics/T2T/CHM13/arima/}) \cite{Nurk2022}, Hi-C of HG00658, NA19036, HG02148 and HG02559 (659,909,551, 554,891,199, 748,210,314 and 578,553,620 read pairs) is all the Hi-C of these genomes in the same HPRC data table, and the CHM13v2.0
 RefSeq/Liftoff v5.2 annotation is in the HPRC data tables and S3 bucket
 (\url{https://github.com/human-pangenomics/hprc_intermediate_assembly}). HG002 Pore-C is the University of California Santa Cruz (UCSC)/GIAB
 R10.4.1 nanopore Pore-C release
 (\url{s3://human-pangenomics/submissions/5b73fa0e-658a-4248-b2b8-cd16155bc157--UCSC_GIAB_R1041_nanopore/HG002_R1041_PoreC/Dorado_v4}). HG002 CiFi is European Nucleotide Archive (ENA) run ERR14656265 in BioProject PRJEB83708 \cite{hic3d_cifi2025}. Mouse
 meiotic Hi-C is Gene Expression Omnibus (GEO) GSE155638 (runs SRR12376885--SRR12376892) \cite{Zuo2021}.
-The B6 and CAST T2T assemblies are in ENA BioProject PRJEB47108 (GCA\_964188535
-and GCA\_964188545) \cite{Francis2025}, and the WashU three-generation T2T
+The B6 T2T assembly is in ENA BioProject PRJEB47108 (GCA\_964188535) \cite{Francis2025}, the mouse X and Y are in the releases of 18 October 2024 (mhaESC v1.1) and 17 June 2025 (mT2T-Y v1.0) of
+\url{https://github.com/yulab-ql/mhaESC_genome} \cite{mouse_mhaesc_liu2024,mouse_t2ty_li2026}, and the WashU three-generation T2T
 pedigree assemblies are at \url{https://github.com/biomonika/washu-pedigree}
 \cite{Cechova2025}. The changes we made to
 them are in one VCF file per haplotype on the released coordinates, in \texttt{data/pedigree\_v1.3.2} of the code repository (release v1.3.2, 63,394
@@ -1464,24 +1396,13 @@ Analysis code, manuscript source, figure-generation scripts and figure input fil
 \clearpage
 \begin{figure}[htb!]
   \centering
-  % Drawn at print size (scale 1) with st_logscatter() of fig_style.R, as Fig. 3a: 111 pt squares,
-  % panels 151.4 x 136.6 pt, a and b on top, c below a. Letters in pt from the bottom-left.
-  \begin{overpic}[scale=1,abs,unit=1pt]{fig/ExtendedDataFigures/ED_Fig3_human_contacts.pdf}%
-    \put(-6,264.5){\textbf{\large\sffamily a}}\put(149,264.5){\textbf{\large\sffamily b}}\put(-6,127.8){\textbf{\large\sffamily c}}\end{overpic}
-  \caption{\textbf{The sequence-to-3D relationship replicates across genomes and
-    contact assays.} Three companions to Fig.~\ref{fig:fig3}a, each panel a
-    different genome and contact assay (two genomes across three assays), with
-    axes as in Fig.~\ref{fig:fig3}a.
-    Contact rises with similarity in every panel, reported as pointwise
-    Spearman effect sizes:
-    \textbf{a}, CHM13 Hi-C (a second genome, $\rho = 0.738$, $n = 688$). \textbf{b}, HG002 Hi-C (same
-    genome as Fig.~\ref{fig:fig3}a, different assay, $\rho = 0.618$,
-    $n = 2{,}830$). \textbf{c}, HG002 CiFi (chromosome conformation capture sequenced with PacBio high-fidelity reads, $\rho = 0.198$, $n = 2{,}757$, CiFi is the
-    sparsest assay, $\sim$90\% of pairs zero-contact, consistent with the weakest
-    effect size, 264 of the 2,757 pairs have non-zero contact).
-    Pairs are formed as in Fig.~\ref{fig:fig3}a within one genome, all pairs of its PHR
-    sequences on different chromosomes. CiFi lacks one PHR sequence of chr13p, and CHM13
-    has 38 PHR sequences.}
+  % Drawn at print size (scale 1) with fig_style.R: 111 pt squares, two rows of two. Letters in pt from the bottom-left.
+  \begin{overpic}[scale=1,abs,unit=1pt]{fig/ExtendedDataFigures/ED_Fig3_mapping_quality.pdf}%
+    \put(-6,264.5){\textbf{\large\sffamily a}}\put(149,264.5){\textbf{\large\sffamily b}}\put(-6,127.8){\textbf{\large\sffamily c}}\put(149,127.8){\textbf{\large\sffamily d}}\end{overpic}
+  \caption{\textbf{Correlation between similarity and contact in the real maps and with misplaced reads alone.}
+    Mantel $\rho$ over the pairs of arms (820 in HG002, 703 in CHM13) between PHR similarity and contact at 50 kb, shown without a test, in the real map (filled circles) and in three maps in which we replaced the contacts among chromosome ends by reads simulated without any contact between chromosomes (open circles), when we keep the contacts with at least the given mapping quality on both sides:
+    \textbf{a}, CHM13 Hi-C. \textbf{b}, HG002 Hi-C. \textbf{c}, HG002 Pore-C. \textbf{d}, HG002 CiFi.
+    Missing circles, no balanced contact between two ends at that threshold (in HG002 Hi-C only 7 of 77 ends keep a balancing weight at 20 and one at 30).}
   \label{fig:ed3}
 \end{figure}
 

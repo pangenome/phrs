@@ -1,0 +1,64 @@
+map	arms	similarity	contacts_kind	contacts	same_direction_pct	reads	mean_over_reads_pct	standard_error
+porec	all arms	any	certain	24805	48.67	4817	50.29	0.68
+porec	all arms	any	certain, 9 extra edits	14972	49.00	2994	50.20	0.86
+porec	all arms	any	one chromosome explains it	1093804	83.10	142565	84.16	0.09
+porec	all arms	any	own edits > 10	23041	54.61	9314	56.90	0.48
+porec	all arms	group: Xp-Yp and Xq-Yq	certain	9	88.89	7	85.71	13.23
+porec	all arms	group: Xp-Yp and Xq-Yq	one chromosome explains it	90304	83.80	14105	83.47	0.27
+porec	all arms	group: Xp-Yp and Xq-Yq	own edits > 10	582	76.12	380	73.39	2.20
+porec	all arms	group: one arm left out or one X or Y arm, lower	certain	10273	49.05	2282	49.95	0.99
+porec	all arms	group: one arm left out or one X or Y arm, lower	certain, 9 extra edits	7568	50.37	1734	50.17	1.13
+porec	all arms	group: one arm left out or one X or Y arm, lower	one chromosome explains it	3841	61.26	1061	56.60	1.45
+porec	all arms	group: one arm left out or one X or Y arm, lower	own edits > 10	6034	49.92	2503	52.09	0.94
+porec	all arms	group: one arm left out or one X or Y arm, most similar quarter	certain	29	62.07	17	70.00	10.32
+porec	all arms	group: one arm left out or one X or Y arm, most similar quarter	certain, 9 extra edits	3	100.00	3	100.00	0.00
+porec	all arms	group: one arm left out or one X or Y arm, most similar quarter	one chromosome explains it	21919	83.87	3386	84.95	0.53
+porec	all arms	group: one arm left out or one X or Y arm, most similar quarter	own edits > 10	126	60.32	81	59.05	5.25
+porec	all arms	group: one arm left out or one X or Y arm, third quarter	certain	865	49.36	172	48.55	3.61
+porec	all arms	group: one arm left out or one X or Y arm, third quarter	certain, 9 extra edits	667	50.67	133	49.45	4.10
+porec	all arms	group: one arm left out or one X or Y arm, third quarter	one chromosome explains it	11182	83.12	2072	82.88	0.74
+porec	all arms	group: one arm left out or one X or Y arm, third quarter	own edits > 10	592	56.59	274	53.88	2.86
+porec	all arms	group: other arms, lower	certain	2286	50.48	511	48.67	2.10
+porec	all arms	group: other arms, lower	certain, 9 extra edits	1497	51.30	334	48.70	2.61
+porec	all arms	group: other arms, lower	one chromosome explains it	2047	59.50	583	57.60	1.95
+porec	all arms	group: other arms, lower	own edits > 10	1592	51.76	661	49.31	1.86
+porec	all arms	group: other arms, most similar quarter	certain	6775	49.11	1459	49.99	1.22
+porec	all arms	group: other arms, most similar quarter	certain, 9 extra edits	3084	46.66	628	48.64	1.88
+porec	all arms	group: other arms, most similar quarter	one chromosome explains it	582985	83.61	79959	85.57	0.11
+porec	all arms	group: other arms, most similar quarter	own edits > 10	8405	55.84	3610	58.81	0.77
+porec	all arms	group: other arms, third quarter	certain	4045	44.82	715	47.39	1.80
+porec	all arms	group: other arms, third quarter	certain, 9 extra edits	2111	45.10	392	49.51	2.45
+porec	all arms	group: other arms, third quarter	one chromosome explains it	36457	83.32	7570	82.79	0.40
+porec	all arms	group: other arms, third quarter	own edits > 10	2716	51.07	1029	52.47	1.48
+porec	all arms	group: two arms left out	certain	523	54.68	139	52.21	4.01
+porec	all arms	group: two arms left out	certain, 9 extra edits	42	59.52	24	48.33	9.99
+porec	all arms	group: two arms left out	one chromosome explains it	345069	82.38	41872	82.12	0.16
+porec	all arms	group: two arms left out	own edits > 10	2994	60.52	1417	60.46	1.22
+porec	all arms	lower	certain	12559	49.31	2758	49.83	0.90
+porec	all arms	lower	certain, 9 extra edits	9065	50.52	2041	49.99	1.05
+porec	all arms	lower	one chromosome explains it	5888	60.65	1607	56.62	1.18
+porec	all arms	lower	own edits > 10	7626	50.30	3123	51.51	0.85
+porec	all arms	most similar quarter	certain	7336	49.60	1621	50.57	1.16
+porec	all arms	most similar quarter	certain, 9 extra edits	3129	46.88	655	48.86	1.85
+porec	all arms	most similar quarter	one chromosome explains it	1040277	83.22	137791	84.33	0.09
+porec	all arms	most similar quarter	own edits > 10	12107	58.02	5477	60.21	0.62
+porec	all arms	third quarter	certain	4910	45.62	886	47.67	1.61
+porec	all arms	third quarter	certain, 9 extra edits	2778	46.44	525	49.49	2.10
+porec	all arms	third quarter	one chromosome explains it	47639	83.28	9541	82.78	0.35
+porec	all arms	third quarter	own edits > 10	3308	52.06	1299	52.78	1.32
+porec	without the arms left out	any	certain	17978	49.93	3029	49.79	0.85
+porec	without the arms left out	any	certain, 9 extra edits	10724	50.45	1796	49.33	1.11
+porec	without the arms left out	any	one chromosome explains it	719002	83.52	97867	85.16	0.10
+porec	without the arms left out	any	own edits > 10	15846	54.66	6108	57.35	0.59
+porec	without the arms left out	lower	certain	6328	54.01	1111	48.55	1.41
+porec	without the arms left out	lower	certain, 9 extra edits	4872	55.15	863	48.35	1.60
+porec	without the arms left out	lower	one chromosome explains it	3052	59.86	893	59.94	1.56
+porec	without the arms left out	lower	own edits > 10	3629	51.12	1393	50.77	1.27
+porec	without the arms left out	most similar quarter	certain	6784	49.16	1466	50.16	1.22
+porec	without the arms left out	most similar quarter	certain, 9 extra edits	3084	46.66	628	48.64	1.88
+porec	without the arms left out	most similar quarter	one chromosome explains it	673289	83.63	93942	85.25	0.10
+porec	without the arms left out	most similar quarter	own edits > 10	8987	57.15	3990	60.19	0.73
+porec	without the arms left out	third quarter	certain	4866	45.68	864	47.69	1.63
+porec	without the arms left out	third quarter	certain, 9 extra edits	2768	46.39	517	49.29	2.12
+porec	without the arms left out	third quarter	one chromosome explains it	42661	83.40	8556	82.73	0.37
+porec	without the arms left out	third quarter	own edits > 10	3230	51.70	1251	52.61	1.34

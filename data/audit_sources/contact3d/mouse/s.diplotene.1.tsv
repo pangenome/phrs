@@ -1,0 +1,6 @@
+map	contacts_kind	contacts	both_on_the_satellite	same_strand_of_the_satellite	within_1_kb_of_cut_sites	within_1_kb,_not_both_on_the_satellite	same_direction,_within_1_kb,_not_both_on_the_satellite
+diplotene_rep1	all	656502	514183	375	34795	24559	2568
+diplotene_rep1	one chromosome explains it	656400	514103	375	34778	24546	2561
+diplotene_rep1	certain	88	72	0	16	13	7
+diplotene_rep1	own edits > 10	14	8	0	1	0	0
+diplotene_rep1	certain, 9 extra edits	3	1	0	2	2	1

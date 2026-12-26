@@ -256,43 +256,45 @@ sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_fina
 - Output: `$P/matched_sd/ontology_final/out.2997034/`, compact copies in `paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/`.
 - Enrichment with each gene family counted once (none of the 189 terms): `scripts/ci/m9_family_collapsed.sbatch` (runs `m9_family_collapsed.py`, log `scripts/ci/m9_family_collapsed.log`).
 
-### 11. Hi-C, Pore-C and CiFi contact tests and the read-placement simulation
+### 11. Contacts between chromosome ends in Hi-C, Pore-C and CiFi
 
-- What it does: correlates sequence similarity with contact frequency at the arm and sequence level, compares contacts within and between communities, repeats the test on the 100 kb flanks and on matched duplications, and simulates read placement to subtract expected mapping errors.
-- Scripts: `scripts/community_rerun/graph_contact_stats.sbatch` and `scripts/community_rerun/graph_flank_stats.sbatch` (they run `scripts/hic/contact_stats.sbatch`, `scripts/community/analyze_hic_communities.py` and `scripts/community/sequence_hic_correlation.py`), `scripts/community_rerun/freq754/bw_run.sh` with `scripts/community_rerun/freq754/bw_from_matrices.py`, `scripts/hic/armcov_partial.sbatch`, `scripts/hic/unique_bins.sbatch`, `scripts/hic/matched_sd_select.py`, `scripts/hic/extract_loci_fasta.sbatch`, `scripts/hic/pansn_rename.sbatch`, `scripts/community/pggb_similarity.anynode.sbatch`, `scripts/hic/sd_contact_matched_only.sbatch`, `scripts/hic/simrerun/run_simchain.sh` (runs `scripts/hic/sim_hic_null.py`, `scripts/hic/sim_porec_null.py`, `scripts/hic/sim_hic_rates.py`), `scripts/hic/human_pair_dependency_test.py`.
-- Commands (jobs 2953894, 2953895, 2955262, 2973461 to 2973464, the simulation chain on octopus01):
+- What it does: simulates reads without any contact between chromosomes to see which correlation misplaced reads alone create, finds the contacts that no single chromosome explains, tests on the real reads whether these are ligations, and compares their density between similar and less similar arms, inside the PHRs, next to them and in matched duplications.
+- Every program prints its arguments with `head -20 FILE`. Programs in `scripts/hic/`, in the order of the runs:
+
+| step | programs | output (in `$P/simhic_final33/` unless a path is given) |
+|---|---|---|
+| Contact maps | `simrerun/run_simchain.sh` (HiC-Pro 3.0.0, pairtools and cooler as for the real maps), `contact_stats.sbatch` | `$P/HiC/`, `$P/pggb_final33/cascade/` |
+| Simulated reads without contacts between chromosomes | `sim_hic_null.sbatch` (`sim_hic_null.py`), `sim_porec_null.sbatch` (`sim_porec_null.py`), `sim_hic_placement.py`, `misplaced_reads_similarity.py` | `realdist/{HG002,CHM13}_{1,2}/`, `data/audit_sources/contact3d/misall/`, `logs/mis.log` |
+| Correlation by mapping quality (ED3) | `mapq_sweep/twin_mapq.sbatch` (`mapq_sweep/thin_mcool.py`, `splice_twin.py`, `rebalance_stats.sbatch`) | `realdist/twin_mapq/`, `data/audit_sources/contact3d/mapq.txt` |
+| Uniquely mappable bins | `unique_bins.sbatch` (`unique_bins_contacts.py`), `unique_bins_free.py` | `uniqbins5/`, `data/audit_sources/contact3d/logs/ubin.log` |
+| Reads between PHRs, real and simulated true contacts | `hic_contact_reads.sbatch`, `contact_reads.sbatch`, `contact_reads_sim.sbatch` | `realdist/contact_reads/` |
+| Search of both pieces on the chromosome ends and in the whole genome | `contact_read_check.sbatch`, `submit_genome_split.sh` (`contact_genome_split.sbatch`, `contact_genome_check.py`, `genome_edits.cpp`) | `realdist/genome_split/` |
+| Direction of the two pieces (Fig. 3a) | `contact_direction.py classes` | `data/audit_sources/contact3d/direction/` |
+| Copies of a molecule | `contact_copies.py`, check with whole reads `contact_copies_whole_reads.py` | `data/audit_sources/contact3d/logs/porec_copies.log` |
+| Compartment, Alu and L1 of the arms | `armcov_partial.sbatch` (`arm_covariates.py`), for the four added genomes `genome_compartments.sbatch` (`genome_domains.py`, `compartments_by_chromosome.py`) and `fill_compartments.py` | `armcov5/` |
+| Density by similarity (Fig. 3b) | `contact_certain_ratio.py table`, then `ratio`, `leave`, `known`, and `contact_permutation_check.py` | `data/audit_sources/contact3d/ratio/`, `logs/` |
+| Largest share of true contacts, its assumption and the blind spot of the model | `contact_true_ceiling.sbatch` (`contact_replaced_distance.py`, `contact_true_places.py`, `contact_true_ceiling.py`, `contact_model_blind.py`) | `data/audit_sources/contact3d/ceiling/` |
+| Next to the PHRs (Fig. 3c) | `neighbour_contacts.py windows`, `hic_contact_reads.sbatch` with `DOMAINS` and `OTHER_CHROMOSOMES=1`, `neighbour_contacts.sbatch` with `genome_fast.sh` (`genome_seeds.cpp`), `neighbour_contacts.py arms`, `contact_certain_ratio.py ratio` | `realdist/neighbours/`, `data/audit_sources/contact3d/nb/` |
+| Matched duplications | `matched_sd_select.py`, `contact_control_loci.py`, `contact_control_split.sbatch`, `contact_monomers.sbatch`, `contact_certain_loci.py` | `$P/matched_sd/final33/`, `data/audit_sources/contact3d/loci/` |
+
+- Commands of the last step of Fig. 3b (tables of the four maps in `T`, then the ratio for all ends (0), without the acrocentric short arms (1) and also without X and Y (2), with 3 and with 9 extra edits and 9,999 permutations):
 
 ```
-sbatch --parsable -x octopus07 -J graphstats33 -o $P/pggb_final33/logs/graphstats.%j.log $P/pggb_final33/cascade_in/graph_contact_stats.sbatch $P/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz $P/pggb_final33/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.fai $P/pggb_final33/communities/arm.dist_matrix.tsv $P/flank5mb/check/out/w500final33.f773342.calls.tsv $P/pggb_final33/cascade_in $P/pggb_final33/cascade_in/human_HG002_porec_20000bp_seqlevel.tsv $P/pggb_final33/cascade
-sbatch --parsable -x octopus07 --dependency=afterok:2953894 -J flankstats33 -o $P/pggb_final33/logs/flankstats.%j.log $P/pggb_final33/cascade_in/graph_flank_stats.sbatch $P/pggb_final33/pggb/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz $P/pggb_final33/cascade/arm_dist_matrix.tsv $P/flank5mb/check/out/w500final33.f773342.calls.tsv $P/pggb_final33/cascade_in $P/pggb_final33/cascade_flank
-sbatch --parsable -D $P/simhic_final33 --export=ALL,SIMQ=$P/simhic_final33,SIMA=$P/simhic_final33/analysis/community_based,PHR_TSV=$P/flank5mb/check/out/w500final33.f773342.calls.tsv,SIM_TSV=$P/simhic_final33/inputs/hprcv2.1Mb.telo_trimmed.p95.id95.final33.fa.gz.6e0e250.11fba48.645f51d.smooth.final.similarity.tsv.gz,SEQ_COMMS=$P/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv,ARM_DIST=$P/pggb_final33/cascade/arm_dist_matrix.tsv -J armcov5 -o $P/simhic_final33/logs/armcov5.%j.log --dependency=afterok:2955207 $P/simhic_final33/armcov_scripts/armcov_partial.sbatch $P/simhic_final33/armcov_scripts $P/simhic_final33/armcov5
-sbatch --parsable -J fchm13fa -o $P/matched_sd/final33/logs/fa.%j.log extract_loci_fasta.sbatch --fasta $P/HiC/CHM13/CHM13.fa.gz --regions $P/matched_sd/final33/chm13_msd_cen_c0.5.loci.txt --out $P/matched_sd/final33/chm13_msd_cen_c0.5.loci.fa.gz
-sbatch --parsable --dependency=afterok:2973463 --export=ALL,MSD=$P/matched_sd/final33,GENOMES=chm13 -J fsdmatched -o $P/matched_sd/final33/logs/sdmatched.%j.log $P/matched_sd/final33/in/sd_contact_matched_only.sbatch $P/matched_sd/final33/in $P/matched_sd/final33/out
-bash run_simchain.sh fin /home/guarracino/simrerun_src_20261206
+K=data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv
+python3 scripts/hic/contact_certain_ratio.py table maps.tsv T
+for x in 3 9; do for m in 0 1 2; do RESULT=main.tsv python3 scripts/hic/contact_certain_ratio.py ratio T $K $x $m 9999 0; done; done
+python3 scripts/hic/contact_text_values.py data/audit_sources/contact3d 98.7 4.5 13.9
 ```
 
-- Input: the odgi similarity table, `$P/pggb_final33/communities/arm.dist_matrix.tsv`, the HG002 and CHM13 contact maps under `$P/HiC/` (HiC-Pro 3.0.0, pairtools and cooler, built before the revision).
-- Jobs 2953894 and 2953895 ran with the March partition (`SEQ_COMMS=$P/similarity/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv`), which differs from the 754-seed partition in C3 and C8. The community statistics of the paper on the 754-seed partition come from `scripts/community_rerun/freq754/bw_run.sh` (output `$P/pggb_final33/freq754/bw_freq754.tsv`) and from `scripts/hic/bw_mantel_pairsets.py` (B/W and Mantel on pairs of different chromosomes, output `scripts/hic/bw_mantel_pairsets.tsv`). The permutation test of B/W, with the communities shuffled over the arms, is `scripts/hic/bw_community_permutation.py` (output `scripts/hic/bw_community_permutation.tsv`, input the `*_contact_matrix.tsv` of the runs in `$P/pggb_final33/cascade/stats` and `$P/pggb_final33/cascade_flank`).
-- Output: `$P/pggb_final33/cascade/`, `$P/pggb_final33/cascade_flank/`, `$P/pggb_final33/freq754/bw_freq754.tsv`, `$P/simhic_final33/`, `$P/matched_sd/final33/out`, compact copies in `data/final33/`.
+- Input: the HG002 Pore-C and CiFi reads and the Hi-C reads of CHM13, HG002, HG00658, NA19036, HG02148 and HG02559 (Data availability of the paper), their assemblies under `$P/HiC/`, the PHR call and the arm matrix of step 6.
+- Output: `data/audit_sources/contact3d/` holds the final tables, and `scripts/hic/contact_text_values.py` turns them into every number of the text.
 
 ### 12. Mouse meiotic Hi-C
 
-- What it does: repeats the sequence-versus-contact test on mouse spermatocyte Hi-C by stage, with and without satellite masking.
-- Scripts: `scripts/mouse/satmask/gate.sbatch`, `scripts/mouse/satmask/mask.sbatch`, `scripts/mouse/satmask/call.sbatch`, `scripts/mouse/satmask/contact.sbatch`, `scripts/mouse/satmask/mantel_satmask.py`, `scripts/hic/mouse_stage_profile_disambiguation.py`, and the plotting scripts in `scripts/mouse/`.
-- Commands (jobs 2981709, 2981711, 2982180, 2982181 and 2982183 shown, the others differ only in `MINSAT`):
-
-```
-sbatch --parsable --export=ALL,REPO=$P/mouse_T2T/satmask/published $P/mouse_T2T/satmask/bin/gate.sbatch
-sbatch --parsable $P/mouse_T2T/satmask/bin/mask.sbatch
-sbatch --parsable $P/mouse_T2T/satmask/bin/call.sbatch $P/mouse_T2T/subtelo_1Mb/mouse_subtelo_1Mb_trimmed.fa.gz $P/mouse_T2T/satmask/control_v4 $P/mouse_T2T/satmask/bin/find-multichr-regions-incremental.py
-sbatch --parsable --dependency=afterok:2982180 $P/mouse_T2T/satmask/bin/call.sbatch $P/mouse_T2T/satmask/mask/mouse_subtelo_1Mb_trimmed.satmasked.fa.gz $P/mouse_T2T/satmask/masked_v3 $P/mouse_T2T/satmask/bin/find-multichr-regions-incremental.py
-sbatch --parsable --export=ALL,MINSAT=0.5 --dependency=afterok:2982181 $P/mouse_T2T/satmask/bin/contact.sbatch $P/mouse_T2T/satmask/mask/sat.chrom.bed $P/mouse_T2T/satmask/masked_v3/mouse.telo_trimmed.p95.id95.fa.gz.fai $P/mouse_T2T/satmask/masked_v3/similarity.tsv.gz $P/mouse_T2T/satmask/contact_sat050_maskedphr_v3
-```
-
-- Input: `$P/mouse_T2T/subtelo_1Mb/`, the mouse pggb similarity table, the stage-resolved Hi-C maps.
-- Output: `$P/mouse_T2T/satmask/`, `scripts/mouse/satmask/mantel_all_summary.tsv`.
-- Contact ranks of the three arm pairs that still share sequence after masking: `scripts/mouse/satmask/sharing_pair_ranks.py` (output `scripts/mouse/satmask/sharing_pair_ranks.tsv`).
-- We dumped both mates of the Hi-C run SRR12376887 again from the validated SRA file (the contact maps above come from the first download, 2026-03-21), because the `_2` file on moosefs is damaged: `scripts/mouse/redump_SRR12376887_pairs.sbatch` (job 2994613, new directory `/moosefs/guarracino/HPRCv2/data/mouse_T2T/hic/sra_redump_2026-12-18/`).
+- What it does: calls PHRs on a haploid mouse reference (B6 chromosomes 1 to 19, X and Y from two other assemblies), maps the spermatocyte Hi-C of four meiotic stages to it and tests whether the read pairs between PHRs are ligations.
+- Scripts in `scripts/mouse/b6remap/`: `build_b6xym_index.sbatch`, `phr_recall_b6xy.sbatch`, `mask.sbatch` (RepeatMasker), `submit_remap.sh` and `submit_resume.sh` (HiC-Pro in parts). Scripts in `scripts/hic/`: `hic_contact_reads.sbatch`, `contact_read_check.sbatch`, `submit_genome_split.sh`, `contact_direction.py satellite`.
+- Input: the assemblies and Hi-C runs of the Data availability section. We dumped both mates of run SRR12376887 again from the validated SRA file, because the first copy of the second mate was damaged: `scripts/mouse/redump_SRR12376887_pairs.sbatch`.
+- Output: `$P/mouse_T2T/b6remap/`, `data/audit_sources/contact3d/mouse/`.
 
 ### 13. Population differentiation
 
@@ -313,7 +315,7 @@ python3 scripts/popgen/fst_all_blocks.py data/audit_sources/community/affinity.f
 - `scripts/popgen/fst_all_blocks/` holds the F<sub>ST</sub> over all blocks that can be tested, which the paper quotes, at five label thresholds and three minimum numbers of sequences, and over the five blocks of the Fisher test and the other 11 (`freq754_231x.runs.tsv`), and the values per block (`freq754_231x.blocks.tsv`).
 - `scripts/popgen/fst_final/` holds copies (same md5) of four final tables (`freq754_231x.matched_hprcv2.tsv`, `freq754_231x.blocks.tsv`, `freq754_231x.fst_per_arm_per_pair.tsv`, `genomewide_hprcv2.tsv`). `freq754_231x.fisher.tsv` (block-selection Fisher tests, md5 319d90d9bbc8e3274f8fe3efc3005c2e) and its run log `freq754_231x.log` (md5 f5a053b95f5cc837559adcaec1b6c76b) come from `scripts/popgen/fst_from_affinity.py` on `data/audit_sources/community/affinity.final.freq754_231x.lambda01.tsv.xz` (origin md5 085066244dd3e4590297f627fd9f9ac7) with seed 20261208. `scripts/cladistics/arm_module_arm_permutation.final33.freq754.tsv` comes from `python3 scripts/cladistics/arm_module_arm_permutation.py scripts/cladistics/arm_module_order.final33.freq754.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv 20000000 1 PROCESSES`. `python3 scripts/ci/audit_response_numbers.py` computes each quoted value from them and from the other tables listed in its header, and checks the phrase in `submission/paper.tex` and `response/RESPONSE_LETTER.md` (exit 1 on a mismatch).
 - `python3 scripts/ci/bib_from_doi.py` compares every cited entry of `submission/bibliography.bib` with doi2bib (DOI registry) and PubMed. With entry keys it rewrites their authors, volume, issue, pages and DOI from those sources.
-- The audit covers every number of the paper and of the letter. One file per topic in `scripts/ci/audit_groups/` (`survey`, `phr_detection`, `phr_checks`, `community`, `enrichment`, `contact`, `contact_methods`, `mouse_discussion`, `homogenization`, `terra`, `pedigree`) computes the values, and the `make_*_sources.*` scripts beside them copy compact final-set tables from the cluster into `data/audit_sources/<topic>/` (9.8 MB in total, `xz -9e` for the larger ones), each folder with a `MANIFEST.tsv` (file, origin, md5 of the origin, how). `--uncovered` lists the numbers that no phrase covers, `--lint` the numbers typed by hand in a phrase, and `AUDIT_GROUPS=a,b` runs a subset.
+- The audit covers every number of the paper and of the letter. One file per topic in `scripts/ci/audit_groups/` (`survey`, `phr_detection`, `phr_checks`, `community`, `enrichment`, `contact3d`, `contact_methods`, `mouse_discussion`, `homogenization`, `terra`, `pedigree`) computes the values, and the `make_*_sources.*` scripts beside them copy compact final-set tables from the cluster into `data/audit_sources/<topic>/` (20.6 MB in total, `xz -9e` for the larger ones), each folder with a `MANIFEST.tsv` (file, origin, md5 of the origin, how). `--uncovered` lists the numbers that no phrase covers, `--lint` the numbers typed by hand in a phrase, and `AUDIT_GROUPS=a,b` runs a subset.
 - The tables `scripts/ci/fst_per_arm_per_pair.tsv`, `scripts/ci/fst_block_jackknife.tsv` and `scripts/popgen/matched_fst_d_m6.tsv` come from an earlier PHR set and are not the final result.
 
 ### 14. Pedigree
@@ -343,7 +345,7 @@ bash run_p1.sh --submit v132
 Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv
 Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.final33.og.lay.tsv.gz --node-comm data/fig2a_node_community.final33.freq754.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.final33.tsv --rotate 332
 Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.final.bed data/all-vs-all.1Mb.p95.id95.len.final33.tsv data/chm13.chrom.sizes
-DATA_DIR=data/final33 Rscript submission/scripts/figures/make_fig4a_human_scatter.R
+Rscript submission/scripts/figures/make_fig3_contacts.R
 cd paper_prep/figures/fig5_concerted && python3 figure_fig5_concerted.py
 python3 submission/scripts/source_data/make_source_data_fig1.py
 cd submission && make

@@ -1,0 +1,1 @@
+[89 s] pairs aligned 23363; whole reads alike within 8%: 103 pairs, more than one read of a molecule 103; removed by contact_copies.py 42; copies that stay 63; removed without a read alike 2; one read inside a longer one 53, of these both kept 52
