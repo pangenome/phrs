@@ -44,9 +44,9 @@ for k in c:
 print("stretches drawn",len(c),"with a matching place on another arm of the child",len(H),"implanted",len(E),flush=True)
 sh=collections.defaultdict(int); T=[]
 for (h,s),(q,a,b,st,qa,qb,nm) in sorted(E,key=lambda x:(x[1][0],x[1][1])):
-    z=ps[h][s+qa:s+qb]; z=z if st=="+" else z.translate(m.C)[::-1]; o=sh[q]; cs[q][1][a+o:b+o]=z; sh[q]+=len(z)-(b-a); T.append((q,a+o,a+o+len(z),h,s+qa,s+qb,st,nm))
+    z=ps[h][s+qa:s+qb]; z=z if st=="+" else z.translate(m.C)[::-1]; o=sh[q]; cs[q][1][a+o:b+o]=z; sh[q]+=len(z)-(b-a); T.append((q,a+o,a+o+len(z),h,s+qa,s+qb,st,nm,len(z)-(b-a)))
 with open(out,"wb") as f, open(out+".fai","w") as i:
     p=0
     for n,z in cs.values(): hd=b">"+n.encode()+b"\n"; f.write(hd+bytes(z)+b"\n"); p+=len(hd); print(n,len(z),p,len(z),len(z)+1,sep="\t",file=i); p+=len(z)+1
 with open(truth,"w") as f:
-    print("chrom","start","end","donor","donor_start","donor_end","strand","differences_replaced",sep="\t",file=f); [print(*x,sep="\t",file=f) for x in T]
+    print("chrom","start","end","donor","donor_start","donor_end","strand","differences_replaced","length_change",sep="\t",file=f); [print(*x,sep="\t",file=f) for x in T]

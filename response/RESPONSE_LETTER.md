@@ -195,9 +195,11 @@ In this letter we name the four family members PAN011 (grandfather), PAN010 (gra
      Of the last three, two differ from the inherited copy at one place each, where 335 and 128 bp are missing in the child.
      The third (18 kb, from PAN011 (grandfather) to PAN027 (mother)) lies in the ribosomal DNA array of chr21 and is closer to his chr14 (30 differences against 107).
      The arrays of both copies of his chr21 contain an assembly gap, so the inherited copy can be missing from the assembly, and we leave this run undecided.
+     With the 2 kb windows shifted by 0.5, 1 and 1.5 kb the first scan calls 131, 137 and 133 runs, and outside PAR1 the own chromosome is closer in all of them, except at the same three places.
    - The second scan finds only PAR1.
      It finds 82% of 20 kb and 92% of 40 kb exchanges that we placed at random on the acrocentric short arms, and 15% of 10 kb exchanges.
      It cannot see into the assembly gaps that interrupt 30 of the 35 ribosomal DNA arrays compared.
+     At least one of the two scans finds 40%, 86% and 96% of the exchanges of 10, 20 and 40 kb that we placed on the acrocentric short arms.
 
 *The three concerns.*
 All three of the referee's concerns were correct.

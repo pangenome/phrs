@@ -1272,6 +1272,7 @@ bases and from the other chromosome at 24 to 368. Of the last three, one on chr1
 copy at one place each, where 335 and 128\,bp are missing in the child (the first with two substitutions within 15\,bp). The third, on chr21 (18\,kb), lies in the rDNA array and is closer to the chr14 of PAN011 (30 differences
 against 107). The second scan supports an exchange there over 8\,kb, below its minimum of 10\,kb. The rDNA arrays of both copies of his chr21 contain an assembly gap, so the inherited
 copy can be missing from the assembly, and we leave this run undecided.
+The list of runs depends on where the 2\,kb windows start. With the windows shifted by 0.5, 1 and 1.5\,kb the scan calls 131, 137 and 133 runs, and 115, 113 and 115 of the 137 runs overlap one of them with the same donor chromosome. Outside PAR1 the own chromosome is closer in all these runs, except at the same three places.
 
 \emph{Second scan without a mapping filter.} We aligned each transmitted haplotype to both haplotypes of the parent with minimap2 2.28
 (preset asm5) and took every stretch of at least 10\,kb whose 2\,kb windows (all, or with single exceptions) differ from the own
@@ -1283,6 +1284,7 @@ short arms of each parent at random positions, put each in place of the matching
 of the child, at least 60\,kb from assembly gaps, and repeated the scan on the five acrocentric chromosomes. It finds 35 of 240 stretches of 10\,kb (15\%), 197 of 240 of 20\,kb (82\%) and 221 of 240 of
 40\,kb (92\%), and no run elsewhere on these chromosomes.
 The same test between the last 500\,kb of the other autosomal arms (29 of these 39 arms received a stretch) finds 26 of 160 stretches of 10\,kb (16\%), 107 of 129 of 20\,kb (83\%) and 80 of 87 of 40\,kb (92\%), and no run elsewhere on the 22 autosomes.
+The first scan finds 74, 102 and 163 of the same 240 stretches of 10, 20 and 40\,kb on the acrocentric short arms (15 of these 339 lie on a run that it also calls without them), and 71 of 160, 83 of 129 and 69 of 87 on the other arms, each with a run on the chromosome of the donor. At least one of the two scans finds 96, 207 and 231 on the acrocentric short arms, and 82, 122 and 82 on the other arms.
 
 \emph{Chromosome-copy assignment.} Haplotype-resolved assemblies separate the two
 copies of every chromosome but do not record which parent contributed each copy. For this
