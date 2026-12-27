@@ -252,8 +252,8 @@ python3 $R/scripts/telomere_length_by_end.py --telo-dir /moosefs/pangenomes/HPRC
 sbatch --parsable --exclude=octopus07 -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/dup.final.%j.log scripts/dup.sbatch final /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/dup_scipy/final
 nice -n 10 bash gcall_lambda.sh final $R/gcall/final
 sbatch --parsable -D /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs --array=1-200%25 -o /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/logs/conv.final.%A_%a.log scripts/conv.sbatch final /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/final/conversion
-sbatch --parsable --array=1-200 -o $R/conv_threshold_check/logs/%a.%A.log scripts/conv_exact.sbatch
-sbatch --parsable --array=1-40%6 -o $R/conv_threshold_check/logs/sim.%a.%A.log scripts/sim_exact.sbatch
+sbatch --parsable --array=1-200 -o $R/conv_threshold_check/logs/%a.%A.log conv_threshold_check/rescan.sbatch  # scripts/final33_reruns/conv_exact.sbatch in this repository
+sbatch --parsable --array=1-40%6 -o $R/conv_threshold_check/logs/sim.%a.%A.log conv_threshold_check/simexact.sbatch  # scripts/final33_reruns/sim_exact.sbatch in this repository
 sbatch --parsable -o $R/conv_threshold_check/logs/agg.%j.log scripts/agg.sbatch $R/conv_threshold_check /moosefs/guarracino/HPRCv2/PHR_III/final33_reruns/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.freq754.tsv
 ```
 

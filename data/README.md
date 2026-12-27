@@ -37,7 +37,7 @@ The paper does not use these tables, except where the response to the referees c
 | file | content | table of the final set |
 | --- | --- | --- |
 | `all-vs-all.1Mb.p95.id95.len.tsv` | one row per flank, 18,826 rows because the 18q flank of NA18982 haplotype 1 is not in it | `all-vs-all.1Mb.p95.id95.len.final33.tsv` |
-| `chm13.phrs.bed` | the 38 PHRs of CHM13. 25 of them end earlier than in the final set, 20 by 1 base and 5 by 15 to 130 kb | `chm13.phrs.final.bed` |
+| `chm13.phrs.bed` | the 38 PHRs of CHM13. 25 of them end earlier than in the final set, 20 by 1 base and 5 by 15 to 130 kb, and the one of 7q starts 35 kb later | `chm13.phrs.final.bed` |
 | `hprc25272-wf.CHM13.100kb-xm5-id098-l50000.tsv.gz`, `hprc25272.CHM13.w100kb-xm5-id098-l5k.tsv.gz` | survey of the whole genome with other minimum lengths, 50 kb and 5 kb | `hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz` |
 | `hprcv2.1Mb.subtelo.arm_dist_matrix.tsv` | distance between arms | `hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv` |
 | `hprcv2.1Mb.subtelo.arm-leiden.communities.tsv` | communities of arms, 7p, 9q, 15q and 16q in other communities than in the final set | `hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv` |
