@@ -176,6 +176,10 @@ with pd.ExcelWriter(OUT, engine="openpyxl") as wr:
         ("Fig. 2b right: the same matrix ordered by arm-level Leiden community, UPGMA position within community", mat(corder), True),
         ("Fig. 2b right: row/column annotation (community order)", annot(corder), False),
         ("Fig. 2b right: community color bands and outlined diagonal blocks", bands, False)])
+    for ws in wr.sheets.values():  # cells without a value are not written
+        for row in ws.iter_rows():
+            for cell in row:
+                if cell.value == "": cell.value = None
 log(f"wrote {OUT}")
 
 # ---------------- verification, read back from the sheets ----------------

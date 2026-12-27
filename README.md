@@ -27,6 +27,22 @@ This is a research repository, not a software package. Most analyses read large 
 | `end-to-end-report/` | a 14-section report of the whole analysis (`end-to-end-report/README.md` is the table of contents) |
 | `slides/` | conference decks |
 
+## Requirements
+
+There is nothing to install: every script runs from a copy of this repository.
+`git clone --depth 1` (1.6 GB) is enough for the figures and the tests, and the number check below needs the complete history.
+We ran the commands of the next section in a new copy on 2026-12-27, on one computer with Ubuntu 25.04 and without special hardware, with these versions:
+
+| for | programs |
+| --- | --- |
+| manuscript | TeX Live 2025 (`pdflatex`, `bibtex`) |
+| R figures | R 4.4.3 with ggplot2 4.0.3, scales 1.4.0, ggnewscale 0.5.2, patchwork 1.3.2, data.table 1.17.2, dplyr 1.1.4, readr 2.1.5, tidyr 1.3.1, viridisLite 0.4.2 |
+| Python figures, tables and tests | Python 3.12.12 with numpy 2.4.1, scipy 1.17.0, pandas 3.0.0, matplotlib 3.10.8, openpyxl 3.1.5 |
+| Extended Data Fig. 7c | Inkscape 1.2.2 |
+| the C++ program of step 9 | g++ 14.2.0 |
+
+The steps under "Order of the analyses" need a cluster and programs whose versions are in Methods of the paper (`submission/paper.tex`) and in the job scripts.
+
 ## Running
 
 Build the manuscript (needs `pdflatex` and `bibtex` only):
@@ -51,6 +67,21 @@ The known-answer tests of the conversion scans need no cluster data:
 python3 scripts/conversion/test_conversion_scan.py
 python3 scripts/conversion/test_conversion_sites.py
 ```
+
+Expected output: 10 and 9 lines that start with `PASS`, after 28 seconds and 1 second. A failed test stops with an error.
+
+The commands of `submission/scripts/figures/README.md` redraw Figs. 1 to 4 and Extended Data Figs. 3 to 8 from this repository alone, each in less than 30 seconds.
+In our test the redrawn figures equalled those of this repository at 100 dpi, except for labels of Fig. 2b that moved by at most 0.25 pt and for the font of Fig. 3, which its script does not embed.
+Extended Data Fig. 1 consists of images of the UCSC Genome Browser, and Extended Data Fig. 2 needs tables of the cluster.
+
+The number check recomputes the numbers of the paper and of the response to the referees from the tables in `data/`. It needs the workbook of Fig. 2, which the first command writes in about one minute:
+
+```
+python3 submission/scripts/source_data/make_source_data_fig2.py
+python3 scripts/ci/audit_response_numbers.py --uncovered --lint
+```
+
+It takes about one minute and ends with exit code 0. The line with `done:` gives the number of checks and of missing numbers (0).
 
 ## Order of the analyses
 
