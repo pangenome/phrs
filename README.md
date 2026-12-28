@@ -296,9 +296,9 @@ sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_fina
 | step | programs | output (in `$P/simhic_final33/` unless a path is given) |
 |---|---|---|
 | Contact maps | `simrerun/run_simchain.sh` (HiC-Pro 3.0.0, pairtools and cooler as for the real maps), `contact_stats.sbatch` | `$P/HiC/`, `$P/pggb_final33/cascade/` |
-| Simulated reads without contacts between chromosomes | `sim_hic_null.sbatch` (`sim_hic_null.py`), `sim_porec_null.sbatch` (`sim_porec_null.py`), `sim_hic_placement.py`, `misplaced_reads_similarity.py` | `realdist/{HG002,CHM13}_{1,2}/`, `data/audit_sources/contact3d/misall/`, `logs/mis.log` |
+| Simulated reads without contacts between chromosomes | `sim_hic_null.sbatch` (`sim_hic_null.py`), `sim_porec_null.sbatch` (`sim_porec_null.py`), `adjust_distances.py` (distances of the simulated Pore-C and CiFi contacts, fitted to the real maps), `sim_hic_placement.py`, `misplaced_reads_similarity.py` | `realdist/{HG002,CHM13}_{1,2}/`, `data/audit_sources/contact3d/misall/`, `logs/mis.log` |
 | Correlation by mapping quality (ED3) | `mapq_sweep/twin_mapq.sbatch` (`mapq_sweep/thin_mcool.py`, `splice_twin.py`, `rebalance_stats.sbatch`) | `realdist/twin_mapq/`, `data/audit_sources/contact3d/mapq.txt` |
-| Uniquely mappable bins | `unique_bins.sbatch` (`unique_bins_contacts.py`), `unique_bins_free.py` | `uniqbins5/`, `data/audit_sources/contact3d/logs/ubin.log` |
+| Uniquely mappable bins | `unique_bins.sbatch` (`unique_bins_contacts.py`), `unique_bins_free.py`, as many bins drawn at random `unique_bins_random.sbatch` (`unique_bins_random.py`) | `uniqbins5/`, `data/audit_sources/contact3d/logs/ubin.log`, `data/audit_sources/contact3d/unique_bins_random.tsv` |
 | Reads between PHRs, real and simulated true contacts | `hic_contact_reads.sbatch`, `contact_reads.sbatch`, `contact_reads_sim.sbatch` | `realdist/contact_reads/` |
 | Search of both pieces on the chromosome ends and in the whole genome | `contact_read_check.sbatch`, `submit_genome_split.sh` (`contact_genome_split.sbatch`, `contact_genome_check.py`, `genome_edits.cpp`) | `realdist/genome_split/` |
 | Direction of the two pieces (Fig. 3a) | `contact_direction.py classes` | `data/audit_sources/contact3d/direction/` |
@@ -308,7 +308,7 @@ sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_fina
 | Largest share of true contacts, its assumption and the blind spot of the model | `contact_true_ceiling.sbatch` (`contact_replaced_distance.py`, `contact_true_places.py`, `contact_true_ceiling.py`, `contact_model_blind.py`) | `data/audit_sources/contact3d/ceiling/` |
 | Next to the PHRs (Fig. 3c) | `neighbour_contacts.py windows`, `hic_contact_reads.sbatch` with `DOMAINS` and `OTHER_CHROMOSOMES=1`, `neighbour_contacts.sbatch` with `genome_fast.sh` (`genome_seeds.cpp`), `neighbour_contacts.py arms`, `contact_certain_ratio.py ratio` | `realdist/neighbours/`, `data/audit_sources/contact3d/nb/` |
 | Epstein-Barr virus in the reads | `virus_reads.sbatch` | `data/audit_sources/contact3d/virus_reads.tsv` |
-| Matched duplications | `matched_sd_select.py`, `contact_control_loci.py`, `contact_control_split.sbatch`, `contact_monomers.sbatch`, `contact_certain_loci.py` | `$P/matched_sd/final33/`, `data/audit_sources/contact3d/loci/` |
+| Matched duplications | `matched_sd_select.py`, `contact_control_loci.py`, `contact_control_loci.sbatch` (sequences of the loci), `contact_control_split.sbatch`, `contact_genome_check.sbatch` (search in the whole genome), `contact_monomers.sbatch`, `contact_certain_loci.py` | `$P/matched_sd/final33/`, `data/audit_sources/contact3d/loci/` |
 
 - Commands of the last step of Fig. 3b (tables of the four maps in `T`, then the ratio for all ends (0), without the acrocentric short arms (1) and also without X and Y (2), with 3 and with 9 extra edits and 9,999 permutations):
 
@@ -325,7 +325,7 @@ python3 scripts/hic/contact_text_values.py data/audit_sources/contact3d 98.7 4.5
 ### 12. Mouse meiotic Hi-C
 
 - What it does: calls PHRs on a haploid mouse reference (B6 chromosomes 1 to 19, X and Y from two other assemblies), maps the spermatocyte Hi-C of four meiotic stages to it and tests whether the read pairs between PHRs are ligations.
-- Scripts in `scripts/mouse/b6remap/`: `build_b6xym_index.sbatch`, `phr_recall_b6xy.sbatch`, `mask.sbatch` (RepeatMasker), `submit_remap.sh` and `submit_resume.sh` (HiC-Pro in parts). Scripts in `scripts/hic/`: `hic_contact_reads.sbatch`, `contact_read_check.sbatch`, `submit_genome_split.sh`, `contact_direction.py satellite`.
+- Scripts in `scripts/mouse/b6remap/`: `build_b6xym_index.sbatch`, `phr_recall_b6xy.sbatch`, `mask.sbatch` (RepeatMasker), `submit_remap.sh` and `submit_resume.sh` (HiC-Pro in parts), `read_profiles.sbatch` (errors of the real reads, for the simulated contacts). Scripts in `scripts/hic/`: `hic_contact_reads.sbatch`, `contact_read_check.sbatch`, `contact_genome_check.sbatch`, `contact_direction.py satellite`.
 - Input: the assemblies and Hi-C runs of the Data availability section. We dumped both mates of run SRR12376887 again from the validated SRA file, because the first copy of the second mate was damaged: `scripts/mouse/redump_SRR12376887_pairs.sbatch`.
 - Output: `$P/mouse_T2T/b6remap/`, `data/audit_sources/contact3d/mouse/`.
 
@@ -365,7 +365,7 @@ bash run_p1.sh --submit v132
 - Input: the released WashU assemblies and the HiFi, ONT and Illumina reads of the four individuals.
 - Output: `release_v1.3.2/` under the pedigree working directory and the run tables (job 2994224, `figs_cluster.sbatch`).
 - Centromere mask in each assembly's own coordinates: `scripts/pedigree/fig5_v131_check/cenfix/` (`cen_mask.py`, README there).
-- Scan of the paper (whole chromosomes, 10:10 filter), comparison with the inherited copy, second scan, implanted exchanges and permuted pairs: `scripts/pedigree/fig5_v131_check/wholecmp/` (README there, every submit line in `submitted.tsv`).
+- Scan of the paper (whole chromosomes, 10:10 filter), comparison with the inherited copy, second scan, implanted exchanges and permuted pairs: `scripts/pedigree/fig5_v131_check/wholecmp/` (README there, every submit line in `submitted.tsv`, those of the exchanges implanted for the scan of the paper in `submit_main_implants.sh`).
 - Genome-wide identity-margin distribution (Methods, Response Fig. 2): `scripts/pedigree/fig5_v131_check/margins/margins.py` and `plot_margins.R`, output `scripts/pedigree/fig5_v131_check/wholecmp/margins/`.
 
 ### 15. Figures, Source Data and the manuscript
