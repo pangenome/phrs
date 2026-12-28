@@ -17,7 +17,7 @@ Every figure is computed by a script except ED1 (UCSC browser screenshots).
 | Figure | Files | Generator |
 |---|---|---|
 | Fig. 1A | `Fig1a_genomewide.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1a_genomewide.R` (reads `data/hprc25272-wf.CHM13.100kb-xm5-id098-l10000-o3000.tsv.gz`, legend bins [a, b) labeled 5-9, 10-14, 15+ since 2026-12-11) |
-| Fig. 1B | `Fig1b_lengths.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv` (final set; without the argument the script reads the submitted set) |
+| Fig. 1B | `Fig1b_lengths.{pdf,png}` | `Rscript submission/scripts/figures/make_fig1b_lengths.R` (final set) |
 | Fig. 2A | `Fig2a_pggb_layout.png` | `make_fig2a_pggb_layout.R` (here), final graph, 754-seed partition (command below) |
 | Fig. 2B | `Fig2bc_jaccard.{pdf,png}` | `make_fig2bc_jaccard_heatmaps.R` (here), final-graph matrix, 754-seed partition |
 | Fig. 3 | `Fig3_contacts.pdf` | `make_fig3_contacts.R` (here), on the tables that `submission/scripts/source_data/make_source_data_fig3.py` writes into `data/final33/fig3_contacts/` |
@@ -37,10 +37,9 @@ Every figure is computed by a script except ED1 (UCSC browser screenshots).
 ## Computed scripts here (location-aware, run from anywhere)
 
 ```bash
-Rscript submission/scripts/figures/make_fig1b_lengths.R data/all-vs-all.1Mb.p95.id95.len.final33.tsv   # Fig1b  final set;  PHR length heatstrip per arm (10 kbp length columns from 0 to 500+, p and q panels both left to right)
-Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.clean28.og.lay.tsv.gz --node-comm data/fig2a_node_community.clean28.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.clean28.tsv --rotate 152   # Fig2a  graph without the 28 excluded ends (2026-11-28); without options it redraws the March graph
-Rscript submission/scripts/figures/make_fig2a_pggb_layout.R --layout data/fig2a_pggb_layout.final33.og.lay.tsv.gz --node-comm data/fig2a_node_community.final33.freq754.tsv.gz --anchor-nodes data/fig2a_anchor_nodes.final33.tsv --rotate 332   # Fig2a  final graph (33 ends excluded), 754-seed partition (2026-12-09). Inputs: scripts/community_rerun/fig2a_inputs.sbatch steps; anchors from the clean28 nodes by scripts/community_rerun/fig2a_anchor_translate.sh, except PAR1: the CHM13 SHOX node lies in the separate PAR1 component, so we used the C15 node of the main component with most C15 nodes within 3 kb of layout distance (456657)
-Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv paper_prep/figures/fig1/architecture_per_arm.tsv data/chm13.phrs.final.bed data/all-vs-all.1Mb.p95.id95.len.final33.tsv data/chm13.chrom.sizes   # Fig2bc on the final graph (33 ends excluded) with the 754-seed partition (2026-12-09); the clean28 inputs with data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv redraw the previous panel; without arguments it redraws the March matrix
+Rscript submission/scripts/figures/make_fig1b_lengths.R   # Fig1b  final set;  PHR length heatstrip per arm (10 kbp length columns from 0 to 500+, p and q panels both left to right)
+Rscript submission/scripts/figures/make_fig2a_pggb_layout.R   # Fig2a  final graph (33 ends excluded), 754-seed partition (2026-12-09). Inputs: scripts/community_rerun/fig2a_inputs.sbatch steps; anchors from the clean28 nodes by scripts/community_rerun/fig2a_anchor_translate.sh, except PAR1: the CHM13 SHOX node lies in the separate PAR1 component, so we used the C15 node of the main component with most C15 nodes within 3 kb of layout distance (456657)
+Rscript submission/scripts/figures/make_fig2bc_jaccard_heatmaps.R   # Fig2bc  final graph (33 ends excluded), 754-seed partition (2026-12-09)
 python3 submission/scripts/source_data/make_source_data_fig3.py && Rscript submission/scripts/figures/make_fig3_contacts.R   # Fig. 3 and its Source Data
 Rscript submission/scripts/figures/make_ed3_mapping_quality.R   # ED3
 # inputs of Fig. 4, ED4 and ED5 in a temporary folder
@@ -49,11 +48,12 @@ D=$(mktemp -d); for f in hprc_het duplicon_monophyly_pangenome; do xz -dc data/a
 (cd paper_prep/figures/ed5_paralog_allelic && ED5_K15=$D/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv python3 figure_ed5_paralog_allelic.py --json $D/hprc_het.json)   # ED4
 python3 scripts/cladistics/plot_duplicon_trees.py --json $D/duplicon_monophyly_pangenome.json scripts/cladistics/duplicon_monophyly.json:ACRO_P_REPEAT --out submission/fig/ExtendedDataFigures/ED_Fig5_duplicon_trees   # ED5
 # ED7 panel b: released (v1.3.1) and corrected (v1.3.2) assemblies, drawn in v1.3.1 coordinates
-W=PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz; FIG5_ZOOM_REL=data/fig5_rel131_$W FIG5_ZOOM_CORR=data/fig5_v132_$W FIG5_ZOOM_SHIFT=7731 FIG5_ZOOM_CORR_SHIFT=67 Rscript submission/scripts/figures/make_fig5_zoom.R
+Rscript submission/scripts/figures/make_fig5_zoom.R
 ```
 
 These resolve `data/` and `submission/fig/` from their own path (override with
 `DATA_DIR=` / `OUT_DIR=`).
+Without arguments `make_fig1b_lengths.R`, `make_fig2a_pggb_layout.R`, `make_fig2bc_jaccard_heatmaps.R` and `make_fig5_zoom.R` read the inputs of the paper, other inputs are arguments or variables described in each script.
 
 ## Computed deck generators (migrated)
 

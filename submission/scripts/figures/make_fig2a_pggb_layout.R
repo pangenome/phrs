@@ -6,11 +6,11 @@
 # submission/fig/MainFigures/Fig2a_pggb_layout.png. Base R only, no moosefs.
 #
 # Inputs (data/):
-#   fig2a_pggb_layout.og.lay.tsv.gz   odgi `...smooth.final.og.lay.tsv`
+#   fig2a_pggb_layout.final33.og.lay.tsv.gz   odgi `...smooth.final.og.lay.tsv`
 #                                     (columns idx,X,Y,component). Each graph node
 #                                     contributes two handle-end rows, so
 #                                     node_id = idx %/% 2 + 1.
-#   fig2a_node_community.tsv.gz        node<TAB>community. Dominant arm-level Leiden
+#   fig2a_node_community.final33.freq754.tsv.gz   node<TAB>community. Dominant arm-level Leiden
 #                                     community among the PHR paths crossing each
 #                                     node, derived once from the 5.9 GB pangenome
 #                                     GFA P-lines:
@@ -33,19 +33,20 @@ args <- commandArgs(trailingOnly = TRUE)
 script_dir <- if (length(.this_file)) normalizePath(dirname(.this_file)) else getwd()
 repo_root  <- normalizePath(file.path(script_dir, "..", "..", ".."))
 
+final <- !any(args == "--layout")   # no layout given: the final graph with its anchors and rotation, as in the paper
 val <- function(flag, default) {
   h <- which(args == flag)
   if (length(h) && h[length(h)] < length(args)) args[h[length(h)] + 1] else default
 }
-layout_path    <- val("--layout",    file.path(repo_root, "data/fig2a_pggb_layout.og.lay.tsv.gz"))
-node_comm_path <- val("--node-comm", file.path(repo_root, "data/fig2a_node_community.tsv.gz"))
+layout_path    <- val("--layout",    file.path(repo_root, "data/fig2a_pggb_layout.final33.og.lay.tsv.gz"))
+node_comm_path <- val("--node-comm", file.path(repo_root, "data/fig2a_node_community.final33.freq754.tsv.gz"))
 out_dir        <- val("--out-dir",   file.path(repo_root, "submission/fig/MainFigures"))
 out_name       <- val("--out-name",  "Fig2a_pggb_layout.png")
 # --anchor-nodes TSV (community, label, node[, pref radians]): place each gene label at the layout position of a graph
-# node (e.g. from odgi position at the gene start on the CHM13 path) instead of the hand-set coordinates below, for a
-# rebuilt graph whose layout differs. --rotate DEG rotates the layout about its centre. Defaults keep the published panel.
-anchor_nodes_path <- val("--anchor-nodes", NA_character_)
-rotate_deg        <- as.numeric(val("--rotate", "0"))
+# node (e.g. from odgi position at the gene start on the CHM13 path) instead of the hand-set coordinates below, which fit
+# data/fig2a_pggb_layout.og.lay.tsv.gz only. --rotate DEG rotates the layout about its centre. With --layout, give --node-comm, --anchor-nodes and --rotate too.
+anchor_nodes_path <- val("--anchor-nodes", if (final) file.path(repo_root, "data/fig2a_anchor_nodes.final33.tsv") else NA_character_)
+rotate_deg        <- as.numeric(val("--rotate", if (final) "332" else "0"))
 
 # --mono [color]: single-color, non-community layout with no legend (defaults to
 # charcoal). Omit --mono for the community-colored manuscript panel.

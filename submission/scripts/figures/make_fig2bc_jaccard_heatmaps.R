@@ -3,7 +3,7 @@
 # Manuscript Fig 2b/2c -- combined, compact: tree-ordered (b) and
 # community-ordered (c) arm-level Jaccard heatmaps side by side with ONE shared
 # legend. No titles/subtitles/footnotes. Outputs a single Fig2bc_jaccard.{pdf,png}.
-# Location-aware: reads data/ at the repo root, writes submission/fig/MainFigures.
+# Location-aware: reads data/ at the repo root (defaults: the final graph and set), writes submission/fig/MainFigures.
 
 suppressPackageStartupMessages({
   library(grid)
@@ -20,7 +20,7 @@ repo_root  <- normalizePath(file.path(script_dir, "..", "..", ".."))
 source(file.path(script_dir, "fig_style.R"))   # st_spread()
 
 dist_path <- if (length(args) >= 1) args[[1]] else
-  file.path(repo_root, "data/hprcv2.1Mb.subtelo.arm_dist_matrix.tsv")
+  file.path(repo_root, "data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv")
 leiden_path <- if (length(args) >= 2) args[[2]] else
   file.path(repo_root, "data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv")
 architecture_path <- if (length(args) >= 3) args[[3]] else
@@ -28,11 +28,12 @@ architecture_path <- if (length(args) >= 3) args[[3]] else
 chm13_bed_path <- if (length(args) >= 4) args[[4]] else
   file.path(repo_root, "data/chm13.phrs.final.bed")
 projected_path <- if (length(args) >= 5) args[[5]] else
-  file.path(repo_root, "data/all-vs-all.1Mb.p95.id95.len.tsv")
+  file.path(repo_root, "data/all-vs-all.1Mb.p95.id95.len.final33.tsv")
 chrom_sizes_path <- if (length(args) >= 6) args[[6]] else
   file.path(repo_root, "data/chm13.chrom.sizes")
 out_dir <- if (length(args) >= 7) args[[7]] else
   file.path(repo_root, "submission/fig/MainFigures")
+rel <- function(p) sub(paste0(repo_root, "/"), "", p, fixed = TRUE)   # input paths in the tables, from the repo root
 
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
@@ -161,9 +162,9 @@ make_order_table <- function(order, mode) {
     Community_members = unname(community_arms[order]),
     UPGMA_tree_position = unname(tree_pos[order]),
     ordering_mode = mode,
-    matrix_source = dist_path,
+    matrix_source = rel(dist_path),
     tree_order_source = "UPGMA average linkage via hclust(as.dist(D), method = 'average') on the 41x41 arm-level Jaccard distance matrix",
-    community_mapping_source = leiden_path,
+    community_mapping_source = rel(leiden_path),
     stringsAsFactors = FALSE
   )
 }
@@ -368,12 +369,12 @@ source_audit <- data.frame(
            "display_scale",
            "label_size_policy",
            "color_scale_policy"),
-  path_or_value = c(dist_path,
+  path_or_value = c(rel(dist_path),
                     "computed in this script from the matrix using hclust(as.dist(D), method = 'average')",
-                    leiden_path,
-                    architecture_path,
-                    chm13_bed_path,
-                    projected_path,
+                    rel(leiden_path),
+                    rel(architecture_path),
+                    rel(chm13_bed_path),
+                    rel(projected_path),
                     "slides/v2-review-zoom/_revision_assets/v3/07a_crisp_aligned/make_07a_crisp_aligned.R",
                     paste(community_levels, collapse = ","),
                     "Jaccard similarity = 1 - distance; limits clipped to [0, 1]; same palette in both v5 assets",

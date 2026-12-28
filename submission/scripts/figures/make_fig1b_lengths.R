@@ -3,7 +3,7 @@
 # Manuscript Fig 1b -- PHR length distribution by chromosome arm, as a heatstrip
 # per arm over PHR length in 10 kbp columns from 0 to 500+ (p and q panels both
 # left to right). Color = number of PHRs per 10 kbp length bin, on a pseudo-log scale.
-# Location-aware: reads data/ at the repo root, writes submission/fig/MainFigures.
+# Location-aware: reads data/ at the repo root (default the final set, another table as first argument), writes submission/fig/MainFigures.
 # Ported verbatim (plot code) from the frozen slide generator
 # slides/v2-review-zoom/_revision_assets/v9/06a_q_axis_kbp/make_06a_q_axis_kbp.R.
 
@@ -17,7 +17,7 @@ script_dir <- if (length(.this_file)) normalizePath(dirname(.this_file)) else ge
 repo_root  <- normalizePath(file.path(script_dir, "..", "..", ".."))
 
 data_path <- if (length(args) >= 1) args[[1]] else
-  Sys.getenv("PHR_LENGTH_TSV", file.path(repo_root, "data/all-vs-all.1Mb.p95.id95.len.tsv"))
+  Sys.getenv("PHR_LENGTH_TSV", file.path(repo_root, "data/all-vs-all.1Mb.p95.id95.len.final33.tsv"))
 out_dir <- if (length(args) >= 2) args[[2]] else
   file.path(repo_root, "submission/fig/MainFigures")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
