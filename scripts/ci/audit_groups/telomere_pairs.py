@@ -64,7 +64,11 @@ def run(A):
     A.fact(G, "the community pair counts fall in the four groups the legend names", sorted(by) == sorted({ncomm["C7"], ncomm["C3"], ncomm["C8"], ncomm["C1"]}) and by[ncomm["C3"]] == ["C3", "C11"] and sorted(by[ncomm["C1"]]) == ["C1", "C14", "C15"], FIG + " + " + K15)
     A.need(G, P, f"one curve for each of the {sum(len(v) >= minbins for v in prof.values())} pairs of arms with a ratio in at least {W[minbins]} bins (grey), the median over the pairs with a ratio in each bin (black, {max(perbin.values())} to {min(perbin.values())} pairs per bin), and for {W[len(clab)]} communities the median over the pairs of arms inside the community (coloured; {ncomm['C7']} pairs in C7, {ncomm['C3']} in C3 and C11, {ncomm['C8']} in C8 and {ncomm['C1']} in C1, C14 and C15)", FIG + " + " + PAIRS)
     fx = tab(FIX); upto = int(re.search(r"if bins\[z\]\[1\] <= (\d+)\]", src).group(1)); top = max(fx, key=lambda x: float(x["ratio_median"]))
-    A.need(G, P, f"over the {fx[0]['arm_pairs_of_the_fixed_set']} pairs with a ratio in every bin to {upto} kb the median rises from {q(fx[0]['ratio_median'], 1)} at {fx[0]['zone_kb']} kb to {q(top['ratio_median'], 1)} at {top['zone_kb']} kb", FIX)
+    rb_ = defaultdict(dict)
+    for x in csv.DictReader(lzma.open(A.ROOT / PAIRS, "rt"), delimiter="\t"): rb_[(x["arm_1"], x["arm_2"])][x["zone_kb"]] = float(x["ratio"]) if x["zone_kb"] not in zones else None
+    fine_ = {z for v in rb_.values() for z in v if z not in zones and int(z.split("-")[1]) <= upto}; full_ = [v for v in rb_.values() if fine_ <= set(v)]; far_ = [v for v in full_ if top["zone_kb"] in v]; z0, z1 = fx[0]["zone_kb"], top["zone_kb"]
+    A.fact(G, "the pairs with every bin and the farthest bin of the largest median are as many as the fixed-set table says", (len(full_), len(far_)) == (int(fx[0]["arm_pairs_of_the_fixed_set"]), int(top["arm_pairs_of_the_fixed_set"])), PAIRS + " + " + FIX)
+    A.need(G, P, f"over the {len(far_)} pairs with a ratio in every bin to {upto} kb and at {z1} kb the median rises from {q(st.median(v[z0] for v in far_), 1)} at {z0} kb to {q(st.median(v[z1] for v in far_), 1)} at {z1} kb", PAIRS)
 
     # ---- Methods: the counting of Fig. 4c and the simulations
     PB, SIMPY, SIMJOB = "scripts/ci/divergence_by_distance_per_base.py", "scripts/ci/sim_duplication_null.py", "scripts/final33_reruns/sim_dupnull_array.sbatch"

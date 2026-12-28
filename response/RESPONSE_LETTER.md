@@ -123,7 +123,7 @@ At each position we compared the haplotype with the other haplotypes of its own 
 We called a donor-type site where at least 90% of the copies of another arm share the haplotype's base and at most 10% of the copies of its own arm do, and a tract where at least two donor-type sites run with no own-arm-type site between them.
 We applied three controls before counting.
 First, independent errors or recurrent mutations would scatter donor-type sites among own-arm sites, so for each haplotype window and donor arm we computed the exact expected number of runs if the two kinds of site were in random order, and we kept a run only when fewer than 0.05 runs at least as long are expected by chance in that window.
-Of 69,974 runs, 31,998 pass, with at most 561 expected by chance (false discovery rate at most 1.8%). We merged the runs of different donor arms that overlap in the same haplotype window into one event, and 7,420 events contain a passing run.
+Of 69,974 runs, 31,998 pass, and at most 561 would be expected to pass with the sites in random order, 1.8% of the runs that pass. We merged the runs of different donor arms that overlap in the same haplotype window into one event, and 7,420 events contain a passing run.
 Second, 2.9% of these events overlapped an HMM-Flagger call of the HPRC release against 0.68% of scored 2 kb bins, so we removed the 211 events that overlap a call and the 25 events of samples without Flagger calls.
 Third, we realigned the copies of a random sample of events with minimap2 instead of wfmash and recomputed the sites with the same thresholds, and 46 of 49 events found in one individual and 22 of 30 shared events reappear (68 of 79, 86%, 95% confidence interval, CI, 77-92%).
 After these filters 7,184 events remain, with median length 456.5 bp and 4 donor-type sites.
@@ -405,7 +405,7 @@ We repeated the mouse analysis from the reads on a haploid reference of the stra
 Of 6,272,911 read pairs between PHRs of two chromosomes in the four stages, 80.4% have both mates on minor satellite.
 Its 120-bp unit has no site of the restriction enzyme (GATC), and 99.9% of these pairs have their mates on opposite strands, as the two sides of one uncut piece do, where ligations give half.
 Outside this satellite 67 contacts have the length of a ligation product and no single chromosome explains them (three or more extra edits, 27 with nine), in four stages with two replicates each, too few for any test of similarity or of stages.
-We therefore removed the mouse contact panel, the stage values and the mouse sentences of the abstract and of the Discussion, and we state in the Results why the question stays open in meiosis.
+We therefore removed the mouse contact panel, the stage values and the mouse results of the abstract and of the Discussion, and we state in the Results and in the Discussion why the question stays open in meiosis.
 The ends without satellite do not rescue the test: between two q-arm ends each stage has 26,804 to 33,798 read pairs, only 1.6 to 4.2% of them have the same direction, so nearly all are uncut pieces too, and 4 to 28 per stage are contacts that no single chromosome explains.
 Mouse chromosomes are telocentric, so their p-arm ends are the centromere-side ends, and RepeatMasker with Dfam 4.0 finds satellite in 94.4% of the PHR sequence of the p arms (15.61 of 16.53 Mb, GSAT_MM and SYNREP_MM) and in 1.6% of that of the q arms (0.03 of 2.10 Mb).
 
@@ -494,7 +494,8 @@ The other four end between 500 and 615 kb.
 In the 231 individuals whose ONT reads are aligned to their own assemblies (all but HG002), 203 of the 703 PHRs that reach 500 kb on the acrocentric short arms and 23 of the 386 on Xp and Yp cross a place beyond 500 kb that no ONT read spans with 5 kb on each side. Without them the median is 4.4 instead of 4.2 Mb on the acrocentric short arms and stays at 2.44 Mb on Xp and Yp.
 Within 500 kb the PHR length is identical in 96.6% of flanks (18,161 of 18,794), the 41 arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at 100 kb.
 The 101 Yq PHRs grow from 330-335 kb (PAR2) to 425-440 kb, because the satellite next to PAR2 (beta satellite, HSat3 and a composite satellite in the CHM13 annotation) matches sequence that the acrocentric short arms carry 2-5 Mb from their telomere, outside their 500 kb flanks, so all 2,012 added 5 kb windows are shared with acrocentric short arms and none with chrX.
-The censoring is therefore confined to the two compartments that we already treat separately, and the 500 kb flank does not change the result elsewhere.
+The other 633 change length, 370 of the 443 on 5q (10 or 15 kb longer), all 101 on Yq and 49 of the 354 on 4q (45 of them 10 kb longer) among them.
+The censoring is therefore confined to the two compartments that we already treat separately and to those four PHRs, and elsewhere the 500 kb flank moves the inner boundary of some PHRs, most often on 5q, without changing the arms or the median length.
 The 3.51 Mb total excludes the acrocentric short arms and the pseudoautosomal regions, and the longest of the 31 CHM13 PHRs that make it up is 295 kb, so the flank does not censor it.
 We relabelled the last length column of Fig. 1b as 500+, and its legend now states that this column holds the 1,145 PHRs of 490 kb or more, among them the 1,110 that reach the edge of the 500 kb flank, whose length is a lower bound. We added the 5 Mb result as a sentence after the PHR length distribution and in Methods.
 We restricted "walking inward from each telomere until inter-chromosomal similarity disappears" to the 14,531 of 15,641 PHRs that end inside the flank, and we give the 1,110 that reach its edge, 718 on the acrocentric short arms, 388 on Xp and Yp and 4 on other ends, as lower bounds.
@@ -591,6 +592,10 @@ These control duplications carry 397 annotated copies from 146 families and supp
 SEPTIN14 copies alone carry the direct term spermatid development in both sets, 10 of the 173 annotated copies in PHRs and 4 of 397 in the control duplications (fold 2.5, within-family q = 1).
 The DUX4 terms are not enriched in the control duplications either, which hold one DUX4 and three DUXA copies.
 As a check, the 53 segmental-duplication loci that overlap PHRs, run as a target in the same way, recover all 189 PHR terms among their 192.
+We also compared the two sets of copies directly.
+Each of the 189 terms is carried by a larger share of the annotated copies in PHRs than in the control duplications, and for 154 of them the difference is significant (one-sided Fisher exact test, Holm correction over the 189 terms, `scripts/ci/m9_phr_vs_control_direct.py`).
+Five families (DUX4, DDX11, WASHC1, WBP1L and RPL23A) are the largest contributors to these 154 terms, the copies of one family are not independent, and we had chosen the 189 terms for their excess in PHRs, so this comparison too describes the abundance of a few amplified families.
+We report it here rather than in the manuscript.
 
 *The abstract.*
 The abstract now says that the gene copies come mostly from a few amplified gene families and that counting each family once leaves no gene-ontology term significantly enriched, and the Results state in the enrichment paragraph "The analysis therefore describes the abundance of a small number of amplified duplicon families, not a functional repertoire of the compartment".
@@ -628,8 +633,9 @@ Discussion, new paragraph "Exchange between non-homologous chromosome ends is no
 
 **Response.**
 We added a scope statement at the end of the Introduction.
-PHR calling, the sequence communities, population structure and the tests of homogenization compare the 465 assemblies with one another, without a reference.
-CHM13 is the coordinate system of the genome-wide survey (Fig. 1a) and of the browser views (Extended Data Fig. 1), and its gene annotation is the substrate of the gene-copy enrichment (Extended Data Fig. 2).
+PHR calling, the sequence communities and the comparison of divergence between and within arms compare the 465 assemblies with one another, without a reference.
+CHM13 is the coordinate system of the genome-wide survey (Fig. 1a), of the browser views (Extended Data Fig. 1), of the module maps (Extended Data Fig. 8) and of the genome-wide variants that serve as the baseline of population differentiation.
+Its gene annotation is the substrate of the gene-copy enrichment (Extended Data Fig. 2), and its gene copies are the sequences with which we find the copies of the duplicon trees (Fig. 4d, Extended Data Fig. 5).
 The contact analyses use the assembly of the genome whose contacts we measured.
 
 **Changes.**
@@ -733,7 +739,8 @@ Fig. 3 and Extended Data Fig. 3 replaced.
   It came from the original scan and is absent from the corrected scan.
   The corrected scan still calls three runs between an acrocentric short arm and another chromosome, and in all three the sequence is identical to the parent's own chromosome over the whole run (Methods, "Comparison of every run with the inherited copy").
   Two of them lie in satellite arrays on both sides (beta satellite between chr1q and chr22p, human satellite 3 between chr1q and chr13p) and the third, between chr13p and chr4p, lies in centromeric transition sequence, as the referee anticipated.
-  The permuted parent-child pairs (major point 2) give the false-positive estimate of the scan.
+  The permuted parent-child pairs (major point 2) show what the scan calls when the inherited copy is absent.
+  In the true transmissions, where it is present, 132 of the 135 runs outside PAR1 are the inherited copy.
 
 **Changes.**
 Results "Direct test for exchange between non-homologous ends".
@@ -788,7 +795,8 @@ Methods "Tests of homogenization" (telomere length).
 
 **Response.**
 We kept the title.
-We kept "unorthodox" because the exchange we describe is of two kinds that "ectopic" or "non-allelic" would each cover only in part: recombination between non-homologous ends, and exchange among copies that are alleles and paralogs at once, such as the acrocentric short arms and PAR1, where non-homologous copies are as similar as alleles (Results, Extended Data Table 1).
+The Introduction defines "unorthodox recombination" as exchange between non-allelic copies, by crossing-over or gene conversion, as opposed to orthodox recombination between homologous chromosomes at the same position.
+The word therefore names the non-allelic exchange that the referee describes, and we use it in the title in this sense only.
 We now test concerted evolution directly (major point 1, Results "Non-homologous ends are homogenized, most strongly near the telomere", Fig. 4).
 The Abstract, Introduction and Discussion now call the exchange between non-homologous ends ectopic.
 
@@ -1181,6 +1189,7 @@ We sampled more than the connectivity threshold so that queries need few transit
 The model reaches a connection probability of 99.99% at 3.2% of the possible pairs, not at the 3.5% we wrote, and we corrected Methods.
 Because alignment is symmetric, sampling 11.6% of the ordered pairs connects about 22% of the unordered sequence pairs, which exceeds the diameter-two threshold of the random-graph model for 466 sequences (about 16%), so any two sequences are expected to be linked through at most one intermediate.
 We added this reasoning to Methods.
+In the pairs we sampled this holds for all 108,345 pairs of sequences: 23,738 are aligned directly and the other 84,607 share at least one sequence aligned to both.
 The sampled survey serves only Fig. 1a.
 The PHR call does not use it, because we call PHRs on a complete all-against-all alignment of the flanks in 5 kb windows (L86-90).
 

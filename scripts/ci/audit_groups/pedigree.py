@@ -254,6 +254,7 @@ def run(A):
     r132 = [r for r in itm if r["state"] == "v132" and r["kind"].startswith("run_")]; kinds = collections.Counter(r["kind"] for r in r132)
     A.fact(G, "the run items of the margin table are the runs of the run table", len(r132) == n and kinds["run_acro_acro"] == len(aa) and kinds["run_PAR_XY"] == len(par), M + "margins_items.tsv")
     A.need(G, L, f"The {len(r132)} runs of the final scan have run margins from {min(float(r['margin']) for r in r132):.3f} to {max(float(r['margin']) for r in r132):.4f} and lie at or below the {ordn(max(map(pc, r132)), 2)} percentile of their transmission, although {len(ex) + len(near)} of them are the inherited copy", M + "margins_items.tsv")
+    A.need(G, L, f"In the true transmissions, where it is present, {len(ex) + len(near)} of the {len(out)} runs outside PAR1 are the inherited copy.", sr)
     TH = 0.01; A.fact(G, "the margin of each of the two chr5q candidates of PAN027 in the original scan is at most 1% in absolute value", all(abs(float(r["margin"])) <= TH for r in c11[1:3]), M + "margins_items.tsv")
     A.need(G, L, f"The margin was {pct(TH, 0)}% or less", M + "margins_items.tsv")
 

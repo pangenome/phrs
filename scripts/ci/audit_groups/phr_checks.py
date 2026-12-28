@@ -111,7 +111,13 @@ def run(A):
     A.need(G, Lt, f"Of the {ncen:,} PHRs that reached {kb(FL)} kb (of {nphr:,}), {len(ac)} are on the acrocentric short arms (median {sg(ac_lo, 2)} to {sg(ac_hi, 2)} Mb per arm, {reach} reach the end of the flank) and {len(xy)} on Xp and Yp (median {sg(xymed, 2)} Mb, the PAR1 boundary).", s5)
     A.need(G, Lt, f"The other {W[len(ot)]} end between {kb(olo)} and {kb(ohi)} kb.", s5)
     A.need(G, Lt, f"Within {kb(FL)} kb the PHR length is identical in {fx(100 * same / nfl, 1)}% of flanks ({same:,} of {nfl:,}), the {len(am)} arms with PHRs do not change, and outside the acrocentric short arms and Xp/Yp the median stays at {kb(med_out[0])} kb.", s5)
-    A.need(G, Lt, f"The censoring is therefore confined to the two compartments that we already treat separately, and the {kb(FL)} kb flank does not change the result elsewhere.", s5)
+    dl5 = collections.defaultdict(list); n5 = collections.Counter(r["arm"] for r in v5)
+    for r in v5:
+        if lp(r) != lr(r): dl5[r["arm"]].append((lr(r) - lp(r)) // 1000)
+    q5, q4 = dl5["chr5q"], dl5["chr4q"]; d4 = collections.Counter(q4).most_common(1)[0]
+    A.fact(G, "the arms with the most changed lengths are 5q, Yq and 4q, all Yq PHRs change, and 5q PHRs only grow, by two values", sorted(dl5, key=lambda a: -len(dl5[a]))[:3] == ["chr5q", "chrYq", "chr4q"] and len(dl5["chrYq"]) == n5["chrYq"] and len(set(q5)) == 2 and min(q5) > 0, s5)
+    A.need(G, Lt, f"The other {nfl - same} change length, {len(q5)} of the {n5['chr5q']} on 5q ({min(q5)} or {max(q5)} kb longer), all {n5['chrYq']} on Yq and {len(q4)} of the {n5['chr4q']} on 4q ({d4[1]} of them {d4[0]} kb longer) among them.", s5)
+    A.need(G, Lt, f"The censoring is therefore confined to the two compartments that we already treat separately and to those {W[len(ot)]} PHRs, and elsewhere the {kb(FL)} kb flank moves the inner boundary of some PHRs, most often on 5q, without changing the arms or the median length.", s5)
     bw = A.grab("submission/scripts/figures/make_fig1b_lengths.R", r"binwidth_kbp <- (\d+)", int) * 1000; n490 = sum(plen(r) >= FL - bw for r in fin)  # last length column of Fig. 1b
     A.need(G, Lt, f"We relabelled the last length column of Fig. 1b as {kb(FL)}+, and its legend now states that this column holds the {n490:,} PHRs of {kb(FL - bw)} kb or more, among them the {ncen:,} that reach the edge of the {kb(FL)} kb flank, whose length is a lower bound.", s5 + " + submission/scripts/figures/make_fig1b_lengths.R")
     A.need(G, Lt, f"We added the {MB5} Mb result as a sentence after the PHR length distribution and in Methods.", s5)

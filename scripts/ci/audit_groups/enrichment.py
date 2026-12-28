@@ -8,7 +8,7 @@ Sources (all of the final set: 38-interval CHM13 PHR BED data/chm13.phrs.final.b
   Z  scripts/ci/zga_dux4_copy_threshold.final.txt and .py (ZGA test with fewer DUX4 copies)
   X  data/audit_sources/enrichment/ (EXACT_TERM_CONTRIBUTORS.final.tsv.gz, final_flank_names.tsv.xz, chm13.phrs.v7_37intervals.bed, MANIFEST.tsv; made by make_enrichment_sources.sh)
   scripts/cladistics/dux4_copies_per_window.tsv, d4z4_xiao2026_read_counts.tsv, compare_d4z4_xiao2026.txt, scripts/ci/telomere_length_by_end.{txt,tsv}"""
-import collections, csv, datetime, gzip, hashlib, io, json, re, statistics as st
+import collections, csv, datetime, gzip, hashlib, io, json, math, re, statistics as st
 import openpyxl
 
 O = "paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/"; X = "data/audit_sources/enrichment/"; C = "scripts/ci/"
@@ -240,6 +240,17 @@ def run(A):
     need(G, L, f"SEPTIN14 copies alone carry the direct term spermatid development in both sets, {spe['PHR_a']} of the {spe['PHR_K']} annotated copies in PHRs and {spe['SD_CTRL_a']} of {spe['SD_CTRL_K']} in the control duplications (fold {float(spe['SD_CTRL_fold']):.1f}, within-family q = {float(spe['SD_CTRL_bh_q']):.3g})", csrc)
     need(G, L, f"which hold {A.WORD[d4c]} DUX4 and {A.WORD[dac]} DUXA copies", csrc)
     need(G, L, f"the {n_sdphr} segmental-duplication loci that overlap PHRs, run as a target in the same way, recover all {sdp['shared']} PHR terms among their {pv['supported']}", m9src)
+    dt = A.tsv(C + "m9_phr_vs_control_direct.tsv"); dsig = [r for r in dt if r["significant"] == "1"]; dsrc = C + "m9_phr_vs_control_direct.tsv"; dfam = collections.Counter(r["phr_largest_family"] for r in dsig)
+    key = lambda r: (r["collection"], r["relation"], r["term_id"]); cnt = {key(r): (r["PHR_a"], r["PHR_K"], r["SD_CTRL_a"], r["SD_CTRL_K"]) for r in cmp if r["PHR_supported"] == "1"}
+    fact(G, "direct test: its terms and copy counts are those of the comparison table, each on a larger share of the PHR copies", {key(r): (r["phr_copies"], r["phr_total"], r["control_copies"], r["control_total"]) for r in dt} == cnt and all(int(r["phr_copies"]) * int(r["control_total"]) > int(r["control_copies"]) * int(r["phr_total"]) for r in dt), dsrc + " + " + csrc)
+    dp, dh = [], 0  # exact tail and Holm recomputed with integers
+    for r in dt:
+        a, K, b, M = (int(r[k]) for k in ("phr_copies", "phr_total", "control_copies", "control_total")); dp.append((sum(math.comb(K, i) * math.comb(M, a + b - i) for i in range(a, min(K, a + b) + 1)) / math.comb(K + M, a + b), r["significant"]))
+    dp.sort(); hs = []
+    for i, (p, s) in enumerate(dp): dh = max(dh, p * (len(dp) - i)); hs.append((dh <= alpha) == (s == "1"))
+    fact(G, "direct test: the exact tails and the Holm correction recomputed here give the same significant terms", all(hs), dsrc)
+    need(G, L, f"Each of the {len(dt)} terms is carried by a larger share of the annotated copies in PHRs than in the control duplications, and for {len(dsig)} of them the difference is significant (one-sided Fisher exact test, Holm correction over the {len(dt)} terms", dsrc)
+    dn = [k for k, _ in dfam.most_common()]; need(G, L, f"{A.WORD[len(dn)].capitalize()} families ({', '.join(dn[:-1])} and {dn[-1]}) are the largest contributors to these {len(dsig)} terms, the copies of one family are not independent, and we had chosen the {len(dt)} terms for their excess in PHRs", dsrc)
     # ---- letter: major point 10 (numbers quoted from the cited publications) ---------------------------------------------------------------------------------------------------------
     for t in ("subterminal caps of a 32-bp satellite interspersed with hyperexpanded segmental duplications sit at 42 and 80 of 96 chromosome tips", "remain associated after the bouquet stage in 32% of pachytene cells", "reached most terminal knobs within 0.165 million years", "Across 117 vertebrate genomes"):
         A.exempt(L, t, A.EXEMPT[5])

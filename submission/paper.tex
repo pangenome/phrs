@@ -113,10 +113,10 @@ Our analyses of heterologous acrocentric chromosomes and complete assemblies
 of human Robertsonian chromosomes established that their short arms recombine
 through shared pseudo-homolog regions (PHRs)
 \cite{Guarracino2023,acrocentric_rdna_robertsonian_deLima2025}. We extended this reference-free, all-to-all pangenome graph approach to the full cohort and all chromosome ends to map inter-chromosomal subtelomeric sharing without chromosomal partitioning, measure how that sharing is organized into sequence communities, and then ask whether ends that share sequence have exchanged it repeatedly rather than duplicated it independently, and whether they also lie close together in the nucleus.
-PHR calling, the sequence communities, population structure and the tests of homogenization compare
+PHR calling, the sequence communities and the comparison of divergence between and within arms compare
 the 465 assemblies with one another, without a reference. CHM13 serves as the coordinate system of the
-genome-wide survey (Fig.~\ref{fig:fig1}a) and the browser views (Extended Data Fig.~\ref{fig:ed1}), and its gene
-annotation is the substrate of the gene-copy enrichment (Extended Data Fig.~\ref{fig:ed2}). The contact
+genome-wide survey (Fig.~\ref{fig:fig1}a), the browser views (Extended Data Fig.~\ref{fig:ed1}), the module maps (Extended Data Fig.~\ref{fig:ed8}) and the genome-wide variants that serve as the baseline of population differentiation. Its gene
+annotation is the substrate of the gene-copy enrichment (Extended Data Fig.~\ref{fig:ed2}), and its gene copies are the sequences with which we find the copies of the duplicon trees (Fig.~\ref{fig:fig4}d, Extended Data Fig.~\ref{fig:ed5}). The contact
 analyses use the assembly of the genome whose contacts were measured.
 
 \subsection*{A whole-genome survey reveals subtelomeric sharing}
@@ -634,7 +634,7 @@ The authors declare no competing interests.
     \textbf{a}, Share of the contacts between pseudo-homolog regions (PHRs) of two chromosome arms whose two pieces of DNA have the same direction relative to their telomeres, in four contact maps.
     Open circles, contacts that one chromosome explains. Filled circles, contacts that no single chromosome explains.
     Ligations have the same direction in half of the cases (dashed line), the two sides of one uncut piece never (Hi-C) or always (Pore-C and CiFi).
-    \textbf{b}, Density of the contacts that no single chromosome explains between the quarter of the pairs of arms with the most similar PHRs, divided by the density between the less similar half (Methods), for all chromosome ends (circles), without the acrocentric short arms (squares) and also without the X and Y chromosomes (triangles).
+    \textbf{b}, Density of the contacts that no single chromosome explains between the quarter of the pairs of arms with the most similar PHRs (counted among the pairs with shared sequence, 192 of all 801 pairs in HG002 and 165 of 688 in CHM13), divided by the density between the less similar half (which includes the pairs without shared sequence, Methods), for all chromosome ends (circles), without the acrocentric short arms (squares) and also without the X and Y chromosomes (triangles).
     In b the four maps hold 2,402 (HG002 Hi-C), 739 (CHM13 Hi-C), 4,810 (Pore-C) and 859 (CiFi) reads with such contacts.
     \textbf{c}, The same ratio by distance from the PHR: contacts inside the PHRs as in b (four maps), those in which each piece fits its own arm better than every other arm and chromosome (inside, unambiguous arm), and contacts of Hi-C reads with one place in the genome next to the PHRs (six genomes).
     Bars, 95\% intervals (a, 1.96 standard errors, b and c, jackknife over the arms).}
@@ -653,7 +653,7 @@ The authors declare no competing interests.
     not a cohesive group. \textbf{b}, Cumulative distribution of substitution divergence, weighted by
     aligned base pairs, for homologous copies of an arm (allelic, median 0.15\%) and copies on different
     chromosomes (paralogous, median 0.89\%). \textbf{c}, Paralogous-to-allelic ratio against distance from
-    the telomere, with one value for each pair of arms on different chromosomes and each distance bin, from alignment records in which both copies lie at the same distance from their telomeres: one curve for each of the 524 pairs of arms with a ratio in at least five bins (grey), the median over the pairs with a ratio in each bin (black, 552 to 51 pairs per bin), and for seven communities the median over the pairs of arms inside the community (coloured; 10 pairs in C7, 6 in C3 and C11, 3 in C8 and 1 in C1, C14 and C15). The set of pairs changes with distance: over the 190 pairs with a ratio in every bin to 50\,kb the median rises from 1.5 at 0--2\,kb to 7.7 at 150--200\,kb. The dotted line marks a ratio of 1, where paralogous copies are as similar as alleles. \textbf{d}, Copy trees of
+    the telomere, with one value for each pair of arms on different chromosomes and each distance bin, from alignment records in which both copies lie at the same distance from their telomeres: one curve for each of the 524 pairs of arms with a ratio in at least five bins (grey), the median over the pairs with a ratio in each bin (black, 552 to 51 pairs per bin), and for seven communities the median over the pairs of arms inside the community (coloured; 10 pairs in C7, 6 in C3 and C11, 3 in C8 and 1 in C1, C14 and C15). The set of pairs changes with distance: over the 99 pairs with a ratio in every bin to 50\,kb and at 150--200\,kb the median rises from 1.5 at 0--2\,kb to 7.7 at 150--200\,kb. The dotted line marks a ratio of 1, where paralogous copies are as similar as alleles. \textbf{d}, Copy trees of
     four duplicon families (neighbour-joining topology, arbitrary root, as Extended Data
     Fig.~\ref{fig:ed5}), with the chromosome arm of each copy in the strip below. In the acrocentric
     short-arm repeat, DDX11L and OR4G, copies from different ends interleave (0 of 5, 3 of 15 and 0 of

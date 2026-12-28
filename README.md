@@ -287,6 +287,7 @@ sbatch --parsable -D $P/matched_sd/ontology_final -o $P/matched_sd/ontology_fina
 - Input: `data/chm13.phrs.final.bed`, `paper_prep/_brainstorming/matched_sd_control/final33/chm13_msd_cen_c0.25.pairs.tsv`.
 - Output: `$P/matched_sd/ontology_final/out.2997034/`, compact copies in `paper_prep/_brainstorming/chm13_copy_enrichment/ontology_final/`.
 - Enrichment with each gene family counted once (none of the 189 terms): `scripts/ci/m9_family_collapsed.sbatch` (runs `m9_family_collapsed.py`, log `scripts/ci/m9_family_collapsed.log`).
+- Copies in PHRs against copies in the matched duplications, term by term (154 of the 189 terms): `python3 scripts/ci/m9_phr_vs_control_direct.py scripts/ci/m9_phr_vs_control_direct.tsv`.
 
 ### 11. Contacts between chromosome ends in Hi-C, Pore-C and CiFi
 

@@ -1,0 +1,190 @@
+collection	relation	term_id	term_name	phr_copies	phr_total	control_copies	control_total	phr_largest_family	fisher_p	holm_p	significant
+GO_CC	ancestor	GO:0005635	nuclear envelope	66	173	1	397	DUX4	1.03729e-37	1.96048e-35	1
+GO_CC	direct	GO:0031965	nuclear membrane	65	173	1	397	DUX4	4.76892e-37	8.96556e-35	1
+GO_BP	ancestor	GO:0070316	regulation of G0 to G1 transition	65	173	1	397	DUX4	4.76892e-37	8.96556e-35	1
+GO_BP	direct	GO:0070317	negative regulation of G0 to G1 transition	65	173	1	397	DUX4	4.76892e-37	8.96556e-35	1
+GO_MF	direct	GO:0000976	transcription cis-regulatory region binding	65	173	2	397	DUX4	1.26047e-35	2.33186e-33	1
+GO_MF	ancestor	GO:0001216	DNA-binding transcription activator activity	74	173	9	397	DUX4	2.93236e-34	5.39555e-32	1
+GO_MF	direct	GO:0001228	DNA-binding transcription activator activity, RNA polymerase II-specific	74	173	9	397	DUX4	2.93236e-34	5.39555e-32	1
+Reactome	direct	R-HSA-9819196	Zygotic genome activation (ZGA)	65	173	4	397	DUX4	3.06326e-33	5.57513e-31	1
+GO_MF	direct	GO:1990837	sequence-specific double-stranded DNA binding	66	173	7	397	DUX4	6.10756e-31	1.10547e-28	1
+GO_MF	direct	GO:0003677	DNA binding	76	173	16	397	DUX4	2.44758e-30	4.40565e-28	1
+GO_BP	direct	GO:0006915	apoptotic process	65	173	7	397	DUX4	2.54804e-30	4.56099e-28	1
+GO_MF	direct	GO:0000977	RNA polymerase II transcription regulatory region sequence-specific DNA binding	74	173	15	397	DUX4	8.83016e-30	1.57177e-27	1
+GO_BP	ancestor	GO:0045893	positive regulation of DNA-templated transcription	84	173	29	397	DUX4	8.67904e-28	1.53619e-25	1
+Reactome	ancestor	R-HSA-9816359	Maternal to zygotic transition (MZT)	65	173	11	397	DUX4	3.78019e-27	6.65313e-25	1
+GO_MF	ancestor	GO:0003700	DNA-binding transcription factor activity	75	173	22	397	DUX4	3.36777e-26	5.89359e-24	1
+GO_BP	ancestor	GO:0006355	regulation of DNA-templated transcription	93	173	45	397	DUX4	6.81642e-26	1.18606e-23	1
+GO_BP	ancestor	GO:0010564	regulation of cell cycle process	75	173	24	397	DUX4	3.74779e-25	6.48367e-23	1
+GO_BP	direct	GO:0008285	negative regulation of cell population proliferation	65	173	14	397	DUX4	3.96548e-25	6.82062e-23	1
+GO_MF	ancestor	GO:0043565	sequence-specific DNA binding	84	173	36	397	DUX4	1.3751e-24	2.35142e-22	1
+GO_BP	ancestor	GO:0051726	regulation of cell cycle	75	173	28	397	DUX4	3.22403e-23	5.48085e-21	1
+GO_BP	direct	GO:0045944	positive regulation of transcription by RNA polymerase II	74	173	27	397	DUX4	3.85511e-23	6.51513e-21	1
+GO_MF	direct	GO:0000981	DNA-binding transcription factor activity, RNA polymerase II-specific	83	173	39	397	DUX4	8.08779e-23	1.35875e-20	1
+GO_MF	direct	GO:0000978	RNA polymerase II cis-regulatory region sequence-specific DNA binding	65	173	19	397	DUX4	3.09592e-22	5.17018e-20	1
+GO_MF	ancestor	GO:0000987	cis-regulatory region sequence-specific DNA binding	65	173	19	397	DUX4	3.09592e-22	5.17018e-20	1
+GO_BP	ancestor	GO:1902680	positive regulation of RNA biosynthetic process	84	173	44	397	DUX4	1.92884e-21	3.18258e-19	1
+GO_BP	ancestor	GO:0042127	regulation of cell population proliferation	67	173	23	397	DUX4	2.72413e-21	4.46757e-19	1
+GO_BP	ancestor	GO:0010948	negative regulation of cell cycle process	65	173	21	397	DUX4	3.29003e-21	5.36275e-19	1
+GO_BP	ancestor	GO:0045786	negative regulation of cell cycle	65	173	21	397	DUX4	3.29003e-21	5.36275e-19	1
+Reactome	ancestor	R-HSA-1266738	Developmental Biology	84	173	47	397	DUX4	2.24041e-20	3.60706e-18	1
+GO_BP	ancestor	GO:0008219	cell death	65	173	23	397	DUX4	3.03285e-20	4.85256e-18	1
+GO_BP	ancestor	GO:0012501	programmed cell death	65	173	23	397	DUX4	3.03285e-20	4.85256e-18	1
+GO_BP	direct	GO:0006357	regulation of transcription by RNA polymerase II	76	173	37	397	DUX4	5.51769e-20	8.71795e-18	1
+GO_BP	ancestor	GO:0051254	positive regulation of RNA metabolic process	84	173	51	397	DUX4	4.8526e-19	7.61858e-17	1
+GO_CC	ancestor	GO:0031967	organelle envelope	66	173	28	397	DUX4	1.47918e-18	2.30752e-16	1
+GO_MF	ancestor	GO:0001067	transcription regulatory region nucleic acid binding	74	173	39	397	DUX4	2.87332e-18	4.45365e-16	1
+GO_CC	direct	GO:0005730	nucleolus	88	173	60	397	DUX4	3.52039e-18	5.4214e-16	1
+GO_MF	ancestor	GO:0003690	double-stranded DNA binding	75	173	41	397	DUX4	4.76638e-18	7.29256e-16	1
+GO_BP	ancestor	GO:0010557	positive regulation of macromolecule biosynthetic process	86	173	61	397	DUX4	5.76601e-17	8.76434e-15	1
+GO_BP	ancestor	GO:0010604	positive regulation of macromolecule metabolic process	88	173	69	397	DUX4	1.05335e-15	1.59056e-13	1
+GO_MF	ancestor	GO:0140110	transcription regulator activity	83	173	61	397	DUX4	1.25846e-15	1.88768e-13	1
+GO_BP	ancestor	GO:2001141	regulation of RNA biosynthetic process	94	173	82	397	DUX4	4.22392e-15	6.29365e-13	1
+GO_BP	ancestor	GO:0048519	negative regulation of biological process	110	173	114	397	DUX4	6.25327e-15	9.25483e-13	1
+GO_BP	ancestor	GO:0048523	negative regulation of cellular process	102	173	101	397	DUX4	2.98811e-14	4.39253e-12	1
+GO_BP	ancestor	GO:0051252	regulation of RNA metabolic process	95	173	89	397	DUX4	6.20261e-14	9.05582e-12	1
+GO_BP	ancestor	GO:0009891	positive regulation of biosynthetic process	86	173	73	397	DUX4	7.13453e-14	1.03451e-11	1
+GO_BP	ancestor	GO:0080090	regulation of primary metabolic process	108	173	116	397	DUX4	1.10254e-13	1.58765e-11	1
+GO_CC	ancestor	GO:0016020	membrane	82	173	67	397	DUX4	1.13929e-13	1.62918e-11	1
+GO_BP	ancestor	GO:0050794	regulation of cellular process	152	173	233	397	DUX4	5.78024e-13	8.20794e-11	1
+GO_CC	ancestor	GO:0031981	nuclear lumen	110	173	126	397	DUX4	1.35244e-12	1.90694e-10	1
+GO_MF	ancestor	GO:0003676	nucleic acid binding	90	173	86	397	DUX4	1.38995e-12	1.94593e-10	1
+GO_BP	ancestor	GO:0060255	regulation of macromolecule metabolic process	109	173	124	397	DUX4	1.44186e-12	2.00418e-10	1
+GO_BP	ancestor	GO:0019219	regulation of nucleobase-containing compound metabolic process	95	173	99	397	DUX4	6.95283e-12	9.5949e-10	1
+GO_CC	ancestor	GO:0012505	endomembrane system	89	173	88	397	DUX4	8.57514e-12	1.17479e-09	1
+GO_CC	ancestor	GO:0043228	membraneless organelle	122	173	161	397	DUX4	2.7696e-11	3.76665e-09	1
+GO_CC	ancestor	GO:0043232	intracellular membraneless organelle	122	173	161	397	DUX4	2.7696e-11	3.76665e-09	1
+GO_BP	ancestor	GO:0010468	regulation of gene expression	97	173	108	397	DUX4	5.94167e-11	7.96184e-09	1
+GO_CC	ancestor	GO:0031974	membrane-enclosed lumen	113	173	145	397	DUX4	1.73245e-10	2.30415e-08	1
+GO_CC	ancestor	GO:0043233	organelle lumen	113	173	145	397	DUX4	1.73245e-10	2.30415e-08	1
+GO_CC	ancestor	GO:0070013	intracellular organelle lumen	113	173	145	397	DUX4	1.73245e-10	2.30415e-08	1
+GO_BP	ancestor	GO:0048522	positive regulation of cellular process	106	173	131	397	DUX4	3.02647e-10	3.93441e-08	1
+GO_BP	ancestor	GO:0009889	regulation of biosynthetic process	98	173	116	397	DUX4	6.24569e-10	8.05694e-08	1
+GO_BP	ancestor	GO:0010556	regulation of macromolecule biosynthetic process	97	173	115	397	DUX4	9.33441e-10	1.1948e-07	1
+GO_BP	ancestor	GO:0050789	regulation of biological process	152	173	254	397	DUX4	1.09225e-09	1.38716e-07	1
+GO_CC	direct	GO:0005654	nucleoplasm	97	173	117	397	DUX4	1.9651e-09	2.47603e-07	1
+GO_BP	ancestor	GO:0019222	regulation of metabolic process	112	173	153	397	DUX4	6.19716e-09	7.74645e-07	1
+GO_BP	ancestor	GO:0009893	positive regulation of metabolic process	90	173	107	397	DUX4	9.34358e-09	1.1586e-06	1
+GO_BP	ancestor	GO:0048518	positive regulation of biological process	106	173	141	397	DUX4	1.02098e-08	1.2558e-06	1
+GO_CC	ancestor	GO:0031090	organelle membrane	79	173	86	397	DUX4	1.06142e-08	1.29493e-06	1
+GO_CC	direct	GO:0005737	cytoplasm	112	173	157	397	DUX4	2.25926e-08	2.73371e-06	1
+GO_BP	ancestor	GO:0065007	biological regulation	152	173	266	397	DUX4	5.15194e-08	6.18233e-06	1
+GO_MF	direct	GO:0005515	protein binding	155	173	279	397	DUX4	1.44297e-07	1.71714e-05	1
+GO_CC	direct	GO:0005634	nucleus	112	173	166	397	DUX4	3.40556e-07	4.01856e-05	1
+GO_MF	direct	GO:0031625	ubiquitin protein ligase binding	18	173	5	397	WASHC1	1.79275e-06	0.000209751	1
+GO_MF	ancestor	GO:0044389	ubiquitin-like protein ligase binding	18	173	5	397	WASHC1	1.79275e-06	0.000209751	1
+GO_BP	ancestor	GO:0098876	vesicle-mediated transport to the plasma membrane	12	173	1	397	WASHC1	4.43242e-06	0.000509729	1
+GO_MF	direct	GO:1904841	TORC2 complex binding	12	173	1	397	RPL23A	4.43242e-06	0.000509729	1
+GO_BP	ancestor	GO:0051098	regulation of binding	14	173	3	397	DDX11	1.03192e-05	0.00116607	1
+GO_BP	direct	GO:0006887	exocytosis	11	173	1	397	WASHC1	1.41312e-05	0.0015827	1
+GO_BP	ancestor	GO:0051099	positive regulation of binding	11	173	1	397	DDX11	1.41312e-05	0.0015827	1
+GO_CC	direct	GO:0000145	exocyst	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0003678	DNA helicase activity	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0003688	DNA replication origin binding	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0004386	helicase activity	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_CC	direct	GO:0005770	late endosome	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_CC	direct	GO:0005776	autophagosome	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0006259	DNA metabolic process	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0006261	DNA-templated DNA replication	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0006356	regulation of transcription by RNA polymerase I	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0006997	nucleus organization	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0007000	nucleolus organization	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0007015	actin filament organization	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0007062	sister chromatid cohesion	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0007063	regulation of sister chromatid cohesion	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0008094	ATP-dependent activity, acting on DNA	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0008186	ATP-dependent activity, acting on RNA	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_CC	ancestor	GO:0008278	cohesin complex	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0010507	negative regulation of autophagy	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0016482	cytosolic transport	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0016818	hydrolase activity, acting on acid anhydrides, in phosphorus-containing anhydrides	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0022617	extracellular matrix disassembly	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0030198	extracellular matrix organization	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_CC	direct	GO:0030892	mitotic cohesin complex	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0031272	regulation of pseudopodium assembly	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0031274	positive regulation of pseudopodium assembly	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0031297	replication fork processing	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0031396	regulation of protein ubiquitination	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0032091	negative regulation of protein binding	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0032456	endocytic recycling	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0034085	establishment of sister chromatid cohesion	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0034314	Arp2/3 complex-mediated actin nucleation	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0034315	regulation of Arp2/3 complex-mediated actin nucleation	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	ancestor	GO:0035014	phosphatidylinositol 3-kinase regulator activity	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0035563	positive regulation of chromatin binding	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0042147	retrograde transport, endosome to Golgi	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0043014	alpha-tubulin binding	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0043139	5'-3' DNA helicase activity	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0045005	DNA-templated DNA replication maintenance of fidelity	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0045010	actin nucleation	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0045142	triplex DNA binding	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0045876	positive regulation of sister chromatid cohesion	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0045943	positive regulation of transcription by RNA polymerase I	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0051100	negative regulation of binding	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0051125	regulation of actin nucleation	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0051880	G-quadruplex DNA binding	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_CC	direct	GO:0071203	WASH complex	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0072710	response to hydroxyurea	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0072711	cellular response to hydroxyurea	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0072718	response to cisplatin	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:0072719	cellular response to cisplatin	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_CC	ancestor	GO:0099023	vesicle tethering complex	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	ancestor	GO:0120545	nucleic acid conformation isomerase activity	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0141039	phosphatidylinositol 3-kinase inhibitor activity	10	173	1	397	WASHC1	4.45664e-05	0.00490231	1
+GO_MF	direct	GO:0160225	G-quadruplex unwinding activity	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:1901836	regulation of transcription of nucleolar large rRNA by RNA polymerase I	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:1901838	positive regulation of transcription of nucleolar large rRNA by RNA polymerase I	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:1904975	response to bleomycin	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:1904976	cellular response to bleomycin	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	direct	GO:1990700	nucleolar chromatin organization	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+Reactome	direct	R-HSA-381038	XBP1(S) activates chaperone genes	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+Reactome	ancestor	R-HSA-381070	IRE1alpha activates chaperones	10	173	1	397	DDX11	4.45664e-05	0.00490231	1
+GO_BP	ancestor	GO:0043393	regulation of protein binding	12	173	3	397	DDX11	8.35563e-05	0.00490231	1
+GO_BP	ancestor	GO:2000779	regulation of double-strand break repair	10	173	2	397	DDX11	0.000196743	0.00944364	1
+GO_BP	ancestor	GO:0038146	chemokine (C-X-C motif) ligand 12 signaling pathway	7	173	0	397	WBP1L	0.000217706	0.0102322	1
+GO_BP	ancestor	GO:0038159	C-X-C chemokine receptor CXCR4 signaling pathway	7	173	0	397	WBP1L	0.000217706	0.0102322	1
+GO_BP	direct	GO:0038160	CXCL12-activated CXCR4 signaling pathway	7	173	0	397	WBP1L	0.000217706	0.0102322	1
+GO_BP	ancestor	GO:0070098	chemokine-mediated signaling pathway	7	173	0	397	WBP1L	0.000217706	0.0102322	1
+GO_BP	ancestor	GO:1990869	cellular response to chemokine	7	173	0	397	WBP1L	0.000217706	0.0102322	1
+GO_CC	ancestor	GO:0005938	cell cortex	20	173	14	397	WASHC1	0.000359177	0.0150855	1
+GO_CC	direct	GO:0005814	centriole	10	173	3	397	WASHC1	0.000627635	0.0257331	1
+GO_BP	ancestor	GO:0006260	DNA replication	10	173	3	397	DDX11	0.000627635	0.0257331	1
+GO_BP	ancestor	GO:0045739	positive regulation of DNA repair	10	173	3	397	DDX11	0.000627635	0.0257331	1
+GO_BP	ancestor	GO:0120034	positive regulation of plasma membrane bounded cell projection assembly	10	173	3	397	WASHC1	0.000627635	0.0257331	1
+GO_BP	direct	GO:2000781	positive regulation of double-strand break repair	10	173	3	397	DDX11	0.000627635	0.0257331	1
+GO_CC	ancestor	GO:0005815	microtubule organizing center	20	173	16	397	WASHC1	0.00101202	0.0364327	1
+GO_BP	direct	GO:0001764	neuron migration	10	173	4	397	SEPTIN14	0.00161822	0.0566379	0
+GO_BP	direct	GO:0007286	spermatid development	10	173	4	397	SEPTIN14	0.00161822	0.0566379	0
+GO_CC	ancestor	GO:0043025	neuronal cell body	10	173	4	397	SEPTIN14	0.00161822	0.0566379	0
+GO_CC	direct	GO:0043204	perikaryon	10	173	4	397	SEPTIN14	0.00161822	0.0566379	0
+GO_BP	direct	GO:1905719	protein localization to perinuclear region of cytoplasm	10	173	4	397	SEPTIN14	0.00161822	0.0566379	0
+GO_CC	direct	GO:0005940	septin ring	10	173	5	397	SEPTIN14	0.00357874	0.107362	0
+GO_CC	direct	GO:0031105	septin complex	10	173	5	397	SEPTIN14	0.00357874	0.107362	0
+GO_CC	direct	GO:0032153	cell division site	10	173	5	397	SEPTIN14	0.00357874	0.107362	0
+GO_CC	ancestor	GO:0032156	septin cytoskeleton	10	173	5	397	SEPTIN14	0.00357874	0.107362	0
+GO_BP	direct	GO:0061640	cytoskeleton-dependent cytokinesis	10	173	5	397	SEPTIN14	0.00357874	0.107362	0
+GO_MF	direct	GO:0019843	rRNA binding	12	173	8	397	RPL23A	0.00495353	0.123838	0
+GO_CC	direct	GO:0001669	acrosomal vesicle	10	173	6	397	SEPTIN14	0.00704054	0.168973	0
+GO_MF	direct	GO:0003727	single-stranded RNA binding	10	173	6	397	DDX11	0.00704054	0.168973	0
+GO_BP	ancestor	GO:0043062	extracellular structure organization	10	173	6	397	WASHC1	0.00704054	0.168973	0
+GO_BP	ancestor	GO:0045229	external encapsulating structure organization	10	173	6	397	WASHC1	0.00704054	0.168973	0
+GO_BP	ancestor	GO:2001252	positive regulation of chromosome organization	10	173	6	397	DDX11	0.00704054	0.168973	0
+GO_MF	direct	GO:0004919	interleukin-9 receptor activity	4	173	0	397	IL9R	0.00828135	0.168973	0
+GO_MF	direct	GO:0019983	interleukin-9 binding	4	173	0	397	IL9R	0.00828135	0.168973	0
+GO_BP	direct	GO:0038113	interleukin-9-mediated signaling pathway	4	173	0	397	IL9R	0.00828135	0.168973	0
+GO_BP	ancestor	GO:0071104	response to interleukin-9	4	173	0	397	IL9R	0.00828135	0.168973	0
+GO_BP	ancestor	GO:0071355	cellular response to interleukin-9	4	173	0	397	IL9R	0.00828135	0.168973	0
+Reactome	direct	R-HSA-8985947	Interleukin-9 signaling	4	173	0	397	IL9R	0.00828135	0.168973	0
+GO_BP	ancestor	GO:0007283	spermatogenesis	10	173	7	397	SEPTIN14	0.0126251	0.168973	0
+Reactome	ancestor	R-HSA-381119	Unfolded Protein Response (UPR)	10	173	7	397	DDX11	0.0126251	0.168973	0
+GO_BP	direct	GO:0007612	learning	9	173	6	397	CIC	0.015294	0.168973	0
+GO_BP	direct	GO:0007613	memory	9	173	6	397	CIC	0.015294	0.168973	0
+GO_BP	direct	GO:0035176	social behavior	9	173	6	397	CIC	0.015294	0.168973	0
+GO_BP	ancestor	GO:0051703	biological process involved in intraspecies interaction between organisms	9	173	6	397	CIC	0.015294	0.168973	0
+GO_MF	direct	GO:0003682	chromatin binding	19	173	25	397	DDX11	0.0421908	0.295335	0
+GO_CC	direct	GO:0055037	recycling endosome	10	173	10	397	WASHC1	0.0485724	0.295335	0
+GO_BP	ancestor	GO:0007611	learning or memory	9	173	11	397	CIC	0.116285	0.581424	0
+GO_BP	ancestor	GO:0000910	cytokinesis	12	173	25	397	SEPTIN14	0.451918	1	0
+GO_BP	ancestor	GO:0051301	cell division	12	173	25	397	SEPTIN14	0.451918	1	0
+GO_CC	direct	GO:0055038	recycling endosome membrane	12	173	26	397	WASHC1	0.496455	1	0
+GO_BP	direct	GO:0016197	endosomal transport	12	173	27	397	WASHC1	0.540167	1	0

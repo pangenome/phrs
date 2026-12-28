@@ -379,7 +379,7 @@ def run(A):
     exp_, fdr, eth = A.grab(nl, r"expected false significant runs <= ([\d.]+)", float), A.grab(nl, r"\(FDR <= ([\d.]+)\)", float), A.grab(nl, r"significant \(E_ge <= ([\d.]+) in their pair\)", float)
     nev = A.grab(nl, r"events all: \d+, with a significant run (\d+)", int)
     need(L, f"we kept a run only when fewer than {eth:g} runs at least as long are expected by chance in that window", nl)
-    need(L, f"Of {runs:,} runs, {sig:,} pass, with at most {exp_:.0f} expected by chance (false discovery rate at most {fdr * 100:.1f}%)", nl)
+    need(L, f"Of {runs:,} runs, {sig:,} pass, and at most {exp_:.0f} would be expected to pass with the sites in random order, {fdr * 100:.1f}% of the runs that pass", nl)
     ev = A.tsv(D + "sites.sig.flagger_events.tsv.xz"); fact("the event table holds the events with a passing run", len(ev) == nev, D + "sites.sig.flagger_events.tsv.xz")
     need(L, f"{nev:,} events contain a passing run", nl)
     fe = D + "sites.sig.flagger_events.log"; nfl, nnb, ncl = (A.grab(fe, rf"'{k}': (\d+)", int) for k in ("flagged", "no_bed", "clean"))
