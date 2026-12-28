@@ -118,6 +118,7 @@ In 24 of the 30 tracts we sampled (20 in one individual and 10 shared, final PHR
 
 *A base-level scan (letter only).*
 The 2 kb scan cannot see conversion tracts shorter than a bin, so we also ran the same test at base resolution, and we report it here rather than in the manuscript.
+The program is `scripts/conversion/conversion_sites.py` in the code repository, and the tables behind these counts are in `data/audit_sources/homogenization/` (events in `sites.sig.flagger_events.tsv.xz`), those of the realignment in `paper_prep/_brainstorming/final33_realign/` and those of the HiFi reads in `paper_prep/_brainstorming/final33_hifi/`.
 At each position we compared the haplotype with the other haplotypes of its own arm and with the copies of every other arm, using at least 20 copies of each.
 We called a donor-type site where at least 90% of the copies of another arm share the haplotype's base and at most 10% of the copies of its own arm do, and a tract where at least two donor-type sites run with no own-arm-type site between them.
 We applied three controls before counting.
@@ -943,7 +944,7 @@ Fig. 3b replaced.
 
 **Response.**
 We removed the mouse contact analysis and with it the comparison of stages, because the mouse reads cannot test contact between chromosome ends (Referee #1, major point 6).
-We state in Methods that all human contact maps come from somatic cells, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic maps of mouse cannot resolve the satellite sequence at the centromere side of its chromosomes.
+We state in Methods that the human contact maps come from somatic cells, which for Pore-C we infer from the reads, and in the Discussion that the human maps are somatic rather than meiotic and that the meiotic maps of mouse cannot resolve the satellite sequence at the centromere side of its chromosomes.
 We leave open whether proximity causes exchange, and we state that outside the acrocentric short arms and the sex chromosomes the contacts do not demonstrate that similar ends meet more often.
 In the Discussion we removed "self-reinforcing", and we now present telomere clustering, ectopic recombination and co-localization as one model consistent with the pattern that our data do not test.
 
@@ -1125,7 +1126,7 @@ Results "Functional enrichment within subtelomeric PHRs", DUX4 paragraph.
 
 **Response.**
 We now state the source of every contact dataset, and its cell type where the release or the BioSample record names it, in the first lines of the Methods section on the contact pipeline.
-All human contact maps come from somatic cells, none from germ cells.
+The human contact maps come from somatic cells where the source is documented, and for HG002 Pore-C, whose release does not name the cells, the Epstein–Barr virus in the reads points to a lymphoblastoid cell line.
 The HG002 Hi-C and CiFi data come from the lymphoblastoid cell line GM24385 (NA24385), the HG002 Pore-C data from HG002 (the release does not name the cell source, but 3.6 and 3.9 per thousand of the reads in its two files map to the Epstein–Barr virus with a mapping quality of at least 20, against 1.0 in the CiFi reads and 0.0003 in the CHM13 Hi-C reads, and the virus lacks the same 11.8 kb in Pore-C and CiFi), and CHM13 Hi-C from the CHM13hTERT cell line, derived from a complete hydatidiform mole.
 The Hi-C reads of HG00658, NA19036, HG02148 and HG02559, which we added for the test next to the PHRs, come from B lymphocytes.
 The mouse reads come from spermatocytes at successive meiotic stages, and we now show that they cannot test contact between chromosome ends (Referee #1, major point 6).
