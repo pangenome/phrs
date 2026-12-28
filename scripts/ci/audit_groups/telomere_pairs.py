@@ -1,7 +1,7 @@
 """Telomere profile per pair of arms (abstract and Results sentences on the ratio toward the telomere).
 Sources in data/audit_sources/terra/: telomere_profile_arm_pairs.{both,arms}.tsv, written by
 scripts/ci/telomere_profile_arm_pairs.py from the per-base table of all 18,794 flanks (job 2995512), and
-sim_dupnull_rep100.arm_pairs.tsv, written by scripts/ci/sim_null_arm_pairs.py from the 300 simulated replicates."""
+sim_dupnull.arm_pairs.tsv.xz, written by scripts/ci/sim_null_arm_pairs.py from the simulated replicates."""
 import ast, csv, lzma, re, statistics as st
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
@@ -9,7 +9,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 def run(A):
     G, P, D = "telomere_pairs", A.PAPER, "data/audit_sources/terra/"
-    BOTH, ARMS, SIM, PY = D + "telomere_profile_arm_pairs.both.tsv", D + "telomere_profile_arm_pairs.arms.tsv", D + "sim_dupnull_rep100.arm_pairs.tsv", "scripts/ci/telomere_profile_arm_pairs.py"
+    BOTH, ARMS, SIM, PY = D + "telomere_profile_arm_pairs.both.tsv", D + "telomere_profile_arm_pairs.arms.tsv", D + "sim_dupnull.arm_pairs.tsv.xz", "scripts/ci/telomere_profile_arm_pairs.py"
     q = lambda x, d: str(Decimal(str(x)).quantize(Decimal(1).scaleb(-d), ROUND_HALF_UP))
     tab = lambda f: list(csv.DictReader(open(A.ROOT / f), delimiter="\t"))
     b = {r["paralogous_divergence_beyond_10kb"]: r for r in tab(BOTH)}; al, lo, hi = b["all"], b["below_1pct"], b["2pct_or_more"]
@@ -30,15 +30,19 @@ def run(A):
         if x["zone_kb"] in ("0-10", "10-500"): z_[x["arm_1"], x["arm_2"]][x["zone_kb"]] = (float(x["paralogous_divergence_pct"]), float(x["allelic_divergence_pct"]))
     both_ = [v for v in z_.values() if len(v) == 2]; ex_ = [((v["10-500"][0] + v["0-10"][1] - v["10-500"][1]) / v["0-10"][1], v["0-10"][0] / v["0-10"][1]) for v in both_]; A.fact(G, "the expectation uses the pairs of arms with both zones", len(ex_) == int(al["arm_pairs"]), TP)
     A.need(G, P, f"Had the paralogous divergence of each pair of arms risen within {cut} kb by as many percentage points as its allelic divergence, the median ratio there would be {q(st.median(e for e, _ in ex_), 1)}, and in {sum(o < e for e, o in ex_)} of the {len(ex_)} pairs the ratio lies below the value expected for that pair", TP)
-    sim = [x for x in tab(SIM) if x["scenario"] != "tipexchange"]; npairs = {int(x["arm_pairs"]) for x in sim}
-    A.fact(G, "the no-exchange simulations are 200 replicates (uniform and tipmu, 100 each) with the same number of arm pairs", len(sim) == 200 and len(npairs) == 1, SIM)
-    A.need(G, P, f"In simulations of a single duplication followed by independent substitution the ratio is lower within {cut} kb in at most {max(int(x['ratio_lower_within_10kb']) for x in sim)} of {min(npairs)} pairs of arms", SIM)
+    sim, ex = [], []  # one row per simulated pair of arms (sim_null_arm_pairs.py): no exchange, and complete exchange in the first 20 kb as positive control
+    for x in csv.DictReader(lzma.open(A.ROOT / SIM, "rt"), delimiter="\t"): (ex if x["replicate"].startswith("tipexchange.") else sim).append(x)
+    far = lambda rows: [x for x in rows if x["measured"] == "1" and float(x["paralogous_pct_beyond"]) >= c2]
+    drop = lambda rows: sum(float(x["paralogous_pct_beyond"]) - float(x["paralogous_pct_within"]) >= PT for x in rows); PT = 1  # fall in percentage points
+    fs, fx_ = far(sim), far(ex); hir = [v for v in both_ if v["10-500"][0] >= c2]; hid = sum(v["10-500"][0] - v["0-10"][0] >= PT for v in hir)
+    A.fact(G, "the pairs of the data at 2% or more are those of the summary table", len(hir) == int(hi["arm_pairs"]), TP + " + " + BOTH)
+    A.fact(G, "positive control: with complete exchange near the telomere every simulated pair measured at 2% or more falls by 1 point or more", len(fx_) > 0 and drop(fx_) == len(fx_), SIM)
+    fall = f"In simulations of a single duplication followed by independent substitution, paralogous divergence is lower within {cut} kb by {PT} percentage point or more in {drop(fs)} of {len(fs):,} pairs of arms that differ by {c2}% or more beyond {cut} kb, against {hid} of the {len(hir)} in the data."
+    A.need(G, P, fall, SIM + " + " + TP)
     LT = A.LETTER; A.need(G, LT, f"the median ratio is {rt} within {cut} kb of the telomere and {rb} beyond, and it is lower within {cut} kb in {al['ratio_lower_within']} of the {al['arm_pairs']} pairs of arms with at least {minkb} kb aligned in both zones", BOTH)
     A.need(G, LT, f"In the {hi['arm_pairs']} pairs of arms that differ by {c2}% or more beyond {cut} kb, the terminal {cut} kb are less divergent in {hi['paralogous_lower_within']}", BOTH)
-    A.need(G, LT, f"In simulations of a single duplication followed by independent substitution the ratio is lower within {cut} kb in at most {max(int(x['ratio_lower_within_10kb']) for x in sim)} of {min(npairs)} pairs of arms", SIM)
+    A.need(G, LT, fall, SIM + " + " + TP)
     A.need(G, LT, f"(ratio of each arm within and beyond {cut} kb of the telomere)", PY)
-    ex = [x for x in tab(SIM) if x["scenario"] == "tipexchange"]
-    A.fact(G, "positive control: with complete exchange near the telomere the ratio is lower within 10 kb in every simulated pair of arms, in every replicate", all(x["ratio_lower_within_10kb"] == x["arm_pairs"] for x in ex) and len(ex) == 100, SIM)
     A.fact(G, "in the pairs below 1% paralogous divergence is lower within 10 kb in a minority, so the text claims copying only for the pairs at 2% or more", int(lo["paralogous_lower_within"]) < 0.5 * int(lo["arm_pairs"]) and int(hi["paralogous_lower_within"]) > 0.9 * int(hi["arm_pairs"]), BOTH)
 
     # ---- Fig. 4c legend: the curves the figure script draws from the per-pair table
@@ -70,6 +74,11 @@ def run(A):
     A.need(G, P, f"in bins of distance from the telomere ({step} kb bins to {fine} kb, coarser beyond), in records whose query and target lie within {offmax} kb of the same distance, divided paralogous by allelic divergence per pair of arms and bin (at least {minkb} kb aligned in each)", PB + " + " + PY)
     sp, sj = open(A.ROOT / SIMPY).read(), open(A.ROOT / SIMJOB).read()
     nh, ln = int(re.search(r'"--n", type=int, default=(\d+)', sp).group(1)), int(re.search(r'"--length", type=int, default=(\d+)', sp).group(1)) // 1000
-    npj = int(re.search(r"PAIRS=(\d+)", sj).group(1)); nrep = int(re.search(r"SEED=\$\(\(i % (\d+) \+ 1\)\)", sj).group(1))
-    A.fact(G, "the job passes neither --n nor --length, so the simulator defaults hold, and the replicate table has the replicates and pairs of the job", "--n " not in sj and "--length" not in sj and {int(x["arm_pairs"]) for x in sim} == {npj} and len(sim) == 2 * nrep, SIMJOB + " + " + SIM)
-    A.need(G, P, f"We simulated {npj} pairs of arms with {nh} haplotypes each ({ln} kb, substitutions only) after one duplication without exchange, with a uniform mutation rate or with the rate raised near the telomere, in {nrep} replicates each", SIMPY + " + " + SIMJOB)
+    npj = int(re.search(r"--pairs (\d+)", sj).group(1)); reps = defaultdict(int)
+    for x in sim: reps[x["theta"], x["replicate"]] += 1
+    A.fact(G, "the job passes neither --n nor --length, so the simulator defaults hold, no replicate has more pairs of arms than the job simulates, and no pair is there twice", "--n " not in sj and "--length" not in sj and max(reps.values()) == npj and len({(x["theta"], x["replicate"], x["arm_1"], x["arm_2"]) for x in sim}) == len(sim), SIMJOB + " + " + SIM)
+    A.fact(G, "every replicate without exchange was run with both mutation rates", {(t, r.split(".", 1)[1]) for t, r in reps if r.startswith("uniform.")} == {(t, r.split(".", 1)[1]) for t, r in reps if r.startswith("tipmu.")}, SIM)
+    rg = lambda v, d: (q(min(v), d), q(max(v), d)); sp_, sa_ = [float(x["paralogous_pct_beyond"]) for x in fs], [float(x["allelic_pct_beyond"]) for x in fs]; rp_, ra_ = [v["10-500"][0] for v in hir], [v["10-500"][1] for v in hir]
+    A.fact(G, "the simulated pairs span the divergence of the real ones (between the arms and between copies of one arm)", min(sp_) <= min(rp_) and max(sp_) >= max(rp_) and min(sa_) <= min(ra_) and max(sa_) >= max(ra_), SIM + " + " + TP)
+    A.need(G, P, f"We simulated pairs of arms with {nh} haplotypes each ({ln} kb, substitutions only) after one duplication without exchange, with a uniform mutation rate or with the rate raised near the telomere, {npj} pairs in each of {len(reps)} replicates, and aligned and counted them as the real data", SIMPY + " + " + SIMJOB + " + " + SIM)
+    A.need(G, P, f"The {len(fs):,} simulated pairs that differ by {c2}% or more span the divergence of the {len(hir)} real ones beyond {cut} kb ({rg(sp_, 1)[0]} to {rg(sp_, 1)[1]}% between the arms against {rg(rp_, 1)[0]} to {rg(rp_, 1)[1]}%, and {rg(sa_, 2)[0]} to {rg(sa_, 2)[1]}% between copies of one arm against {rg(ra_, 2)[0]} to {rg(ra_, 2)[1]}%)", SIM + " + " + TP)

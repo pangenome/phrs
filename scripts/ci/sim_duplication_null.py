@@ -23,6 +23,7 @@ ap.add_argument("--n", type=int, default=20); ap.add_argument("--length", type=i
 ap.add_argument("--block", type=int, default=10000); ap.add_argument("--theta", type=float, default=0.0015)
 ap.add_argument("--paralog", type=float, default=0.0089); ap.add_argument("--tip", type=int, default=20000)
 ap.add_argument("--seed", type=int, default=1); ap.add_argument("--pairs", type=int, default=3)
+ap.add_argument("--arms", type=int, default=2, help="arms per group (2 = pairs); more arms join in a coalescent that starts at the duplication")
 a = ap.parse_args()
 log = lambda s: print(f"[{time.strftime('%F %T %Z')}] {s}", file=sys.stderr, flush=True)
 rng = np.random.default_rng(a.seed); T = a.paralog / a.theta - 1
@@ -32,7 +33,7 @@ if a.scenario == "tipmu":
     d = {int(r["bin_kb"].split("-")[0]): float(r["divergence_pct"]) for r in rows}
     for lo in range(0, 30, 2): mult[lo * 1000:(lo + 2) * 1000] = d[lo] / d[48]
     log("tipmu multipliers per 2 kb bin to 30 kb: " + " ".join(f"{d[lo] / d[48]:.2f}" for lo in range(0, 30, 2)))
-log(f"scenario {a.scenario}, n {a.n} haplotypes per arm, {a.pairs} arm pairs, length {a.length}, block {a.block}, theta {a.theta}, paralog target {a.paralog}, T {T:.3f} (2Ne units), tip {a.tip}, seed {a.seed}")
+log(f"scenario {a.scenario}, n {a.n} haplotypes per arm, {a.pairs} groups of {a.arms} arms, length {a.length}, block {a.block}, theta {a.theta}, paralog target {a.paralog}, T {T:.3f} (2Ne units), tip {a.tip}, seed {a.seed}")
 
 
 def coalesce(k, t0):
@@ -50,23 +51,26 @@ def coalesce(k, t0):
 comp = {65: 67, 67: 65, 71: 84, 84: 71}
 nmut = 0
 for pair in range(a.pairs):
-    ca, cb = 2 * pair + 1, 2 * pair + 2
+    first = a.arms * pair + 1; ca, cb = first, first + 1
     anc = rng.choice(np.frombuffer(b"ACGT", dtype=np.uint8), a.length, p=[0.295, 0.205, 0.205, 0.295])
-    seqs = np.tile(anc, (2 * a.n, 1))
+    seqs = np.tile(anc, (a.arms * a.n, 1))
     for s in range(0, a.length, a.block):
         e = min(s + a.block, a.length); w = mult[s:e]; rate = a.theta / 2 * w.sum()
         pooled = a.scenario == "tipexchange" and s < a.tip
         if pooled:
-            br, _, _ = coalesce(2 * a.n, 0.0); branches = [(l, ln) for l, ln in br]
+            br, _, _ = coalesce(a.arms * a.n, 0.0); branches = [(l, ln) for l, ln in br]
         else:
             branches = []
             tops = []
-            for arm in range(2):
+            for arm in range(a.arms):
                 br, top, tmrca = coalesce(a.n, 0.0)
                 branches += [(frozenset(x + arm * a.n for x in l), ln) for l, ln in br]
                 tops.append((frozenset(x + arm * a.n for x in top[0]), tmrca))
-            tj = max(max(t for _, t in tops), T) + rng.exponential(1.0)  # the two arm ancestors join after the duplication
-            branches += [(l, tj - t) for l, t in tops]
+            tj = max(max(t for _, t in tops), T)  # the ancestors of the arms join after the duplication
+            while len(tops) > 1:
+                m = len(tops); tj += rng.exponential(2.0 / (m * (m - 1))); i, j = sorted(rng.choice(m, 2, replace=False)) if m > 2 else (0, 1)
+                branches += [(l, tj - t) for l, t in (tops[i], tops[j])]
+                tops = [x for q, x in enumerate(tops) if q not in (i, j)] + [(tops[i][0] | tops[j][0], tj)]
         for leaves, ln in branches:
             k = rng.poisson(rate * ln)
             if not k: continue
@@ -74,8 +78,8 @@ for pair in range(a.pairs):
             for p in pos:
                 b = seqs[idx[0], p]; nb = rng.choice([x for x in (65, 67, 71, 84) if x != b])
                 seqs[idx, p] = nb
-    for h in range(2 * a.n):
-        arm = ca if h < a.n else cb
+    for h in range(a.arms * a.n):
+        arm = first + h // a.n
         name = f"SIM{arm:02d}{h % a.n:03d}#1#ctg{arm}_{h % a.n}:0-{a.length - 1}_chr{arm}_parm"
         sys.stdout.write(">" + name + "\n" + seqs[h].tobytes().decode() + "\n")
     da = np.mean([np.mean(seqs[i] != seqs[j]) for i in range(0, 4) for j in range(i + 1, 4)]); dp = np.mean([np.mean(seqs[i] != seqs[a.n + j]) for i in range(4) for j in range(4)])

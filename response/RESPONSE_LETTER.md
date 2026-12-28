@@ -89,7 +89,7 @@ Paralogous copies are 0.89% divergent against 0.15% for allelic copies (medians)
 The ratio of the two is 1.0 in the acrocentric short arms and PAR1, 2.9 to 3.7 in communities C1, C3, C11 and C8, 1.25 in PAR2, 6.9 to 12.3 in C12, C5, C2 and C6, and 27 in C4, a residual pairing of two arms.
 With one value per pair of arms, the median ratio is 1.8 within 10 kb of the telomere and 6.3 beyond, and it is lower within 10 kb in 506 of the 531 pairs of arms with at least 100 kb aligned in both zones.
 In the 187 pairs of arms that differ by 2% or more beyond 10 kb, the terminal 10 kb are less divergent in 181, so terminal sequence was copied between chromosomes after the interior was duplicated.
-In simulations of a single duplication followed by independent substitution the ratio is lower within 10 kb in at most 16 of 20 pairs of arms.
+In simulations of a single duplication followed by independent substitution, paralogous divergence is lower within 10 kb by 1 percentage point or more in 9 of 12,080 pairs of arms that differ by 2% or more beyond 10 kb, against 147 of the 187 in the data.
 
 *Duplicon copy trees.*
 We built neighbour-joining trees of the copies of 24 gene families that have copies at two or more ends, together with the acrocentric short-arm repeat, from 16 to 20 sampled haplotypes per family (9 to 20 of them carry copies) and 27 for the repeat (24 carry copies).
