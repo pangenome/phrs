@@ -13,9 +13,10 @@
 # Other changes besides the input: no CAST, so an empty CAST telomere table in step 2, and in step 5 each PHR sequence gets its own PanSN sample
 # prefix (B6.<end>#1#<end>:a-b, user 2026-12-21): wfmash -Y '#' skips mappings within one prefix, so with the single prefix B6#1# step 6 had
 # 0 mappings (March: B6 vs CAST only). No wfmash -T either: a target prefix puts all sequences in one group (0 mappings, job 2995870). The community script reads chromosome (first chr[0-9XYM]+) and arm (_parm/_qarm) from the same name.
+# With FLANKS=trimmed_flanks.fa.gz and OUT=dir in the environment it starts from those flanks at step 3 (satellite-masked call).
 set -euxo pipefail
 date; hostname
-D=/moosefs/guarracino/HPRCv2; S=$D/scripts; R=$D/PHR_III/mouse_T2T/b6remap; O=$R/phr_1Mb; FLANK=1000000
+D=/moosefs/guarracino/HPRCv2; S=$D/scripts; R=$D/PHR_III/mouse_T2T/b6remap; O=${OUT:-$R/phr_1Mb}; FLANK=1000000
 SEQTK=/moosefs/guarracino/git/seqtk/seqtk; WFMASH=/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin/wfmash; IMPG=/gnu/store/p8prk9q2g3cp4331xh0gkylyk2zv0lvn-impg-0.4.1-1.f773342/bin/impg; CALLER=$D/PHR_III/flank5mb/check/mask/find-multichr-regions-incremental.py
 export PATH="/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin:/moosefs/guarracino/pggb_wfmash023/seqwish/bin:/moosefs/guarracino/pggb_wfmash023/smoothxg/bin:/gnu/store/4yjldswcvgyna7hzpiqdlr7q5ll50c4m-gfaffix-0.2.1/bin:/gnu/store/310psr9h9kzzd4lbssxrzjg53zhqjxrq-time-1.9/bin:/moosefs/guarracino/pggb_wfmash023/smoothxg/deps/odgi/bin:/moosefs/guarracino/pggb_wfmash023/pggb:/moosefs/guarracino/condatools/hicexplorer/3.7.4/bin:$PATH"  # samtools, bgzip, python3 from the hicexplorer envd in the PATH of job 1691805
 RP=/gnu/store/0hfxwjm2jip5i3ydmyy60w44cy466283-profile; r () { env R_LIBS_SITE=$RP/site-library R_LIBS_USER=/nonexistent $RP/bin/Rscript "$@"; }  # R of the human community calls
@@ -24,6 +25,7 @@ which samtools bgzip python3 pigz odgi pggb wfmash seqwish smoothxg gfaffix time
 [ ! -e $O ] || { echo "ERROR $O exists, never overwrite"; exit 1; }
 T=$O.part.$SLURM_JOB_ID; W=/scratch/guarracino/tmp/phrs/phrb6xy.$SLURM_JOB_ID; mkdir -p $W $T; trap 'rm -rf $W' EXIT
 log () { echo "$(date '+%F %T %Z') $*"; }
+if [ -n "${FLANKS:-}" ]; then log "flanks given: $FLANKS"; for x in "" .fai .gzi; do cp $FLANKS$x $T/mouse_subtelo_1Mb_trimmed.fa.gz$x; done; else
 log "step 0: genome"; G=$W/B6XY.PanSN.fa
 cat $D/data/mouse_T2T/B6.PanSN.fa > $G; zcat $R/mhaesc/mhaESC_v1.1.XY.fa.gz | sed -E 's/^>(chr[XY])$/>B6#1#\1/' >> $G; samtools faidx $G
 grep "^B6#1#chr" $G.fai | cut -f1,2 | tee $T/genome_chromosomes.tsv; [ $(grep -c "^B6#1#chr" $G.fai) -eq 21 ]
@@ -40,6 +42,7 @@ log "telomere tracts $(wc -l < $T/B6.telo.tsv)"; cat $T/B6.telo.tsv
 python3 $S/trim_mouse_flanks.py --flanks $T/mouse_subtelo_1Mb.fa --b6-telo $T/B6.telo.tsv --cast-telo $T/CAST.telo.tsv --output $T/mouse_subtelo_1Mb_trimmed.fa
 sed -i 's/_start:/_parm:/g; s/_end:/_qarm:/g' $T/mouse_subtelo_1Mb_trimmed.fa
 bgzip -@ 8 -l 9 $T/mouse_subtelo_1Mb_trimmed.fa; samtools faidx $T/mouse_subtelo_1Mb_trimmed.fa.gz; cut -f1,2 $T/mouse_subtelo_1Mb_trimmed.fa.gz.fai
+fi
 log "step 3: wfmash all-vs-1"
 mkdir -p $T/all-vs-all.p95
 cut -f1 $T/mouse_subtelo_1Mb_trimmed.fa.gz.fai | while read seq; do q=$(echo "$seq" | tr ':@#-' '____')

@@ -33,13 +33,13 @@ def read_fasta(path):
         if line.startswith(">"):
             name = line[1:].split()[0]
             if name in seqs:
-                raise SystemExit(f"FATAL: duplicate name {name} in {path}")
+                raise RuntimeError(f"FATAL: duplicate name {name} in {path}")
             seqs[name] = []
         elif name:
             seqs[name].append(line)
     seqs = {k: "".join(v) for k, v in seqs.items()}
     if len({len(v) for v in seqs.values()}) != 1:
-        raise SystemExit(f"FATAL: sequences of different length in {path}")
+        raise RuntimeError(f"FATAL: sequences of different length in {path}")
     return seqs
 
 
@@ -93,13 +93,17 @@ def run_one(msa, geneconv, outdir, min_complete, gopts, reuse=False, max_cons=0.
             fh.write(f">{k}\n{''.join(v[j] for j in cols)}\n")
     cmd = [geneconv, "aln.fasta", "/w123", "/lp", "/es"] + gopts.split()
     t0 = time.time()
-    if reuse and os.path.exists(os.path.join(wd, "aln.frags")):
+    if reuse and os.path.exists(os.path.join(wd, "aln.frags")) and os.path.getsize(os.path.join(wd, "aln.frags")):
         log(f"{tag}: --reuse, parsing the existing {wd}/aln.frags")
     else:
         res = subprocess.run(cmd, cwd=wd, capture_output=True, text=True)
         open(os.path.join(wd, "geneconv.log"), "w").write(res.stdout + res.stderr)
         if res.returncode != 0:
-            raise SystemExit(f"FATAL: {' '.join(cmd)} exit {res.returncode} in {wd}")
+            why = next((m for m in ("Too few to analyze", "at least three sequences") if m in res.stdout + res.stderr), None)
+            if why is None:  # RuntimeError, not SystemExit: a worker that exits leaves the pool waiting for ever
+                raise RuntimeError(f"FATAL: {' '.join(cmd)} exit {res.returncode} in {wd}")
+            log(f"{tag}: GENECONV does not analyze it ({why})")
+            return dict(row, status="not_run_too_few"), []
     frags_path = os.path.join(wd, "aln.frags")
     npoly = None
     frags = []

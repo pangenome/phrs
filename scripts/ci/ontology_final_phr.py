@@ -11,8 +11,10 @@ contributor, mapping, cohort and community code.
 Regression first: OLD_BED must reproduce the frozen columns (0 rows differ), and the rebuilt ledger with OLD_BED
 must equal the V6 release ledger row for row. After the regression, records of one gene on the same DNA count once
 (one_copy_per_locus.py) and the genome count of every hypothesis is taken over the kept copies.
+ONLY_OWN_ANNOTATION=1 in the environment leaves out, in the PHRs and in the genome, the copies that take their terms from a related functional gene
+(most of them pseudogenes), and keeps those annotated under their own gene.
 usage: ontology_final_phr.py V7_DIR COPY_SOURCE_EVIDENCE_TSV_GZ OLD_BED NEW_BED OUT_DIR"""
-import collections, hashlib, importlib.util, json, sys, time
+import collections, hashlib, importlib.util, json, os, sys, time
 from pathlib import Path
 
 v7dir, evid_path, old_bed, new_bed, out = map(Path, sys.argv[1:6])
@@ -84,7 +86,8 @@ if nd != 0: die("rebuilt contributor ledger differs from the V6 release ledger")
 
 # one copy per stretch of DNA, then the final PHR set
 import one_copy_per_locus
-copies, kept_edges, hyps = one_copy_per_locus.apply(v7, copies, hyps, log); edges = list(kept_edges())
+other = {r["copy_id"] for r in copies if evidence[r["copy_id"]]["disposition"] == "EXPLICIT_RELATED_FUNCTIONAL_GENE"} if os.environ.get("ONLY_OWN_ANNOTATION") == "1" else frozenset()
+copies, kept_edges, hyps = one_copy_per_locus.apply(v7, copies, hyps, log, other); edges = list(kept_edges())
 om, oo = ({r["copy_id"]: d[r["copy_id"]] for r in copies} for d in (om, oo))
 nm, no = membership(bed(new_bed))
 elig = {r["copy_id"] for r in copies if int(r["closure_term_count"]) > 0}
@@ -108,6 +111,7 @@ val = v7.validate_release(out); v7.write_json(out / "V7_VALIDATION.json", val)
 fails = [c for c in val["checks"] if c["status"] != "PASS"]
 for c in fails: log(f"validation FAIL {c['check']}: {json.dumps(c['evidence'])[:400]}")
 EXPECT = {"inherited_v6_frozen_objects", "contributor_ledger_inherited_and_statused"}  # new ledger: other sha256 and row count
+if os.environ.get("ONLY_OWN_ANNOTATION") == "1": EXPECT.add("coordinate_copies_not_source_collapsed")  # it needs the DUX4-like copies with the terms of DUX4, which this run leaves out
 other = [c["check"] for c in fails if c["check"] not in EXPECT]
 ifz = next(c for c in val["checks"] if c["check"] == "inherited_v6_frozen_objects")["evidence"]
 if other or (ifz["status"] != "PASS" and ifz["errors"] != ["v6_exact_contributor_checksum"]): die(f"unexpected validation failures {other} {ifz['errors']}")

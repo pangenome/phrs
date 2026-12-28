@@ -3,7 +3,7 @@
 
 Pairs of arms share arms, so pairs are not independent: the communities are permuted over the arms with community sizes fixed, and in
 HG002 both haplotype copies of an arm move together. Pairs of the same chromosome are left out. p = (1 + permutations with B/W at most
-the observed one) / (1 + permutations). The observed B/W must equal bw_mantel_pairsets.tsv (754-seed partition, pairs 'inter').
+the observed one) / (1 + permutations). The observed B/W must equal bw_mantel_pairsets.tsv (754-seed partition, pairs 'inter') when the run is listed there.
 Also printed: the same test on the mean rank of contact (within minus between), and B/W with its p after removing groups of arms:
 the acrocentric short arms with the X and Y arms, and each community with two or more arms in turn (largest p and largest B/W).
 usage: bw_community_permutation.py ASSIGNMENTS.tsv BW_MANTEL_PAIRSETS.tsv N_PERM OUT.tsv RUN_DIR... (RUN_DIR/*_contact_matrix.tsv)"""
@@ -36,8 +36,9 @@ def test(m, keep, n):
 def one(d):
     run = os.path.basename(d.rstrip("/")); f = glob.glob(f"{d}/*_contact_matrix.tsv")
     if len(f) != 1: raise SystemExit(f"FATAL {d}: {len(f)} matrices")
-    m = pd.read_csv(f[0], sep="\t", index_col=0); r = test(m, lambda x: True, nperm); g = REF.loc[run]
-    if not np.isclose(r["BW"], g.BW, rtol=1e-9) or r["pairs"] != g.n_within + g.n_between: raise SystemExit(f"FATAL {run}: B/W {r['BW']} over {r['pairs']} pairs, reference {g.BW}")
+    m = pd.read_csv(f[0], sep="\t", index_col=0); r = test(m, lambda x: True, nperm)
+    if run not in REF.index: log(f"{run}: no reference B/W for this run")
+    elif (g := REF.loc[run]) is not None and (not np.isclose(r["BW"], g.BW, rtol=1e-9) or r["pairs"] != g.n_within + g.n_between): raise SystemExit(f"FATAL {run}: B/W {r['BW']} over {r['pairs']} pairs, reference {g.BW}")
     n2 = nperm // 10; x = test(m, lambda z: not ACRO_XY(z), n2); multi = [c for c, k in a.Community.value_counts().items() if k > 1]
     loo = {c: test(m, lambda z: COM[z] != c, n2) for c in multi}; wp = max(loo, key=lambda c: loo[c]["p_BW"]); wb = max(loo, key=lambda c: loo[c]["BW"])
     r.update(run=run, n_perm=nperm, no_acro_XY_arms=x["arms"], no_acro_XY_BW=x["BW"], no_acro_XY_p=x["p_BW"], leave_one_community_max_p=loo[wp]["p_BW"], leave_one_community_max_p_without=wp, leave_one_community_max_BW=loo[wb]["BW"], leave_one_community_max_BW_without=wb)
@@ -47,4 +48,4 @@ def one(d):
 if __name__ == "__main__":
     log(f"assignments {asg}, reference {ref_tsv}, {nperm} permutations ({nperm // 10} for the subsets), seed {SEED}, {len(sys.argv) - 5} runs")
     with ProcessPoolExecutor(8) as ex: rows = list(ex.map(one, sys.argv[5:]))
-    t = pd.DataFrame(rows); t = t[["run"] + [c for c in t if c != "run"]].sort_values("run"); t.to_csv(out, sep="\t", index=False, float_format="%.6g"); log(f"every observed B/W equals the reference; wrote {out} ({len(t)} rows)")
+    t = pd.DataFrame(rows); t = t[["run"] + [c for c in t if c != "run"]].sort_values("run"); t.to_csv(out, sep="\t", index=False, float_format="%.6g"); log(f"{t.run.isin(REF.index).sum()} of {len(t)} observed B/W checked against the reference, all equal; wrote {out} ({len(t)} rows)")

@@ -38,6 +38,7 @@ echo "ontology on the final PHR set start $(date '+%F %T %Z')"
 $PY "$IN/ontology_final_phr.py" "$E/ontology_v7" "$E/ontology_v6/COPY_SOURCE_EVIDENCE.tsv.gz" "$IN/chm13.phrs.v7_37intervals.bed" \
   "$IN/chm13.phrs.final.bed" "$W/out/v7final" 2> >(tee "$W/out/v7final.log" >&2)
 echo "ontology on the final PHR set end $(date '+%F %T %Z')"
+if [ "${ONLY_OWN_ANNOTATION:-0}" = 1 ]; then cp -r "$W/out" "$OUT_BASE/out.$SLURM_JOB_ID"; echo "only own annotation: done $(date '+%F %T %Z')"; exit 0; fi  # the duplication control is not run on this subset
 echo "M9 on the final PHR set start $(date '+%F %T %Z')"
 M9_PHR_FROZEN=0 $PY "$IN/m9_matched_sd_enrichment.py" "$E/ontology_v7" "$IN/chm13.phrs.final.bed" "$IN/$PAIRS" \
   "$W/out/v7final/TERM_RESULTS.tsv.gz" "$W/out/m9sd" 2> >(tee "$W/out/m9sd.log" >&2)

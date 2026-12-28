@@ -8,9 +8,9 @@
 # Null for the distance profile: simulated flanks (scripts/ci/sim_duplication_null.py, made on the workstation because the
 # cluster Python has no numpy) aligned all-against-all with the command of the final alignments (wfmash -p 95 -F 0.01, one run
 # per target with --target-prefix), then telomere_end_ratio_curves.py as for Fig. 4c.
-# usage: sbatch -o LOG sim_dupnull.sbatch SCENARIO   (reads $R/sim_dupnull/in/SCENARIO.fa, writes $R/sim_dupnull/SCENARIO/)
+# usage: sbatch -o LOG sim_dupnull.sbatch SCENARIO   [OUTNAME]   (reads $R/sim_dupnull/in/SCENARIO.fa, writes $R/sim_dupnull/OUTNAME, default SCENARIO)
 set -euxo pipefail
-SC=$1; R=/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns; IN=$R/sim_dupnull/in/$SC.fa; OUT=$R/sim_dupnull/$SC
+SC=$1; R=/moosefs/guarracino/HPRCv2/PHR_III/final33_reruns; IN=$R/sim_dupnull/in/$SC.fa; OUT=$R/sim_dupnull/${2:-$SC}
 PY=/gnu/store/0lgafk053frwnlxa6fqdd0xk357mh6gd-python-3.11.14/bin/python3
 WF=/moosefs/guarracino/pggb_wfmash023/wfmash/build/bin/wfmash; BGZ=$(ls -d /gnu/store/*htslib-1.19*/bin/bgzip | head -1); ST=$(ls -d /gnu/store/*samtools-1.19*/bin/samtools | head -1)
 log () { echo "[$(date '+%F %T %Z')] $*"; }
@@ -25,5 +25,8 @@ m=$(ls $W/paf/*.paf.gz | wc -l); [ $m -eq $n ] || { log "ERROR $m PAFs for $n ta
 log "wfmash done: $m PAFs, $(zcat $W/paf/*.paf.gz | wc -l) records, mappings reported $(cat $W/paf/*.err | awk '/Found [0-9]+ mapping records/ {f += $3} END {print f + 0}')"
 $PY $R/scripts/telomere_end_ratio_curves.py --pafdir $W/paf --workers 14 --out $W/out/curves > $W/out/curves.stdout 2> $W/out/curves.log
 log "curves: $(tail -1 $W/out/curves.log)"
+cut -f1 $W/s.fa.fai > $W/keep.txt; printf "" | $BGZ > $W/nomask.tsv.gz
+$PY $R/scripts/divergence_by_distance_per_base.py --pafdir $W/paf --mask $W/nomask.tsv.gz --keep $W/keep.txt --workers 14 --out $W/out/divergence_by_distance.tsv 2> $W/out/divergence_by_distance.log
+log "per base: $(tail -1 $W/out/divergence_by_distance.log)"
 mkdir -p $OUT.part && cp $W/out/* $OUT.part/ && mv $OUT.part $OUT
 log "done: $(ls $OUT | tr '\n' ' ')"
