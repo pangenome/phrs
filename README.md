@@ -23,7 +23,7 @@ This is a research repository, not a software package. Most analyses read large 
 | `scripts/hic/`, `scripts/human/`, `scripts/mouse/` | sequence-versus-contact analyses for Hi-C, Pore-C, CiFi and mouse meiotic Hi-C |
 | `scripts/popgen/` | population differentiation (Hudson F<sub>ST</sub>) |
 | `scripts/pedigree/` | the WashU pedigree analyses |
-| `response/` | the point-by-point response to the referees and the notes behind each answer |
+| `response/` | `RESPONSE_LETTER.md` is the point-by-point response to the referees (the only current letter), `PEER_REVIEW.md` holds the letter of the editor and the referee reports, and the rest is working material behind the answers |
 | `end-to-end-report/` | a 14-section report of the whole analysis (`end-to-end-report/README.md` is the table of contents) |
 | `slides/` | conference decks |
 

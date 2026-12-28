@@ -433,7 +433,7 @@ def main():
             "fraction of candidate windows whose paralogous match beats the "
             "homologous match")
 
-    # telomeric-60kb context: the block quoted in response/01_evidence_log_pedigree.txt
+    # telomeric-60kb context: the block quoted in archive/response_drafts/01_evidence_log_pedigree.txt
     for chrom in markers:
         if chrom not in chrom_lengths:
             continue

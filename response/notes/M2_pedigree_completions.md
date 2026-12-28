@@ -10,7 +10,7 @@
 > Kept here as the historical record of how the call was made and why it failed.
 
 
-> Provenance for this note: see `response/PROVENANCE.md` (tool versions: `response/notes/tool_versions_and_pins.md`).
+> Provenance for this note: see `archive/response_drafts/PROVENANCE.md` (tool versions: `response/notes/tool_versions_and_pins.md`).
 
 Status: three completions delivered as artifacts + measurements. Written 2026-10-16 by
 `deepseek-flash-writer`. All numbers below were produced by the commands shown, on the
@@ -33,7 +33,7 @@ R1-M2 "What we did"); this note covers the other three.
 
 | file | what it is |
 |---|---|
-| `data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz` | IMPG class-winner table (layer provenance per `response/01_evidence_log_pedigree.txt`: sweepga 0.1.1 FastGA f32 10:10 → IMPG 0.4.1), 352,940 rows, 177,998 distinct 2 kb windows |
+| `data/fig5_PAN027pat_vs_PAN011_joint.class_winners.impg_similarity.tsv.gz` | IMPG class-winner table (layer provenance per `archive/response_drafts/01_evidence_log_pedigree.txt`: sweepga 0.1.1 FastGA f32 10:10 → IMPG 0.4.1), 352,940 rows, 177,998 distinct 2 kb windows |
 | `data/fig5_PAN027pat_vs_PAN011_joint.query.fa.fai` | recipient (query) contigs — PAN027 paternal |
 | `data/fig5_PAN027pat_vs_PAN011_joint.target.fa.fai` | donor/competitor (target) contigs — PAN011 both haplotypes |
 | `/moosefs/guarracino/HPRCv2/PHR_III/pedigrees/washu_v131/assemblies_v11/PAN027_pat_HiFi_element_final_pat.v1.1.raw.fa.gz.fai` | assembly truth for item 3 (read fine, no timeout) |
@@ -148,7 +148,7 @@ majority of the genome, and a positive margin is by itself a top-1% event.
 Candidate windows are **derived, not hard-coded**: on each marker query chromosome, the longest
 run inside the terminal 100 kb satisfying the scan's own run filter (see §2). This independently
 reproduces the coordinates already reported by hand in
-`response/01_evidence_log_pedigree.txt` (chr5q 182.052–182.080 Mb, 28 kb; chr9q telomere-first
+`archive/response_drafts/01_evidence_log_pedigree.txt` (chr5q 182.052–182.080 Mb, 28 kb; chr9q telomere-first
 ~13–57 kb block), which is a useful cross-check on the two artifacts.
 
 Per-window margins and their genome-wide percentiles (`candidate_window` rows in the TSV;
@@ -202,7 +202,7 @@ and the retained tract is not even in the top tail of the genome:
 The point-by-point's existing concession ("margins are ≤1%") is correct and is now quantified
 genome-wide. Discrimination for the chr9q case has to come from the structural evidence
 (module present on the father's chr9 h2, absent from his chr9 h1; coverage exclusion of the
-homologue), exactly as `response/01_evidence_log_pedigree.txt` rev 11/12 argues — not from the
+homologue), exactly as `archive/response_drafts/01_evidence_log_pedigree.txt` rev 11/12 argues — not from the
 margin. This note should be cited for the distribution, not as support for a margin-based call.
 
 ---

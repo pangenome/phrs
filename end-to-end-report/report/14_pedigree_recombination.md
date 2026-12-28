@@ -36,7 +36,7 @@
 > concerted-evolution result now carried by Figure 5 of the manuscript.
 >
 > **Sources of truth for the current position:**
-> `response/01_evidence_log_pedigree.txt` (REV 13 at the head),
+> `archive/response_drafts/01_evidence_log_pedigree.txt` (REV 13 at the head),
 > `response/notes/fig5_retraction_and_concerted_evolution_story.md`,
 > `response/notes/recent_upstream_updates_20261117.md`,
 > `response/notes/andrea_patch_reconciliation.md`, `response/notes/1p5q_resolution.md`,

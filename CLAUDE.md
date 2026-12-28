@@ -47,6 +47,9 @@ identity heatmaps (`identity_heatmap_chr*.pdf`) in `identity_heatmaps/`.
   `jnl.cls`): `paper.tex` (single file, no `\input`), `bibliography.bib`,
   bundled `jnl.cls`+`mathphys.bst`, `fig/{MainFigures,ExtendedDataFigures}/`.
   See "Paper submission (LaTeX)" below.
+- `response/RESPONSE_LETTER.md`: the point-by-point response to the referees (the
+  only current letter). `response/PEER_REVIEW.md` holds the letter of the editor and
+  the referee reports. The rest of `response/` is working material.
 - `paper_prep/lit_review/topic_NN_*.{md,bib}` — 14 per-topic literature
   reviews; `SYNTHESIS_v2.typ` renders the unified review.
 - `paper_prep/surveys/SURVEY_NN_*.md` — section-by-section evidence

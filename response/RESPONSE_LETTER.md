@@ -134,7 +134,7 @@ A single copy per arm can also leave runs of donor-type sites, so these counts a
 For events shared by several individuals we cannot tell an old conversion from an ancestral state retained on some haplotypes without an outgroup, so we do not date them.
 
 *What the tests do not show.*
-The copy trees and the conversion scan show repeated exchange between non-homologous ends.
+The copy trees and the conversion scan point to repeated exchange between non-homologous ends.
 The divergence profile shows that terminal sequence was copied after the interior was duplicated in the most divergent pairs of arms, but it does not separate repeated exchange from one later copy.
 None of the three tests gives a rate of events or dates them.
 They also show that exchange is not uniform, because in the trees the TUBB8 and FAM87 copies of each end form their own clade.
@@ -844,7 +844,7 @@ We did both, and we answer in detail under major point 1.
 **Response.**
 We agree that the paper must keep sharing, exchange and proximity apart, and we rewrote the opening of the Discussion and the aim at the end of the Introduction to do so.
 Earlier work described subtelomeres as mosaics of duplicated segments (Linardopoulou et al. 2005) and showed that the acrocentric short arms form one recombining community (Guarracino et al. 2023).
-What is new is that high-identity sharing extends to 41 of 48 arms in 465 assemblies and is organized into communities, that tests of homogenization now show repeated exchange rather than independent duplication (Referee #1, major point 1), that a three-generation pedigree shows no exchange outside PAR1, and that in the human maps contacts are denser between ends that share more sequence when we take all ends together, an excess that we cannot demonstrate without the acrocentric short arms and the sex chromosomes, nor when we keep only the contacts in which each piece fits its own arm best.
+What is new is that high-identity sharing extends to 41 of 48 arms in 465 assemblies and is organized into communities, that tests of homogenization now point to repeated exchange rather than independent duplication (Referee #1, major point 1), that a three-generation pedigree shows no exchange outside PAR1, and that in the human maps contacts are denser between ends that share more sequence when we take all ends together, an excess that we cannot demonstrate without the acrocentric short arms and the sex chromosomes, nor when we keep only the contacts in which each piece fits its own arm best.
 We removed a sentence that extended a causal loop from the acrocentric short arms to other modules without a test.
 The Discussion now states that it remains open whether proximity causes exchange.
 

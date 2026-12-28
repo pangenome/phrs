@@ -1,6 +1,6 @@
 # chr1p / chr5q: what it is, and why it is not the 9q/3q case
 
-Sources: `response/01_evidence_log_pedigree.txt` rev 10-12; `response/notes/9q3q_locus_full_report.md` §6-8;
+Sources: `archive/response_drafts/01_evidence_log_pedigree.txt` rev 10-12; `response/notes/9q3q_locus_full_report.md` §6-8;
 cohort numbers from `hprc_heterolog_divergence_pairs.tsv`.
 
 ## What was found

@@ -10,7 +10,7 @@
 > Kept here as the historical record of how the call was made and why it failed.
 
 
-> Provenance for this note: see `response/PROVENANCE.md` (tool versions: `response/notes/tool_versions_and_pins.md`).
+> Provenance for this note: see `archive/response_drafts/PROVENANCE.md` (tool versions: `response/notes/tool_versions_and_pins.md`).
 
 Reads: PAN011 (DAD) ONT, 4 runs `SRR37826054`-`57`, mapped to the PAN011 v1.31 assembly; PAN027
 (SELF) ONT, 2 runs `SRR37826068`-`69`, mapped to PAN027 v1.31. Source dir

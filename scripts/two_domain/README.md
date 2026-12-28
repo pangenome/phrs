@@ -111,7 +111,7 @@ inside the claimed 7-11 copies. The node-level test decides whether that
 
 ### Primate single copy (now possible)
 
-Diploid T2T ape assemblies are available (see `response/PROVENANCE.md` P18):
+Diploid T2T ape assemblies are available (see `archive/response_drafts/PROVENANCE.md` P18):
 
 ```
 /moosefs/guarracino/chr14-del/assemblies/primates/
@@ -122,7 +122,7 @@ Chromosome-scale, and PanSN names carry the **human homolog**
 (`chr1_hap1_hsa1`), so the ortholog assignment needed for a copy-number
 comparison is already in the headers.
 
-Design (from `response/ROADMAP_analysis_integration.md` section D, which applies
+Design (from `archive/response_drafts/ROADMAP_analysis_integration.md` section D, which applies
 to the whole primate extension):
 
 **Step 1, build the query.** The query is the human f7501 copy, cut out of the

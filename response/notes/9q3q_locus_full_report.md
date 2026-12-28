@@ -13,7 +13,7 @@
 Date: 2026-10-23. Naming: **SELF = PAN027** (focal), **DAD = PAN011**, MOM = PAN010, KID = PAN028
 (`PEDIGREE_NAMING.md`). This report supersedes and consolidates
 `M2b_9q3q_read_support.md`, `M1c_duplicon_monophyly.md` (for this locus) and the 9q/3q parts of
-`03_change_log.md`. Provenance: `response/PROVENANCE.md`; tool pins:
+`archive/response_drafts/03_change_log.md`. Provenance: `archive/response_drafts/PROVENANCE.md`; tool pins:
 `response/notes/tool_versions_and_pins.md`.
 
 ## 1. What the pipeline actually does (and which quantity is which)

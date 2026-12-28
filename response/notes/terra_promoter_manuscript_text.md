@@ -338,7 +338,7 @@ abstracts/metadata through Europe PMC. No DOI, volume or page number below is fr
 
 `submission/paper.tex` currently has only ED Figs. 1–4 in `\section*{Extended Data Figure Legends}`,
 and it does not yet contain the divergence-vs-distance material that ED Fig. 6 carries (see
-`response/ROADMAP_analysis_integration.md`, Batch 2 and Batch 4). These insertions travel with that
+`archive/response_drafts/ROADMAP_analysis_integration.md`, Batch 2 and Batch 4). These insertions travel with that
 pending patch.
 
 1. **Results — `\subsection*{Community structure of subtelomeric sharing}`.** One forward-pointing
@@ -373,13 +373,13 @@ pending patch.
    `response/notes/telomeric_cpg_island_terra.md` — replace the unverified 75% prevalence figure with
    39/46 \cite{Santagostino2025} and drop the unverified TAR1/CTCF sentence.
 9. **Reviewer-response letter — `response/02_letter_draft_v1.md`,** tracked in
-   `response/REAL_REVIEW_MAP.md` and `response/POINT_BY_POINT.md`. Add the point a referee is most
+   `archive/response_drafts/REAL_REVIEW_MAP.md` and `response/POINT_BY_POINT.md`. Add the point a referee is most
    likely to raise: *why is the first ~6 kb of every chromosome end excluded, and is that not an
    artefact?* The answer is now positive rather than defensive — the region is the TERRA promoter
    array, a copy-variable shared repeat, so the ratio is undefined there by construction, and the
    exclusion follows a quantitative rule rather than an eyeball. Cross-reference
-   `response/06_answers_stats_and_bib.md` so the discarding rule sits with the other statistical
-   controls, and record the change with its numbers in `response/03_change_log.md`.
+   `archive/response_drafts/06_answers_stats_and_bib.md` so the discarding rule sits with the other statistical
+   controls, and record the change with its numbers in `archive/response_drafts/03_change_log.md`.
 10. **Figure provenance.** The hatching in `scripts/ci/telomere_end_ratio_curves.py` (and
     `scripts/ci/make_end_curve_figure.py`) must derive from the per-bin allelic values in the JSON and
     print a legend label matching the caption wording, so figure and caption cannot drift apart.

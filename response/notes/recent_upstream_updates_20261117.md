@@ -7,7 +7,7 @@ Checked after `dc4fbbc`. Two contributors pushed work after our last exchange.
 Uploaded four items to main (`eaa487d`) and then deleted all four (`0bac6eb`, `ad49d63`, `ec442b2`,
 `dc4fbbc`), leaving main net-zero; the files live on `origin/FarLa`.
 
-Recovered from history: `response/REPORT_PAN027_chr9_linear.md`, a 648-line work report on the PAN027
+Recovered from history: `archive/response_drafts/REPORT_PAN027_chr9_linear.md`, a 648-line work report on the PAN027
 chr9 analysis. Its most useful content is a **sample-identity mapping** that our notes never had:
 
 | sample | ONT accessions | label in `washu_v131/ont/` |

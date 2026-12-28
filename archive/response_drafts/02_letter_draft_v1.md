@@ -560,7 +560,7 @@ sample is over unordered pairs and the realised fraction of unordered pairs is h
 ordered figure suggests.
 
 **Code availability.** We have added an index of question → script → input → output → note →
-figure (`response/MATERIALS.md`) and per-figure `sources.tsv` manifests. **A repository-level
+figure (`archive/response_drafts/MATERIALS.md`) and per-figure `sources.tsv` manifests. **A repository-level
 README describing the directory structure as the referee asks is still outstanding** and will be
 in the resubmission.
 
@@ -608,5 +608,5 @@ in the resubmission.
 - `submission/supporting_material/ED_community_tier_table.tsv` and
   `ED_exchange_regimes_table.tsv` — the community tiers and the R / 1/(R−1) ladder (Extended Data
   Tables 1 and 2).
-- `response/MATERIALS.md` — question → script → input → output → note → figure index.
+- `archive/response_drafts/MATERIALS.md` — question → script → input → output → note → figure index.
 - `RESPONSE_CHANGELOG.md` — item-by-item log with the numbers behind each change.

@@ -1,6 +1,6 @@
 # L5 — Data consistency reconciliation + LaTeX patch snippets
 
-> Provenance for this note: see `response/PROVENANCE.md` (tool versions: `response/notes/tool_versions_and_pins.md`).
+> Provenance for this note: see `archive/response_drafts/PROVENANCE.md` (tool versions: `response/notes/tool_versions_and_pins.md`).
 
 STATUS: COMPLETE. Four deliverables written; appending log kept in step order.
 
