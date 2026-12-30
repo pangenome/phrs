@@ -3,8 +3,8 @@
 ## Project: subtelomeric PHR analysis
 
 Research repo, not a software product. Inter-chromosomal subtelomeric sequence
-sharing across 232 HPRCv2 individuals (465 near-complete assemblies, 15,668 PHRs, 41 signal-bearing
-arms, 15 arm-level / 50 sequence-level communities), plus 3D-genome validation
+sharing across 232 HPRCv2 individuals (465 near-complete assemblies, final set 15,641 PHRs on 18,794
+flanks, 41 signal-bearing arms, 15 arm-level / 49 sequence-level communities on the final graph), plus 3D-genome validation
 (Hi-C, Pore-C, CiFi, Dip-C, sperm sc, RPE-1, mouse meiosis). Outputs are a
 14-section analysis report, paper figures, and slide decks.
 
@@ -23,9 +23,8 @@ paths:
   community assignments, 3D-validation tables, enrichment outputs.
 - `/moosefs/erikg/phrs/` — mirror of this repo.
 
-A worktree without moosefs access cannot rebuild figures or run figure scripts.
 Pre-rendered upstream artifacts that figures vendor are committed in dedicated
-folders: input data (BEDs, GFF3, `*.tsv.gz`, PHR gene lists) in `data/`;
+folders: input data (BEDs, GFF3, `*.tsv.gz`) in `data/`;
 genome-wide and inter-chromosomal coverage plots (`p_genome_wide_*`,
 `p_combined_*`, `p_num_chromosomes*`) in `inter-chr-plots/`; per-chromosome
 identity heatmaps (`identity_heatmap_chr*.pdf`) in `identity_heatmaps/`.
@@ -34,13 +33,12 @@ identity heatmaps (`identity_heatmap_chr*.pdf`) in `identity_heatmaps/`.
 
 - `end-to-end-report/report/01_pipeline.md` … `14_pedigree_recombination.md` —
   14-section analysis report; `end-to-end-report/README.md` is the TOC.
-- `paper_prep/figures/{fig1..fig4, ed1..ed5, ed8, nj_tree_arms}/` — one directory
-  per paper figure. `ed6` and `ed7` slots are intentionally empty; do not
-  create stubs. Each `fig*/`+`ed*/` has a single `figure_<id>.R` (`fig2/`
-  uses `figure_fig2.py`), `sources.tsv` (input/output manifest), `caption.md`,
-  and rendered PDF+PNG. `nj_tree_arms/` is an exception: script is
-  `nj_tree.R`, outputs `nj_tree_annotated.{pdf,png}`, no `sources.tsv` /
-  `caption.md`.
+- `paper_prep/figures/` — per-figure directories from several drafts, each
+  with its script, `sources.tsv` (input/output manifest), `caption.md` and
+  rendered PDF+PNG. Directory names follow older numberings and do NOT match the
+  submission (e.g. `fig5_concerted/` makes submission Fig. 4, `ed3/` is a
+  superseded figure and `ed3_module_maps/` makes ED8). The generator of every
+  submission figure is listed in `submission/scripts/figures/README.md`.
 - `paper_prep/synthesis/` — paper-level artifacts (`ABSTRACT_BoG.md`,
   `ABSTRACT_nature.md`, `REFERENCES_v3.bib`, `CROSSWALK.md`).
 - `submission/` — the active LaTeX manuscript (Springer Nature
@@ -100,11 +98,8 @@ cd submission
 make            # or: bash compile.sh
 ```
 
-`compile.sh` runs `pdflatex -> bibtex (main) -> bibtex Meth -> bibtex Supp ->
-pdflatex -> pdflatex` and must exit 0; it produces `paper.pdf`. Three separate
-bibliographies via `multibib`/`newcites` (main, `Meth`, `Supp`) — each needs
-its own `bibtex` pass, hence the `.aux`/`.bbl` for `Meth` and `Supp`. `Supp`
-may be empty (compile.sh tolerates that bibtex failure). Keep `paper.tex` a
+`compile.sh` runs `pdflatex -> bibtex paper -> pdflatex -> pdflatex` and must
+exit 0; it produces `paper.pdf`. One bibliography (`\bibliography{bibliography}`). Keep `paper.tex` a
 single file — the Springer Nature template forbids `\input{...}`. `make clean`
 removes all build artifacts. `BUILD_LOG.md` records the last validated compile.
 If a build dies on `Unicode character ... not set up for use with LaTeX`, the
@@ -117,33 +112,47 @@ multi-pass `compile.sh` stdout.
 
 The manuscript narrative follows the BoG-2026 talk: deck `paper_prep/paper
 figures for Concerted evolution ... .pptx` + transcript
-`paper_prep/Session7-PopulationGenomics.en.srt` are the source of truth for the
+`submission/notes/Session7-PopulationGenomics.en.srt` are the source of truth for the
 story (extract slide images with python-pptx; recurse `GROUP` shapes or you
-miss grouped figures, e.g. slide 10 and the mouse panel on slide 20). Five main
-figures map to deck slides, each panel stacked or side-by-side per author
-direction: Fig1 genome-wide homology + PHR lengths (slides 3,4); Fig2 PGGB
-hairball on top, tree-ordered + community-ordered Jaccard heatmaps side-by-side
-below (6,10,12); Fig3 browser views, each pair stacked — C1 4q/10q DUX4
-(14), C2 10p/18p TUBB8B (15), C11 5q/6q OR4F (16); Fig4 sequence-vs-3D scatter +
-Pore-C community heatmap (21,22); Fig5 WashU pedigree untangle (24/26).
-Extended Data includes ED1 = human sequence-to-3D contact replicates and ED2 =
-the CHM13 V7 copy-number-aware functional-component heatmap across chromosome
-ends. The active labels are `fig:ed1`, `fig:ed2`, and `fig:fig1..fig5`; ED2 is
-`fig/ExtendedDataFigures/ED_Fig2_copy_number_ontology_heatmap.pdf`.
+miss grouped figures, e.g. slide 10 and the mouse panel on slide 20). Since the
+2026-12-08 meeting the paper has four main figures: Fig. 1 genome-wide sharing +
+PHR lengths (slides 3,4); Fig. 2 PGGB graph layout on top, tree-ordered and
+community-ordered Jaccard heatmaps below (6,10,12); Fig. 3 contacts
+between similar subtelomeres (direction of the two pieces, density ratio, ratio by
+distance from the PHR, replaces slides 20-22); Fig. 4 concerted
+evolution (allelic vs paralogous divergence, exchange regimes). Extended Data
+(numbered in the order of first citation in the text since 2026-12-19, user):
+ED1 UCSC browser views of C1, C2 and C11 (the submitted Fig. 3, deck slides
+14-16); ED2 CHM13 V7 copy-number-aware functional-component heatmap; ED3
+correlation of similarity and contact by mapping quality, real maps and misplaced
+reads alone; ED4 allelic, paralogous and community-level
+divergence; ED5 duplicon copy trees; ED6 divergence ratio against distance from
+the telomere; ED7 pedigree, panels A-C (the submitted Fig. 5); ED8 module maps.
+The pairwise-alignment figure and the pedigree candidate panel
+were removed on 2026-12-10 (user). Labels are `fig:fig1..fig4` and
+`fig:ed1..ed8`, and file names match the numbers (`FigN*`, `ED_FigN*`, `tif/`,
+`MainFigures/ED1*` for the browser panels), except the three ED7 pedigree panels
+`MainFigures/Fig5A_pedigree.pdf`, `Fig5B_zoom9q3q.pdf`, `ED7C_paternal_corrected.png`,
+whose names `scripts/pedigree/fig5_v131_check/p1/p1_paths.patch` checks. All community figures use the 754-seed
+partition and the final PHR set.
 Writing follows Guarracino et al. 2023 (the Nature acrocentric-recombination
 paper, `~/Downloads/papers/RecombAcroChro_*.pdf`): short bold results-section
 headers (`\subsection*{...}` inside the body), a measured "we find / we
 observe" cadence, single-paragraph abstract. To keep the draft consistent with
 the talk, reviewer-era analyses without a figure (within-community
-heterogeneity, popgen/FST, the 14-test 3D forest + controls, CEPH1463 and RPE-1)
-were CUT from the body AND the corresponding Methods subsections; recover from
-git history if a reviewer asks. The final validated V7 physical-copy ontology
+heterogeneity, the 14-test 3D forest + controls, CEPH1463 and RPE-1) were CUT
+from the body AND the corresponding Methods subsections; recover from git
+history if a reviewer asks. Population differentiation (Hudson F_ST by
+superpopulation) was later restored in Results and Methods for referee 1. The final validated V7 physical-copy ontology
 enrichment is intentionally restored across Results, Methods and Discussion,
 with ED2 and compact supporting tables.
-ASSET STATUS: main-figure PNG placeholders that remain slide-derived may include
-speaker-note annotations and should be regenerated from `paper_prep/figures/`.
-The active ED1 and ED2 PDFs are analysis-rendered submission assets; the old
-multi-figure Extended Data set is no longer referenced by `paper.tex`.
+ASSET STATUS: every figure in `paper.tex` is rendered by a script listed in
+`submission/scripts/figures/README.md`, except ED1 (UCSC hs1 browser
+screenshots). Fig. 1A comes from `submission/scripts/figures/make_fig1a_genomewide.R`,
+not from the external `pangenome/HPRCv2` repo. Source Data (one xlsx per figure) are in
+`submission/source_data/`, written by `submission/scripts/source_data/` (Fig. 4 by
+`paper_prep/figures/fig5_concerted/figure_fig5_concerted.py`, ED7 by `submission/scripts/make_pedigree_source_data.py`). `Source_Data_Fig2.xlsx`
+(25.2 MB) stays out of git (user 2026-12-11) and is rebuilt by its script.
 
 ## Figures (R / Python)
 
@@ -169,14 +178,17 @@ are external inputs.
 - Arms: `chr1_p`, …, `chr22_q`, `chrX_p`, `chrX_q`, `chrY_p`, `chrY_q`
   (48 total, 41 with signal). Some upstream tables use `_parm`/`_qarm`; figure
   scripts normalise before joining.
-- Communities: arm-level Leiden k=15 (cross-checked by UPGMA k=14);
-  sequence-level Leiden k=50.
+- Communities: arm-level Leiden, 15 communities, the partition found in 754 of
+  1,000 seeds (C3 = 3q 11p 15q 19p, C8 = 7p 9q 16q), file
+  `data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv`; the 213-seed
+  partition of the submission (C3 = 3q 7p 9q 11p 16q 19p, C8 = 15q) is in git
+  history only (`git show cdd53c0:<same path>`). Cross-checked by UPGMA k=14; sequence-level Leiden 49 on
+  the final graph (50 in the submission).
 - PHR (pseudo-homolog region; formerly "pseudohomologous region"): telomere-anchored 500 kb flank from a contig
-  >= 1 Mb that aligned at >= 95% identity to another arm. 15,668 PHRs across
-  18,827 flanks.
-- CHM13-coordinate PHR BEDs in `data/`: `data/chm13.phrs.bed`,
-  `data/chm13.phrs.no_acro.bed`, `data/CHM13-HG002.sub-telo-phrs.bed` (all
-  repo-root input data now lives under `data/`).
+  >= 1 Mb that aligned at >= 95% identity to another arm. Final set: 15,641 PHRs
+  across 18,794 flanks (33 ends excluded, call w500final33.f773342); the
+  submission had 15,668 PHRs across 18,827 flanks.
+- CHM13-coordinate PHR intervals: `data/chm13.phrs.final.bed`.
 
 ## Large analysis artifacts
 

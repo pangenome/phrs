@@ -37,6 +37,7 @@ ap.add_argument("--inter", action="store_true", help="drop pairs of the same chr
 ap.add_argument("--out", required=True)
 ap.add_argument("--arm-cov", nargs="+", default=[], help="LABEL=PATH per contact label: per-arm covariates (arm_covariates.py); "
                 "each column enters the partial Mantel as pair sum and absolute pair difference")
+ap.add_argument("--groups", action="store_true", help="also the partial correlation with one group of covariates removed (without) and with one group alone (only), no p value")
 a = ap.parse_args()
 AC = {}
 for spec in a.arm_cov:
@@ -145,6 +146,14 @@ for spec in a.contact:
         p = (1 + (null[:, k] >= obs[k]).sum()) / (1 + a.perm)
         out.write(f"{name}\t{lab}\tall\t{n}\t{len(I)}\t{obs[k]:.3f}\t{p:.2g}\n")
         print(f"{name}\t{lab}\tall\tarms {n}\tpairs {len(I)}\trho {obs[k]:.3f}\tp {p:.2g}")
+    if a.groups:
+        G = {}
+        for j, cov in enumerate(covn, 1):
+            G.setdefault("arm type" if j <= 3 else "chromosome size" if "size" in cov else cov.replace(" sum", "").replace("|", "").replace(" difference", ""), []).append(j)
+        part = lambda c_: np.corrcoef(resid(rankdata(s), X[:, c_]), resid(rc, X[:, c_]))[0, 1]; every = list(range(X.shape[1]))
+        for g, js in G.items():
+            for lab, c_ in (("without", [j for j in every if j not in js]), ("only", [0] + js)):
+                out.write(f"{name}\tpartial_{lab}\t{g}\t{n}\t{len(I)}\t{part(c_):.4f}\tNA\n")
     for j, cov in enumerate(covn, 1):
         print(f"   covariate {cov}: rho with contact {spearman(X[:, j], c):.3f}, with similarity {spearman(X[:, j], s):.3f}")
     for lab, sel in (("same-type pairs", typ[I] == typ[J]), ("p-q pairs", typ[I] != typ[J]),
