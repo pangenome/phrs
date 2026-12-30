@@ -364,6 +364,11 @@ We took the sequence from the inner edge of each PHR to 1 Mb from it and searche
 At 100 to 600 kb from the PHR the ratio is 1.1 (0.82 to 1.55) for all ends, 1.1 (0.82 to 1.54) without the acrocentric short arms and 1.1 (0.81 to 1.51) also without X and Y.
 All three intervals include 1, so next to the PHRs we do not demonstrate an excess for any set of ends.
 
+The submitted flank matrices themselves do not test the sequence next to the PHRs: they summed whole 50 kb bins that overlap the 100 kb window, so up to 50 kb of PHR entered on the PHR side (73.8% of the weight in CHM13, 37.7% in HG002 at 50 kb), and the 100 kb flanks of the acrocentric short arms, Xp and Yp (and Yq in two genomes) are still PHR in the 5 Mb call.
+On the same 50 kb bins, reads simulated without any contact between chromosomes give a Mantel correlation of 0.52 to 0.54 in CHM13 (real 0.53) and 0.50 to 0.51 in HG002 (real 0.52).
+On the exact 100 kb windows (both mates inside), the correlation is 0.202 in CHM13 and 0.342 in HG002 at 50 kb, and without the arms above 0.101 and 0.160.
+In simulated contacts with known places, planted in PHRs, two extra edits leave 99.95 to 100% of the kept contacts on the right arm while 56 to 76% of the correct contacts are lost, and at two or more extra edits at most 1 planted contact of 2,220 is on the wrong arm; the filters change the correlation no more than thinning the same number of contacts at random (0.110 against 0.080, 0.023 to 0.135, in CHM13; 0.143 against 0.146, 0.105 to 0.189, in HG002 at margin 3).
+
 **Changes.**
 Results "Contacts between similar subtelomeres", new text.
 Fig. 3 and Extended Data Fig. 3 are new.

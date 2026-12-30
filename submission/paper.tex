@@ -326,6 +326,7 @@ In this last set only one of the four maps has an interval above 1, Pore-C (1.6,
 With only the contacts in which each piece fits its own arm better than every other arm and chromosome, the three ratios are 1.8 (0.97 to 3.19), 1.2 (0.73 to 2.05) and 1.0 (0.67 to 1.40).
 Next to the PHRs (100 to 600 kb from them), Hi-C read pairs of six genomes in which each mate needs at least three more edits on every other chromosome than at its own place give ratios of 1.1 (0.82 to 1.55) for all ends, 1.1 (0.82 to 1.54) without the acrocentric short arms and 1.1 (0.81 to 1.51) also without X and Y (Fig.~\ref{fig:fig3}c).
 All three intervals include 1, so next to the PHRs we do not demonstrate an excess for any set of ends.
+On the submitted 50 kb flank bins, reads simulated without any contact between chromosomes give the same correlation as the real maps (0.52 to 0.54 in CHM13, 0.50 to 0.51 in HG002), and on the exact 100 kb windows, without the arms whose flank is still PHR in the 5 Mb call (13p 14p 15p 21p 22p, Xp, and Yp and Yq where present), the correlation is 0.10 in CHM13 and 0.16 in HG002.
 So these maps do not demonstrate that similar ends other than the acrocentric short arms and the sex chromosomes meet more often.
 The contacts are also not demonstrably denser between arms of one community (1.8 times, 0.91 to 3.75), and a test of single PHRs against matched segmental duplications far from the telomeres cannot decide whether the two differ (Methods).
 
@@ -1144,6 +1145,7 @@ The expected number for a pair of arms is its density (arm effects, covariates a
 For the four added genomes we computed the eigenvector with the functions of hicPCA one chromosome at a time, which gives the values of hicPCA on all 46 chromosomes of HG002.
 In these genomes eight PHRs lie on contigs shorter than 10 Mb, too short for a compartment, and an arm without a value took the median of the other genomes.
 We fitted the six genomes together, separately for contacts with both mates up to 100 kb, 100 to 600 kb and 600 to 1,000 kb from the PHR.
+The exact windows keep the contacts with both mates inside the 100 kb next to the PHR; arms whose 100 kb flank is still PHR in the 5 Mb call (13p 14p 15p 21p 22p, Xp, and Yp and Yq where present) are left out in the clean set.
 On maps that we drew for 100 to 600 kb with a ratio of 1 and 1.5 and the numbers of contacts of the real maps (96 draws each), the interval lies above 1 in 0\% and 100\% of the draws, and in 7\% and 95\% with an own effect of similarity at every arm (standard deviation 0.3 of the log ratio).
 
 \subsection*{Read-level simulation}

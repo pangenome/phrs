@@ -1,0 +1,11 @@
+file	origin	origin_md5	how
+step2_mantel_inter.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2/{HG002,CHM13}.{301,302,303,real_def}/stats_*/	-	Mantel (mantel_inter.py of notes/flank_bridge) on the flank matrices of the contact-free maps (seeds 301-303) and the real control (real_def), 50, 20 and 10 kb
+series2_CHM13_50000_a0.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/	-	fb_series.py armset 0 (all arms), exact 100 kb window, 50 kb, row ex_all; copy of notes/flank_bridge/
+series2_HG002_50000_a0.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/	-	fb_series.py armset 0 (all arms), exact 100 kb window, 50 kb, row ex_all; copy of notes/flank_bridge/
+series2_CHM13_50000_a3.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/	-	fb_series.py armset 3 (without the arms whose 100 kb flank is PHR), exact 100 kb window, 50 kb, row ex_all
+series2_HG002_50000_a3.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/	-	fb_series.py armset 3 (without the arms whose 100 kb flank is PHR), exact 100 kb window, 50 kb, row ex_all
+thin2_CHM13_50000_a3.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/	-	fb_thin2.py armset 3, 500 draws, 50 kb, row ex_margin3
+thin2_HG002_50000_a3.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/	-	fb_thin2.py armset 3, 500 draws, 50 kb, row ex_margin3
+step4b_margin_other.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/genome_split/{hg002hictrue36,chm13true36,ptrue127,true116}.wgh.tsv	-	accuracy of the margin min(other_a, other_b) at 1, 2, 3, 9 and the lost share of the planted true contacts, own edits <= 10
+side_shares.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step3/pairs_flank_{CHM13,HG002}.v3.tsv.gz and 50 kb bins of HiC/{CHM13,HG002}/hicpro_output/cool/	-	weight share of the 50 kb flank matrices by side of the two mates
+armsets_phrflank.tsv	octopus01:/moosefs/guarracino/HPRCv2/PHR_III/flank5mb/sat5mb/full5mb48/F001full.f773342.all18794.calls.tsv	0edea9c80902b5f51b4db74d77095bcd	arms whose 100 kb flank is 100% PHR in the 5 Mb call, with HiC/{G}/contig_rename.tsv and realdist/neighbours/{G}.windows.tsv
