@@ -55,3 +55,32 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   grep/find/du/glob over /moosefs; address explicit files or use repo manifests.
   Lane E has tables (mantel_reproduction.tsv, mantel_unmasked_on_satpairs.tsv,
   mantel_arm_permutation.tsv) but no report.md yet. Other lanes also still without report.md.
+
+## 2026-12-31 · L5 · Lanes complete; dialectician round 1 launched
+- All five lane workers completed; reports, tables, scripts committed (`37d4ff06`).
+  Headline numbers from the five reports:
+  - A: original flank Mantel reproduced exactly (0.5330 CHM13 / 0.5243 HG002 at 50 kb);
+    published 50 kb bins put 73.8% / 37.7% of weight on PHR-side overhang; exact 100 kb window
+    all arms 0.202 / 0.342; clean arms 0.101 / 0.160; clean+margin3 0.110 / 0.143;
+    MAPQ>=2 is the dominant filter (82.5% / 97.0% pairs lost) -> clean rho 0.099 / 0.031;
+    six-genome clean margin3 mean 0.176 (0-100 kb) / 0.199 (100-600 kb), positive in all six.
+  - B: the drop is NOT explained by random thinning (z -11.1/-8.4 exact window; -3.3/-4.0 clean arms);
+    but on clean arms the read-level filters change rho no more than random thinning, except
+    CHM13 margins slightly above; retention concentrates in the similarity classes removed.
+  - C: `real_def` is the valid control (0.524/0.533), `real` a discarded 500 kb attempt;
+    contact-free simulations reproduce the published-bin rho because the bins contain PHR
+    sequence (they give 0.13-0.18/0.13-0.16 on the exact clean-flank window); they underproduce
+    clean-arm contacts 2.5x/11.3x; the HG002 "excess" shrinks to ~0.6 thinning SD when counts
+    matched; planted-contact table reproduced but its denominator is the searched subset and
+    its cost does not transfer to the (easier-to-place) flank contacts.
+  - D: on the same matrix Mantel, B/W and Poisson estimate different things; per-arm effects
+    absorb node contact propensity (rho ~0.90) and arm degree correlates with similarity
+    exposure (0.62-0.68); cross-fitted held-out Poisson ratios shrink to 1.05-1.09 (six
+    genomes) / ~0.95 (CHM13), while the original 50 kb association survives cross-fitting
+    (15-29x); matched-SD overlap is limited (100/357, 215/734).
+  - E: four-stage Mantel and satellite masking reproduce exactly; 5,045,957/6,272,911 (80.4%)
+    contacts both on minor satellite, 99.892% opposite repeat-unit; MAPQ>=20 leaves almost
+    nothing; outside satellite 96-99% opposite; same-direction ligation-like subset tiny
+    (2,712 certain, 178 outside satellite); haploid contact-free simulations reproduce ~0.80.
+- **Dialectician round 1** launched (`openai-codex/gpt-6.3-astra:max`, run c440410c) on the
+  five lane reports; brief `reconciliation/briefs/dialectician_round1.md` (`0200f5bc`).
