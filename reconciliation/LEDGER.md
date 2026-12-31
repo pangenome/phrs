@@ -204,3 +204,14 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
 - Annotated accordingly (dated head note, original text unchanged): dialectician_round2.md,
   lanes/D/report_r2.md, lanes/D/report.md, lanes/C/report_r2.md, lanes/B/report_r2.md.
   REPORT.md amended by the parallel worker.
+
+## 2026-12-31 · L17 · Bringing the revised verdict into the manuscript and the letter
+- Operator directed the revised conclusion be written into the paper, the letter to the editor
+  and the response to the reviewer, with GLM-5.3 (lunaroute, max thinking) as writer, then a
+  harmonization pass; the per-arm pitfall to be explained in the letter, not the manuscript.
+- Two GLM-5.3 writers (98351f2a paper.tex; 2877514d RESPONSE_LETTER.md). Paper: abstract, Results
+  contacts, Discussion, Methods density model (per-arm removed), Fig 3 legend rewritten to the
+  marginal estimates and "association established; localization open". Letter: contact answers
+  rewritten to the marginal numbers + new "What we tried and the per-arm caveat" paragraph.
+- Harmonization pass (GLM-5.3, 3d57cd09) launched; its `find /gnu/store` (hung) was killed and
+  steered to the exact texlive store paths for the build.
