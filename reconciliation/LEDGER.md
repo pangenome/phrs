@@ -126,3 +126,7 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
 - r2_known_attenuation.py (planted positive R=3 / neutral R=1 models through nested uniqueness
   filters; dialectician order D), single-threaded, log growing (2.37 -> 3.15 KB in 50 s), 18 of
   ~27 att configs printed. Left running.
+
+## 2026-12-31 · L11 · Lane C HG002 edit search inspected (left running)
+- genome_edits.exhaustive on HG002.fa.gz (~31 cores), output tmp/sim_edits_HG002.tsv growing;
+  same as L9 (CHM13). Left running.
