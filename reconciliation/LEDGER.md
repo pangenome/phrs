@@ -134,3 +134,33 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
 ## 2026-12-31 · L12 · Lane E round 2 diploid feature pass inspected (left running)
 - r2_diploid_feature_analysis.py (GATC cut distance, orientation, per-run targets and controls),
   ~103% CPU, reading (rchar 47.0 -> 47.2 MB in 5 s), log buffered, left running.
+
+## 2026-12-31 · L13 · Round 2 complete; dialectician round 2 launched
+- Round-2 lane reports committed (`c80d336e`); brief `7a8b6a10`; dialectician round 2 launched
+  (`openai-codex/gpt-6.3-astra:max`, run 0760fd19).
+- Round-2 headlines:
+  - A: no near-specific excess: six-genome clean margin-3 mean rho 0.176 (0–100 kb) / 0.199
+    (100–600) / 0.117 (600–1000); well-placed same-direction contacts 0.098/0.188/0.125 —
+    distance-invariant, not PHR-local. HG002 MAPQ=0 carries rho 0.189 vs 0.077 for MAPQ>=1
+    (genome-specific, ambiguity within chromosome end).
+  - B: HG002 MAPQ>=1 exceptional (737 contacts, rho 0.056 vs thinning 0.144, z=-3.69); the
+    association sits in MAPQ=0 (0.217 vs 0.143). CHM13 no exception (0.098 vs 0.097). PHR
+    ratio attenuation: UNIQUE 0→1→3 reduces reads 8810→2679→722, ratio 2.962→1.758→1.612
+    (mode 0) / 1.512→0.969→0.665 (mode 2); UNIQUE real selection retains top-similarity
+    molecules preferentially while simulated exposure removes top-similarity preferentially.
+  - C: the cis-only simulation is structurally empty after the margin filter (0/521 CHM13,
+    2/290 HG002 survive vs 55%/83% of real clean-arm contacts). A similarity-neutral
+    arm-propensity background predicts margin-3 maps within 0–7%; adding similarity improves
+    held-out LL only modestly (ΔLL +11.2 at margin 3 vs +187.9 at margin 0). Flank-planted
+    true contacts retain 92.5%/89.8% at margin 3 vs PHR-planted 10.8–12.4%. PHR ratio
+    attenuation is a rule change (joint extra-edits>=3 vs per-mate margin).
+  - D: corrected 33-arm universe diagnostics (degree–similarity 0.30–0.39, not 0.62–0.68);
+    grouped CV held-out top ratios 1.061 [0.89,1.31] / 1.077 [0.88,1.39]; no distance
+    interaction (-0.109 log, CI crossing zero); four-map PHR fit reproduced to 1e-15; planted
+    positive model predicts persistence where observed falls 1.51→0.97→0.67.
+  - E: on identical positive-exposure cells, haploid contact_sat0.5 20 kb real 0.879 vs far
+    0.715/near 0.572 (within pp 0.820 vs 0.519/0.542); at 50 kb far matches real. Zero-exposure
+    correction changes bin50keep rho 0.275–0.345 → 0.674–0.739. Diploid target molecules
+    artifact-like: 0.80% same direction, 97.4% MAPQ<=1, 52% in haploid remap, 15.6% same arm,
+    0.11% certain; a modest same-direction signal survives at ≥5 bin pairs (leptotene/diplotene
+    0.24–0.25, p 0.004) from chr11p–chr12p and chr12p–chr18p.
