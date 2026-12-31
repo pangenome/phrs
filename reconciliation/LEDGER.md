@@ -215,3 +215,20 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   rewritten to the marginal numbers + new "What we tried and the per-arm caveat" paragraph.
 - Harmonization pass (GLM-5.3, 3d57cd09) launched; its `find /gnu/store` (hung) was killed and
   steered to the exact texlive store paths for the build.
+
+## 2026-12-31 · L18 · Harmonization pass complete; paper and letter committed
+- GLM-5.3 writers' rewrite + harmonization pass committed (`fafbd840`): paper.tex and
+  RESPONSE_LETTER.md now carry the revised verdict with the marginal (covariates-kept) estimates
+  (four-map 2.8/2.4/2.0 -> 2.1/1.8/1.5 -> 1.6/1.2/0.9; six-genome flank 1.55/1.74/1.48 with arm
+  bootstrap intervals). TP per-arm numbers in the letter only as internal sensitivity; manuscript
+  has no per-arm mention. Build exit 0, 0 undefined, 73 pp.
+- Harmonizer fixes: removed the per-arm-era "median ratio 1.5 by permutation" sentence and the
+  per-arm community 1.8 sentence from paper.tex; four-map marginal ratios are now stated as
+  point estimates (no resampling interval computed); interval statements reattributed.
+- REPORT.md top/§5 aligned to the covariates-kept marginal (2.811/2.400/2.014 ...); intercept-only
+  marginal kept as reference only.
+- OUTSTANDING (flagged by harmonizer): Fig 3 + Source Data still carry per-arm estimates and must
+  be re-rendered from the marginal tables (per-map marginal estimates for Fig 3b do not exist yet
+  - need a contact_certain_ratio.py run without arm effects); planted-ratio calibrations in
+  paper/letter were computed under the per-arm pipeline; scripts/ci/audit_groups/contact3d.py
+  checks the old sentences.

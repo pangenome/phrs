@@ -48,18 +48,22 @@ not a confounder. **The marginal (no per-arm effect) estimates are therefore pri
 | six-genome flank, margin≥3, 0–100 kb | **1.551** | 1.023–2.538 / 0.972–2.689 |
 | six-genome flank, margin≥3, 100–600 kb | **1.740** | 1.134–2.849 / 1.032–2.998 |
 | six-genome flank, margin≥3, 600–1000 kb | 1.484 | 0.883–2.467 |
-| four-map PHR, joint extra edits ≥3 | **3.110 / 2.746 / 2.210** | all arms / no acro-p / no X/Y |
-| + per-mate margin ≥1 | 2.496 / 1.963 / 1.569 | all arms / no acro-p / no X/Y |
-| + per-mate margin ≥3 | 2.226 / 1.479 / 1.001 | all arms / no acro-p / no X/Y |
+| four-map PHR, joint extra edits ≥3 | **2.811 / 2.400 / 2.014** | all arms / no acro-p / no X/Y |
+| + per-mate margin ≥1 | 2.110 / 1.759 / 1.527 | all arms / no acro-p / no X/Y |
+| + per-mate margin ≥3 | 1.613 / 1.209 / 0.900 | all arms / no acro-p / no X/Y |
+
+Four-map values are the covariates-kept marginal (no per-arm effect), the same estimator as the
+six-genome flank rows. The unadjusted intercept-only marginal is 3.110/2.746/2.210,
+2.496/1.963/1.569 and 2.226/1.479/1.001 (reference only).
 
 **Revised verdict.** A substantial positive association between PHR sequence similarity and
 contact density is **established**: positive in all six genomes, with the arm-bootstrap
 interval excluding 1 at 0–100 kb and 100–600 kb (six-genome flank), and a four-map PHR
-density ratio of 2.2–3.1× across all arms. Whether this is **preferential physical proximity
+density ratio of 2.0–2.8× across all arms. Whether this is **preferential physical proximity
 localised to the PHRs**, as opposed to broader chromosome-end structure or a shared
 measurement structure, **remains open**: no distance decay (marginal 1.55 / 1.74 / 1.48 across
-0–100 / 100–600 / 600–1000 kb), the strictest per-mate uniqueness cell is 1.001 (CI 0.18–2.51,
-722 reads — uninformative), and a planted-positive model does not reproduce the observed
+0–100 / 100–600 / 600–1000 kb), the strictest per-mate uniqueness cell is 1.613 / 1.209 / 0.900
+(covariates kept; 722 reads), and a planted-positive model does not reproduce the observed
 attenuation. The per-arm-adjusted 1.110 / 1.138 is retained only as internal sensitivity.
 
 **Figures:** `figures/human_stepwise.png` (panels a–c), `figures/mouse_stepwise.png` (a–c).
@@ -133,9 +137,9 @@ without per-arm effects are the ones to quote:
 |---|---:|
 | six-genome flank, margin≥3, 0–100 kb | **1.551** (arm bootstrap 1.023–2.538; chromosome 0.972–2.689) |
 | six-genome flank, margin≥3, 100–600 kb | **1.740** (1.134–2.849; 1.032–2.998) |
-| four-map PHR, joint extra edits ≥3 | 3.110 / 2.746 / 2.210 (all arms / no acro-p / no X/Y) |
-| + per-mate margin ≥1 | 2.496 / 1.963 / 1.569 |
-| + per-mate margin ≥3 | 2.226 / 1.479 / 1.001 |
+| four-map PHR, joint extra edits ≥3 | 2.811 / 2.400 / 2.014 (all arms / no acro-p / no X/Y) |
+| + per-mate margin ≥1 | 2.110 / 1.759 / 1.527 |
+| + per-mate margin ≥3 | 1.613 / 1.209 / 0.900 |
 
 A legitimate arm-propensity control would have to be external (uniquely mappable non-PHR
 contact, another cell type, a contact-free null); Lane D's donor-propensity test from a
@@ -197,8 +201,8 @@ sensitivity only.
    is established.** Marginal (no per-arm effect) six-genome clean-arm density ratio, margin
    ≥3: **1.551** (0–100 kb; arm bootstrap 1.023–2.538), **1.740** (100–600 kb; 1.134–2.849),
    1.484 (600–1000 kb; 0.883–2.467), positive in all six genomes. Four-map PHR density ratio
-   (marginal): 3.110 / 2.746 / 2.210 (all arms / no acro-p / no X/Y) at joint extra edits ≥3;
-   2.496 / 1.963 / 1.569 (+ per-mate margin ≥1); 2.226 / 1.479 / 1.001 (+ per-mate margin ≥3).
+   (marginal, covariates kept): 2.811 / 2.400 / 2.014 (all arms / no acro-p / no X/Y) at joint extra edits ≥3;
+   2.110 / 1.759 / 1.527 (+ per-mate margin ≥1); 1.613 / 1.209 / 0.900 (+ per-mate margin ≥3).
 2. The original human 0.53 flank association is reproducible exactly, and it is carried by
    PHR-overlapping 50 kb bins and PHR-flank arms; the exact clean-window value is 0.10–0.16.
 3. That attenuation is far beyond random thinning — it is not merely fewer contacts.
@@ -220,7 +224,7 @@ sensitivity only.
 * Whether the established association is **preferential physical proximity localised to the
   PHRs**, as opposed to broader chromosome-end structure or a shared measurement structure:
   no distance decay (marginal 1.55 / 1.74 / 1.48), the strictest per-mate uniqueness cell is
-  1.001 (CI 0.18–2.51, 722 reads — uninformative), and a planted-positive model does not
+  1.613 / 1.209 / 0.900 (covariates kept; 722 reads), and a planted-positive model does not
   reproduce the observed attenuation. The six-genome model is not a full predictive test
   (composition, not absolute depth).
 * No valid external arm-propensity control has been run: a propensity from a different matrix
