@@ -1,0 +1,235 @@
+# PHR contact analysis — independent scientific reconciliation
+
+**Branch:** `contact-reconciliation`, based on `origin/main` `491358b8` (2026-12-30).
+**Operator:** Erik Garrison. **Status:** standalone report, for operator review.
+No file in `submission/` or `response/` was edited; no correspondence; no data released.
+
+---
+
+## 0. What this report answers
+
+Did the change from the original human/mouse chromosome-contact claim to the revised one
+amount to a loss of information (power) or a removal of the apparent signal — and what do the
+data actually support at their resolution?
+
+The work was organised as five independent lanes (A–E), each a separate worker
+(`lunaroute/deepseek-4.1-flash`, thinking max), with a dialectician (`openai-codex/gpt-6.3-astra`,
+max) reading all five and repeatedly asking *what observation would actually distinguish the
+competing explanations*. Two rounds were run. Every decision, correction and number is
+traceable in `LEDGER.md`, the lane reports and their tables.
+
+**Dialectician verdict (round 2, verbatim):**
+
+> **Human:** substantial sequence-dependent misplacement plus ordinary trans contacts is the
+> leading explanation of the original strong measurement. That mixture with an additional
+> modest genuine association remains plausible. The broad marginal association is
+> reproducible; preferential physical proximity attributable to PHR similarity, especially
+> outside acrocentric short and sex-chromosome arms, is not established. Preserve the
+> positive all-arm model result and its sensitivity. Drop both the original general proximity
+> claim and any assertion that the residual is entirely technical or precisely zero.
+>
+> **Mouse:** the original stage-dependent interpretation, especially a bouquet-specific
+> interpretation, should be withdrawn. The masked correlation is genuine as a map statistic,
+> but strongly associated with artifact-like molecules even in the original diploid target
+> cells, including qq. […] Neither preferential meiotic proximity nor its absence has been
+> demonstrated.
+
+**Figures:** `figures/human_stepwise.png` (panels a–c), `figures/mouse_stepwise.png` (a–c).
+
+---
+
+## 1. How the reconciliation was done
+
+* **Bridge (Lane A).** The original flank statistic was rebuilt from its source matrices and
+  then led, one change at a time, to the revised analysis, holding the arm-pair universe,
+  similarity and normalisation fixed: original 50 kb bins → exact 100 kb windows → "clean"
+  arms → read-level filters (MAPQ, own edits, overlap, copies, edit margin 0–9).
+* **Thinning (Lane B).** At every filter, compare the observed effect with random subsets of the
+  same retained count (preserving molecular sampling units and weights).
+* **Calibration (Lane C).** Reproduce the contact-free and planted-contact simulations; test them
+  on the clean-flank signal, not only the original correlation.
+* **Statistics (Lane D).** Mantel/Spearman, B/W and the Poisson count model on the same matrices;
+  arm effects, covariates, cross-fitting, leverage.
+* **Mouse (Lane E).** Reproduce the four-stage analysis and satellite masking; orientation and
+  cut-site diagnostics in the same subsets that produced the positive associations.
+* **Dialectic.** Dialectician round 1 (`dialectician_round1.md`) → five round-2 orders →
+  round 2 → dialectician round 2 (`dialectician_round2.md`).
+
+---
+
+## 2. Human flanks — the stepwise ladder
+
+**Mantel ρ, inter-chromosomal arm pairs, 50 kb** (bootstrap 95% intervals):
+
+| step | CHM13 | HG002 |
+|---|---|---|
+| original published 50 kb bins, all arms | **0.533** [0.346, 0.656] | **0.524** [0.330, 0.650] |
+| exact 100 kb window, all arms | 0.202 [0.052, 0.331] | 0.342 [0.153, 0.510] |
+| clean arms (exclude arms whose 100 kb flank is still PHR) | 0.101 [−0.051, 0.247] | 0.160 [−0.029, 0.335] |
+| clean arms, edit margin ≥3 | 0.110 [−0.053, 0.253] | 0.143 [−0.029, 0.305] |
+
+* The original 50 kb bins put **73.8 % (CHM13) / 37.7 % (HG002)** of balanced weight on pairs
+  with a PHR-side mate (three 50 kb bins overlap the 100 kb window; PHR-side pairs alone give
+  ρ = 0.565 / 0.520). The overhang is not a fixed 25 kb — it depends on the edge modulo 50 kb.
+* The drop from 0.53 to 0.20 and then to 0.10–0.16 is **not** what random loss of contacts
+  would do (thinning z ≈ −11/−8 and −3/−4; Lane B).
+* From the clean-arm level onward, read-level filters move the centre no more than thinning
+  does; the intervals widen across zero.
+* Six-genome clean-arm mean balanced ρ (margin ≥3): **0.176 (0–100 kb) / 0.199 (100–600) /
+  0.117 (600–1000)** — **no near-specific peak**; well-placed same-direction contacts
+  0.098 / 0.188 / 0.125. The association is not demonstrably PHR-local.
+* HG002 MAPQ ≥1 is exceptional (737 contacts, ρ 0.056 vs count-matched thinning 0.144 ± 0.024,
+  z −3.7; MAPQ 0 carries 0.217); CHM13 is not (0.098 vs 0.097). It is genome-specific.
+* Boundary convention: 8 reads change exact-window membership between HiC-Pro positions and
+  re-aligned places (CHM13 2, HG002 6); clean margin 3: 0.1433 → 0.1455.
+
+## 3. Human PHRs — the revised density-ratio ladder
+
+Four maps together, density ratio most-similar quarter / less-similar half (95% interval):
+
+| selection | all arms | no acrocentric p | also no X/Y |
+|---|---:|---:|---:|
+| joint extra edits ≥3 | **2.962** (1.651–5.313) | **1.990** (1.050–3.773) | **1.512** (0.961–2.377) |
+| + each mate fits own arm, margin ≥1 | 1.758 (0.970–3.189) | 1.223 (0.730–2.049) | 0.969 (0.672–1.399) |
+| + each mate margin ≥3 | 1.612 (0.377–6.889) | 0.965 (0.226–4.132) | 0.665 (0.176–2.509) |
+
+* Retained reads fall 8,810 → 2,679 → 722; read weight 6,308 → 1,456 → 327; simulated
+  reassigned weight 50.8 % → 0.58 % → 0.
+* These are **different selection rules**, not three estimates with interchangeable precision:
+  joint extra-edits ≥3 vs per-mate uniqueness is a rule change.
+* A planted positive model (R = 3) predicts persistence across the nested filters; the
+  observed ratio falls 1.51 → 0.97 → 0.67. A neutral model stays ~1.
+* A **similarity-neutral arm-propensity background** predicts the margin-3 clean maps within
+  0–7 %; adding a similarity term improves held-out log-likelihood only modestly
+  (ΔLL +11.2/3,010 pairs at margin 3 vs +187.9 at margin 0). Flank-planted true contacts
+  survive margin 3 at 92.5 %/89.8 % vs 10.8–12.4 % for PHR-planted: the planted calibration
+  does not transfer to flanks.
+* The cis-only contact-free simulation reproduces the original overlapping-bin correlation
+  (0.52–0.54) only because those bins contain PHR sequence; after the margin filter it is
+  structurally empty (0/521 CHM13, 2/290 HG002 simulated survive vs 55 %/83 % real).
+
+---
+
+## 4. Mouse
+
+**Four-stage arm-level Mantel ρ, same 318 pairs at 20 kb** (Lane E):
+
+| | leptotene | zygotene | pachytene | diplotene |
+|---|---:|---:|---:|---:|
+| unmasked | 0.388 | 0.566 | 0.621 | 0.335 |
+| satellite-masked | **0.804** | **0.807** | **0.790** | **0.801** |
+
+* Masking strengthens the pooled correlation and **removes the stage pattern**.
+* Orientation of the haploid PHR contacts: **5,045,957 / 6,272,911 (80.4 %)** have both mates
+  on minor satellite; **99.892 %** of these are opposite repeat-unit direction (2,712 certain
+  contacts; 67 within 1 kb not-both-satellite; 35 same-direction). MAPQ ≥20 leaves almost
+  nothing.
+* On identical positive-exposure cells (haploid, 20 kb): real 0.879 vs contact-free far 0.715
+  and near 0.572; within pp 0.820 vs 0.519/0.542. At 50 kb the far control matches the real
+  map (0.730 vs 0.718; 36 pairs). After correcting zero-exposure cells the masked haploid
+  raw-rate ρ is 0.674–0.739 (not 0.275–0.345).
+* Original diploid target cells: of 3,393 retained reads, **0.80 %** same telomere direction,
+  97.4 % MAPQ ≤1, 15.6 % same arm in the haploid remap, 0.11 % "certain"; the returned
+  orientation is dominated by opposite-direction reads (0.782–0.829).
+* One exception remains and is not yet resolved: two pp cells (chr11p–chr12p,
+  chr12p–chr18p) show modest same-direction signal (ρ ≈ 0.24–0.25) at ≥5 retained bins; the
+  dialectician's inspection finds 355/361 of the same-direction reads involve one chr12
+  maternal interval at 960–997 kb, with apparent anti-diagonals — a candidate for inverted
+  homology / short-cis alternative, not established either way.
+
+---
+
+## 5. What is established, what is uncertain
+
+**Established**
+
+1. The original human 0.53 flank association is reproducible exactly, and it is carried by
+   PHR-overlapping 50 kb bins and PHR-flank arms; the exact clean-window value is 0.10–0.16.
+2. That attenuation is far beyond random thinning — it is not merely fewer contacts.
+3. Misplacement can generate the original correlation (contact-free simulation reproduces the
+   overlapping-bin ρ); the cis-only simulation is structurally empty after the margin filter.
+4. A similarity-neutral arm-propensity background predicts the margin-3 clean maps; adding
+   similarity improves held-out prediction only modestly.
+5. The revised PHR density ratio falls from 2.96 to 1.51 to 0.67 under nested uniqueness
+   rules; these are different selection regimes (reads 8,810 → 722).
+6. The mouse satellite-masked 0.80 is genuine as a map statistic, and the masked cells'
+   supporting reads are overwhelmingly opposite-direction, low-MAPQ molecules.
+7. The haploid minor-satellite orientation result stands (80.4 % both minor satellite,
+   99.89 % opposite).
+
+**Uncertain / not established**
+
+* Whether the residual human signal (ρ ≈ 0.10–0.16; ratio ≈ 1.1; six-genome Poisson 1.110
+  [0.84–1.69]) reflects genuine pair-level similarity, unmodelled arm/locus structure, or
+  shared measurement/mappability structure. The model is not a full predictive test
+  (composition, not absolute depth).
+* Whether the arm-propensity model conditions away part of the biology (arm effects correlate
+  ~0.90 with degree).
+* Whether the PHR ratio attenuation is artifact removal or information loss under a positive
+  model (planted positive predicts persistence; observed does not).
+* Whether the two mouse pp cells are a genuine residual or inverted-homology/short-cis
+  artifacts.
+* The exact causal status of "arm contact propensity" (confounder vs mediator).
+
+**Dialectician's one bounded follow-up (not yet run)**
+1. Human: restricted-arm attenuation on a common support with one nested population through
+   U0/U1/U3 under neutral, ~1.5, and heterogeneous positive models.
+2. Mouse: the chr12 exception — recover complete overlapping cooler bins, check inverse
+   homology/short-cis controls.
+3. Human flank: generate held-out count maps from the arm-only and arm+similarity fits.
+
+---
+
+## 6. Proposed wording (from the dialectician round 2)
+
+**Abstract:** "Human contact maps show an association between subtelomeric sequence similarity
+and apparent contact, but read misplacement and sensitivity to chromosome-arm composition
+prevent us from establishing preferential proximity of similar chromosome ends outside the
+acrocentric short arms and sex chromosomes."
+
+**Results:** "The fitted contact-density ratio between the most and less similar arm pairs was
+2.96 (95% interval 1.65–5.31) across four maps, falling to 1.51 (0.96–2.38) after excluding
+acrocentric short arms and sex chromosomes and to 0.97 (0.67–1.40) with the additional
+requirement that each piece fit its assigned arm better than alternatives; adjacent flanks
+showed no demonstrable near-specific excess."
+
+**Response letter:** "We reproduced the original human flank association, but simulations
+showed that misplacement can generate it, and the restricted-arm association was sensitive to
+placement criteria and arm-level adjustment. In mouse, masking satellite-rich bins increased
+the correlation to 0.790–0.807 on the same 318 arm pairs across four stages, but removed the
+pronounced stage pattern, and the recovered supporting reads had strongly non-random
+orientations and low placement confidence; we therefore withdrew the meiotic proximity
+interpretation."
+
+## 7. Remaining caveats in the current lane reporting (dialectician)
+
+The dialectician flagged remaining errors to fix before any number is quoted, among them:
+A's claim that top/low ratios share the distance ordering of balanced ρ; B's simulated
+class-retention indexing and CiFi/HG002 Hi-C real-only ratio direction; C's inclusion of two
+overlap-failing simulated survivors and the conditional flank survival fractions
+(end-to-end 77.8 %/55.3 %); D's miscopied bootstrap intervals and "not PHR-local" wording
+(use "no demonstrated localization"); E's row-permutation nulls are not arm-aware confidence
+intervals (do not quote their p-values), and the ≥5 threshold uses summed exposure.
+The complete list is in `dialectician_round2.md` §"Remaining errors / cautions".
+Manuscript wording to fix: "cannot come from a misplaced read" (paper.tex:1142) → describe the
+placement criterion; "only 67 contacts can be ligations" → "67 contacts met the combined
+placement, satellite and cut-distance criteria; 35 had the same direction";
+"not both on minor satellite" ≠ "outside this satellite" (RESPONSE_LETTER.md:410–414).
+
+---
+
+## 8. Files
+
+| path | content |
+|---|---|
+| `AGENDA.md`, `LEDGER.md` | objective, protocol, decision ledger (L0–L13) |
+| `dialectician_round1.md`, `dialectician_round2.md` | dialectician reports (gpt-6.3-astra) |
+| `briefs/` | lane and dialectician briefs |
+| `lanes/{A,B,C,D,E}/report.md`, `report_r2.md` | lane reports (round 1, round 2) |
+| `lanes/*/tables/`, `lanes/*/scripts/`, `commands.log` | numbers, scripts, exact commands |
+| `figures/human_stepwise.{png,pdf}`, `figures/mouse_stepwise.{png,pdf}` | stepwise figures |
+| `figures/make_stepwise_figures.py` | figure script |
+
+**Model identities:** dialectician `openai-codex/gpt-6.3-astra` (thinking max); workers and
+verification `lunaroute/deepseek-4.1-flash` (thinking max); parent `lunaroute/deepseek-4.1-flash`
+max. No Anthropic models.

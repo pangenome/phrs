@@ -164,3 +164,17 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
     artifact-like: 0.80% same direction, 97.4% MAPQ<=1, 52% in haploid remap, 15.6% same arm,
     0.11% certain; a modest same-direction signal survives at ≥5 bin pairs (leptotene/diplotene
     0.24–0.25, p 0.004) from chr11p–chr12p and chr12p–chr18p.
+
+## 2026-12-31 · L14 · Final reconciliation report and stepwise figures
+- Dialectician round 2 verdict saved (`4eaaef96`); final standalone `reconciliation/REPORT.md`
+  written with stepwise figures `figures/human_stepwise.{png,pdf}` and
+  `figures/mouse_stepwise.{png,pdf}` (script make_stepwise_figures.py).
+- Verdict (dialectician): human — substantial sequence-dependent misplacement + ordinary
+  trans contacts is the leading explanation of the original strong measurement; a modest
+  genuine association remains plausible; broad marginal association reproducible; preferential
+  proximity attributable to PHR similarity not established. Mouse — stage-dependent/bouquet
+  interpretation withdrawn; masked correlation genuine as map statistic but tied to
+  artifact-like molecules; neither preferential meiotic proximity nor its absence demonstrated.
+- One bounded follow-up recommended by the dialectician (human restricted-arm attenuation on
+  common support; mouse chr12 exception; held-out count maps) — not run; recorded as open.
+- Nothing in submission/ or response/ edited; no correspondence; no data released.
