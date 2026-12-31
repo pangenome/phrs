@@ -16,3 +16,17 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   `scripts/mouse/satmask/` (Dec 18 mouse satellite masking).
 - **Alternative rejected:** treating the current revised text as the ground truth and
   defending it. Both the original and revised claims are hypotheses to be tested.
+
+## 2026-12-30 · L1 · Lanes launched
+- **Decision:** briefs for lanes A–E written to `reconciliation/briefs/` and committed;
+  five read-only workers launched in parallel on `lunaroute/deepseek-4.1-flash:max`
+  (workflow `81c6a063-f814-4f0b-82ee-145d3ef10dba`), each confined to `reconciliation/lanes/<X>/`.
+  Dialectician review (`openai-codex/gpt-6.3-astra:max`) to follow on their reports.
+- **First independent check (parent, read of committed tables):** clean-arm exact-window
+  checkpoints reproduce in `data/audit_sources/flank_bridge/series2_*_a3.tsv`:
+  HG002 `ex_all` 0.1599 (517 pairs), `ex_margin3` 0.1433; CHM13 `ex_all` 0.1005 (486),
+  `ex_margin3` 0.1101. Original `pub_bins_all` on the same table: 0.412 (HG002), 0.484 (CHM13)
+  — note these are the clean-arm restricted published-bin values, not the 0.524/0.533 all-arm gate.
+  MAPQ>=2 collapses HG002 to 0.031 with 493 of 517 pairs empty (retains ~1/16 of contacts).
+- **Alternative rejected:** trusting the summary tables without recomputation (the check above
+  is only a consistency check, not independent reproduction; workers must redo from source).
