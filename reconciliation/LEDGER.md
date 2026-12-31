@@ -37,3 +37,13 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   or /moosefs; use targeted paths (`flank_bridge/{scripts,tables,docs,data_fb,step2,...}`,
   `simhic_final33/{certain,ctl,realdist,twin}`, repo `data/audit_sources/flank_bridge/`).
   Worker resumed (13 turns, bash returned). No other worker had a long-running `find`/`grep -r`.
+
+## 2026-12-31 · L3 · Parent intervention on Lane E
+- Lane E worker ran `wc -l` over b6remap hicpro parts validPairs: each file 16 GB, 24 files
+  (~400 GB on moosefs) — would take hours. Parent killed the loop (pids 247771/252174/252175)
+  and steered the worker to HiC-Pro's own stats files:
+  `mouse_T2T/b6remap/hicpro/merged/<stage>/stats/<stage>_allValidPairs.mergestat`
+  (valid_interaction, valid_interaction_rmdup, trans_interaction, cis_interaction;
+  e.g. leptotene_rep1 554,727,909 valid, 382,782,273 after rmdup).
+- Lane B's long bash (02_thinning.py) was inspected and left running: legitimate computation,
+  96/116 step lines done at 100% CPU, log growing.
