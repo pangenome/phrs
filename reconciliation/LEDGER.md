@@ -30,3 +30,10 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   MAPQ>=2 collapses HG002 to 0.031 with 493 of 517 pairs empty (retains ~1/16 of contacts).
 - **Alternative rejected:** trusting the summary tables without recomputation (the check above
   is only a consistency check, not independent reproduction; workers must redo from source).
+
+## 2026-12-30 · L2 · Parent intervention on Lane A
+- Lane A worker ran `find / -maxdepth 4 -name '*fb*series*'` (scans moosefs, never returns).
+  Parent killed the `find` process (pid 76576) and steered the worker: no recursive scans of `/`
+  or /moosefs; use targeted paths (`flank_bridge/{scripts,tables,docs,data_fb,step2,...}`,
+  `simhic_final33/{certain,ctl,realdist,twin}`, repo `data/audit_sources/flank_bridge/`).
+  Worker resumed (13 turns, bash returned). No other worker had a long-running `find`/`grep -r`.
