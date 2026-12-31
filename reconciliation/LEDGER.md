@@ -47,3 +47,11 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   e.g. leptotene_rep1 554,727,909 valid, 382,782,273 after rmdup).
 - Lane B's long bash (02_thinning.py) was inspected and left running: legitimate computation,
   96/116 step lines done at 100% CPU, log growing.
+
+## 2026-12-31 · L4 · Second parent intervention on Lane E
+- Lane E again ran a recursive scan: `grep -rn "GSE155638|SRR12376885|Zuo"
+  /moosefs/guarracino/HPRCv2/data/mouse_T2T/` (tree with 2.7 GB + 3.0 GB fasta and fastq).
+  Parent killed it (pids 259760/259761) and repeated the hard rule: no recursive
+  grep/find/du/glob over /moosefs; address explicit files or use repo manifests.
+  Lane E has tables (mantel_reproduction.tsv, mantel_unmasked_on_satpairs.tsv,
+  mantel_arm_permutation.tsv) but no report.md yet. Other lanes also still without report.md.
