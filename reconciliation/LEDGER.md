@@ -84,3 +84,18 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
     (2,712 certain, 178 outside satellite); haploid contact-free simulations reproduce ~0.80.
 - **Dialectician round 1** launched (`openai-codex/gpt-6.3-astra:max`, run c440410c) on the
   five lane reports; brief `reconciliation/briefs/dialectician_round1.md` (`0200f5bc`).
+
+## 2026-12-31 · L6 · Dialectician round 1 → round 2 launched
+- Dialectician (`openai-codex/gpt-6.3-astra:max`) verdict recorded verbatim in
+  `reconciliation/dialectician_round1.md` (`769d9d73`): **mixed evidence, biological
+  association unresolved** — sequence-dependent misplacement reproduces the original
+  overlapping-bin association; the cis-only contact-free model is incomplete (underpredicts
+  clean-flank contacts); neither establishes how much similarity-dependent proximity remains.
+- Key dialectician corrections accepted: clean-arm sim means 0.0909/0.0644 not 0.13–0.18;
+  HG002 MAPQ>=1 retains 737 with rho 0.0558 (vs thinning mean 0.1446 → untested selection);
+  D degree correlations inflated by zero-degree arms (33-row values ~0.30/0.34, 0.39/0.39);
+  the revised PHR ratio was NOT independently reconciled (joint extra-edits>=3 vs per-mate
+  margin>=3 differ: 2.962/1.990/1.512 vs 1.612/0.965/0.665); mouse masked raw-rate includes
+  undefined zero-exposure cells; several report claims reversed/overstated.
+- Round-2 orders written per lane (`briefs/lane_*_r2.md`, `70f63fa7`); five round-2 workers
+  launched (`lunaroute/deepseek-4.1-flash:max`, workflow f9e0e131).
