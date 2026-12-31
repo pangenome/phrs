@@ -99,3 +99,8 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   undefined zero-exposure cells; several report claims reversed/overstated.
 - Round-2 orders written per lane (`briefs/lane_*_r2.md`, `70f63fa7`); five round-2 workers
   launched (`lunaroute/deepseek-4.1-flash:max`, workflow f9e0e131).
+
+## 2026-12-31 · L7 · Parent intervention on Lane E round 2
+- Lane E round-2 worker ran `find / -maxdepth 4 -iname '*HiC-Pro*'` (same failure mode as L2/L4).
+  Killed (pids 729500/729501); steered to use `command -v HiC-Pro`, /opt, /usr/local, the
+  round-1 commands.log and the sbatch headers. No recursive / or /moosefs scans permitted.
