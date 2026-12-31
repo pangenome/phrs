@@ -1,0 +1,13 @@
+set	rule	kept_true	kept_false	accuracy	own_edits_le10_true	kept_true_share_all_ed10
+Hi-C HG002	joint_extra_edits>=3 (own<=10, searched)	8116	7688	0.513541	10769	0.753645
+Hi-C HG002	min_per_mate_margin>=1 (searched C)	4505	48	0.989458	10769	0.41833
+Hi-C HG002	min_per_mate_margin>=3 (searched C)	1158	0	1	10769	0.107531
+Hi-C CHM13	joint_extra_edits>=3 (own<=10, searched)	7671	5575	0.579118	10135	0.756882
+Hi-C CHM13	min_per_mate_margin>=1 (searched C)	4902	37	0.992509	10135	0.48367
+Hi-C CHM13	min_per_mate_margin>=3 (searched C)	1260	0	1	10135	0.124322
+Pore-C	joint_extra_edits>=3 (own<=10, searched)	4264	4279	0.499122	5904	0.722222
+Pore-C	min_per_mate_margin>=1 (searched C)	2316	17	0.992713	5904	0.392276
+Pore-C	min_per_mate_margin>=3 (searched C)	575	0	1	5904	0.0973916
+CiFi	joint_extra_edits>=3 (own<=10, searched)	13433	6060	0.689119	15295	0.878261
+CiFi	min_per_mate_margin>=1 (searched C)	9524	3	0.999685	15295	0.622687
+CiFi	min_per_mate_margin>=3 (searched C)	4239	0	1	15295	0.277149

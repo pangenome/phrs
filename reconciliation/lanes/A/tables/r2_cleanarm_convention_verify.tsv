@@ -1,0 +1,5 @@
+genome	armset	access	n_pairs	n_weight	rho	places_base_rho	places_base_n
+CHM13	clean	hicpro_unfiltered_exact_all	516	489	0.1005458442	0.100473866	447
+CHM13	clean_no5q	hicpro_unfiltered_exact_all	500	474	0.1000087645	0.1047940564	433
+HG002	clean	hicpro_unfiltered_exact_all	1442	1435	0.1598545335	0.1327987349	1064
+HG002	clean_no5q	hicpro_unfiltered_exact_all	1384	1377	0.188608458	0.1549970845	1020

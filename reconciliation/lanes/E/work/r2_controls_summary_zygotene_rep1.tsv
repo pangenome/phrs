@@ -1,0 +1,13 @@
+run	group	mq_stratum	reads	same_strand	same_strand_pct	orient_inward	orient_outward	orient_ff	orient_rr	orient_plusplus	orient_plusminus	orient_minusplus	orient_minusminus
+zygotene_rep1	cis_20_50k	10_19	1433	721	50.31	366	346	346	375	0	0	0	0
+zygotene_rep1	cis_20_50k	2_9	135	74	54.81	35	26	36	38	0	0	0	0
+zygotene_rep1	cis_20_50k	ge20	171	82	47.95	46	43	43	39	0	0	0	0
+zygotene_rep1	cis_20_50k	le1	1530	690	45.1	429	411	340	350	0	0	0	0
+zygotene_rep1	short_cis_20k	10_19	79221	1125	1.42	77469	627	568	557	0	0	0	0
+zygotene_rep1	short_cis_20k	2_9	7325	131	1.79	7132	62	64	67	0	0	0	0
+zygotene_rep1	short_cis_20k	ge20	16812	127	0.76	16627	58	59	68	0	0	0	0
+zygotene_rep1	short_cis_20k	le1	70617	1089	1.54	67771	1757	535	554	0	0	0	0
+zygotene_rep1	trans	10_19	28843	14277	49.5	0	0	0	0	7064	7261	7305	7213
+zygotene_rep1	trans	2_9	5972	2955	49.48	0	0	0	0	1454	1458	1559	1501
+zygotene_rep1	trans	ge20	991	509	51.36	0	0	0	0	256	228	254	253
+zygotene_rep1	trans	le1	191139	61523	32.19	0	0	0	0	30119	63762	65854	31404

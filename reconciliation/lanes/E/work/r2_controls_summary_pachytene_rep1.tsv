@@ -1,0 +1,13 @@
+run	group	mq_stratum	reads	same_strand	same_strand_pct	orient_inward	orient_outward	orient_ff	orient_rr	orient_plusplus	orient_plusminus	orient_minusplus	orient_minusminus
+pachytene_rep1	cis_20_50k	10_19	1292	666	51.55	330	296	341	325	0	0	0	0
+pachytene_rep1	cis_20_50k	2_9	194	99	51.03	56	39	47	52	0	0	0	0
+pachytene_rep1	cis_20_50k	ge20	88	48	54.55	19	21	25	23	0	0	0	0
+pachytene_rep1	cis_20_50k	le1	1392	525	37.72	426	441	263	262	0	0	0	0
+pachytene_rep1	short_cis_20k	10_19	101584	1123	1.11	99856	605	575	548	0	0	0	0
+pachytene_rep1	short_cis_20k	2_9	8437	151	1.79	8211	75	63	88	0	0	0	0
+pachytene_rep1	short_cis_20k	ge20	10238	69	0.67	10128	41	33	36	0	0	0	0
+pachytene_rep1	short_cis_20k	le1	69306	930	1.34	66928	1448	444	486	0	0	0	0
+pachytene_rep1	trans	10_19	42961	20978	48.83	0	0	0	0	10588	10915	11068	10390
+pachytene_rep1	trans	2_9	10053	4924	48.98	0	0	0	0	2454	2489	2640	2470
+pachytene_rep1	trans	ge20	1826	908	49.73	0	0	0	0	443	471	447	465
+pachytene_rep1	trans	le1	232733	79957	34.36	0	0	0	0	39731	76595	76181	40226

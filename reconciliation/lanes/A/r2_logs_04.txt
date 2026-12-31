@@ -1,0 +1,3 @@
+CHM13 pairs_flank 27344 matched 7894 hic_in(all/matched) 2416 1851 places_in 1851
+HG002 pairs_flank 51318 matched 9977 hic_in(all/matched) 10064 3877 places_in 3881
+wrote boundary summaries: 2 compare rows: 20 boundary reads: 8

@@ -77,3 +77,83 @@ md5sum <13 primary inputs> > tables/inputs_manifest.tsv
 # Notes on failed/aborted attempts:
 # - scripts/00 and 01 had minor script bugs fixed before producing final tables; no data were altered.
 # - scripts/10 first attempt had a wrong psim121 path and was rerun with the corrected path.
+
+# ================= Round 2 (2026-12-31) =================
+# All work inside /home/erikg/phrs/reconciliation/lanes/C; no git commands; submission/ and
+# response/ untouched.  Intermediate replay/SAM/edit files are in tmp/ (large FASTQ/SAM removed).
+
+# r2_01: six-genome arm-pair counts in 0-100, 100-600, 600-1000 kb bands from neighbours places tables
+python3 scripts/r2_01_armpair_counts.py
+
+# r2_02: deterministic replay of step2b seeds 301-303 (CHM13, HG002) restricted to selected clean-arm
+# exact-window contacts (reuses documented fb_sim_exact.sbatch profiles/depth/dist; modified read
+# write filter via SEL_NAMES in scripts/r2_sim_select.py; identical total pair counts and read names)
+python3 scripts/r2_02_select_sim_contacts.py 301 302 303
+# depth files from realdist/twin_{G}_11/calib_real.pairs.tsv (same formula as fb_sim_exact.sbatch)
+bash tmp/run_replay.sh        # 6 parallel replays (~3 min); writes tmp/selected_{G}_{SD}_R{1,2}.fastq.gz
+
+# r2_03: bowtie2 remapping of selected reads.  IMPORTANT: read names kept unchanged (prefixing changes
+# bowtie2 tie-breaking); each seed mapped separately with HiC-Pro's documented options:
+#   bowtie2 --very-sensitive-local -L 30 --score-min G,20,8 --local --reorder -p 8 -x index -U R.fq -S out.sam
+# (12 singularity exec jobs) -> tmp/sam/{G}_{SD}_{1,2}.sam  [logs tmp/sam/*.bt2.log]
+/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3 scripts/r2_03_sim_read_table.py
+
+# r2_04: prepare deduplicated genome_edits queries for own-edit <= 10 simulated monomers
+python3 scripts/r2_04_prep_sim_edits.py
+# whole-genome search (same genome_edits.exhaustive used by real neighbours places; k=own+8):
+zcat /moosefs/guarracino/HPRCv2/PHR_III/HiC/CHM13/CHM13.fa.gz | \
+  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/scripts19/genome_edits.exhaustive \
+  tmp/sim_edits_queries_CHM13.tsv 64 > tmp/sim_edits_CHM13.tsv 2> tmp/sim_edits_CHM13.log
+zcat /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/HG002.fa.gz | \
+  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/scripts19/genome_edits.exhaustive \
+  tmp/sim_edits_queries_HG002.tsv 128 > tmp/sim_edits_HG002.tsv 2> tmp/sim_edits_HG002.log
+
+# r2_05: join simulated whole-genome margins (other_a/other_b) and compare with real places margins
+python3 scripts/r2_05_join_sim_margins.py
+
+# r2_06: flank-planted true contacts (modified sim_hic_null.py copy r2_flank_plant.py; TRANS_REGION=flank,
+# --pairs-per-kb 0 --trans 600/400; clean-arm flank end pairs; same real profiles)
+# pairs files tmp/flank_pairs_{G}.tsv built from data_fb/{G}.windows.tsv clean arms (different chrom; X-Y homologs excluded)
+TRANS_REGION=flank python3 scripts/r2_flank_plant.py simulate \
+  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/chm13_null.domains.tsv \
+  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/chm13_null.ext.fa.gz tmp/flankplant_CHM13 \
+  --pairs-per-kb 0 --read-len 150 --profile /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/profiles/chm13_hic_whole.tsv.gz \
+  --seed 777 --trans 600 tmp/flank_pairs_CHM13.tsv
+TRANS_REGION=flank python3 scripts/r2_flank_plant.py simulate \
+  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/hg002_null.domains.tsv \
+  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/hg002_null.ext.fa.gz tmp/flankplant_HG002 \
+  --pairs-per-kb 0 --read-len 250 --profile /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/profiles/hg002_hic_whole.tsv.gz \
+  --seed 888 --trans 400 tmp/flank_pairs_HG002.tsv
+# bowtie2 same options (16 threads) -> tmp/flankplant_sam/{G}_{1,2}.sam [logs removed with SAMs]
+/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3 scripts/r2_06_flank_plant_table.py
+# genome_edits for flank-planted monomers (own-edit <= 10; note: first HG002 attempt timed out at 30 min
+# because unfiltered queries included k up to 55; restricted HG002 queries to own<=10 and reran in 2m)
+zcat /moosefs/guarracino/HPRCv2/PHR_III/HiC/CHM13/CHM13.fa.gz | \
+  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/scripts19/genome_edits.exhaustive \
+  tmp/flankplant_queries_CHM13.tsv 64 > tmp/flankplant_edits_CHM13.tsv 2> tmp/flankplant_edits_CHM13.log
+zcat /moosefs/guarracino/HPRCv2/PHR_III/HiC/HG002/HG002.fa.gz | \
+  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/scripts19/genome_edits.exhaustive \
+  tmp/flankplant_queries_HG002_ed10.tsv 128 > tmp/flankplant_edits_HG002_ed10.tsv 2> tmp/flankplant_edits_HG002_ed10.log
+python3 scripts/r2_07_flank_plant_join.py
+
+# r2_08: PHR ratio reconciliation (main/more/inter), planted denominator labels/rule contrast, corrections
+python3 scripts/r2_08_audits_and_corrections.py
+
+# r2_09: target pair audit, distance-band transfer, neutral summary
+python3 scripts/r2_09_summaries.py
+
+# r2_10: mixture margin summary (margin-filtered simulation + neutral)
+python3 scripts/r2_10_mixture_summary.py
+
+# r2_02 neutral models / held-out CV / dissimilar fit (outputs r2_tables/neutral_model_fit.tsv,
+# neutral_cv.tsv, neutral_target_pairs.tsv, sim_neutral_mixture.tsv) -- run before r2_09/10
+OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 python3 scripts/r2_02_neutral_models.py
+
+# Notes on issues fixed during round 2:
+# - r2_02 initial rounded counts loaded as strings -> fixed int conversion; CV extra-covariate
+#   prediction bug (assigning one row to all held-out) fixed before final neutral_cv.tsv.
+# - r2_06 HG002 genome_edits first attempt with unfiltered queries (max k=55) timed out at 30 min;
+#   rerun restricted to own edits<=10 (max k=18) completed in 2m06s.
+# - r2_05/r2_07 similarity lookup initially used CHM13 clean-arm rows only; corrected to use the
+#   rounded similarity of all clean-arm pairs from r2_tables/armpair_counts_six.tsv (matches neutral
+#   model class cuts) before final tables/report.

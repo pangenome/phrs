@@ -1,0 +1,43 @@
+window	universe	effect	variable	n	spearman_rho	pearson_rho
+0-100kb	33_eligible	effect_joint_full	degree	33	0.903409090909091	0.8811556006464856
+0-100kb	33_eligible	effect_joint_full	n_top_partner_rows	33	0.17119923604531717	0.17778126653053225
+0-100kb	33_eligible	effect_joint_full	sum_similarity	33	0.2697192513368984	0.26545982682269864
+0-100kb	33_eligible	effect_joint_fb	degree	33	0.9271390374331551	0.8981245684186844
+0-100kb	33_eligible	effect_joint_fb	n_top_partner_rows	33	0.2187266876942615	0.1873176167601245
+0-100kb	33_eligible	effect_joint_fb	sum_similarity	33	0.3148395721925134	0.2639695561129383
+0-100kb	33_eligible	effect_dissimilar_full	degree	33	0.6183155080213903	0.5615910738844535
+0-100kb	33_eligible	effect_dissimilar_full	n_top_partner_rows	33	-0.28884641389464066	-0.26825066265318
+0-100kb	33_eligible	effect_dissimilar_full	sum_similarity	33	-0.1450534759358289	-0.12874442844915543
+0-100kb	33_eligible	effect_noclass_full	degree	33	0.9050802139037433	0.8845208436956273
+0-100kb	33_eligible	effect_noclass_full	n_top_partner_rows	33	0.2157143844207369	0.20360585694585187
+0-100kb	33_eligible	effect_noclass_full	sum_similarity	33	0.3178475935828877	0.2903497679042041
+0-100kb	33_eligible		degree_vs_n_top_partner_rows	33	0.3010629771706017	0.3315583418087493
+0-100kb	33_eligible		degree_vs_sum_similarity	33	0.3897058823529412	0.3774294447074007
+0-100kb	33_eligible		n_top_partner_rows_vs_sum_similarity	33	0.8262078478550644	0.8687926867285658
+0-100kb	41_incl_zero_exposure		degree_vs_n_top_partners	41	0.6192609988392663	0.6033837032260375
+0-100kb	41_incl_zero_exposure		degree_vs_sum_similarity	41	0.6795366795366796	0.6529701612340307
+0-100kb	33_native_effect_rows	effect_joint	degree	33	0.903409090909091	0.8811556006464789
+0-100kb	33_native_effect_rows	effect_joint_fb	degree	33	0.9271390374331551	0.898124568418687
+0-100kb	33_native_effect_rows	effect_dissimilar	degree	33	0.6183155080213903	0.5615910738844385
+0-100kb	33_eligible	effect_joint_full_vs_dissimilar	pearson_spearman	33	0.6948529411764706	0.6877079522190566
+100-600kb	33_eligible	effect_joint_full	degree	33	0.9258795051963479	0.8954900125065096
+100-600kb	33_eligible	effect_joint_full	n_top_partner_rows	33	0.24115161206383384	0.27410530699717817
+100-600kb	33_eligible	effect_joint_full	sum_similarity	33	0.3074866310160428	0.3000731536163411
+100-600kb	33_eligible	effect_joint_fb	degree	33	0.9100025100711397	0.882951940121786
+100-600kb	33_eligible	effect_joint_fb	n_top_partner_rows	33	0.2163837851481868	0.24556369637039344
+100-600kb	33_eligible	effect_joint_fb	sum_similarity	33	0.2667112299465241	0.26203966109074855
+100-600kb	33_eligible	effect_dissimilar_full	degree	33	0.6419319818518363	0.6432395448520466
+100-600kb	33_eligible	effect_dissimilar_full	n_top_partner_rows	33	-0.19981611714380126	-0.08644182040192061
+100-600kb	33_eligible	effect_dissimilar_full	sum_similarity	33	-0.06885026737967914	0.030539167208797353
+100-600kb	33_eligible	effect_noclass_full	degree	33	0.9200300859396925	0.8971389278992855
+100-600kb	33_eligible	effect_noclass_full	n_top_partner_rows	33	0.2774666015279921	0.3053440942926219
+100-600kb	33_eligible	effect_noclass_full	sum_similarity	33	0.34090909090909094	0.3300339142965449
+100-600kb	33_eligible		degree_vs_n_top_partner_rows	33	0.34242708517488524	0.3671347056251567
+100-600kb	33_eligible		degree_vs_sum_similarity	33	0.3879000598485061	0.36588674965725565
+100-600kb	33_eligible		n_top_partner_rows_vs_sum_similarity	33	0.8262078478550644	0.8687926867285658
+100-600kb	41_incl_zero_exposure		degree_vs_n_top_partners	41	0.6389411182296761	0.6094994927816431
+100-600kb	41_incl_zero_exposure		degree_vs_sum_similarity	41	0.6786012028821677	0.6290611844171308
+100-600kb	33_native_effect_rows	effect_joint	degree	33	0.9258795051963479	0.8954900125065183
+100-600kb	33_native_effect_rows	effect_joint_fb	degree	33	0.9100025100711397	0.882951940121786
+100-600kb	33_native_effect_rows	effect_dissimilar	degree	33	0.6419319818518363	0.6432395448520439
+100-600kb	33_eligible	effect_joint_full_vs_dissimilar	pearson_spearman	33	0.6911764705882354	0.7757243458572737

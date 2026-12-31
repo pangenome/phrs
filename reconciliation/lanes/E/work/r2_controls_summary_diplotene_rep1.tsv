@@ -1,0 +1,13 @@
+run	group	mq_stratum	reads	same_strand	same_strand_pct	orient_inward	orient_outward	orient_ff	orient_rr	orient_plusplus	orient_plusminus	orient_minusplus	orient_minusminus
+diplotene_rep1	cis_20_50k	10_19	2739	1374	50.16	657	708	687	687	0	0	0	0
+diplotene_rep1	cis_20_50k	2_9	353	175	49.58	81	97	90	85	0	0	0	0
+diplotene_rep1	cis_20_50k	ge20	92	51	55.43	29	12	26	25	0	0	0	0
+diplotene_rep1	cis_20_50k	le1	2152	1057	49.12	561	534	517	540	0	0	0	0
+diplotene_rep1	short_cis_20k	10_19	92831	2353	2.53	89353	1125	1119	1234	0	0	0	0
+diplotene_rep1	short_cis_20k	2_9	10426	281	2.7	10007	138	134	147	0	0	0	0
+diplotene_rep1	short_cis_20k	ge20	6451	85	1.32	6315	51	48	37	0	0	0	0
+diplotene_rep1	short_cis_20k	le1	55906	1682	3.01	53405	819	838	844	0	0	0	0
+diplotene_rep1	trans	10_19	43206	21276	49.24	0	0	0	0	10714	10932	10998	10562
+diplotene_rep1	trans	2_9	9361	4637	49.54	0	0	0	0	2327	2316	2408	2310
+diplotene_rep1	trans	ge20	1338	649	48.51	0	0	0	0	320	341	348	329
+diplotene_rep1	trans	le1	217672	78055	35.86	0	0	0	0	38606	69488	70129	39449

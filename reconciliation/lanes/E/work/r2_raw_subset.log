@@ -1,0 +1,7 @@
+rows 128 shared q-q pairs 15
+leptotene qq shared raw 325
+zygotene qq shared raw 273
+pachytene qq shared raw 437
+diplotene qq shared raw 461
+bin50keep {'universe': 'all_319', 'stage': 'leptotene', 'subset': 'bin50keep', 'n_arm_pairs': 205, 'n_dropped_zero_exposure': 114, 'n_nonzero_pairs': 100, 'raw_contacts_sum': 75977, 'n_sim_gt0': 123, 'rho': 0.7386, 'p_perm': 9.999000099990002e-05, 'ci_lo': -0.1357, 'ci_hi': 0.1384}
+bin50keep_same_direction {'universe': 'all_319', 'stage': 'leptotene', 'subset': 'bin50keep_same_direction', 'n_arm_pairs': 205, 'n_dropped_zero_exposure': 114, 'n_nonzero_pairs': 24, 'raw_contacts_sum': 1133, 'n_sim_gt0': 123, 'rho': 0.1121, 'p_perm': 0.05779422057794221, 'ci_lo': -0.1346, 'ci_hi': 0.1412}

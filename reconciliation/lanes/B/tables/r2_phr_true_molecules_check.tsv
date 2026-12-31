@@ -1,0 +1,5 @@
+map	n_T_rows	n_molecules	max_abs_diff_cols0_6	cols0_6_match	T_molecules_U0	T_molecules_U1	T_molecules_U3
+porec	48448	45371	0.0	True	45371	4511	1068
+cifi	24892	24856	0.0	True	24856	9525	4238
+hg002hic	34326	34326	0.0	True	34326	4553	1158
+chm13	23268	23268	0.0	True	23268	4939	1260

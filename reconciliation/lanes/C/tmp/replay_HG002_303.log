@@ -1,0 +1,5 @@
+profiles /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/profiles/hg002_hic_whole.tsv.gz: mate 1 218648, mate 2 211937; longest read 251; mean mismatches per aligned base 0.01673
+simulate: 77 ends, 77 sequences, 60.0 pairs per kb of end domain, read length 251, error from profiles, s in [1000, 500000] with P(s) ~ 1/s, seed 303
+depth factors tmp/depth_HG002.tsv: 77 ends, range 0.322457-2.5
+distances /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/dist_HG002.inner.tsv: 104 classes, 12118766 real pairs, below 1 kb 0.649, below 10 kb 0.761
+simulate: wrote 1483892 read pairs to tmp/selected_HG002_303_R1/_R2.fastq.gz; selected 136; dropped draws {'partner outside extended domain': 77175}

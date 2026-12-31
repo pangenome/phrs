@@ -1,0 +1,54 @@
+steps U=0 joint     ratio=2.961686 third=1.507819 reads=8810 W=6307.7 Trows=126491 Tmol=123917
+steps U=0 porec     ratio=2.012194 third=1.071742 reads=4810 W=2730.8 Trows=46822 Tmol=44273
+steps U=0 cifi      ratio=2.724406 third=1.694071 reads=859 W=436.0 Trows=24507 Tmol=24482
+steps U=0 hg002hic  ratio=3.531637 third=1.747011 reads=2402 W=2402.0 Trows=31894 Tmol=31894
+steps U=0 chm13     ratio=5.449330 third=1.895847 reads=739 W=739.0 Trows=23268 Tmol=23268
+steps U=1 joint     ratio=1.758445 third=1.224414 reads=2679 W=1456.0 Trows=23616 Tmol=23527
+steps U=1 porec     ratio=1.347222 third=1.266425 reads=1539 W=621.0 Trows=4598 Tmol=4511
+steps U=1 cifi      ratio=2.070889 third=1.206430 reads=480 W=175.0 Trows=9526 Tmol=9524
+steps U=1 hg002hic  ratio=1.656640 third=1.162608 reads=433 W=433.0 Trows=4553 Tmol=4553
+steps U=1 chm13     ratio=3.538382 third=1.184393 reads=227 W=227.0 Trows=4939 Tmol=4939
+steps U=3 joint     ratio=1.611654 third=1.302745 reads=722 W=326.8 Trows=7747 Tmol=7723
+steps U=3 porec     ratio=0.989919 third=1.315048 reads=378 W=130.4 Trows=1091 Tmol=1068
+steps U=3 cifi      ratio=1.502551 third=1.009487 reads=221 W=73.4 Trows=4238 Tmol=4237
+steps U=3 hg002hic  ratio=3.169013 third=1.321560 reads=82 W=82.0 Trows=1158 Tmol=1158
+steps U=3 chm13     ratio=2.055504 third=3.387412 reads=41 W=41.0 Trows=1260 Tmol=1260
+decomp joint     R0T0 ratio=2.9617 third=1.5078 (0.7s)
+decomp joint     R0T1 ratio=1.5517 third=1.2491 (0.2s)
+decomp joint     R0T3 ratio=0.8451 third=0.8911 (0.3s)
+decomp joint     R1T0 ratio=3.3479 third=1.4519 (6.0s)
+decomp joint     R1T1 ratio=1.7584 third=1.2244 (0.2s)
+decomp joint     R1T3 ratio=1.1543 third=1.0869 (0.3s)
+decomp joint     R3T0 ratio=5.0094 third=1.5694 (17.3s)
+decomp joint     R3T1 ratio=2.2711 third=1.3701 (0.4s)
+decomp joint     R3T3 ratio=1.6117 third=1.3027 (1.1s)
+decomp porec     R0T0 ratio=2.0122 third=1.0717 (0.1s)
+decomp porec     R1T1 ratio=1.3472 third=1.2664 (0.1s)
+decomp porec     R1T0 ratio=2.6751 third=1.4803 (2.7s)
+decomp porec     R0T1 ratio=1.1188 third=1.1034 (0.1s)
+decomp porec     R3T3 ratio=0.9899 third=1.3150 (0.3s)
+decomp porec     R3T0 ratio=3.9419 third=2.5717 (4.6s)
+decomp porec     R0T3 ratio=0.7090 third=0.7615 (0.1s)
+decomp cifi      R0T0 ratio=2.7244 third=1.6941 (0.1s)
+decomp cifi      R1T1 ratio=2.0709 third=1.2064 (0.1s)
+decomp cifi      R1T0 ratio=2.5740 third=1.3459 (1.3s)
+decomp cifi      R0T1 ratio=2.3148 third=1.6429 (0.1s)
+decomp cifi      R3T3 ratio=1.5026 third=1.0095 (0.1s)
+decomp cifi      R3T0 ratio=2.1048 third=0.8842 (2.3s)
+decomp cifi      R0T3 ratio=1.5162 third=1.3937 (0.1s)
+decomp hg002hic  R0T0 ratio=3.5316 third=1.7470 (0.2s)
+decomp hg002hic  R1T1 ratio=1.6566 third=1.1626 (0.1s)
+decomp hg002hic  R1T0 ratio=3.3925 third=1.3320 (1.1s)
+decomp hg002hic  R0T1 ratio=1.5281 third=1.2184 (0.1s)
+decomp hg002hic  R3T3 ratio=3.1690 third=1.3216 (0.1s)
+decomp hg002hic  R3T0 ratio=11.9919 third=1.1073 (2.9s)
+decomp hg002hic  R0T3 ratio=0.6317 third=1.0134 (0.1s)
+decomp chm13     R0T0 ratio=5.4493 third=1.8958 (0.3s)
+decomp chm13     R1T1 ratio=3.5384 third=1.1844 (0.1s)
+decomp chm13     R1T0 ratio=7.1234 third=1.5425 (3.4s)
+decomp chm13     R0T1 ratio=3.0223 third=1.4707 (0.1s)
+decomp chm13     R3T3 ratio=2.0555 third=3.3874 (0.6s)
+decomp chm13     R3T0 ratio=13.8632 third=4.6144 (21.0s)
+decomp chm13     R0T3 ratio=1.9809 third=0.3036 (0.2s)
+wrote PHR ratio/decomposition tables in 73.6 s
+elapsed 1:14.14 maxRSS 121608 KB

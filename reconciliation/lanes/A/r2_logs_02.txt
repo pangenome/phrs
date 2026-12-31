@@ -1,0 +1,7 @@
+done clean 0-100kb rows 207
+done clean 100-600kb rows 414
+done clean 600-1000kb rows 621
+done all 0-100kb rows 828
+done all 100-600kb rows 1035
+done all 600-1000kb rows 1242
+wrote 1242 stratum rows; 1028 cell rows

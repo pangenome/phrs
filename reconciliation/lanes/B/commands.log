@@ -46,3 +46,74 @@ python3 inline: top arm-pair contributions exact window; leave-one-out summary; 
 # 03b seed formula: 20261234 + 1000*genome_index + 100*armset + crc32(step)%997 (zlib.crc32, deterministic).
 
 # report.md written from the tables/logs above; no git commands were run.
+
+#
+# ==================== ROUND 2 ====================
+# 2026-12-31 UTC. Working directory /home/erikg/phrs unless noted. No git commands were run;
+# no files outside reconciliation/lanes/B/ were edited.
+#
+# --- reading (targeted only; no recursive scans) ---
+# read reconciliation/lanes/B/report.md, reconciliation/dialectician_round1.md,
+#      reconciliation/briefs/lane_B_r2.md, reconciliation/briefs/COMMON.md,
+#      reconciliation/briefs/lane_D_r2.md (for scope separation only)
+# targeted reads: /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/
+#   docs/FINAL_TABLE.md (J.2 MAPQ>=1 table), scripts/{fb_thin2.py,fb_series.py,neighbour_contacts.py},
+#   data_fb/{CHM13,HG002}.{windows.tsv,places.tsv.gz}
+#   /moosefs/.../certain/review/fin3/{maps.genome.tsv,tab_genome/*.npz,maps.txt}, logs/tab.3000507.log
+#   data/audit_sources/contact3d/ratio/{main.tsv,more.tsv}, scripts/hic/contact_certain_ratio.py,
+#   scripts/hic/contact_genome_check.py
+# inline python checks (no writes): clean-arm exact counts per MAPQ/margin:
+#   HG002 a3 exact 1435, MAPQ>=1 737 (rho 0.0558), MAPQ>=2 26 (1.81%), margin>=3 877 (MAPQ>=1 478, MAPQ=0 399);
+#   CHM13 a3 exact 489, MAPQ>=1 430, margin>=3 225 (MAPQ>=1 222, MAPQ=0 3);
+#   base readability/edits<=10/no-overlap/no-copy 423 CHM13 / 1143 HG002.
+# inline python pilots (no writes): PHR T-row reconstruction prefix check, ratio decomposition,
+#   whole-molecule vs monomer-pair thinning pilots; final scripts below.
+#
+# --- round-2 scripts (all under reconciliation/lanes/B/scripts/) ---
+# r2_phr_true_molecules.py: replay contact_certain_ratio.py table() T loop to recover simulated
+#   read ids for T rows; cols 0..6 verified identical to committed npz true arrays (maxdiff 0.0).
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/r2_phr_true_molecules.py \
+  2>&1 | tee reconciliation/lanes/B/scripts/r2_phr_true_molecules.log
+# -> 9.0 s; tables/r2_phr_true_molecules.npz + tables/r2_phr_true_molecules_check.tsv
+#    T molecules U0/U1/U3: porec 45371/4511/1068, cifi 24856/9525/4238,
+#    hg002hic 34326/4553/1158, chm13 23268/4939/1260
+#
+# r2_01_flank_mapq1.py: MAPQ>=1 thinning at exact, base, margin>=3 and complements, four joint
+#   MAPQ/margin strata, MAPQ=0 margin diagnostics; 5000 draws (armset 3), 2000 draws (armset 0),
+#   seeds 20270101/20270102.
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/r2_01_flank_mapq1.py \
+  2>&1 | tee reconciliation/lanes/B/scripts/r2_01_flank_mapq1.log
+# -> 177 s first run; rerun 201.6 s after adding margin-missing joint strata rows.
+#    tables/r2_mapq1_thinning.tsv, r2_joint_strata.tsv, r2_mapq0_margin_crosstab.tsv, r2_mapq0_diagnostics.tsv
+#
+# r2_02_phr_ratio_steps.py: reproduce four-map ratio steps from fin3/tab_genome (UNIQUE=0/1/3,
+#   joint and per map) and cross fits R_U x T_V; committed values from ratio/{main,more}.tsv.
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/r2_02_phr_ratio_steps.py \
+  2>&1 | tee reconciliation/lanes/B/scripts/r2_02_phr_ratio_steps.log
+# -> 73.6 s; all 15 actual ratio rows match committed main/more (2.961686 -> 1.758445 -> 1.611654
+#    joint; per-map values match). tables/r2_phr_ratio_steps.tsv,
+#    r2_phr_exposure_decomposition.tsv
+#
+# r2_03_phr_selection_thinning.py: whole-molecule thinning of UNIQUE=1/3 within each assay,
+#   exposure fixed at actual U T_U; molecule_count (500 draws), molecule_weight (200),
+#   monomer_pair_weight comparator (200); seeds 20270601 + U*100 + scheme index;
+#   null fits warm-started from actual U fit, limit 60, tol 1e-3 (strict=False).
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/r2_03_phr_selection_thinning.py \
+  2>&1 | tee reconciliation/lanes/B/scripts/r2_03_phr_selection_thinning.log
+# -> 670.4 s; tables/r2_phr_selection_thinning.tsv, r2_phr_thinning_draws.tsv
+#
+# r2_04_phr_class_retention.py: similarity-class retention of real R and simulated T molecules
+#   under UNIQUE=1/3 vs whole-molecule and monomer-pair-independent thinning (2000 draws,
+#   seed 20270701); per map and pooled joint.
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/r2_04_phr_class_retention.py \
+  2>&1 | tee reconciliation/lanes/B/scripts/r2_04_phr_class_retention.log
+# -> 16.6 s; tables/r2_phr_class_retention.tsv
+#
+# --- round-2 outputs (all under reconciliation/lanes/B/) ---
+ls -la tables/r2_* scripts/r2_*
+# report_r2.md written from the tables/logs above.
+# --- rerun after fixing the 7-vs-8 column comparison in the check output ---
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/r2_phr_true_molecules.py \
+  2>&1 | tee reconciliation/lanes/B/scripts/r2_phr_true_molecules.log
+# -> 9.0 s; all four maps OK cols 0..6 max abs diff 0.0; tables/r2_phr_true_molecules_check.tsv
+# final report_r2.md written from these tables/logs.

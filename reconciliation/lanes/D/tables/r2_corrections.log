@@ -1,0 +1,7 @@
+wrote r2_eligible_arms.tsv, r2_arm_diagnostics.tsv
+resampled 0-100kb groups {'auto_p': 14, 'auto_q': 18, 'sex_q': 1}
+resampled 100-600kb groups {'auto_p': 14, 'auto_q': 18, 'sex_q': 1}
+wrote r2_resampling_eligible.tsv / draws
+crossfit 0-100kb unique pairs 517 oof top 1.0607064988081345 third 1.064026696387346
+crossfit 100-600kb unique pairs 517 oof top 1.076760848626924 third 1.079295465390925
+wrote r2_crossfit_grouped.tsv

@@ -1,0 +1,19 @@
+topic	metric	round1_value	round2_value	detail
+haploid masked intersection	contactfree_far_sat0.5 n_pairs	206 vs 120/187	120	real rho 0.8792 vs null rho 0.715; full real set n=206 rho=0.8139
+haploid masked intersection	contactfree_near_sat0.5 n_pairs	206 vs 120/187	187	real rho 0.8165 vs null rho 0.572; full real set n=206 rho=0.8139
+haploid masked intersection	leptotene real vs far sat0.5	unmatched 206 vs 120	n=120, real rho=0.8792, null rho=0.715	zerocells_both=9
+haploid masked intersection	zygotene real vs far sat0.5	unmatched 206 vs 120	n=120, real rho=0.8797, null rho=0.715	zerocells_both=3
+haploid masked intersection	pachytene real vs far sat0.5	unmatched 206 vs 120	n=120, real rho=0.8761, null rho=0.715	zerocells_both=6
+haploid masked intersection	diplotene real vs far sat0.5	unmatched 206 vs 120	n=120, real rho=0.8742, null rho=0.715	zerocells_both=9
+raw subset zero-exposure fix	leptotene bin50keep	0.275-0.345 (319 incl 114 zero-exposure pairs)	0.7386 (n=205, dropped=114)	p=9.999000099990002e-05
+raw subset zero-exposure fix	leptotene bin50keep_same_direction	-0.12-0.12	0.1121	n=205, nz=24, p=0.05779422057794221
+raw subset zero-exposure fix	zygotene bin50keep	0.275-0.345 (319 incl 114 zero-exposure pairs)	0.7154 (n=205, dropped=114)	p=9.999000099990002e-05
+raw subset zero-exposure fix	zygotene bin50keep_same_direction	-0.12-0.12	0.2462	n=205, nz=37, p=0.00039996000399960006
+raw subset zero-exposure fix	pachytene bin50keep	0.275-0.345 (319 incl 114 zero-exposure pairs)	0.674 (n=205, dropped=114)	p=9.999000099990002e-05
+raw subset zero-exposure fix	pachytene bin50keep_same_direction	-0.12-0.12	0.1332	n=205, nz=51, p=0.030596940305969402
+raw subset zero-exposure fix	diplotene bin50keep	0.275-0.345 (319 incl 114 zero-exposure pairs)	0.7271 (n=205, dropped=114)	p=9.999000099990002e-05
+raw subset zero-exposure fix	diplotene bin50keep_same_direction	-0.12-0.12	0.339	n=205, nz=60, p=9.999000099990002e-05
+shared q-q raw counts	leptotene	325-461	325	15 shared pairs; two of four positive-similarity published q-q pairs involve chr17_q
+shared q-q raw counts	zygotene	325-461	273	15 shared pairs; two of four positive-similarity published q-q pairs involve chr17_q
+shared q-q raw counts	pachytene	325-461	437	15 shared pairs; two of four positive-similarity published q-q pairs involve chr17_q
+shared q-q raw counts	diplotene	325-461	461	15 shared pairs; two of four positive-similarity published q-q pairs involve chr17_q

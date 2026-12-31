@@ -1,0 +1,3 @@
+wrote neutral_model_fit.tsv rows 360 cv_rows 192 target 30 mixture 32
+94.02user 108.28system 0:26.06elapsed 776%CPU (0avgtext+0avgdata 131544maxresident)k
+0inputs+192outputs (0major+677360minor)pagefaults 0swaps

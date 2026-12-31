@@ -1,0 +1,13 @@
+genome	stratum	n	m0	m1	m2	m3	m9	m0_only
+CHM13	ALL	521	521	9	0	0	0	512
+CHM13	low	62	62	1	0	0	0	61
+CHM13	pair:chr10_q-chr4_q	227	227	0	0	0	0	227
+CHM13	pair:chr1_p-chr8_p	151	151	6	0	0	0	145
+CHM13	third	24	24	1	0	0	0	23
+CHM13	top	435	435	7	0	0	0	428
+HG002	ALL	290	290	9	3	2	0	281
+HG002	low	29	29	1	0	0	0	28
+HG002	pair:chr10_q-chr4_q	174	174	2	0	0	0	172
+HG002	pair:chr1_p-chr8_p	42	42	0	0	0	0	42
+HG002	third	12	12	1	0	0	0	11
+HG002	top	249	249	7	3	2	0	242

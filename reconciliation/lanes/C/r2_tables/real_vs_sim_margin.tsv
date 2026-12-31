@@ -1,0 +1,15 @@
+genome	stratum	sim_n	sim_m0	sim_m1	sim_m2	sim_m3	sim_m9	real_n	real_m0	real_m1	real_m2	real_m3	real_m9
+CHM13	ALL	521	521	9	0	0	0	447	447	263	251	247	206
+CHM13	low	62	62	1	0	0	0	143	143	116	110	108	88
+CHM13	pair:chr10_q-chr4_q	227	227	0	0	0	0	103	103	1	0	0	0
+CHM13	pair:chr12_q-chr4_p	0	0	0	0	0	0	5	5	5	5	5	3
+CHM13	pair:chr1_p-chr8_p	151	151	6	0	0	0	37	37	0	0	0	0
+CHM13	third	24	24	1	0	0	0	72	72	61	58	58	50
+CHM13	top	435	435	7	0	0	0	232	232	86	83	81	68
+HG002	ALL	290	290	9	3	2	0	1064	1064	947	910	884	755
+HG002	low	29	29	1	0	0	0	461	461	425	403	387	337
+HG002	pair:chr10_q-chr4_q	174	174	2	0	0	0	50	50	4	4	4	1
+HG002	pair:chr12_q-chr4_p	0	0	0	0	0	0	13	13	13	13	13	12
+HG002	pair:chr1_p-chr8_p	42	42	0	0	0	0	14	14	2	1	1	0
+HG002	third	12	12	1	0	0	0	300	300	289	277	272	234
+HG002	top	249	249	7	3	2	0	303	303	233	230	225	184

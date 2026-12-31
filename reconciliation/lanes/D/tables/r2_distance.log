@@ -1,0 +1,5 @@
+rows 9030 per window {'0-100kb': 3010, '100-600kb': 3010, '600-1000kb': 3010} contacts {'0-100kb': 10057, '100-600kb': 127305, '600-1000kb': 49746}
+window 0-100kb top_full 1.1101 third 1.0994 noarm 1.5507 diss 1.7252
+window 100-600kb top_full 1.138 third 1.1184 noarm 1.7402 diss 1.8847
+window 600-1000kb top_full 0.996 third 0.9916 noarm 1.4836 diss 1.4113
+wrote r2_distance_interaction.tsv

@@ -1,0 +1,3 @@
+genome	pairs_flank_total	valid_interchrom	matched	not_in_places	invalid_or_same_chrom	end_or_arm_mismatch	mapq_mismatch	hic_in_all	hic_in_matched	places_in_matched	both_in	hic_only	places_only
+CHM13	27344	27344	7894	19450	0	0	0	2416	1851	1851	1850	1	1
+HG002	51318	51318	9977	41341	0	0	0	10064	3877	3881	3876	1	5

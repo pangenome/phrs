@@ -1,0 +1,6 @@
+comparison	n_rows	n_mismatch	max_abs_diff
+margin>=3 contacts	9030	0	0
+all in-window contacts	9030	0	0
+margin>=3 same direction	9030	0	0
+margin>=3 MAPQ>=2	9030	0	0
+margin>=3 MAPQ>=1 (A sum of ==1 and >=2)	9030	0	0

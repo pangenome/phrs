@@ -1,0 +1,17 @@
+null_variant	res_kb	file	exists	stages_reused
+contactfree_far	20	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_far/mouse_far_phr_20000bp_seqlevel.tsv	1	4
+contactfree_far	50	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_far/mouse_far_phr_50000bp_seqlevel.tsv	1	4
+contactfree_far_sat0.25	20	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_far_sat0.25/mouse_far_phr_20000bp_seqlevel.tsv	1	4
+contactfree_far_sat0.25	50	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_far_sat0.25/mouse_far_phr_50000bp_seqlevel.tsv	1	4
+contactfree_far_sat0.5	20	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_far_sat0.5/mouse_far_phr_20000bp_seqlevel.tsv	1	4
+contactfree_far_sat0.5	50	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_far_sat0.5/mouse_far_phr_50000bp_seqlevel.tsv	1	4
+contactfree_far_sat0.9	20	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_far_sat0.9/mouse_far_phr_20000bp_seqlevel.tsv	1	4
+contactfree_far_sat0.9	50	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_far_sat0.9/mouse_far_phr_50000bp_seqlevel.tsv	1	4
+contactfree_near	20	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_near/mouse_near_phr_20000bp_seqlevel.tsv	1	4
+contactfree_near	50	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_near/mouse_near_phr_50000bp_seqlevel.tsv	1	4
+contactfree_near_sat0.25	20	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_near_sat0.25/mouse_near_phr_20000bp_seqlevel.tsv	1	4
+contactfree_near_sat0.25	50	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_near_sat0.25/mouse_near_phr_50000bp_seqlevel.tsv	1	4
+contactfree_near_sat0.5	20	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_near_sat0.5/mouse_near_phr_20000bp_seqlevel.tsv	1	4
+contactfree_near_sat0.5	50	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_near_sat0.5/mouse_near_phr_50000bp_seqlevel.tsv	1	4
+contactfree_near_sat0.9	20	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_near_sat0.9/mouse_near_phr_20000bp_seqlevel.tsv	1	4
+contactfree_near_sat0.9	50	/moosefs/guarracino/HPRCv2/PHR_III/mouse_T2T/b6remap/nocontact/contact_near_sat0.9/mouse_near_phr_50000bp_seqlevel.tsv	1	4

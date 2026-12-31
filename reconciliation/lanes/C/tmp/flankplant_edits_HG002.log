@@ -1,0 +1,73 @@
+   620 tmp/flankplant_queries_HG002.tsv.fast.Lkpt/seeded.tsv
+    36 tmp/flankplant_queries_HG002.tsv.fast.Lkpt/unseeded.tsv
+   656 total
+36 reads
+620 reads, 0 reads with pieces shorter than 8 written to tmp/flankplant_queries_HG002.tsv.fast.Lkpt/none.tsv
+pieces of 8 bases: 684
+pieces of 9 bases: 804
+pieces of 10 bases: 772
+pieces of 11 bases: 656
+pieces of 12 bases: 790
+pieces of 13 bases: 764
+pieces of 14 bases: 1032
+pieces of 15 bases: 1018
+pieces of 16 bases: 2066
+pieces of 18 bases: 1324
+pieces of 20 bases: 1638
+pieces of 23 bases: 1126
+pieces of 26 bases: 1026
+chr1_PATERNAL 252060741 bp, 10394930 pieces found, 1011510 places searched with the whole read, 57 reads with a place
+chr1_PATERNAL 252060741 bp, 12465233 places searched with the whole read, 2 reads with a place
+chr2_PATERNAL 241873532 bp, 9554473 pieces found, 959505 places searched with the whole read, 57 reads with a place
+chr2_PATERNAL 241873532 bp, 12280819 places searched with the whole read, 5 reads with a place
+chr3_PATERNAL 201513538 bp, 7892037 pieces found, 790528 places searched with the whole read, 33 reads with a place
+chr3_PATERNAL 201513538 bp, 10256043 places searched with the whole read, 1 reads with a place
+chr4_PATERNAL 192384017 bp, 7216278 pieces found, 724734 places searched with the whole read, 47 reads with a place
+chr4_PATERNAL 192384017 bp, 9701223 places searched with the whole read, 3 reads with a place
+chr5_PATERNAL 188875552 bp, 7195196 pieces found, 724941 places searched with the whole read, 31 reads with a place
+chr5_PATERNAL 188875552 bp, 9646178 places searched with the whole read, 2 reads with a place
+chr6_PATERNAL 174411882 bp, 6811100 pieces found, 692656 places searched with the whole read, 53 reads with a place
+chr6_PATERNAL 174411882 bp, 8906556 places searched with the whole read, 2 reads with a place
+chr7_PATERNAL 160104414 bp, 6736558 pieces found, 685323 places searched with the whole read, 55 reads with a place
+chr7_PATERNAL 160104414 bp, 8001891 places searched with the whole read, 2 reads with a place
+chr8_PATERNAL 146786823 bp, 5675538 pieces found, 574304 places searched with the whole read, 38 reads with a place
+chr8_PATERNAL 146786823 bp, 7474022 places searched with the whole read, 1 reads with a place
+chr9_PATERNAL 131519435 bp, 6352983 pieces found, 508926 places searched with the whole read, 49 reads with a place
+chr9_PATERNAL 131519435 bp, 6402492 places searched with the whole read, 6 reads with a place
+chr10_PATERNAL 135711605 bp, 5645678 pieces found, 565910 places searched with the whole read, 59 reads with a place
+chr10_PATERNAL 135711605 bp, 7233863 places searched with the whole read, 2 reads with a place
+chr11_PATERNAL 133990155 bp, 5297289 pieces found, 540014 places searched with the whole read, 26 reads with a place
+chr11_PATERNAL 133990155 bp, 6810661 places searched with the whole read, 3 reads with a place
+chr12_PATERNAL 133573713 bp, 5662123 pieces found, 573164 places searched with the whole read, 51 reads with a place
+chr12_PATERNAL 133573713 bp, 6826935 places searched with the whole read, 2 reads with a place
+chr13_PATERNAL 109226264 bp, 4147748 pieces found, 402342 places searched with the whole read, 41 reads with a place
+chr13_PATERNAL 109226264 bp, 5399060 places searched with the whole read, 2 reads with a place
+chr14_PATERNAL 105804016 bp, 4261678 pieces found, 418689 places searched with the whole read, 17 reads with a place
+chr14_PATERNAL 105804016 bp, 5188485 places searched with the whole read, 2 reads with a place
+chr15_PATERNAL 96256967 bp, 4037890 pieces found, 384997 places searched with the whole read, 33 reads with a place
+chr15_PATERNAL 96256967 bp, 4608370 places searched with the whole read, 1 reads with a place
+chr16_PATERNAL 93613879 bp, 4116743 pieces found, 396723 places searched with the whole read, 48 reads with a place
+chr16_PATERNAL 93613879 bp, 4513220 places searched with the whole read, 3 reads with a place
+chr17_PATERNAL 84843407 bp, 4233917 pieces found, 432491 places searched with the whole read, 39 reads with a place
+chr17_PATERNAL 84843407 bp, 4283873 places searched with the whole read, 2 reads with a place
+chr18_PATERNAL 80778407 bp, 3025398 pieces found, 310171 places searched with the whole read, 36 reads with a place
+chr18_PATERNAL 80778407 bp, 3494160 places searched with the whole read, 3 reads with a place
+chr19_PATERNAL 61355724 bp, 3406925 pieces found, 359408 places searched with the whole read, 56 reads with a place
+chr19_PATERNAL 61355724 bp, 3067127 places searched with the whole read, 1 reads with a place
+chr20_PATERNAL 67035379 bp, 2905203 pieces found, 290670 places searched with the whole read, 40 reads with a place
+chr20_PATERNAL 67035379 bp, 3409251 places searched with the whole read, 3 reads with a place
+chr21_PATERNAL 44312598 bp, 1634959 pieces found, 160046 places searched with the whole read, 35 reads with a place
+chr21_PATERNAL 44312598 bp, 2034999 places searched with the whole read, 5 reads with a place
+chr22_PATERNAL 49430517 bp, 2272967 pieces found, 222756 places searched with the whole read, 33 reads with a place
+chr22_PATERNAL 49430517 bp, 2310712 places searched with the whole read, 2 reads with a place
+chrY_PATERNAL 62432599 bp, 3040105 pieces found, 141658 places searched with the whole read, 10 reads with a place
+chrY_PATERNAL 62432599 bp, 2461055 places searched with the whole read, 0 reads with a place
+chr1_MATERNAL 244022067 bp, 10353249 pieces found, 1008500 places searched with the whole read, 56 reads with a place
+chr1_MATERNAL 244022067 bp, 12291609 places searched with the whole read, 2 reads with a place
+chr2_MATERNAL 242114397 bp, 9557719 pieces found, 959996 places searched with the whole read, 59 reads with a place
+chr2_MATERNAL 242114397 bp, 12291594 places searched with the whole read, 5 reads with a place
+chr3_MATERNAL 201097962 bp, 7848752 pieces found, 784546 places searched with the whole read, 32 reads with a place
+chr3_MATERNAL 201097962 bp, 10168405 places searched with the whole read, 1 reads with a place
+chr4_MATERNAL 191669995 bp, 7203685 pieces found, 721328 places searched with the whole read, 49 reads with a place
+chr4_MATERNAL 191669995 bp, 9685957 places searched with the whole read, 3 reads with a place
+chr5_MATERNAL 183262120 bp, 7086655 pieces found, 709509 places searched with the whole read, 31 reads with a place

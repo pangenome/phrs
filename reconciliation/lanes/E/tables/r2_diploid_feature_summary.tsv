@@ -1,0 +1,370 @@
+run	source	group	n	same_dir_pct	same_strand_pct	pct_le500	pct_le1000	pct_le2000	same_dir_le1000_pct	dom_le1000_pct	pct_mq_le1	pct_mq_ge10	pct_mq_ge20	orient_inward_pct	orient_outward_pct	orient_ff_pct	orient_rr_pct	orient_plusplus_pct	orient_plusminus_pct	orient_minusplus_pct	orient_minusminus_pct
+leptotene_rep1	target	target_all	24402	25.94	26.43	1.5	1.64	2.28	0.11	1.64	98.21	1.59	0.0								
+leptotene_rep1	target	target_masked_all	24121	26.24	26.24	0.96	1.05	1.49	0.11	1.05	98.22	1.6	0.0								
+leptotene_rep1	target	target_retained_all	281	0.36	43.06	47.69	51.6	70.11	0.36	51.6	97.86	0.36	0.0								
+leptotene_rep1	target	target_retained_pp_top	119	0.0	0.0	49.58	52.94	55.46	0.0	52.94	100.0	0.0	0.0								
+leptotene_rep1	target	target_retained_qq_positive	42	2.38	2.38	52.38	54.76	92.86	2.38	54.76	100.0	0.0	0.0								
+leptotene_rep1	target	target_retained_pq_top	120	0.0	100.0	44.17	49.17	76.67	0.0	49.17	95.0	0.83	0.0								
+leptotene_rep2	target	target_all	44303	29.61	29.97	1.12	1.24	1.74	0.11	1.24	97.61	2.21	0.0								
+leptotene_rep2	target	target_retained_all	352	0.57	45.45	48.01	51.7	67.9	0.57	51.7	96.59	1.42	0.0								
+leptotene_rep2	target	target_retained_pp_top	145	0.0	0.0	48.97	49.66	53.1	0.0	49.66	100.0	0.0	0.0								
+leptotene_rep2	target	target_masked_all	43951	29.84	29.84	0.74	0.84	1.21	0.11	0.84	97.62	2.21	0.0								
+leptotene_rep2	target	target_retained_qq_positive	47	2.13	2.13	59.57	63.83	97.87	2.13	63.83	93.62	2.13	0.0								
+leptotene_rep2	target	target_retained_pq_top	160	0.62	99.38	43.75	50.0	72.5	0.62	50.0	94.38	2.5	0.0								
+zygotene_rep1	target	target_all	50321	35.07	35.62	0.77	1.44	2.07	0.14	1.44	95.66	3.88	0.0								
+zygotene_rep1	target	target_masked_all	49846	35.4	35.4	0.58	1.11	1.63	0.13	1.11	95.63	3.91	0.0								
+zygotene_rep1	target	target_retained_all	475	1.05	58.74	21.26	36.0	48.63	0.84	36.0	99.16	0.42	0.0								
+zygotene_rep1	target	target_retained_pp_top	149	0.0	0.0	18.12	32.21	36.91	0.0	32.21	100.0	0.0	0.0								
+zygotene_rep1	target	target_retained_qq_positive	44	2.27	2.27	59.09	77.27	90.91	2.27	77.27	93.18	2.27	0.0								
+zygotene_rep1	target	target_retained_pq_top	282	1.42	98.58	17.02	31.56	48.23	1.06	31.56	99.65	0.35	0.0								
+zygotene_rep2	target	target_all	80861	29.93	30.28	0.7	0.94	1.44	0.07	0.94	97.53	2.21	0.0								
+zygotene_rep2	target	target_retained_all	617	0.49	47.0	23.01	27.88	39.22	0.32	27.88	99.03	0.97	0.0								
+zygotene_rep2	target	target_retained_pp_top	281	0.36	0.36	22.42	24.91	28.11	0.36	24.91	100.0	0.0	0.0								
+zygotene_rep2	target	target_masked_all	80244	30.16	30.16	0.53	0.73	1.15	0.07	0.73	97.51	2.21	0.0								
+zygotene_rep2	target	target_retained_qq_positive	45	0.0	0.0	60.0	66.67	93.33	0.0	66.67	91.11	8.89	0.0								
+zygotene_rep2	target	target_retained_pq_top	291	0.69	99.31	17.87	24.74	41.58	0.34	24.74	99.31	0.69	0.0								
+pachytene_rep1	target	target_all	38350	31.51	31.93	1.02	1.3	1.8	0.13	1.3	97.4	2.33	0.0								
+pachytene_rep1	target	target_retained_all	332	0.6	49.1	38.25	44.58	55.42	0.6	44.58	97.89	1.2	0.0								
+pachytene_rep1	target	target_retained_pp_top	115	0.0	0.0	31.3	32.17	34.78	0.0	32.17	100.0	0.0	0.0								
+pachytene_rep1	target	target_masked_all	38018	31.78	31.78	0.7	0.93	1.33	0.13	0.93	97.39	2.34	0.0								
+pachytene_rep1	target	target_retained_qq_positive	54	1.85	1.85	75.93	85.19	98.15	1.85	85.19	100.0	0.0	0.0								
+pachytene_rep1	target	target_retained_pq_top	163	0.61	99.39	30.67	39.88	55.83	0.61	39.88	95.71	2.45	0.0								
+pachytene_rep2	target	target_all	63730	36.7	37.06	0.67	0.87	1.35	0.12	0.87	96.8	2.91	0.0								
+pachytene_rep2	target	target_masked_all	63290	36.95	36.94	0.4	0.54	0.93	0.12	0.54	96.81	2.91	0.0								
+pachytene_rep2	target	target_retained_all	440	0.91	53.41	39.77	48.18	61.36	0.68	48.18	95.45	3.41	0.0								
+pachytene_rep2	target	target_retained_pp_top	119	0.0	0.0	36.97	38.66	39.5	0.0	38.66	100.0	0.0	0.0								
+pachytene_rep2	target	target_retained_qq_positive	84	1.19	1.19	55.95	71.43	97.62	1.19	71.43	90.48	7.14	0.0								
+pachytene_rep2	target	target_retained_pq_top	237	1.27	98.73	35.44	44.73	59.49	0.84	44.73	94.94	3.8	0.0								
+diplotene_rep1	target	target_all	40205	29.25	29.7	1.25	1.47	1.96	0.2	1.47	97.75	2.05	0.0								
+diplotene_rep1	target	target_retained_all	367	2.72	52.32	49.32	55.86	68.12	2.45	55.86	94.82	1.63	0.0								
+diplotene_rep1	target	target_retained_pp_top	97	0.0	0.0	32.99	40.21	44.33	0.0	40.21	100.0	0.0	0.0								
+diplotene_rep1	target	target_masked_all	39838	29.49	29.49	0.8	0.97	1.35	0.18	0.97	97.78	2.05	0.0								
+diplotene_rep1	target	target_retained_qq_positive	70	1.43	1.43	71.43	78.57	97.14	1.43	78.57	91.43	2.86	0.0								
+diplotene_rep1	target	target_retained_pq_top	200	4.5	95.5	49.5	55.5	69.5	4.0	55.5	93.5	2.0	0.0								
+diplotene_rep2	target	target_all	55675	30.15	30.59	1.05	1.31	1.79	0.1	1.31	97.59	2.2	0.0								
+diplotene_rep2	target	target_retained_all	529	0.0	45.94	32.7	37.81	50.47	0.0	37.81	97.54	1.32	0.0								
+diplotene_rep2	target	target_retained_pp_top	218	0.0	0.0	24.77	27.06	29.36	0.0	27.06	100.0	0.0	0.0								
+diplotene_rep2	target	target_masked_all	55146	30.44	30.44	0.75	0.96	1.32	0.1	0.96	97.6	2.21	0.0								
+diplotene_rep2	target	target_retained_qq_positive	68	0.0	0.0	61.76	67.65	92.65	0.0	67.65	94.12	2.94	0.0								
+diplotene_rep2	target	target_retained_pq_top	243	0.0	100.0	31.69	39.09	57.61	0.0	39.09	96.3	2.06	0.0								
+all	target	target_all	397847	31.5	31.91	0.93	1.21	1.73	0.12	1.21	97.25	2.49	0.0								
+all	target	target_masked_all	394454	31.76	31.76	0.64	0.86	1.26	0.11	0.86	97.24	2.5	0.0								
+all	target	target_retained_all	3393	0.8	49.6	35.43	42.29	55.41	0.68	42.29	97.44	1.36	0.0								
+all	target	target_retained_pp_top	1243	0.08	0.08	31.05	34.92	37.89	0.08	34.92	100.0	0.0	0.0								
+all	target	target_retained_qq_positive	454	1.32	1.32	62.33	71.37	95.37	1.32	71.37	93.83	3.52	0.0								
+all	target	target_retained_pq_top	1696	1.18	98.82	31.43	39.92	57.55	0.94	39.92	96.52	1.77	0.0								
+leptotene_rep1	phr_sample	other_phr_all	20000	22.68	22.82	2.17	2.35	2.97	0.13		98.47	1.36	0.0								
+leptotene_rep1	phr_sample	other_phr_retained	109	1.83	11.01	51.38	53.21	57.8	1.83		100.0	0.0	0.0								
+leptotene_rep2	phr_sample	other_phr_all	20000	26.27	26.44	1.88	2.03	2.58	0.1		97.84	1.97	0.0								
+leptotene_rep2	phr_sample	other_phr_retained	74	1.35	18.92	58.11	59.46	64.86	1.35		100.0	0.0	0.0								
+zygotene_rep1	phr_sample	other_phr_all	20000	31.34	31.77	1.2	2.22	2.96	0.14		95.83	3.58	0.0								
+zygotene_rep1	phr_sample	other_phr_retained	82	0.0	37.8	15.85	31.71	43.9	0.0		100.0	0.0	0.0								
+zygotene_rep2	phr_sample	other_phr_all	20000	26.77	27.04	1.09	1.47	2.21	0.1		97.58	2.19	0.0								
+zygotene_rep2	phr_sample	other_phr_retained	85	1.18	21.18	20.0	22.35	25.88	1.18		100.0	0.0	0.0								
+pachytene_rep1	phr_sample	other_phr_all	20000	28.32	28.59	1.86	2.27	3.04	0.14		97.5	2.23	0.0								
+pachytene_rep1	phr_sample	other_phr_retained	93	4.3	27.96	44.09	47.31	51.61	4.3		100.0	0.0	0.0								
+pachytene_rep2	phr_sample	other_phr_all	20000	34.32	34.59	1.0	1.26	1.85	0.11		97.16	2.52	0.0								
+pachytene_rep2	phr_sample	other_phr_retained	65	3.08	30.77	32.31	44.62	55.38	3.08		100.0	0.0	0.0								
+diplotene_rep1	phr_sample	other_phr_all	20000	25.48	25.77	1.89	2.23	2.79	0.18		98.14	1.7	0.0								
+diplotene_rep1	phr_sample	other_phr_retained	86	2.33	24.42	40.7	41.86	47.67	1.16		100.0	0.0	0.0								
+diplotene_rep2	phr_sample	other_phr_all	20000	27.25	27.55	1.45	1.91	2.6	0.17		97.71	2.0	0.0								
+diplotene_rep2	phr_sample	other_phr_retained	83	2.41	21.69	26.51	31.33	38.55	1.2		100.0	0.0	0.0								
+all	phr_sample	other_phr_all	160000	27.8	28.07	1.57	1.97	2.62	0.13		97.53	2.19	0.0								
+all	phr_sample	other_phr_retained	677	2.07	23.63	36.63	41.65	48.15	1.77		100.0	0.0	0.0								
+leptotene_rep1	control_dir	cis_20_50k_10_19	825		48.85									27.39	23.76	24.0	24.85	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	cis_20_50k_2_9	162		49.38									26.54	24.07	29.63	19.75	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	cis_20_50k_ge20	33		45.45									30.3	24.24	27.27	18.18	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	cis_20_50k_le1	982		47.96									28.72	23.32	22.2	25.76	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	short_cis_20k_10_19	164249		0.41									99.38	0.21	0.21	0.19	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	short_cis_20k_2_9	10708		1.36									98.06	0.58	0.76	0.61	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	short_cis_20k_ge20	18643		0.11									99.83	0.06	0.06	0.05	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	short_cis_20k_le1	93163		0.69									98.79	0.51	0.34	0.35	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	trans_10_19	18178		46.97									0.0	0.0	0.0	0.0	23.8	26.1	26.93	23.17
+leptotene_rep1	control_dir	trans_2_9	5598		47.91									0.0	0.0	0.0	0.0	24.38	25.53	26.56	23.53
+leptotene_rep1	control_dir	trans_ge20	631		47.39									0.0	0.0	0.0	0.0	24.56	25.67	26.94	22.82
+leptotene_rep1	control_dir	trans_le1	182551		24.01									0.0	0.0	0.0	0.0	11.84	37.9	38.09	12.17
+leptotene_rep1	control_dir	trans_hiconf10	18809		46.98									0.0	0.0	0.0	0.0	23.82	26.09	26.93	23.16
+leptotene_rep1	control_dir	trans_hiconf20	631		47.39									0.0	0.0	0.0	0.0	24.56	25.67	26.94	22.82
+leptotene_rep1	control_dir	short_cis_20k_hiconf10	182892		0.38									99.42	0.2	0.2	0.18	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	short_cis_20k_hiconf20	18643		0.11									99.83	0.06	0.06	0.05	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	cis_20_50k_hiconf10	858		48.72									27.51	23.78	24.13	24.59	0.0	0.0	0.0	0.0
+leptotene_rep1	control_dir	cis_20_50k_hiconf20	33		45.45									30.3	24.24	27.27	18.18	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	cis_20_50k_10_19	1177		52.0									23.36	24.64	25.32	26.68	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	cis_20_50k_2_9	223		52.02									24.66	23.32	22.87	29.15	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	cis_20_50k_ge20	62		45.16									25.81	29.03	17.74	27.42	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	cis_20_50k_le1	1242		45.33									29.47	25.2	23.11	22.22	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	short_cis_20k_10_19	167892		0.55									99.15	0.3	0.27	0.28	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	short_cis_20k_2_9	11232		1.76									97.38	0.85	0.78	0.98	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	short_cis_20k_ge20	27075		0.2									99.69	0.11	0.11	0.09	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	short_cis_20k_le1	79354		1.02									97.84	1.14	0.58	0.43	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	trans_10_19	20440		48.83									0.0	0.0	0.0	0.0	24.22	25.71	25.46	24.6
+leptotene_rep2	control_dir	trans_2_9	6213		48.19									0.0	0.0	0.0	0.0	24.08	25.75	26.06	24.11
+leptotene_rep2	control_dir	trans_ge20	467		48.61									0.0	0.0	0.0	0.0	23.34	23.77	27.62	25.27
+leptotene_rep2	control_dir	trans_le1	169108		25.48									0.0	0.0	0.0	0.0	12.73	36.91	37.61	12.74
+leptotene_rep2	control_dir	trans_hiconf10	20907		48.82									0.0	0.0	0.0	0.0	24.2	25.67	25.51	24.62
+leptotene_rep2	control_dir	trans_hiconf20	467		48.61									0.0	0.0	0.0	0.0	23.34	23.77	27.62	25.27
+leptotene_rep2	control_dir	short_cis_20k_hiconf10	194967		0.5									99.22	0.28	0.24	0.26	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	short_cis_20k_hiconf20	27075		0.2									99.69	0.11	0.11	0.09	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	cis_20_50k_hiconf10	1239		51.65									23.49	24.86	24.94	26.72	0.0	0.0	0.0	0.0
+leptotene_rep2	control_dir	cis_20_50k_hiconf20	62		45.16									25.81	29.03	17.74	27.42	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	cis_20_50k_10_19	1433		50.31									25.54	24.15	24.15	26.17	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	cis_20_50k_2_9	135		54.81									25.93	19.26	26.67	28.15	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	cis_20_50k_ge20	171		47.95									26.9	25.15	25.15	22.81	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	cis_20_50k_le1	1530		45.1									28.04	26.86	22.22	22.88	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	short_cis_20k_10_19	79221		1.42									97.79	0.79	0.72	0.7	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	short_cis_20k_2_9	7325		1.79									97.37	0.85	0.87	0.91	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	short_cis_20k_ge20	16812		0.76									98.9	0.34	0.35	0.4	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	short_cis_20k_le1	70617		1.54									95.97	2.49	0.76	0.78	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	trans_10_19	28843		49.5									0.0	0.0	0.0	0.0	24.49	25.17	25.33	25.01
+zygotene_rep1	control_dir	trans_2_9	5972		49.48									0.0	0.0	0.0	0.0	24.35	24.41	26.11	25.13
+zygotene_rep1	control_dir	trans_ge20	991		51.36									0.0	0.0	0.0	0.0	25.83	23.01	25.63	25.53
+zygotene_rep1	control_dir	trans_le1	191139		32.19									0.0	0.0	0.0	0.0	15.76	33.36	34.45	16.43
+zygotene_rep1	control_dir	trans_hiconf10	29834		49.56									0.0	0.0	0.0	0.0	24.54	25.1	25.34	25.03
+zygotene_rep1	control_dir	trans_hiconf20	991		51.36									0.0	0.0	0.0	0.0	25.83	23.01	25.63	25.53
+zygotene_rep1	control_dir	short_cis_20k_hiconf10	96033		1.3									97.98	0.71	0.65	0.65	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	short_cis_20k_hiconf20	16812		0.76									98.9	0.34	0.35	0.4	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	cis_20_50k_hiconf10	1604		50.06									25.69	24.25	24.25	25.81	0.0	0.0	0.0	0.0
+zygotene_rep1	control_dir	cis_20_50k_hiconf20	171		47.95									26.9	25.15	25.15	22.81	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	cis_20_50k_10_19	764		51.57									26.05	22.38	26.7	24.87	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	cis_20_50k_2_9	86		41.86									30.23	27.91	19.77	22.09	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	cis_20_50k_ge20	52		46.15									28.85	25.0	21.15	25.0	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	cis_20_50k_le1	1038		62.24									17.92	19.85	31.89	30.35	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	short_cis_20k_10_19	134245		0.46									99.33	0.21	0.23	0.23	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	short_cis_20k_2_9	5665		1.66									97.74	0.6	0.69	0.97	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	short_cis_20k_ge20	28587		0.16									99.78	0.06	0.09	0.07	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	short_cis_20k_le1	108208		0.65									98.91	0.44	0.33	0.32	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	trans_10_19	22430		47.81									0.0	0.0	0.0	0.0	24.17	26.32	25.87	23.63
+zygotene_rep2	control_dir	trans_2_9	6173		49.36									0.0	0.0	0.0	0.0	24.8	24.3	26.34	24.56
+zygotene_rep2	control_dir	trans_ge20	842		51.07									0.0	0.0	0.0	0.0	28.03	25.53	23.4	23.04
+zygotene_rep2	control_dir	trans_le1	189655		25.56									0.0	0.0	0.0	0.0	12.8	37.09	37.35	12.76
+zygotene_rep2	control_dir	trans_hiconf10	23272		47.92									0.0	0.0	0.0	0.0	24.31	26.29	25.78	23.61
+zygotene_rep2	control_dir	trans_hiconf20	842		51.07									0.0	0.0	0.0	0.0	28.03	25.53	23.4	23.04
+zygotene_rep2	control_dir	short_cis_20k_hiconf10	162832		0.41									99.41	0.18	0.2	0.2	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	short_cis_20k_hiconf20	28587		0.16									99.78	0.06	0.09	0.07	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	cis_20_50k_hiconf10	816		51.23									26.23	22.55	26.35	24.88	0.0	0.0	0.0	0.0
+zygotene_rep2	control_dir	cis_20_50k_hiconf20	52		46.15									28.85	25.0	21.15	25.0	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	cis_20_50k_10_19	1292		51.55									25.54	22.91	26.39	25.15	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	cis_20_50k_2_9	194		51.03									28.87	20.1	24.23	26.8	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	cis_20_50k_ge20	88		54.55									21.59	23.86	28.41	26.14	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	cis_20_50k_le1	1392		37.72									30.6	31.68	18.89	18.82	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	short_cis_20k_10_19	101584		1.11									98.3	0.6	0.57	0.54	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	short_cis_20k_2_9	8437		1.79									97.32	0.89	0.75	1.04	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	short_cis_20k_ge20	10238		0.67									98.93	0.4	0.32	0.35	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	short_cis_20k_le1	69306		1.34									96.57	2.09	0.64	0.7	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	trans_10_19	42961		48.83									0.0	0.0	0.0	0.0	24.65	25.41	25.76	24.18
+pachytene_rep1	control_dir	trans_2_9	10053		48.98									0.0	0.0	0.0	0.0	24.41	24.76	26.26	24.57
+pachytene_rep1	control_dir	trans_ge20	1826		49.73									0.0	0.0	0.0	0.0	24.26	25.79	24.48	25.47
+pachytene_rep1	control_dir	trans_le1	232733		34.36									0.0	0.0	0.0	0.0	17.07	32.91	32.73	17.28
+pachytene_rep1	control_dir	trans_hiconf10	44787		48.87									0.0	0.0	0.0	0.0	24.63	25.42	25.71	24.24
+pachytene_rep1	control_dir	trans_hiconf20	1826		49.73									0.0	0.0	0.0	0.0	24.26	25.79	24.48	25.47
+pachytene_rep1	control_dir	short_cis_20k_hiconf10	111822		1.07									98.36	0.58	0.54	0.52	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	short_cis_20k_hiconf20	10238		0.67									98.93	0.4	0.32	0.35	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	cis_20_50k_hiconf10	1380		51.74									25.29	22.97	26.52	25.22	0.0	0.0	0.0	0.0
+pachytene_rep1	control_dir	cis_20_50k_hiconf20	88		54.55									21.59	23.86	28.41	26.14	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	cis_20_50k_10_19	1558		36.2									24.01	39.79	17.84	18.36	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	cis_20_50k_2_9	153		52.94									24.18	22.88	32.68	20.26	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	cis_20_50k_ge20	39		53.85									28.21	17.95	30.77	23.08	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	cis_20_50k_le1	4324		15.43									41.98	42.6	7.52	7.91	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	short_cis_20k_10_19	120029		1.03									98.49	0.49	0.51	0.52	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	short_cis_20k_2_9	8801		2.34									96.66	1.0	1.31	1.03	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	short_cis_20k_ge20	10305		0.46									99.33	0.21	0.24	0.21	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	short_cis_20k_le1	88417		1.36									97.71	0.93	0.64	0.72	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	trans_10_19	34326		49.13									0.0	0.0	0.0	0.0	24.89	24.08	26.79	24.24
+pachytene_rep2	control_dir	trans_2_9	8956		49.15									0.0	0.0	0.0	0.0	25.59	25.11	25.74	23.56
+pachytene_rep2	control_dir	trans_ge20	1162		49.4									0.0	0.0	0.0	0.0	24.78	25.3	25.3	24.61
+pachytene_rep2	control_dir	trans_le1	209121		29.46									0.0	0.0	0.0	0.0	14.83	34.99	35.55	14.63
+pachytene_rep2	control_dir	trans_hiconf10	35488		49.14									0.0	0.0	0.0	0.0	24.89	24.12	26.74	24.25
+pachytene_rep2	control_dir	trans_hiconf20	1162		49.4									0.0	0.0	0.0	0.0	24.78	25.3	25.3	24.61
+pachytene_rep2	control_dir	short_cis_20k_hiconf10	130334		0.98									98.55	0.46	0.49	0.49	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	short_cis_20k_hiconf20	10305		0.46									99.33	0.21	0.24	0.21	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	cis_20_50k_hiconf10	1597		36.63									24.11	39.26	18.16	18.47	0.0	0.0	0.0	0.0
+pachytene_rep2	control_dir	cis_20_50k_hiconf20	39		53.85									28.21	17.95	30.77	23.08	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	cis_20_50k_10_19	2739		50.16									23.99	25.85	25.08	25.08	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	cis_20_50k_2_9	353		49.58									22.95	27.48	25.5	24.08	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	cis_20_50k_ge20	92		55.43									31.52	13.04	28.26	27.17	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	cis_20_50k_le1	2152		49.12									26.07	24.81	24.02	25.09	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	short_cis_20k_10_19	92831		2.53									96.25	1.21	1.21	1.33	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	short_cis_20k_2_9	10426		2.7									95.98	1.32	1.29	1.41	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	short_cis_20k_ge20	6451		1.32									97.89	0.79	0.74	0.57	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	short_cis_20k_le1	55906		3.01									95.53	1.46	1.5	1.51	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	trans_10_19	43206		49.24									0.0	0.0	0.0	0.0	24.8	25.3	25.45	24.45
+diplotene_rep1	control_dir	trans_2_9	9361		49.54									0.0	0.0	0.0	0.0	24.86	24.74	25.72	24.68
+diplotene_rep1	control_dir	trans_ge20	1338		48.51									0.0	0.0	0.0	0.0	23.92	25.49	26.01	24.59
+diplotene_rep1	control_dir	trans_le1	217672		35.86									0.0	0.0	0.0	0.0	17.74	31.92	32.22	18.12
+diplotene_rep1	control_dir	trans_hiconf10	44544		49.22									0.0	0.0	0.0	0.0	24.77	25.31	25.47	24.45
+diplotene_rep1	control_dir	trans_hiconf20	1338		48.51									0.0	0.0	0.0	0.0	23.92	25.49	26.01	24.59
+diplotene_rep1	control_dir	short_cis_20k_hiconf10	99282		2.46									96.36	1.18	1.18	1.28	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	short_cis_20k_hiconf20	6451		1.32									97.89	0.79	0.74	0.57	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	cis_20_50k_hiconf10	2831		50.34									24.23	25.43	25.19	25.15	0.0	0.0	0.0	0.0
+diplotene_rep1	control_dir	cis_20_50k_hiconf20	92		55.43									31.52	13.04	28.26	27.17	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	cis_20_50k_10_19	1512		51.19									24.14	24.67	26.32	24.87	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	cis_20_50k_2_9	208		48.08									27.88	24.04	20.19	27.88	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	cis_20_50k_ge20	63		39.68									25.4	34.92	15.87	23.81	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	cis_20_50k_le1	1225		50.2									26.61	23.18	24.41	25.8	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	short_cis_20k_10_19	132594		1.12									98.32	0.56	0.57	0.55	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	short_cis_20k_2_9	12492		1.87									97.25	0.89	0.9	0.97	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	short_cis_20k_ge20	13463		0.59									99.15	0.26	0.28	0.31	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	short_cis_20k_le1	76768		1.51									97.72	0.77	0.74	0.78	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	trans_10_19	34365		47.04									0.0	0.0	0.0	0.0	23.89	26.52	26.44	23.15
+diplotene_rep2	control_dir	trans_2_9	8360		48.19									0.0	0.0	0.0	0.0	24.44	26.0	25.8	23.76
+diplotene_rep2	control_dir	trans_ge20	1349		49.74									0.0	0.0	0.0	0.0	24.83	26.02	24.24	24.91
+diplotene_rep2	control_dir	trans_le1	190949		32.66									0.0	0.0	0.0	0.0	16.3	33.89	33.45	16.35
+diplotene_rep2	control_dir	trans_hiconf10	35714		47.15									0.0	0.0	0.0	0.0	23.93	26.5	26.36	23.22
+diplotene_rep2	control_dir	trans_hiconf20	1349		49.74									0.0	0.0	0.0	0.0	24.83	26.02	24.24	24.91
+diplotene_rep2	control_dir	short_cis_20k_hiconf10	146057		1.07									98.4	0.53	0.55	0.53	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	short_cis_20k_hiconf20	13463		0.59									99.15	0.26	0.28	0.31	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	cis_20_50k_hiconf10	1575		50.73									24.19	25.08	25.9	24.83	0.0	0.0	0.0	0.0
+diplotene_rep2	control_dir	cis_20_50k_hiconf20	63		39.68									25.4	34.92	15.87	23.81	0.0	0.0	0.0	0.0
+all	control_dir	cis_20_50k_10_19	11300		48.74									24.71	26.55	24.34	24.41	0.0	0.0	0.0	0.0
+all	control_dir	cis_20_50k_2_9	1514		50.26									25.83	23.91	25.17	25.1	0.0	0.0	0.0	0.0
+all	control_dir	cis_20_50k_ge20	600		49.0									27.0	24.0	24.5	24.5	0.0	0.0	0.0	0.0
+all	control_dir	cis_20_50k_le1	13885		37.7									31.62	30.68	18.58	19.11	0.0	0.0	0.0	0.0
+all	control_dir	short_cis_20k_10_19	992645		0.96									98.55	0.49	0.48	0.48	0.0	0.0	0.0	0.0
+all	control_dir	short_cis_20k_2_9	75086		1.92									97.2	0.89	0.93	0.99	0.0	0.0	0.0	0.0
+all	control_dir	short_cis_20k_ge20	131574		0.4									99.4	0.2	0.2	0.2	0.0	0.0	0.0	0.0
+all	control_dir	short_cis_20k_le1	641739		1.28									97.58	1.14	0.64	0.64	0.0	0.0	0.0	0.0
+all	control_dir	trans_10_19	244749		48.54									0.0	0.0	0.0	0.0	24.44	25.49	25.97	24.1
+all	control_dir	trans_2_9	60686		48.89									0.0	0.0	0.0	0.0	24.65	25.07	26.04	24.24
+all	control_dir	trans_ge20	8606		49.58									0.0	0.0	0.0	0.0	24.89	25.25	25.17	24.69
+all	control_dir	trans_le1	1582928		30.25									0.0	0.0	0.0	0.0	15.04	34.73	35.02	15.22
+all	control_dir	trans_hiconf10	253355		48.58									0.0	0.0	0.0	0.0	24.46	25.48	25.94	24.12
+all	control_dir	trans_hiconf20	8606		49.58									0.0	0.0	0.0	0.0	24.89	25.25	25.17	24.69
+all	control_dir	short_cis_20k_hiconf10	1124219		0.89									98.65	0.45	0.44	0.45	0.0	0.0	0.0	0.0
+all	control_dir	short_cis_20k_hiconf20	131574		0.4									99.4	0.2	0.2	0.2	0.0	0.0	0.0	0.0
+all	control_dir	cis_20_50k_hiconf10	11900		48.76									24.82	26.42	24.34	24.41	0.0	0.0	0.0	0.0
+all	control_dir	cis_20_50k_hiconf20	600		49.0									27.0	24.0	24.5	24.5	0.0	0.0	0.0	0.0
+leptotene_rep1	control_cut	cis_20_50k_10_19	825		48.85	96.61	99.27	99.76			0.0	0.0	0.0								
+leptotene_rep1	control_cut	cis_20_50k_all	2002		48.4	94.86	97.45	97.95			0.0	0.0	0.0								
+leptotene_rep1	control_cut	cis_20_50k_2_9	162		49.38	98.15	100.0	100.0			0.0	0.0	0.0								
+leptotene_rep1	control_cut	cis_20_50k_ge20	33		45.45	96.97	100.0	100.0			0.0	0.0	0.0								
+leptotene_rep1	control_cut	cis_20_50k_le1	982		47.96	92.77	95.42	96.03			0.0	0.0	0.0								
+leptotene_rep1	control_cut	short_cis_20k_10_19	1500		0.47	69.93	75.27	92.87			0.0	0.0	0.0								
+leptotene_rep1	control_cut	short_cis_20k_all	6000		0.75	73.5	79.1	94.08			0.0	0.0	0.0								
+leptotene_rep1	control_cut	short_cis_20k_2_9	1500		1.47	90.6	94.53	98.4			0.0	0.0	0.0								
+leptotene_rep1	control_cut	short_cis_20k_ge20	1500		0.07	60.73	68.33	92.07			0.0	0.0	0.0								
+leptotene_rep1	control_cut	short_cis_20k_le1	1500		1.0	72.73	78.27	93.0			0.0	0.0	0.0								
+leptotene_rep1	control_cut	trans_10_19	1500		46.33	92.6	96.73	99.2			0.0	0.0	0.0								
+leptotene_rep1	control_cut	trans_all	5131		39.8	85.21	91.44	96.82			0.0	0.0	0.0								
+leptotene_rep1	control_cut	trans_2_9	1500		45.87	80.27	90.67	97.67			0.0	0.0	0.0								
+leptotene_rep1	control_cut	trans_ge20	631		47.39	94.45	99.05	99.68			0.0	0.0	0.0								
+leptotene_rep1	control_cut	trans_le1	1500		24.0	78.87	83.73	92.4			0.0	0.0	0.0								
+leptotene_rep2	control_cut	cis_20_50k_10_19	1177		52.0	96.26	99.24	99.41			0.0	0.0	0.0								
+leptotene_rep2	control_cut	cis_20_50k_all	2704		48.78	90.38	93.31	93.57			0.0	0.0	0.0								
+leptotene_rep2	control_cut	cis_20_50k_2_9	223		52.02	98.21	99.55	99.55			0.0	0.0	0.0								
+leptotene_rep2	control_cut	cis_20_50k_ge20	62		45.16	91.94	100.0	100.0			0.0	0.0	0.0								
+leptotene_rep2	control_cut	cis_20_50k_le1	1242		45.33	83.33	86.23	86.63			0.0	0.0	0.0								
+leptotene_rep2	control_cut	short_cis_20k_10_19	1500		0.6	69.2	76.2	92.53			0.0	0.0	0.0								
+leptotene_rep2	control_cut	short_cis_20k_all	6000		0.95	74.42	80.27	93.57			0.0	0.0	0.0								
+leptotene_rep2	control_cut	short_cis_20k_2_9	1500		1.93	90.2	93.67	98.6			0.0	0.0	0.0								
+leptotene_rep2	control_cut	short_cis_20k_ge20	1500		0.13	68.73	75.6	92.0			0.0	0.0	0.0								
+leptotene_rep2	control_cut	short_cis_20k_le1	1500		1.13	69.53	75.6	91.13			0.0	0.0	0.0								
+leptotene_rep2	control_cut	trans_10_19	1500		47.33	91.0	95.47	96.67			0.0	0.0	0.0								
+leptotene_rep2	control_cut	trans_all	4967		40.57	81.32	88.3	94.24			0.0	0.0	0.0								
+leptotene_rep2	control_cut	trans_2_9	1500		48.47	72.27	84.67	94.53			0.0	0.0	0.0								
+leptotene_rep2	control_cut	trans_ge20	467		48.61	91.86	97.0	99.36			0.0	0.0	0.0								
+leptotene_rep2	control_cut	trans_le1	1500		23.4	77.4	82.07	89.93			0.0	0.0	0.0								
+zygotene_rep1	control_cut	cis_20_50k_10_19	1433		50.31	82.21	99.44	99.93			0.0	0.0	0.0								
+zygotene_rep1	control_cut	cis_20_50k_all	3239		47.89	76.72	94.1	94.72			0.0	0.0	0.0								
+zygotene_rep1	control_cut	cis_20_50k_2_9	135		54.81	82.96	100.0	100.0			0.0	0.0	0.0								
+zygotene_rep1	control_cut	cis_20_50k_ge20	171		47.95	78.95	99.42	100.0			0.0	0.0	0.0								
+zygotene_rep1	control_cut	cis_20_50k_le1	1500		44.93	70.67	87.87	88.67			0.0	0.0	0.0								
+zygotene_rep1	control_cut	short_cis_20k_10_19	1500		1.33	46.93	79.6	89.0			0.0	0.0	0.0								
+zygotene_rep1	control_cut	short_cis_20k_all	6000		1.37	52.98	78.47	87.8			0.0	0.0	0.0								
+zygotene_rep1	control_cut	short_cis_20k_2_9	1500		1.8	78.33	90.8	97.0			0.0	0.0	0.0								
+zygotene_rep1	control_cut	short_cis_20k_ge20	1500		0.6	40.6	70.47	82.67			0.0	0.0	0.0								
+zygotene_rep1	control_cut	short_cis_20k_le1	1500		1.73	46.07	73.0	82.53			0.0	0.0	0.0								
+zygotene_rep1	control_cut	trans_10_19	1500		48.07	73.53	89.4	93.0			0.0	0.0	0.0								
+zygotene_rep1	control_cut	trans_all	5491		46.08	66.13	84.32	90.33			0.0	0.0	0.0								
+zygotene_rep1	control_cut	trans_2_9	1500		53.07	59.27	80.07	91.4			0.0	0.0	0.0								
+zygotene_rep1	control_cut	trans_ge20	991		51.36	76.39	95.36	98.89			0.0	0.0	0.0								
+zygotene_rep1	control_cut	trans_le1	1500		33.6	58.8	76.2	80.93			0.0	0.0	0.0								
+zygotene_rep2	control_cut	cis_20_50k_10_19	764		51.57	88.87	98.56	99.35			0.0	0.0	0.0								
+zygotene_rep2	control_cut	cis_20_50k_all	1940		56.7	86.55	97.27	99.48			0.0	0.0	0.0								
+zygotene_rep2	control_cut	cis_20_50k_2_9	86		41.86	94.19	100.0	100.0			0.0	0.0	0.0								
+zygotene_rep2	control_cut	cis_20_50k_ge20	52		46.15	73.08	96.15	100.0			0.0	0.0	0.0								
+zygotene_rep2	control_cut	cis_20_50k_le1	1038		62.24	84.87	96.15	99.52			0.0	0.0	0.0								
+zygotene_rep2	control_cut	short_cis_20k_10_19	1500		0.07	53.53	67.27	85.47			0.0	0.0	0.0								
+zygotene_rep2	control_cut	short_cis_20k_all	6000		0.78	59.38	71.38	87.87			0.0	0.0	0.0								
+zygotene_rep2	control_cut	short_cis_20k_2_9	1500		1.73	82.33	90.27	97.4			0.0	0.0	0.0								
+zygotene_rep2	control_cut	short_cis_20k_ge20	1500		0.2	46.67	58.33	82.0			0.0	0.0	0.0								
+zygotene_rep2	control_cut	short_cis_20k_le1	1500		1.13	55.0	69.67	86.6			0.0	0.0	0.0								
+zygotene_rep2	control_cut	trans_10_19	1500		46.07	76.33	90.13	96.87			0.0	0.0	0.0								
+zygotene_rep2	control_cut	trans_all	5342		42.53	69.06	83.66	94.8			0.0	0.0	0.0								
+zygotene_rep2	control_cut	trans_2_9	1500		49.47	55.6	74.13	92.33			0.0	0.0	0.0								
+zygotene_rep2	control_cut	trans_ge20	842		51.07	81.83	94.42	98.57			0.0	0.0	0.0								
+zygotene_rep2	control_cut	trans_le1	1500		27.27	68.07	80.67	93.07			0.0	0.0	0.0								
+pachytene_rep1	control_cut	cis_20_50k_10_19	1292		51.55	86.38	99.3	99.69			0.0	0.0	0.0								
+pachytene_rep1	control_cut	cis_20_50k_all	2966		45.11	77.44	88.64	89.08			0.0	0.0	0.0								
+pachytene_rep1	control_cut	cis_20_50k_2_9	194		51.03	90.72	98.97	100.0			0.0	0.0	0.0								
+pachytene_rep1	control_cut	cis_20_50k_ge20	88		54.55	79.55	98.86	98.86			0.0	0.0	0.0								
+pachytene_rep1	control_cut	cis_20_50k_le1	1392		37.72	67.17	76.65	77.08			0.0	0.0	0.0								
+pachytene_rep1	control_cut	short_cis_20k_10_19	1500		0.67	62.8	75.67	89.8			0.0	0.0	0.0								
+pachytene_rep1	control_cut	short_cis_20k_all	6000		1.12	67.6	78.22	91.18			0.0	0.0	0.0								
+pachytene_rep1	control_cut	short_cis_20k_2_9	1500		2.0	88.0	94.93	98.4			0.0	0.0	0.0								
+pachytene_rep1	control_cut	short_cis_20k_ge20	1500		0.53	55.2	67.4	89.4			0.0	0.0	0.0								
+pachytene_rep1	control_cut	short_cis_20k_le1	1500		1.27	64.4	74.87	87.13			0.0	0.0	0.0								
+pachytene_rep1	control_cut	trans_10_19	1500		48.73	84.87	94.67	97.2			0.0	0.0	0.0								
+pachytene_rep1	control_cut	trans_all	6000		45.65	79.05	90.93	95.68			0.0	0.0	0.0								
+pachytene_rep1	control_cut	trans_2_9	1500		49.33	70.0	85.8	94.93			0.0	0.0	0.0								
+pachytene_rep1	control_cut	trans_ge20	1500		49.6	87.27	97.6	99.6			0.0	0.0	0.0								
+pachytene_rep1	control_cut	trans_le1	1500		34.93	74.07	85.67	91.0			0.0	0.0	0.0								
+pachytene_rep2	control_cut	cis_20_50k_10_19	1500		36.13	63.2	99.27	99.93			0.0	0.0	0.0								
+pachytene_rep2	control_cut	cis_20_50k_all	3192		27.1	68.67	92.17	99.62			0.0	0.0	0.0								
+pachytene_rep2	control_cut	cis_20_50k_2_9	153		52.94	85.62	98.69	100.0			0.0	0.0	0.0								
+pachytene_rep2	control_cut	cis_20_50k_ge20	39		53.85	82.05	100.0	100.0			0.0	0.0	0.0								
+pachytene_rep2	control_cut	cis_20_50k_le1	1500		14.73	72.07	84.2	99.27			0.0	0.0	0.0								
+pachytene_rep2	control_cut	short_cis_20k_10_19	1500		0.73	58.53	71.07	90.8			0.0	0.0	0.0								
+pachytene_rep2	control_cut	short_cis_20k_all	6000		1.32	65.42	77.43	92.83			0.0	0.0	0.0								
+pachytene_rep2	control_cut	short_cis_20k_2_9	1500		2.07	81.27	89.27	97.53			0.0	0.0	0.0								
+pachytene_rep2	control_cut	short_cis_20k_ge20	1500		0.93	55.13	70.27	89.47			0.0	0.0	0.0								
+pachytene_rep2	control_cut	short_cis_20k_le1	1500		1.53	66.73	79.13	93.53			0.0	0.0	0.0								
+pachytene_rep2	control_cut	trans_10_19	1500		48.8	71.53	87.2	94.93			0.0	0.0	0.0								
+pachytene_rep2	control_cut	trans_all	5662		44.07	69.02	85.68	95.64			0.0	0.0	0.0								
+pachytene_rep2	control_cut	trans_2_9	1500		49.13	59.93	81.87	96.07			0.0	0.0	0.0								
+pachytene_rep2	control_cut	trans_ge20	1162		49.4	70.57	87.09	96.47			0.0	0.0	0.0								
+pachytene_rep2	control_cut	trans_le1	1500		30.13	74.4	86.87	95.27			0.0	0.0	0.0								
+diplotene_rep1	control_cut	cis_20_50k_10_19	1500		49.73	90.67	99.67	100.0			0.0	0.0	0.0								
+diplotene_rep1	control_cut	cis_20_50k_all	3445		49.75	89.87	98.29	98.72			0.0	0.0	0.0								
+diplotene_rep1	control_cut	cis_20_50k_2_9	353		49.58	93.77	98.87	99.72			0.0	0.0	0.0								
+diplotene_rep1	control_cut	cis_20_50k_ge20	92		55.43	92.39	100.0	100.0			0.0	0.0	0.0								
+diplotene_rep1	control_cut	cis_20_50k_le1	1500		49.47	88.0	96.67	97.13			0.0	0.0	0.0								
+diplotene_rep1	control_cut	short_cis_20k_10_19	1500		2.53	72.0	80.47	90.93			0.0	0.0	0.0								
+diplotene_rep1	control_cut	short_cis_20k_all	6000		2.58	73.05	80.73	91.63			0.0	0.0	0.0								
+diplotene_rep1	control_cut	short_cis_20k_2_9	1500		3.0	92.4	96.13	99.0			0.0	0.0	0.0								
+diplotene_rep1	control_cut	short_cis_20k_ge20	1500		1.07	52.27	63.0	83.07			0.0	0.0	0.0								
+diplotene_rep1	control_cut	short_cis_20k_le1	1500		3.73	75.53	83.33	93.53			0.0	0.0	0.0								
+diplotene_rep1	control_cut	trans_10_19	1500		51.07	90.4	97.67	98.53			0.0	0.0	0.0								
+diplotene_rep1	control_cut	trans_all	5838		46.97	86.55	94.38	97.58			0.0	0.0	0.0								
+diplotene_rep1	control_cut	trans_2_9	1500		51.87	80.4	91.2	96.8			0.0	0.0	0.0								
+diplotene_rep1	control_cut	trans_ge20	1338		48.51	90.43	98.21	99.7			0.0	0.0	0.0								
+diplotene_rep1	control_cut	trans_le1	1500		36.6	85.4	90.87	95.53			0.0	0.0	0.0								
+diplotene_rep2	control_cut	cis_20_50k_10_19	1500		51.27	89.07	99.6	99.93			0.0	0.0	0.0								
+diplotene_rep2	control_cut	cis_20_50k_all	2996		50.37	88.45	99.43	99.9			0.0	0.0	0.0								
+diplotene_rep2	control_cut	cis_20_50k_2_9	208		48.08	91.83	98.56	99.52			0.0	0.0	0.0								
+diplotene_rep2	control_cut	cis_20_50k_ge20	63		39.68	80.95	100.0	100.0			0.0	0.0	0.0								
+diplotene_rep2	control_cut	cis_20_50k_le1	1225		50.2	87.51	99.35	99.92			0.0	0.0	0.0								
+diplotene_rep2	control_cut	short_cis_20k_10_19	1500		1.0	63.2	74.8	90.4			0.0	0.0	0.0								
+diplotene_rep2	control_cut	short_cis_20k_all	6000		1.37	67.08	77.58	90.95			0.0	0.0	0.0								
+diplotene_rep2	control_cut	short_cis_20k_2_9	1500		1.87	89.2	94.0	98.4			0.0	0.0	0.0								
+diplotene_rep2	control_cut	short_cis_20k_ge20	1500		0.67	50.2	62.67	83.6			0.0	0.0	0.0								
+diplotene_rep2	control_cut	short_cis_20k_le1	1500		1.93	65.73	78.87	91.4			0.0	0.0	0.0								
+diplotene_rep2	control_cut	trans_10_19	1500		43.13	83.73	94.13	98.27			0.0	0.0	0.0								
+diplotene_rep2	control_cut	trans_all	5849		42.73	79.24	90.97	97.76			0.0	0.0	0.0								
+diplotene_rep2	control_cut	trans_2_9	1500		47.13	71.93	85.93	97.13			0.0	0.0	0.0								
+diplotene_rep2	control_cut	trans_ge20	1349		49.74	83.1	96.15	99.33			0.0	0.0	0.0								
+diplotene_rep2	control_cut	trans_le1	1500		31.6	78.6	88.2	96.47			0.0	0.0	0.0								
+all	control_cut	cis_20_50k_10_19	9991		48.57	85.55	99.35	99.79			0.0	0.0	0.0								
+all	control_cut	cis_20_50k_all	22484		46.1	83.36	94.93	96.54			0.0	0.0	0.0								
+all	control_cut	cis_20_50k_2_9	1514		50.26	92.47	99.21	99.8			0.0	0.0	0.0								
+all	control_cut	cis_20_50k_ge20	600		49.0	83.33	99.33	99.83			0.0	0.0	0.0								
+all	control_cut	cis_20_50k_le1	10379		42.94	79.92	89.81	92.74			0.0	0.0	0.0								
+all	control_cut	short_cis_20k_10_19	12000		0.93	62.02	75.04	90.22			0.0	0.0	0.0								
+all	control_cut	short_cis_20k_all	48000		1.28	66.68	77.9	91.24			0.0	0.0	0.0								
+all	control_cut	short_cis_20k_2_9	12000		1.98	86.54	92.95	98.09			0.0	0.0	0.0								
+all	control_cut	short_cis_20k_ge20	12000		0.53	53.69	67.01	86.78			0.0	0.0	0.0								
+all	control_cut	short_cis_20k_le1	12000		1.68	64.47	76.59	89.86			0.0	0.0	0.0								
+all	control_cut	trans_10_19	12000		47.44	83.0	93.17	96.83			0.0	0.0	0.0								
+all	control_cut	trans_all	44280		43.66	76.94	88.79	95.4			0.0	0.0	0.0								
+all	control_cut	trans_2_9	12000		49.29	68.71	84.29	95.11			0.0	0.0	0.0								
+all	control_cut	trans_ge20	8280		49.55	83.71	95.47	98.94			0.0	0.0	0.0								
+all	control_cut	trans_le1	12000		30.19	74.45	84.28	91.83			0.0	0.0	0.0								

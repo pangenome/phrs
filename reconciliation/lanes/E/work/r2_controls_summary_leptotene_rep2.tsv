@@ -1,0 +1,13 @@
+run	group	mq_stratum	reads	same_strand	same_strand_pct	orient_inward	orient_outward	orient_ff	orient_rr	orient_plusplus	orient_plusminus	orient_minusplus	orient_minusminus
+leptotene_rep2	cis_20_50k	10_19	1177	612	52.0	275	290	298	314	0	0	0	0
+leptotene_rep2	cis_20_50k	2_9	223	116	52.02	55	52	51	65	0	0	0	0
+leptotene_rep2	cis_20_50k	ge20	62	28	45.16	16	18	11	17	0	0	0	0
+leptotene_rep2	cis_20_50k	le1	1242	563	45.33	366	313	287	276	0	0	0	0
+leptotene_rep2	short_cis_20k	10_19	167892	919	0.55	166464	509	445	474	0	0	0	0
+leptotene_rep2	short_cis_20k	2_9	11232	198	1.76	10938	96	88	110	0	0	0	0
+leptotene_rep2	short_cis_20k	ge20	27075	54	0.2	26990	31	29	25	0	0	0	0
+leptotene_rep2	short_cis_20k	le1	79354	809	1.02	77639	906	464	345	0	0	0	0
+leptotene_rep2	trans	10_19	20440	9980	48.83	0	0	0	0	4951	5256	5204	5029
+leptotene_rep2	trans	2_9	6213	2994	48.19	0	0	0	0	1496	1600	1619	1498
+leptotene_rep2	trans	ge20	467	227	48.61	0	0	0	0	109	111	129	118
+leptotene_rep2	trans	le1	169108	43085	25.48	0	0	0	0	21534	62424	63599	21551

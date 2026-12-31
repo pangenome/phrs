@@ -1,0 +1,20 @@
+== porec
+  porec true file 0: monomers(/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/contact_reads/ptrue127.tsv.gz)
+  porec true file 1: monomers(/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/contact_reads/ptrue128.tsv.gz)
+  porec: T rows 48448, simulated molecules 45371, left out 817
+  OK cols 0..6 match committed true array (48448 rows)
+== cifi
+  cifi true file 0: monomers(/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/contact_reads/true116.tsv.gz)
+  cifi: T rows 24892, simulated molecules 24856, left out 108
+  OK cols 0..6 match committed true array (24892 rows)
+== hg002hic
+  hg002hic true file 0: monomers(/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/contact_reads/hg002hictrue36.tsv.gz)
+  hg002hic: T rows 34326, simulated molecules 34326, left out 63
+  OK cols 0..6 match committed true array (34326 rows)
+== chm13
+  chm13 true file 0: monomers(/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/realdist/contact_reads/chm13true36.tsv.gz)
+  chm13: T rows 23268, simulated molecules 23268, left out 21
+  OK cols 0..6 match committed true array (23268 rows)
+wrote /home/erikg/phrs/reconciliation/lanes/B/tables/r2_phr_true_molecules.npz
+wrote /home/erikg/phrs/reconciliation/lanes/B/tables/r2_phr_true_molecules_check.tsv
+elapsed 0:09.01 maxRSS 210380 KB

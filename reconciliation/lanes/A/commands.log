@@ -50,3 +50,23 @@ python3 scripts/07_sim_check.py > logs_07.txt 2>&1
 
 # 9. published-matrix proportionality and zero-contact summary
 python3 scripts/10_rebuild_check.py > logs_10.txt 2>&1
+
+# Lane A — round 2 (2026-12-31): where does the residual reside?
+# Convention: realdist/neighbours/{G}.places.tsv.gz (re-aligned midpoints), 5-Mb exclusions,
+# fixed final33 similarity, 50 kb balance weights. All writes under reconciliation/lanes/A/.
+# Python: /usr/bin/python3 (numpy 1.26.4, scipy 1.11.4, pandas 2.1.4)
+
+# r2.1 eligible arm-pair rows (3 windows x 3010 clean arm pairs), exposures, overhang
+python3 scripts/r2_01_arm_pair_rows.py > r2_logs_01.txt 2>&1
+
+# r2.2 stratum summary (23 strata x 2 armsets x 3 windows, six genomes + aggregates), cells, m6b verify
+python3 scripts/r2_02_stratum_summary.py > r2_logs_02.txt 2>&1
+
+# r2.3 Xq / partial-overlap arm-set sensitivity
+python3 scripts/r2_03_armset_sensitivity.py > r2_logs_03.txt 2>&1
+
+# r2.4 HiC-Pro vs re-aligned boundary reconciliation by read ID; Lane C clean-arm reproduction
+python3 scripts/r2_04_boundary_reconcile.py > r2_logs_04.txt 2>&1
+
+# r2.5 validation checks on the generated tables (19 checks; all passed)
+python3 scripts/r2_05_validate.py > r2_logs_05.txt 2>&1

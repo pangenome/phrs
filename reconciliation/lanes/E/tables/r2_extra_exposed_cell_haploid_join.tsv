@@ -1,0 +1,4 @@
+arm_pair	n_retained	same_dir_pct	le1000_pct	same_dir_le1000_pct	found	found_pct	same_arm_pct_of_found	certain_pct_of_found	strict_pct_of_found	mean_extra_edits
+chr11_p--chr12_p	363	76.03	66.67	54.27	56	15.43	0.0	0.0	0.0	0.018
+chr11_p--chr18_p	996	2.81	73.39	2.81	98	9.84	83.67	0.0	0.0	0.061
+chr12_p--chr18_p	146	56.16	59.59	43.84	35	23.97	0.0	0.0	0.0	0.0

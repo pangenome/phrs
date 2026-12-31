@@ -1,0 +1,10 @@
+== U=1 actual ratio 1.7584 reads 2679 rows 7480 W 1456.0
+ U=1 molecule_count       n=500 mean=1.596 sd=0.119 q025=1.348 q975=1.823 frac_ge_actual=0.082 frac_le_actual=0.918 z=+1.36 W_null=1777.7 (100.4s)
+ U=1 molecule_weight      n=200 mean=1.650 sd=0.149 q025=1.390 q975=1.988 frac_ge_actual=0.200 frac_le_actual=0.800 z=+0.73 W_null=1456.0 (48.3s)
+ U=1 monomer_pair_weight  n=200 mean=1.660 sd=0.145 q025=1.393 q975=1.927 frac_ge_actual=0.260 frac_le_actual=0.740 z=+0.68 W_null=1456.0 (46.4s)
+== U=3 actual ratio 1.6117 reads 722 rows 1710 W 326.8
+ U=3 molecule_count       n=500 mean=1.159 sd=0.307 q025=0.647 q975=1.818 frac_ge_actual=0.090 frac_le_actual=0.910 z=+1.47 W_null=450.3 (239.5s)
+ U=3 molecule_weight      n=200 mean=1.197 sd=0.438 q025=0.546 q975=2.191 frac_ge_actual=0.155 frac_le_actual=0.845 z=+0.95 W_null=326.9 (118.4s)
+ U=3 monomer_pair_weight  n=200 mean=1.193 sd=0.500 q025=0.602 q975=2.402 frac_ge_actual=0.150 frac_le_actual=0.850 z=+0.84 W_null=326.9 (116.1s)
+wrote PHR thinning tables in 670.4 s
+elapsed 11:10.90 maxRSS 102492 KB

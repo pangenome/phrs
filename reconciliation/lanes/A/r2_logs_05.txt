@@ -1,0 +1,20 @@
+checks: 19 failed: 0
+PASS  armpair_rows_n = 9030 expected 9030
+PASS  armpair_rows_per_genome_window = 18 expected 18 cells with expected pair counts
+PASS  armpair_rows_count_identities_violations = 0 expected 0
+PASS  armpair_rows_zero_flag_violations = 0 expected 0
+PASS  rowtable_rho_vs_summary_max_abs_diff = 4.75e-11 expected <1e-9
+PASS  m6b_rows_compared = 64 expected 64
+PASS  m6b_max_abs_diff = 4.97e-05 expected <=5e-5 (m6b printed precision)
+PASS  boundary_hicpro_vs_round1_max_abs_diff = 0 expected 0
+PASS  boundary_compare_rows = 20 expected 20
+PASS  boundary_matched_end_arm_mismatch = 0 expected 0
+PASS  boundary_matched_mapq_mismatch = 0 expected 0
+PASS  boundary_reads_n = 8 expected 8
+PASS  boundary_clean_reads_n = 2 expected 2
+PASS  hg002_clean_m3_hicpro_places = 882/884 rho 0.143344453/0.1455315616 expected 882/884; 0.143344/0.145532
+PASS  laneC_cleanarm_reproduction_max_abs_diff = 4.66e-07 expected <=1e-6 (C table 6 decimals)
+PASS  overhang_ends_n = 381 expected 381
+PASS  overhang_sum_not_50000 = 0 expected 0
+PASS  chm13_chr11_p_overhang = 36736/13264 expected 36736/13264
+PASS  armset_membership_rules = checked 6 genomes expected Xq kept, Xp/100%-PHR removed, partial kept in clean

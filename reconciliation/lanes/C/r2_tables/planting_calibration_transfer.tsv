@@ -1,0 +1,35 @@
+genome	source	stratum	n	m0	m1	m2	m3	m9	share_m3
+CHM13	flank_planted_correct	ALL_correct	505	505	499	482	467	367	0.9248
+CHM13	flank_planted_correct	low	266	266	261	254	244	190	0.9173
+CHM13	flank_planted_correct	third	125	125	124	119	116	89	0.928
+CHM13	flank_planted_correct	top	114	114	114	109	107	88	0.9386
+CHM13	flank_planted_incorrect	ALL	0	0	0	0	0	0	NA
+HG002	flank_planted_correct	ALL_correct	246	246	243	233	221	193	0.8984
+HG002	flank_planted_correct	low	118	118	115	108	101	89	0.8559
+HG002	flank_planted_correct	third	76	76	76	73	69	62	0.9079
+HG002	flank_planted_correct	top	52	52	52	52	51	42	0.9808
+HG002	flank_planted_incorrect	ALL	20	20	20	20	20	19	1
+CHM13	real_clean_arm_places	ALL	447	447	263	251	247	206	0.5526
+CHM13	real_clean_arm_places	low	143	143	116	110	108	88	0.7552
+CHM13	real_clean_arm_places	third	72	72	61	58	58	50	0.8056
+CHM13	real_clean_arm_places	top	232	232	86	83	81	68	0.3491
+HG002	real_clean_arm_places	ALL	1064	1064	947	910	884	755	0.8308
+HG002	real_clean_arm_places	low	461	461	425	403	387	337	0.8395
+HG002	real_clean_arm_places	third	300	300	289	277	272	234	0.9067
+HG002	real_clean_arm_places	top	303	303	233	230	225	184	0.7426
+CHM13	PHR_planted_searchedC	margin>=1	7671	7671	4902				
+CHM13	PHR_planted_all_ed10_upperbound	margin>=1	10135	10135					
+CHM13	PHR_planted_searchedC	margin>=2	7671	7671		2219			
+CHM13	PHR_planted_all_ed10_upperbound	margin>=2	10135	10135					
+CHM13	PHR_planted_searchedC	margin>=3	7671	7671			1260		0.1643
+CHM13	PHR_planted_all_ed10_upperbound	margin>=3	10135	10135			1260		0.1243
+CHM13	PHR_planted_searchedC	margin>=9	7671	7671				199	
+CHM13	PHR_planted_all_ed10_upperbound	margin>=9	10135	10135					
+HG002	PHR_planted_searchedC	margin>=1	8116	8116	4505				
+HG002	PHR_planted_all_ed10_upperbound	margin>=1	10769	10769					
+HG002	PHR_planted_searchedC	margin>=2	8116	8116		2023			
+HG002	PHR_planted_all_ed10_upperbound	margin>=2	10769	10769					
+HG002	PHR_planted_searchedC	margin>=3	8116	8116			1158		0.1427
+HG002	PHR_planted_all_ed10_upperbound	margin>=3	10769	10769			1158		0.1075
+HG002	PHR_planted_searchedC	margin>=9	8116	8116				115	
+HG002	PHR_planted_all_ed10_upperbound	margin>=9	10769	10769					

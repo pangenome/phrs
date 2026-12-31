@@ -34,3 +34,21 @@ python3 - <<'PY'  # copies/overlap calibration on mousetrue72 (9/1201 overlap, 0
 zcat .../leptotene_rep1.tsv.gz | head -100001 | awk ...  # GATC read-end enrichment 3.63% vs internal 3.6e-4/4-mer
 python3 - <<'PY'  # GATC spacing in mouse_null.ext.fa.gz: 13,400 sites / 32,135,000 bp, median 328 bp, mean 2331 bp
 python3 - <<'PY'  # strain hits: 97% of CAST-specific MAPQ30 reads are chrX_MATERNAL; non-X CAST share 0.0038-0.0052
+
+# --- Round 2 (Lane E r2), 2026-12-31 ---
+python3 scripts/r2_haploid_intersection_mantel.py      # b6remap/contact* vs nocontact/contact_* on identical positive-exposure arm-pair intersections (20/50 kb, zero-contact cells kept); tables/r2_haploid_intersection_mantel.tsv + _pairs.tsv + null_stage_check.tsv
+python3 scripts/r2_raw_subset_mantel.py                # corrected raw-read subset Mantel: drop zero-exposure arm pairs (114/319 dropped in bin50keep); tables/r2_raw_subset_mantel.tsv + r2_qq_shared_counts.tsv
+python3 scripts/r2_diploid_phr_setup.py                # 49 diploid PHR intervals + sat050 bin mask cross-check (39/39 counts exact); tables/r2_diploid_phr_intervals.tsv
+python3 scripts/r2_build_targets.py                    # select 4 qq_positive + 8 pp_top + 3 pq_top published masked cells; tables/r2_target_cells.tsv
+python3 scripts/r2_extract_diploid_phr.py --runs leptotene_rep1   # test run (25 s); fixed lower_bound on LANG=en sort -k2,2V -k3,3n order
+python3 scripts/r2_extract_diploid_phr.py              # all 8 runs, targeted 49 PHR intervals from 001.allValidPairs; work/r2_phr_aggregate_<run>.tsv, target/extra read tables
+python3 scripts/r2_extract_diploid_controls.py --per-stratum 1500  # 30 x 20k random chunks/run: ordinary trans / short_cis / cis_20_50k controls; work/r2_controls_{summary,sample}_<run>
+python3 scripts/r2_build_gatc_index.py                 # genome-wide GATC starts for 39 main diploid chroms from B6/CAST PanSN fasta .fai blocks; work/r2_gatc_index.npz
+python3 scripts/r2_diploid_exposure_mantel.py          # diploid raw reads per retained bin pair (all/same_dir/opposite_dir) on positive-exposure cells; tables/r2_diploid_cell_exposure_reads.tsv, r2_diploid_raw_mantel.tsv
+python3 scripts/r2_diploid_feature_analysis.py         # target + controls direction/cut-distance summaries; tables/r2_target_retained_reads.tsv, r2_target_cell_support_by_run.tsv, r2_diploid_feature_summary.tsv, r2_cutdist_thresholds.tsv
+python3 scripts/r2_diploid_exposure_threshold_mantel.py # exposure >= 1/2/5/10/20/50 sensitivity; tables/r2_diploid_exposure_threshold_mantel.tsv
+python3 scripts/r2_target_haploid_join.py              # join target retained reads to haploid contact_reads wg/tsv (extra_edits, arm discordance, satellite strand); tables/r2_target_retained_haploid_join.tsv, r2_target_haploid_join_summary.tsv
+python3 scripts/r2_duplicates_check.py                 # 100k random rows/run: 0 duplicate read IDs/coords/pos+strand (allValidPairs post-RM_DUP=1); tables/r2_duplicates_check.tsv
+python3 scripts/r2_extract_exposed_extra.py            # non-target high-exposure same-direction cells chr11_p--chr12_p, chr12_p--chr18_p (+chr11_p--chr18_p); tables/r2_extra_exposed_cell_reads.tsv, r2_extra_exposed_cell_summary.tsv
+python3 - <<'PY'  # haploid wg join for extra exposed cells (see report §4)
+python3 scripts/r2_build_summary_tables.py             # tables/r2_target_cell_summary.tsv, r2_replicate_effects.tsv, r2_corrections_summary.tsv

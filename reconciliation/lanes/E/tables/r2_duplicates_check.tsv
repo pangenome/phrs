@@ -1,0 +1,9 @@
+run	all_valid_pairs_written	sampled_rows	duplicate_read_ids	duplicate_position_pairs	duplicate_position_strand	note
+leptotene_rep1	150767551	100000	0	0	0	allValidPairs is post-RM_DUP=1 (merge_valid_interactions.log awk dedup by coord)
+leptotene_rep2	236773133	100000	0	0	0	allValidPairs is post-RM_DUP=1 (merge_valid_interactions.log awk dedup by coord)
+zygotene_rep1	119394749	100000	0	0	0	allValidPairs is post-RM_DUP=1 (merge_valid_interactions.log awk dedup by coord)
+zygotene_rep2	263646883	100000	0	0	0	allValidPairs is post-RM_DUP=1 (merge_valid_interactions.log awk dedup by coord)
+pachytene_rep1	120231502	100000	0	0	0	allValidPairs is post-RM_DUP=1 (merge_valid_interactions.log awk dedup by coord)
+pachytene_rep2	125636291	100000	0	0	0	allValidPairs is post-RM_DUP=1 (merge_valid_interactions.log awk dedup by coord)
+diplotene_rep1	173383435	100000	0	0	0	allValidPairs is post-RM_DUP=1 (merge_valid_interactions.log awk dedup by coord)
+diplotene_rep2	152382335	100000	0	0	0	allValidPairs is post-RM_DUP=1 (merge_valid_interactions.log awk dedup by coord)

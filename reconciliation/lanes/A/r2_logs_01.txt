@@ -1,0 +1,7 @@
+CHM13 rows 1458 clean arms 32 overhang phr median 21803.0 range 1075 47706
+HG002 rows 1551 clean arms 33 overhang phr median 21976.0 range 1444 49313
+HG00658 rows 1551 clean arms 33 overhang phr median 24735.0 range 228 49133
+NA19036 rows 1368 clean arms 31 overhang phr median 23476.0 range 1073 48346
+HG02148 rows 1551 clean arms 33 overhang phr median 23402.0 range 323 49838
+HG02559 rows 1551 clean arms 33 overhang phr median 23298.5 range 570 46885
+wrote 9030 arm-pair rows; 224 arm exposure rows; 381 overhang rows

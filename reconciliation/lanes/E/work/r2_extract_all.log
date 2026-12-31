@@ -1,0 +1,8 @@
+leptotene_rep1: lines=856338 phrpair=463513 inter=374117 same_chr=89396 target=24402 target_sat_ret=281 elapsed=25.3s
+leptotene_rep2: lines=1516100 phrpair=801510 inter=656858 same_chr=144652 target=44303 target_sat_ret=352 elapsed=17.2s
+zygotene_rep1: lines=1691011 phrpair=848970 inter=725928 same_chr=123042 target=50321 target_sat_ret=475 elapsed=33.5s
+zygotene_rep2: lines=2620940 phrpair=1396074 inter=1194324 same_chr=201750 target=80861 target_sat_ret=617 elapsed=44.4s
+pachytene_rep1: lines=1337449 phrpair=666450 inter=562025 same_chr=104425 target=38350 target_sat_ret=332 elapsed=23.7s
+pachytene_rep2: lines=2170266 phrpair=1052999 inter=908846 same_chr=144153 target=63730 target_sat_ret=440 elapsed=23.1s
+diplotene_rep1: lines=1392214 phrpair=712828 inter=595774 same_chr=117054 target=40205 target_sat_ret=367 elapsed=15.2s
+diplotene_rep2: lines=1861092 phrpair=979835 inter=820744 same_chr=159091 target=55675 target_sat_ret=529 elapsed=19.0s

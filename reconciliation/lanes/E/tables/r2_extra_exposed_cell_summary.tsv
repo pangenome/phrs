@@ -1,0 +1,4 @@
+arm_pair	n_retained	same_dir	same_dir_pct	le500	le1000	le2000	same_dir_le1000	mq_le1	mq_ge20
+chr11_p--chr12_p	363	276	76.03	203	242	282	197	363	0
+chr11_p--chr18_p	996	28	2.81	628	731	954	28	993	0
+chr12_p--chr18_p	146	82	56.16	73	87	107	64	146	0

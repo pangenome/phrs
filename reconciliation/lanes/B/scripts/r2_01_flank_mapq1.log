@@ -1,0 +1,88 @@
+pairs whose mates overlap: 16478 of 200940 (8.20%)
+copies of a molecule: 0 of 370 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 16478 of 200940 (8.20%)
+CHM13 a0 exact_all                        parent=None            n= 2385/ 2385 rho= 0.2016 nz= 0.2519 nonempty=214 null=    nan±nan p_ge=nan
+CHM13 a0 mapq_ge1                         parent=exact_all       n= 1931/ 2385 rho= 0.2034 nz= 0.2422 nonempty=209 null= 0.1899±0.0141 p_ge=0.175
+CHM13 a0 mapq_eq0                         parent=exact_all       n=  454/ 2385 rho= 0.0969 nz= 0.7475 nonempty= 17 null= 0.1314±0.0290 p_ge=0.877
+CHM13 a0 base                             parent=exact_all       n= 1823/ 2385 rho= 0.1965 nz= 0.2427 nonempty=194 null= 0.1872±0.0157 p_ge=0.281
+CHM13 a0 base_mapq_ge1                    parent=base            n= 1536/ 1823 rho= 0.1989 nz= 0.2243 nonempty=191 null= 0.1874±0.0129 p_ge=0.191
+/usr/lib/python3/dist-packages/scipy/stats/_stats_py.py:5445: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  warnings.warn(stats.ConstantInputWarning(warn_msg))
+CHM13 a0 base_mapq_eq0                    parent=base            n=  287/ 1823 rho= 0.1023 nz= 0.8110 nonempty= 14 null= 0.1240±0.0303 p_ge=0.767
+CHM13 a0 base_mapq_ge1_on_exact           parent=exact_all       n= 1536/ 2385 rho= 0.1989 nz= 0.2243 nonempty=191 null= 0.1778±0.0193 p_ge=0.143
+CHM13 a0 base_mapq_eq0_on_exact           parent=exact_all       n=  287/ 2385 rho= 0.1023 nz= 0.8110 nonempty= 14 null= 0.1212±0.0308 p_ge=0.737
+CHM13 a0 margin_ge3                       parent=exact_all       n=  231/ 2385 rho= 0.2069 nz= 0.0251 nonempty=155 null= 0.1177±0.0313 p_ge=0.002
+CHM13 a0 margin_ge3_mapq_ge1              parent=margin_ge3      n=  228/  231 rho= 0.2073 nz= 0.0228 nonempty=153 null= 0.2057±0.0037 p_ge=0.298
+CHM13 a0 margin_ge3_mapq_eq0              parent=margin_ge3      n=    3/  231 rho= 0.0059 nz= 0.5000 nonempty=  3 null= 0.0262±0.0365 p_ge=0.714
+CHM13 a0 margin_ge3_mapq_ge1_on_exact     parent=exact_all       n=  228/ 2385 rho= 0.2073 nz= 0.0228 nonempty=153 null= 0.1169±0.0311 p_ge=0.001
+CHM13 a0 margin_ge3_mapq_eq0_on_exact     parent=exact_all       n=    3/ 2385 rho= 0.0059 nz= 0.5000 nonempty=  3 null= 0.0736±0.0230 p_ge=0.982
+CHM13 a0 margin_lt3_mapq_ge1              parent=margin_lt3_mdef n= 1308/ 1592 rho= 0.0108 nz= 0.5078 nonempty= 52 null= 0.0249±0.0134 p_ge=0.856
+CHM13 a0 margin_lt3_mapq_eq0              parent=margin_lt3_mdef n=  284/ 1592 rho= 0.1211 nz= 0.7133 nonempty= 12 null= 0.0805±0.0261 p_ge=0.058
+CHM13 a0 joint_mapq_ge1_margin_ge3        parent=mdef            n=  228/ 1823 rho= 0.2073 nz= 0.0228 nonempty=153 null= 0.1194±0.0302 p_ge=0.002
+CHM13 a0 joint_mapq_ge1_margin_lt3        parent=mdef            n= 1308/ 1823 rho= 0.0108 nz= 0.5078 nonempty= 52 null= 0.1784±0.0173 p_ge=1.000
+CHM13 a0 joint_mapq_eq0_margin_ge3        parent=mdef            n=    3/ 1823 rho= 0.0059 nz= 0.5000 nonempty=  3 null= 0.0720±0.0233 p_ge=0.985
+CHM13 a0 joint_mapq_eq0_margin_lt3        parent=mdef            n=  284/ 1823 rho= 0.1211 nz= 0.7133 nonempty= 12 null= 0.1249±0.0296 p_ge=0.562
+# CHM13 a0 done
+CHM13 a3 exact_all                        parent=None            n=  489/  489 rho= 0.1005 nz= 0.0647 nonempty=187 null=    nan±nan p_ge=nan
+CHM13 a3 mapq_ge1                         parent=exact_all       n=  430/  489 rho= 0.0983 nz= 0.0712 nonempty=184 null= 0.0966±0.0135 p_ge=0.453
+CHM13 a3 mapq_eq0                         parent=exact_all       n=   59/  489 rho= 0.0580 nz= 0.4196 nonempty= 12 null= 0.0596±0.0391 p_ge=0.515
+CHM13 a3 base                             parent=exact_all       n=  423/  489 rho= 0.1004 nz= 0.0470 nonempty=170 null= 0.0954±0.0142 p_ge=0.363
+CHM13 a3 base_mapq_ge1                    parent=base            n=  380/  423 rho= 0.1018 nz= 0.0357 nonempty=168 null= 0.0962±0.0125 p_ge=0.326
+CHM13 a3 base_mapq_eq0                    parent=base            n=   43/  423 rho= 0.0479 nz= 0.6606 nonempty= 10 null= 0.0577±0.0415 p_ge=0.597
+CHM13 a3 base_mapq_ge1_on_exact           parent=exact_all       n=  380/  489 rho= 0.1018 nz= 0.0357 nonempty=168 null= 0.0922±0.0183 p_ge=0.300
+CHM13 a3 base_mapq_eq0_on_exact           parent=exact_all       n=   43/  489 rho= 0.0479 nz= 0.6606 nonempty= 10 null= 0.0575±0.0403 p_ge=0.601
+CHM13 a3 margin_ge3                       parent=exact_all       n=  225/  489 rho= 0.1101 nz=-0.0130 nonempty=149 null= 0.0785±0.0299 p_ge=0.147
+CHM13 a3 margin_ge3_mapq_ge1              parent=margin_ge3      n=  222/  225 rho= 0.1116 nz=-0.0152 nonempty=147 null= 0.1093±0.0046 p_ge=0.297
+CHM13 a3 margin_ge3_mapq_eq0              parent=margin_ge3      n=    3/  225 rho=-0.0147 nz= 0.5000 nonempty=  3 null= 0.0129±0.0458 p_ge=0.721
+CHM13 a3 margin_ge3_mapq_ge1_on_exact     parent=exact_all       n=  222/  489 rho= 0.1116 nz=-0.0152 nonempty=147 null= 0.0786±0.0300 p_ge=0.128
+CHM13 a3 margin_ge3_mapq_eq0_on_exact     parent=exact_all       n=    3/  489 rho=-0.0147 nz= 0.5000 nonempty=  3 null= 0.0429±0.0444 p_ge=0.892
+CHM13 a3 margin_lt3_mapq_ge1              parent=margin_lt3_mdef n=  158/  198 rho=-0.0217 nz= 0.1535 nonempty= 35 null=-0.0033±0.0172 p_ge=0.858
+CHM13 a3 margin_lt3_mapq_eq0              parent=margin_lt3_mdef n=   40/  198 rho= 0.0808 nz= 0.3810 nonempty=  8 null= 0.0366±0.0335 p_ge=0.092
+CHM13 a3 joint_mapq_ge1_margin_ge3        parent=mdef            n=  222/  423 rho= 0.1116 nz=-0.0152 nonempty=147 null= 0.0796±0.0282 p_ge=0.128
+CHM13 a3 joint_mapq_ge1_margin_lt3        parent=mdef            n=  158/  423 rho=-0.0217 nz= 0.1535 nonempty= 35 null= 0.0722±0.0333 p_ge=0.997
+CHM13 a3 joint_mapq_eq0_margin_ge3        parent=mdef            n=    3/  423 rho=-0.0147 nz= 0.5000 nonempty=  3 null= 0.0436±0.0450 p_ge=0.892
+CHM13 a3 joint_mapq_eq0_margin_lt3        parent=mdef            n=   40/  423 rho= 0.0808 nz= 0.3810 nonempty=  8 null= 0.0569±0.0401 p_ge=0.279
+# CHM13 a3 done
+pairs whose mates overlap: 98049 of 290792 (33.72%)
+copies of a molecule: 0 of 1312 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 98049 of 290792 (33.72%)
+HG002 a0 exact_all                        parent=None            n=10050/10050 rho= 0.3415 nz= 0.2630 nonempty=477 null=    nan±nan p_ge=nan
+HG002 a0 mapq_ge1                         parent=exact_all       n= 5433/10050 rho= 0.2417 nz= 0.1476 nonempty=371 null= 0.3165±0.0172 p_ge=1.000
+HG002 a0 mapq_eq0                         parent=exact_all       n= 4617/10050 rho= 0.3746 nz= 0.2228 nonempty=329 null= 0.3073±0.0200 p_ge=0.000
+HG002 a0 base                             parent=exact_all       n= 3954/10050 rho= 0.3299 nz= 0.2245 nonempty=441 null= 0.2997±0.0212 p_ge=0.075
+HG002 a0 base_mapq_ge1                    parent=base            n= 2137/ 3954 rho= 0.2357 nz= 0.1413 nonempty=337 null= 0.3018±0.0190 p_ge=1.000
+HG002 a0 base_mapq_eq0                    parent=base            n= 1817/ 3954 rho= 0.3594 nz= 0.2073 nonempty=290 null= 0.2923±0.0202 p_ge=0.000
+HG002 a0 base_mapq_ge1_on_exact           parent=exact_all       n= 2137/10050 rho= 0.2357 nz= 0.1413 nonempty=337 null= 0.2618±0.0259 p_ge=0.848
+HG002 a0 base_mapq_eq0_on_exact           parent=exact_all       n= 1817/10050 rho= 0.3594 nz= 0.2073 nonempty=290 null= 0.2500±0.0265 p_ge=0.000
+HG002 a0 margin_ge3                       parent=exact_all       n=  882/10050 rho= 0.3933 nz= 0.1257 nonempty=353 null= 0.2059±0.0289 p_ge=0.000
+HG002 a0 margin_ge3_mapq_ge1              parent=margin_ge3      n=  482/  882 rho= 0.3117 nz= 0.0180 nonempty=269 null= 0.3382±0.0172 p_ge=0.938
+HG002 a0 margin_ge3_mapq_eq0              parent=margin_ge3      n=  400/  882 rho= 0.3511 nz= 0.1982 nonempty=237 null= 0.3194±0.0191 p_ge=0.044
+HG002 a0 margin_ge3_mapq_ge1_on_exact     parent=exact_all       n=  482/10050 rho= 0.3117 nz= 0.0180 nonempty=269 null= 0.1756±0.0286 p_ge=0.000
+HG002 a0 margin_ge3_mapq_eq0_on_exact     parent=exact_all       n=  400/10050 rho= 0.3511 nz= 0.1982 nonempty=237 null= 0.1698±0.0288 p_ge=0.000
+HG002 a0 margin_lt3_mapq_ge1              parent=margin_lt3_mdef n= 1604/ 2984 rho=-0.0773 nz=-0.0147 nonempty= 86 null= 0.0081±0.0195 p_ge=1.000
+HG002 a0 margin_lt3_mapq_eq0              parent=margin_lt3_mdef n= 1380/ 2984 rho= 0.1100 nz= 0.1849 nonempty= 81 null= 0.0163±0.0218 p_ge=0.000
+HG002 a0 joint_mapq_ge1_margin_ge3        parent=mdef            n=  482/ 3866 rho= 0.3117 nz= 0.0180 nonempty=269 null= 0.2038±0.0281 p_ge=0.000
+HG002 a0 joint_mapq_ge1_margin_lt3        parent=mdef            n= 1604/ 3866 rho=-0.0773 nz=-0.0147 nonempty= 86 null= 0.2791±0.0222 p_ge=1.000
+HG002 a0 joint_mapq_eq0_margin_ge3        parent=mdef            n=  400/ 3866 rho= 0.3511 nz= 0.1982 nonempty=237 null= 0.1949±0.0284 p_ge=0.000
+HG002 a0 joint_mapq_eq0_margin_lt3        parent=mdef            n= 1380/ 3866 rho= 0.1100 nz= 0.1849 nonempty= 81 null= 0.2686±0.0236 p_ge=1.000
+# HG002 a0 done
+HG002 a3 exact_all                        parent=None            n= 1435/ 1435 rho= 0.1599 nz= 0.2025 nonempty=395 null=    nan±nan p_ge=nan
+HG002 a3 mapq_ge1                         parent=exact_all       n=  737/ 1435 rho= 0.0558 nz= 0.0959 nonempty=309 null= 0.1442±0.0239 p_ge=1.000
+HG002 a3 mapq_eq0                         parent=exact_all       n=  698/ 1435 rho= 0.2168 nz= 0.1748 nonempty=292 null= 0.1431±0.0253 p_ge=0.001
+HG002 a3 base                             parent=exact_all       n= 1143/ 1435 rho= 0.1356 nz= 0.1527 nonempty=371 null= 0.1540±0.0146 p_ge=0.899
+HG002 a3 base_mapq_ge1                    parent=base            n=  612/ 1143 rho= 0.0510 nz= 0.0769 nonempty=285 null= 0.1266±0.0247 p_ge=0.999
+HG002 a3 base_mapq_eq0                    parent=base            n=  531/ 1143 rho= 0.1945 nz= 0.1454 nonempty=259 null= 0.1237±0.0270 p_ge=0.004
+HG002 a3 base_mapq_ge1_on_exact           parent=exact_all       n=  612/ 1435 rho= 0.0510 nz= 0.0769 nonempty=285 null= 0.1397±0.0273 p_ge=0.999
+HG002 a3 base_mapq_eq0_on_exact           parent=exact_all       n=  531/ 1435 rho= 0.1945 nz= 0.1454 nonempty=259 null= 0.1366±0.0280 p_ge=0.018
+HG002 a3 margin_ge3                       parent=exact_all       n=  877/ 1435 rho= 0.1433 nz= 0.1188 nonempty=348 null= 0.1479±0.0208 p_ge=0.580
+HG002 a3 margin_ge3_mapq_ge1              parent=margin_ge3      n=  478/  877 rho= 0.0742 nz= 0.0080 nonempty=265 null= 0.1321±0.0255 p_ge=0.988
+HG002 a3 margin_ge3_mapq_eq0              parent=margin_ge3      n=  399/  877 rho= 0.1889 nz= 0.2009 nonempty=236 null= 0.1265±0.0282 p_ge=0.014
+HG002 a3 margin_ge3_mapq_ge1_on_exact     parent=exact_all       n=  478/ 1435 rho= 0.0742 nz= 0.0080 nonempty=265 null= 0.1334±0.0299 p_ge=0.975
+HG002 a3 margin_ge3_mapq_eq0_on_exact     parent=exact_all       n=  399/ 1435 rho= 0.1889 nz= 0.2009 nonempty=236 null= 0.1280±0.0320 p_ge=0.028
+HG002 a3 margin_lt3_mapq_ge1              parent=margin_lt3_mdef n=   83/  179 rho=-0.0652 nz=-0.0266 nonempty= 37 null= 0.0034±0.0247 p_ge=0.997
+HG002 a3 margin_lt3_mapq_eq0              parent=margin_lt3_mdef n=   96/  179 rho= 0.0708 nz= 0.2437 nonempty= 51 null= 0.0020±0.0227 p_ge=0.001
+HG002 a3 joint_mapq_ge1_margin_ge3        parent=mdef            n=  478/ 1056 rho= 0.0742 nz= 0.0080 nonempty=265 null= 0.1168±0.0282 p_ge=0.932
+HG002 a3 joint_mapq_ge1_margin_lt3        parent=mdef            n=   83/ 1056 rho=-0.0652 nz=-0.0266 nonempty= 37 null= 0.0662±0.0385 p_ge=1.000
+HG002 a3 joint_mapq_eq0_margin_ge3        parent=mdef            n=  399/ 1056 rho= 0.1889 nz= 0.2009 nonempty=236 null= 0.1131±0.0307 p_ge=0.008
+HG002 a3 joint_mapq_eq0_margin_lt3        parent=mdef            n=   96/ 1056 rho= 0.0708 nz= 0.2437 nonempty= 51 null= 0.0702±0.0384 p_ge=0.484
+# HG002 a3 done
+wrote r2 flank tables in 201.6 s
+elapsed 3:22.46 maxRSS 642500 KB

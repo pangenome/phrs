@@ -1,0 +1,8 @@
+claim	round1_value	corrected_value	note	genome
+raw share of real pairs on simulation-zero clean-arm pairs	47.1%	52.91%	round1 quoted the simulation-positive share (raw): 47.09%; balanced-weight zero share 60.59% is unchanged	CHM13
+raw share of real pairs on simulation-zero clean-arm pairs	27.4%	72.54%	round1 quoted the simulation-positive share (raw): 27.46%; balanced-weight zero share 74.88% is unchanged	HG002
+clean-arm simulation Mantel mean vs real-thinned mean	0.13-0.18 vs 0.13-0.16	sim 0.0909+-0.0236; real-thinned 0.0760	round1 quoted all-arm values for clean arms; round2 report uses clean-arm values	CHM13
+clean-arm simulation Mantel mean vs real-thinned mean	0.13-0.16 vs 0.13-0.16	sim 0.0644+-0.0310; real-thinned 0.0875	round1 quoted all-arm values for clean arms; round2 report uses clean-arm values	HG002
+zero whole-chromosome one_end alternatives in simulations	simulated check tables show zero whole-chromosome one_end	chm13sim31.check.tsv: 122847 rows, 0 whole-chromosome one_end values	end-only check tables cannot report a whole-chromosome alternative; category is unsupported, not measured	CHM13
+zero whole-chromosome one_end alternatives in simulations	simulated check tables show zero whole-chromosome one_end	hg002hicsim31.check.tsv: 423340 rows, 0 whole-chromosome one_end values	end-only check tables cannot report a whole-chromosome alternative; category is unsupported, not measured	HG002
+02_sim_exact.py truth-class counts vary by MAPQ threshold	columns reported per MAPQ row	0/52 files/armsets vary; counts are unfiltered (accumulated outside the MAPQ loop)	do not read false_*/true_* columns of sim_exact_series as MAPQ-filtered	both

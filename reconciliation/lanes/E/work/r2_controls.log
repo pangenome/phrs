@@ -1,0 +1,8 @@
+leptotene_rep1: sampled lines=600000 kept=495723 elapsed=10.3s
+leptotene_rep2: sampled lines=600000 kept=484485 elapsed=6.8s
+zygotene_rep1: sampled lines=600000 kept=404189 elapsed=8.0s
+zygotene_rep2: sampled lines=600000 kept=497745 elapsed=10.8s
+pachytene_rep1: sampled lines=600000 kept=480104 elapsed=9.1s
+pachytene_rep2: sampled lines=600000 kept=487191 elapsed=8.6s
+diplotene_rep1: sampled lines=600000 kept=442527 elapsed=7.3s
+diplotene_rep2: sampled lines=600000 kept=473348 elapsed=6.0s

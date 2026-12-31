@@ -1,0 +1,20 @@
+check	value	expected	passed
+armpair_rows_n	9030	9030	1
+armpair_rows_per_genome_window	18	18 cells with expected pair counts	1
+armpair_rows_count_identities_violations	0	0	1
+armpair_rows_zero_flag_violations	0	0	1
+rowtable_rho_vs_summary_max_abs_diff	4.75e-11	<1e-9	1
+m6b_rows_compared	64	64	1
+m6b_max_abs_diff	4.97e-05	<=5e-5 (m6b printed precision)	1
+boundary_hicpro_vs_round1_max_abs_diff	0	0	1
+boundary_compare_rows	20	20	1
+boundary_matched_end_arm_mismatch	0	0	1
+boundary_matched_mapq_mismatch	0	0	1
+boundary_reads_n	8	8	1
+boundary_clean_reads_n	2	2	1
+hg002_clean_m3_hicpro_places	882/884 rho 0.143344453/0.1455315616	882/884; 0.143344/0.145532	1
+laneC_cleanarm_reproduction_max_abs_diff	4.66e-07	<=1e-6 (C table 6 decimals)	1
+overhang_ends_n	381	381	1
+overhang_sum_not_50000	0	0	1
+chm13_chr11_p_overhang	36736/13264	36736/13264	1
+armset_membership_rules	checked 6 genomes	Xq kept, Xp/100%-PHR removed, partial kept in clean	1

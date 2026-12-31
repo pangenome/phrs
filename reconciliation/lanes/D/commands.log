@@ -47,3 +47,52 @@ python3 scripts/finalize_summary_tables.py
 #   checked exact-window series rho/BW against tables/series2_*_a3.tsv (all matched to 1e-6 for checked rows);
 #   checked six-genome fb_joint reproduction against tables/item3_combined.tsv (1.1201/1.8458 0-100 kb;
 #   1.1464/1.9717 100-600 kb); checked matched-SD full-set rho against data/audit_sources/contact/matched_sd/*/summary.tsv.
+
+# ===== Round 2 (Lane D) =====
+# All commands run from reconciliation/lanes/D/scripts; outputs in ../tables with r2_ prefix.
+# 1. Corrected eligible-arm diagnostics, 33-arm arm/chromosome bootstrap, within-kind permutation,
+#    biologically grouped CV (5-fold and 100 half-pair splits):
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 r2_corrections.py
+#   (ran twice: second after fixing arm-effect extraction start index in diagnostics; ratios unchanged)
+#   -> r2_eligible_arms.tsv, r2_arm_diagnostics.tsv, r2_resampling_eligible.tsv,
+#      r2_resampling_draws.tsv, r2_crossfit_grouped.tsv, r2_crossfit_grouped_draws.tsv
+
+# 2. A's common rows (realdist/neighbours places, 6 genomes x 3 windows, clean arms, margin>=3, zeros)
+#    and distance interaction Poisson model with arm/chromosome bootstrap (200 draws each):
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 r2_distance_interaction.py
+#   (ran three times after fixing row-column labels and interaction sign/scheme filtering)
+#   -> r2_a_common_rows.tsv, r2_a_rows_summary.tsv, r2_distance_interaction.tsv,
+#      r2_distance_interaction_draws.tsv
+# Validation of our common rows against A/tables/r2_armpair_rows.tsv (0 mismatches in 9030 rows for
+# margin>=3 contacts, all in-window contacts, margin>=3 same-direction, margin>=3 MAPQ>=2,
+# margin>=3 MAPQ>=1 as A m3_mapq1 + m3_mapq2plus):
+#   saved tables/r2_a_rows_validation.tsv
+
+# 3. Independent four-map PHR fit rebuild from fin3/tab_genome (modes 0/1/2; UNIQUE 0/1/3;
+#    weights read/contact/reads; REWEIGHT=1; no-simulated-reassignment sensitivity; sim and com):
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 r2_four_map_fit.py main
+#   -> r2_four_map_ratios.tsv (6 minute run; log r2_four_map_main.log)
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 r2_four_map_fit.py retention
+#   -> r2_four_map_retention.tsv
+python3 r2_four_map_fit.py validate
+#   -> r2_four_map_validation.tsv (39 stored main.tsv/more.tsv values, max |diff| 1.3e-15)
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -c "import sys; sys.path.insert(0,'.'); import r2_four_map_fit as ff; ff.marginal_vs_conditional()"
+#   -> r2_four_map_marginal.tsv
+# Interactive cross-check: quick official contact_certain_ratio.py known (NOJACK=1, 3 draws) against our
+# draw_known seed 2; and ratio modes reproduced exact main.tsv/more.tsv values.
+
+# 4. Planted positive/neutral (known) simulations under nested UNIQUE/mode rules:
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python3 r2_known_attenuation.py
+#   -> r2_known_validation.tsv (5 UNIQUE=0 configs vs stored known*.tsv medians, max |diff| 2.2e-16),
+#      r2_known_attenuation.tsv, r2_planted_vs_observed.tsv
+# Derived attenuation contrast table (python inline from the above two tables):
+#   -> r2_attenuation_summary.tsv
+
+# Interactive validation notes (not saved as separate scripts):
+# - r2_arm_diagnostics: 33 eligible arms (41 minus chr13_p,chr14_p,chr15_p,chr21_p,chr22_p,chrX_p,
+#   chrY_p,chrY_q) give Spearman degree vs n_top_partner_rows 0.3011/0.3424 and degree vs
+#   sum_similarity 0.3897/0.3879 (0-100/100-600 kb); fitted arm effect vs degree 0.9034/0.9259.
+# - Weighted bootstrap fit equals explicit row duplication on test draws for full and low-only models.
+# - `r2_four_map_fit.py` imported/run under `python3 r2_four_map_fit.py` quick test only when no arg.
+# - r2_a_rows_validation.tsv: exact match to A's row table.
+# - Temporary files r2_tmp_*.tsv removed; no files outside reconciliation/lanes/D written; no git run.

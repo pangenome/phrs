@@ -1,0 +1,16 @@
+arm_pair	arm_a	arm_b	selection_reason	pair_kind	similarity	exposure_all_bins	exposure_keep50_bins	n_seqpairs	n_seqpairs_keep50	published_contact_mean	published_contact_leptotene	published_contact_diplotene	published_bins_20k_leptotene	reads_all_8	reads_retained_8	same_dir_all_8	same_dir_retained_8	retained_same_dir_pct	retained_le500	retained_le1000	retained_le2000	retained_same_dir_le500	retained_same_dir_le1000	retained_same_dir_le2000	retained_dom_le1000	retained_mq_le1_pct	retained_mq_ge10_pct	hap_found_pct	hap_same_arm_pct_of_found	hap_certain_pct_of_found	hap_mean_extra_edits	hap_same_dir_pct_of_found	adequately_exposed
+chr10_p--chr14_p	chr10_p	chr14_p	pp_top	pp	0.714738	10000	2	4	2	0.01099477	0.01297858	0.01222618	2	62747	246	8877	0	0.0	68	76	81	0	0	0	76	100.0	0.0	65.85	1.23	0.0	0.0	0.0	0
+chr10_p--chr17_p	chr10_p	chr17_p	pp_top	pp	0.668464	8200	2	4	2	0.01026218	0.01266858	0.00937056	2	54329	360	10398	0	0.0	83	91	97	0	0	0	91	100.0	0.0	69.17	2.41	0.0	0.008	0.0	0
+chr13_p--chr1_p	chr13_p	chr1_p	pp_top	pp	0.651426	10000	2	4	2	0.01244733	0.01432495	0.01261089	2	41906	63	14325	0	0.0	44	49	49	0	0	0	49	100.0	0.0	55.56	0.0	0.0	0.0	0.0	0
+chr13_p--chr5_p	chr13_p	chr5_p	pp_top	pp	0.647753	9900	2	4	2	0.01089834	0.01145347	0.01250104	2	48079	49	34729	0	0.0	25	26	27	0	0	0	26	100.0	0.0	51.02	0.0	0.0	0.0	0.0	0
+chr13_p--chr8_p	chr13_p	chr8_p	pp_top	pp	0.678777	10000	2	4	2	0.00953763	0.01006107	0.01023615	2	37651	37	12410	0	0.0	23	24	24	0	0	0	24	100.0	0.0	51.35	0.0	0.0	0.0	0.0	0
+chr14_p--chr17_p	chr14_p	chr17_p	pp_top	pp	0.664366	8200	1	4	1	0.00993164	0.01138389	0.01054827	1	55936	214	10567	0	0.0	56	65	78	0	0	0	65	100.0	0.0	59.35	1.57	0.0	0.0	0.0	0
+chr14_p--chr9_p	chr14_p	chr9_p	pp_top	pp	0.647742	10000	2	4	2	0.01086936	0.01208686	0.01236255	2	61854	224	13009	0	0.0	63	78	82	0	0	0	78	100.0	0.0	58.48	1.53	0.0	0.0	0.0	0
+chr15_p--chr5_p	chr15_p	chr5_p	pp_top	pp	0.658046	9900	2	4	2	0.01035136	0.01108184	0.01045909	2	33192	50	20972	1	2.0	24	25	33	1	1	1	25	100.0	0.0	60.0	0.0	0.0	0.0	3.33	0
+chr11_q--chr7_p	chr11_q	chr7_p	pq_top	pq	0.029972	300	6	4	2	0.00786355	0.01339971	0.00645966	6	425	425	8	8	1.88	202	277	411	5	5	8	277	92.0	4.0	52.0	34.84	0.45	0.027	2.71	1
+chr4_p--chr9_q	chr4_p	chr9_q	pq_top	pq	0.082631	111	9	2	2	0.00472202	0.00428304	0.00486021	9	927	924	5	2	0.22	119	173	256	1	1	1	173	100.0	0.0	57.79	9.55	0.0	0.002	0.56	1
+chr7_p--chrX_q	chr7_p	chrX_q	pq_top	pq	0.313061	100	2	2	1	0.01440749	0.02050286	0.01437854	2	347	347	10	10	2.88	212	227	309	10	10	10	227	92.8	3.75	34.29	22.69	0.0	0.0	5.04	0
+chr10_q--chr17_q	chr10_q	chr17_q	qq_positive	qq	0.155891	2	2	1	1	0.0021902	0.00255823	0.00190598	2	18	18	3	3	16.67	14	17	18	2	3	3	17	94.44	0.0	0.0					0
+chr10_q--chr8_q	chr10_q	chr8_q	qq_positive	qq	0.134485	14	14	2	2	0.00161402	0.00184604	0.00164053	14	287	287	3	3	1.05	175	202	281	3	3	3	202	98.95	1.05	37.28	100.0	0.93	0.364	0.0	1
+chr11_q--chrX_q	chr11_q	chrX_q	qq_positive	qq	0.077415	12	12	2	2	0.0015296	0.00180924	0.00147126	12	105	105	0	0	0.0	64	69	96	0	0	0	69	79.05	10.48	13.33	14.29	0.0	0.143	0.0	1
+chr17_q--chr8_q	chr17_q	chr8_q	qq_positive	qq	0.227751	7	7	2	2	0.00135328	0.00100259	0.00163143	7	44	44	0	0	0.0	30	36	38	0	0	0	36	95.45	4.55	2.27	0.0	0.0	0.0	0.0	1
