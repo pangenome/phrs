@@ -1,0 +1,45 @@
+map	contacts_kind	mine_contacts	mine_both_on_the_satellite	mine_same_strand_of_the_satellite	mine_within_1_kb_of_cut_sites	mine_within_1_kb,_not_both_on_the_satellite	mine_same_direction,_within_1_kb,_not_both_on_the_satellite	ref_contacts	ref_both_on_the_satellite	ref_same_strand_of_the_satellite	ref_within_1_kb_of_cut_sites	ref_within_1_kb,_not_both_on_the_satellite	ref_same_direction,_within_1_kb,_not_both_on_the_satellite	match
+leptotene_rep1	all	436174	310575	60	23088	18294	461	436174	310575	60	23088	18294	461	yes
+leptotene_rep1	one chromosome explains it	436151	310559	59	23083	18289	458	436151	310559	59	23083	18289	458	yes
+leptotene_rep1	certain	22	15	1	5	5	3	22	15	1	5	5	3	yes
+leptotene_rep1	own edits > 10	1	1	0	0	0	0	1	1	0	0	0	0	yes
+leptotene_rep2	all	730410	561262	182	30383	22614	535	730410	561262	182	30383	22614	535	yes
+leptotene_rep2	one chromosome explains it	730359	561221	182	30377	22608	532	730359	561221	182	30377	22608	532	yes
+leptotene_rep2	certain	49	39	0	6	6	3	49	39	0	6	6	3	yes
+leptotene_rep2	certain, 9 extra edits	3	0	0	3	3	2	3	0	0	3	3	2	yes
+leptotene_rep2	own edits > 10	2	2	0	0	0	0	2	2	0	0	0	0	yes
+zygotene_rep1	all	736011	619246	756	30070	17163	832	736011	619246	756	30070	17163	832	yes
+zygotene_rep1	one chromosome explains it	735890	619138	756	30065	17158	830	735890	619138	756	30065	17158	830	yes
+zygotene_rep1	certain	106	96	0	5	5	2	106	96	0	5	5	2	yes
+zygotene_rep1	certain, 9 extra edits	2	0	0	2	2	1	2	0	0	2	2	1	yes
+zygotene_rep1	own edits > 10	15	12	0	0	0	0	15	12	0	0	0	0	yes
+zygotene_rep2	all	1269380	1032504	564	36786	22585	660	1269380	1032504	564	36786	22585	660	yes
+zygotene_rep2	one chromosome explains it	1269227	1032364	564	36783	22583	659	1269227	1032364	564	36783	22583	659	yes
+zygotene_rep2	certain	142	130	0	3	2	1	142	130	0	3	2	1	yes
+zygotene_rep2	certain, 9 extra edits	1	0	0	1	1	0	1	0	0	1	1	0	yes
+zygotene_rep2	own edits > 10	11	10	0	0	0	0	11	10	0	0	0	0	yes
+pachytene_rep1	all	601753	485405	561	27811	18876	1259	601753	485405	561	27811	18876	1259	yes
+pachytene_rep1	one chromosome explains it	601487	485158	561	27802	18868	1256	601487	485158	561	27802	18868	1256	yes
+pachytene_rep1	certain	240	225	0	8	7	2	240	225	0	8	7	2	yes
+pachytene_rep1	certain, 9 extra edits	4	0	0	4	4	2	4	0	0	4	4	2	yes
+pachytene_rep1	own edits > 10	26	22	0	1	1	1	26	22	0	1	1	1	yes
+pachytene_rep2	all	956607	815213	2207	30835	21622	1356	956607	815213	2207	30835	21622	1356	yes
+pachytene_rep2	one chromosome explains it	954642	813349	2198	30798	21597	1344	954642	813349	2198	30798	21597	1344	yes
+pachytene_rep2	certain	1805	1728	8	27	16	7	1805	1728	8	27	16	7	yes
+pachytene_rep2	certain, 9 extra edits	29	13	0	5	5	3	29	13	0	5	5	3	yes
+pachytene_rep2	own edits > 10	160	136	1	10	9	5	160	136	1	10	9	5	yes
+diplotene_rep1	all	656502	514183	375	34795	24559	2568	656502	514183	375	34795	24559	2568	yes
+diplotene_rep1	one chromosome explains it	656400	514103	375	34778	24546	2561	656400	514103	375	34778	24546	2561	yes
+diplotene_rep1	certain	88	72	0	16	13	7	88	72	0	16	13	7	yes
+diplotene_rep1	certain, 9 extra edits	3	1	0	2	2	1	3	1	0	2	2	1	yes
+diplotene_rep1	own edits > 10	14	8	0	1	0	0	14	8	0	1	0	0	yes
+diplotene_rep2	all	886074	707569	723	39824	27448	1496	886074	707569	723	39824	27448	1496	yes
+diplotene_rep2	one chromosome explains it	885794	707325	722	39811	27435	1486	885794	707325	722	39811	27435	1486	yes
+diplotene_rep2	certain	260	229	1	13	13	10	260	229	1	13	13	10	yes
+diplotene_rep2	certain, 9 extra edits	12	0	0	10	10	9	12	0	0	10	10	9	yes
+diplotene_rep2	own edits > 10	20	15	0	0	0	0	20	15	0	0	0	0	yes
+mousetrue72	all	6416	1624	794	435	430	210	6416	1624	794	435	430	210	yes
+mousetrue72	one chromosome explains it	5193	1587	776	156	151	69	5193	1587	776	156	151	69	yes
+mousetrue72	certain	1201	36	18	275	275	140	1201	36	18	275	275	140	yes
+mousetrue72	certain, 9 extra edits	600	0	0	160	160	78	600	0	0	160	160	78	yes
+mousetrue72	own edits > 10	22	1	0	4	4	1	22	1	0	4	4	1	yes

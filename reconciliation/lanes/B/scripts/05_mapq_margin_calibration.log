@@ -1,0 +1,16 @@
+pairs whose mates overlap: 16478 of 200940 (8.20%)
+copies of a molecule: 0 of 370 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 16478 of 200940 (8.20%)
+# overlap CHM13 done
+pairs whose mates overlap: 98049 of 290792 (33.72%)
+copies of a molecule: 0 of 1312 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 98049 of 290792 (33.72%)
+# overlap HG002 done
+# calibration CHM13 done
+# calibration HG002 done
+pairs whose mates overlap: 16478 of 200940 (8.20%)
+copies of a molecule: 0 of 370 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 16478 of 200940 (8.20%)
+# weighted contacts CHM13 done
+pairs whose mates overlap: 98049 of 290792 (33.72%)
+copies of a molecule: 0 of 1312 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 98049 of 290792 (33.72%)
+# weighted contacts HG002 done
+wrote mapq/margin/calibration tables
+elapsed 1:37.86 maxRSS 651744 KB

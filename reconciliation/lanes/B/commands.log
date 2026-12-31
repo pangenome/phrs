@@ -1,0 +1,48 @@
+# Lane B commands log (working directory /home/erikg/phrs unless noted)
+# 2026-12-31 UTC. All analysis writes confined to reconciliation/lanes/B/.
+#
+# --- inspection (read-only) ---
+ls -la /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge
+cat AGENDA/briefs via read tool (reconciliation/{AGENDA.md,LEDGER.md,briefs/COMMON.md,briefs/lane_B.md})
+md5sum flank_bridge/data_fb/CHM13.places.tsv.gz realdist/neighbours/CHM13.places.tsv.gz (and HG002) -> identical
+zcat .../CHM13_50000_bins.tsv.gz | head, wc -l
+python3 inline checks: pairs_flank counts (CHM13 27344, HG002 51318), exact-window pairs (2416/10064),
+  reads/places overlap, end-label agreement (all pairs in RE/PL share ends).
+#
+# --- 1. reproduce series2_*_50000_a0.a3 ---
+cd /home/erikg/phrs && /usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/01_reproduce_series.py 2>&1 | tee reconciliation/lanes/B/scripts/01_reproduce.log
+# result: ALL OK (rho, pairs, empty, kept classes match series2 for CHM13/HG002, armsets 0 and 3, 50 kb)
+#
+# --- md5 provenance ---
+md5sum data/audit_sources/flank_bridge/{series2_*_50000_a0.tsv,series2_*_50000_a3.tsv,thin2_*_50000_a3.tsv}
+# series2 CHM13 a0 34239bbb2..., a3 866ed33d..., HG002 a0 5a138262..., a3 2213416a...,
+# thin2 CHM13 cedf5e75..., HG002 4b48ba47...
+md5sum /moosefs/.../flank_bridge/scripts/{fb_series.py,fb_thin2.py,contact_copies.py,arm_pair_jaccard.tsv}
+# fb_series 85958a45..., fb_thin2 174d71f1..., contact_copies 3ae11d87..., arm_pair_jaccard 74365652...
+md5sum /moosefs/.../flank_bridge/step3/pairs_flank_{CHM13,HG002}.v3.tsv.gz
+# CHM13 24aeed91..., HG002 af3f7757...
+md5sum /moosefs/.../flank_bridge/data_fb/{CHM13,HG002}_50000_bins.tsv.gz data_fb/armsets_phrflank.tsv
+# CHM13 bins edda0948..., HG002 bins e4f5ff3f..., armsets 42026971...
+md5sum /moosefs/.../realdist/neighbours/{CHM13,HG002}.reads.tsv.gz
+# CHM13 31849a2c..., HG002 b1a757fd...
+# places/windows identical between flank_bridge/data_fb and realdist/neighbours (md5 checked)
+#
+# --- scripts in reconciliation/lanes/B/scripts ---
+cat > scripts/laneB_lib.py
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/01_reproduce_series.py 2>&1 | tee reconciliation/lanes/B/scripts/01_reproduce.log
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/02_thinning.py 2>&1 | tee reconciliation/lanes/B/scripts/02_thinning.log
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/03_retention.py 2>&1 | tee reconciliation/lanes/B/scripts/03_retention.log
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/03b_stratified_thinning.py 2>&1 | tee reconciliation/lanes/B/scripts/03b_stratified_thinning.log
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/04_clean_arms.py 2>&1 | tee reconciliation/lanes/B/scripts/04_clean_arms.log   # rerun after header fix
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/05_mapq_margin_calibration.py 2>&1 | tee reconciliation/lanes/B/scripts/05_mapq_margin_calibration.log
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/06_similarity_summary.py 2>&1 | tee reconciliation/lanes/B/scripts/06_similarity_summary.log
+/usr/bin/time -f 'elapsed %E maxRSS %M KB' python3 reconciliation/lanes/B/scripts/07_misc_summary.py 2>&1 | tee reconciliation/lanes/B/scripts/07_misc_summary.log
+# --- inline diagnostic commands (exploration; outputs stated in report/log) ---
+python3 inline: counts pairs/reads/places overlap, end-label agreement (CHM13 27344 pairs; HG002 51318 pairs;
+  exact-window pairs 2416/10064; all pair ends match RE/PL ends).
+python3 inline: side composition counts/weights (CHM13 published bins: both_flank 2416 pairs, any_phr 6700, far 3446).
+python3 inline: feature distributions m_mq/pl_mq/m_ed/m_mg; similarity vs Jaccard identity (max abs diff 2.35e-13).
+python3 inline: top arm-pair contributions exact window; leave-one-out summary; margin calibration truth counts.
+# 03b seed formula: 20261234 + 1000*genome_index + 100*armset + crc32(step)%997 (zlib.crc32, deterministic).
+
+# report.md written from the tables/logs above; no git commands were run.

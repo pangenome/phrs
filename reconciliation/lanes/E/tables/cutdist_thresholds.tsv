@@ -1,0 +1,687 @@
+stage	contacts_kind	pair_kind	both_on_satellite	cutdist_threshold_bp	contacts_lt_threshold	contacts	fraction
+diplotene	all	pp	0	100	1340	149243	0.008979
+diplotene	all	pp	0	200	2417	149243	0.016195
+diplotene	all	pp	0	500	7878	149243	0.052786
+diplotene	all	pp	0	1000	9260	149243	0.062046
+diplotene	all	pp	0	2000	10669	149243	0.071487
+diplotene	all	pp	0	5000	25473	149243	0.170681
+diplotene	all	pp	0	10000	27772	149243	0.186086
+diplotene	all	pp	1	100	3663	1221740	0.002998
+diplotene	all	pp	1	200	6537	1221740	0.005351
+diplotene	all	pp	1	500	18244	1221740	0.014933
+diplotene	all	pp	1	1000	22605	1221740	0.018502
+diplotene	all	pp	1	2000	29887	1221740	0.024463
+diplotene	all	pp	1	5000	63814	1221740	0.052232
+diplotene	all	pp	1	10000	107999	1221740	0.088398
+diplotene	all	pq	0	100	3427	137783	0.024872
+diplotene	all	pq	0	200	7579	137783	0.055007
+diplotene	all	pq	0	500	25602	137783	0.185814
+diplotene	all	pq	0	1000	30381	137783	0.220499
+diplotene	all	pq	0	2000	36468	137783	0.264677
+diplotene	all	pq	0	5000	56819	137783	0.41238
+diplotene	all	pq	0	10000	74835	137783	0.543137
+diplotene	all	pq	1	100	0	12	0.0
+diplotene	all	pq	1	200	0	12	0.0
+diplotene	all	pq	1	500	0	12	0.0
+diplotene	all	pq	1	1000	0	12	0.0
+diplotene	all	pq	1	2000	0	12	0.0
+diplotene	all	pq	1	5000	0	12	0.0
+diplotene	all	pq	1	10000	1	12	0.083333
+diplotene	all	qq	0	100	1792	33798	0.053021
+diplotene	all	qq	0	200	3384	33798	0.100124
+diplotene	all	qq	0	500	10671	33798	0.315729
+diplotene	all	qq	0	1000	12362	33798	0.365761
+diplotene	all	qq	0	2000	14847	33798	0.439286
+diplotene	all	qq	0	5000	20523	33798	0.607225
+diplotene	all	qq	0	10000	24316	33798	0.719451
+diplotene	certain	pp	0	100	0	18	0.0
+diplotene	certain	pp	0	200	0	18	0.0
+diplotene	certain	pp	0	500	2	18	0.111111
+diplotene	certain	pp	0	1000	3	18	0.166667
+diplotene	certain	pp	0	2000	4	18	0.222222
+diplotene	certain	pp	0	5000	5	18	0.277778
+diplotene	certain	pp	0	10000	6	18	0.333333
+diplotene	certain	pp	1	100	1	300	0.003333
+diplotene	certain	pp	1	200	3	300	0.01
+diplotene	certain	pp	1	500	3	300	0.01
+diplotene	certain	pp	1	1000	3	300	0.01
+diplotene	certain	pp	1	2000	4	300	0.013333
+diplotene	certain	pp	1	5000	9	300	0.03
+diplotene	certain	pp	1	10000	15	300	0.05
+diplotene	certain	pq	0	100	2	12	0.166667
+diplotene	certain	pq	0	200	3	12	0.25
+diplotene	certain	pq	0	500	8	12	0.666667
+diplotene	certain	pq	0	1000	8	12	0.666667
+diplotene	certain	pq	0	2000	8	12	0.666667
+diplotene	certain	pq	0	5000	8	12	0.666667
+diplotene	certain	pq	0	10000	8	12	0.666667
+diplotene	certain	qq	0	100	1	3	0.333333
+diplotene	certain	qq	0	200	1	3	0.333333
+diplotene	certain	qq	0	500	3	3	1.0
+diplotene	certain	qq	0	1000	3	3	1.0
+diplotene	certain	qq	0	2000	3	3	1.0
+diplotene	certain	qq	0	5000	3	3	1.0
+diplotene	certain	qq	0	10000	3	3	1.0
+diplotene	certain, 9 extra edits	pp	0	100	0	1	0.0
+diplotene	certain, 9 extra edits	pp	0	200	0	1	0.0
+diplotene	certain, 9 extra edits	pp	0	500	0	1	0.0
+diplotene	certain, 9 extra edits	pp	0	1000	0	1	0.0
+diplotene	certain, 9 extra edits	pp	0	2000	0	1	0.0
+diplotene	certain, 9 extra edits	pp	0	5000	0	1	0.0
+diplotene	certain, 9 extra edits	pp	0	10000	0	1	0.0
+diplotene	certain, 9 extra edits	pp	1	100	0	1	0.0
+diplotene	certain, 9 extra edits	pp	1	200	0	1	0.0
+diplotene	certain, 9 extra edits	pp	1	500	0	1	0.0
+diplotene	certain, 9 extra edits	pp	1	1000	0	1	0.0
+diplotene	certain, 9 extra edits	pp	1	2000	0	1	0.0
+diplotene	certain, 9 extra edits	pp	1	5000	0	1	0.0
+diplotene	certain, 9 extra edits	pp	1	10000	0	1	0.0
+diplotene	certain, 9 extra edits	pq	0	100	1	8	0.125
+diplotene	certain, 9 extra edits	pq	0	200	7	8	0.875
+diplotene	certain, 9 extra edits	pq	0	500	8	8	1.0
+diplotene	certain, 9 extra edits	pq	0	1000	8	8	1.0
+diplotene	certain, 9 extra edits	pq	0	2000	8	8	1.0
+diplotene	certain, 9 extra edits	pq	0	5000	8	8	1.0
+diplotene	certain, 9 extra edits	pq	0	10000	8	8	1.0
+diplotene	certain, 9 extra edits	qq	0	100	0	5	0.0
+diplotene	certain, 9 extra edits	qq	0	200	2	5	0.4
+diplotene	certain, 9 extra edits	qq	0	500	3	5	0.6
+diplotene	certain, 9 extra edits	qq	0	1000	4	5	0.8
+diplotene	certain, 9 extra edits	qq	0	2000	5	5	1.0
+diplotene	certain, 9 extra edits	qq	0	5000	5	5	1.0
+diplotene	certain, 9 extra edits	qq	0	10000	5	5	1.0
+diplotene	one chromosome explains it	pp	0	100	1340	149216	0.00898
+diplotene	one chromosome explains it	pp	0	200	2417	149216	0.016198
+diplotene	one chromosome explains it	pp	0	500	7876	149216	0.052783
+diplotene	one chromosome explains it	pp	0	1000	9257	149216	0.062038
+diplotene	one chromosome explains it	pp	0	2000	10664	149216	0.071467
+diplotene	one chromosome explains it	pp	0	5000	25467	149216	0.170672
+diplotene	one chromosome explains it	pp	0	10000	27764	149216	0.186066
+diplotene	one chromosome explains it	pp	1	100	3662	1221416	0.002998
+diplotene	one chromosome explains it	pp	1	200	6534	1221416	0.00535
+diplotene	one chromosome explains it	pp	1	500	18241	1221416	0.014934
+diplotene	one chromosome explains it	pp	1	1000	22601	1221416	0.018504
+diplotene	one chromosome explains it	pp	1	2000	29881	1221416	0.024464
+diplotene	one chromosome explains it	pp	1	5000	63802	1221416	0.052236
+diplotene	one chromosome explains it	pp	1	10000	107981	1221416	0.088406
+diplotene	one chromosome explains it	pq	0	100	3424	137762	0.024854
+diplotene	one chromosome explains it	pq	0	200	7569	137762	0.054943
+diplotene	one chromosome explains it	pq	0	500	25586	137762	0.185726
+diplotene	one chromosome explains it	pq	0	1000	30365	137762	0.220416
+diplotene	one chromosome explains it	pq	0	2000	36452	137762	0.264601
+diplotene	one chromosome explains it	pq	0	5000	56802	137762	0.41232
+diplotene	one chromosome explains it	pq	0	10000	74818	137762	0.543096
+diplotene	one chromosome explains it	pq	1	100	0	12	0.0
+diplotene	one chromosome explains it	pq	1	200	0	12	0.0
+diplotene	one chromosome explains it	pq	1	500	0	12	0.0
+diplotene	one chromosome explains it	pq	1	1000	0	12	0.0
+diplotene	one chromosome explains it	pq	1	2000	0	12	0.0
+diplotene	one chromosome explains it	pq	1	5000	0	12	0.0
+diplotene	one chromosome explains it	pq	1	10000	1	12	0.083333
+diplotene	one chromosome explains it	qq	0	100	1791	33788	0.053007
+diplotene	one chromosome explains it	qq	0	200	3381	33788	0.100065
+diplotene	one chromosome explains it	qq	0	500	10665	33788	0.315645
+diplotene	one chromosome explains it	qq	0	1000	12355	33788	0.365662
+diplotene	one chromosome explains it	qq	0	2000	14839	33788	0.43918
+diplotene	one chromosome explains it	qq	0	5000	20514	33788	0.607139
+diplotene	one chromosome explains it	qq	0	10000	24307	33788	0.719397
+diplotene	own edits > 10	pp	0	100	0	8	0.0
+diplotene	own edits > 10	pp	0	200	0	8	0.0
+diplotene	own edits > 10	pp	0	500	0	8	0.0
+diplotene	own edits > 10	pp	0	1000	0	8	0.0
+diplotene	own edits > 10	pp	0	2000	1	8	0.125
+diplotene	own edits > 10	pp	0	5000	1	8	0.125
+diplotene	own edits > 10	pp	0	10000	2	8	0.25
+diplotene	own edits > 10	pp	1	100	0	23	0.0
+diplotene	own edits > 10	pp	1	200	0	23	0.0
+diplotene	own edits > 10	pp	1	500	0	23	0.0
+diplotene	own edits > 10	pp	1	1000	1	23	0.043478
+diplotene	own edits > 10	pp	1	2000	2	23	0.086957
+diplotene	own edits > 10	pp	1	5000	3	23	0.130435
+diplotene	own edits > 10	pp	1	10000	3	23	0.130435
+diplotene	own edits > 10	pq	0	100	0	1	0.0
+diplotene	own edits > 10	pq	0	200	0	1	0.0
+diplotene	own edits > 10	pq	0	500	0	1	0.0
+diplotene	own edits > 10	pq	0	1000	0	1	0.0
+diplotene	own edits > 10	pq	0	2000	0	1	0.0
+diplotene	own edits > 10	pq	0	5000	1	1	1.0
+diplotene	own edits > 10	pq	0	10000	1	1	1.0
+diplotene	own edits > 10	qq	0	100	0	2	0.0
+diplotene	own edits > 10	qq	0	200	0	2	0.0
+diplotene	own edits > 10	qq	0	500	0	2	0.0
+diplotene	own edits > 10	qq	0	1000	0	2	0.0
+diplotene	own edits > 10	qq	0	2000	0	2	0.0
+diplotene	own edits > 10	qq	0	5000	1	2	0.5
+diplotene	own edits > 10	qq	0	10000	1	2	0.5
+leptotene	all	pp	0	100	2059	129057	0.015954
+leptotene	all	pp	0	200	4204	129057	0.032575
+leptotene	all	pp	0	500	8609	129057	0.066707
+leptotene	all	pp	0	1000	9024	129057	0.069923
+leptotene	all	pp	0	2000	10008	129057	0.077547
+leptotene	all	pp	0	5000	19122	129057	0.148167
+leptotene	all	pp	0	10000	20811	129057	0.161254
+leptotene	all	pp	1	100	2692	871836	0.003088
+leptotene	all	pp	1	200	4974	871836	0.005705
+leptotene	all	pp	1	500	11226	871836	0.012876
+leptotene	all	pp	1	1000	12560	871836	0.014406
+leptotene	all	pp	1	2000	17874	871836	0.020502
+leptotene	all	pp	1	5000	43734	871836	0.050163
+leptotene	all	pp	1	10000	76875	871836	0.088176
+leptotene	all	pq	0	100	2682	133762	0.020051
+leptotene	all	pq	0	200	7180	133762	0.053677
+leptotene	all	pq	0	500	20286	133762	0.151657
+leptotene	all	pq	0	1000	22238	133762	0.166251
+leptotene	all	pq	0	2000	28283	133762	0.211443
+leptotene	all	pq	0	5000	45836	133762	0.342668
+leptotene	all	pq	0	10000	60532	133762	0.452535
+leptotene	all	pq	1	100	0	1	0.0
+leptotene	all	pq	1	200	0	1	0.0
+leptotene	all	pq	1	500	0	1	0.0
+leptotene	all	pq	1	1000	0	1	0.0
+leptotene	all	pq	1	2000	0	1	0.0
+leptotene	all	pq	1	5000	0	1	0.0
+leptotene	all	pq	1	10000	1	1	1.0
+leptotene	all	qq	0	100	1391	31928	0.043567
+leptotene	all	qq	0	200	3205	31928	0.100382
+leptotene	all	qq	0	500	8897	31928	0.278658
+leptotene	all	qq	0	1000	9642	31928	0.301992
+leptotene	all	qq	0	2000	12297	31928	0.385148
+leptotene	all	qq	0	5000	17307	31928	0.542063
+leptotene	all	qq	0	10000	20223	31928	0.633394
+leptotene	certain	pp	0	100	0	6	0.0
+leptotene	certain	pp	0	200	0	6	0.0
+leptotene	certain	pp	0	500	2	6	0.333333
+leptotene	certain	pp	0	1000	2	6	0.333333
+leptotene	certain	pp	0	2000	2	6	0.333333
+leptotene	certain	pp	0	5000	2	6	0.333333
+leptotene	certain	pp	0	10000	2	6	0.333333
+leptotene	certain	pp	1	100	0	54	0.0
+leptotene	certain	pp	1	200	0	54	0.0
+leptotene	certain	pp	1	500	0	54	0.0
+leptotene	certain	pp	1	1000	0	54	0.0
+leptotene	certain	pp	1	2000	0	54	0.0
+leptotene	certain	pp	1	5000	0	54	0.0
+leptotene	certain	pp	1	10000	1	54	0.018519
+leptotene	certain	pq	0	100	2	6	0.333333
+leptotene	certain	pq	0	200	3	6	0.5
+leptotene	certain	pq	0	500	4	6	0.666667
+leptotene	certain	pq	0	1000	4	6	0.666667
+leptotene	certain	pq	0	2000	5	6	0.833333
+leptotene	certain	pq	0	5000	5	6	0.833333
+leptotene	certain	pq	0	10000	5	6	0.833333
+leptotene	certain	qq	0	100	0	2	0.0
+leptotene	certain	qq	0	200	0	2	0.0
+leptotene	certain	qq	0	500	2	2	1.0
+leptotene	certain	qq	0	1000	2	2	1.0
+leptotene	certain	qq	0	2000	2	2	1.0
+leptotene	certain	qq	0	5000	2	2	1.0
+leptotene	certain	qq	0	10000	2	2	1.0
+leptotene	certain, 9 extra edits	qq	0	100	2	3	0.666667
+leptotene	certain, 9 extra edits	qq	0	200	2	3	0.666667
+leptotene	certain, 9 extra edits	qq	0	500	3	3	1.0
+leptotene	certain, 9 extra edits	qq	0	1000	3	3	1.0
+leptotene	certain, 9 extra edits	qq	0	2000	3	3	1.0
+leptotene	certain, 9 extra edits	qq	0	5000	3	3	1.0
+leptotene	certain, 9 extra edits	qq	0	10000	3	3	1.0
+leptotene	one chromosome explains it	pp	0	100	2059	129051	0.015955
+leptotene	one chromosome explains it	pp	0	200	4204	129051	0.032576
+leptotene	one chromosome explains it	pp	0	500	8607	129051	0.066695
+leptotene	one chromosome explains it	pp	0	1000	9022	129051	0.06991
+leptotene	one chromosome explains it	pp	0	2000	10006	129051	0.077535
+leptotene	one chromosome explains it	pp	0	5000	19120	129051	0.148158
+leptotene	one chromosome explains it	pp	0	10000	20809	129051	0.161246
+leptotene	one chromosome explains it	pp	1	100	2692	871779	0.003088
+leptotene	one chromosome explains it	pp	1	200	4974	871779	0.005706
+leptotene	one chromosome explains it	pp	1	500	11226	871779	0.012877
+leptotene	one chromosome explains it	pp	1	1000	12560	871779	0.014407
+leptotene	one chromosome explains it	pp	1	2000	17874	871779	0.020503
+leptotene	one chromosome explains it	pp	1	5000	43734	871779	0.050166
+leptotene	one chromosome explains it	pp	1	10000	76874	871779	0.088181
+leptotene	one chromosome explains it	pq	0	100	2680	133756	0.020036
+leptotene	one chromosome explains it	pq	0	200	7177	133756	0.053657
+leptotene	one chromosome explains it	pq	0	500	20282	133756	0.151634
+leptotene	one chromosome explains it	pq	0	1000	22234	133756	0.166228
+leptotene	one chromosome explains it	pq	0	2000	28278	133756	0.211415
+leptotene	one chromosome explains it	pq	0	5000	45831	133756	0.342646
+leptotene	one chromosome explains it	pq	0	10000	60527	133756	0.452518
+leptotene	one chromosome explains it	pq	1	100	0	1	0.0
+leptotene	one chromosome explains it	pq	1	200	0	1	0.0
+leptotene	one chromosome explains it	pq	1	500	0	1	0.0
+leptotene	one chromosome explains it	pq	1	1000	0	1	0.0
+leptotene	one chromosome explains it	pq	1	2000	0	1	0.0
+leptotene	one chromosome explains it	pq	1	5000	0	1	0.0
+leptotene	one chromosome explains it	pq	1	10000	1	1	1.0
+leptotene	one chromosome explains it	qq	0	100	1389	31923	0.043511
+leptotene	one chromosome explains it	qq	0	200	3203	31923	0.100335
+leptotene	one chromosome explains it	qq	0	500	8892	31923	0.278545
+leptotene	one chromosome explains it	qq	0	1000	9637	31923	0.301883
+leptotene	one chromosome explains it	qq	0	2000	12292	31923	0.385052
+leptotene	one chromosome explains it	qq	0	5000	17302	31923	0.541992
+leptotene	one chromosome explains it	qq	0	10000	20218	31923	0.633336
+leptotene	own edits > 10	pp	1	100	0	3	0.0
+leptotene	own edits > 10	pp	1	200	0	3	0.0
+leptotene	own edits > 10	pp	1	500	0	3	0.0
+leptotene	own edits > 10	pp	1	1000	0	3	0.0
+leptotene	own edits > 10	pp	1	2000	0	3	0.0
+leptotene	own edits > 10	pp	1	5000	0	3	0.0
+leptotene	own edits > 10	pp	1	10000	0	3	0.0
+mousetrue72	all	pp	0	100	1	1443	0.000693
+mousetrue72	all	pp	0	200	2	1443	0.001386
+mousetrue72	all	pp	0	500	7	1443	0.004851
+mousetrue72	all	pp	0	1000	15	1443	0.010395
+mousetrue72	all	pp	0	2000	51	1443	0.035343
+mousetrue72	all	pp	0	5000	132	1443	0.091476
+mousetrue72	all	pp	0	10000	207	1443	0.143451
+mousetrue72	all	pp	1	100	0	1624	0.0
+mousetrue72	all	pp	1	200	3	1624	0.001847
+mousetrue72	all	pp	1	500	3	1624	0.001847
+mousetrue72	all	pp	1	1000	5	1624	0.003079
+mousetrue72	all	pp	1	2000	19	1624	0.0117
+mousetrue72	all	pp	1	5000	47	1624	0.028941
+mousetrue72	all	pp	1	10000	98	1624	0.060345
+mousetrue72	all	pq	0	100	6	2735	0.002194
+mousetrue72	all	pq	0	200	24	2735	0.008775
+mousetrue72	all	pq	0	500	80	2735	0.02925
+mousetrue72	all	pq	0	1000	173	2735	0.063254
+mousetrue72	all	pq	0	2000	329	2735	0.120293
+mousetrue72	all	pq	0	5000	608	2735	0.222303
+mousetrue72	all	pq	0	10000	824	2735	0.30128
+mousetrue72	all	qq	0	100	4	614	0.006515
+mousetrue72	all	qq	0	200	21	614	0.034202
+mousetrue72	all	qq	0	500	109	614	0.177524
+mousetrue72	all	qq	0	1000	242	614	0.394137
+mousetrue72	all	qq	0	2000	384	614	0.625407
+mousetrue72	all	qq	0	5000	457	614	0.7443
+mousetrue72	all	qq	0	10000	519	614	0.845277
+mousetrue72	certain	pp	0	100	0	108	0.0
+mousetrue72	certain	pp	0	200	0	108	0.0
+mousetrue72	certain	pp	0	500	0	108	0.0
+mousetrue72	certain	pp	0	1000	1	108	0.009259
+mousetrue72	certain	pp	0	2000	4	108	0.037037
+mousetrue72	certain	pp	0	5000	9	108	0.083333
+mousetrue72	certain	pp	0	10000	14	108	0.12963
+mousetrue72	certain	pp	1	100	0	36	0.0
+mousetrue72	certain	pp	1	200	0	36	0.0
+mousetrue72	certain	pp	1	500	0	36	0.0
+mousetrue72	certain	pp	1	1000	0	36	0.0
+mousetrue72	certain	pp	1	2000	1	36	0.027778
+mousetrue72	certain	pp	1	5000	1	36	0.027778
+mousetrue72	certain	pp	1	10000	1	36	0.027778
+mousetrue72	certain	pq	0	100	2	287	0.006969
+mousetrue72	certain	pq	0	200	2	287	0.006969
+mousetrue72	certain	pq	0	500	13	287	0.045296
+mousetrue72	certain	pq	0	1000	27	287	0.094077
+mousetrue72	certain	pq	0	2000	41	287	0.142857
+mousetrue72	certain	pq	0	5000	69	287	0.240418
+mousetrue72	certain	pq	0	10000	84	287	0.292683
+mousetrue72	certain	qq	0	100	2	170	0.011765
+mousetrue72	certain	qq	0	200	10	170	0.058824
+mousetrue72	certain	qq	0	500	39	170	0.229412
+mousetrue72	certain	qq	0	1000	87	170	0.511765
+mousetrue72	certain	qq	0	2000	128	170	0.752941
+mousetrue72	certain	qq	0	5000	139	170	0.817647
+mousetrue72	certain	qq	0	10000	152	170	0.894118
+mousetrue72	certain, 9 extra edits	pp	0	100	0	7	0.0
+mousetrue72	certain, 9 extra edits	pp	0	200	0	7	0.0
+mousetrue72	certain, 9 extra edits	pp	0	500	1	7	0.142857
+mousetrue72	certain, 9 extra edits	pp	0	1000	1	7	0.142857
+mousetrue72	certain, 9 extra edits	pp	0	2000	2	7	0.285714
+mousetrue72	certain, 9 extra edits	pp	0	5000	3	7	0.428571
+mousetrue72	certain, 9 extra edits	pp	0	10000	4	7	0.571429
+mousetrue72	certain, 9 extra edits	pq	0	100	1	240	0.004167
+mousetrue72	certain, 9 extra edits	pq	0	200	6	240	0.025
+mousetrue72	certain, 9 extra edits	pq	0	500	13	240	0.054167
+mousetrue72	certain, 9 extra edits	pq	0	1000	34	240	0.141667
+mousetrue72	certain, 9 extra edits	pq	0	2000	66	240	0.275
+mousetrue72	certain, 9 extra edits	pq	0	5000	109	240	0.454167
+mousetrue72	certain, 9 extra edits	pq	0	10000	140	240	0.583333
+mousetrue72	certain, 9 extra edits	qq	0	100	2	353	0.005666
+mousetrue72	certain, 9 extra edits	qq	0	200	10	353	0.028329
+mousetrue72	certain, 9 extra edits	qq	0	500	60	353	0.169972
+mousetrue72	certain, 9 extra edits	qq	0	1000	125	353	0.354108
+mousetrue72	certain, 9 extra edits	qq	0	2000	200	353	0.566572
+mousetrue72	certain, 9 extra edits	qq	0	5000	244	353	0.691218
+mousetrue72	certain, 9 extra edits	qq	0	10000	289	353	0.818697
+mousetrue72	one chromosome explains it	pp	0	100	1	1323	0.000756
+mousetrue72	one chromosome explains it	pp	0	200	2	1323	0.001512
+mousetrue72	one chromosome explains it	pp	0	500	6	1323	0.004535
+mousetrue72	one chromosome explains it	pp	0	1000	13	1323	0.009826
+mousetrue72	one chromosome explains it	pp	0	2000	45	1323	0.034014
+mousetrue72	one chromosome explains it	pp	0	5000	119	1323	0.089947
+mousetrue72	one chromosome explains it	pp	0	10000	188	1323	0.142101
+mousetrue72	one chromosome explains it	pp	1	100	0	1587	0.0
+mousetrue72	one chromosome explains it	pp	1	200	3	1587	0.00189
+mousetrue72	one chromosome explains it	pp	1	500	3	1587	0.00189
+mousetrue72	one chromosome explains it	pp	1	1000	5	1587	0.003151
+mousetrue72	one chromosome explains it	pp	1	2000	18	1587	0.011342
+mousetrue72	one chromosome explains it	pp	1	5000	46	1587	0.028986
+mousetrue72	one chromosome explains it	pp	1	10000	97	1587	0.061122
+mousetrue72	one chromosome explains it	pq	0	100	3	2198	0.001365
+mousetrue72	one chromosome explains it	pq	0	200	16	2198	0.007279
+mousetrue72	one chromosome explains it	pq	0	500	53	2198	0.024113
+mousetrue72	one chromosome explains it	pq	0	1000	109	2198	0.049591
+mousetrue72	one chromosome explains it	pq	0	2000	217	2198	0.098726
+mousetrue72	one chromosome explains it	pq	0	5000	424	2198	0.192903
+mousetrue72	one chromosome explains it	pq	0	10000	594	2198	0.270246
+mousetrue72	one chromosome explains it	qq	0	100	0	85	0.0
+mousetrue72	one chromosome explains it	qq	0	200	1	85	0.011765
+mousetrue72	one chromosome explains it	qq	0	500	9	85	0.105882
+mousetrue72	one chromosome explains it	qq	0	1000	29	85	0.341176
+mousetrue72	one chromosome explains it	qq	0	2000	53	85	0.623529
+mousetrue72	one chromosome explains it	qq	0	5000	70	85	0.823529
+mousetrue72	one chromosome explains it	qq	0	10000	72	85	0.847059
+mousetrue72	own edits > 10	pp	0	100	0	5	0.0
+mousetrue72	own edits > 10	pp	0	200	0	5	0.0
+mousetrue72	own edits > 10	pp	0	500	0	5	0.0
+mousetrue72	own edits > 10	pp	0	1000	0	5	0.0
+mousetrue72	own edits > 10	pp	0	2000	0	5	0.0
+mousetrue72	own edits > 10	pp	0	5000	1	5	0.2
+mousetrue72	own edits > 10	pp	0	10000	1	5	0.2
+mousetrue72	own edits > 10	pp	1	100	0	1	0.0
+mousetrue72	own edits > 10	pp	1	200	0	1	0.0
+mousetrue72	own edits > 10	pp	1	500	0	1	0.0
+mousetrue72	own edits > 10	pp	1	1000	0	1	0.0
+mousetrue72	own edits > 10	pp	1	2000	0	1	0.0
+mousetrue72	own edits > 10	pp	1	5000	0	1	0.0
+mousetrue72	own edits > 10	pp	1	10000	0	1	0.0
+mousetrue72	own edits > 10	pq	0	100	0	10	0.0
+mousetrue72	own edits > 10	pq	0	200	0	10	0.0
+mousetrue72	own edits > 10	pq	0	500	1	10	0.1
+mousetrue72	own edits > 10	pq	0	1000	3	10	0.3
+mousetrue72	own edits > 10	pq	0	2000	5	10	0.5
+mousetrue72	own edits > 10	pq	0	5000	6	10	0.6
+mousetrue72	own edits > 10	pq	0	10000	6	10	0.6
+mousetrue72	own edits > 10	qq	0	100	0	6	0.0
+mousetrue72	own edits > 10	qq	0	200	0	6	0.0
+mousetrue72	own edits > 10	qq	0	500	1	6	0.166667
+mousetrue72	own edits > 10	qq	0	1000	1	6	0.166667
+mousetrue72	own edits > 10	qq	0	2000	3	6	0.5
+mousetrue72	own edits > 10	qq	0	5000	4	6	0.666667
+mousetrue72	own edits > 10	qq	0	10000	6	6	1.0
+pachytene	all	pp	0	100	1144	112295	0.010187
+pachytene	all	pp	0	200	1862	112295	0.016581
+pachytene	all	pp	0	500	5663	112295	0.05043
+pachytene	all	pp	0	1000	6817	112295	0.060706
+pachytene	all	pp	0	2000	7841	112295	0.069825
+pachytene	all	pp	0	5000	17641	112295	0.157095
+pachytene	all	pp	0	10000	19386	112295	0.172635
+pachytene	all	pp	1	100	3060	1300552	0.002353
+pachytene	all	pp	1	200	5479	1300552	0.004213
+pachytene	all	pp	1	500	14328	1300552	0.011017
+pachytene	all	pp	1	1000	18146	1300552	0.013953
+pachytene	all	pp	1	2000	25610	1300552	0.019692
+pachytene	all	pp	1	5000	58842	1300552	0.045244
+pachytene	all	pp	1	10000	104449	1300552	0.080311
+pachytene	all	pq	0	100	2832	118643	0.02387
+pachytene	all	pq	0	200	5498	118643	0.046341
+pachytene	all	pq	0	500	19013	118643	0.160254
+pachytene	all	pq	0	1000	23386	118643	0.197112
+pachytene	all	pq	0	2000	29078	118643	0.245088
+pachytene	all	pq	0	5000	45606	118643	0.384397
+pachytene	all	pq	0	10000	61428	118643	0.517755
+pachytene	all	pq	1	100	0	66	0.0
+pachytene	all	pq	1	200	0	66	0.0
+pachytene	all	pq	1	500	0	66	0.0
+pachytene	all	pq	1	1000	0	66	0.0
+pachytene	all	pq	1	2000	2	66	0.030303
+pachytene	all	pq	1	5000	11	66	0.166667
+pachytene	all	pq	1	10000	20	66	0.30303
+pachytene	all	qq	0	100	1450	26804	0.054096
+pachytene	all	qq	0	200	2536	26804	0.094613
+pachytene	all	qq	0	500	8623	26804	0.321706
+pachytene	all	qq	0	1000	10290	26804	0.383898
+pachytene	all	qq	0	2000	12458	26804	0.464781
+pachytene	all	qq	0	5000	16427	26804	0.612856
+pachytene	all	qq	0	10000	19291	26804	0.719706
+pachytene	certain	pp	0	100	0	48	0.0
+pachytene	certain	pp	0	200	0	48	0.0
+pachytene	certain	pp	0	500	0	48	0.0
+pachytene	certain	pp	0	1000	0	48	0.0
+pachytene	certain	pp	0	2000	1	48	0.020833
+pachytene	certain	pp	0	5000	2	48	0.041667
+pachytene	certain	pp	0	10000	6	48	0.125
+pachytene	certain	pp	1	100	0	1940	0.0
+pachytene	certain	pp	1	200	0	1940	0.0
+pachytene	certain	pp	1	500	8	1940	0.004124
+pachytene	certain	pp	1	1000	12	1940	0.006186
+pachytene	certain	pp	1	2000	22	1940	0.01134
+pachytene	certain	pp	1	5000	57	1940	0.029381
+pachytene	certain	pp	1	10000	136	1940	0.070103
+pachytene	certain	pq	0	100	1	10	0.1
+pachytene	certain	pq	0	200	1	10	0.1
+pachytene	certain	pq	0	500	2	10	0.2
+pachytene	certain	pq	0	1000	2	10	0.2
+pachytene	certain	pq	0	2000	4	10	0.4
+pachytene	certain	pq	0	5000	4	10	0.4
+pachytene	certain	pq	0	10000	4	10	0.4
+pachytene	certain	qq	0	100	3	14	0.214286
+pachytene	certain	qq	0	200	5	14	0.357143
+pachytene	certain	qq	0	500	8	14	0.571429
+pachytene	certain	qq	0	1000	12	14	0.857143
+pachytene	certain	qq	0	2000	14	14	1.0
+pachytene	certain	qq	0	5000	14	14	1.0
+pachytene	certain	qq	0	10000	14	14	1.0
+pachytene	certain, 9 extra edits	pp	0	100	0	1	0.0
+pachytene	certain, 9 extra edits	pp	0	200	0	1	0.0
+pachytene	certain, 9 extra edits	pp	0	500	0	1	0.0
+pachytene	certain, 9 extra edits	pp	0	1000	0	1	0.0
+pachytene	certain, 9 extra edits	pp	0	2000	0	1	0.0
+pachytene	certain, 9 extra edits	pp	0	5000	0	1	0.0
+pachytene	certain, 9 extra edits	pp	0	10000	0	1	0.0
+pachytene	certain, 9 extra edits	pp	1	100	0	13	0.0
+pachytene	certain, 9 extra edits	pp	1	200	0	13	0.0
+pachytene	certain, 9 extra edits	pp	1	500	0	13	0.0
+pachytene	certain, 9 extra edits	pp	1	1000	0	13	0.0
+pachytene	certain, 9 extra edits	pp	1	2000	0	13	0.0
+pachytene	certain, 9 extra edits	pp	1	5000	0	13	0.0
+pachytene	certain, 9 extra edits	pp	1	10000	1	13	0.076923
+pachytene	certain, 9 extra edits	pq	0	100	1	5	0.2
+pachytene	certain, 9 extra edits	pq	0	200	1	5	0.2
+pachytene	certain, 9 extra edits	pq	0	500	1	5	0.2
+pachytene	certain, 9 extra edits	pq	0	1000	1	5	0.2
+pachytene	certain, 9 extra edits	pq	0	2000	4	5	0.8
+pachytene	certain, 9 extra edits	pq	0	5000	5	5	1.0
+pachytene	certain, 9 extra edits	pq	0	10000	5	5	1.0
+pachytene	certain, 9 extra edits	qq	0	100	1	14	0.071429
+pachytene	certain, 9 extra edits	qq	0	200	1	14	0.071429
+pachytene	certain, 9 extra edits	qq	0	500	5	14	0.357143
+pachytene	certain, 9 extra edits	qq	0	1000	8	14	0.571429
+pachytene	certain, 9 extra edits	qq	0	2000	13	14	0.928571
+pachytene	certain, 9 extra edits	qq	0	5000	14	14	1.0
+pachytene	certain, 9 extra edits	qq	0	10000	14	14	1.0
+pachytene	one chromosome explains it	pp	0	100	1144	112229	0.010193
+pachytene	one chromosome explains it	pp	0	200	1862	112229	0.016591
+pachytene	one chromosome explains it	pp	0	500	5660	112229	0.050433
+pachytene	one chromosome explains it	pp	0	1000	6813	112229	0.060706
+pachytene	one chromosome explains it	pp	0	2000	7836	112229	0.069822
+pachytene	one chromosome explains it	pp	0	5000	17634	112229	0.157125
+pachytene	one chromosome explains it	pp	0	10000	19374	112229	0.172629
+pachytene	one chromosome explains it	pp	1	100	3060	1298441	0.002357
+pachytene	one chromosome explains it	pp	1	200	5478	1298441	0.004219
+pachytene	one chromosome explains it	pp	1	500	14319	1298441	0.011028
+pachytene	one chromosome explains it	pp	1	1000	18133	1298441	0.013965
+pachytene	one chromosome explains it	pp	1	2000	25586	1298441	0.019705
+pachytene	one chromosome explains it	pp	1	5000	58778	1298441	0.045268
+pachytene	one chromosome explains it	pp	1	10000	104295	1298441	0.080323
+pachytene	one chromosome explains it	pq	0	100	2830	118622	0.023857
+pachytene	one chromosome explains it	pq	0	200	5496	118622	0.046332
+pachytene	one chromosome explains it	pq	0	500	19009	118622	0.160249
+pachytene	one chromosome explains it	pq	0	1000	23382	118622	0.197114
+pachytene	one chromosome explains it	pq	0	2000	29067	118622	0.245039
+pachytene	one chromosome explains it	pq	0	5000	45594	118622	0.384364
+pachytene	one chromosome explains it	pq	0	10000	61416	118622	0.517745
+pachytene	one chromosome explains it	pq	1	100	0	66	0.0
+pachytene	one chromosome explains it	pq	1	200	0	66	0.0
+pachytene	one chromosome explains it	pq	1	500	0	66	0.0
+pachytene	one chromosome explains it	pq	1	1000	0	66	0.0
+pachytene	one chromosome explains it	pq	1	2000	2	66	0.030303
+pachytene	one chromosome explains it	pq	1	5000	11	66	0.166667
+pachytene	one chromosome explains it	pq	1	10000	20	66	0.30303
+pachytene	one chromosome explains it	qq	0	100	1444	26771	0.053939
+pachytene	one chromosome explains it	qq	0	200	2527	26771	0.094393
+pachytene	one chromosome explains it	qq	0	500	8605	26771	0.32143
+pachytene	one chromosome explains it	qq	0	1000	10265	26771	0.383437
+pachytene	one chromosome explains it	qq	0	2000	12426	26771	0.464159
+pachytene	one chromosome explains it	qq	0	5000	16394	26771	0.612379
+pachytene	one chromosome explains it	qq	0	10000	19258	26771	0.719361
+pachytene	own edits > 10	pp	0	100	0	17	0.0
+pachytene	own edits > 10	pp	0	200	0	17	0.0
+pachytene	own edits > 10	pp	0	500	3	17	0.176471
+pachytene	own edits > 10	pp	0	1000	4	17	0.235294
+pachytene	own edits > 10	pp	0	2000	4	17	0.235294
+pachytene	own edits > 10	pp	0	5000	5	17	0.294118
+pachytene	own edits > 10	pp	0	10000	6	17	0.352941
+pachytene	own edits > 10	pp	1	100	0	158	0.0
+pachytene	own edits > 10	pp	1	200	1	158	0.006329
+pachytene	own edits > 10	pp	1	500	1	158	0.006329
+pachytene	own edits > 10	pp	1	1000	1	158	0.006329
+pachytene	own edits > 10	pp	1	2000	2	158	0.012658
+pachytene	own edits > 10	pp	1	5000	7	158	0.044304
+pachytene	own edits > 10	pp	1	10000	17	158	0.107595
+pachytene	own edits > 10	pq	0	100	0	6	0.0
+pachytene	own edits > 10	pq	0	200	0	6	0.0
+pachytene	own edits > 10	pq	0	500	1	6	0.166667
+pachytene	own edits > 10	pq	0	1000	1	6	0.166667
+pachytene	own edits > 10	pq	0	2000	3	6	0.5
+pachytene	own edits > 10	pq	0	5000	3	6	0.5
+pachytene	own edits > 10	pq	0	10000	3	6	0.5
+pachytene	own edits > 10	qq	0	100	2	5	0.4
+pachytene	own edits > 10	qq	0	200	3	5	0.6
+pachytene	own edits > 10	qq	0	500	5	5	1.0
+pachytene	own edits > 10	qq	0	1000	5	5	1.0
+pachytene	own edits > 10	qq	0	2000	5	5	1.0
+pachytene	own edits > 10	qq	0	5000	5	5	1.0
+pachytene	own edits > 10	qq	0	10000	5	5	1.0
+zygotene	all	pp	0	100	973	182494	0.005332
+zygotene	all	pp	0	200	1638	182494	0.008976
+zygotene	all	pp	0	500	6909	182494	0.037859
+zygotene	all	pp	0	1000	9980	182494	0.054687
+zygotene	all	pp	0	2000	11940	182494	0.065427
+zygotene	all	pp	0	5000	34114	182494	0.186932
+zygotene	all	pp	0	10000	37321	182494	0.204505
+zygotene	all	pp	1	100	3238	1651744	0.00196
+zygotene	all	pp	1	200	6060	1651744	0.003669
+zygotene	all	pp	1	500	17608	1651744	0.01066
+zygotene	all	pp	1	1000	27100	1651744	0.016407
+zygotene	all	pp	1	2000	37684	1651744	0.022815
+zygotene	all	pp	1	5000	88609	1651744	0.053646
+zygotene	all	pp	1	10000	153061	1651744	0.092666
+zygotene	all	pq	0	100	2464	141685	0.017391
+zygotene	all	pq	0	200	4158	141685	0.029347
+zygotene	all	pq	0	500	14006	141685	0.098853
+zygotene	all	pq	0	1000	20815	141685	0.14691
+zygotene	all	pq	0	2000	26804	141685	0.18918
+zygotene	all	pq	0	5000	51456	141685	0.363172
+zygotene	all	pq	0	10000	71605	141685	0.505382
+zygotene	all	pq	1	100	0	6	0.0
+zygotene	all	pq	1	200	0	6	0.0
+zygotene	all	pq	1	500	0	6	0.0
+zygotene	all	pq	1	1000	0	6	0.0
+zygotene	all	pq	1	2000	0	6	0.0
+zygotene	all	pq	1	5000	1	6	0.166667
+zygotene	all	pq	1	10000	2	6	0.333333
+zygotene	all	qq	0	100	1296	29462	0.043989
+zygotene	all	qq	0	200	1932	29462	0.065576
+zygotene	all	qq	0	500	6476	29462	0.219809
+zygotene	all	qq	0	1000	8945	29462	0.303611
+zygotene	all	qq	0	2000	11178	29462	0.379404
+zygotene	all	qq	0	5000	17128	29462	0.581359
+zygotene	all	qq	0	10000	20798	29462	0.705926
+zygotene	certain	pp	0	100	0	10	0.0
+zygotene	certain	pp	0	200	0	10	0.0
+zygotene	certain	pp	0	500	0	10	0.0
+zygotene	certain	pp	0	1000	0	10	0.0
+zygotene	certain	pp	0	2000	0	10	0.0
+zygotene	certain	pp	0	5000	0	10	0.0
+zygotene	certain	pp	0	10000	1	10	0.1
+zygotene	certain	pp	1	100	0	226	0.0
+zygotene	certain	pp	1	200	0	226	0.0
+zygotene	certain	pp	1	500	0	226	0.0
+zygotene	certain	pp	1	1000	1	226	0.004425
+zygotene	certain	pp	1	2000	2	226	0.00885
+zygotene	certain	pp	1	5000	3	226	0.013274
+zygotene	certain	pp	1	10000	10	226	0.044248
+zygotene	certain	pq	0	100	0	7	0.0
+zygotene	certain	pq	0	200	1	7	0.142857
+zygotene	certain	pq	0	500	2	7	0.285714
+zygotene	certain	pq	0	1000	3	7	0.428571
+zygotene	certain	pq	0	2000	5	7	0.714286
+zygotene	certain	pq	0	5000	6	7	0.857143
+zygotene	certain	pq	0	10000	6	7	0.857143
+zygotene	certain	qq	0	100	0	2	0.0
+zygotene	certain	qq	0	200	0	2	0.0
+zygotene	certain	qq	0	500	0	2	0.0
+zygotene	certain	qq	0	1000	1	2	0.5
+zygotene	certain	qq	0	2000	2	2	1.0
+zygotene	certain	qq	0	5000	2	2	1.0
+zygotene	certain	qq	0	10000	2	2	1.0
+zygotene	certain, 9 extra edits	pq	0	100	0	1	0.0
+zygotene	certain, 9 extra edits	pq	0	200	0	1	0.0
+zygotene	certain, 9 extra edits	pq	0	500	1	1	1.0
+zygotene	certain, 9 extra edits	pq	0	1000	1	1	1.0
+zygotene	certain, 9 extra edits	pq	0	2000	1	1	1.0
+zygotene	certain, 9 extra edits	pq	0	5000	1	1	1.0
+zygotene	certain, 9 extra edits	pq	0	10000	1	1	1.0
+zygotene	certain, 9 extra edits	qq	0	100	1	2	0.5
+zygotene	certain, 9 extra edits	qq	0	200	1	2	0.5
+zygotene	certain, 9 extra edits	qq	0	500	2	2	1.0
+zygotene	certain, 9 extra edits	qq	0	1000	2	2	1.0
+zygotene	certain, 9 extra edits	qq	0	2000	2	2	1.0
+zygotene	certain, 9 extra edits	qq	0	5000	2	2	1.0
+zygotene	certain, 9 extra edits	qq	0	10000	2	2	1.0
+zygotene	one chromosome explains it	pp	0	100	973	182483	0.005332
+zygotene	one chromosome explains it	pp	0	200	1638	182483	0.008976
+zygotene	one chromosome explains it	pp	0	500	6909	182483	0.037861
+zygotene	one chromosome explains it	pp	0	1000	9980	182483	0.05469
+zygotene	one chromosome explains it	pp	0	2000	11940	182483	0.065431
+zygotene	one chromosome explains it	pp	0	5000	34114	182483	0.186943
+zygotene	one chromosome explains it	pp	0	10000	37320	182483	0.204512
+zygotene	one chromosome explains it	pp	1	100	3238	1651496	0.001961
+zygotene	one chromosome explains it	pp	1	200	6060	1651496	0.003669
+zygotene	one chromosome explains it	pp	1	500	17608	1651496	0.010662
+zygotene	one chromosome explains it	pp	1	1000	27099	1651496	0.016409
+zygotene	one chromosome explains it	pp	1	2000	37682	1651496	0.022817
+zygotene	one chromosome explains it	pp	1	5000	88606	1651496	0.053652
+zygotene	one chromosome explains it	pp	1	10000	153051	1651496	0.092674
+zygotene	one chromosome explains it	pq	0	100	2464	141674	0.017392
+zygotene	one chromosome explains it	pq	0	200	4157	141674	0.029342
+zygotene	one chromosome explains it	pq	0	500	14003	141674	0.09884
+zygotene	one chromosome explains it	pq	0	1000	20811	141674	0.146894
+zygotene	one chromosome explains it	pq	0	2000	26797	141674	0.189146
+zygotene	one chromosome explains it	pq	0	5000	51448	141674	0.363144
+zygotene	one chromosome explains it	pq	0	10000	71597	141674	0.505364
+zygotene	one chromosome explains it	pq	1	100	0	6	0.0
+zygotene	one chromosome explains it	pq	1	200	0	6	0.0
+zygotene	one chromosome explains it	pq	1	500	0	6	0.0
+zygotene	one chromosome explains it	pq	1	1000	0	6	0.0
+zygotene	one chromosome explains it	pq	1	2000	0	6	0.0
+zygotene	one chromosome explains it	pq	1	5000	1	6	0.166667
+zygotene	one chromosome explains it	pq	1	10000	2	6	0.333333
+zygotene	one chromosome explains it	qq	0	100	1295	29458	0.043961
+zygotene	one chromosome explains it	qq	0	200	1931	29458	0.065551
+zygotene	one chromosome explains it	qq	0	500	6474	29458	0.219771
+zygotene	one chromosome explains it	qq	0	1000	8942	29458	0.303551
+zygotene	one chromosome explains it	qq	0	2000	11174	29458	0.37932
+zygotene	one chromosome explains it	qq	0	5000	17124	29458	0.581302
+zygotene	one chromosome explains it	qq	0	10000	20794	29458	0.705886
+zygotene	own edits > 10	pp	0	100	0	1	0.0
+zygotene	own edits > 10	pp	0	200	0	1	0.0
+zygotene	own edits > 10	pp	0	500	0	1	0.0
+zygotene	own edits > 10	pp	0	1000	0	1	0.0
+zygotene	own edits > 10	pp	0	2000	0	1	0.0
+zygotene	own edits > 10	pp	0	5000	0	1	0.0
+zygotene	own edits > 10	pp	0	10000	0	1	0.0
+zygotene	own edits > 10	pp	1	100	0	22	0.0
+zygotene	own edits > 10	pp	1	200	0	22	0.0
+zygotene	own edits > 10	pp	1	500	0	22	0.0
+zygotene	own edits > 10	pp	1	1000	0	22	0.0
+zygotene	own edits > 10	pp	1	2000	0	22	0.0
+zygotene	own edits > 10	pp	1	5000	0	22	0.0
+zygotene	own edits > 10	pp	1	10000	0	22	0.0
+zygotene	own edits > 10	pq	0	100	0	3	0.0
+zygotene	own edits > 10	pq	0	200	0	3	0.0
+zygotene	own edits > 10	pq	0	500	0	3	0.0
+zygotene	own edits > 10	pq	0	1000	0	3	0.0
+zygotene	own edits > 10	pq	0	2000	1	3	0.333333
+zygotene	own edits > 10	pq	0	5000	1	3	0.333333
+zygotene	own edits > 10	pq	0	10000	1	3	0.333333

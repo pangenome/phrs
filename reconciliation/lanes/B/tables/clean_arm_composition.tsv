@@ -1,0 +1,5 @@
+genome	res	group	n_contacts	total_val	val_share	low_val_share	third_val_share	top_val_share
+CHM13	50000	excluded_involving	1896	3.39957e-07	0.427715	0.0492093	0	0.950791
+CHM13	50000	clean_clean	489	4.54864e-07	0.572285	0.261525	0.256959	0.481515
+HG002	50000	excluded_involving	8615	2.6392e-06	0.909287	0.0100198	0.000340954	0.989639
+HG002	50000	clean_clean	1435	2.63294e-07	0.0907128	0.241174	0.347323	0.411504

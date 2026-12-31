@@ -1,0 +1,27 @@
+/usr/lib/python3/dist-packages/pandas/core/arraylike.py:396: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+arm effects CHM13 pub50_all done
+/usr/lib/python3/dist-packages/pandas/core/arraylike.py:396: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+arm effects CHM13 ex_m3 done
+/usr/lib/python3/dist-packages/pandas/core/arraylike.py:396: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+arm effects CHM13 exclean_all done
+/usr/lib/python3/dist-packages/pandas/core/arraylike.py:396: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+arm effects CHM13 exclean_m3 done
+/usr/lib/python3/dist-packages/pandas/core/arraylike.py:396: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+arm effects CHM13 cnt_0-100kb_main_m3 done
+/usr/lib/python3/dist-packages/pandas/core/arraylike.py:396: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+arm effects HG002 pub50_all done
+/usr/lib/python3/dist-packages/pandas/core/arraylike.py:396: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+arm effects HG002 ex_m3 done
+/usr/lib/python3/dist-packages/pandas/core/arraylike.py:396: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+arm effects HG002 exclean_all done
+arm effects HG002 exclean_m3 done
+arm effects HG002 cnt_0-100kb_main_m3 done
+wrote arm effect / covariate / community tables

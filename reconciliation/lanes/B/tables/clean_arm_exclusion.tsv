@@ -1,0 +1,13 @@
+genome	res	analysis	statistic	value	n	null_nrep	null_mean	null_sd	null_q025	null_q975	frac_null_ge	frac_null_le	z	frac_null_le_all_arm_rho
+CHM13	50000	clean_vs_random_arm_subsets	rho	0.100546	32	5000	0.20023	0.0299387	0.141372	0.259094	0.9998	0.0002	-3.32961	0.5206
+CHM13	50000	clean_vs_all_arm_thinning_same_n_rho_allarms	rho	0.100546	489	5000	0.132952	0.0290727	0.0751365	0.189738	0.8608	0.1392	-1.11467	0.991
+CHM13	50000	clean_vs_all_arm_thinning_same_n_rho_cleanpairs	rho	0.100546	489	5000	0.0653968	0.0363475	-0.00570097	0.137301	0.1596	0.8404	0.967028	0.9998
+CHM13	50000	actual_exact_all_arms	rho	0.201601	2385	0	nan	nan	nan	nan	nan	nan	nan	nan
+CHM13	50000	actual_exact_clean_arms	rho	0.100546	489	0	nan	nan	nan	nan	nan	nan	nan	nan
+CHM13	50000	clean_mean_similarity_vs_random_arm_subsets	mean_sim	0.0909158	32	1000	0.072294	0.00562686	0.0618145	0.0841381	0.001	0.999	3.30943	nan
+HG002	50000	clean_vs_random_arm_subsets	rho	0.159855	33	5000	0.338714	0.0449473	0.254902	0.429521	1	0	-3.97932	0.5364
+HG002	50000	clean_vs_all_arm_thinning_same_n_rho_allarms	rho	0.159855	1435	5000	0.235333	0.0276188	0.181079	0.287797	0.9974	0.0026	-2.73286	1
+HG002	50000	clean_vs_all_arm_thinning_same_n_rho_cleanpairs	rho	0.159855	1435	5000	0.10353	0.0361692	0.0324539	0.175098	0.056	0.944	1.55726	1
+HG002	50000	actual_exact_all_arms	rho	0.341518	10050	0	nan	nan	nan	nan	nan	nan	nan	nan
+HG002	50000	actual_exact_clean_arms	rho	0.159855	1435	0	nan	nan	nan	nan	nan	nan	nan	nan
+HG002	50000	clean_mean_similarity_vs_random_arm_subsets	mean_sim	0.0929076	33	1000	0.0692357	0.00583442	0.058917	0.0810729	0	1	4.0573	nan

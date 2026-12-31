@@ -1,0 +1,10 @@
+pairs whose mates overlap: 16478 of 200940 (8.20%)
+copies of a molecule: 0 of 370 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 16478 of 200940 (8.20%)
+/usr/lib/python3/dist-packages/scipy/stats/_stats_py.py:5445: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  warnings.warn(stats.ConstantInputWarning(warn_msg))
+# CHM13 done
+pairs whose mates overlap: 98049 of 290792 (33.72%)
+copies of a molecule: 0 of 1312 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 98049 of 290792 (33.72%)
+# HG002 done
+wrote retention tables
+elapsed 2:01.44 maxRSS 647240 KB

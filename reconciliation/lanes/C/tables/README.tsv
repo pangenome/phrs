@@ -1,0 +1,37 @@
+table	description
+real_vs_realdef_matrices.tsv	step2 .real vs .real_def vs upstream flank/PHR matrices: Mantel rho, correlations, homolog element
+gate_mantel_recomputed.tsv	arm-level Mantel recomputed from stored pggb_final33 cascade_flank matrices (50/20/10 kb) + global_test fields
+published_bin_sim_mantel.tsv	arm-level Mantel on published bins for step2 real_def and contact-free seeds 301-303
+published_bins_decomposition.tsv	published-bin contact weight shares and Mantel rho by mate class (in / PHR-side / far overhang)
+real_exact_series_50k.tsv	real exact-100kb window 50kb Mantel filter series, armsets 0 (all) and 3 (clean), recomputed from primary tables
+real_exact_pairs_armpair.tsv	real exact-window arm-pair raw counts, margin>=3 raw counts and weighted matrix (armsets 0,3)
+sim_exact_aggregate.tsv	13 contact-free seeds x armset x MAPQ threshold: mean/sd rho, raw and weighted pair counts
+sim_exact_series/	tables per genome/seed: exact-window Mantel with MAPQ thresholds and truth false counts
+sim_armpairs/	per genome/seed arm-pair raw and weighted counts (all pairs and MAPQ>=2)
+armpair_real_vs_sim.tsv	arm-pair level real vs mean contact-free simulation counts/weights (all and clean arms)
+arm_totals_real_vs_sim.tsv	per-arm sums of real vs simulation counts/weights
+class_counts_real_vs_sim.tsv	raw/weighted arm-pair counts by low/third/top similarity class
+cleanarm_structure.tsv	clean-arm sim-positive vs sim-zero arm pairs: real weight share, rho, raw totals
+cleanarm_leverage.tsv	change in real clean-arm Mantel rho dropping top sim-weighted pairs
+cleanarm_sensitivity.tsv	partial-PHR-arm exclusion and leave-one-arm-out sensitivity
+artifact_residual_mantel.tsv	scaled artifact subtraction residual Mantel, arm-bootstrap CI
+residual_permutation.tsv	arm-permutation p for residual Mantel after artifact scaling
+thinning_recheck.tsv	independent 500-draw thinning recheck for real clean-arm exact pairs
+thin13_comparison.tsv	per-genome summary of stored thin13 per-seed sim rho vs real-thinned distribution
+mapq_response_real_vs_sim.tsv	real vs simulation MAPQ filter response (exact window, all/clean arms)
+flank_vs_phr_cis_depth.tsv	real vs simulated cis depth in flank and PHR windows per end (cooler)
+planted_denominators.tsv	planted simulation totals, contact-table counts, own-edit and extra-edit universes
+planted_recomputed.tsv	recomputed margin accuracy/loss table (C universe and extra_edits-based) for 4 planted sets
+planted_margin_distribution.tsv	distribution of min(other_a,other_b) for true/false planted contacts
+planted_vs_stored.tsv	recomputed planted table vs stored step4b_margin_other.tsv
+margin_transfer.tsv	planted true retention vs real flank retention at margins 1,2,3,9
+hic_read_calibration.tsv	Hi-C monomer properties real vs sim incl. GC and RepeatMasker/satellite overlap
+hic_contact_calibration.tsv	Hi-C contact check-table metrics real vs sim
+hic_extra_edits_distribution.tsv	Hi-C extra_edits distribution real vs sim
+contact_check_summary.tsv	contact-level check summary for Hi-C, Pore-C, CiFi real vs sim
+porec_cifi_monomer_calibration.tsv	Pore-C/CiFi monomer stats + motif counts from raw tables
+porec_psim121_122_combined.tsv	combined psim121+psim122 PHR monomer check (matches point3)
+phr_calibration_summary.tsv	PHR-window real observed vs contact-free expected totals (calib_real.pairs)
+headline_summary.tsv	compact real vs simulation headline numbers (pairs, rho, residual)
+simple_mixture_models.tsv	diagnostic Poisson mixture fits (exposure=combos; overdispersed, see report)
+inputs_manifest.tsv	md5 of primary input files used

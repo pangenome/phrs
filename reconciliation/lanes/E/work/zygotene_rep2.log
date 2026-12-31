@@ -1,0 +1,8 @@
+map zygotene_rep2: 1269380 contacts in wg table; domains 21 chroms; sat bins built 6.0s
+  zygotene_rep2: 200000 contacts 22.2s
+  zygotene_rep2: 400000 contacts 38.5s
+  zygotene_rep2: 600000 contacts 54.6s
+  zygotene_rep2: 800000 contacts 71.3s
+  zygotene_rep2: 1000000 contacts 88.2s
+  zygotene_rep2: 1200000 contacts 104.3s
+done zygotene_rep2: 1269380 contacts 109.9s -> work/zygotene_rep2.json

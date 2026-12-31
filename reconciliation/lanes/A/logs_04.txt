@@ -1,0 +1,7 @@
+genome arms recomputed: 224 published: 224 diffs: 0
+CHM13 excluded: chr13_p chr14_p chr15_p chr21_p chr22_p chrX_p | partial: [('chr5_q', 15)]
+HG002 excluded: chr13_p chr14_p chr15_p chr21_p chr22_p chrX_p chrY_p chrY_q | partial: [('chr5_q', 15)]
+HG00658 excluded: chr15_p chrX_p chrY_p chrY_q | partial: [('chr5_q', 15)]
+NA19036 excluded: chr13_p chr14_p chrX_p | partial: [('chr5_q', 15)]
+HG02148 excluded: chr14_p chr21_p chr22_p chrX_p | partial: [('chr5_q', 15)]
+HG02559 excluded: chr13_p chr14_p chr15_p chrX_p | partial: [('chr19_q', 1)]

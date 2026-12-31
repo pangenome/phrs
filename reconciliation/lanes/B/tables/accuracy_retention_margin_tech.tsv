@@ -1,0 +1,17 @@
+set	tech	genome	margin	contacts_with_other	true	false	kept_true	kept_false	accuracy	lost_true_share	source
+Hi-C CHM13	Hi-C	CHM13	1	13246	7671	5575	4902	37	0.992509	0.36097	recomputed from wgh
+Hi-C CHM13	Hi-C	CHM13	2	13246	7671	5575	2219	1	0.99955	0.710729	recomputed from wgh
+Hi-C CHM13	Hi-C	CHM13	3	13246	7671	5575	1260	0	1	0.835745	recomputed from wgh
+Hi-C CHM13	Hi-C	CHM13	9	13246	7671	5575	199	0	1	0.974058	recomputed from wgh
+Hi-C HG002	Hi-C	HG002	1	15832	8126	7706	4505	48	0.989458	0.445607	recomputed from wgh
+Hi-C HG002	Hi-C	HG002	2	15832	8126	7706	2023	0	1	0.751046	recomputed from wgh
+Hi-C HG002	Hi-C	HG002	3	15832	8126	7706	1158	0	1	0.857494	recomputed from wgh
+Hi-C HG002	Hi-C	HG002	9	15832	8126	7706	115	0	1	0.985848	recomputed from wgh
+Pore-C	Pore-C	HG002	1	24643	4270	4284	2316	17	0.9927	0.4576	data/audit_sources/flank_bridge/step4b_margin_other.tsv
+Pore-C	Pore-C	HG002	2	24643	4270	4284	1019	0	1	0.7614	data/audit_sources/flank_bridge/step4b_margin_other.tsv
+Pore-C	Pore-C	HG002	3	24643	4270	4284	575	0	1	0.8653	data/audit_sources/flank_bridge/step4b_margin_other.tsv
+Pore-C	Pore-C	HG002	9	24643	4270	4284	84	0	1	0.9803	data/audit_sources/flank_bridge/step4b_margin_other.tsv
+CiFi	CiFi	HG002	1	25000	13442	6067	9524	3	0.9997	0.2915	data/audit_sources/flank_bridge/step4b_margin_other.tsv
+CiFi	CiFi	HG002	2	25000	13442	6067	5972	0	1	0.5557	data/audit_sources/flank_bridge/step4b_margin_other.tsv
+CiFi	CiFi	HG002	3	25000	13442	6067	4239	0	1	0.6846	data/audit_sources/flank_bridge/step4b_margin_other.tsv
+CiFi	CiFi	HG002	9	25000	13442	6067	971	0	1	0.9278	data/audit_sources/flank_bridge/step4b_margin_other.tsv

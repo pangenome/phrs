@@ -1,0 +1,49 @@
+# Lane D commands (scripts are under reconciliation/lanes/D/scripts; all outputs under reconciliation/lanes/D/tables)
+# Python: system python3 (numpy/scipy/pandas); OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 for BLAS-heavy scripts.
+#
+# 1. Build all arm-level matrices from repo + moosefs inputs (published 50 kb bins, exact-window series ladder,
+#    places counts, and native haplotype matrices):
+python3 scripts/build_flank_matrices.py
+#
+# 2. Six-genome Poisson model: exact fb_pois reproduction + variants/LOO/diagnostics:
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/six_genome_poisson.py
+#
+# 3. Same-matrix statistics (Mantel/Spearman, partial Mantel, oe, B/W, Poisson models, bootstrap) over 44 configs:
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/analyze_flanks.py
+#
+# 4. Matched non-subtelomeric SD overlap and statistics (caliper 0.25/0.5; CHM13 final33, HG002; Hi-C and Pore-C):
+python3 scripts/matched_sd_laneD.py
+#
+# 5. Arm-effect diagnostics, covariate sequences, community models:
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/arm_effects_and_covariates.py
+#
+# 6. Leave-one-arm/chromosome/community out, leverage, six-genome bootstrap/arm-kind permutation:
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/leverage_and_resampling.py
+#
+# 7. Continuous vs categorical similarity, similarity bins, six-genome pooled Mantel/BW:
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/continuous_vs_categorical.py
+#
+# 8. Distance-class fixed-effect check on contact-level rows:
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/distance_class_check.py
+#
+# 9. Cross-fitted arm-propensity held-out test:
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 scripts/crossfit_propensity.py
+#
+# 10. Pair-exclusion sensitivity (chr12_q-chr4_p, chr13_q-chr1_q):
+OMP_NUM_THREADS=1 python3 scripts/pair_exclusion_check.py
+#
+# 11. Assemble compact summary tables:
+python3 scripts/finalize_summary_tables.py
+#
+# Re-runs after small fixes (same commands, chronologically):
+# - scripts/arm_effects_and_covariates.py (fixed six-genome community design unpack, covariate NaN drop, NaN-safe arm-effect correlations)
+# - scripts/leverage_and_resampling.py (fixed influence scale; ran twice)
+# - scripts/distance_class_check.py (fixed unordered distance-class indexing; ran three times)
+# - scripts/matched_sd_laneD.py (clarified overlap table columns; ran twice)
+# - scripts/finalize_summary_tables.py (added kind-perm/BW/community summaries; ran twice)
+#
+# Interactive validation checks (not saved as scripts):
+# - python3 inline: reproduced published flank Mantel 0.533/0.524 and clean-arm 0.484/0.412;
+#   checked exact-window series rho/BW against tables/series2_*_a3.tsv (all matched to 1e-6 for checked rows);
+#   checked six-genome fb_joint reproduction against tables/item3_combined.tsv (1.1201/1.8458 0-100 kb;
+#   1.1464/1.9717 100-600 kb); checked matched-SD full-set rho against data/audit_sources/contact/matched_sd/*/summary.tsv.

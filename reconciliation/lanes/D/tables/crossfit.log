@@ -1,0 +1,21 @@
+                  dataset   quantity   n    median       lo         hi  share_gt_1
+CHM13:cnt_0-100kb_main_m3   top_coef 100  1.107402 0.549823   2.328584        0.62
+CHM13:cnt_0-100kb_main_m3 third_coef 100  0.965361 0.560786   1.618615        0.43
+        CHM13:exclean_all   top_coef 100  2.092890 0.564377   3.750971        0.83
+        CHM13:exclean_all third_coef 100  0.973677 0.466068   1.723719        0.48
+         CHM13:exclean_m3   top_coef 100  0.950414 0.498918   1.859549        0.48
+         CHM13:exclean_m3 third_coef 100  0.952323 0.575251   1.713357        0.43
+          CHM13:pub50_all   top_coef 100 15.385395 4.489224  50.858709        1.00
+          CHM13:pub50_all third_coef 100  1.780254 0.355288   7.690346        0.80
+HG002:cnt_0-100kb_main_m3   top_coef 100  1.061649 0.674030   1.661397        0.59
+HG002:cnt_0-100kb_main_m3 third_coef 100  1.046970 0.702210   1.503452        0.62
+        HG002:exclean_all   top_coef 100  1.201305 0.787250   1.656845        0.77
+        HG002:exclean_all third_coef 100  1.020292 0.691016   1.408312        0.57
+         HG002:exclean_m3   top_coef 100  1.081910 0.673763   1.732464        0.64
+         HG002:exclean_m3 third_coef 100  1.067482 0.699261   1.511620        0.60
+          HG002:pub50_all   top_coef 100 29.112717 2.736476 118.851760        1.00
+          HG002:pub50_all third_coef 100  2.348840 0.667281  11.162051        0.95
+       six_genome:0-100kb   top_coef 100  1.045720 0.908519   1.245619        0.72
+       six_genome:0-100kb third_coef 100  1.060170 0.938477   1.215785        0.80
+     six_genome:100-600kb   top_coef 100  1.089714 0.957507   1.242097        0.87
+     six_genome:100-600kb third_coef 100  1.100063 0.970782   1.219168        0.92

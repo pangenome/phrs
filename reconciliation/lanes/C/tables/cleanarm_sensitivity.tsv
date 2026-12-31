@@ -1,0 +1,7 @@
+genome	analysis	n_arms	real_rho	sim_rho	partial_pct	partial_arms	partial_cov_pct
+CHM13	clean_arms_all	32	0.100546	0.113375	31	chr5_q	chr5_q:15
+CHM13	clean_arms_no_partial_PHR	31	0.100009	0.106617	0		
+CHM13	clean_arms_leave_one_arm_out	32	0.100392	0.113412	32	min=chr19_p:0.0731;max=chr9_q:0.1340	
+HG002	clean_arms_all	33	0.159855	0.119407	32	chr5_q	chr5_q:15
+HG002	clean_arms_no_partial_PHR	32	0.188608	0.114919	0		
+HG002	clean_arms_leave_one_arm_out	33	0.159645	0.119327	33	min=chr7_q:0.1321;max=chr6_q:0.1964	

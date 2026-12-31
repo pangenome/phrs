@@ -1,0 +1,4 @@
+0-100kb False {'window': '0-100kb', 'with_distance_classes': 0, 'n_rows': 45150, 'n_contacts': 10057.0, 'top_coef': 1.1101188964481299, 'third_coef': 1.099422979274965, 'converged': 1}
+0-100kb True {'window': '0-100kb', 'with_distance_classes': 1, 'n_rows': 45150, 'n_contacts': 10057.0, 'top_coef': 1.1101187090388087, 'third_coef': 1.0994228169057603, 'converged': 1, 'distance_class_min_coef': 0.549192584472086, 'distance_class_max_coef': 1.6690436346656892}
+100-600kb False {'window': '100-600kb', 'with_distance_classes': 0, 'n_rows': 45150, 'n_contacts': 127305.0, 'top_coef': 1.138026747257462, 'third_coef': 1.118396386286514, 'converged': 1}
+100-600kb True {'window': '100-600kb', 'with_distance_classes': 1, 'n_rows': 45150, 'n_contacts': 127305.0, 'top_coef': 1.138026500989212, 'third_coef': 1.1183961750940665, 'converged': 1, 'distance_class_min_coef': 0.5835984192923273, 'distance_class_max_coef': 1.8132026689711744}

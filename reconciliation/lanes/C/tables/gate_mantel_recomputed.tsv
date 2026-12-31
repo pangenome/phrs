@@ -1,0 +1,7 @@
+genome	res	matrix	mantel_rho	n_arms	n_pairs	global_test_mantel	global_test_within	global_test_between
+HG002	50000	/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_HG002_hic_50000/hg002_contact_matrix.tsv	0.524258	41	803	0.5224515799712673	0.1076341441460664	0.0002308129848284941
+HG002	20000	/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_HG002_hic_20000/hg002_contact_matrix.tsv	0.447038	41	803	0.44585042764546823	0.11093228845988219	0.0001442525200069322
+HG002	10000	/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_HG002_hic_10000/hg002_contact_matrix.tsv	0.382884	41	803	0.3806661909697654	0.1102494971746664	0.00011905842260989032
+CHM13	50000	/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_CHM13_hic_50000/chm13_contact_matrix.tsv	0.532968	38	688	0.5251941560072186	0.08758055655962374	0.004961616829980473
+CHM13	20000	/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_CHM13_hic_20000/chm13_contact_matrix.tsv	0.443365	38	688	0.4386682100447394	0.061442527117909734	0.003415700361901003
+CHM13	10000	/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_CHM13_hic_10000/chm13_contact_matrix.tsv	0.318689	38	688	0.3168393792969845	0.045360196324283196	0.0032006588429322165

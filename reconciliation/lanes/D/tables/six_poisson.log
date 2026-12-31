@@ -1,0 +1,20 @@
+variant 0-100kb main 1 fb_joint 1.1284 full_joint 1.1104
+variant 0-100kb main 2 fb_joint 1.1253 full_joint 1.1112
+variant 0-100kb main 3 fb_joint 1.1201 full_joint 1.1101
+variant 0-100kb main 9 fb_joint 1.0604 full_joint 1.0621
+variant 0-100kb noXY 1 fb_joint 1.1217 full_joint 1.1052
+variant 0-100kb noXY 2 fb_joint 1.118 full_joint 1.105
+variant 0-100kb noXY 3 fb_joint 1.1131 full_joint 1.1039
+variant 0-100kb noXY 9 fb_joint 1.0544 full_joint 1.0573
+variant 100-600kb main 1 fb_joint 1.1492 full_joint 1.1406
+variant 100-600kb main 2 fb_joint 1.1491 full_joint 1.1402
+variant 100-600kb main 3 fb_joint 1.1464 full_joint 1.138
+variant 100-600kb main 9 fb_joint 1.1359 full_joint 1.1285
+variant 100-600kb noXY 1 fb_joint 1.1545 full_joint 1.1469
+variant 100-600kb noXY 2 fb_joint 1.1546 full_joint 1.1468
+variant 100-600kb noXY 3 fb_joint 1.1511 full_joint 1.1437
+variant 100-600kb noXY 9 fb_joint 1.14 full_joint 1.1332
+diag 0-100kb {'corr_joint_dissimilar_full': 0.6819, 'corr_joint_dissimilar_fb': 0.6496, 'corr_joint_full_nocov': 0.9443, 'sd_joint_full': 0.5149, 'sd_joint_fb': 0.5058, 'sd_dissimilar_full': 0.562, 'sd_joint_nocov': 0.5375, 'spearman_joint_n_top': 0.1258, 'spearman_joint_sum_sim': 0.1644, 'spearman_joint_n_top_fb': 0.1627, 'spearman_dissimilar_n_top': -0.2832, 'pearson_joint_n_top': 0.093, 'pearson_joint_sum_sim': 0.1468}
+diag 100-600kb {'corr_joint_dissimilar_full': 0.7556, 'corr_joint_dissimilar_fb': 0.7495, 'corr_joint_full_nocov': 0.9495, 'sd_joint_full': 0.4899, 'sd_joint_fb': 0.4814, 'sd_dissimilar_full': 0.3676, 'sd_joint_nocov': 0.5272, 'spearman_joint_n_top': 0.1733, 'spearman_joint_sum_sim': 0.2016, 'spearman_joint_n_top_fb': 0.1758, 'spearman_dissimilar_n_top': -0.2555, 'pearson_joint_n_top': 0.169, 'pearson_joint_sum_sim': 0.1707}
+loo 0-100kb done
+loo 100-600kb done

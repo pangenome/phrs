@@ -1,0 +1,9 @@
+fefb2136a4a33fa940e65836a9d4514a  /home/erikg/phrs/data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv
+0b95742bb81ebc3e1442a1edb8cfa026  /home/erikg/phrs/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv
+9080201ae4a3e9e6553c322dd93f0a8f  /home/erikg/phrs/data/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv
+e20a3d1d377c1bcd1af6d0ed2c94f24b  /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_CHM13_hic_50000/chm13_contact_matrix.tsv
+f4d9c14f062d780eb6f1d2a73f3e3d25  /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_CHM13_hic_50000/chm13_global_test.tsv
+635aeb9f8a78cb38533323b37ba80b01  /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_HG002_hic_50000/hg002_contact_matrix.tsv
+4c76d96ee1de709d4f61f347dfbd14a7  /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_HG002_hic_50000/hg002_global_test.tsv
+3ae11d879d54ccd163c1e1e947704508  scripts/contact_copies.py
+3ae11d879d54ccd163c1e1e947704508  /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/contact_copies.py

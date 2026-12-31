@@ -1,0 +1,10 @@
+sat0.25 origphr tables 4 rows 1052 bad_hic 0 bad_sat 0
+sat0.50 origphr tables 4 rows 2848 bad_hic 0 bad_sat 0
+sat0.90 origphr tables 4 rows 4540 bad_hic 1980 bad_sat 0
+sat0.25 maskedphr_v3 tables 4 rows 244 bad_hic 0 bad_sat 0
+sat0.50 maskedphr_v3 tables 4 rows 244 bad_hic 0 bad_sat 0
+sat0.90 maskedphr_v3 tables 4 rows 244 bad_hic 0 bad_sat 0
+sat0.50 origphr 50kb leptotene tables 1 rows 130 bad_hic 43 bad_sat 0
+sat0.50 origphr 50kb zygotene tables 1 rows 130 bad_hic 15 bad_sat 0
+sat0.50 origphr 50kb pachytene tables 1 rows 130 bad_hic 43 bad_sat 0
+sat0.50 origphr 50kb diplotene tables 1 rows 130 bad_hic 56 bad_sat 0

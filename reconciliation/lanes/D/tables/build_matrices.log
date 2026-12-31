@@ -1,0 +1,9 @@
+building CHM13
+pairs whose mates overlap: 16478 of 200940 (8.20%)
+copies of a molecule: 0 of 370 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 16478 of 200940 (8.20%)
+  CHM13: 45 arm matrices, 1 haplotype matrices; P pairs 12562
+building HG002
+pairs whose mates overlap: 98049 of 290792 (33.72%)
+copies of a molecule: 0 of 1312 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 98049 of 290792 (33.72%)
+  HG002: 45 arm matrices, 1 haplotype matrices; P pairs 29289
+wrote /home/erikg/phrs/reconciliation/lanes/D/tables/matrices/manifest.tsv 92 matrices

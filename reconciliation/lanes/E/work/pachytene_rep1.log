@@ -1,0 +1,5 @@
+map pachytene_rep1: 601753 contacts in wg table; domains 21 chroms; sat bins built 3.0s
+  pachytene_rep1: 200000 contacts 18.8s
+  pachytene_rep1: 400000 contacts 34.8s
+  pachytene_rep1: 600000 contacts 50.8s
+done pachytene_rep1: 601753 contacts 50.9s -> work/pachytene_rep1.json

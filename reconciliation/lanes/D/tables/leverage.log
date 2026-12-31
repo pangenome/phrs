@@ -1,0 +1,25 @@
+loo/leverage CHM13 pub50_all done
+loo/leverage CHM13 pub50_clean done
+loo/leverage CHM13 ex_all done
+loo/leverage CHM13 ex_m3 done
+loo/leverage CHM13 exclean_all done
+loo/leverage CHM13 exclean_mapq2 done
+loo/leverage CHM13 exclean_m3 done
+loo/leverage CHM13 exclean_m9 done
+loo/leverage CHM13 exclean_mapq2_m3 done
+loo/leverage HG002 pub50_all done
+loo/leverage HG002 pub50_clean done
+loo/leverage HG002 ex_all done
+loo/leverage HG002 ex_m3 done
+loo/leverage HG002 exclean_all done
+loo/leverage HG002 exclean_mapq2 done
+loo/leverage HG002 exclean_m3 done
+loo/leverage HG002 exclean_m9 done
+loo/leverage HG002 exclean_mapq2_m3 done
+six chrom loo 0-100kb done
+six chrom loo 100-600kb done
+six bootstrap 0-100kb done
+six bootstrap 100-600kb done
+six kind perm 0-100kb done obs 1.1101166554360655
+six kind perm 100-600kb done obs 1.1380366822170798
+wrote leverage/resampling tables

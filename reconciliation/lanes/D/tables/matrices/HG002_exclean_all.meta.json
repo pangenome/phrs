@@ -1,0 +1,20 @@
+{
+ "config": "exclean_all",
+ "file": "/home/erikg/phrs/reconciliation/lanes/D/tables/matrices/HG002_exclean_all.tsv",
+ "genome": "HG002",
+ "n_arms": 33,
+ "n_clean_excluded": [
+  "chr13_p",
+  "chr14_p",
+  "chr15_p",
+  "chr21_p",
+  "chr22_p",
+  "chrX_p",
+  "chrY_p",
+  "chrY_q"
+ ],
+ "n_pairs": 528,
+ "pairs_in_window": 10064,
+ "pairs_universe": 29289,
+ "pairs_weighted": 10050
+}

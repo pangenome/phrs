@@ -1,0 +1,49 @@
+source	set	universe	margin	kept_fraction	kept_unweighted_fraction	rho
+real_flank_exact	CHM13 armset0	weighted exact pairs	1	0.131237	0.139073	0.202175
+real_flank_exact	CHM13 armset0	weighted exact pairs	2	0.10021	0.10803	0.189203
+real_flank_exact	CHM13 armset0	weighted exact pairs	3	0.0968553	0.104719	0.206897
+real_flank_exact	CHM13 armset0	weighted exact pairs	9	0.0792453	0.0869205	0.206921
+real_flank_exact	CHM13 armset3	weighted exact pairs	1	0.490798	0.50969	0.103403
+real_flank_exact	CHM13 armset3	weighted exact pairs	2	0.468303	0.486434	0.099153
+real_flank_exact	CHM13 armset3	weighted exact pairs	3	0.460123	0.478682	0.110136
+real_flank_exact	CHM13 armset3	weighted exact pairs	9	0.378323	0.399225	0.112802
+real_flank_exact	HG002 armset0	weighted exact pairs	1	0.0976119	0.0980723	0.391522
+real_flank_exact	HG002 armset0	weighted exact pairs	2	0.0911443	0.0915143	0.394868
+real_flank_exact	HG002 armset0	weighted exact pairs	3	0.0877612	0.0881359	0.393267
+real_flank_exact	HG002 armset0	weighted exact pairs	9	0.0746269	0.0749205	0.356299
+real_flank_exact	HG002 armset3	weighted exact pairs	1	0.655052	0.65534	0.135533
+real_flank_exact	HG002 armset3	weighted exact pairs	2	0.629268	0.629681	0.142044
+real_flank_exact	HG002 armset3	weighted exact pairs	3	0.61115	0.61165	0.143344
+real_flank_exact	HG002 armset3	weighted exact pairs	9	0.521951	0.522191	0.114806
+planted_true_C_universe	Hi-C HG002	cut with other_a/b present	1	0.554393		0.989458
+planted_true_all_ed10_bound	Hi-C HG002	own edits<=10, assumes unsearched true lost	1	0.41833		0.989458
+planted_true_C_universe	Hi-C HG002	cut with other_a/b present	2	0.248954		1
+planted_true_all_ed10_bound	Hi-C HG002	own edits<=10, assumes unsearched true lost	2	0.187854		1
+planted_true_C_universe	Hi-C HG002	cut with other_a/b present	3	0.142506		1
+planted_true_all_ed10_bound	Hi-C HG002	own edits<=10, assumes unsearched true lost	3	0.107531		1
+planted_true_C_universe	Hi-C HG002	cut with other_a/b present	9	0.0141521		1
+planted_true_all_ed10_bound	Hi-C HG002	own edits<=10, assumes unsearched true lost	9	0.0106788		1
+planted_true_C_universe	Hi-C CHM13	cut with other_a/b present	1	0.63903		0.992509
+planted_true_all_ed10_bound	Hi-C CHM13	own edits<=10, assumes unsearched true lost	1	0.48367		0.992509
+planted_true_C_universe	Hi-C CHM13	cut with other_a/b present	2	0.289271		0.99955
+planted_true_all_ed10_bound	Hi-C CHM13	own edits<=10, assumes unsearched true lost	2	0.218944		0.99955
+planted_true_C_universe	Hi-C CHM13	cut with other_a/b present	3	0.164255		1
+planted_true_all_ed10_bound	Hi-C CHM13	own edits<=10, assumes unsearched true lost	3	0.124322		1
+planted_true_C_universe	Hi-C CHM13	cut with other_a/b present	9	0.0259419		1
+planted_true_all_ed10_bound	Hi-C CHM13	own edits<=10, assumes unsearched true lost	9	0.0196349		1
+planted_true_C_universe	Pore-C	cut with other_a/b present	1	0.542389		0.992713
+planted_true_all_ed10_bound	Pore-C	own edits<=10, assumes unsearched true lost	1	0.392276		0.992713
+planted_true_C_universe	Pore-C	cut with other_a/b present	2	0.238642		1
+planted_true_all_ed10_bound	Pore-C	own edits<=10, assumes unsearched true lost	2	0.172595		1
+planted_true_C_universe	Pore-C	cut with other_a/b present	3	0.13466		1
+planted_true_all_ed10_bound	Pore-C	own edits<=10, assumes unsearched true lost	3	0.0973916		1
+planted_true_C_universe	Pore-C	cut with other_a/b present	9	0.0196721		1
+planted_true_all_ed10_bound	Pore-C	own edits<=10, assumes unsearched true lost	9	0.0142276		1
+planted_true_C_universe	CiFi	cut with other_a/b present	1	0.708526		0.999685
+planted_true_all_ed10_bound	CiFi	own edits<=10, assumes unsearched true lost	1	0.622687		0.999685
+planted_true_C_universe	CiFi	cut with other_a/b present	2	0.444279		1
+planted_true_all_ed10_bound	CiFi	own edits<=10, assumes unsearched true lost	2	0.390454		1
+planted_true_C_universe	CiFi	cut with other_a/b present	3	0.315355		1
+planted_true_all_ed10_bound	CiFi	own edits<=10, assumes unsearched true lost	3	0.277149		1
+planted_true_C_universe	CiFi	cut with other_a/b present	9	0.0722363		1
+planted_true_all_ed10_bound	CiFi	own edits<=10, assumes unsearched true lost	9	0.0634848		1

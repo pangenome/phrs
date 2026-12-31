@@ -1,0 +1,5 @@
+window	model	top_coef	n_rows
+0-100kb	arm+community_full	1.1101042618092796	3010
+0-100kb	community_only_full	1.0953427273402623	3010
+100-600kb	arm+community_full	1.1380197180710803	3010
+100-600kb	community_only_full	1.2919422787774744	3010

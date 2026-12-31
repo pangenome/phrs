@@ -1,0 +1,23 @@
+pairs whose mates overlap: 16478 of 200940 (8.20%)
+copies of a molecule: 0 of 370 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 16478 of 200940 (8.20%)
+CHM13 pub_bins_all set 0 rho 0.532968 n 688 loo 0.5124 0.556 top chr12_q:0.5560:-0.0231;chr4_p:0.5556:-0.0226;chr16_q:0.5124:+0.0206;chr22_q:0.5520:-0.0190;chr11_p:0.5142:+0.0187;chr20_q:0.5150:+0.0180
+CHM13 ex_all set 0 rho 0.201601 n 688 loo 0.1753 0.229 top chr9_q:0.2290:-0.0274;chr19_p:0.1753:+0.0263;chr22_q:0.2217:-0.0201;chr16_q:0.1835:+0.0181;chr6_q:0.2184:-0.0168;chr15_p:0.1851:+0.0165
+CHM13 ex_margin3 set 0 rho 0.206897 n 688 loo 0.176 0.2319 top chr19_p:0.1760:+0.0309;chr16_q:0.1812:+0.0257;chr9_q:0.2319:-0.0250;chr4_q:0.2249:-0.0180;chr21_q:0.1903:+0.0166;chr12_p:0.2221:-0.0152
+CHM13 pub_bins_all set 3 rho 0.483845 n 486 loo 0.4596 0.5146 top chr22_q:0.5146:-0.0308;chr20_p:0.5115:-0.0277;chr9_q:0.5096:-0.0258;chr6_q:0.4596:+0.0242;chr20_q:0.4630:+0.0209;chrX_q:0.4642:+0.0196
+CHM13 ex_all set 3 rho 0.100546 n 486 loo 0.0731 0.134 top chr9_q:0.1340:-0.0335;chr19_p:0.0731:+0.0274;chr22_q:0.1266:-0.0261;chrX_q:0.0796:+0.0209;chr6_q:0.1210:-0.0204;chr16_q:0.0850:+0.0155
+CHM13 ex_margin3 set 3 rho 0.110136 n 486 loo 0.0775 0.1386 top chr19_p:0.0775:+0.0326;chr9_q:0.1386:-0.0285;chr16_q:0.0861:+0.0240;chrX_q:0.0884:+0.0217;chr6_q:0.1291:-0.0189;chr12_p:0.1285:-0.0184
+CHM13 ex_all set 4 rho 0.079613 n 455 loo 0.0505 0.1144 top chr9_q:0.1144:-0.0348;chr19_p:0.0505:+0.0292;chr22_q:0.1080:-0.0283;chr6_q:0.1012:-0.0216;chr16_q:0.0630:+0.0166;chr10_p:0.0654:+0.0142
+CHM13 ex_margin3 set 4 rho 0.08839 n 455 loo 0.0538 0.1181 top chr19_p:0.0538:+0.0346;chr9_q:0.1181:-0.0297;chr16_q:0.0662:+0.0222;chr6_q:0.1084:-0.0200;chr10_q:0.1083:-0.0199;chr12_p:0.1074:-0.0190
+pairs whose mates overlap: 98049 of 290792 (33.72%)
+copies of a molecule: 0 of 1312 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 98049 of 290792 (33.72%)
+HG002 pub_bins_all set 0 rho 0.524258 n 803 loo 0.5053 0.5559 top chr10_p:0.5559:-0.0316;chr4_p:0.5513:-0.0270;chr12_q:0.5499:-0.0257;chr16_p:0.5053:+0.0190;chr8_p:0.5431:-0.0189;chrY_q:0.5431:-0.0188
+HG002 ex_all set 0 rho 0.341518 n 803 loo 0.3185 0.3807 top chr10_p:0.3807:-0.0392;chr8_p:0.3686:-0.0270;chr4_p:0.3680:-0.0265;chrY_q:0.3663:-0.0248;chr2_q:0.3185:+0.0230;chr15_q:0.3630:-0.0215
+HG002 ex_margin3 set 0 rho 0.393267 n 803 loo 0.3653 0.4322 top chr10_p:0.4322:-0.0390;chrX_p:0.3653:+0.0279;chrY_p:0.3665:+0.0268;chr12_q:0.4187:-0.0255;chr4_p:0.4163:-0.0230;chr21_q:0.3753:+0.0179
+HG002 pub_bins_all set 3 rho 0.411923 n 517 loo 0.3907 0.4463 top chr8_p:0.4463:-0.0343;chr17_p:0.4333:-0.0214;chr20_q:0.3907:+0.0212;chr5_q:0.3913:+0.0206;chr11_p:0.3944:+0.0175;chr1_p:0.3955:+0.0164
+HG002 ex_all set 3 rho 0.159855 n 517 loo 0.1321 0.1964 top chr6_q:0.1964:-0.0366;chr8_p:0.1962:-0.0363;chr15_q:0.1901:-0.0303;chr5_q:0.1886:-0.0288;chr7_q:0.1321:+0.0277;chr21_q:0.1366:+0.0233
+HG002 ex_margin3 set 3 rho 0.143344 n 517 loo 0.1134 0.1758 top chr6_q:0.1758:-0.0324;chr7_q:0.1134:+0.0300;chr8_p:0.1712:-0.0279;chr16_q:0.1211:+0.0222;chr17_p:0.1638:-0.0205;chr15_q:0.1631:-0.0198
+HG002 ex_all set 4 rho 0.137611 n 485 loo 0.1 0.1783 top chr6_q:0.1783:-0.0407;chr8_p:0.1771:-0.0395;chr7_q:0.1000:+0.0377;chr5_q:0.1710:-0.0334;chr15_q:0.1653:-0.0277;chr21_q:0.1181:+0.0195
+HG002 ex_margin3 set 4 rho 0.132146 n 485 loo 0.099 0.1686 top chr6_q:0.1686:-0.0364;chr7_q:0.0990:+0.0332;chr8_p:0.1631:-0.0310;chr4_q:0.1042:+0.0280;chr5_q:0.1546:-0.0225;chr16_q:0.1111:+0.0211
+HG002 single-copy arms ['chr20_q', 'chrX_p', 'chrX_q', 'chrY_p', 'chrY_q'] exact-window rho without them 0.332665 vs all 0.341518 pairs 616 / 803
+HG002 maternal vs paternal arm-matrix cell Spearman 0.535 n cells 630 shared arms 36
+CHM13 vs HG002 contact cell Spearman 0.5751 n cells 688

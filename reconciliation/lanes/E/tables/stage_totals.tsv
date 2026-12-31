@@ -1,0 +1,5 @@
+stage	contacts	both_on_satellite	pc_both_sat	same_strand_of_satellite	pc_same_strand_of_both_sat	pc_opposite_strand_of_both_sat	same_direction_telomere	pc_same_direction_telomere	same_direction_both_sat	same_direction_not_both_sat	within_1_kb	within_1_kb_not_both_sat	same_dir_within_1_kb_not_both_sat	pc_same_dir_among_near_not_both	within_500	within_2_kb
+leptotene	1166584	871837	74.73	242	0.0278	99.9722	233907	20.05	229333	4574	53471	40908	996	2.43	49040	68474
+zygotene	2005391	1651750	82.37	1320	0.0799	99.9201	499972	24.93	490926	9046	66856	39748	1492	3.75	45092	87633
+pachytene	1558360	1300618	83.46	2768	0.2128	99.7872	433715	27.83	423444	10271	58646	40498	2615	6.46	47675	75004
+diplotene	1542576	1221752	79.2	1098	0.0899	99.9101	346741	22.48	337051	9690	74619	52007	4064	7.81	62463	91893

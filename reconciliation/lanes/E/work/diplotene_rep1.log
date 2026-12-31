@@ -1,0 +1,5 @@
+map diplotene_rep1: 656502 contacts in wg table; domains 21 chroms; sat bins built 3.2s
+  diplotene_rep1: 200000 contacts 19.6s
+  diplotene_rep1: 400000 contacts 36.2s
+  diplotene_rep1: 600000 contacts 52.9s
+done diplotene_rep1: 656502 contacts 57.6s -> work/diplotene_rep1.json

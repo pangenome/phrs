@@ -1,0 +1,3 @@
+genome	end_pairs	observed_total	sim_artefact_total	expected_lo_total	expected_hi_total	sim_over_observed	expected_hi_over_observed	pairs_with_sim_artefact	pairs_expected_hi_ge_observed
+HG002	2830	339897	324788	354559	390414	0.955548	1.14862	1188	902
+CHM13	688	209925	124980	196028	287166	0.595355	1.36795	323	219

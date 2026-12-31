@@ -1,0 +1,75 @@
+subset	source	statistic	value	note
+all	real 8 maps	contacts	6272911	
+all	real 8 maps	both_on_satellite_pct	80.44	
+all	real 8 maps	opposite_satellite_unit_pct_of_both_sat	99.8924	
+all	real 8 maps	same_direction_telomere_pct_of_not_both_sat	2.74	
+all	real 8 maps	within_1kb_not_both_sat	173161	
+all	real 8 maps	same_direction_pct_among_within_1kb_not_both_sat	5.29	
+one chromosome explains it	real 8 maps	contacts	6269950	
+one chromosome explains it	real 8 maps	both_on_satellite_pct	80.435	
+one chromosome explains it	real 8 maps	opposite_satellite_unit_pct_of_both_sat	99.8926	
+one chromosome explains it	real 8 maps	same_direction_telomere_pct_of_not_both_sat	2.73	
+one chromosome explains it	real 8 maps	within_1kb_not_both_sat	173084	
+one chromosome explains it	real 8 maps	same_direction_pct_among_within_1kb_not_both_sat	5.27	
+certain	real 8 maps	contacts	2712	
+certain	real 8 maps	both_on_satellite_pct	93.437	
+certain	real 8 maps	opposite_satellite_unit_pct_of_both_sat	99.6054	
+certain	real 8 maps	same_direction_telomere_pct_of_not_both_sat	43.82	
+certain	real 8 maps	within_1kb_not_both_sat	67	
+certain	real 8 maps	same_direction_pct_among_within_1kb_not_both_sat	52.24	
+certain, 9 extra edits	real 8 maps	contacts	54	
+certain, 9 extra edits	real 8 maps	both_on_satellite_pct	25.926	
+certain, 9 extra edits	real 8 maps	opposite_satellite_unit_pct_of_both_sat	100.0	
+certain, 9 extra edits	real 8 maps	same_direction_telomere_pct_of_not_both_sat	62.5	
+certain, 9 extra edits	real 8 maps	within_1kb_not_both_sat	27	
+certain, 9 extra edits	real 8 maps	same_direction_pct_among_within_1kb_not_both_sat	66.67	
+all	mousetrue72 simulated true contacts	contacts	6416	
+all	mousetrue72 simulated true contacts	both_on_satellite_pct	25.312	
+all	mousetrue72 simulated true contacts	same_strand_pct_of_both_sat	48.8916	
+all	mousetrue72 simulated true contacts	same_direction_pct_all	50.51	
+all	mousetrue72 simulated true contacts	within_1kb_not_both_sat	430	
+all	mousetrue72 simulated true contacts	same_direction_pct_among_within_1kb_not_both_sat	48.8	
+certain	mousetrue72 simulated true contacts	contacts	1201	
+certain	mousetrue72 simulated true contacts	both_on_satellite_pct	2.998	
+certain	mousetrue72 simulated true contacts	same_strand_pct_of_both_sat	50.0	
+certain	mousetrue72 simulated true contacts	same_direction_pct_all	52.87	
+certain	mousetrue72 simulated true contacts	within_1kb_not_both_sat	275	
+certain	mousetrue72 simulated true contacts	same_direction_pct_among_within_1kb_not_both_sat	50.9	
+certain, 9 extra edits	mousetrue72 simulated true contacts	contacts	600	
+certain, 9 extra edits	mousetrue72 simulated true contacts	both_on_satellite_pct	0.0	
+certain, 9 extra edits	mousetrue72 simulated true contacts	same_strand_pct_of_both_sat		
+certain, 9 extra edits	mousetrue72 simulated true contacts	same_direction_pct_all	54.83	
+certain, 9 extra edits	mousetrue72 simulated true contacts	within_1kb_not_both_sat	160	
+certain, 9 extra edits	mousetrue72 simulated true contacts	same_direction_pct_among_within_1kb_not_both_sat	48.8	
+certain contacts	copies_overlap (8 maps)	certain	2712	
+certain contacts	copies_overlap (8 maps)	strict	54	
+certain contacts	copies_overlap (8 maps)	overlap	1705	
+certain contacts	copies_overlap (8 maps)	overlap_strict	7	
+certain contacts	copies_overlap (8 maps)	near1k_notboth	67	
+certain contacts	copies_overlap (8 maps)	near1k_same_dir	35	
+certain contacts	copies_overlap (8 maps)	overlap_near1k	2	
+certain contacts	copies_overlap (8 maps)	overlap_same_dir	1	
+certain contacts	copies_overlap (8 maps)	copies	371	
+certain contacts	copies_overlap (8 maps)	copies_strict	5	
+certain contacts	copies_overlap (8 maps)	copies_near1k	3	
+certain contacts	copies_overlap (8 maps)	copies_same_dir	2	
+certain contacts	copies_overlap (8 maps)	dupcoord	0	
+certain contacts	copies_overlap (8 maps)	dupcoord_near1k	0	
+mousetrue72	copies_overlap	certain_overlap	9	from mouse_copies_overlap.run_map('mousetrue72')
+mousetrue72	copies_overlap	certain_copies	0	
+cut-site facts	mouse_null.ext.fa.gz	unit_length_bp	120	
+cut-site facts	mouse_null.ext.fa.gz	unit_GATC_count	0	
+cut-site facts	mouse_null.ext.fa.gz	ext_sequence_bp	32135000	
+cut-site facts	mouse_null.ext.fa.gz	ext_GATC_sites	13400	
+cut-site facts	mouse_null.ext.fa.gz	ext_GATC_spacing_mean_bp	2331.0	
+cut-site facts	mouse_null.ext.fa.gz	ext_GATC_spacing_median_bp	328.0	
+cut-site facts	mouse_null.ext.fa.gz	ext_GATC_spacing_p90_bp	1875.800000000001	
+cut-site facts	mouse_null.ext.fa.gz	ext_GATC_spacing_p95_bp	3970.0	
+cut-site facts	mouse_null.ext.fa.gz	ext_GATC_spacing_fraction_gt_1kb	0.2	
+real all contacts	8 maps	contacts_within_500bp_pct	3.26	
+real all contacts	8 maps	contacts_within_1kb_pct	4.04	
+real all contacts	8 maps	contacts_within_2kb_pct	5.15	
+real all contacts	8 maps	not_both_sat_contacts_within_1kb_pct	14.11	
+real all contacts	8 maps	not_both_sat_same_direction_pct_among_within_1kb	5.29	
+model expectation	definition	l_expected_same_direction_pct_for_ligation	50.0	random relative orientation of two ligated fragments
+model expectation	definition	l_expected_same_direction_pct_for_uncut_piece	0.0	two mates of one piece point in opposite directions

@@ -1,0 +1,8 @@
+{
+ "config": "pub50_all",
+ "file": "/home/erikg/phrs/reconciliation/lanes/D/tables/matrices/HG002_pub50_all.tsv",
+ "genome": "HG002",
+ "n_arms": 41,
+ "n_haplotype_labels": 77,
+ "source": "/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_HG002_hic_50000/hg002_contact_matrix.tsv"
+}

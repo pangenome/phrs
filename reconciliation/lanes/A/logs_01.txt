@@ -1,0 +1,7 @@
+CHM13 50000: arms 38 pairs 688 rho_inter 0.53296779 (stored 0.53296779) rho_all 0.52519416 (global 0.52519416) BW_run_all 0.056652036 BW_run_inter 0.057990273 BW_754_inter 0.054186014
+CHM13 20000: arms 38 pairs 688 rho_inter 0.44336470 (stored 0.44336470) rho_all 0.43866821 (global 0.43866821) BW_run_all 0.055591795 BW_run_inter 0.056904987 BW_754_inter 0.054063248
+CHM13 10000: arms 38 pairs 688 rho_inter 0.31868866 (stored 0.31868866) rho_all 0.31683938 (global 0.31683938) BW_run_all 0.070560957 BW_run_inter 0.072227751 BW_754_inter 0.067389607
+HG002 50000: arms 41 pairs 803 rho_inter 0.52425777 (stored 0.52425777) rho_all 0.52245158 (global 0.52245158) BW_run_all 0.0021444216 BW_run_inter 0.018320426 BW_754_inter 0.01731825
+HG002 20000: arms 41 pairs 803 rho_inter 0.44703773 (stored 0.44703773) rho_all 0.44585043 (global 0.44585043) BW_run_all 0.0013003655 BW_run_inter 0.015378083 BW_754_inter 0.014176552
+HG002 10000: arms 41 pairs 803 rho_inter 0.38288355 (stored 0.38288355) rho_all 0.38066619 (global 0.38066619) BW_run_all 0.0010798999 BW_run_inter 0.015172929 BW_754_inter 0.013882856
+wrote /home/erikg/phrs/reconciliation/lanes/A/tables/original_stats.tsv

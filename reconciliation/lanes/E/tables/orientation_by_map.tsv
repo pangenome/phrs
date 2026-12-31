@@ -1,0 +1,45 @@
+map	stage	rep	contacts_kind	contacts	both_on_satellite	pc_both_sat	same_strand_of_satellite	pc_same_strand_of_both_sat	same_direction_telomere	pc_same_direction	within_1_kb	within_1_kb_not_both_sat	same_dir_within_1_kb_not_both_sat	pc_same_dir_among_near_not_both	within_500	within_2_kb
+leptotene_rep1	leptotene	1	all	436174	310575	71.204	60	0.0193	78043	17.89	23088	18294	461	2.5	21184	29756
+leptotene_rep1	leptotene	1	one chromosome explains it	436151	310559	71.204	59	0.019	78029	17.89	23083	18289	458	2.5	21179	29751
+leptotene_rep1	leptotene	1	certain	22	15	68.182	1	6.6667	14	63.64	5	5	3	60.0	5	5
+leptotene_rep1	leptotene	1	own edits > 10	1	1	100.0	0	0.0	0	0.0	0	0	0		0	0
+leptotene_rep2	leptotene	2	all	730410	561262	76.842	182	0.0324	155864	21.34	30383	22614	535	2.4	27856	38718
+leptotene_rep2	leptotene	2	one chromosome explains it	730359	561221	76.842	182	0.0324	155827	21.34	30377	22608	532	2.4	27850	38711
+leptotene_rep2	leptotene	2	certain	49	39	79.592	0	0.0	35	71.43	6	6	3	50.0	6	7
+leptotene_rep2	leptotene	2	certain, 9 extra edits	3	0	0.0	0		2	66.67	3	3	2	66.7	3	3
+leptotene_rep2	leptotene	2	own edits > 10	2	2	100.0	0	0.0	2	100.0	0	0	0		0	0
+zygotene_rep1	zygotene	1	all	736011	619246	84.135	756	0.1221	206344	28.04	30070	17163	832	4.8	16912	37970
+zygotene_rep1	zygotene	1	one chromosome explains it	735890	619138	84.135	756	0.1221	206265	28.03	30065	17158	830	4.8	16909	37964
+zygotene_rep1	zygotene	1	certain	106	96	90.566	0	0.0	69	65.09	5	5	2	40.0	3	6
+zygotene_rep1	zygotene	1	certain, 9 extra edits	2	0	0.0	0		1	50.0	2	2	1	50.0	2	2
+zygotene_rep1	zygotene	1	own edits > 10	15	12	80.0	0	0.0	10	66.67	0	0	0		0	0
+zygotene_rep2	zygotene	2	all	1269380	1032504	81.339	564	0.0546	293628	23.13	36786	22585	660	2.9	28180	49663
+zygotene_rep2	zygotene	2	one chromosome explains it	1269227	1032364	81.338	564	0.0546	293509	23.13	36783	22583	659	2.9	28178	49656
+zygotene_rep2	zygotene	2	certain	142	130	91.549	0	0.0	110	77.46	3	2	1	50.0	2	6
+zygotene_rep2	zygotene	2	certain, 9 extra edits	1	0	0.0	0		0	0.0	1	1	0	0.0	1	1
+zygotene_rep2	zygotene	2	own edits > 10	11	10	90.909	0	0.0	9	81.82	0	0	0		0	1
+pachytene_rep1	pachytene	1	all	601753	485405	80.665	561	0.1156	147170	24.46	27811	18876	1259	6.7	22838	34232
+pachytene_rep1	pachytene	1	one chromosome explains it	601487	485158	80.66	561	0.1156	146969	24.43	27802	18868	1256	6.7	22831	34221
+pachytene_rep1	pachytene	1	certain	240	225	93.75	0	0.0	180	75.0	8	7	2	28.6	6	10
+pachytene_rep1	pachytene	1	certain, 9 extra edits	4	0	0.0	0		2	50.0	4	4	2	50.0	3	4
+pachytene_rep1	pachytene	1	own edits > 10	26	22	84.615	0	0.0	21	80.77	1	1	1	100.0	1	1
+pachytene_rep2	pachytene	2	all	956607	815213	85.219	2207	0.2707	286545	29.95	30835	21622	1356	6.3	24837	40772
+pachytene_rep2	pachytene	2	one chromosome explains it	954642	813349	85.199	2198	0.2702	285024	29.86	30798	21597	1344	6.2	24810	40711
+pachytene_rep2	pachytene	2	certain	1805	1728	95.734	8	0.463	1402	77.67	27	16	7	43.8	18	48
+pachytene_rep2	pachytene	2	certain, 9 extra edits	29	13	44.828	0	0.0	15	51.72	5	5	3	60.0	3	13
+pachytene_rep2	pachytene	2	own edits > 10	160	136	85.0	1	0.7353	119	74.38	10	9	5	55.6	9	13
+diplotene_rep1	diplotene	1	all	656502	514183	78.322	375	0.0729	142347	21.68	34795	24559	2568	10.5	30125	41734
+diplotene_rep1	diplotene	1	one chromosome explains it	656400	514103	78.322	375	0.0729	142270	21.67	34778	24546	2561	10.4	30110	41715
+diplotene_rep1	diplotene	1	certain	88	72	81.818	0	0.0	67	76.14	16	13	7	53.8	15	16
+diplotene_rep1	diplotene	1	certain, 9 extra edits	3	1	33.333	0	0.0	2	66.67	2	2	1	50.0	2	2
+diplotene_rep1	diplotene	1	own edits > 10	14	8	57.143	0	0.0	10	71.43	1	0	0		0	3
+diplotene_rep2	diplotene	2	all	886074	707569	79.854	723	0.1022	204394	23.07	39824	27448	1496	5.5	32338	50159
+diplotene_rep2	diplotene	2	one chromosome explains it	885794	707325	79.852	722	0.1021	204173	23.05	39811	27435	1486	5.4	32326	50143
+diplotene_rep2	diplotene	2	certain	260	229	88.077	1	0.4367	203	78.08	13	13	10	76.9	12	16
+diplotene_rep2	diplotene	2	certain, 9 extra edits	12	0	0.0	0		11	91.67	10	10	9	90.0	9	11
+diplotene_rep2	diplotene	2	own edits > 10	20	15	75.0	0	0.0	18	90.0	0	0	0		0	0
+mousetrue72	mousetrue72	0	all	6416	1624	25.312	794	48.8916	3241	50.51	435	430	210	48.8	200	784
+mousetrue72	mousetrue72	0	one chromosome explains it	5193	1587	30.56	776	48.8973	2594	49.95	156	151	69	45.7	71	334
+mousetrue72	mousetrue72	0	certain	1201	36	2.998	18	50.0	635	52.87	275	275	140	50.9	127	442
+mousetrue72	mousetrue72	0	certain, 9 extra edits	600	0	0.0	0		329	54.83	160	160	78	48.8	75	268
+mousetrue72	mousetrue72	0	own edits > 10	22	1	4.545	0	0.0	12	54.55	4	4	1	25.0	2	8

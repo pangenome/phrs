@@ -1,0 +1,41 @@
+file	description
+scripts/build_flank_matrices.py	builds all arm-level matrices (published 50 kb, exact window ladder, places counts) from moosefs inputs
+scripts/stats_lib.py	shared Mantel/partial Mantel/B-W/Poisson GLM and pair-frame utilities
+scripts/analyze_flanks.py	same-matrix statistics across 44 matrix configs (statistics_matrix.tsv, poisson_bootstrap.tsv, bw_haplotype_published.tsv)
+scripts/six_genome_poisson.py	six-genome Poisson model: exact fb_pois reproduction + variants/LOO/diagnostics
+scripts/arm_effects_and_covariates.py	arm-effect diagnostics, covariate sequences, community models
+scripts/leverage_and_resampling.py	leave-one-out, pair/arm influence, six-genome bootstrap and arm-kind permutation
+scripts/continuous_vs_categorical.py	continuous vs categorical similarity, similarity bins, six-genome pooled Mantel/BW
+scripts/distance_class_check.py	distance-class fixed-effect check on contact-level rows
+scripts/matched_sd_laneD.py	matched non-subtelomeric SD overlap and statistics
+scripts/finalize_summary_tables.py	assembles resampling_summary.tsv and phr_vs_flank_statistics.tsv
+tables/statistics_matrix.tsv	main same-matrix statistics table (44 genome/config rows)
+tables/six_poisson_variants.tsv	six-genome Poisson variants over window/armset/margin
+tables/six_poisson_diagnostics.tsv	six-genome arm-effect/corridor diagnostics
+tables/six_poisson_arm_effects.tsv	six-genome per-arm joint/dissimilar/no-class effects
+tables/six_poisson_loo.tsv	six-genome leave-one-arm/community-out
+tables/six_poisson_bootstrap.tsv	six-genome arm-resampling bootstrap
+tables/six_perm_kind.tsv	six-genome similarity-within-arm-kind permutation
+tables/six_leave_chrom.tsv	six-genome leave-one-chromosome-out
+tables/six_pair_influence.tsv	six-genome top residual/Cook's D pairs
+tables/six_matrix_stats.tsv	six-genome pooled Mantel and B/W on count matrices
+tables/continuous_vs_categorical.tsv	continuous vs categorical similarity summary
+tables/similarity_bins.tsv	similarity-bin shape, crude and model-adjusted
+tables/distance_class_check.tsv	with/without distance-class fixed effects
+tables/arm_effect_diagnostics.tsv	single-genome arm effect vs propensity/similarity/covariate correlations
+tables/covariate_sequence.tsv	sequential covariate adjustment of Mantel/Poisson similarity effect
+tables/community_model.tsv	arm vs community fixed effects and combined model
+tables/six_arm_effect_diagnostics.tsv	six-genome arm-effect correlations (unique partner definition)
+tables/six_community_model.tsv	six-genome community fixed-effects models
+tables/leave_one_out.tsv	leave-one-arm/chromosome/community out summaries
+tables/arm_leverage.tsv	per-arm rank contribution and Poisson Cook's D
+tables/pair_influence.tsv	top pair-level leverage/Pearson residuals
+tables/resampling_summary.tsv	compact resampling/LOO summary for key configs
+tables/matched_sd_overlap.tsv	matched-SD selection and contact-table overlap
+tables/matched_sd_balance.tsv	matched PHR vs control covariate balance
+tables/matched_sd_stats.tsv	matched-SD Spearman and categorical contrasts
+tables/bw_haplotype_published.tsv	haplotype-label B/W on published flank matrices
+tables/crossfit_propensity.tsv	cross-fitted arm-propensity held-out splits
+tables/crossfit_summary.tsv	cross-fitted held-out similarity-class ratio summary
+tables/pair_exclusion_check.tsv	effect of excluding chr12_q-chr4_p / chr13_q-chr1_q
+tables/phr_vs_flank_statistics.tsv	what each statistic estimates + reference values

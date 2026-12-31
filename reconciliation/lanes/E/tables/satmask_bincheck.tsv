@@ -1,0 +1,11 @@
+check	tables	rows	bad_hic_bins	bad_bins_a_b_sat	remaining_bin_pairs_sum
+sat0.25 origphr	4	1052	0	0	3536
+sat0.50 origphr	4	2848	0	0	7228
+sat0.90 origphr	4	4540	1980	0	15416
+sat0.25 maskedphr_v3	4	244	0	0	1524
+sat0.50 maskedphr_v3	4	244	0	0	1524
+sat0.90 maskedphr_v3	4	244	0	0	1728
+sat0.50 origphr 50kb leptotene	1	130	43	0	228
+sat0.50 origphr 50kb zygotene	1	130	15	0	270
+sat0.50 origphr 50kb pachytene	1	130	43	0	228
+sat0.50 origphr 50kb diplotene	1	130	56	0	209

@@ -1,0 +1,6 @@
+contacts_kind	contacts	both_on_satellite	not_both_on_satellite	pc_both_sat	pc_opposite_sat_unit_of_both_sat	same_direction_telomere	pc_same_direction_all	same_direction_not_both_sat	pc_same_direction_not_both_sat	within_1_kb_not_both_sat	same_dir_within_1_kb_not_both_sat	pc_same_dir_among_near1k_not_both
+all	6272911	5045957	1226954	80.44	99.8924	1514335	24.14	33581	2.74	173161	9167	5.29
+one chromosome explains it	6269950	5043217	1226733	80.435	99.8926	1512066	24.12	33475	2.73	173084	9126	5.27
+certain	2712	2534	178	93.437	99.6054	2080	76.7	78	43.82	67	35	52.24
+own edits > 10	249	206	43	82.731	99.5146	189	75.9	28	65.12	10	6	60.0
+certain, 9 extra edits	54	14	40	25.926	100.0	33	61.11	25	62.5	27	18	66.67

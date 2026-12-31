@@ -1,0 +1,8 @@
+CHM13 50000 114 window bins -> /home/erikg/phrs/reconciliation/lanes/A/tables/weights_CHM13_50000.tsv.gz
+  data_fb 50000 cross-check: 61110 rows, mismatches 0
+CHM13 20000 228 window bins -> /home/erikg/phrs/reconciliation/lanes/A/tables/weights_CHM13_20000.tsv.gz
+CHM13 10000 418 window bins -> /home/erikg/phrs/reconciliation/lanes/A/tables/weights_CHM13_10000.tsv.gz
+HG002 50000 231 window bins -> /home/erikg/phrs/reconciliation/lanes/A/tables/weights_HG002_50000.tsv.gz
+  data_fb 50000 cross-check: 120013 rows, mismatches 0
+HG002 20000 462 window bins -> /home/erikg/phrs/reconciliation/lanes/A/tables/weights_HG002_20000.tsv.gz
+HG002 10000 847 window bins -> /home/erikg/phrs/reconciliation/lanes/A/tables/weights_HG002_10000.tsv.gz

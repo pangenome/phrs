@@ -1,0 +1,13 @@
+{
+ "armset": "main",
+ "config": "cnt_0-100kb_main_m9",
+ "file": "/home/erikg/phrs/reconciliation/lanes/D/tables/matrices/CHM13_cnt_0-100kb_main_m9.tsv",
+ "genome": "CHM13",
+ "mapq_min": null,
+ "margin": 9,
+ "n_arm_pairs": 496,
+ "n_arms": 32,
+ "n_contacts": 206,
+ "source": "/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/data_fb/CHM13.places.tsv.gz",
+ "window": "0-100kb"
+}

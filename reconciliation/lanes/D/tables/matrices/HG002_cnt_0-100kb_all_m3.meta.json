@@ -1,0 +1,13 @@
+{
+ "armset": "all",
+ "config": "cnt_0-100kb_all_m3",
+ "file": "/home/erikg/phrs/reconciliation/lanes/D/tables/matrices/HG002_cnt_0-100kb_all_m3.tsv",
+ "genome": "HG002",
+ "mapq_min": null,
+ "margin": 3,
+ "n_arm_pairs": 820,
+ "n_arms": 41,
+ "n_contacts": 889,
+ "source": "/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/data_fb/HG002.places.tsv.gz",
+ "window": "0-100kb"
+}

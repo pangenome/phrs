@@ -1,0 +1,9 @@
+map	certain	strict	overlap	overlap_strict	near1k_notboth	near1k_same_dir	overlap_near1k	overlap_same_dir	copies	copies_strict	copies_near1k	copies_same_dir	dupcoord	dupcoord_near1k
+leptotene_rep1	22	0	12	0	5	3	0	0	5	0	2	1	0	0
+leptotene_rep2	49	3	30	0	6	3	0	0	3	0	0	0	0	0
+zygotene_rep1	106	2	60	0	5	2	0	0	5	0	0	0	0	0
+zygotene_rep2	142	1	92	0	2	1	0	0	37	0	0	0	0	0
+pachytene_rep1	240	4	143	0	7	2	1	0	30	0	0	0	0	0
+pachytene_rep2	1805	29	1170	6	16	7	0	0	254	4	0	0	0	0
+diplotene_rep1	88	3	54	1	13	7	1	1	8	0	0	0	0	0
+diplotene_rep2	260	12	144	0	13	10	0	0	29	1	1	1	0	0

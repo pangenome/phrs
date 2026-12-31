@@ -1,0 +1,5 @@
+map zygotene_rep1: 736011 contacts in wg table; domains 21 chroms; sat bins built 3.5s
+  zygotene_rep1: 200000 contacts 19.4s
+  zygotene_rep1: 400000 contacts 35.5s
+  zygotene_rep1: 600000 contacts 51.7s
+done zygotene_rep1: 736011 contacts 62.7s -> work/zygotene_rep1.json

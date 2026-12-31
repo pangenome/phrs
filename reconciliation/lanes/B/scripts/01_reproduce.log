@@ -1,0 +1,10 @@
+pairs whose mates overlap: 16478 of 200940 (8.20%)
+copies of a molecule: 0 of 370 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 16478 of 200940 (8.20%)
+pairs whose mates overlap: 98049 of 290792 (33.72%)
+copies of a molecule: 0 of 1312 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 98049 of 290792 (33.72%)
+# CHM13: 12562 pairs in window bins, 2416 inside exact window
+# CHM13: done
+# HG002: 29289 pairs in window bins, 10064 inside exact window
+# HG002: done
+ALL OK
+elapsed 0:46.26 maxRSS 640404 KB

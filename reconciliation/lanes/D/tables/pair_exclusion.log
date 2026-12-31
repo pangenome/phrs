@@ -1,0 +1,17 @@
+             dataset       excluded  base_top  top_after     delta  n_pairs  base_fb  top_after_fb
+     CHM13:pub50_all chr12_q-chr4_p 56.192602  58.349384  2.156782      687      NaN           NaN
+     CHM13:pub50_all chr13_q-chr1_q 56.192602  56.116610 -0.075992      687      NaN           NaN
+   CHM13:exclean_all chr12_q-chr4_p  2.483911   2.336644 -0.147267      485      NaN           NaN
+   CHM13:exclean_all chr13_q-chr1_q  2.483911   2.482700 -0.001211      485      NaN           NaN
+    CHM13:exclean_m3 chr12_q-chr4_p  0.845094   0.779342 -0.065751      485      NaN           NaN
+    CHM13:exclean_m3 chr13_q-chr1_q  0.845094   0.840554 -0.004539      485      NaN           NaN
+     HG002:pub50_all chr12_q-chr4_p 57.101935  59.134638  2.032703      802      NaN           NaN
+     HG002:pub50_all chr13_q-chr1_q 57.101935  56.853731 -0.248204      802      NaN           NaN
+   HG002:exclean_all chr12_q-chr4_p  1.398101   1.354554 -0.043547      516      NaN           NaN
+   HG002:exclean_all chr13_q-chr1_q  1.398101   1.397730 -0.000371      516      NaN           NaN
+    HG002:exclean_m3 chr12_q-chr4_p  1.187802   1.138285 -0.049517      516      NaN           NaN
+    HG002:exclean_m3 chr13_q-chr1_q  1.187802   1.187921  0.000119      516      NaN           NaN
+  six_genome:0-100kb chr12_q-chr4_p  1.110117   1.070697 -0.039419     3004 1.120077      1.092601
+  six_genome:0-100kb chr13_q-chr1_q  1.110117   1.084667 -0.025449     3004 1.120077      1.094758
+six_genome:100-600kb chr12_q-chr4_p  1.138037   1.102955 -0.035081     3004 1.146399      1.120623
+six_genome:100-600kb chr13_q-chr1_q  1.138037   1.133986 -0.004051     3004 1.146399      1.141971

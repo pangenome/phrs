@@ -1,0 +1,124 @@
+pairs whose mates overlap: 16478 of 200940 (8.20%)
+copies of a molecule: 0 of 370 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 16478 of 200940 (8.20%)
+CHM13 a0 pub_bins_all             n=12369/12369 rho= 0.5330 null=    nan±nan p_ge=nan
+CHM13 a0 ex_all                   n= 2385/ 2385 rho= 0.2016 null=    nan±nan p_ge=nan
+CHM13 a0 ex_readable              n= 2384/ 2385 rho= 0.2016 null= 0.2016±0.0007 p_ge=0.920
+CHM13 a0 ex_mapq2                 n=  397/ 2385 rho= 0.2116 null= 0.1268±0.0303 p_ge=0.001
+CHM13 a0 ex_edits10               n= 1946/ 2385 rho= 0.1966 null= 0.1902±0.0141 p_ge=0.328
+CHM13 a0 ex_nooverlap             n= 1823/ 2385 rho= 0.1965 null= 0.1862±0.0159 p_ge=0.261
+CHM13 a0 ex_nocopies              n= 1823/ 2385 rho= 0.1965 null= 0.1865±0.0158 p_ge=0.267
+CHM13 a0 ex_margin0               n= 1823/ 2385 rho= 0.1965 null= 0.1862±0.0157 p_ge=0.257
+CHM13 a0 ex_margin1               n=  313/ 2385 rho= 0.2022 null= 0.1223±0.0305 p_ge=0.004
+CHM13 a0 ex_margin2               n=  239/ 2385 rho= 0.1892 null= 0.1178±0.0306 p_ge=0.008
+CHM13 a0 ex_margin3               n=  231/ 2385 rho= 0.2069 null= 0.1176±0.0308 p_ge=0.001
+CHM13 a0 ex_margin9               n=  189/ 2385 rho= 0.2069 null= 0.1151±0.0306 p_ge=0.001
+CHM13 a0 ex_mapq2_edits10         n=  328/ 2385 rho= 0.2051 null= 0.1233±0.0307 p_ge=0.002
+CHM13 a0 ex_mapq2_nooverlap       n=  321/ 2385 rho= 0.2046 null= 0.1229±0.0305 p_ge=0.003
+CHM13 a0 ex_mapq2_margin0         n=  321/ 2385 rho= 0.2046 null= 0.1223±0.0306 p_ge=0.003
+CHM13 a0 ex_mapq2_margin1         n=  254/ 2385 rho= 0.2026 null= 0.1185±0.0307 p_ge=0.003
+CHM13 a0 ex_mapq2_margin2         n=  232/ 2385 rho= 0.1909 null= 0.1179±0.0305 p_ge=0.008
+CHM13 a0 ex_mapq2_margin3         n=  225/ 2385 rho= 0.2059 null= 0.1175±0.0310 p_ge=0.002
+CHM13 a0 ex_mapq2_margin9         n=  185/ 2385 rho= 0.1998 null= 0.1149±0.0314 p_ge=0.002
+CHM13 a0 ex_f_mapq2_alone         n=  397/ 2385 rho= 0.2116 null= 0.1271±0.0304 p_ge=0.001
+CHM13 a0 ex_f_edits10_alone       n= 1946/ 2385 rho= 0.1966 null= 0.1898±0.0141 p_ge=0.317
+CHM13 a0 ex_f_nooverlap_alone     n= 2230/ 2385 rho= 0.2016 null= 0.1978±0.0083 p_ge=0.329
+CHM13 a0 ex_f_nocopies_alone      n= 2384/ 2385 rho= 0.2016 null= 0.2016±0.0007 p_ge=0.924
+CHM13 a0 ex_f_margin0_alone       n= 1823/ 2385 rho= 0.1965 null= 0.1860±0.0160 p_ge=0.262
+CHM13 a0 ex_f_margin1_alone       n=  313/ 2385 rho= 0.2022 null= 0.1223±0.0307 p_ge=0.003
+CHM13 a0 ex_f_margin2_alone       n=  239/ 2385 rho= 0.1892 null= 0.1182±0.0311 p_ge=0.010
+CHM13 a0 ex_f_margin3_alone       n=  231/ 2385 rho= 0.2069 null= 0.1169±0.0312 p_ge=0.001
+CHM13 a0 ex_f_margin9_alone       n=  189/ 2385 rho= 0.2069 null= 0.1149±0.0308 p_ge=0.001
+CHM13 a0 pub_bins_to_exact        n= 2385/12369 rho= 0.2016 null= 0.4425±0.0217 p_ge=1.000
+CHM13 a3 pub_bins_all             n= 7009/ 7009 rho= 0.4838 null=    nan±nan p_ge=nan
+CHM13 a3 ex_all                   n=  489/  489 rho= 0.1005 null=    nan±nan p_ge=nan
+CHM13 a3 ex_readable              n=  489/  489 rho= 0.1005 null=    nan±nan p_ge=nan
+CHM13 a3 ex_mapq2                 n=  283/  489 rho= 0.0994 null= 0.0837±0.0258 p_ge=0.273
+CHM13 a3 ex_edits10               n=  431/  489 rho= 0.1007 null= 0.0962±0.0133 p_ge=0.367
+CHM13 a3 ex_nooverlap             n=  423/  489 rho= 0.1004 null= 0.0959±0.0143 p_ge=0.381
+CHM13 a3 ex_nocopies              n=  423/  489 rho= 0.1004 null= 0.0957±0.0144 p_ge=0.368
+CHM13 a3 ex_margin0               n=  423/  489 rho= 0.1004 null= 0.0958±0.0140 p_ge=0.379
+CHM13 a3 ex_margin1               n=  240/  489 rho= 0.1034 null= 0.0802±0.0287 p_ge=0.211
+CHM13 a3 ex_margin2               n=  229/  489 rho= 0.0992 null= 0.0785±0.0290 p_ge=0.243
+CHM13 a3 ex_margin3               n=  225/  489 rho= 0.1101 null= 0.0784±0.0299 p_ge=0.142
+CHM13 a3 ex_margin9               n=  185/  489 rho= 0.1128 null= 0.0742±0.0319 p_ge=0.115
+CHM13 a3 ex_mapq2_edits10         n=  248/  489 rho= 0.1000 null= 0.0806±0.0281 p_ge=0.244
+CHM13 a3 ex_mapq2_nooverlap       n=  247/  489 rho= 0.1000 null= 0.0816±0.0281 p_ge=0.270
+CHM13 a3 ex_mapq2_margin0         n=  247/  489 rho= 0.1000 null= 0.0813±0.0282 p_ge=0.248
+CHM13 a3 ex_mapq2_margin1         n=  234/  489 rho= 0.1030 null= 0.0795±0.0286 p_ge=0.209
+CHM13 a3 ex_mapq2_margin2         n=  224/  489 rho= 0.0972 null= 0.0779±0.0297 p_ge=0.259
+CHM13 a3 ex_mapq2_margin3         n=  220/  489 rho= 0.1084 null= 0.0779±0.0296 p_ge=0.156
+CHM13 a3 ex_mapq2_margin9         n=  181/  489 rho= 0.1050 null= 0.0740±0.0322 p_ge=0.176
+CHM13 a3 ex_f_mapq2_alone         n=  283/  489 rho= 0.0994 null= 0.0837±0.0260 p_ge=0.273
+CHM13 a3 ex_f_edits10_alone       n=  431/  489 rho= 0.1007 null= 0.0963±0.0133 p_ge=0.361
+CHM13 a3 ex_f_nooverlap_alone     n=  481/  489 rho= 0.1005 null= 0.1001±0.0049 p_ge=0.484
+CHM13 a3 ex_f_nocopies_alone      n=  489/  489 rho= 0.1005 null=    nan±nan p_ge=nan
+CHM13 a3 ex_f_margin0_alone       n=  423/  489 rho= 0.1004 null= 0.0956±0.0144 p_ge=0.378
+CHM13 a3 ex_f_margin1_alone       n=  240/  489 rho= 0.1034 null= 0.0797±0.0292 p_ge=0.206
+CHM13 a3 ex_f_margin2_alone       n=  229/  489 rho= 0.0992 null= 0.0796±0.0294 p_ge=0.254
+CHM13 a3 ex_f_margin3_alone       n=  225/  489 rho= 0.1101 null= 0.0790±0.0293 p_ge=0.137
+CHM13 a3 ex_f_margin9_alone       n=  185/  489 rho= 0.1128 null= 0.0753±0.0324 p_ge=0.126
+CHM13 a3 pub_bins_to_exact        n=  489/ 7009 rho= 0.1005 null= 0.3531±0.0307 p_ge=1.000
+pairs whose mates overlap: 98049 of 290792 (33.72%)
+copies of a molecule: 0 of 1312 reads with a contact that no single chromosome explains (0.00%); pairs whose mates overlap: 98049 of 290792 (33.72%)
+HG002 a0 pub_bins_all             n=28656/28656 rho= 0.5243 null=    nan±nan p_ge=nan
+HG002 a0 ex_all                   n=10050/10050 rho= 0.3415 null=    nan±nan p_ge=nan
+HG002 a0 ex_readable              n=10034/10050 rho= 0.3414 null= 0.3415±0.0009 p_ge=0.596
+HG002 a0 ex_mapq2                 n=  297/10050 rho= 0.0727 null= 0.1602±0.0284 p_ge=0.999
+HG002 a0 ex_edits10               n= 8313/10050 rho= 0.3286 null= 0.3342±0.0099 p_ge=0.710
+HG002 a0 ex_nooverlap             n= 3954/10050 rho= 0.3299 null= 0.2993±0.0214 p_ge=0.076
+HG002 a0 ex_nocopies              n= 3954/10050 rho= 0.3299 null= 0.2994±0.0211 p_ge=0.074
+HG002 a0 ex_margin0               n= 3866/10050 rho= 0.3255 null= 0.2977±0.0212 p_ge=0.092
+HG002 a0 ex_margin1               n=  981/10050 rho= 0.3915 null= 0.2112±0.0280 p_ge=0.000
+HG002 a0 ex_margin2               n=  916/10050 rho= 0.3949 null= 0.2080±0.0285 p_ge=0.000
+HG002 a0 ex_margin3               n=  882/10050 rho= 0.3933 null= 0.2058±0.0282 p_ge=0.000
+HG002 a0 ex_margin9               n=  750/10050 rho= 0.3563 null= 0.1976±0.0284 p_ge=0.000
+HG002 a0 ex_mapq2_edits10         n=  184/10050 rho= 0.1121 null= 0.1493±0.0282 p_ge=0.906
+HG002 a0 ex_mapq2_nooverlap       n=   97/10050 rho= 0.1121 null= 0.1401±0.0266 p_ge=0.853
+HG002 a0 ex_mapq2_margin0         n=   97/10050 rho= 0.1121 null= 0.1399±0.0265 p_ge=0.850
+HG002 a0 ex_mapq2_margin1         n=   35/10050 rho= 0.1022 null= 0.1269±0.0248 p_ge=0.841
+/usr/lib/python3/dist-packages/scipy/stats/_stats_py.py:5445: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  warnings.warn(stats.ConstantInputWarning(warn_msg))
+HG002 a0 ex_mapq2_margin2         n=   24/10050 rho= 0.1086 null= 0.1210±0.0243 p_ge=0.717
+HG002 a0 ex_mapq2_margin3         n=   21/10050 rho= 0.0960 null= 0.1186±0.0242 p_ge=0.830
+HG002 a0 ex_mapq2_margin9         n=   17/10050 rho= 0.0905 null= 0.1146±0.0240 p_ge=0.842
+HG002 a0 ex_f_mapq2_alone         n=  297/10050 rho= 0.0727 null= 0.1606±0.0287 p_ge=0.998
+HG002 a0 ex_f_edits10_alone       n= 8313/10050 rho= 0.3286 null= 0.3343±0.0099 p_ge=0.725
+HG002 a0 ex_f_nooverlap_alone     n= 5275/10050 rho= 0.3436 null= 0.3150±0.0181 p_ge=0.057
+HG002 a0 ex_f_nocopies_alone      n=10034/10050 rho= 0.3414 null= 0.3415±0.0009 p_ge=0.599
+HG002 a0 ex_f_margin0_alone       n= 3866/10050 rho= 0.3255 null= 0.2977±0.0215 p_ge=0.098
+HG002 a0 ex_f_margin1_alone       n=  981/10050 rho= 0.3915 null= 0.2118±0.0283 p_ge=0.000
+HG002 a0 ex_f_margin2_alone       n=  916/10050 rho= 0.3949 null= 0.2075±0.0285 p_ge=0.000
+HG002 a0 ex_f_margin3_alone       n=  882/10050 rho= 0.3933 null= 0.2055±0.0283 p_ge=0.000
+HG002 a0 ex_f_margin9_alone       n=  750/10050 rho= 0.3563 null= 0.1974±0.0287 p_ge=0.000
+HG002 a0 pub_bins_to_exact        n=10050/28656 rho= 0.3415 null= 0.4820±0.0168 p_ge=1.000
+HG002 a3 pub_bins_all             n= 8078/ 8078 rho= 0.4119 null=    nan±nan p_ge=nan
+HG002 a3 ex_all                   n= 1435/ 1435 rho= 0.1599 null=    nan±nan p_ge=nan
+HG002 a3 ex_readable              n= 1430/ 1435 rho= 0.1596 null= 0.1597±0.0018 p_ge=0.544
+HG002 a3 ex_mapq2                 n=   26/ 1435 rho= 0.0308 null= 0.0464±0.0407 p_ge=0.644
+HG002 a3 ex_edits10               n= 1159/ 1435 rho= 0.1325 null= 0.1542±0.0140 p_ge=0.941
+HG002 a3 ex_nooverlap             n= 1143/ 1435 rho= 0.1356 null= 0.1537±0.0144 p_ge=0.892
+HG002 a3 ex_nocopies              n= 1143/ 1435 rho= 0.1356 null= 0.1540±0.0146 p_ge=0.901
+HG002 a3 ex_margin0               n= 1056/ 1435 rho= 0.1303 null= 0.1525±0.0165 p_ge=0.908
+HG002 a3 ex_margin1               n=  940/ 1435 rho= 0.1355 null= 0.1499±0.0195 p_ge=0.775
+HG002 a3 ex_margin2               n=  903/ 1435 rho= 0.1420 null= 0.1492±0.0201 p_ge=0.639
+HG002 a3 ex_margin3               n=  877/ 1435 rho= 0.1433 null= 0.1489±0.0210 p_ge=0.605
+HG002 a3 ex_margin9               n=  749/ 1435 rho= 0.1148 null= 0.1446±0.0238 p_ge=0.896
+HG002 a3 ex_mapq2_edits10         n=   20/ 1435 rho= 0.0399 null= 0.0417±0.0417 p_ge=0.520
+HG002 a3 ex_mapq2_nooverlap       n=   20/ 1435 rho= 0.0399 null= 0.0411±0.0423 p_ge=0.519
+HG002 a3 ex_mapq2_margin0         n=   20/ 1435 rho= 0.0399 null= 0.0411±0.0412 p_ge=0.510
+HG002 a3 ex_mapq2_margin1         n=   20/ 1435 rho= 0.0399 null= 0.0417±0.0423 p_ge=0.518
+HG002 a3 ex_mapq2_margin2         n=   19/ 1435 rho= 0.0457 null= 0.0406±0.0414 p_ge=0.456
+HG002 a3 ex_mapq2_margin3         n=   19/ 1435 rho= 0.0457 null= 0.0415±0.0411 p_ge=0.466
+HG002 a3 ex_mapq2_margin9         n=   17/ 1435 rho= 0.0443 null= 0.0393±0.0423 p_ge=0.461
+HG002 a3 ex_f_mapq2_alone         n=   26/ 1435 rho= 0.0308 null= 0.0464±0.0412 p_ge=0.648
+HG002 a3 ex_f_edits10_alone       n= 1159/ 1435 rho= 0.1325 null= 0.1542±0.0140 p_ge=0.939
+HG002 a3 ex_f_nooverlap_alone     n= 1411/ 1435 rho= 0.1614 null= 0.1593±0.0040 p_ge=0.292
+HG002 a3 ex_f_nocopies_alone      n= 1430/ 1435 rho= 0.1596 null= 0.1597±0.0018 p_ge=0.539
+HG002 a3 ex_f_margin0_alone       n= 1056/ 1435 rho= 0.1303 null= 0.1524±0.0166 p_ge=0.910
+HG002 a3 ex_f_margin1_alone       n=  940/ 1435 rho= 0.1355 null= 0.1502±0.0194 p_ge=0.777
+HG002 a3 ex_f_margin2_alone       n=  903/ 1435 rho= 0.1420 null= 0.1484±0.0200 p_ge=0.631
+HG002 a3 ex_f_margin3_alone       n=  877/ 1435 rho= 0.1433 null= 0.1487±0.0208 p_ge=0.613
+HG002 a3 ex_f_margin9_alone       n=  749/ 1435 rho= 0.1148 null= 0.1450±0.0239 p_ge=0.892
+HG002 a3 pub_bins_to_exact        n= 1435/ 8078 rho= 0.1599 null= 0.3276±0.0280 p_ge=1.000
+wrote tables in 316.3 s
+elapsed 5:17.01 maxRSS 640432 KB

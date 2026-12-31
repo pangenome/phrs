@@ -1,0 +1,14 @@
+md5	path
+fefb2136a4a33fa940e65836a9d4514a	/home/erikg/phrs/data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv
+420269718e9870055c00384e0ec74484	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/data_fb/armsets_phrflank.tsv
+7b02077a6d847588e263b0d2e04136b2	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/data_fb/HG002.windows.tsv
+f32c3a166bd23937d39b14420eacee88	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/data_fb/CHM13.windows.tsv
+e4f5ff3ff7fff77b379d748e41bde8a3	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/data_fb/HG002_50000_bins.tsv.gz
+edda09487ab233377d510209e37929f2	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/data_fb/CHM13_50000_bins.tsv.gz
+af3f7757ec61def78dcc79bc4863fa7b	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step3/pairs_flank_HG002.v3.tsv.gz
+24aeed913e0bce579ed355807bd16f50	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step3/pairs_flank_CHM13.v3.tsv.gz
+2213416a4bd60a228bace5a813138cd6	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/tables/series2_HG002_50000_a3.tsv
+866ed33dbf59de9295bee7fb7635b0b8	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/tables/series2_CHM13_50000_a3.tsv
+f88089f57d1fee1ea884c890cdbe619c	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/tables/step4b_margin_other.tsv
+bcdf578d199b619d9c76ad44a3c20ef7	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2b/HG002.301/sim.allValidPairs
+a5866ce6a3acd34fa73fe57273010f0d	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2b/CHM13.301/sim.allValidPairs

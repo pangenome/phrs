@@ -1,0 +1,50 @@
+set	class	margin	count
+CiFi	false	0	6057
+CiFi	false	1	3
+CiFi	true	0	3910
+CiFi	true	1	3551
+CiFi	true	2	1733
+CiFi	true	3	1062
+CiFi	true	4	813
+CiFi	true	5	579
+CiFi	true	6	344
+CiFi	true	7	260
+CiFi	true	8	210
+CiFi	true	9	971
+Hi-C CHM13	false	0	5538
+Hi-C CHM13	false	1	36
+Hi-C CHM13	false	2	1
+Hi-C CHM13	true	0	2769
+Hi-C CHM13	true	1	2683
+Hi-C CHM13	true	2	959
+Hi-C CHM13	true	3	458
+Hi-C CHM13	true	4	257
+Hi-C CHM13	true	5	148
+Hi-C CHM13	true	6	98
+Hi-C CHM13	true	7	62
+Hi-C CHM13	true	8	38
+Hi-C CHM13	true	9	199
+Hi-C HG002	false	0	7640
+Hi-C HG002	false	1	48
+Hi-C HG002	true	0	3613
+Hi-C HG002	true	1	2480
+Hi-C HG002	true	2	865
+Hi-C HG002	true	3	449
+Hi-C HG002	true	4	267
+Hi-C HG002	true	5	150
+Hi-C HG002	true	6	72
+Hi-C HG002	true	7	63
+Hi-C HG002	true	8	42
+Hi-C HG002	true	9	115
+Pore-C	false	0	4262
+Pore-C	false	1	17
+Pore-C	true	0	1950
+Pore-C	true	1	1296
+Pore-C	true	2	443
+Pore-C	true	3	218
+Pore-C	true	4	107
+Pore-C	true	5	61
+Pore-C	true	6	55
+Pore-C	true	7	35
+Pore-C	true	8	15
+Pore-C	true	9	84

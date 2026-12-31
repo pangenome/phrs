@@ -1,0 +1,8 @@
+{
+ "config": "pub50_all_haplotype",
+ "file": "/home/erikg/phrs/reconciliation/lanes/D/tables/matrices/CHM13_pub50_all_haplotype.tsv",
+ "genome": "CHM13",
+ "level": "haplotype",
+ "n_arms": 38,
+ "source": "/moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_CHM13_hic_50000/chm13_contact_matrix.tsv"
+}

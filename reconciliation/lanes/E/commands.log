@@ -1,0 +1,36 @@
+# Lane E commands log — mouse contact reconciliation
+# Working directory: /home/erikg/phrs/reconciliation/lanes/E
+# All reads from /home/erikg/phrs and /moosefs/guarracino/HPRCv2/PHR_III/...
+2026-12-31 created lane E directories
+2026-12-31 python3 scripts/explore_arms.py > /tmp/explore_arms.out
+2026-12-31 python3 scripts/classify_mouse_map.py leptotene_rep1 /tmp/test_lepto1.json --limit 2000
+2026-12-31 python3 scripts/classify_mouse_map.py leptotene_rep1 out_leptotene_rep1.json (full map)
+2026-12-31 bash scripts/run_classify_all.sh   # 8 real maps + mousetrue72, parallel 9
+2026-12-31 bash scripts/run_classify_all.sh   # rerun after fixing strict-label bug
+2026-12-31 python3 scripts/reproduce_mantel.py --outdir tables
+2026-12-31 python3 scripts/build_orientation_tables.py
+2026-12-31 python3 scripts/haploid_null_mantel.py
+2026-12-31 python3 scripts/build_arm_reconciliation.py
+2026-12-31 python3 scripts/mouse_copies_overlap.py tables/copies_overlap.tsv
+2026-12-31 python3 scripts/build_library_tables.py
+2026-12-31 python3 scripts/verify_satmask_bins.py
+2026-12-31 python3 scripts/build_calibration.py
+
+# --- exploratory and validation commands (chronological, 2026-12-31) ---
+python3 - <<'PY'  # exact rho check of table outputs vs scripts/mouse/satmask/mantel_all_summary.tsv (256 rows, 0 mismatches)
+python3 - <<'PY'  # s.*.tsv exact check via scripts/build_orientation_tables.py (44/44 rows, 0 mismatches)
+python3 - <<'PY'  # kind.tsv exact check via scripts/build_orientation_tables.py (24/24 rows, 0 mismatches)
+python3 - <<'PY'  # arm-permutation exact check vs mantel_arm_permutation.txt (56/56 rows, 0 mismatches)
+python3 - <<'PY'  # 712/712 sat050_PHR rows: bins_a_sat/bins_b_sat and hic_bins recomputation (see scripts/verify_satmask_bins.py)
+python3 scripts/build_orientation_tables.py     # rerun after adding confidence summary + kind check + all-level cut-distance hist
+python3 scripts/haploid_null_mantel.py          # reproduced b6remap contact*/mantel_arms.txt and contact-free values
+python3 scripts/build_arm_reconciliation.py     # 319 shared raw/dist arm pairs; writes reconciliation, leverage, raw-subset, armpair, qq tables
+python3 scripts/build_library_tables.py         # HiC-Pro mergestat, mapq counts, strain check, library facts
+python3 scripts/verify_satmask_bins.py          # 9,692 masked-table rows checked; 0 sat-count mismatches; 2,137 hic_bins differ by cooler balance NaNs
+python3 scripts/build_calibration.py            # ligation/uncut calibration + GATC spacing; 74 rows
+python3 - <<'PY'  # q-q raw subset Mantel on 15 shared q-q pairs -> tables/qq_raw_mantel.tsv
+python3 - <<'PY'  # haploid PHR satellite fractions from sat.chrom.bed -> tables/haploid_phr_satellite.tsv
+python3 - <<'PY'  # copies/overlap calibration on mousetrue72 (9/1201 overlap, 0 copies)
+zcat .../leptotene_rep1.tsv.gz | head -100001 | awk ...  # GATC read-end enrichment 3.63% vs internal 3.6e-4/4-mer
+python3 - <<'PY'  # GATC spacing in mouse_null.ext.fa.gz: 13,400 sites / 32,135,000 bp, median 328 bp, mean 2331 bp
+python3 - <<'PY'  # strain hits: 97% of CAST-specific MAPQ30 reads are chrX_MATERNAL; non-X CAST share 0.0038-0.0052

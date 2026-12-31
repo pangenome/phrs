@@ -1,0 +1,4 @@
+map leptotene_rep1: 436174 contacts in wg table; domains 21 chroms; sat bins built 2.3s
+  leptotene_rep1: 200000 contacts 18.5s
+  leptotene_rep1: 400000 contacts 35.1s
+done leptotene_rep1: 436174 contacts 38.1s -> work/leptotene_rep1.json

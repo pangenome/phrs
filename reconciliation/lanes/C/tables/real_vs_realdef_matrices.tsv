@@ -1,0 +1,11 @@
+key	file	labs	mantel_rho	arm_elems	rho_vs_real_def	rho_vs_upstream_flank	rho_vs_upstream_PHR	chr1_p_homolog_elem
+step2.HG002.real	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2/HG002.real/stats_50000/hg002_contact_matrix.tsv	77	0.771479	41	0.635928	0.635928	0.654488	0.173482
+step2.HG002.real_def	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2/HG002.real_def/stats_50000/hg002_contact_matrix.tsv	77	0.524258	41	1	1	0.565901	1
+step2.HG002.301	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2/HG002.301/stats_50000/hg002_contact_matrix.tsv	77	0.500312	41	0.780662	0.780662	0.510829	0.989175
+upstream.flank.HG002.50000	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/upstream/flank_HG002_50000/hg002_contact_matrix.tsv	77	0.524258	41	1	1	0.565901	1
+upstream.PHR.HG002.50000	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/upstream/HG002_50000/hg002_contact_matrix.tsv	77	0.655415	41	0.565901	0.565901	1	0.262963
+step2.CHM13.real	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2/CHM13.real/stats_50000/chm13_contact_matrix.tsv	38	0.760214	38	0.603066	0.603066	0.688489	nan
+step2.CHM13.real_def	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2/CHM13.real_def/stats_50000/chm13_contact_matrix.tsv	38	0.532968	38	1	1	0.598074	nan
+step2.CHM13.301	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/step2/CHM13.301/stats_50000/chm13_contact_matrix.tsv	38	0.531766	38	0.773967	0.773967	0.589066	nan
+upstream.flank.CHM13.50000	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/upstream/flank_CHM13_50000/chm13_contact_matrix.tsv	38	0.532968	38	1	1	0.598074	nan
+upstream.PHR.CHM13.50000	/moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/upstream/CHM13_50000/chm13_contact_matrix.tsv	38	0.673468	38	0.598074	0.598074	1	nan

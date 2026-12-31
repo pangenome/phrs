@@ -1,0 +1,3 @@
+wrote series_bridge.tsv rows 840
+wrote series_bridge_50kb_compact.tsv
+wrote attrition_50kb.tsv rows 60

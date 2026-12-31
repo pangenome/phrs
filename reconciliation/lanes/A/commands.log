@@ -1,0 +1,52 @@
+# Lane A — commands log
+# Working directory /home/erikg/phrs/reconciliation/lanes/A (all writes here)
+# Repo /home/erikg/phrs ; data /moosefs/guarracino/HPRCv2/PHR_III
+# Python: /usr/bin/python3 (numpy 1.26.4, scipy 1.11.4, pandas 2.1.4)
+# Cooler python: /moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3 (cooler 0.10.4)
+
+# 0. provenance and shared module
+md5sum /home/erikg/phrs/data/hprcv2.1Mb.subtelo.arm_dist_matrix.final33.tsv \
+       /home/erikg/phrs/data/hprcv2.1Mb.subtelo.arm-leiden-k15.assignments.tsv \
+       /home/erikg/phrs/data/hprcv2.1Mb.subtelo.arm-leiden.communities.tsv \
+       /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_CHM13_hic_50000/chm13_contact_matrix.tsv \
+       /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_CHM13_hic_50000/chm13_global_test.tsv \
+       /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_HG002_hic_50000/hg002_contact_matrix.tsv \
+       /moosefs/guarracino/HPRCv2/PHR_III/pggb_final33/cascade_flank/flank_HG002_hic_50000/hg002_global_test.tsv \
+       > tables/original_md5.txt
+cp /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/contact_copies.py scripts/contact_copies.py
+md5sum scripts/contact_copies.py /moosefs/guarracino/HPRCv2/PHR_III/simhic_final33/flank_bridge/scripts/contact_copies.py >> tables/original_md5.txt
+# md5 checks (outputs recorded in report):
+#   audit_sources/flank_bridge/* tables equal moosefs tables (series2_*, thin2_*, step2_mantel_inter, step4b, armsets)
+#   pggb_final33 50kb matrices equal upstream/ and pggb_clean28 50kb (the distance matrix/other resolutions differ in clean28)
+#   pairs_flank_CHM13.v3 md5 24aeed913e0bce579ed355807bd16f50 ; HG002 af3f7757ec61def78dcc79bc4863fa7b
+#   data_fb/{CHM13,HG002}.places.tsv.gz equal realdist/neighbours copies
+
+# 1. original flank statistic (matrices pggb_final33/cascade_flank, 50/20/10 kb, rho and B/W)
+python3 scripts/01_original_flank.py > logs_01.txt 2>&1
+
+# 2. balance weights at 10/20/50 kb from the real mcool (window bins only; 50 kb verified against data_fb)
+/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3 scripts/00_weights_from_mcool.py > logs_00.txt 2>&1
+
+# 3. independent sequential bridge (HiC-Pro pairs, reads, places, copies, weights); 2 genomes x 3 resolutions x 5 arm sets
+nohup bash scripts/run_bridge_all.sh > logs_bridge_all.txt 2>&1 &   # runs:
+#   python3 scripts/02_bridge.py --genome {CHM13,HG002} --res {50000,20000,10000} --armsets 0,1,2,3,4 --out tables/bridge_{G}_{R}.tsv
+python3 scripts/09_verify_bridge.py > logs_09.txt 2>&1   # vs stored series2 tables
+python3 scripts/08_build_tables.py > logs_08.txt 2>&1    # series_bridge.tsv, series_bridge_50kb_compact.tsv, attrition_50kb.tsv
+
+# 4. side shares (bin overhang coordinate correction) and PHR-side subset Mantel
+python3 scripts/03_side_shares.py > logs_03.txt 2>&1
+
+# 5. clean-arm list from the 5 Mb PHR call (six genomes)
+python3 scripts/04_clean_arms.py > logs_04.txt 2>&1
+
+# 6. leave-one-arm-out and haplotype/reference comparisons
+nice -n 10 python3 scripts/05_influence.py > logs_05.txt 2>&1
+
+# 7. six-genome exact-window extension (places tables, 0-100 kb and 100-600 kb, margins 0,1,2,3,9)
+python3 scripts/06_six_genomes.py > logs_06.txt 2>&1
+
+# 8. contact-free simulation checkpoint from stored step2 matrices
+python3 scripts/07_sim_check.py > logs_07.txt 2>&1
+
+# 9. published-matrix proportionality and zero-contact summary
+python3 scripts/10_rebuild_check.py > logs_10.txt 2>&1

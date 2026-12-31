@@ -1,0 +1,18 @@
+{
+ "config": "exclean_m9",
+ "file": "/home/erikg/phrs/reconciliation/lanes/D/tables/matrices/CHM13_exclean_m9.tsv",
+ "genome": "CHM13",
+ "n_arms": 32,
+ "n_clean_excluded": [
+  "chr13_p",
+  "chr14_p",
+  "chr15_p",
+  "chr21_p",
+  "chr22_p",
+  "chrX_p"
+ ],
+ "n_pairs": 496,
+ "pairs_in_window": 210,
+ "pairs_universe": 12562,
+ "pairs_weighted": 189
+}

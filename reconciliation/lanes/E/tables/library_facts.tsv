@@ -1,0 +1,13 @@
+item	value
+dataset	Zuo et al. 2021 Nat Commun 12:5827; GEO GSE155638; SRR12376885-SRR12376892
+stages	leptotene, zygotene, pachytene, diplotene; 2 replicates each; 8 paired-end runs
+library_assay	Hi-C (HiC-Pro 3.0.0; bowtie2 --very-sensitive-local -L 30 --score-min G,20,8 --local --reorder)
+read_length_bp	150 (all 872,348 monomer rows of leptotene_rep1 contact_reads table; length column)
+restriction_enzyme_motif	GATC (DpnII/MboI; used by contact_direction.py); 120-bp minor satellite unit has 0 GATC; HiC-Pro config has empty LIGATION_SITE and GENOME_FRAGMENT (no fragment-aware filtering)
+diploid_reference	B6.PanSN.fa (GCA_964188535, chr1-19 + unplaced) + CAST.PanSN.fa; 78 trimmed 1 Mb flanks, 49 PHRs, 27 arms; chrX present only as chrX_MATERNAL
+haploid_reference	B6 chr1-19 (B6.PanSN.fa) + mhaESC v1.1 chrX/chrY + chrM (index_b6xym); 27 PHRs on 27 ends
+phr_sets	published 49-PHR diploid set (344 arm pairs; 318 after sat050) vs haploid 27-PHR set (345 arm pairs; 27 ends)
+strain_check	first 1M R1 reads/run to B6+CAST diploid index: 13.5-21.0% MAPQ30 reads on CAST; 97% of those are chrX_MATERNAL (no chrX_PATERNAL in index); CAST non-X share 0.38-0.52%, consistent with B6
+duplicate_handling	HiC-Pro RM_DUP=1: merge_persample removes duplicate pairs by (chr1, chr2, pos1, pos2, strand1, strand2); 21.5-42.0% of raw valid pairs are removed as duplicates by position (e.g. leptotene_rep1 554,727,909 -> 382,782,273)
+mapq_handling	HiC-Pro MIN_MAPQ=0; RM_MULTI=0, RM_SINGLETON=1; of PHR-PHR interchromosomal pairs, 97.0-98.9% have both-mate minimum MAPQ 0-1, 1.1-3.0% >=2, 0-9 contacts per map (3-13 per stage) >=20
+satellite_reference	RepeatMasker 4.2.4 / Dfam 4.0 on 78 flanks: p-arm flank 95.89% satellite, q-arm 0.14%; p-arm PHRs 94.42% (15.61/16.53 Mb), q-arm PHRs 1.56% (0.03/2.10 Mb); mask bed has no chrX_PATERNAL/chrY_PATERNAL entries

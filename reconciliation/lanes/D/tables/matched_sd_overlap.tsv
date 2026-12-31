@@ -1,0 +1,8 @@
+genome	caliper	source	n_rows	n_PHR_pairs_total	n_PHR_pairs_with_control	n_controls_total	n_PHR_pairs_with_contact	n_contact_rows_PHR	n_contact_rows_control	n_controls_with_contact	n_matched_PHR_with_both_contact	identity_matchedPHR	identity_unmatchedPHR	identity_controls
+CHM13	0.25	select	593	357	100	236						0.95123283	0.9686993813229572	0.9504300000000001
+CHM13	0.5	select	855	357	179	498						0.9541628435754189	0.973504915730337	0.9519664959839358
+HG002	0.25	select	1285	734	215	551						0.9497655023255813	0.9694899306358383	0.9484346515426497
+HG002	0.5	select	1803	734	380	1069						0.951594602631579	0.9767200790960451	0.9489361328344247
+CHM13	0.25	contact_hic	6408	357	70	236	315.0	720.0	5688.0	166.0	70.0			
+HG002	0.25	contact_hic	30861	734	177	551	641.0	2885.0	27976.0	465.0	177.0			
+HG002	0.25	contact_porec	31692	734	183	551	647.0	2814.0	28878.0	469.0	183.0			

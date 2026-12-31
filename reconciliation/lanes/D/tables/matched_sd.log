@@ -1,0 +1,4 @@
+CHM13 0.25 hic PHR 720 control 5688 matched PHR 70 matched control 154 groups 70
+HG002 0.25 hic PHR 2885 control 27976 matched PHR 177 matched control 435 groups 177
+HG002 0.25 porec PHR 2814 control 28878 matched PHR 183 matched control 455 groups 183
+wrote matched_sd_* tables

@@ -1,0 +1,79 @@
+# Lane C — command log (2026-12-31)
+# Working directory: /home/erikg/phrs/reconciliation/lanes/C
+# No git commands were run. No files outside reconciliation/lanes/C were modified.
+# Python: system python3 (numpy 1.26.4, scipy 1.11.4, pandas 2.1.4) unless noted.
+# cooler-dependent script 05 used: /moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3
+#   (cooler 0.10.4, numpy 1.26.4, scipy 1.17.0, pandas 3.0.0)
+
+# 00 resolve step2 .real vs .real_def and recompute gate Mantel from stored matrices
+python3 scripts/00_resolve_real_vs_realdef.py
+
+# 01 independent recomputation of the real exact-100kb-window 50kb series + arm-pair weights
+python3 scripts/01_real_exact_series.py
+
+# 02 exact-window Mantel + MAPQ response + truth false counts for one contact-free simulation
+python3 scripts/02_sim_exact.py CHM13 301
+for g in CHM13 HG002; do for s in $(seq 301 313); do echo "$g $s"; done; done | \
+  xargs -P 26 -n 2 sh -c 'python3 scripts/02_sim_exact.py "$0" "$1" > /dev/null'
+
+# 03 aggregate 13 seeds, compare arm-pair matrices real vs sim, residual Mantel
+python3 scripts/03_compare_armpairs.py
+
+# 04 clean-arm structure: sim-positive vs sim-zero arm pairs, leverage
+python3 scripts/04_cleanarm_structure.py
+
+# 05 real vs simulated cis depth in flank and PHR windows (cooler)
+/moosefs/guarracino/condatools/porec/1.0-rebuilt/bin/python3 scripts/05_depth_flank_vs_phr.py
+
+# 06 planted-contact denominator, margin table, missing-alt-placement verification
+python3 scripts/06_planted_contacts.py
+
+# 07 Hi-C read/contact calibration real vs sim (monomers, RepeatMasker, check tables)
+python3 scripts/07_hic_read_calibration.py
+
+# 08 clean-arm sensitivity (partial PHR arms, leave-one-arm-out), thinning recheck, residual permutation p
+python3 scripts/08_cleanarm_sensitivity.py
+
+# 09 published-bin decomposition: in/phr/far mate classes, weight shares, rho by subset
+python3 scripts/09_published_bins_decomposition.py
+
+# 10 Pore-C and CiFi monomer calibration from raw contact_reads tables + restriction motifs
+python3 scripts/10_porec_cifi_calibration.py
+
+# 11 real vs sim MAPQ filter response (exact window, all arms and clean arms)
+python3 scripts/11_mapq_response.py
+
+# 12 arm-level Mantel of contact-free step2 matrices on published bins vs real_def
+python3 scripts/12_published_bin_sim_check.py
+
+# 13 contact-level check-table summary (extra_edits, one_end, aligned length/edits)
+python3 scripts/13_contact_check_summary.py
+
+# 14 planted margin-filter retention vs real flank margin-filter retention
+python3 scripts/14_transfer.py
+
+# 15 raw/weighted arm-pair counts by similarity class
+python3 scripts/15_class_counts.py
+
+# 16 summary tables (planted_vs_stored, PHR calibration, headline)
+python3 scripts/16_summaries.py
+
+# 17 simple Poisson mixture model comparison (diagnostic; overdispersed)
+python3 scripts/17_simple_mixture.py
+
+# 18 thin13 comparison summary (inline)
+python3 - <<'PY'
+# reads flank_bridge/point2/thin13_{CHM13,HG002}_a3.tsv; writes tables/thin13_comparison.tsv
+PY
+
+# 19 Pore-C psim121+psim122 combined check (inline)
+python3 - <<'PY'
+# reads realdist/contact_reads/psim121.tsv.gz + psim122.tsv.gz; writes tables/porec_psim121_122_combined.tsv
+PY
+
+# 20 md5 manifest of primary inputs
+md5sum <13 primary inputs> > tables/inputs_manifest.tsv
+
+# Notes on failed/aborted attempts:
+# - scripts/00 and 01 had minor script bugs fixed before producing final tables; no data were altered.
+# - scripts/10 first attempt had a wrong psim121 path and was rerun with the corrected path.
