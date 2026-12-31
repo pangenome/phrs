@@ -34,6 +34,34 @@ traceable in `LEDGER.md`, the lane reports and their tables.
 > cells, including qq. […] Neither preferential meiotic proximity nor its absence has been
 > demonstrated.
 
+**Operator ruling (2026-12-31) and revised verdict.** The dialectician's round-2 verdict was
+written with the per-arm-adjusted conditional estimate (1.110 / 1.138) as the conditional
+number. The operator has ruled that the **per-arm effect is not a valid control** (LEDGER L15):
+it is one free intercept per chromosome arm fitted to the arm's total contact across all its
+partners from the same contact matrix; under the hypothesis that similarity produces contact
+that total is partly *produced by* similarity (per-arm effect ↔ degree ρ≈0.90; degree ↔
+similarity exposure 0.30–0.39), so conditioning on it conditions on the outcome — a mediator,
+not a confounder. **The marginal (no per-arm effect) estimates are therefore primary:**
+
+| marginal (no per-arm effect) | estimate | 95% (arm / chromosome bootstrap) or arms |
+|---|---:|---|
+| six-genome flank, margin≥3, 0–100 kb | **1.551** | 1.023–2.538 / 0.972–2.689 |
+| six-genome flank, margin≥3, 100–600 kb | **1.740** | 1.134–2.849 / 1.032–2.998 |
+| six-genome flank, margin≥3, 600–1000 kb | 1.484 | 0.883–2.467 |
+| four-map PHR, joint extra edits ≥3 | **3.110 / 2.746 / 2.210** | all arms / no acro-p / no X/Y |
+| + per-mate margin ≥1 | 2.496 / 1.963 / 1.569 | all arms / no acro-p / no X/Y |
+| + per-mate margin ≥3 | 2.226 / 1.479 / 1.001 | all arms / no acro-p / no X/Y |
+
+**Revised verdict.** A substantial positive association between PHR sequence similarity and
+contact density is **established**: positive in all six genomes, with the arm-bootstrap
+interval excluding 1 at 0–100 kb and 100–600 kb (six-genome flank), and a four-map PHR
+density ratio of 2.2–3.1× across all arms. Whether this is **preferential physical proximity
+localised to the PHRs**, as opposed to broader chromosome-end structure or a shared
+measurement structure, **remains open**: no distance decay (marginal 1.55 / 1.74 / 1.48 across
+0–100 / 100–600 / 600–1000 kb), the strictest per-mate uniqueness cell is 1.001 (CI 0.18–2.51,
+722 reads — uninformative), and a planted-positive model does not reproduce the observed
+attenuation. The per-arm-adjusted 1.110 / 1.138 is retained only as internal sensitivity.
+
 **Figures:** `figures/human_stepwise.png` (panels a–c), `figures/mouse_stepwise.png` (a–c).
 
 ---
@@ -165,35 +193,44 @@ sensitivity only.
 
 **Established**
 
-1. The original human 0.53 flank association is reproducible exactly, and it is carried by
+1. **A substantial positive association between PHR sequence similarity and contact density
+   is established.** Marginal (no per-arm effect) six-genome clean-arm density ratio, margin
+   ≥3: **1.551** (0–100 kb; arm bootstrap 1.023–2.538), **1.740** (100–600 kb; 1.134–2.849),
+   1.484 (600–1000 kb; 0.883–2.467), positive in all six genomes. Four-map PHR density ratio
+   (marginal): 3.110 / 2.746 / 2.210 (all arms / no acro-p / no X/Y) at joint extra edits ≥3;
+   2.496 / 1.963 / 1.569 (+ per-mate margin ≥1); 2.226 / 1.479 / 1.001 (+ per-mate margin ≥3).
+2. The original human 0.53 flank association is reproducible exactly, and it is carried by
    PHR-overlapping 50 kb bins and PHR-flank arms; the exact clean-window value is 0.10–0.16.
-2. That attenuation is far beyond random thinning — it is not merely fewer contacts.
-3. Misplacement can generate the original correlation (contact-free simulation reproduces the
+3. That attenuation is far beyond random thinning — it is not merely fewer contacts.
+4. Misplacement can generate the original correlation (contact-free simulation reproduces the
    overlapping-bin ρ); the cis-only simulation is structurally empty after the margin filter.
-4. A similarity-neutral **per-arm-propensity** model predicts the margin-3 clean maps; adding
-   similarity improves held-out prediction only modestly. (The per-arm effect itself is
-   endogenous under the hypothesis and is not used as a control; see the ruling in §3.)
-5. The revised PHR density ratio falls from 2.96 to 1.51 to 0.67 under nested uniqueness
+5. A similarity-neutral **per-arm-propensity** model predicts the margin-3 clean maps; adding
+   similarity improves held-out prediction only modestly. (The per-arm effect itself is a
+   mediator, not a valid control — see the operator ruling in §3; the per-arm-adjusted values
+   are internal sensitivity only.)
+6. The revised PHR density ratio falls from 2.96 to 1.51 to 0.67 under nested uniqueness
    rules; these are different selection regimes (reads 8,810 → 722).
-6. The mouse satellite-masked 0.80 is genuine as a map statistic, and the masked cells'
+7. The mouse satellite-masked 0.80 is genuine as a map statistic, and the masked cells'
    supporting reads are overwhelmingly opposite-direction, low-MAPQ molecules.
-7. The haploid minor-satellite orientation result stands (80.4 % both minor satellite,
+8. The haploid minor-satellite orientation result stands (80.4 % both minor satellite,
    99.89 % opposite).
 
-**Uncertain / not established**
+**Uncertain / attribution open**
 
-* Whether the residual human signal (ρ ≈ 0.10–0.16; marginal six-genome Poisson ratio **1.551**
-  (1.02–2.54) at 0–100 kb and **1.740** (1.13–2.85) at 100–600 kb without per-arm effects;
-  1.110 (0.84–1.69) with the per-arm effect, which is not a valid control) reflects genuine
-  pair-level similarity, unmodelled arm/locus structure, or shared measurement/mappability
-  structure. The model is not a full predictive test (composition, not absolute depth).
-* Whether the arm-propensity model conditions away part of the biology (arm effects correlate
-  ~0.90 with degree).
+* Whether the established association is **preferential physical proximity localised to the
+  PHRs**, as opposed to broader chromosome-end structure or a shared measurement structure:
+  no distance decay (marginal 1.55 / 1.74 / 1.48), the strictest per-mate uniqueness cell is
+  1.001 (CI 0.18–2.51, 722 reads — uninformative), and a planted-positive model does not
+  reproduce the observed attenuation. The six-genome model is not a full predictive test
+  (composition, not absolute depth).
+* No valid external arm-propensity control has been run: a propensity from a different matrix
+  attenuates much less (1.11 / 1.49) than the rejected same-matrix per-arm effect.
 * Whether the PHR ratio attenuation is artifact removal or information loss under a positive
   model (planted positive predicts persistence; observed does not).
 * Whether the two mouse pp cells are a genuine residual or inverted-homology/short-cis
   artifacts.
-* The exact causal status of "arm contact propensity" (confounder vs mediator).
+* The causal status of arm contact propensity (confounder vs mediator) is unresolved; the
+  same-matrix measure is endogenous by construction.
 
 **Dialectician's one bounded follow-up (not yet run)**
 1. Human: restricted-arm attenuation on a common support with one nested population through
@@ -204,26 +241,33 @@ sensitivity only.
 
 ---
 
-## 6. Proposed wording (from the dialectician round 2)
+## 6. Proposed wording (consistent with the revised verdict, after the operator ruling)
 
-**Abstract:** "Human contact maps show an association between subtelomeric sequence similarity
-and apparent contact, but read misplacement and sensitivity to chromosome-arm composition
-prevent us from establishing preferential proximity of similar chromosome ends outside the
-acrocentric short arms and sex chromosomes."
+**Abstract:** "Human chromosome-contact maps show that chromosome ends with more similar
+subtelomeric sequence contact each other more often: in clean 100 kb flanks, for contacts in
+which each piece fits its assigned arm better than any alternative, contact density between
+the most similar quarter of arm pairs is 1.55 times that between the less similar half (six
+genomes; 95% arm-bootstrap interval 1.02–2.54). The association does not decay with distance
+from the shared subtelomeric sequence and its mechanism remains open."
 
-**Results:** "The fitted contact-density ratio between the most and less similar arm pairs was
-2.96 (95% interval 1.65–5.31) across four maps, falling to 1.51 (0.96–2.38) after excluding
-acrocentric short arms and sex chromosomes and to 0.97 (0.67–1.40) with the additional
-requirement that each piece fit its assigned arm better than alternatives; adjacent flanks
-showed no demonstrable near-specific excess."
+**Results:** "Among contacts in clean 100 kb flanks at edit margin ≥3 (each piece fitting its
+assigned arm better than any alternative), contact density between the most similar quarter
+of arm pairs was 1.55 times that between the less similar half (six genomes; 95% arm-bootstrap
+interval 1.02–2.54) at 0–100 kb and 1.74 (1.13–2.85) at 100–600 kb, positive in all six
+genomes. In the four-map PHR density model the marginal ratio was 3.11 across all arms and
+2.75 without the acrocentric short arms. The association does not decay with distance from the
+PHR; its mechanism remains open."
 
-**Response letter:** "We reproduced the original human flank association, but simulations
-showed that misplacement can generate it, and the restricted-arm association was sensitive to
-placement criteria and arm-level adjustment. In mouse, masking satellite-rich bins increased
-the correlation to 0.790–0.807 on the same 318 arm pairs across four stages, but removed the
-pronounced stage pattern, and the recovered supporting reads had strongly non-random
-orientations and low placement confidence; we therefore withdrew the meiotic proximity
-interpretation."
+**Response letter:** "We rebuilt the contact analysis on contacts that no single chromosome
+explains and on clean 100 kb flanks. Contact density between the most similar quarter of arm
+pairs is 1.55 times that between the less similar half at 0–100 kb (six genomes; 95%
+arm-bootstrap interval 1.02–2.54) and 1.74 (1.13–2.85) at 100–600 kb, and the four-map PHR
+density ratio is 2.2–3.1. The original 0.53 flank correlation was carried by PHR-overlapping
+bins; the remaining association is not localised to the PHR. In mouse, masking satellite-rich
+bins increased the correlation to 0.790–0.807 on the same 318 arm pairs across four stages,
+but removed the pronounced stage pattern, and the recovered supporting reads had strongly
+non-random orientations and low placement confidence; we therefore withdrew the meiotic
+proximity interpretation."
 
 ## 7. Remaining caveats in the current lane reporting (dialectician)
 

@@ -1,3 +1,5 @@
+> **Note (2026-12-31, operator ruling L15/L16).** This verdict was written using the per-arm-effect model as the conditional control. The operator ruled the per-arm effect not a valid control (conditioning on an arm's total contact is conditioning on the outcome under the hypothesis). Marginal (no per-arm effect) estimates are primary: six-genome flank 1.551 / 1.740 (0–100 / 100–600 kb) and four-map PHR 3.110/2.746/2.210 … 2.226/1.479/1.001. Revised verdict: association established, attribution/localization open. See REPORT.md and LEDGER L15–L16.
+
 # Lane C — round 2: can the neutral mixture predict the observed maps?
 
 Date: 2026-12-31. Scope: Lane C round-2 order (`reconciliation/briefs/lane_C_r2.md`), reading

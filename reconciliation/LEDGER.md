@@ -187,3 +187,20 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   estimates are primary: 1.551 (0–100 kb) / 1.740 (100–600 kb) six-genome flank; four-map PHR
   marginal 3.110/2.746/2.210 (joint), 2.496/1.963/1.569 (margin>=1), 2.226/1.479/1.001 (margin>=3).
   Valid control would need an external propensity.
+
+## 2026-12-31 · L16 · Revised verdict after per-arm ruling
+- Per-arm effects ruled not a valid control (L15): conditioning on an arm's total contact is
+  conditioning on the outcome under the hypothesis. Marginal (no per-arm effect) estimates primary:
+  six-genome flank 1.551 [arm 1.023–2.538; chr 0.972–2.689] 0–100 kb, 1.740 [1.134–2.849;
+  1.032–2.998] 100–600 kb, 1.484 [0.883–2.467] 600–1000 kb; four-map PHR marginal
+  3.110/2.746/2.210 (joint), 2.496/1.963/1.569 (margin>=1), 2.226/1.479/1.001 (margin>=3) for
+  all arms / no acrocentric / no X/Y.
+- Revised verdict: the association between PHR sequence similarity and contact density is
+  established (positive in all six genomes; arm-bootstrap CI excludes 1 at 0–100 and 100–600 kb);
+  whether it is preferential physical proximity localised to the PHRs or broader chromosome-end
+  structure / shared measurement remains open (caveats: no distance decay 1.55/1.74/1.48;
+  strictest per-mate uniqueness cell 1.001, CI 0.18–2.51, 722 reads; planted-positive model
+  does not reproduce the observed attenuation).
+- Annotated accordingly (dated head note, original text unchanged): dialectician_round2.md,
+  lanes/D/report_r2.md, lanes/D/report.md, lanes/C/report_r2.md, lanes/B/report_r2.md.
+  REPORT.md amended by the parallel worker.
