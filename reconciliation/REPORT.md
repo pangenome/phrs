@@ -93,6 +93,28 @@ Four maps together, density ratio most-similar quarter / less-similar half (95% 
 | + each mate fits own arm, margin ≥1 | 1.758 (0.970–3.189) | 1.223 (0.730–2.049) | 0.969 (0.672–1.399) |
 | + each mate margin ≥3 | 1.612 (0.377–6.889) | 0.965 (0.226–4.132) | 0.665 (0.176–2.509) |
 
+**Operator ruling (2026-12-31): the per-arm effect in these numbers is not a valid control, and
+is not used.** Every model above includes one free effect per chromosome arm — the arm's total
+contact across all its partners, fitted from the same contact matrix. Under the hypothesis that
+similarity produces contact, that total is partly *produced by* similarity, so conditioning on
+the per-arm effect conditions on the outcome (per-arm effect ↔ degree ρ≈0.90; degree ↔
+similarity exposure 0.30–0.39). It is a mediator, not a confounder. The **marginal** estimates
+without per-arm effects are the ones to quote:
+
+| marginal (no per-arm effect) | estimate |
+|---|---:|
+| six-genome flank, margin≥3, 0–100 kb | **1.551** (arm bootstrap 1.023–2.538; chromosome 0.972–2.689) |
+| six-genome flank, margin≥3, 100–600 kb | **1.740** (1.134–2.849; 1.032–2.998) |
+| four-map PHR, joint extra edits ≥3 | 3.110 / 2.746 / 2.210 (all arms / no acro-p / no X/Y) |
+| + per-mate margin ≥1 | 2.496 / 1.963 / 1.569 |
+| + per-mate margin ≥3 | 2.226 / 1.479 / 1.001 |
+
+A legitimate arm-propensity control would have to be external (uniquely mappable non-PHR
+contact, another cell type, a contact-free null); Lane D's donor-propensity test from a
+different matrix attenuates much less (1.11 / 1.49), consistent with the same-matrix per-arm
+term being mostly endogenous. The per-arm-adjusted values above remain as an internal
+sensitivity only.
+
 * Retained reads fall 8,810 → 2,679 → 722; read weight 6,308 → 1,456 → 327; simulated
   reassigned weight 50.8 % → 0.58 % → 0.
 * These are **different selection rules**, not three estimates with interchangeable precision:
@@ -148,8 +170,9 @@ Four maps together, density ratio most-similar quarter / less-similar half (95% 
 2. That attenuation is far beyond random thinning — it is not merely fewer contacts.
 3. Misplacement can generate the original correlation (contact-free simulation reproduces the
    overlapping-bin ρ); the cis-only simulation is structurally empty after the margin filter.
-4. A similarity-neutral arm-propensity background predicts the margin-3 clean maps; adding
-   similarity improves held-out prediction only modestly.
+4. A similarity-neutral **per-arm-propensity** model predicts the margin-3 clean maps; adding
+   similarity improves held-out prediction only modestly. (The per-arm effect itself is
+   endogenous under the hypothesis and is not used as a control; see the ruling in §3.)
 5. The revised PHR density ratio falls from 2.96 to 1.51 to 0.67 under nested uniqueness
    rules; these are different selection regimes (reads 8,810 → 722).
 6. The mouse satellite-masked 0.80 is genuine as a map statistic, and the masked cells'
@@ -159,10 +182,11 @@ Four maps together, density ratio most-similar quarter / less-similar half (95% 
 
 **Uncertain / not established**
 
-* Whether the residual human signal (ρ ≈ 0.10–0.16; ratio ≈ 1.1; six-genome Poisson 1.110
-  [0.84–1.69]) reflects genuine pair-level similarity, unmodelled arm/locus structure, or
-  shared measurement/mappability structure. The model is not a full predictive test
-  (composition, not absolute depth).
+* Whether the residual human signal (ρ ≈ 0.10–0.16; marginal six-genome Poisson ratio **1.551**
+  (1.02–2.54) at 0–100 kb and **1.740** (1.13–2.85) at 100–600 kb without per-arm effects;
+  1.110 (0.84–1.69) with the per-arm effect, which is not a valid control) reflects genuine
+  pair-level similarity, unmodelled arm/locus structure, or shared measurement/mappability
+  structure. The model is not a full predictive test (composition, not absolute depth).
 * Whether the arm-propensity model conditions away part of the biology (arm effects correlate
   ~0.90 with degree).
 * Whether the PHR ratio attenuation is artifact removal or information loss under a positive

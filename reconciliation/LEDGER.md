@@ -178,3 +178,12 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
 - One bounded follow-up recommended by the dialectician (human restricted-arm attenuation on
   common support; mouse chr12 exception; held-out count maps) — not run; recorded as open.
 - Nothing in submission/ or response/ edited; no correspondence; no data released.
+
+## 2026-12-31 · L15 · Operator ruling: per-arm effects are not a valid control
+- Operator rejected the per-arm effect (one free effect per arm = the arm's total contact
+  fitted from the same pair matrix) as a confounder control: under the hypothesis similarity
+  produces contact, the arm total is partly the outcome (mediator). Recorded in REPORT.md §3:
+  per-arm-adjusted 1.110/1.138 is internal sensitivity only; the marginal (no per-arm effect)
+  estimates are primary: 1.551 (0–100 kb) / 1.740 (100–600 kb) six-genome flank; four-map PHR
+  marginal 3.110/2.746/2.210 (joint), 2.496/1.963/1.569 (margin>=1), 2.226/1.479/1.001 (margin>=3).
+  Valid control would need an external propensity.
