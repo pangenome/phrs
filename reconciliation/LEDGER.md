@@ -130,3 +130,7 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
 ## 2026-12-31 · L11 · Lane C HG002 edit search inspected (left running)
 - genome_edits.exhaustive on HG002.fa.gz (~31 cores), output tmp/sim_edits_HG002.tsv growing;
   same as L9 (CHM13). Left running.
+
+## 2026-12-31 · L12 · Lane E round 2 diploid feature pass inspected (left running)
+- r2_diploid_feature_analysis.py (GATC cut distance, orientation, per-run targets and controls),
+  ~103% CPU, reading (rchar 47.0 -> 47.2 MB in 5 s), log buffered, left running.
