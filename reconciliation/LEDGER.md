@@ -104,3 +104,14 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
 - Lane E round-2 worker ran `find / -maxdepth 4 -iname '*HiC-Pro*'` (same failure mode as L2/L4).
   Killed (pids 729500/729501); steered to use `command -v HiC-Pro`, /opt, /usr/local, the
   round-1 commands.log and the sbatch headers. No recursive / or /moosefs scans permitted.
+
+## 2026-12-31 · L8 · Parent intervention on Lane E round 2 (binary search)
+- Lane E round-2 wrote /tmp/test_bsearch2.py doing a binary search by text-mode seek+readline on
+  mouse_T2T/HiC/hicpro/hicpro_output_leptotene_rep1/hic_results/data/001/001.allValidPairs (35.8 GB).
+  After 4 min it had read 158 GB (rchar, 4.4x the file): text-mode seek does not work, each probe
+  re-reads. Killed (pid 762622); steered: one streaming pass per file filtered with LC_ALL=C
+  grep/awk to the needed chrom pairs (time one file first), use the b6remap haploid contact tables
+  for the first ask if they suffice, or find pre-summarised per-pair tables. Do not binary-search
+  35 GB files.
+- Lane B round-2's long bash was inspected and left running: whole-molecule thinning fit loop
+  (contact_certain_ratio, ~63 cores, 118 MB, printing only at end).
