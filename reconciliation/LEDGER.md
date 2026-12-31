@@ -115,3 +115,9 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   35 GB files.
 - Lane B round-2's long bash was inspected and left running: whole-molecule thinning fit loop
   (contact_certain_ratio, ~63 cores, 118 MB, printing only at end).
+
+## 2026-12-31 · L9 · Lane C round 2 long bash inspected (left running)
+- `genome_edits.exhaustive` on CHM13.fa.gz (64 threads, ~24 cores) writing
+  reconciliation/lanes/C/tmp/sim_edits_CHM13.tsv: legitimate whole-genome edit search for simulated
+  reads (dialectician order C). File growing (55.7 -> 60.0 KB in 8 s), left running.
+- Lane B round-2's second thinning-fit loop also left running (pid 823908, ~60 cores).
