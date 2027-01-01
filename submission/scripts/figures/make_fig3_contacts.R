@@ -9,7 +9,7 @@ frame_ <- function(xlim, ylim, xat, xlab, rows, y, log = "", xl = as.character(x
   axis(1, at = xat, labels = FALSE, tcl = tcl, mgp = c(0, L$tx, 0)); mtext(xl, side = 1, at = xat, line = L$tx, padj = 0, cex = st_cex(ST[["tick"]]) * par("cex")); mtext(xlab, side = 1, line = L$x, padj = 0, cex = st_cex(ST[["title"]]) * par("cex"))
   mtext(rows, side = 2, at = y, line = L$t - .pl(1), las = 1, cex = st_cex(ST[["tick"]]) * par("cex")); box(lwd = 0.75)
 }
-point <- function(x, lo, hi, y, col, pch, bg = col) { segments(lo, y, hi, y, col = col, lwd = 1); points(x, y, pch = pch, col = col, bg = bg, cex = st_cex(5), lwd = 0.75) }
+point <- function(x, lo, hi, y, col, pch, bg = col) { if (!is.na(lo) && !is.na(hi)) segments(lo, y, hi, y, col = col, lwd = 1); points(x, y, pch = pch, col = col, bg = bg, cex = st_cex(5), lwd = 0.75) }
 draw <- function() {
   layout(rbind(1:2, c(3, 0)), widths = c(162, 174), heights = c(150, 138)); par(cex = 0.83, family = "sans"); st_scale(1); m <- st_mar("HG002 Pore-C", "0", top_pt = 26, right_pt = 5)
   # a

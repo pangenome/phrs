@@ -330,7 +330,7 @@ A test of single PHRs against matched segmental duplications far from the telome
 
 We could not ask the same question in meiosis.
 In Hi-C maps of mouse spermatocytes \cite{Zuo2021}, 80.4\% of the read pairs between PHRs of two chromosomes have both mates on minor satellite, a sequence at the centromere side of mouse chromosomes that the restriction enzyme of this experiment does not cut, and 99.9\% of them have the opposite directions of an uncut piece.
-Over four stages of meiotic prophase only 67 contacts can be ligations that no single chromosome explains, too few for a test.
+Over four stages of meiotic prophase 67 contacts met the combined placement, satellite and cut-distance criteria; 35 had the same direction, too few for a reliable arm-level test.
 
 \subsection*{Non-homologous ends are homogenized, most strongly near the telomere}
 
@@ -1099,7 +1099,7 @@ The compartment is the mean first eigenvector of the Hi-C map of the genome at 1
 The classes of similarity are three: the pairs without shared sequence together with the less similar half of the pairs with shared sequence, the third quarter of the pairs with shared sequence, and their most similar quarter (192 of 801 pairs in HG002, 165 of 688 in CHM13).
 The two arms of one chromosome are not among the pairs, nor are Xp with Yp and Xq with Yq, because X and Y are homologs at their pseudoautosomal ends.
 We fitted the observed numbers with a Poisson likelihood and a small ridge penalty (0.01) on the covariates, where covariates and distances belong to each map and the effect of the similarity class is common to the maps.
-We estimated the densities of the distance classes in a separate step, from the observed contacts in each class of placed distances and the simulated contacts that link placed and true distances, and we alternated the two steps until the effects of the similarity classes changed by less than 0.0002 (0.002 in the maps that we drew, below).
+We estimated the densities of the distance classes in a separate step, from the observed contacts in each class of placed distances and the simulated contacts that link placed and true distances, and we alternated the two steps until the effects of the similarity classes changed by less than 0.0002.
 A read with $n$ monomers in PHRs gives $n(n-1)/2$ contacts, and each counts $2/(n(n-1))$, so a read weighs at most as one contact.
 To leave out groups of arms we fitted the contacts placed between the other arms, and we took the few contacts expected from true pairs with an arm that we left out (0.2 to 1.9\%) from a fit of all arms in which the pairs with none, one and two such arms have their own level and similarity classes.
 For the share of true contacts of a map we divided the true contacts that the fit of all arms expects between two arms, recognized by the rule or not, by all contacts placed between two arms (weighted in the same way and less the share of copies).
@@ -1107,8 +1107,6 @@ It is 2.2\% in HG002 Hi-C, 0.9\% in CHM13 Hi-C, 7.0\% in Pore-C and 5.5\% in CiF
 This share is an estimate of the model and not a measurement, because the rule recognizes almost no true contacts between nearly identical ends (fewer than 2\% of the simulated ones in 10 pairs of arms in HG002 Hi-C, 5 in CHM13 Hi-C, 15 in Pore-C and 3 in CiFi), so the model does not see an excess there.
 When we drew maps of HG002 Hi-C with 1,000 times the density between these pairs of arms, 43.6\% of the contacts were true and the model gave 2.6\%.
 We quote the ratios of this fit as point estimates of the model, and we computed no resampling interval for them; the ratios next to the PHRs, below, carry 95\% intervals from a bootstrap over the arms.
-On maps that we drew from the simulated contacts with a ratio of 1, 1.5, 2 and 3 (its square root for the third quarter of the pairs), with as many contacts as the effective number of reads of the real maps (the squared sum of the read weights divided by the sum of their squares, 3,521 in Pore-C, 681 in CiFi, 2,402 in HG002 Hi-C and 739 in CHM13 Hi-C), the median estimates were 1.04, 1.56, 2.08 and 3.09 for all ends, 1.00, 1.50, 1.97 and 2.89 without the acrocentric short arms and 1.00, 1.48, 1.99 and 2.87 also without X and Y (96 draws each), and 1.12, 1.70, 2.24 and 3.23, 1.07, 1.61, 2.12 and 3.12 and 1.07, 1.63, 2.13 and 3.20 with an own effect of similarity at every arm (standard deviation 0.3).
-With a standard deviation of 0.5 the medians in the last set were 1.23 for a ratio of 1 and 1.77 for a ratio of 1.5 (192 draws each).
 We repeated the fit with the contacts whose two pieces each have at least one more edit on every other arm and chromosome than in their own end.
 Two further sets of contacts give the same three ratios within 2\%: without 63 more copies of molecules that we found in Pore-C by aligning whole reads with edlib (lengths that differ by at most 5\% of the longer read plus 20 bases, and at most 8\% edits relative to the shorter one), and without the contacts in which a piece fits as well inside another chromosome.
 
@@ -1130,7 +1128,7 @@ If this also holds for the true contacts that the rule does not recognize, the l
 
 In six genomes with Hi-C reads (CHM13, HG002, HG00658, NA19036, HG02148 and HG02559) we took the sequence from the inner edge of every PHR of the genome to 1 Mb from it, mapped the reads to the assembly of the same genome as above, and took the read pairs with their two mates in these windows on two chromosomes (976,345).
 We searched both mates in the whole genome as in the previous sections and kept the contacts in which each mate has at least three more edits on every other chromosome than at its own place (448,479), with the limits on own edits, overlapping mates and copies given above.
-Such a contact cannot come from a misplaced read, so we used no simulated contacts here.
+Each mate fits its own place at least three edits better than every other chromosome, so we used no simulated contacts here.
 Arms differ in how much of these windows occurs once in the genome, and the model leaves this difference in place.
 The expected number for a pair of arms is its density (covariates and similarity class as above).
 For the four added genomes we computed the eigenvector with the functions of hicPCA one chromosome at a time, which gives the values of hicPCA on all 46 chromosomes of HG002.

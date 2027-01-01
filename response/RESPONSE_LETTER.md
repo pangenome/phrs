@@ -415,7 +415,7 @@ The referee is right, and the problem goes further than the composition: these r
 We repeated the mouse analysis from the reads on a haploid reference of the strain of the experiment and tested the direction of every read pair, as for the human maps (major point 4).
 Of 6,272,911 read pairs between PHRs of two chromosomes in the four stages, 80.4% have both mates on minor satellite.
 Its 120-bp unit has no site of the restriction enzyme (GATC), and 99.9% of these pairs have their mates on opposite strands, as the two sides of one uncut piece do, where ligations give half.
-Outside this satellite 67 contacts have the length of a ligation product and no single chromosome explains them (three or more extra edits, 27 with nine), in four stages with two replicates each, too few for any test of similarity or of stages.
+Among the pairs that are not both on this satellite, 67 contacts have the length of a ligation product and no single chromosome explains them (three or more extra edits, 27 with nine), in four stages with two replicates each, too few for any test of similarity or of stages.
 We therefore removed the mouse contact panel, the stage values and the mouse results of the abstract and of the Discussion, and we state in the Results and in the Discussion why the question stays open in meiosis.
 The ends without satellite do not rescue the test: between two q-arm ends each stage has 26,804 to 33,798 read pairs, only 1.6 to 4.2% of them have the same direction, so nearly all are uncut pieces too, and 4 to 28 per stage are contacts that no single chromosome explains.
 Mouse chromosomes are telocentric, so their p-arm ends are the centromere-side ends, and RepeatMasker with Dfam 4.0 finds satellite in 94.4% of the PHR sequence of the p arms (15.61 of 16.53 Mb, GSAT_MM and SYNREP_MM) and in 1.6% of that of the q arms (0.03 of 2.10 Mb).
@@ -912,8 +912,6 @@ At least 44 to 68% of the contacts between PHRs of two arms that one chromosome 
 We therefore use only contacts that no chromosome of the genome explains with fewer than three extra edits.
 The two pieces have the same direction in 46.8 to 51.7% of them, as in ligations.
 We correct for the true contacts that this rule loses between similar ends with simulated true contacts that we mapped and searched like the real reads.
-On maps made from simulated contacts with a known ratio, the median estimate is within 4.3% of the truth when the arms do not differ, and up to 13.3% above it when every arm has its own effect of similarity (standard deviation 0.3).
-Without the acrocentric short arms, X and Y and with a standard deviation of 0.5, the median is 1.23 for a ratio of 1 and 1.77 for a ratio of 1.5 (Methods).
 
 *Covariates.*
 The model holds arm type, chromosome size, A/B compartment, Alu and L1 content, and classes of the distance of the two pieces from the telomere.
