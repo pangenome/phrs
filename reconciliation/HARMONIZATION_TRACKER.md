@@ -6,10 +6,10 @@ harmonization pass (GLM-5.3, `3d57cd09`) flagged as still inconsistent or stale.
 
 | id | item | state | owner |
 |---|---|---|---|
-| **I1** | Fig. 3 + Source Data still carry per-arm estimates | **open** | Fig 3 worker |
-| **I2** | Planted-ratio calibration sentences computed under the per-arm pipeline | **open** | text worker |
-| **I3** | `scripts/ci/audit_groups/contact3d.py` asserts pre-rewrite sentences | **open** | text worker |
-| **I4** | Wording items: "cannot come from a misplaced read"; "only 67 contacts can be ligations"; "Outside this satellite" | **open** | text worker |
+| **I1** | Fig. 3 + Source Data still carry per-arm estimates | **in progress** | Fig 3 worker (deepseek, workflow 6fcaa650) |
+| **I2** | Planted-ratio calibration sentences computed under the per-arm pipeline | **in progress** | text worker (GLM-5.3, workflow 6fcaa650) |
+| **I3** | `scripts/ci/audit_groups/contact3d.py` asserts pre-rewrite sentences | **in progress** | text worker (GLM-5.3, workflow 6fcaa650) |
+| **I4** | Wording items: "cannot come from a misplaced read"; "only 67 contacts can be ligations"; "Outside this satellite" | **in progress** | text worker (GLM-5.3, workflow 6fcaa650) |
 
 ## I1 — Fig. 3 and Source Data
 
