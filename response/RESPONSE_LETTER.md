@@ -395,8 +395,10 @@ The PHR pairs that found controls are 100 of 357 in CHM13 and 215 of 734 in HG00
 For each set we computed the ratio between the contact density of the pairs of loci with a Jaccard similarity above 0.05 and that of the other pairs, with one effect per locus.
 In HG002 Hi-C it is 1.1 (95% interval 0.83 to 1.47) for the PHR loci and 1.1 (0.94 to 1.23) for the control loci, in CHM13 Hi-C 1.9 (0.83 to 3.79) and 1.1 (0.91 to 1.42), in Pore-C 1.2 (0.99 to 1.40) and 1.1 (1.03 to 1.15), and in CiFi 1.4 (0.96 to 1.97) and 1.1 (0.84 to 1.32).
 The PHR ratio divided by the control ratio is 1.0 (0.74 to 1.41), 1.7 (0.72 to 3.43), 1.1 (0.90 to 1.30) and 1.3 (0.85 to 2.00).
-This test conditions on one effect per locus, the same construction as the effect per chromosome arm (major point 4), which is a mediator of the similarity-contact link and not a control, so we read its ratios as internal sensitivity only.
-It also has no covariates or classes of distance from the telomere, so it cannot decide whether subtelomeres differ from other duplications, and the paper does not claim a behaviour that is special to subtelomeres.
+This test conditions on one effect per locus, the same construction as the effect per chromosome arm (major point 4), which is a mediator of the similarity-contact link and not a control, so we read its ratios as internal sensitivity only; it also has no covariates or classes of distance from the telomere.
+We agree with the referee that a matched non-subtelomeric duplication control is the decisive test of whether the relationship is specific to chromosome ends, and we thank the referee for the suggestion.
+The claim of the paper is confined to the subtelomeric compartment that we map: within it, ends with more similar sequence contact each other more often.
+Whether high-identity segmental duplications throughout the genome also contact each other more when they are more similar is a question we do not answer: it needs a survey of all duplicated sequence across the pangenome, the whole HPRC panel and perhaps HPRC v3, run through the same pipeline, which is a study of its own rather than something we can do properly in a matched subsample; we report the matched comparison as an underpowered first attempt and not as evidence that subtelomeres are not different.
 
 **Changes.**
 Results "Contacts between similar subtelomeres", second paragraph.

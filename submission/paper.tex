@@ -326,7 +326,7 @@ Next to the PHRs, Hi-C read pairs of six genomes in which each mate needs at lea
 The ratios do not decay with distance from the PHR (the middle band is the highest).
 On the submitted 50 kb flank bins, reads simulated without any contact between chromosomes give the same correlation as the real maps (0.52 to 0.54 in CHM13, 0.50 to 0.51 in HG002), and on the exact 100 kb windows, without the arms whose flank is still PHR in the 5 Mb call (13p 14p 15p 21p 22p, Xp, and Yp and Yq where present), the correlation is 0.10 in CHM13 and 0.16 in HG002.
 So these maps show that ends with more similar sequence contact each other more often, but whether the association is preferential physical proximity localized to the PHRs, rather than a broader structure of the chromosome ends or a structure shared by the measurements, remains open.
-A test of single PHRs against matched segmental duplications far from the telomeres cannot decide whether the two differ (Methods).
+A matched set of segmental duplications far from the telomeres does not decide whether the association is specific to chromosome ends: that needs a genome-wide survey of duplicated sequence, and the claim here is confined to the subtelomeric compartment (Methods).
 
 We could not ask the same question in meiosis.
 In Hi-C maps of mouse spermatocytes \cite{Zuo2021}, 80.4\% of the read pairs between PHRs of two chromosomes have both mates on minor satellite, a sequence at the centromere side of mouse chromosomes that the restriction enzyme of this experiment does not cut, and 99.9\% of them have the opposite directions of an uncut piece.
@@ -1025,7 +1025,7 @@ The density is the number of reads per pair of 5-kb bins divided by this share.
 For each set we fitted the ratio of the density of the pairs of loci with a graph similarity (Jaccard) above 0.05 to that of the other pairs, with one effect per locus, without covariates or classes of distance, and a 95\% interval from 20,000 bootstrap draws of the loci.
 The ratio is 1.1 (0.83 to 1.47) for the PHR loci and 1.1 (0.94 to 1.23) for the control loci in HG002 Hi-C, 1.9 (0.83 to 3.79) and 1.1 (0.91 to 1.42) in CHM13 Hi-C, 1.2 (0.99 to 1.40) and 1.1 (1.03 to 1.15) in Pore-C, and 1.4 (0.96 to 1.97) and 1.1 (0.84 to 1.32) in CiFi.
 The PHR ratio divided by the control ratio is 1.0 (0.74 to 1.41), 1.7 (0.72 to 3.43), 1.1 (0.90 to 1.30) and 1.3 (0.85 to 2.00).
-The intervals of the PHR loci alone include 1 in all four maps, so this test cannot decide whether PHRs differ from other duplications.
+The intervals of the PHR loci alone include 1 in all four maps, so this matched set cannot decide whether PHRs differ from other duplications; whether the same relationship holds across the duplicated sequence of the genome is a question for a genome-wide survey, and the claim here is confined to the subtelomeric compartment.
 
 \subsection*{Alignment-free check of PHR calling}
 

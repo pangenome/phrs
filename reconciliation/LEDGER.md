@@ -241,3 +241,14 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   Tracker HARMONIZATION_TRACKER.md updated to RESOLVED; commit c086f1cd.
 - Note: in the six-genome clean-arm universe the acrocentric short arms are already excluded, so
   left_out=0 and left_out=1 rows of Fig 3c are equal; noXY (left_out=2) drops chrX_q/chrY_q.
+
+## 2026-12-31 · L20 · R1-M5 reframed as a scope answer
+- Operator position: the matched non-subtelomeric SD control (R1 major 5) is a scope request — a
+  genome-wide survey of duplicated sequence, a paper of its own (whole HPRC, perhaps v3), not a
+  matched subsample. Praise the referee's suggestion; state the claim is confined to the
+  subtelomeric compartment; report the matched attempt as underpowered first pass, not a
+  negative result.
+- Edited RESPONSE_LETTER.md R1 major point 5 (praise + scope statement + 'claim confined to the
+  subtelomeric compartment'; survey = all duplicated sequence across the pangenome) and the two
+  paper sentences (Results 'Contacts between similar subtelomeres'; Methods 'Matched duplications').
+  Build exit 0, 0 undefined, 73 pages.
