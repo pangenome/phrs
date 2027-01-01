@@ -232,3 +232,12 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   - need a contact_certain_ratio.py run without arm effects); planted-ratio calibrations in
   paper/letter were computed under the per-arm pipeline; scripts/ci/audit_groups/contact3d.py
   checks the old sentences.
+
+## 2026-12-31 · L19 · Harmonization items I1–I4 resolved
+- I1 Fig 3 + Source Data re-rendered from marginal estimates (four-map 2.811/2.400/2.014; per-map
+  marginal; near rows 2.811/2.110/1.551/1.740/1.484; NA bars where no interval).
+- I2 planted-ratio calibration sentences removed (per-arm pipeline); I3 contact3d audit updated
+  (153/153); I4 wording fixes to paper/letter. Build exit 0, 0 undefined, 73 pp.
+  Tracker HARMONIZATION_TRACKER.md updated to RESOLVED; commit c086f1cd.
+- Note: in the six-genome clean-arm universe the acrocentric short arms are already excluded, so
+  left_out=0 and left_out=1 rows of Fig 3c are equal; noXY (left_out=2) drops chrX_q/chrY_q.
