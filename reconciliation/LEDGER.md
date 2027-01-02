@@ -252,3 +252,16 @@ Chronological. Each entry: date · decision · evidence · who · alternatives r
   subtelomeric compartment'; survey = all duplicated sequence across the pangenome) and the two
   paper sentences (Results 'Contacts between similar subtelomeres'; Methods 'Matched duplications').
   Build exit 0, 0 undefined, 73 pages.
+
+## 2026-12-31 · L21 · Mouse: acknowledge a possible real stage signal, keep the retraction
+- Operator position: the stage change across meiosis was what convinced us; it could be a real
+  biological signal (increased availability of this chromatin for capture at zygotene/pachytene),
+  but by every check here it is not the human-like similarity-contact pattern, and mouse short-read
+  maps do not have the resolution to test that.
+- Added one paragraph in RESPONSE_LETTER.md R1 major point 6 (stage ordering 0.40/0.58/0.63/0.33 at
+  20 kb tracks satellite share 74.7/82.4/83.5/79.2%; gone at 50 kb 0.34/0.32/0.36/0.34, with
+  satellite bins masked 0.804/0.807/0.790/0.801, q-q flat 0.55/0.52/0.54/0.54; cannot separate
+  capture from contact).
+- Added a Results sentence (same numbers), a clause in the two Discussion limitation sentences, and
+  a Methods 'Mouse' sentence with the 50 kb and masked values.
+  Build exit 0, 0 undefined.

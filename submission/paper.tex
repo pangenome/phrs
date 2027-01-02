@@ -331,6 +331,9 @@ A matched set of segmental duplications far from the telomeres does not decide w
 We could not ask the same question in meiosis.
 In Hi-C maps of mouse spermatocytes \cite{Zuo2021}, 80.4\% of the read pairs between PHRs of two chromosomes have both mates on minor satellite, a sequence at the centromere side of mouse chromosomes that the restriction enzyme of this experiment does not cut, and 99.9\% of them have the opposite directions of an uncut piece.
 Over four stages of meiotic prophase 67 contacts met the combined placement, satellite and cut-distance criteria; 35 had the same direction, too few for a reliable arm-level test.
+The mouse map without the satellite filter correlates more strongly at zygotene and pachytene (0.40, 0.58, 0.63, 0.33) than at leptotene and diplotene, and that order follows the share of read pairs with both mates on satellite (74.7, 82.4, 83.5, 79.2\%).
+The order is absent at 50 kb (0.34, 0.32, 0.36, 0.34) and when satellite bins are masked (0.80 at all four stages), and the satellite-free q--q subset is flat across stages (0.55, 0.52, 0.54, 0.54).
+A stage-dependent change in how much of this chromatin is available for capture could therefore be a real biological signal of meiosis, but it is not contact between similar sequence, and mouse maps do not have the resolution to test whether similar ends meet in meiosis.
 
 \subsection*{Non-homologous ends are homogenized, most strongly near the telomere}
 
@@ -468,7 +471,7 @@ orientation-consistent relative to the telomere. In C7 they also lie in a simila
 test, is that telomere clustering at the meiotic nuclear envelope brings similar ends into a shared
 compartment, where proximity favours ectopic recombination that keeps those sequences homogenized,
 and that shared sequence and shared function in turn promote co-localization. Our human contact maps come from somatic cells, and the mouse meiotic maps cannot resolve contacts between the satellite sequences at the centromere side of mouse chromosomes, so we do not know whether similar ends meet in
-meiosis. The acrocentric short arms are the case where this model has
+meiosis; the mouse stage ordering follows the satellite content of the libraries, so we cannot tell a change in capture from contact. The acrocentric short arms are the case where this model has
 the most support: their shared rDNA brings them to the nucleolus, and
 this proximity has been proposed to favour the ectopic recombination that homogenizes them
 \cite{Guarracino2023}. In population-scale recombination maps built from haplotype-resolved assemblies, the
@@ -549,7 +552,7 @@ non-homologous ends in chimpanzee and common bean \cite{FreitasJunior2000,Hirai2
 compartment we describe is one instance of this widespread exchange, resolved here across complete
 haplotypes from a population.
 
-Which of sequence similarity, shared function and physical proximity comes first remains unresolved: an association between similarity and contact does not show which came first, and we did not test whether ends that share functions are in contact more often. The current evidence has gaps: human contact maps are somatic rather than meiotic, and the meiotic maps of mouse cannot resolve the satellite sequence at the centromere side of its chromosomes. Three kinds of data would address these questions: germline-stage contact maps and larger multigenerational pedigrees with complete, haplotype-resolved telomere-to-telomere assemblies \cite{Cechova2025}, together with orthogonal assays such as FISH \cite{Trask1991}. By applying reference-free pangenome methods to the 465-assembly HPRCv2 panel, we convert relationships inferred from cytogenetics decades ago into a population-scale view of concerted evolution in human subtelomeres.
+Which of sequence similarity, shared function and physical proximity comes first remains unresolved: an association between similarity and contact does not show which came first, and we did not test whether ends that share functions are in contact more often. The current evidence has gaps: human contact maps are somatic rather than meiotic, and the meiotic maps of mouse cannot resolve the satellite sequence at the centromere side of its chromosomes (their stage ordering follows the satellite content of the libraries). Three kinds of data would address these questions: germline-stage contact maps and larger multigenerational pedigrees with complete, haplotype-resolved telomere-to-telomere assemblies \cite{Cechova2025}, together with orthogonal assays such as FISH \cite{Trask1991}. By applying reference-free pangenome methods to the 465-assembly HPRCv2 panel, we convert relationships inferred from cytogenetics decades ago into a population-scale view of concerted evolution in human subtelomeres.
 
 \subsection*{Acknowledgements}
 
@@ -1183,6 +1186,7 @@ Of 6,272,911 read pairs between PHRs of two chromosomes, 5,045,957 have both mat
 The enzyme of this experiment cuts at GATC, and the 120-bp unit has no GATC.
 A read pair can be a ligation when the distances from the two mates, in reading direction, to the next GATC add up to 1 kb or less, and when its mates are not both on minor satellite.
 Of the 2,712 contacts that no single chromosome explains (three or more extra edits, copies and overlapping mates not removed), 67 can be ligations, and 35 of them have the same direction relative to the telomeres.
+The unmasked arm-level correlations at 20 kb are 0.40, 0.58, 0.63 and 0.33 from leptotene to diplotene and follow the share of pairs with both mates on minor satellite (74.7, 82.4, 83.5 and 79.2\%); at 50 kb they are 0.34, 0.32, 0.36 and 0.34, and when bins that are at least half satellite are masked they are 0.80, 0.81, 0.79 and 0.80.
 
 \subsection*{Pedigree direct-alignment windows}
 
